@@ -53,6 +53,11 @@ When a story removes a dependency between packages, find every use before writin
 and also fully qualified names and Javadoc references (`grep -rn "sync\."`), because a miss turns the
 criterion into an unresolved gap.
 
+When a story changes a file that a helper test under `.github/scripts/` also checks (for example the Compose
+files and `test_container_config.py`), say so in the handoff note to the supervisor. The programmer cannot edit
+those tests; the supervisor prepares the test change as its own pull request before releasing the story, written
+so that it passes for both the old and the new state of the application file.
+
 Acceptance criteria describe application behavior only. Never write a criterion that requires reading or
 changing a harness path (`.github/`, `agent/`, `tasks/`, `AGENTS.md`, `CLAUDE.md`, the rule documents, the
 quality-gate configuration; see the harness boundary in `AGENTS.md`), such as "update the workflow document"
