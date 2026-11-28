@@ -11,6 +11,7 @@ import OwnerApiCompatibility from './OwnerApiCompatibility.vue'
 import type { OwnerOperationKey, SyncOperationKey } from './operations'
 import { useSharedSyncOperations } from './provideSyncOperations'
 import { describeOperationStatus } from './statusPresentation'
+import { formatInstant } from './formatInstant'
 import type { SyncOperationView } from './useSyncOperations'
 
 /**
@@ -170,12 +171,7 @@ function onRetryStatus(key: SyncOperationKey): void {
 }
 
 function formatDate(value: string | null | undefined): string {
-  if (value === null || value === undefined) return '—'
-  const date = new Date(value)
-  return Number.isNaN(date.getTime()) ? value : new Intl.DateTimeFormat(undefined, {
-    dateStyle: 'medium',
-    timeStyle: 'short'
-  }).format(date)
+  return formatInstant(value, { timeStyle: 'short' })
 }
 
 interface Label { text: string; tone: string }
@@ -322,9 +318,9 @@ function operation(key: SyncOperationKey): SyncOperationView {
             <dt>Task</dt><dd data-test="sync-task-ACCOUNT_SYNC">{{ operation('ACCOUNT_SYNC').taskId }}</dd>
             <template v-if="operation('ACCOUNT_SYNC').status">
               <dt>State</dt><dd data-test="sync-reported-state-ACCOUNT_SYNC">{{ operation('ACCOUNT_SYNC').status?.state }}</dd>
-              <dt>Submitted</dt><dd data-test="sync-submitted-ACCOUNT_SYNC">{{ operation('ACCOUNT_SYNC').status?.submittedAt }}</dd>
-              <template v-if="operation('ACCOUNT_SYNC').status?.startedAt"><dt>Started</dt><dd data-test="sync-started-ACCOUNT_SYNC">{{ operation('ACCOUNT_SYNC').status?.startedAt }}</dd></template>
-              <template v-if="operation('ACCOUNT_SYNC').status?.finishedAt"><dt>Finished</dt><dd data-test="sync-finished-ACCOUNT_SYNC">{{ operation('ACCOUNT_SYNC').status?.finishedAt }}</dd></template>
+              <dt>Submitted</dt><dd data-test="sync-submitted-ACCOUNT_SYNC"><time :datetime="operation('ACCOUNT_SYNC').status?.submittedAt" :title="operation('ACCOUNT_SYNC').status?.submittedAt">{{ formatInstant(operation('ACCOUNT_SYNC').status?.submittedAt) }}</time></dd>
+              <template v-if="operation('ACCOUNT_SYNC').status?.startedAt"><dt>Started</dt><dd data-test="sync-started-ACCOUNT_SYNC"><time :datetime="operation('ACCOUNT_SYNC').status?.startedAt ?? undefined" :title="operation('ACCOUNT_SYNC').status?.startedAt ?? undefined">{{ formatInstant(operation('ACCOUNT_SYNC').status?.startedAt) }}</time></dd></template>
+              <template v-if="operation('ACCOUNT_SYNC').status?.finishedAt"><dt>Finished</dt><dd data-test="sync-finished-ACCOUNT_SYNC"><time :datetime="operation('ACCOUNT_SYNC').status?.finishedAt ?? undefined" :title="operation('ACCOUNT_SYNC').status?.finishedAt ?? undefined">{{ formatInstant(operation('ACCOUNT_SYNC').status?.finishedAt) }}</time></dd></template>
             </template>
           </dl>
         </details>

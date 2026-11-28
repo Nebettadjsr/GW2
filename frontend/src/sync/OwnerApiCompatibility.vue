@@ -3,6 +3,7 @@ import { computed, onBeforeUnmount, ref, watch } from 'vue'
 import { connection } from '@/api/accountSession'
 import { ACCOUNT_CHANGED_CODE, ApiRequestError } from '@/api/http'
 import { systemApi, type ApiCompatibilityView } from '@/api/systemApi'
+import { formatInstant } from './formatInstant'
 
 /**
  * Owner-only compact "GW2 API" status card (STORY-OPS-008). Mounted only while the shell holds owner
@@ -98,9 +99,7 @@ const presentation = computed<{ text: string; tone: Tone }>(() => {
 const lastChecked = computed(() => {
   // The backend carries the previous checkedAt into RUNNING; show any valid time, a first run shows the dash.
   const iso = view.value?.result.checkedAt ?? null
-  if (!iso) return '—'
-  const d = new Date(iso)
-  return Number.isNaN(d.getTime()) ? '—' : new Intl.DateTimeFormat(undefined, { dateStyle: 'medium', timeStyle: 'medium' }).format(d)
+  return formatInstant(iso, { unparsable: 'dash' })
 })
 </script>
 
