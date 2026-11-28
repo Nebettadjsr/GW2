@@ -8,6 +8,8 @@ import java.net.URI;
 import java.net.http.HttpClient;
 import java.net.http.HttpRequest;
 import java.net.http.HttpResponse;
+import java.net.http.HttpTimeoutException;
+import java.time.Duration;
 
 public final class Gw2ApiClient {
 
@@ -58,6 +60,12 @@ public final class Gw2ApiClient {
      * deployment key; the key is used for this request only and appears in no message.
      */
     public static JsonNode getAuth(String url, String apiKey) throws IOException, InterruptedException {
+        return getAuth(url, apiKey, TaskDeadline.REQUEST_TIMEOUT);
+    }
+
+    /** As {@link #getAuth(String, String)} with an explicit per-request timeout (short in tests). */
+    public static JsonNode getAuth(String url, String apiKey, Duration timeout)
+            throws IOException, InterruptedException {
         if (apiKey == null || apiKey.isBlank()) {
             throw new IllegalStateException("no transient credential is available for this request");
         }
@@ -65,9 +73,32 @@ public final class Gw2ApiClient {
                 .uri(URI.create(url))
                 .header("Accept", "application/json")
                 .header("Authorization", "Bearer " + apiKey.trim())
+                .timeout(timeout)
                 .GET()
                 .build();
-        HttpResponse<String> res = CLIENT.send(req, HttpResponse.BodyHandlers.ofString());
+        // The timeout is bounded over the whole response (headers and body), not only until headers
+        // arrive: HttpRequest.timeout() does not cover a body that stalls after its first bytes.
+        java.util.concurrent.CompletableFuture<HttpResponse<String>> future =
+                CLIENT.sendAsync(req, HttpResponse.BodyHandlers.ofString());
+        HttpResponse<String> res;
+        try {
+            res = future.get(timeout.toMillis(), java.util.concurrent.TimeUnit.MILLISECONDS);
+        } catch (java.util.concurrent.TimeoutException e) {
+            future.cancel(true);
+            // Same failure kind as a timed-out public request; names only the target, no cause.
+            throw new HttpTimeoutException("GET " + url + " timed out");
+        } catch (InterruptedException e) {
+            future.cancel(true);
+            throw e;
+        } catch (java.util.concurrent.ExecutionException e) {
+            future.cancel(true);
+            if (e.getCause() instanceof HttpTimeoutException) {
+                throw new HttpTimeoutException("GET " + url + " timed out");
+            }
+            if (e.getCause() instanceof RuntimeException re) throw re;
+            if (e.getCause() instanceof IOException io) throw io;
+            throw new IOException("GET " + url + " failed");
+        }
         // Unlike sendJsonStrict, nothing of the response body is printed or carried into an
         // exception: only the request target and the status code, which classify the failure safely.
         if (!HttpStatus.isOkOrPartial(res.statusCode())) {

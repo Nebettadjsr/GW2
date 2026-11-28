@@ -27,6 +27,7 @@ class Gw2ApiClientTransientKeyTest {
     private final AtomicReference<String> authorization = new AtomicReference<>();
     private final ByteArrayOutputStream captured = new ByteArrayOutputStream();
     private PrintStream originalOut;
+    private final java.util.concurrent.CountDownLatch stall = new java.util.concurrent.CountDownLatch(1);
 
     @BeforeEach
     void start() throws Exception {
@@ -38,6 +39,13 @@ class Gw2ApiClientTransientKeyTest {
             exchange.getResponseBody().write(bytes);
             exchange.close();
         });
+        server.createContext("/stall", exchange -> {
+            exchange.sendResponseHeaders(200, 1_000_000);
+            exchange.getResponseBody().write('['); // one body byte, then stall mid-body
+            exchange.getResponseBody().flush();
+            try { stall.await(); } catch (InterruptedException ignored) { }
+            exchange.close();
+        });
         server.start();
         originalOut = System.out;
         System.setOut(new PrintStream(captured, true, StandardCharsets.UTF_8));
@@ -45,6 +53,7 @@ class Gw2ApiClientTransientKeyTest {
 
     @AfterEach
     void stop() {
+        stall.countDown();
         System.setOut(originalOut);
         server.stop(0);
     }
@@ -114,5 +123,24 @@ class Gw2ApiClientTransientKeyTest {
     void blankKeyIsRefusedWithoutAnyRequest() {
         assertThrows(IllegalStateException.class, () -> Gw2ApiClient.getAuth(url(), " "));
         assertNull(authorization.get());
+    }
+
+    @Test
+    void stalledAuthenticatedResponseTimesOutAsAnHttpTimeout() {
+        long t0 = System.nanoTime();
+        assertThrows(java.net.http.HttpTimeoutException.class, () -> Gw2ApiClient.getAuth(
+                url().replace("/v2/account/bank", "/stall"), "transient-key", java.time.Duration.ofMillis(300)));
+        assertTrue(java.time.Duration.ofNanos(System.nanoTime() - t0).toSeconds() < 5);
+    }
+
+    @Test
+    void timeoutMessageNamesOnlyTargetAndTimeoutNoKeyMaterial() {
+        String stallUrl = url().replace("/v2/account/bank", "/stall");
+        Exception failure = assertThrows(java.net.http.HttpTimeoutException.class,
+                () -> Gw2ApiClient.getAuth(stallUrl, "transient-key", java.time.Duration.ofMillis(300)));
+        assertEquals("GET " + stallUrl + " timed out", failure.getMessage());
+        assertNull(failure.getCause());
+        assertFalse(failure.getMessage().contains("transient-key"));
+        assertFalse(failure.getMessage().contains("Bearer"));
     }
 }
