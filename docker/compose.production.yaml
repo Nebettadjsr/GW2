@@ -1,6 +1,9 @@
 # Production-preparation configuration for the single-host stack (STORY-LAUNCH-003). Standalone: use it
 # INSTEAD of compose.yaml, never together with it. Differences from the local stack:
-#   - GW2_STACK_DB_PASSWORD is required; unset or blank aborts rendering (no local default exists here).
+#   - GW2_STACK_DB_PASSWORD (bootstrap role, PostgreSQL container only), GW2_STACK_APP_DB_PASSWORD (the
+#     least-privilege role the backend uses) and GW2_ACCOUNT_ACCESS_ALLOWED_ORIGINS (canonical HTTPS
+#     origin) are required; unset or blank aborts rendering (no default exists here).
+#   - The application role is created on the first start of an EMPTY database by postgres-init/.
 #   - Nothing is read from a developer's root .env: only the explicit variables below are forwarded.
 #   - Only the frontend publishes a port, loopback by default. This is plain HTTP preparation, NOT a
 #     finished HTTPS deployment: public TLS/edge wiring is a later coordinated launch step. Do not
@@ -22,8 +25,11 @@ services:
       POSTGRES_DB: gw2
       POSTGRES_USER: gw2
       POSTGRES_PASSWORD: ${GW2_STACK_DB_PASSWORD:?GW2_STACK_DB_PASSWORD must be set to a non-empty secret}
+      GW2_APP_DB_USER: ${GW2_STACK_APP_DB_USER:-gw2_app}
+      GW2_APP_DB_PASSWORD: ${GW2_STACK_APP_DB_PASSWORD:?GW2_STACK_APP_DB_PASSWORD must be set to a non-empty secret for the application database role}
     volumes:
       - gw2-postgres:/var/lib/postgresql/data
+      - ./postgres-init/01-app-role.sh:/docker-entrypoint-initdb.d/01-app-role.sh:ro
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U gw2 -d gw2 -h 127.0.0.1"]
       interval: 5s
@@ -42,8 +48,9 @@ services:
         condition: service_healthy
     environment:
       DATABASE_URL: jdbc:postgresql://postgres:5432/gw2
-      DATABASE_USER: gw2
-      DATABASE_PASSWORD: ${GW2_STACK_DB_PASSWORD:?GW2_STACK_DB_PASSWORD must be set to a non-empty secret}
+      DATABASE_USER: ${GW2_STACK_APP_DB_USER:-gw2_app}
+      DATABASE_PASSWORD: ${GW2_STACK_APP_DB_PASSWORD:?GW2_STACK_APP_DB_PASSWORD must be set to a non-empty secret for the application database role}
+      GW2_ACCOUNT_ACCESS_ALLOWED_ORIGINS: ${GW2_ACCOUNT_ACCESS_ALLOWED_ORIGINS:?GW2_ACCOUNT_ACCESS_ALLOWED_ORIGINS must be set to the exact canonical https origin (https://host, no wildcard, no http)}
       DATABASE_POOL_SIZE: ${GW2_STACK_DB_POOL_SIZE:-8}
       DATABASE_POOL_TIMEOUT_MS: ${GW2_STACK_DB_POOL_TIMEOUT_MS:-15000}
       ICON_CACHE_DIR: /app/data/icons

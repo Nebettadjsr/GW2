@@ -65,8 +65,9 @@ Every host Compose command includes the release's `docker/compose.production.yam
 `/opt/gw2/config/https.compose.yaml`, and explicit root-owned mode-0600
 `/opt/gw2/config/production.env`. The override supplies exact
 `GW2_ACCOUNT_ACCESS_ALLOWED_ORIGINS=https://gw2-crafting.de` and the separate restricted
-`gw2_app` DB credential. The production file alone is insufficient for this host;
-[#228](https://github.com/Nebettadjsr/GW2/issues/228) tracks portability.
+`gw2_app` DB credential. The production file now carries both settings itself
+(`GW2_ACCOUNT_ACCESS_ALLOWED_ORIGINS`, `GW2_STACK_APP_DB_USER`/`GW2_STACK_APP_DB_PASSWORD`); the
+override may keep setting the same values.
 Secrets and operator configuration stay in ignored local/protected host files.
 
 Host Nginx 1.24 and Certbot 2.9 terminate TLS. HTTP/www redirect to canonical apex HTTPS;
@@ -207,7 +208,6 @@ they do not activate work or impose retired test-ownership stages.
 
 - One active account per shared-cookie browser session; independent accounts in such tabs are
   not promised. Backend GUID separation remains enforced.
-- Public production configuration depends on the protected host override (#228).
 - Multiple backend replicas require an explicit coordination/session design.
 - In-place recipe edits under unchanged ID sets are not automatically detected.
 - Character projections cover documented equipment/passive effects only.

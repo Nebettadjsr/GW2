@@ -22,6 +22,8 @@ DOCKER = ROOT / "docker"
 PROD = DOCKER / "compose.production.yaml"
 LOCAL = DOCKER / "compose.yaml"
 GUID = "123e4567-e89b-12d3-a456-426614174000"
+# Minimal valid production input: bootstrap secret, application-role secret and canonical HTTPS origin.
+PROD_ENV = {"GW2_STACK_DB_PASSWORD": "s", "GW2_STACK_APP_DB_PASSWORD": "a", "GW2_ACCOUNT_ACCESS_ALLOWED_ORIGINS": "https://example.invalid"}
 HAVE_COMPOSE = shutil.which("docker") is not None and subprocess.run(
     ["docker", "compose", "version"], capture_output=True).returncode == 0
 DROPPED_PREFIXES = ("GW2_", "DATABASE_", "POSTGRES_", "PG", "VITE_", "COMPOSE_", "SPRING_", "ICON_", "OPS_")
@@ -54,27 +56,37 @@ def rendered(file, env_extra, use_poison=True):
 
 @unittest.skipUnless(HAVE_COMPOSE, "docker compose CLI not available")
 class ProductionComposeTest(unittest.TestCase):
-    def test_database_password_is_required(self):
-        for env in ({}, {"GW2_STACK_DB_PASSWORD": ""}):
-            result = render(PROD, env)
-            self.assertNotEqual(0, result.returncode, env)
-            self.assertIn("GW2_STACK_DB_PASSWORD", result.stderr)
+    def test_required_production_values(self):
+        for missing in PROD_ENV:
+            for blank in (False, True):
+                env = {k: v for k, v in PROD_ENV.items() if k != missing}
+                if blank:
+                    env[missing] = ""
+                result = render(PROD, env)
+                self.assertNotEqual(0, result.returncode, (missing, blank))
+                self.assertIn(missing, result.stderr)
 
     def test_no_local_default_password_and_no_developer_inheritance(self):
-        cfg, text = rendered(PROD, {"GW2_STACK_DB_PASSWORD": "synthetic-prod-secret"})
+        env = {**PROD_ENV, "GW2_STACK_DB_PASSWORD": "synthetic-bootstrap-secret",
+               "GW2_STACK_APP_DB_PASSWORD": "synthetic-app-secret"}
+        cfg, text = rendered(PROD, env)
         backend = cfg["services"]["backend"]["environment"]
-        self.assertEqual("synthetic-prod-secret", backend["DATABASE_PASSWORD"])
-        self.assertEqual("synthetic-prod-secret",
-                         cfg["services"]["postgres"]["environment"]["POSTGRES_PASSWORD"])
+        # The backend uses the least-privilege application role, never the bootstrap credentials.
+        self.assertEqual("synthetic-app-secret", backend["DATABASE_PASSWORD"])
+        self.assertEqual("gw2_app", backend["DATABASE_USER"])
+        self.assertEqual("https://example.invalid", backend["GW2_ACCOUNT_ACCESS_ALLOWED_ORIGINS"])
+        postgres = cfg["services"]["postgres"]["environment"]
+        self.assertEqual("synthetic-bootstrap-secret", postgres["POSTGRES_PASSWORD"])
+        self.assertEqual("synthetic-app-secret", postgres["GW2_APP_DB_PASSWORD"])
+        self.assertNotIn("synthetic-bootstrap-secret", json.dumps(backend))
         self.assertEqual("jdbc:postgresql://postgres:5432/gw2", backend["DATABASE_URL"])
-        self.assertEqual("gw2", backend["DATABASE_USER"])
         self.assertNotIn("gw2-local-only", text)
         for value in POISON.values():
             self.assertNotIn(value, text)
         self.assertNotIn("GW2_API_KEY", backend)
 
     def test_owner_forwarding_blank_valid_and_malformed(self):
-        base = {"GW2_STACK_DB_PASSWORD": "s"}
+        base = dict(PROD_ENV)
         for given, expected in (({}, ""), ({"GW2_OWNER_ACCOUNT_GUID": ""}, ""),
                                 ({"GW2_OWNER_ACCOUNT_GUID": GUID}, GUID),
                                 ({"GW2_OWNER_ACCOUNT_GUID": "not-a-guid"}, "not-a-guid")):
@@ -83,7 +95,7 @@ class ProductionComposeTest(unittest.TestCase):
             self.assertEqual(expected, cfg["services"]["backend"]["environment"]["GW2_OWNER_ACCOUNT_GUID"])
 
     def test_only_frontend_publishes_loopback_by_default(self):
-        cfg, _ = rendered(PROD, {"GW2_STACK_DB_PASSWORD": "s"})
+        cfg, _ = rendered(PROD, dict(PROD_ENV))
         self.assertNotIn("ports", cfg["services"]["postgres"])
         self.assertNotIn("ports", cfg["services"]["backend"])
         self.assertNotIn("expose", cfg["services"]["postgres"])
@@ -93,10 +105,10 @@ class ProductionComposeTest(unittest.TestCase):
         self.assertEqual(8080, ports[0]["target"])
 
     def test_writable_volumes_restart_health_and_no_forwarded_trust(self):
-        cfg, text = rendered(PROD, {"GW2_STACK_DB_PASSWORD": "s"})
+        cfg, text = rendered(PROD, dict(PROD_ENV))
         services = cfg["services"]
         targets = lambda name: {v["target"] for v in services[name]["volumes"]}
-        self.assertEqual({"/var/lib/postgresql/data"}, targets("postgres"))
+        self.assertEqual({"/var/lib/postgresql/data", "/docker-entrypoint-initdb.d/01-app-role.sh"}, targets("postgres"))
         self.assertEqual({"/app/data/icons", "/app/data/ops"}, targets("backend"))
         env = services["backend"]["environment"]
         self.assertEqual("/app/data/icons", env["ICON_CACHE_DIR"])
@@ -110,7 +122,7 @@ class ProductionComposeTest(unittest.TestCase):
     def test_log_bounds_for_all_services_and_override(self):
         for extra, size, count in (({}, "10m", "3"),
                                    ({"GW2_STACK_LOG_MAX_SIZE": "1m", "GW2_STACK_LOG_MAX_FILE": "2"}, "1m", "2")):
-            cfg, _ = rendered(PROD, {"GW2_STACK_DB_PASSWORD": "s", **extra})
+            cfg, _ = rendered(PROD, {**PROD_ENV, **extra})
             for name in ("postgres", "backend", "frontend"):
                 logging = cfg["services"][name]["logging"]
                 self.assertEqual("json-file", logging["driver"], name)
@@ -118,7 +130,7 @@ class ProductionComposeTest(unittest.TestCase):
 
     def test_operator_facts_are_build_args_only(self):
         facts = {"VITE_PUBLIC_DOMAIN": "example.invalid", "VITE_CONTACT_EMAIL": "x@example.invalid"}
-        cfg, _ = rendered(PROD, {"GW2_STACK_DB_PASSWORD": "s", **facts})
+        cfg, _ = rendered(PROD, {**PROD_ENV, **facts})
         args = cfg["services"]["frontend"]["build"]["args"]
         self.assertEqual("example.invalid", args["VITE_PUBLIC_DOMAIN"])
         self.assertEqual("", args["VITE_OPERATOR_NAME"])  # unknown stays unset
