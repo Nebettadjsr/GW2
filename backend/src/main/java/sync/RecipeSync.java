@@ -58,6 +58,7 @@ public final class RecipeSync {
         markPublication(false);
 
         Set<Integer> neededItemIds = new HashSet<>();
+        Map<Integer, Set<Integer>> itemsByRecipe = new LinkedHashMap<>();
         List<RecipeBatch> fetchedBatches = new ArrayList<>();
 
         int done = 0;
@@ -131,6 +132,7 @@ public final class RecipeSync {
                     }
 
                     rows.add(rr);
+                    noteItems(itemsByRecipe, rr, RecipeParser.parseIngredients(r));
 
                     if (rr.outputItem() > 0)
                         neededItemIds.add(rr.outputItem());
@@ -192,6 +194,10 @@ public final class RecipeSync {
         System.out.println("Global items needed: " + neededItemIds.size());
 
         ItemSync.syncItemsByIds(neededItemIds);
+        // An item the batch omitted is requested alone: a 404 confirms the absence, and a recipe that
+        // refers to it is skipped (never published, nor failing the run).
+        Set<Integer> absentItems = ItemSync.resolveMissingItems(neededItemIds);
+        fetchedBatches = skipRecipesWithAbsentItems(itemsByRecipe, absentItems, fetchedBatches, remoteIds, skippedIds);
 
         syncRecipeIngredients(fetchedBatches, TaskDeadline.NONE);
         removeDeletedRecipes(remoteIds, TaskDeadline.NONE);
@@ -217,6 +223,7 @@ public final class RecipeSync {
         markPublication(false, deadline);
 
         Set<Integer> neededItemIds = new HashSet<>();
+        Map<Integer, Set<Integer>> itemsByRecipe = new LinkedHashMap<>();
         List<RecipeBatch> fetchedBatches = new ArrayList<>();
 
         try (Connection con = Db.open();
@@ -256,6 +263,9 @@ public final class RecipeSync {
                     skippedIds.addAll(unsupportedIds);
                 }
                 for (var rr : rows) if (rr.outputItem() > 0) neededItemIds.add(rr.outputItem());
+                Map<Integer, List<RecipeParser.IngredientRow>> ingredientsOf = new HashMap<>();
+                for (var ir : ingredientRows) ingredientsOf.computeIfAbsent(ir.recipeId(), k -> new ArrayList<>()).add(ir);
+                for (var rr : rows) noteItems(itemsByRecipe, rr, ingredientsOf.getOrDefault(rr.recipeId(), List.of()));
 
                 con.setAutoCommit(false);
                 try {
@@ -277,13 +287,53 @@ public final class RecipeSync {
             }
         }
 
-        ItemSync.syncItemsStrict(neededItemIds, deadline);
+        Set<Integer> absentItems = ItemSync.syncItemsConfirmingAbsence(neededItemIds, deadline);
+        fetchedBatches = skipRecipesWithAbsentItems(itemsByRecipe, absentItems, fetchedBatches, remoteIds, skippedIds);
         syncRecipeIngredients(fetchedBatches, deadline);
         deadline.check();
         removeDeletedRecipes(remoteIds, deadline);
         deadline.check();
         markPublication(true, deadline, skippedIds);
         deadline.check();
+    }
+
+    private static void noteItems(Map<Integer, Set<Integer>> itemsByRecipe, RecipeParser.RecipeRow rr,
+                                  List<RecipeParser.IngredientRow> ingredients) {
+        Set<Integer> items = new TreeSet<>();
+        if (rr.outputItem() > 0) items.add(rr.outputItem());
+        for (var ing : ingredients) if (ing.itemId() > 0) items.add(ing.itemId());
+        itemsByRecipe.put(rr.recipeId(), items);
+    }
+
+    /**
+     * Drops every recipe whose output or ingredient item is confirmed absent upstream: it is removed from
+     * the published ids (so {@code removeDeletedRecipes} deletes a stored or cached row), recorded as
+     * skipped and carries no ingredient or requirement rows. Returns the batches without them.
+     */
+    private static List<RecipeBatch> skipRecipesWithAbsentItems(Map<Integer, Set<Integer>> itemsByRecipe,
+            Set<Integer> absentItems, List<RecipeBatch> batches, Set<Integer> remoteIds, Set<Integer> skippedIds) {
+        if (absentItems.isEmpty()) return batches;
+        Set<Integer> skipped = new HashSet<>();
+        for (var entry : itemsByRecipe.entrySet()) {
+            for (int itemId : entry.getValue()) {
+                if (absentItems.contains(itemId)) {
+                    System.out.println("Skipping recipe " + entry.getKey() + ": item " + itemId + " is absent upstream");
+                    skipped.add(entry.getKey());
+                    break;
+                }
+            }
+        }
+        if (skipped.isEmpty()) return batches;
+        remoteIds.removeAll(skipped);
+        skippedIds.addAll(skipped);
+        List<RecipeBatch> kept = new ArrayList<>(batches.size());
+        for (RecipeBatch b : batches) {
+            kept.add(new RecipeBatch(
+                    b.ids().stream().filter(id -> !skipped.contains(id)).toList(),
+                    b.ingredients().stream().filter(i -> !skipped.contains(i.recipeId())).toList(),
+                    b.requirements().stream().filter(r -> !skipped.contains(r.recipeId())).toList()));
+        }
+        return kept;
     }
 
     private static Set<Integer> loadSkippedIds() throws SQLException {

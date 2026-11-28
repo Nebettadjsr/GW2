@@ -20,6 +20,24 @@ public final class ItemSync {
     /** Test seam: upstream fetch. Production keeps the real HTTP client. */
     static volatile PublicArrayFetcher fetcher = Gw2ApiClient::getPublicArray;
 
+    /**
+     * Test seam: one individual {@code /v2/items/{id}} request. Returns the item object on {@code 200}
+     * and {@code null} only for a {@code 404} (the confirmed absence); any other status throws.
+     */
+    @FunctionalInterface
+    interface SingleItemFetcher {
+        JsonNode get(String url) throws Exception;
+    }
+
+    static volatile SingleItemFetcher singleFetcher = ItemSync::fetchSingleHttp;
+
+    private static JsonNode fetchSingleHttp(String url) throws Exception {
+        var res = Gw2ApiClient.getPublicResponse(url);
+        if (res.statusCode() == 404) return null;
+        api.HttpStatus.requireOk(res.statusCode(), "GET " + url, res.body());
+        return Gw2ApiClient.readJson(res.body());
+    }
+
     private static final String ITEM_SQL = """
         INSERT INTO items (item_id, name, type, rarity, vendor_value, fetched_at, icon_url)
         VALUES (?, ?, ?, ?, ?, ?, ?)
@@ -124,17 +142,60 @@ public final class ItemSync {
 
     /** Detail batches that must cover the requested IDs exactly; used by the full operations. */
     static void syncItemsStrict(java.util.Collection<Integer> itemIds, TaskDeadline deadline) throws Exception {
+        syncItemsStrict(itemIds, deadline, false);
+    }
+
+    /**
+     * As {@link #syncItemsStrict(java.util.Collection, TaskDeadline)}, but an id a detail batch omits is
+     * requested individually: {@code 200} counts as returned and is stored, {@code 404} confirms the
+     * absence and the id is returned. Any other outcome fails the run; all other strictness is unchanged.
+     */
+    static Set<Integer> syncItemsConfirmingAbsence(java.util.Collection<Integer> itemIds, TaskDeadline deadline)
+            throws Exception {
+        return syncItemsStrict(itemIds, deadline, true);
+    }
+
+    private static Set<Integer> syncItemsStrict(java.util.Collection<Integer> itemIds, TaskDeadline deadline,
+                                                boolean confirmOmissions) throws Exception {
+        Set<Integer> absent = new java.util.LinkedHashSet<>();
         List<Integer> idsList = new ArrayList<>(itemIds);
-        if (idsList.isEmpty()) return;
+        if (idsList.isEmpty()) return absent;
         try (Connection con = Db.open();
              PreparedStatement psNow = con.prepareStatement("SELECT now()")) {
             for (List<Integer> batch : BatchUtils.chunk(idsList, SyncConstants.HTTP_IDS_BATCH)) {
                 deadline.check();
                 JsonNode root = fetcher.get("https://api.guildwars2.com/v2/items?ids=" + BatchUtils.idsParam(batch));
                 deadline.check();
-                List<ItemParser.ItemRow> rows =
-                        FullCatalogSupport.parseExact(root, batch,
-                                n -> ItemParser.parse(FullCatalogSupport.requireItem(n)), ItemParser.ItemRow::itemId, "items");
+                java.util.function.Function<JsonNode, ItemParser.ItemRow> parse =
+                        n -> ItemParser.parse(FullCatalogSupport.requireItem(n));
+                List<ItemParser.ItemRow> rows;
+                if (confirmOmissions) {
+                    rows = new ArrayList<>(FullCatalogSupport.parseSubset(root, batch, parse, ItemParser.ItemRow::itemId, "items"));
+                    Set<Integer> returned = new java.util.HashSet<>();
+                    for (var r : rows) returned.add(r.itemId());
+                    // Nothing of this batch is committed before every omitted id is resolved.
+                    com.fasterxml.jackson.databind.node.ArrayNode merged =
+                            com.fasterxml.jackson.databind.node.JsonNodeFactory.instance.arrayNode();
+                    merged.addAll((com.fasterxml.jackson.databind.node.ArrayNode) root);
+                    for (Integer id : batch) {
+                        if (returned.contains(id)) continue;
+                        JsonNode one = singleFetcher.get("https://api.guildwars2.com/v2/items/" + id);
+                        deadline.check();
+                        if (one == null) {
+                            absent.add(id);
+                            continue;
+                        }
+                        ItemParser.ItemRow row = parse.apply(one);
+                        if (row == null || row.itemId() != id) {
+                            throw new IllegalStateException("items detail batch contains an unexpected id");
+                        }
+                        rows.add(row);
+                        merged.add(one);
+                    }
+                    root = merged;
+                } else {
+                    rows = FullCatalogSupport.parseExact(root, batch, parse, ItemParser.ItemRow::itemId, "items");
+                }
                 con.setAutoCommit(false);
                 try {
                     deadline.limitTransaction(con);
@@ -155,6 +216,49 @@ public final class ItemSync {
                 }
             }
         }
+        return absent;
+    }
+
+    /**
+     * Safe recipe synchronization: of the requested ids, those with no stored item row after the lenient
+     * batch sync are requested individually. {@code 200} stores the item, {@code 404} confirms the
+     * absence (returned); any other outcome fails.
+     */
+    static Set<Integer> resolveMissingItems(java.util.Collection<Integer> itemIds) throws Exception {
+        Set<Integer> absent = new java.util.LinkedHashSet<>();
+        if (itemIds == null || itemIds.isEmpty()) return absent;
+        try (Connection con = Db.open()) {
+            Set<Integer> missing = new java.util.TreeSet<>(itemIds);
+            try (PreparedStatement ps = con.prepareStatement("SELECT item_id FROM items WHERE item_id = ANY (?)")) {
+                ps.setArray(1, con.createArrayOf("int4", itemIds.toArray(Integer[]::new)));
+                try (ResultSet rs = ps.executeQuery()) {
+                    while (rs.next()) missing.remove(rs.getInt(1));
+                }
+            }
+            for (Integer id : missing) {
+                JsonNode one = singleFetcher.get("https://api.guildwars2.com/v2/items/" + id);
+                if (one == null) {
+                    absent.add(id);
+                    continue;
+                }
+                ItemParser.ItemRow row = ItemParser.parse(FullCatalogSupport.requireItem(one));
+                if (row == null || row.itemId() != id) throw new IllegalStateException("items detail batch contains an unexpected id");
+                con.setAutoCommit(false);
+                try {
+                    Timestamp runTs;
+                    try (PreparedStatement psNow = con.prepareStatement("SELECT now()"); ResultSet rs = psNow.executeQuery()) {
+                        if (!rs.next()) throw new SQLException("SELECT now() returned no row");
+                        runTs = rs.getTimestamp(1);
+                    }
+                    upsertItems(con, List.of(row), runTs);
+                    con.commit();
+                } catch (Exception ex) {
+                    con.rollback();
+                    throw ex;
+                }
+            }
+        }
+        return absent;
     }
 
     /** Shared by normal recipe-item synchronization and its real-database regression checks. */
