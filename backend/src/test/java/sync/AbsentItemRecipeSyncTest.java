@@ -220,4 +220,14 @@ class AbsentItemRecipeSyncTest {
         assertNull(scalar("SELECT 1 FROM recipes WHERE recipe_id = 6526"));
         assertEquals("6526", scalar("SELECT array_to_string(skipped_recipe_ids, ',') FROM recipe_catalog_publication"));
     }
+
+    @Test
+    void singleItemRequest_onlyStatus200ConfirmsAndOnly404ConfirmsAbsence() throws Exception {
+        String url = "https://api.guildwars2.com/v2/items/1";
+        assertEquals(1, ItemSync.singleItemFromStatus(200, url, itemJson(1)).get("id").asInt());
+        assertNull(ItemSync.singleItemFromStatus(404, url, "{}"));
+        for (int status : new int[] {206, 204, 201, 500, 429}) {
+            assertThrows(IllegalStateException.class, () -> ItemSync.singleItemFromStatus(status, url, itemJson(1)));
+        }
+    }
 }

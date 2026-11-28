@@ -33,9 +33,14 @@ public final class ItemSync {
 
     private static JsonNode fetchSingleHttp(String url) throws Exception {
         var res = Gw2ApiClient.getPublicResponse(url);
-        if (res.statusCode() == 404) return null;
-        api.HttpStatus.requireOk(res.statusCode(), "GET " + url, res.body());
-        return Gw2ApiClient.readJson(res.body());
+        return singleItemFromStatus(res.statusCode(), url, res.body());
+    }
+
+    /** Only {@code 200} confirms an item and only {@code 404} confirms absence (null); all else fails. */
+    static JsonNode singleItemFromStatus(int status, String url, String body) throws Exception {
+        if (status == 404) return null;
+        if (status != 200) throw new IllegalStateException("GET " + url + " failed: HTTP " + status);
+        return Gw2ApiClient.readJson(body);
     }
 
     private static final String ITEM_SQL = """
