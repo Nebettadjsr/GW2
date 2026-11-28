@@ -15,16 +15,6 @@ the retired capacity programme. Select any improvement through a bounded approve
 
 Evidence: `application/ScopedAccountRefreshCoordinator.java`, `application/AccountRefreshService.java`, `application/ProfitInputSession.java`, `sync/AccountSync.java` and `repo/AccountSourcePublication.java`. Existing single-writer and repeatable-read tests verify those protections; they do not prove a coherent upstream instant.
 
-## KP-16 File graph cache corruption recovery
-
-**Observed:** `repo.CraftingGraphCache.load()` reuses its in-memory graph until invalidation. Cold disk loads validate schema, row counts and the recipe publication marker, including same-count currency changes. Invalid JSON is not automatically rebuilt. Rebuilds are synchronized and written through a temporary file with atomic replacement where supported. Snapshot-bound Profit reads use `loadForSnapshot(connection)` and bypass this file.
-
-**Risk:** consumers of the shared file can repeatedly fail on corrupt derived data. This is not a claim that every Profit request reparses that file.
-
-**Follow-up:** recover from corrupt files by rebuilding disposable derived data. Preserve source validation, synchronized publication and the existing pinned-snapshot path.
-
-Evidence: `repo/CraftingGraphCache.java`, especially `load`, `loadForSnapshot`, `rebuild` and `invalidate`.
-
 ## KP-30 Broad graph and root work for narrow crafting scopes
 
 **Observed:** snapshot-bound calculation loads the complete recipe graph and broad item/quote inputs. Coordinated evaluation receives the global recipe set even for a narrow visible scope; disallowed roots can be rejected early, so this does not imply every root receives a full recursive simulation. Candidate queries also read broad ingredient data before discipline filtering.

@@ -1,5 +1,6 @@
 package repo;
 
+import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import craft.CraftingGraph;
 import craft.Ingredient;
@@ -16,6 +17,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
+import java.util.logging.Logger;
 
 /**
  * Persistence-backed cache of the crafting graph, mapping cached JSON rows into the independent
@@ -33,6 +35,8 @@ public class CraftingGraphCache {
      * in the working directory. Unset in normal/production use, so behavior is unchanged.
      */
     public static final String TEST_CACHE_FILE_PROPERTY = "gw2tool.test.craftingGraphCacheFile";
+
+    private static final Logger LOG = Logger.getLogger(CraftingGraphCache.class.getName());
 
     private final ObjectMapper mapper = new ObjectMapper();
     private final RecipeRepository recipeRepo;
@@ -64,7 +68,17 @@ public class CraftingGraphCache {
             File file = new File(cacheFilePath());
             if (!file.exists()) return rebuild();
 
-            CraftingGraphDto dto = mapper.readValue(file, CraftingGraphDto.class);
+            CraftingGraphDto dto;
+            try {
+                dto = mapper.readValue(file, CraftingGraphDto.class);
+            } catch (JsonProcessingException corrupt) {
+                return rebuildCorrupt(file, corrupt.getClass().getSimpleName());
+            }
+            if (dto == null) return rebuildCorrupt(file, "JSON null content");
+            if (dto.recipes != null && dto.recipes.stream().anyMatch(r -> r == null || r.ingredients == null
+                    || r.ingredients.contains(null) || (r.currencies != null && r.currencies.contains(null)))) {
+                return rebuildCorrupt(file, "malformed recipe entries");
+            }
             // A snapshot from before currency-aware recipes cannot say whether a recipe has currency costs:
             // absence is not "none". The cache is disposable, so rebuild it from the database.
             if (dto.schemaVersion != CraftingGraphDto.CURRENT_SCHEMA_VERSION || dto.recipes == null
@@ -82,6 +96,13 @@ public class CraftingGraphCache {
             cachedGraph = snapshot;
             return snapshot;
         }
+    }
+
+    /** The cache file is disposable: unreadable content is rebuilt from the database, with one warning. */
+    private CraftingGraph rebuildCorrupt(File file, String problem) throws IOException, SQLException {
+        LOG.warning("Crafting graph cache file " + file.getAbsolutePath()
+                + " is corrupt (" + problem + "); rebuilding it from the database");
+        return rebuild();
     }
 
     /**

@@ -1,6 +1,5 @@
 package repo;
 
-import com.fasterxml.jackson.core.JsonProcessingException;
 import craft.CraftingGraph;
 import craft.Ingredient;
 import craft.Recipe;
@@ -33,7 +32,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
  * with test-owned temporary cache files and deterministic in-memory repositories (no database).
  *
  * <p>Cold snapshots are validated against their source publication; warm snapshots remain
- * invalidation-driven. Corrupt-file recovery remains the known weakness recorded in KP-16.
+ * invalidation-driven. Corrupt cache files are rebuilt from the database.
  */
 class CraftingGraphCacheFailureBoundaryTest {
 
@@ -198,16 +197,68 @@ class CraftingGraphCacheFailureBoundaryTest {
         assertEquals(2, databaseRecipeReads, "initial build plus the rebuild after invalidate");
     }
 
+
     @Test
-    void corruptCacheFileFailsEveryLoadWithoutRebuilding_KP16() throws Exception {
-        Files.writeString(cacheFile, "{ this is not json");
-        CraftingGraphCache cache = cache();
+    void invalidJsonIsRebuilt() throws Exception { assertRecovers("{ this is not json"); }
 
-        assertThrows(JsonProcessingException.class, cache::load);
-        assertThrows(JsonProcessingException.class, cache::load);
+    @Test
+    void truncatedJsonIsRebuilt() throws Exception {
+        cache().rebuild();
+        databaseRecipeReads = 0;
+        String full = Files.readString(cacheFile);
+        assertRecovers(full.substring(0, full.length() / 2));
+    }
 
-        assertEquals(0, databaseRecipeReads, "corrupt derived data is not treated as rebuildable today");
-        assertEquals("{ this is not json", Files.readString(cacheFile));
+    @Test
+    void emptyFileIsRebuilt() throws Exception { assertRecovers(""); }
+
+    @Test
+    void jsonNullFileIsRebuilt() throws Exception { assertRecovers("null"); }
+
+    @Test
+    void structurallyWrongDocumentIsRebuilt() throws Exception {
+        for (String content : List.of("[1,2]", "{\"recipes\":[null]}",
+                "{\"schemaVersion\":" + CraftingGraphDto.CURRENT_SCHEMA_VERSION + ",\"recipes\":[{\"recipeId\":1}]}",
+                "{\"schemaVersion\":" + CraftingGraphDto.CURRENT_SCHEMA_VERSION + ",\"recipes\":[{\"ingredients\":[null]}]}")) {
+            assertRecovers(content);
+            databaseRecipeReads = 0;
+        }
+    }
+
+    private void assertRecovers(String content) throws Exception {
+        Files.writeString(cacheFile, content);
+        List<java.util.logging.LogRecord> records = new ArrayList<>();
+        java.util.logging.Handler handler = new java.util.logging.Handler() {
+            @Override public void publish(java.util.logging.LogRecord r) { records.add(r); }
+            @Override public void flush() { }
+            @Override public void close() { }
+        };
+        java.util.logging.Logger log = java.util.logging.Logger.getLogger(CraftingGraphCache.class.getName());
+        log.addHandler(handler);
+        try {
+            CraftingGraphCache cache = cache();
+            CraftingGraph graph = cache.load();
+            assertSoupGraph(graph);
+            assertEquals(1, databaseRecipeReads);
+            assertSame(graph, cache.load(), "second load is served from the cache");
+            assertEquals(1, databaseRecipeReads, "no second rebuild");
+            assertSoupGraph(cache().load());   // fresh instance reads the repaired file
+            assertEquals(1, databaseRecipeReads, "the file on disk is valid again");
+        } finally {
+            log.removeHandler(handler);
+        }
+        assertEquals(1, records.size());
+        assertEquals(java.util.logging.Level.WARNING, records.get(0).getLevel());
+        assertTrue(records.get(0).getMessage().contains(cacheFile.toString()), records.get(0).getMessage());
+        assertFalse(records.get(0).getMessage().contains("this is not json"), "no file content in the log");
+    }
+
+    @Test
+    void ioErrorThatIsNotCorruptContentStillPropagates() throws Exception {
+        Files.createDirectory(cacheFile);   // exists but cannot be read as a file
+
+        assertThrows(IOException.class, () -> cache().load());
+        assertEquals(0, databaseRecipeReads);
     }
 
     @Test
