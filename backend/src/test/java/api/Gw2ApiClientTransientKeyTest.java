@@ -40,7 +40,9 @@ class Gw2ApiClientTransientKeyTest {
             exchange.close();
         });
         server.createContext("/stall", exchange -> {
-            exchange.sendResponseHeaders(200, 1_000_000); // headers, then no body
+            exchange.sendResponseHeaders(200, 1_000_000);
+            exchange.getResponseBody().write('['); // one body byte, then stall mid-body
+            exchange.getResponseBody().flush();
             try { stall.await(); } catch (InterruptedException ignored) { }
             exchange.close();
         });

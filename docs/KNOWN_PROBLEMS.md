@@ -37,8 +37,7 @@ Evidence: `sync/RecipeSync.java` (`syncAllRecipesGlobalSafe`, `syncAllRecipesFul
 
 ## Further performance opportunities
 
-- **Bound ordinary upstream waits and release database leases.** Authenticated
-  `Gw2ApiClient.getAuth` lacks a per-request timeout; ordinary TP refresh uses
+- **Bound ordinary upstream waits and release database leases.** Ordinary TP refresh uses
   `TaskDeadline.NONE`. `TpSync.syncTpPrices` keeps its connection across HTTP batches,
   and Profit holds its pinned connection during calculation. Bound waits and narrow
   lease ownership while preserving cancellation, publication and snapshot correctness.

@@ -47,6 +47,8 @@ class StalledAuthenticatedRefreshTest {
         server.createContext("/", ex -> {
             if (stallEnabled) {
                 ex.sendResponseHeaders(200, 1_000_000);
+                ex.getResponseBody().write('['); // one body byte, then stall mid-body
+                ex.getResponseBody().flush();
                 try { stall.await(); } catch (InterruptedException ignored) { }
             } else {
                 byte[] b = "[]".getBytes();
