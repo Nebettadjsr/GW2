@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import { describeOperationStatus } from './statusPresentation'
+import { formatInstant } from './formatInstant'
 import type { DatasetSummary } from '@/api/systemApi'
 import type { SyncOperationView } from './useSyncOperations'
 
@@ -18,12 +19,6 @@ const props = defineProps<{
 const emit = defineEmits<{ trigger: []; retryStatus: [] }>()
 
 const key = computed(() => props.operation.key)
-
-function formatInstant(value: string | null): string {
-  if (value === null) return '—'
-  const date = new Date(value)
-  return Number.isNaN(date.getTime()) ? value : new Intl.DateTimeFormat(undefined, { dateStyle: 'medium', timeStyle: 'medium' }).format(date)
-}
 
 /** Honest coverage: no count implies completeness, and absent data is never shown as zero or fresh. */
 const coverage = computed(() => {
@@ -112,9 +107,9 @@ const isBusyRefusal = computed(() => props.operation.submissionCode === 'SYNC_AL
         <dt>Task</dt><dd :data-test="`sync-task-${key}`">{{ operation.taskId }}</dd>
         <template v-if="operation.status">
           <dt>State</dt><dd :data-test="`sync-reported-state-${key}`">{{ operation.status.state }}</dd>
-          <dt>Submitted</dt><dd>{{ operation.status.submittedAt }}</dd>
-          <template v-if="operation.status.startedAt"><dt>Started</dt><dd>{{ operation.status.startedAt }}</dd></template>
-          <template v-if="operation.status.finishedAt"><dt>Finished</dt><dd>{{ operation.status.finishedAt }}</dd></template>
+          <dt>Submitted</dt><dd><time :datetime="operation.status.submittedAt" :title="operation.status.submittedAt">{{ formatInstant(operation.status.submittedAt) }}</time></dd>
+          <template v-if="operation.status.startedAt"><dt>Started</dt><dd><time :datetime="operation.status.startedAt" :title="operation.status.startedAt">{{ formatInstant(operation.status.startedAt) }}</time></dd></template>
+          <template v-if="operation.status.finishedAt"><dt>Finished</dt><dd><time :datetime="operation.status.finishedAt" :title="operation.status.finishedAt">{{ formatInstant(operation.status.finishedAt) }}</time></dd></template>
         </template>
       </dl>
     </details>

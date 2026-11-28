@@ -68,7 +68,6 @@ Evidence: `sync/RecipeSync.java` (`syncAllRecipesGlobalSafe`, `syncAllRecipesFul
 
 ## Other open follow-ups
 
-- **Timestamps in the task details of System Status are shown in the technical format.** They read like `2026-11-28T07:12:03Z`. Show them in a form that is friendly to the user (local date and time, with the technical value still available, for example as the tooltip). Cosmetic; found by the owner on the production site.
 - **Authenticated account endpoint payloads are not live-verified.** The API compatibility check samples a small fixed set of public endpoints only; an upstream change to an account endpoint would show up at refresh time, not in the check.
 - **Legacy branding images are packaged without a runtime caller.**
   `backend/src/main/resources/images` includes originals (for example the two

@@ -8,6 +8,7 @@ import type { SyncTaskAccepted, SyncTaskStatus } from '@/api/types'
 import { provideSyncOperations } from '../provideSyncOperations'
 import SyncScreen from '../SyncScreen.vue'
 import { MAX_STATUS_POLLS, STATUS_POLL_INTERVAL_MS } from '../useSyncOperations'
+import { formatInstant } from '../formatInstant'
 import { FakeSyncApi, SYNC_FAILURE, acceptance, deferred, statusOf } from './syncFixtures'
 
 /**
@@ -186,6 +187,39 @@ describe('SyncScreen', () => {
       acceptance('FULL_ITEM_CATALOG').statusUrl
     ])
     expect(textOf(wrapper, 'sync-diagnostics-FULL_ITEM_CATALOG')).toContain(acceptance('FULL_ITEM_CATALOG').taskId)
+  })
+
+  it('showsAccountRefreshTaskTimestampsAsLocalTimeKeepingTheTransportValue', async () => {
+    const api = new FakeSyncApi()
+    api.statusHandler = (statusUrl) => Promise.resolve(statusOf(statusUrl, 'SUCCEEDED'))
+    const wrapper = mountControls(api)
+    await settle()
+    await click(wrapper, 'sync-trigger-ACCOUNT_SYNC')
+    await advanceToNextPoll()
+
+    const cases: Array<[string, string]> = [
+      ['sync-submitted-ACCOUNT_SYNC', '2026-09-25T10:00:00Z'],
+      ['sync-started-ACCOUNT_SYNC', '2026-09-25T10:00:01Z'],
+      ['sync-finished-ACCOUNT_SYNC', '2026-09-25T10:00:09Z']
+    ]
+    for (const [testId, raw] of cases) {
+      const time = wrapper.find(`[data-test="${testId}"] time`)
+      expect(time.text()).toBe(formatInstant(raw))
+      expect(time.attributes('datetime')).toBe(raw)
+      expect(time.attributes('title')).toBe(raw)
+    }
+  })
+
+  it('showsAnUnparsableAccountRefreshTimestampUnchanged', async () => {
+    const api = new FakeSyncApi()
+    api.statusHandler = (statusUrl) =>
+      Promise.resolve({ ...statusOf(statusUrl, 'PENDING'), submittedAt: 'garbled' })
+    const wrapper = mountControls(api)
+    await settle()
+    await click(wrapper, 'sync-trigger-ACCOUNT_SYNC')
+    await advanceToNextPoll()
+    expect(textOf(wrapper, 'sync-submitted-ACCOUNT_SYNC')).toBe('garbled')
+    expect(exists(wrapper, 'sync-started-ACCOUNT_SYNC')).toBe(false)
   })
 
   it('rendersEveryLifecycleStateTheBackendReportsInUserOrientedWords', async () => {
