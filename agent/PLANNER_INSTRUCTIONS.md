@@ -54,8 +54,9 @@ and also fully qualified names and Javadoc references (`grep -rn "sync\."`), bec
 criterion into an unresolved gap.
 
 When a story changes a file that a helper test under `.github/scripts/` also checks (for example the Compose
-files and `test_container_config.py`), say so in the handoff note to the supervisor: the programmer cannot edit
-those tests, so the supervisor updates them on the story branch and CI stays green.
+files and `test_container_config.py`), say so in the handoff note to the supervisor. The programmer cannot edit
+those tests; the supervisor prepares the test change as its own pull request before releasing the story, written
+so that it passes for both the old and the new state of the application file.
 
 Acceptance criteria describe application behavior only. Never write a criterion that requires reading or
 changing a harness path (`.github/`, `agent/`, `tasks/`, `AGENTS.md`, `CLAUDE.md`, the rule documents, the
