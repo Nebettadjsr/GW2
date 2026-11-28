@@ -51,8 +51,14 @@ public final class ItemSync {
         """;
 
     public static void syncItemsByIds(Set<Integer> itemIds) throws Exception {
+        syncItemsLenient(itemIds);
+    }
 
-        if (itemIds == null || itemIds.isEmpty()) return;
+    /** Lenient batch sync; returns the requested ids that the current batch answers omitted. */
+    static Set<Integer> syncItemsLenient(Set<Integer> itemIds) throws Exception {
+
+        Set<Integer> omitted = new java.util.TreeSet<>();
+        if (itemIds == null || itemIds.isEmpty()) return omitted;
 
         List<Integer> idsList = new ArrayList<>(itemIds);
 
@@ -70,11 +76,16 @@ public final class ItemSync {
                 JsonNode root = fetcher.get(url);
 
                 List<ItemParser.ItemRow> rows = new ArrayList<>(root.size());
+                Set<Integer> answered = new java.util.HashSet<>();
 
                 for (JsonNode it : root) {
                     var row = ItemParser.parse(it);
-                    if (row != null) rows.add(row);
+                    if (row != null) {
+                        rows.add(row);
+                        answered.add(row.itemId());
+                    }
                 }
+                for (Integer id : batch) if (!answered.contains(id)) omitted.add(id);
 
                 con.setAutoCommit(false);
 
@@ -105,6 +116,7 @@ public final class ItemSync {
                                            + idsList.size());
             }
         }
+        return omitted;
     }
 
     /**
@@ -220,21 +232,15 @@ public final class ItemSync {
     }
 
     /**
-     * Safe recipe synchronization: of the requested ids, those with no stored item row after the lenient
-     * batch sync are requested individually. {@code 200} stores the item, {@code 404} confirms the
+     * Safe recipe synchronization: the ids the current lenient batch answers omitted (whether or not a stale
+     * row is cached) are requested individually. {@code 200} stores the item, {@code 404} confirms the
      * absence (returned); any other outcome fails.
      */
-    static Set<Integer> resolveMissingItems(java.util.Collection<Integer> itemIds) throws Exception {
+    static Set<Integer> resolveMissingItems(java.util.Collection<Integer> omitted) throws Exception {
         Set<Integer> absent = new java.util.LinkedHashSet<>();
-        if (itemIds == null || itemIds.isEmpty()) return absent;
+        if (omitted == null || omitted.isEmpty()) return absent;
         try (Connection con = Db.open()) {
-            Set<Integer> missing = new java.util.TreeSet<>(itemIds);
-            try (PreparedStatement ps = con.prepareStatement("SELECT item_id FROM items WHERE item_id = ANY (?)")) {
-                ps.setArray(1, con.createArrayOf("int4", itemIds.toArray(Integer[]::new)));
-                try (ResultSet rs = ps.executeQuery()) {
-                    while (rs.next()) missing.remove(rs.getInt(1));
-                }
-            }
+            Set<Integer> missing = new java.util.TreeSet<>(omitted);
             for (Integer id : missing) {
                 JsonNode one = singleFetcher.get("https://api.guildwars2.com/v2/items/" + id);
                 if (one == null) {

@@ -193,10 +193,10 @@ public final class RecipeSync {
 
         System.out.println("Global items needed: " + neededItemIds.size());
 
-        ItemSync.syncItemsByIds(neededItemIds);
+        Set<Integer> omittedItems = ItemSync.syncItemsLenient(neededItemIds);
         // An item the batch omitted is requested alone: a 404 confirms the absence, and a recipe that
         // refers to it is skipped (never published, nor failing the run).
-        Set<Integer> absentItems = ItemSync.resolveMissingItems(neededItemIds);
+        Set<Integer> absentItems = ItemSync.resolveMissingItems(omittedItems);
         fetchedBatches = skipRecipesWithAbsentItems(itemsByRecipe, absentItems, fetchedBatches, remoteIds, skippedIds);
 
         syncRecipeIngredients(fetchedBatches, TaskDeadline.NONE);

@@ -205,4 +205,19 @@ class AbsentItemRecipeSyncTest {
         assertEquals("6526,6527", scalar("SELECT array_to_string(skipped_recipe_ids, ',') FROM recipe_catalog_publication"));
         assertFalse(RecipeSync.syncAllRecipesGlobalSafe(), "unchanged catalog is skipped on the next run");
     }
+
+    @Test
+    void safe_omittedItemWithStaleCachedRowIsStillConfirmedAndItsRecipeSkipped() throws Exception {
+        recipeUpstream();
+        exec("INSERT INTO items (item_id, name) VALUES (" + ABSENT_OUTPUT + ", 'stale')");
+        itemBatchOmitting(Set.of(ABSENT_OUTPUT));
+        List<String> asked = new ArrayList<>();
+        singles(Set.of(ABSENT_OUTPUT), asked);
+
+        assertTrue(RecipeSync.syncAllRecipesGlobalSafe());
+
+        assertEquals(List.of("https://api.guildwars2.com/v2/items/" + ABSENT_OUTPUT), asked);
+        assertNull(scalar("SELECT 1 FROM recipes WHERE recipe_id = 6526"));
+        assertEquals("6526", scalar("SELECT array_to_string(skipped_recipe_ids, ',') FROM recipe_catalog_publication"));
+    }
 }
