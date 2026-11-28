@@ -38,6 +38,14 @@ public final class FullCatalogSupport {
      */
     static <T> List<T> parseExact(JsonNode root, List<Integer> requested, Function<JsonNode, T> parse,
                                   ToIntFunction<T> idOf, String what) {
+        List<T> out = parseSubset(root, requested, parse, idOf, what);
+        if (out.size() != new HashSet<>(requested).size()) throw new IllegalStateException(what + " detail batch is missing requested ids");
+        return out;
+    }
+
+    /** As {@link #parseExact} but a requested id may be omitted; everything else is still rejected. */
+    static <T> List<T> parseSubset(JsonNode root, List<Integer> requested, Function<JsonNode, T> parse,
+                                   ToIntFunction<T> idOf, String what) {
         if (root == null || !root.isArray()) throw new IllegalStateException(what + " detail batch is not an array");
         Set<Integer> wanted = new HashSet<>(requested);
         Set<Integer> seen = new HashSet<>();
@@ -50,7 +58,6 @@ public final class FullCatalogSupport {
             if (!seen.add(id)) throw new IllegalStateException(what + " detail batch contains a duplicate id");
             out.add(row);
         }
-        if (seen.size() != wanted.size()) throw new IllegalStateException(what + " detail batch is missing requested ids");
         return out;
     }
 
