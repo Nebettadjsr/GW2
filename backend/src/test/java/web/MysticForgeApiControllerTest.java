@@ -658,4 +658,36 @@ class MysticForgeApiControllerTest {
         assertEquals(15L, safe.valueCopper());
         assertTrue(dto.ownedItems().stream().allMatch(o -> o.valueCopper() == null || o.valueCopper() <= 9_007_199_254_740_991L));
     }
+
+    /** The item-menu sets: Forge output only, Forge ingredient only, crafting only, in none; public data, cacheable. */
+    @Test
+    void menuItemSetsSeparateForgeAndCraftingMembership() throws Exception {
+        Recipe bow = new Recipe(-1, 500, 1, 0, "", List.of(new Ingredient(700, 1), new Ingredient(800, 2)),
+                List.of(), RecipeSource.MYSTIC_FORGE);
+        Recipe promo = Recipe.forgeWithExpectedYield(-2, 600, craft.ExpectedYield.of("18.92", 10, 40),
+                List.of(new Ingredient(810, 1)));
+        List<Recipe> ordinary = List.of(
+                new Recipe(10, 700, 1, 0, "", List.of(new Ingredient(900, 1)), List.of(), RecipeSource.ORDINARY),
+                new Recipe(11, 900, 1, 0, "", List.of(new Ingredient(950, 1)), List.of(), RecipeSource.ORDINARY),
+                new Recipe(12, 950, 1, 0, "", List.of(new Ingredient(960, 1)), List.of(), RecipeSource.ORDINARY),
+                new Recipe(-3, 970, 1, 0, "", List.of(new Ingredient(971, 1)), List.of(), RecipeSource.MYSTIC_FORGE));
+        var controller = new MysticForgeApiController(null, null, () -> new MysticForgeCatalog(List.of(bow, promo), 0, "test"),
+                new ItemRepository(), new TpPriceRepository(), () -> ordinary);
+
+        var response = controller.menuItems();
+        var sets = response.getBody();
+
+        assertTrue(sets.forgeItemIds().containsAll(List.of(500, 600)), "Forge output only");
+        assertTrue(sets.forgeItemIds().contains(800) && sets.forgeItemIds().contains(810), "Forge ingredient only");
+        assertTrue(sets.forgeItemIds().containsAll(List.of(700, 900, 950)), "Full material list items");
+        assertFalse(sets.forgeItemIds().contains(960), "below the list depth and in no Forge recipe");
+        assertFalse(sets.forgeItemIds().contains(999));
+        assertTrue(sets.craftingItemIds().containsAll(List.of(700, 900, 950, 960)), "crafting output and ingredient");
+        assertFalse(sets.craftingItemIds().contains(800), "Forge-only ingredient is not a crafting item");
+        assertFalse(sets.craftingItemIds().contains(500));
+        assertFalse(sets.craftingItemIds().contains(970), "Forge-source graph rows are not crafting recipes");
+        assertFalse(sets.craftingItemIds().contains(999));
+        assertTrue(response.getHeaders().getCacheControl().contains("public"));
+        assertSame(sets, controller.menuItems().getBody(), "memoised while catalogue and graph are unchanged");
+    }
 }

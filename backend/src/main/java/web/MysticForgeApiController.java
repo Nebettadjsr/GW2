@@ -177,6 +177,55 @@ public class MysticForgeApiController {
                 completing);
     }
 
+    /** Memo of the last item-id sets: valid while the catalogue fingerprint and the (rebuilt-on-invalidate) recipe list are the same. */
+    private record MenuMemo(String fingerprint, List<Recipe> graphRecipes, MenuItemSets sets) { }
+    private volatile MenuMemo menuMemo;
+
+    /**
+     * Public, account-free item-id sets for the item menu: items in a Mystic Forge recipe (output, any ingredient of
+     * the recipe, or an item of its Full material list) and items in an ordinary crafting recipe (output or direct
+     * ingredient, exactly what the Crafting Profit search matches). Cached with the catalogue and the crafting graph.
+     */
+    @GetMapping(path = "/menu-items", produces = MediaType.APPLICATION_JSON_VALUE)
+    public ResponseEntity<MenuItemSets> menuItems() throws Exception {
+        MysticForgeCatalog c = catalog.get();
+        List<Recipe> graph = ordinaryRecipes.get();
+        MenuMemo memo = menuMemo;
+        MenuItemSets sets;
+        if (memo != null && memo.fingerprint().equals(c.fingerprint()) && memo.graphRecipes() == graph) {
+            sets = memo.sets();
+        } else {
+            sets = computeMenuItems(c, graph);
+            menuMemo = new MenuMemo(c.fingerprint(), graph, sets);
+        }
+        return ResponseEntity.ok().cacheControl(org.springframework.http.CacheControl.maxAge(java.time.Duration.ofMinutes(5)).cachePublic())
+                .body(sets);
+    }
+
+    private MenuItemSets computeMenuItems(MysticForgeCatalog c, List<Recipe> graph) throws Exception {
+        Set<Integer> forge = new java.util.TreeSet<>();
+        for (Recipe r : c.recipes()) {
+            forge.add(r.outputItemId);
+            for (var i : r.ingredients) forge.add(i.itemId);
+        }
+        for (var ref : ForgeReferenceRecipes.all()) {
+            forge.add(ref.outputItemId());
+            for (var i : ref.ingredients()) forge.add(i.itemId);
+        }
+        Map<Integer, Set<Integer>> listItems = new java.util.HashMap<>();
+        collectMaterialListIds(c.recipes(), listItems, new java.util.HashMap<>());
+        listItems.values().forEach(forge::addAll);
+        Set<Integer> crafting = new java.util.TreeSet<>();
+        for (Recipe r : graph) {
+            if (r.source != craft.RecipeSource.ORDINARY) continue;
+            crafting.add(r.outputItemId);
+            for (var i : r.ingredients) crafting.add(i.itemId);
+        }
+        forge.removeIf(id -> id <= 0);
+        crafting.removeIf(id -> id <= 0);
+        return new MenuItemSets(List.copyOf(forge), List.copyOf(crafting));
+    }
+
     private boolean completeCatalogueDetails(Map<Integer, ItemRepository.ItemInfo> info, Set<Integer> pathItemIds) {
         if (tasks == null) return false;
         Set<Integer> missing = new HashSet<>();

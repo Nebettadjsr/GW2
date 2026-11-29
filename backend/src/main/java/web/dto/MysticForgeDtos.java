@@ -14,6 +14,8 @@ public final class MysticForgeDtos {
                             String rarity, String weightClass, String pathLabel, Integer materialTier,
                             List<String> ingredientNames, List<Integer> ingredientIds) { }
 
+    /** Item-menu membership: item ids that occur in a Mystic Forge recipe / in an ordinary crafting recipe. */
+    public record MenuItemSets(List<Integer> forgeItemIds, List<Integer> craftingItemIds) { }
     public record Catalogue(String status, String source, String license, int recipeCount, int referenceCount,
                             List<RecipeRow> recipes, boolean completing) { }
 

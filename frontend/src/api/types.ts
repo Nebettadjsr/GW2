@@ -930,6 +930,9 @@ export interface ForgeRecipeRow {
   ingredientIds?: number[]
 }
 
+/** Public item-menu membership: item ids in a Mystic Forge recipe / in an ordinary crafting recipe. */
+export interface MenuItemSets { forgeItemIds: number[]; craftingItemIds: number[] }
+
 export interface ForgeCatalogue {
   status: string
   source: string
