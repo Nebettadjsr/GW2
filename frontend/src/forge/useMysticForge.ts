@@ -36,12 +36,12 @@ export const SOURCE_MAX_ADMISSIONS = 3
 const SOURCE_ADMISSION_DELAY_MS = 2_000
 const SOURCE_ADMISSION_DELAY_MAX_MS = 10_000
 
-/** Text searched per row: name, ids and the real item type/subtype ("bow" matches LongBow and ShortBow). */
+/** Text searched per row: name, ids, ingredient names and the real item type/subtype ("bow" matches LongBow and ShortBow). */
 export function searchText(row: ForgeRecipeRow): string {
   return [row.name, row.outputItemId, row.recipeId, row.itemType, row.itemSubtype,
     row.itemSubtype ? forgeSubtypeLabel(row.itemSubtype) : null, row.category, row.rarity, row.weightClass,
     row.materialTier ? `T${row.materialTier}` : null,
-    row.category === 'OTHER' ? otherTypeLabel(otherType(row)) : null]
+    row.category === 'OTHER' ? otherTypeLabel(otherType(row)) : null, ...(row.ingredientNames ?? [])]
     .filter((part) => part !== null && part !== undefined).join(' ').toLowerCase()
 }
 

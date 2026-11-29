@@ -54,35 +54,49 @@ public class MysticForgeApiController {
     private final TpPriceRepository tp;
     private final application.TradingPostRefreshCoordinator priceRefresh;
     private final application.BackgroundTasks tasks;
+    /** Public ordinary recipes (the shared crafting graph) that the Full material list expands into; never account data. */
+    private final ThrowingSupplier<List<Recipe>> ordinaryRecipes;
+
+    @FunctionalInterface
+    interface ThrowingSupplier<T> { T get() throws Exception; }
 
     @Autowired
     public MysticForgeApiController(CachedCraftingProfitService profitService, web.access.AccountAccessHttp accessHttp,
                                     application.TradingPostRefreshCoordinator priceRefresh,
-                                    application.BackgroundTasks tasks) {
+                                    application.BackgroundTasks tasks, repo.CraftingGraphCache graphCache) {
         this(profitService, accessHttp, MysticForgeCatalogLoader::bundled, new ItemRepository(), new TpPriceRepository(),
-                priceRefresh, tasks);
+                priceRefresh, tasks, () -> graphCache.load().getRecipes());
     }
 
     public MysticForgeApiController(CachedCraftingProfitService profitService, web.access.AccountAccessHttp accessHttp,
                                     application.TradingPostRefreshCoordinator priceRefresh) {
-        this(profitService, accessHttp, priceRefresh, null);
+        this(profitService, accessHttp, MysticForgeCatalogLoader::bundled, new ItemRepository(), new TpPriceRepository(),
+                priceRefresh, null, List::of);
     }
 
     MysticForgeApiController(CachedCraftingProfitService profitService, web.access.AccountAccessHttp accessHttp,
                              Supplier<MysticForgeCatalog> catalog, ItemRepository items, TpPriceRepository tp) {
-        this(profitService, accessHttp, catalog, items, tp, null);
+        this(profitService, accessHttp, catalog, items, tp, (application.TradingPostRefreshCoordinator) null);
     }
 
     MysticForgeApiController(CachedCraftingProfitService profitService, web.access.AccountAccessHttp accessHttp,
                              Supplier<MysticForgeCatalog> catalog, ItemRepository items, TpPriceRepository tp,
                              application.TradingPostRefreshCoordinator priceRefresh) {
-        this(profitService, accessHttp, catalog, items, tp, priceRefresh, null);
+        this(profitService, accessHttp, catalog, items, tp, priceRefresh, null, List::of);
+    }
+
+    MysticForgeApiController(CachedCraftingProfitService profitService, web.access.AccountAccessHttp accessHttp,
+                             Supplier<MysticForgeCatalog> catalog, ItemRepository items, TpPriceRepository tp,
+                             ThrowingSupplier<List<Recipe>> ordinaryRecipes) {
+        this(profitService, accessHttp, catalog, items, tp, null, null, ordinaryRecipes);
     }
 
     private MysticForgeApiController(CachedCraftingProfitService profitService, web.access.AccountAccessHttp accessHttp,
                                     Supplier<MysticForgeCatalog> catalog, ItemRepository items, TpPriceRepository tp,
                                     application.TradingPostRefreshCoordinator priceRefresh,
-                                    application.BackgroundTasks tasks) {
+                                    application.BackgroundTasks tasks,
+                                    ThrowingSupplier<List<Recipe>> ordinaryRecipes) {
+        this.ordinaryRecipes = ordinaryRecipes;
         this.tasks = tasks;
         this.priceRefresh = priceRefresh;
         this.profitService = profitService;
@@ -101,8 +115,12 @@ public class MysticForgeApiController {
         var paths = ForgeRecipePaths.differences(c.recipes());
         Set<Integer> pathItemIds = new HashSet<>();
         paths.values().forEach(ingredients -> ingredients.forEach(ingredient -> pathItemIds.add(ingredient.itemId)));
+        Map<Integer, Set<Integer>> listItems = new java.util.HashMap<>();
+        Map<Integer, Set<Integer>> listCurrencies = new java.util.HashMap<>();
+        collectMaterialListIds(c.recipes(), listItems, listCurrencies);
         Set<Integer> metadataIds = new HashSet<>(ids);
         metadataIds.addAll(pathItemIds);
+        listItems.values().forEach(metadataIds::addAll);
         Map<Integer, ItemRepository.ItemInfo> info = items.loadItems(metadataIds);
         Map<Integer, PriceQuote> quotes = tp.loadCurrentTradeableQuotes(ids);
         List<RecipeRow> rows = new ArrayList<>();
@@ -112,12 +130,13 @@ public class MysticForgeApiController {
             rows.add(row(r.recipeId, r.outputItemId, y != null ? "EXPECTED" : "FIXED", r.outputCount,
                     y == null ? null : y.mean().toPlainString(), y == null ? null : y.max(), r.ingredients.size(),
                     p == null ? null : p.page(), p == null ? null : p.revision(), info, quotes,
-                    ForgeRecipePaths.label(paths.get(r.recipeId), info, r.outputItemId)));
+                    ForgeRecipePaths.label(paths.get(r.recipeId), info, r.outputItemId),
+                    ingredientNames(listItems.get(r.recipeId), listCurrencies.get(r.recipeId), info)));
         }
         for (var ref : ForgeReferenceRecipes.all()) {
             rows.add(row(ref.recipeId(), ref.outputItemId(), "REFERENCE_RANDOM", 0, null, null, ref.ingredients().size(),
                     ForgeReferenceRecipes.SOURCE_PAGE, ref.revision(), info, quotes,
-                    ref.possibleOutputs() == 1 ? "Single-Clover recipe" : "Ten-Clover recipe"));
+                    ref.possibleOutputs() == 1 ? "Single-Clover recipe" : "Ten-Clover recipe", List.of()));
         }
         // Cold catalogue: output items whose cached metadata is incomplete (no name/type, so no Weapon subtype to
         // search) are completed in the background on the shared single-flight run (public ids only, no account, no
@@ -179,7 +198,7 @@ public class MysticForgeApiController {
 
     private static RecipeRow row(int recipeId, int out, String outcome, int count, String mean, Integer max, int kinds,
                                  String page, Long revision, Map<Integer, ItemRepository.ItemInfo> info,
-                                 Map<Integer, PriceQuote> quotes, String pathLabel) {
+                                 Map<Integer, PriceQuote> quotes, String pathLabel, List<String> ingredientNames) {
         ItemRepository.ItemInfo it = info.get(out);
         PriceQuote q = quotes.get(out);
         String type = it == null ? null : it.type;
@@ -195,7 +214,52 @@ public class MysticForgeApiController {
                 q == null || q.sellUnit == null || q.sellUnit <= 0 ? null : q.sellUnit,
                 page, revision, wiki(it == null ? null : it.name), kinds,
                 it == null ? null : it.rarity, it == null ? null : it.weightClass, pathLabel,
-                "MATERIALS".equals(category) ? craft.MaterialTier.of(out) : null);
+                "MATERIALS".equals(category) ? craft.MaterialTier.of(out) : null, ingredientNames);
+    }
+
+    /**
+     * Item ids and currency ids the project's "Full material list" names for each fixed-output recipe, from the same
+     * planner tree with progress switched off: structure only, so no prices, owned stock, wallet or account data.
+     * The table shows every node below the target, plus the currencies of the second level; a target with no
+     * ingredients shows itself. Expected-yield recipes have no list (batch targets), so they carry no names.
+     */
+    private void collectMaterialListIds(List<Recipe> recipes, Map<Integer, Set<Integer>> itemIds,
+                                        Map<Integer, Set<Integer>> currencyIds) throws Exception {
+        List<Recipe> producers = new ArrayList<>(ordinaryRecipes.get());
+        producers.addAll(recipes);
+        producers.addAll(craft.VendorAcquisitions.forgeProjectRecipes());
+        ForgeProjectPlanner planner = new ForgeProjectPlanner(producers);
+        for (Recipe r : recipes) {
+            if (r.hasExpectedYield()) continue;
+            ForgeProjectPlanner.RecipePart tree = planner.recipeTree(r, 1,
+                    new ForgeProjectPlanner.Inventory(Map.of(), Map.of(), Map.of()), null, false);
+            Set<Integer> items = new java.util.LinkedHashSet<>();
+            Set<Integer> currencies = new java.util.LinkedHashSet<>();
+            if (tree.children().isEmpty()) items.add(tree.itemId());
+            for (var group : tree.children()) {
+                collectItems(group, items);
+                for (var primary : group.children()) primary.currencies().forEach(cur -> currencies.add(cur.currencyId()));
+            }
+            itemIds.put(r.recipeId, items);
+            currencyIds.put(r.recipeId, currencies);
+        }
+    }
+
+    private static void collectItems(ForgeProjectPlanner.RecipePart part, Set<Integer> out) {
+        out.add(part.itemId());
+        part.children().forEach(child -> collectItems(child, out));
+    }
+
+    private static List<String> ingredientNames(Set<Integer> itemIds, Set<Integer> currencyIds,
+                                                Map<Integer, ItemRepository.ItemInfo> info) {
+        if (itemIds == null) return List.of();
+        Set<String> names = new java.util.LinkedHashSet<>();
+        for (int id : itemIds) {
+            ItemRepository.ItemInfo it = info.get(id);
+            if (it != null && it.name != null && !it.name.isBlank()) names.add(it.name);
+        }
+        for (int id : currencyIds) names.add(craft.KnownCurrencies.name(id));
+        return List.copyOf(names);
     }
 
     static String currencyWiki(int id, String name) {

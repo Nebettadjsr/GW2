@@ -924,6 +924,8 @@ export interface ForgeRecipeRow {
   sourceRevision: number | null
   wikiUrl: string | null
   ingredientKinds: number
+  /** Names the project's Full material list shows (public recipe data only); absent on older responses. */
+  ingredientNames?: string[]
 }
 
 export interface ForgeCatalogue {
