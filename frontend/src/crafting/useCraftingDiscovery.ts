@@ -164,9 +164,14 @@ export function useCraftingDiscovery(
     } catch (cause) {
       if (requestId !== newestRequestId) return requestId
       requestError.value = describeFailure(cause)
-      // Cleared rather than kept: an earlier selection's rows are not this selection's answer.
-      rows.value = []
-      hasResult.value = false
+      if (mode === 'refresh') {
+        // The same selection's last successful rows stay; the shared failed state reports it.
+        refreshFailed.value = true
+      } else {
+        // Cleared rather than kept: an earlier selection's rows are not this selection's answer.
+        rows.value = []
+        hasResult.value = false
+      }
     } finally {
       if (requestId === newestRequestId) {
         isLoading.value = false
@@ -239,14 +244,12 @@ export function useCraftingDiscovery(
           return
         }
         if (status.state === 'SUCCEEDED') {
-          let scope = initialScope
-          if (scope === null) {
-            // The refresh may have made a character discipline available: reload the selector first.
-            await loadSelectorOptions()
-            if (requestId !== newestRequestId) return
-            scope = selectedScope.value
-            if (scope === null) return
-          }
+          // The refresh may have changed ratings, disciplines or characters: reload the options and
+          // keep the selected id when it is still offered (else the first one, DOMAIN_SPEC 2.2.1).
+          await loadSelectorOptions()
+          if (requestId !== newestRequestId) return
+          const scope = selectedScope.value ?? initialScope
+          if (scope === null) return
           const recalculated = await api.calculateDiscovery(currentRequest(scope))
           if (requestId !== newestRequestId) return
           apply(recalculated)

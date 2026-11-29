@@ -329,19 +329,45 @@ describe('refreshNow (the Refresh button)', () => {
     expect(state.isRefreshing.value).toBe(false)
   })
 
-  it('reloads the scope options first only when they failed to load before', async () => {
-    const state = open()
+  it('reloads the scope options after a successful account refresh, not before it, when they loaded fine', async () => {
+    const order: string[] = []
+    const state = open({ ...ports, startAccountRefresh: async () => { order.push('refresh'); return accepted(true) } })
     await state.open()
-    const loads = vi.spyOn(api, 'loadSelectorOptions')
+    api.selectorHandler = async () => { order.push('options'); return selectorOptions }
     await state.refreshNow()
-    expect(loads).not.toHaveBeenCalled()
+    expect(order).toEqual(['refresh', 'options'])
     api.selectorHandler = () => Promise.reject(new ApiRequestError('down', 'BACKEND_UNREACHABLE', null))
     await state.reload()
     expect(state.selectorError.value).not.toBeNull()
     api.selectorHandler = async () => selectorOptions
-    loads.mockClear()
     await state.refreshNow()
-    expect(loads).toHaveBeenCalledTimes(1)
     expect(state.selectorError.value).toBeNull()
+  })
+
+  it('falls back to a still offered scope when the refreshed options no longer contain the selected one', async () => {
+    const state = open()
+    await state.open()
+    const before = state.selectedScopeId.value
+    api.selectorHandler = async () => ({
+      ...selectorOptions,
+      characterOptions: selectorOptions.characterOptions.slice(1),
+      characterOptionCount: selectorOptions.characterOptions.length - 1
+    })
+    await state.refreshNow()
+    expect(state.scopeOptions.value.some((option) => option.id === before)).toBe(false)
+    expect(state.selectedScopeId.value).toBe(state.scopeOptions.value[0]?.id)
+    expect(api.discoveryRequests.at(-1)?.scope).toEqual(state.scopeOptions.value[0]?.request)
+  })
+
+  it.each([true, false])('keeps the last rows and marks the refresh failed when the calculation fails (key %s)', async (key) => {
+    const state = open({ ...ports, hasKey: () => key })
+    await state.open()
+    const kept = state.rows.value
+    api.discoveryHandler = () => Promise.reject(new ApiRequestError('down', 'BACKEND_UNREACHABLE', null))
+    await state.refreshNow()
+    expect(state.rows.value).toBe(kept)
+    expect(state.hasResult.value).toBe(true)
+    expect(state.refreshFailed.value).toBe(true)
+    expect(state.isRefreshing.value).toBe(false)
   })
 })
