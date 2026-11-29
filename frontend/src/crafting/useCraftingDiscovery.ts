@@ -144,6 +144,8 @@ export function useCraftingDiscovery(
     }
 
     const requestId = ++newestRequestId
+    // A newer calculation supersedes an earlier refresh failure; it must not be attributed to this result.
+    refreshFailed.value = false
     if (mode === 'load') {
       isLoading.value = true
       isRefreshing.value = false

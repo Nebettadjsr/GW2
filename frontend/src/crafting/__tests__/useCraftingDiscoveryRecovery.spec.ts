@@ -282,6 +282,16 @@ describe('refreshNow (the Refresh button)', () => {
     expect(state.refreshFailed.value).toBe(false)
   })
 
+  it('clears an earlier refresh failure once a newer calculation starts', async () => {
+    const state = open({ ...ports, readTaskStatus: async () => status('FAILED', { error: 'BOOM', message: 'm' }) })
+    await state.open()
+    await state.refreshNow()
+    expect(state.refreshFailed.value).toBe(true)
+    await state.selectScope('Chef|400|Sat Anat')
+    expect(state.refreshFailed.value).toBe(false)
+    expect(state.refreshNotice.value).toBeNull()
+  })
+
   it('reloads the scope options first only when they failed to load before', async () => {
     const state = open()
     await state.open()
