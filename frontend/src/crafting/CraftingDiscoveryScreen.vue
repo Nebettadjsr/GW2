@@ -6,6 +6,7 @@ import { syncApi, type SyncApi } from '@/api/syncApi'
 import type { EffectiveDiscoverySettings } from '@/api/types'
 import TradingPostPriceDisclaimer from '@/items/TradingPostPriceDisclaimer.vue'
 import PageHeader from '@/shell/PageHeader.vue'
+import StaleDataStatus from '@/shell/StaleDataStatus.vue'
 import DiscoveryScopeSelector from './DiscoveryScopeSelector.vue'
 import DiscoverySettingsForm from './DiscoverySettingsForm.vue'
 import DiscoveryTable from './DiscoveryTable.vue'
@@ -164,15 +165,11 @@ function onReload(): void {
       intro="Discover a recipe by crafting it once. Level fast or find profitable Recipes."
     >
       <template #actions>
-        <button
-          type="button"
-          class="button--primary"
-          data-test="discovery-reload"
-          :disabled="discovery.isLoading.value"
-          @click="onReload"
-        >
-          Refresh prices &amp; results
-        </button>
+        <StaleDataStatus
+          :state="discovery.isLoading.value ? 'loading' : 'idle'"
+          :has-data="discovery.hasResult.value"
+          @refresh="onReload"
+        />
       </template>
     </PageHeader>
 

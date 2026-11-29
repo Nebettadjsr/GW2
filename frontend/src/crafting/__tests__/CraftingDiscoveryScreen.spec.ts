@@ -557,7 +557,7 @@ describe('CraftingDiscoveryScreen', () => {
     await selectRecipe(wrapper, lessProfitableRow.outputName as string)
     const orderBeforeReload = recipeNames(wrapper)
 
-    await wrapper.find('[data-test="discovery-reload"]').trigger('click')
+    await wrapper.find('[data-test="stale-refresh"]').trigger('click')
     await flushPromises()
 
     expect(api.discoveryRequests.at(3)).toEqual({
@@ -579,7 +579,7 @@ describe('CraftingDiscoveryScreen', () => {
     await selectRecipe(wrapper, lossRow.outputName as string)
 
     withRows(api, [profitableRow])
-    await wrapper.find('[data-test="discovery-reload"]').trigger('click')
+    await wrapper.find('[data-test="stale-refresh"]').trigger('click')
     await flushPromises()
 
     expect(wrapper.find('[data-test="discovery-detail-name"]').exists()).toBe(false)
@@ -598,7 +598,7 @@ describe('CraftingDiscoveryScreen', () => {
     expect(wrapper.find('[data-test="discovery-detail-profit"]').text()).toBe('+9s 0c')
 
     withRows(api, [{ ...profitableRow, totalProfitCopper: 111 }, lessProfitableRow])
-    await wrapper.find('[data-test="discovery-reload"]').trigger('click')
+    await wrapper.find('[data-test="stale-refresh"]').trigger('click')
     await flushPromises()
 
     expect(wrapper.find('[data-test="discovery-detail-name"]').text()).toBe(profitableRow.outputName)
@@ -618,9 +618,16 @@ describe('CraftingDiscoveryScreen', () => {
     expect(loading.find('[data-test="discovery-detail-placeholder"]').text()).toContain(
       'once the calculation has answered'
     )
+    // The shared status shows the gold Loading… label (never the refreshing one) and the button waits.
+    expect(loading.get('[data-test="stale-loading"]').text()).toBe('Loading…')
+    expect(loading.find('[data-test="stale-data-indicator"]').exists()).toBe(false)
+    expect(loading.get('[data-test="stale-refresh"]').text()).toBe('Refresh')
+    expect(loading.get('[data-test="stale-refresh"]').attributes('disabled')).toBeDefined()
     pending.resolve(echoedDiscoveryResponse(slow.discoveryRequests[0]!))
     await flushPromises()
     expect(loading.find('[data-test="discovery-table"]').exists()).toBe(true)
+    expect(loading.find('[data-test="stale-loading"]').exists()).toBe(false)
+    expect(loading.get('[data-test="stale-refresh"]').attributes('disabled')).toBeUndefined()
 
     const empty = new FakeCraftingApi()
     withRows(empty, [])

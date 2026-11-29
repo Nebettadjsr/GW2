@@ -183,7 +183,7 @@ describe('EctoSalvageScreen', () => {
       ]
     }
 
-    await buttonIn(open, '.tp-refresh-button', 'Refresh TP prices').trigger('click')
+    await open.get('[data-test="stale-refresh"]').trigger('click')
     await flushPromises()
 
     expect(requests).toHaveLength(4)

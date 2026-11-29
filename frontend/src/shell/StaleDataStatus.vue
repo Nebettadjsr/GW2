@@ -1,0 +1,65 @@
+<script setup lang="ts">
+/**
+ * The one stale-data convention: a status label ("Stale data – refreshing…" / failure) and one uniform
+ * manual refresh button, placed in the page header's actions (top right, in the heading row), so no row of
+ * its own is needed on any page.
+ *
+ * The label has a reserved place next to the button and the button never moves, so appearing,
+ * disappearing and the text change between idle, refreshing and failed shift nothing. The button is
+ * disabled while a refresh runs. A page without a page-scoped refresh passes `:can-refresh="false"`.
+ * Longer, page-specific explanations are the page's own business and sit below the header.
+ */
+withDefaults(defineProps<{
+  state: 'idle' | 'refreshing' | 'loading' | 'failed'
+  /** Saved data is on screen (failure wording). */
+  hasData: boolean
+  canRefresh?: boolean
+  /** The page is busy with its own load; the button waits, too. */
+  disabled?: boolean
+}>(), { canRefresh: true, disabled: false })
+
+defineEmits<{ refresh: [] }>()
+</script>
+
+<template>
+  <div class="stale-status" data-test="stale-status">
+    <div class="stale-status__line">
+      <p v-if="state === 'refreshing'" class="stale-status__chip" role="status" data-test="stale-data-indicator">
+        <span data-test="stale-data-chip"><span aria-hidden="true">↻</span> Stale data – refreshing…</span>
+      </p>
+      <p v-else-if="state === 'loading'" class="stale-status__loading" role="status" data-test="stale-loading">
+        Loading…
+      </p>
+      <p v-else-if="state === 'failed'" class="stale-status__failed" role="status" data-test="stale-status-failed">
+        {{ hasData ? 'Update failed — showing saved data.' : 'Could not load data.' }}
+        <a href="#/synchronization">System Status</a>
+      </p>
+    </div>
+    <button
+      v-if="canRefresh"
+      type="button"
+      class="button--refresh"
+      data-test="stale-refresh"
+      :disabled="state === 'refreshing' || state === 'loading' || disabled"
+      @click="$emit('refresh')"
+    >Refresh</button>
+  </div>
+</template>
+
+<style scoped>
+.stale-status { display: flex; flex-direction: column; align-items: flex-end; gap: var(--space-2); }
+/* Reserved: the label's place never changes with the state (one line on desktop, up to two on a phone). */
+.stale-status__line { display: flex; justify-content: flex-end; align-items: center; min-height: 2.25rem; width: 100%; }
+.stale-status__chip, .stale-status__loading, .stale-status__failed { margin: 0; font-size: var(--text-sm); text-align: right; }
+.stale-status__chip { display: inline-flex; padding: var(--space-1) var(--space-2); color: var(--color-success); border: 2px solid currentColor; border-radius: var(--radius-control); animation: stale-pulse 1.5s ease-in-out infinite; }
+.stale-status__loading { color: var(--color-stale); font-weight: 600; animation: stale-pulse 1.5s ease-in-out infinite; }
+.stale-status__failed { color: var(--color-warning); }
+.stale-status__failed a { color: var(--color-warning); }
+@keyframes stale-pulse { 50% { opacity: .55; } }
+@media (prefers-reduced-motion: reduce) { .stale-status__chip, .stale-status__loading { animation: none; } }
+@media (min-width: 700px) {
+  /* Label left of the button in the same row; the label's slot keeps its width in every state. */
+  .stale-status { flex-direction: row; align-items: center; }
+  .stale-status__line { width: 17rem; min-height: 2.25rem; }
+}
+</style>

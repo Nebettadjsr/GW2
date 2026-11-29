@@ -66,7 +66,7 @@ async function successful(responsePromise) {
 
 async function settled() {
   await locator('discovery-loading').waitFor({ state: 'hidden' })
-  await locator('discovery-reload').waitFor()
+  await locator('stale-refresh').waitFor()
   assert.equal(await locator('discovery-request-error').count(), 0, 'The live calculation failed')
   assert.equal(await locator('discovery-selector-error').count(), 0, 'The live selector read failed')
 }
@@ -312,7 +312,7 @@ try {
   await locator('discovery-search').fill('')
   const reload = nextResponse(discoveryPath)
   const reloadedDetail = nextResponse(detailPath)
-  await locator('discovery-reload').click()
+  await locator('stale-refresh').click()
   const reloaded = await successful(reload)
   checkContract(reloaded.body, reloaded.request)
   assert.deepEqual(reloaded.request.scope, {

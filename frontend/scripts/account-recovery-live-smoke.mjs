@@ -38,7 +38,7 @@ try {
   await page.waitForFunction(() => document.querySelector('[data-test="connection-status"]')?.textContent
     ?.includes('Connected to your Guild Wars 2 account.'))
   await page.locator('a[href="#/crafting"]').click()
-  await page.waitForFunction(() => !!document.querySelector('[data-test="refresh-data-and-results"], [data-test="bootstrap-failed"]'))
+  await page.waitForFunction(() => !!document.querySelector('[data-test="stale-refresh"], [data-test="bootstrap-failed"]'))
   assert.equal(await page.locator('[data-test="bootstrap-failed"]').count(), 0, 'initial scoped sync must succeed')
   stage = 'explicit fresh synchronization and Profit calculation'
   await page.locator('a[href="#/synchronization"]').click()
@@ -47,7 +47,7 @@ try {
   assert.ok(calls.some((call) => call.path === '/api/sync/account' && call.status === 202))
   await page.locator('a[href="#/crafting"]').click()
   const calculated = page.waitForResponse((response) => new URL(response.url()).pathname === '/api/crafting/profit' && response.status() === 200)
-  await page.locator('[data-test="refresh-data-and-results"]').click()
+  await page.locator('[data-test="stale-refresh"]').click()
   await calculated
   await page.waitForFunction(() =>
     !document.querySelector('[data-test="loading"]') &&
@@ -92,7 +92,7 @@ try {
     }
     await page.route('**/api/crafting/profit', profitRoute)
     await page.route('**/api/sync/account/crafting-profit', refreshRoute)
-    await page.locator('[data-test="refresh-data-and-results"]').click()
+    await page.locator('[data-test="stale-refresh"]').click()
     await admissionStarted
     await page.locator('[data-test="stale-data-indicator"]').waitFor()
     const visibleRows = await page.locator('[data-test="total-profit"]').allTextContents()
@@ -107,7 +107,7 @@ try {
     await page.unroute('**/api/crafting/profit', profitRoute)
     await page.unroute('**/api/sync/account/crafting-profit', refreshRoute)
     const retried = page.waitForResponse((response) => new URL(response.url()).pathname === '/api/crafting/profit' && response.status() === 200)
-    await page.locator('[data-test="refresh-retry"]').click()
+    await page.locator('[data-test="stale-refresh"]').click()
     await retried
     await page.waitForFunction(() => !document.querySelector('[data-test="refresh-failed"]'))
   }

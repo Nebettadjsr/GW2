@@ -108,8 +108,8 @@ describe.each(SCREENS)('%s automatic refresh', (view, screen) => {
     pending.resolve(statusOf(acceptance(op).statusUrl, 'SUCCEEDED'))
     await settle()
     expect(firstCount(wrapper, view)).toContain('99')
-    expect(wrapper.find('.refresh-status').exists()).toBe(false)
-    expect(wrapper.find('.refresh-error').exists()).toBe(false)
+    expect(wrapper.find('[data-test="stale-data-indicator"]').exists()).toBe(false)
+    expect(wrapper.find('[data-test="stale-status-failed"]').exists()).toBe(false)
     expect(otherReads(api)).toBe(0)
     expect(submitted.views).toEqual([view])
   })
@@ -136,7 +136,7 @@ describe.each(SCREENS)('%s automatic refresh', (view, screen) => {
       expect(protection.committedFor('bank')).toEqual([])
     }
     await settle()
-    expect(wrapper.get('.refresh-error').text()).toContain('Update failed — showing saved data.')
+    expect(wrapper.get('[data-test="stale-status-failed"]').text()).toContain('Update failed — showing saved data.')
     expect(tiles(wrapper, view)).toBe(before)
     expect(firstCount(wrapper, view)).not.toContain('99')
     expect((wrapper.get('[data-test="protect-checkbox"]').element as HTMLInputElement).checked).toBe(true)
@@ -154,7 +154,7 @@ describe.each(SCREENS)('%s automatic refresh', (view, screen) => {
     const wrapper = open(screen, api, syncApi)
     await settle()
     await settle()
-    expect(wrapper.get('.refresh-error').text()).toContain('showing saved data')
+    expect(wrapper.get('[data-test="stale-status-failed"]').text()).toContain('showing saved data')
     expect(tiles(wrapper, view)).toBeGreaterThan(0)
     expect(firstCount(wrapper, view)).not.toContain('99')
     expect(submitted.views).toEqual([view]) // the admitted-or-not trigger is not repeated

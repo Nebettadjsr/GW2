@@ -730,7 +730,7 @@ async function run() {
     // 7. Bounded failure: the backend reports recovery as finished unsuccessfully. The animation
     //    ends, the last usable rows stay, the reason is the backend's own and a retry is offered.
     phase = 'failing'
-    await page.click('[data-test="refresh-data-and-results"]')
+    await page.click('[data-test="stale-refresh"]')
     await page.waitForSelector('[data-test="refresh-failed"]', { timeout: TIMEOUT_MS })
     check(
       !(await present(page, 'stale-data-indicator')),
@@ -746,7 +746,7 @@ async function run() {
         (await tableProfits(page)).at(0) === CACHED_PROFIT,
       `The last usable rows were not retained: ${JSON.stringify(await tableProfits(page))}`
     )
-    check(await present(page, 'refresh-retry'), 'No retry is offered after recovery stopped.')
+    check(await present(page, 'stale-refresh'), 'No Refresh button (the retry) is offered after recovery stopped.')
     const failedAccount = await textOf(page, 'refresh-failed-account')
     const failedPrices = await textOf(page, 'refresh-failed-trading-post')
     // The values are the failedEnvelope fixture's own: three of four sources fresh, CHARACTERS
@@ -766,7 +766,7 @@ async function run() {
     )
     check(await present(page, 'summary'), 'The ordinary summary is missing after the refresh ended.')
     const animating = await page.evaluate(() =>
-      [...document.querySelectorAll('[data-test="refresh-status"] *')].some(
+      [...document.querySelectorAll('[data-test="stale-data-indicator"], [data-test="stale-data-indicator"] *')].some(
         (element) => getComputedStyle(element).animationName !== 'none'
       )
     )
@@ -783,7 +783,7 @@ async function run() {
     ).length
     detailConsistency = 'FRESH_CALCULATION'
     phase = 'replace'
-    await page.click('[data-test="refresh-retry"]')
+    await page.click('[data-test="stale-refresh"]')
     await page.waitForFunction(
       (expected) =>
         document.querySelector('[data-test="total-profit"]')?.textContent?.replace(/\s+/g, ' ').trim() ===

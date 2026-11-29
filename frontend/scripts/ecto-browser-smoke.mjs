@@ -175,7 +175,7 @@ async function run() {
     await page.locator('[data-test="tp-price-disclaimer-close"]').click()
     record('shared TP quantity warning opens and closes')
 
-    await page.getByRole('button', { name: 'Refresh TP prices' }).click()
+    await page.locator('[data-test="stale-refresh"]').click()
     await page.waitForFunction(
       () => [...document.querySelectorAll('.tp-block')][0]?.textContent.includes('1s 30c'),
       undefined,

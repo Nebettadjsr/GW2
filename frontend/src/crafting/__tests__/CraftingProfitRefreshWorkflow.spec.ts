@@ -1,3 +1,4 @@
+import StaleDataStatus from '@/shell/StaleDataStatus.vue'
 import { flushPromises, mount, type VueWrapper } from '@vue/test-utils'
 import { describe, expect, it, vi } from 'vitest'
 import { ApiRequestError } from '@/api/http'
@@ -284,6 +285,8 @@ function scriptedProfit(api: FakeCraftingApi, script: CraftingProfitResponse[]):
 /** Active refresh with last-good rows: the chip, then the table, with no status text between. */
 function expectQuietActiveRefresh(wrapper: VueWrapper): void {
   expect(exists(wrapper, 'stale-data-chip')).toBe(true)
+  expect(exists(wrapper, 'stale-status')).toBe(true)
+  expect(wrapper.get('[data-test="stale-refresh"]').attributes('disabled')).toBeDefined()
   for (const id of [
     'stale-data-explanation',
     'stale-data-outstanding',
@@ -684,7 +687,7 @@ describe('Crafting Profit provisional refresh workflow', () => {
       expect(exists(wrapper, 'summary')).toBe(true)
       // The last usable rows are still on screen, and nothing is still animating or parked.
       expect(tableProfits(wrapper)).toEqual([CACHED_PROFIT])
-      expect(exists(wrapper, 'refresh-retry')).toBe(true)
+      expect(exists(wrapper, 'stale-refresh')).toBe(true)
       expect(clock.waiting()).toBe(0)
       expect(sync.writes).toEqual([])
     })
@@ -713,7 +716,7 @@ describe('Crafting Profit provisional refresh workflow', () => {
       expect(text(wrapper, 'refresh-failed')).toContain('did not finish')
       expect(text(wrapper, 'refresh-failure-detail')).toContain('within five minutes')
       expect(tableProfits(wrapper)).toEqual([CACHED_PROFIT])
-      expect(exists(wrapper, 'refresh-retry')).toBe(true)
+      expect(exists(wrapper, 'stale-refresh')).toBe(true)
       expect(clock.pendingAlarms()).toBe(0)
 
       // Nothing presumed the backend had stopped: its answer arrives late and changes nothing. In
@@ -751,7 +754,7 @@ describe('Crafting Profit provisional refresh workflow', () => {
       expect(exists(wrapper, 'stale-data-indicator')).toBe(false)
       expect(text(wrapper, 'refresh-failure-detail')).toContain('within five minutes')
       expect(tableProfits(wrapper)).toEqual([CACHED_PROFIT])
-      expect(exists(wrapper, 'refresh-retry')).toBe(true)
+      expect(exists(wrapper, 'stale-refresh')).toBe(true)
       expect(clock.pendingAlarms()).toBe(0)
 
       // The expired request answers, with a different result and a *final* envelope. It must not
@@ -781,9 +784,9 @@ describe('Crafting Profit provisional refresh workflow', () => {
             )
           : held.promise
       const { wrapper, clock } = await openScreen(api, recordingSyncApi(statesByTask({})))
-      expect(exists(wrapper, 'refresh-retry')).toBe(true)
+      expect(exists(wrapper, 'stale-refresh')).toBe(true)
 
-      await wrapper.find('[data-test="refresh-retry"]').trigger('click')
+      await wrapper.find('[data-test="stale-refresh"]').trigger('click')
       await flushPromises()
 
       // The retry's own request is inside the retry's budget: while it is pending the page is
@@ -800,7 +803,7 @@ describe('Crafting Profit provisional refresh workflow', () => {
       expect(exists(wrapper, 'stale-data-indicator')).toBe(false)
       expect(text(wrapper, 'refresh-failure-detail')).toContain('within five minutes')
       expect(tableProfits(wrapper)).toEqual([CACHED_PROFIT])
-      expect(exists(wrapper, 'refresh-retry')).toBe(true)
+      expect(exists(wrapper, 'stale-refresh')).toBe(true)
       expect(clock.pendingAlarms()).toBe(0)
 
       held.resolve(profitResponse([refreshedRow], 'ALL', DEFAULT_SETTINGS, finalFreshness()))
@@ -830,7 +833,7 @@ describe('Crafting Profit provisional refresh workflow', () => {
       expect(text(wrapper, 'refresh-failure-detail')).toContain('admitted no refresh work')
       expect(exists(wrapper, 'stale-data-indicator')).toBe(false)
       expect(tableProfits(wrapper)).toEqual([CACHED_PROFIT])
-      expect(exists(wrapper, 'refresh-retry')).toBe(true)
+      expect(exists(wrapper, 'stale-refresh')).toBe(true)
       expect(clock.waiting()).toBe(0)
     })
 
@@ -901,7 +904,7 @@ describe('Crafting Profit provisional refresh workflow', () => {
       expect(text(wrapper, 'refresh-failure-detail')).toContain('DATA_STORE_UNAVAILABLE')
       expect(tableProfits(wrapper)).toEqual([CACHED_PROFIT])
       expect(exists(wrapper, 'stale-data-indicator')).toBe(false)
-      expect(exists(wrapper, 'refresh-retry')).toBe(true)
+      expect(exists(wrapper, 'stale-refresh')).toBe(true)
       expect(clock.waiting()).toBe(0)
     })
 
@@ -982,11 +985,11 @@ describe('Crafting Profit provisional refresh workflow', () => {
         profitResponse([refreshedRow], 'ALL', DEFAULT_SETTINGS, finalFreshness())
       ])
       const { wrapper, clock } = await openScreen(api, polling)
-      expect(exists(wrapper, 'refresh-retry')).toBe(true)
+      expect(exists(wrapper, 'stale-refresh')).toBe(true)
       const requestsBeforeRetry = api.profitRequests.length
 
       pollsFail = false
-      await wrapper.find('[data-test="refresh-retry"]').trigger('click')
+      await wrapper.find('[data-test="stale-refresh"]').trigger('click')
       await flushPromises()
 
       // The retry asked for the calculation again — which is what makes the backend recheck its own
@@ -1013,9 +1016,9 @@ describe('Crafting Profit provisional refresh workflow', () => {
             )
           : Promise.reject(new ApiRequestError('The data store is unavailable.', 'DATA_STORE_UNAVAILABLE', 503))
       const { wrapper } = await openScreen(api, recordingSyncApi(statesByTask({})))
-      expect(exists(wrapper, 'refresh-retry')).toBe(true)
+      expect(exists(wrapper, 'stale-refresh')).toBe(true)
 
-      await wrapper.find('[data-test="refresh-retry"]').trigger('click')
+      await wrapper.find('[data-test="stale-refresh"]').trigger('click')
       await flushPromises()
 
       // The retry's own request failed. That is reported where the retry is, and the cached rows
@@ -1023,7 +1026,7 @@ describe('Crafting Profit provisional refresh workflow', () => {
       expect(text(wrapper, 'refresh-failure-detail')).toContain('DATA_STORE_UNAVAILABLE')
       expect(tableProfits(wrapper)).toEqual([CACHED_PROFIT])
       expect(exists(wrapper, 'request-error')).toBe(false)
-      expect(exists(wrapper, 'refresh-retry')).toBe(true)
+      expect(exists(wrapper, 'stale-refresh')).toBe(true)
     })
 
     it('firesTheBrowsersOwnBudgetTimerAndCancelsItWithTheCycle', async () => {
@@ -1079,7 +1082,10 @@ describe('Crafting Profit provisional refresh workflow', () => {
       const { wrapper, clock } = await openScreen(api, sync)
       expect(sync.statusReads).toHaveLength(1)
 
-      await wrapper.find('[data-test="refresh-data-and-results"]').trigger('click')
+      // The shared button is disabled while a recovery runs (a click would do nothing), so the page's
+      // reload that supersedes the running cycle is raised through the component's refresh event.
+      expect(wrapper.get('[data-test="stale-refresh"]').attributes('disabled')).toBeDefined()
+      wrapper.findComponent(StaleDataStatus).vm.$emit('refresh')
       await flushPromises()
       const pollsAfterReload = sync.statusReads.length
       expect(pollsAfterReload).toBe(2)
@@ -1128,7 +1134,7 @@ describe('Crafting Profit provisional refresh workflow', () => {
       const sync = recordingSyncApi(statesByTask({ 'task-account-1': 'SUCCEEDED' }))
       const { wrapper } = await openScreen(api, sync)
 
-      await wrapper.find('[data-test="refresh-data-and-results"]').trigger('click')
+      await wrapper.find('[data-test="stale-refresh"]').trigger('click')
       await flushPromises()
 
       expect(sync.writes).toEqual([])

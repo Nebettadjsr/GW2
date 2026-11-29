@@ -9,7 +9,8 @@ interface RefreshOptions {
   load: () => Promise<void>
   stale: () => boolean
   timestamps: () => Array<string | null | undefined>
-  refresh?: () => Promise<void>
+  /** `forced` is true when the owner pressed Refresh: the page-scoped refresh runs even if the data looks fresh. */
+  refresh?: (forced: boolean) => Promise<void>
   readFailed?: () => boolean
 }
 
@@ -61,15 +62,15 @@ export function useAutomaticAccountRefresh(options: RefreshOptions, shared?: Sha
     timer = setTimeout(() => { void run() }, Math.min(delay, 2_147_483_647))
   }
 
-  async function run(): Promise<void> {
+  async function run(force = false): Promise<void> {
     if (!current() || updating.value || document.hidden) return
     updating.value = true
     try {
       await options.load()
       if (!current()) return
       if (options.readFailed?.()) throw new Error('Saved data could not be read')
-      if (options.stale()) {
-        await (options.refresh ?? refreshSource)()
+      if (force || options.stale()) {
+        await (options.refresh ?? refreshSource)(force)
         if (!current()) return
         await options.load()
         if (options.stale() || options.readFailed?.()) throw new Error('Data is still out of date')

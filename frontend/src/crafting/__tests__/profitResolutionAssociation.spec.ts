@@ -153,7 +153,7 @@ describe('Crafting Profit resolution detail association', () => {
       const tableReload = deferred<ReturnType<typeof profitResponse>>()
       api.resolutionHandler = () => reloaded.promise
       api.profitHandler = () => tableReload.promise
-      await wrapper.find('[data-test="refresh-data-and-results"]').trigger('click')
+      await wrapper.find('[data-test="stale-refresh"]').trigger('click')
       await flushPromises()
 
       // The old tree is gone the moment the reload starts; it is not left under a pending answer.
@@ -248,7 +248,7 @@ describe('Crafting Profit resolution detail association', () => {
       expect(rootItem(wrapper)).toBe('Iron Ingot')
 
       api.profitHandler = () => Promise.resolve(profitResponse([lessProfitableRow]))
-      await wrapper.find('[data-test="refresh-data-and-results"]').trigger('click')
+      await wrapper.find('[data-test="stale-refresh"]').trigger('click')
       await flushPromises()
 
       expect(wrapper.find('[data-test="selected-detail"]').text()).toContain('Choose a recipe')

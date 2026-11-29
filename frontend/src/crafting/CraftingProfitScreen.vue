@@ -13,6 +13,7 @@ import { useMaterialProtection } from '@/materials/materialProtectionState'
 import CraftingProfitTable from './CraftingProfitTable.vue'
 import MaterialProtectionControl from './MaterialProtectionControl.vue'
 import ProfitRefreshStatus from './ProfitRefreshStatus.vue'
+import StaleDataStatus from '@/shell/StaleDataStatus.vue'
 import ProfitSettingsForm from './ProfitSettingsForm.vue'
 import ResultDisplayControls from './ResultDisplayControls.vue'
 import ScopeSelector from './ScopeSelector.vue'
@@ -251,9 +252,19 @@ function onReload(): void {
   void profit.reload()
 }
 
-function onRetryRefresh(): void {
-  void profit.retryRefresh()
+/**
+ * The one shared refresh button: normally the page's reload; after a recovery failed it is the page's bounded
+ * explicit retry of that recovery (the same two actions the page had behind two separate buttons).
+ */
+function onRefresh(): void {
+  if (profit.recoveryFailure.value !== null) void profit.retryRefresh()
+  else void profit.reload()
 }
+
+const staleState = computed<'idle' | 'refreshing' | 'loading' | 'failed'>(() =>
+  profit.recoveryFailure.value !== null ? 'failed'
+    : profit.isRecovering.value ? 'refreshing'
+      : profit.isLoading.value ? 'loading' : 'idle')
 
 function onMaximumDisplayedChange(event: Event): void {
   const target = event.target
@@ -266,17 +277,24 @@ function onMaximumDisplayedChange(event: Event): void {
   <div class="screen">
     <PageHeader heading="Crafting Profit">
       <template #actions>
-        <button
-          type="button"
-          class="button--primary"
-          data-test="refresh-data-and-results"
-          :disabled="profit.isLoading.value"
-          @click="onReload"
-        >
-          Refresh data &amp; results
-        </button>
+        <!-- The shared stale-data convention; its one button is this page's refresh (the calculation is
+             asked for again and the backend admits the refresh its inputs still need). -->
+        <StaleDataStatus
+          :state="staleState"
+          :has-data="profit.hasResult.value"
+          @refresh="onRefresh"
+        />
       </template>
     </PageHeader>
+
+    <!-- The backend's freshness detail lines appear only while this page has some. -->
+    <ProfitRefreshStatus
+      :is-recovering="profit.isRecovering.value"
+      :is-provisional="profit.isProvisional.value"
+      :is-pending="profit.isPending.value"
+      :failure="profit.recoveryFailure.value"
+      :freshness="profit.freshness.value"
+    />
 
     <section class="controls-panel" aria-label="Crafting profit controls">
       <div class="controls-grid">
@@ -399,19 +417,6 @@ function onMaximumDisplayedChange(event: Event): void {
             <TradingPostPriceDisclaimer v-if="profit.hasResult.value" />
           </div>
         </div>
-
-        <!--
-          Beside the results, in the Trading Post warning's own visual form: what the backend said
-          about the inputs behind the result below, and the only retry the page offers for refresh.
-        -->
-        <ProfitRefreshStatus
-          :is-recovering="profit.isRecovering.value"
-          :is-provisional="profit.isProvisional.value"
-          :is-pending="profit.isPending.value"
-          :failure="profit.recoveryFailure.value"
-          :freshness="profit.freshness.value"
-          @retry="onRetryRefresh"
-        />
 
         <p
           v-if="profit.isLoading.value"
