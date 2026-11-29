@@ -197,7 +197,8 @@ public class InventoryRepository {
         forEachScopedRow(con, scope, excludedBankIds, excludedMaterialIds, Map.of(), Map.of(), List.of(), handler);
     }
 
-    private record Row(int slot, int itemId, int count, String binding, String boundTo) { }
+    /** One stored stack of an item (package-private for tests). */
+    record Row(int slot, int itemId, int count, String binding, String boundTo) { }
 
     private static void forEachScopedRow(Connection con, model.AccountScope scope,
                                          Set<Integer> excludedBankIds, Set<Integer> excludedMaterialIds,
@@ -235,19 +236,12 @@ public class InventoryRepository {
                     }
                 }
             }
-            Map<Integer, Long> remaining = pool == 1 ? Map.of() : reservationsToApply(rows, target);
+            if (pool != 1) rows = remainingAfterReservation(rows, target);
             Map<Integer, Integer> bankKept = pool == 1 ? bankReservedBySlot(rows, target, bankAllocations) : Map.of();
             for (Row r : rows) {
                 int count = r.count();
                 if (pool == 1) {
                     count -= bankKept.getOrDefault(r.slot(), 0);
-                } else {
-                    Long keep = remaining.get(r.itemId());
-                    if (keep != null && keep > 0) {
-                        int taken = (int) Math.min(keep, count);
-                        count -= taken;
-                        remaining.put(r.itemId(), keep - taken);
-                    }
                 }
                 if (count > 0) handler.acceptPooled(pool, r.itemId(), count, r.binding(), r.boundTo());
             }
@@ -306,39 +300,47 @@ public class InventoryRepository {
         return true;
     }
 
-    /** Per-item reserve for one store; fails when a partial target spans differently bound stacks. */
-    private static Map<Integer, Long> reservationsToApply(List<Row> rows, Map<Integer, Integer> target) {
-        Map<Integer, Long> out = new HashMap<>();
-        if (target == null || target.isEmpty()) return out;
-        Map<Integer, Long> totals = new HashMap<>();
-        Map<Integer, Set<String>> kinds = new HashMap<>();
-        for (Row r : rows) {
-            if (!target.containsKey(r.itemId())) continue;
-            totals.merge(r.itemId(), (long) r.count(), Long::sum);
-            kinds.computeIfAbsent(r.itemId(), k -> new HashSet<>()).add(r.binding() + "\u0000" + r.boundTo());
-        }
-        for (Map.Entry<Integer, Long> t : totals.entrySet()) {
-            long reserve = target.get(t.getKey());
-            if (reserve <= 0 || t.getValue() <= 0) continue;
-            if (reserve < t.getValue() && kinds.get(t.getKey()).size() > 1) {
-                throw new UnresolvedReservationAllocationException(t.getKey());
-            }
-            out.put(t.getKey(), reserve);
-        }
-        return out;
+    /**
+     * Order in which a finite Materials reservation takes an item's stacks: bound copies first
+     * (binding "Character", i.e. character-owned/soulbound, then "Account"), then every other
+     * (tradeable) copy; ties by {@code bound_to}, then binding text, then larger stack first. Bound
+     * copies cannot be sold, so keeping the tradeable ones usable loses no value. The order does not
+     * depend on the order the database returned the rows.
+     */
+    private static final java.util.Comparator<Row> RESERVATION_ORDER = java.util.Comparator
+            .comparingInt((Row r) -> bindingRank(r.binding()))
+            .thenComparing(Row::boundTo, java.util.Comparator.nullsFirst(java.util.Comparator.<String>naturalOrder()))
+            .thenComparing(Row::binding, java.util.Comparator.nullsFirst(java.util.Comparator.<String>naturalOrder()))
+            .thenComparing(Row::count, java.util.Comparator.reverseOrder());
+
+    private static int bindingRank(String binding) {
+        if ("Character".equals(binding)) return 0;
+        if ("Account".equals(binding)) return 1;
+        return 2;
     }
 
     /**
-     * Thrown when a finite reservation would cover only part of one item's stacks in a store whose
-     * stacks differ in binding or character owner. No allocation rule is approved (draft; Product
-     * Owner decision pending), so no guess is made.
+     * Stacks left after a finite reservation (positive counts only): the item's target is taken from
+     * its stacks in {@link #RESERVATION_ORDER}, at most the owned amount; items without a positive
+     * target keep all stacks.
      */
-    public static final class UnresolvedReservationAllocationException extends RuntimeException {
-        public final int itemId;
-        public UnresolvedReservationAllocationException(int itemId) {
-            super("Partial material reservation across differently bound copies is not decided yet");
-            this.itemId = itemId;
+    static List<Row> remainingAfterReservation(List<Row> rows, Map<Integer, Integer> target) {
+        List<Row> sorted = new ArrayList<>(rows);
+        sorted.sort(RESERVATION_ORDER);
+        Map<Integer, Long> keep = new HashMap<>();
+        List<Row> out = new ArrayList<>();
+        for (Row r : sorted) {
+            int count = r.count();
+            Integer wanted = target == null ? null : target.get(r.itemId());
+            if (wanted != null && wanted > 0 && count > 0) {
+                long left = keep.computeIfAbsent(r.itemId(), k -> (long) wanted);
+                int taken = (int) Math.min(left, count);
+                count -= taken;
+                keep.put(r.itemId(), left - taken);
+            }
+            if (count > 0) out.add(new Row(r.slot(), r.itemId(), count, r.binding(), r.boundTo()));
         }
+        return out;
     }
 
     private static Map<Integer, OwnedQuantity> combine(Map<Integer, Integer> sellable,
@@ -407,10 +409,8 @@ public class InventoryRepository {
      * Source exclusions and finite reservations apply before aggregation; cached quantities and
      * character stock are untouched. A finite target is subtracted once per item and store across
      * its stacks (at most the owned amount). This overload passes no Bank slot
-     * allocations; the overload taking {@code bankAllocations} implements Bank slot allocation. Only the
-     * mixed-binding Materials case is unresolved: a partial reservation across stacks with different
-     * bindings/owners has no approved allocation rule and fails with
-     * {@link UnresolvedReservationAllocationException}.
+     * allocations; the overload taking {@code bankAllocations} implements Bank slot allocation. A partial
+     * Materials reservation takes bound copies before tradeable ones (see {@code RESERVATION_ORDER}).
      */
     public CoordinatedInventory loadOwnedInventoryForCharacters(Connection con, model.AccountScope scope,
                                                                 Set<String> characterNames,

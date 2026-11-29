@@ -544,7 +544,7 @@ stock and survives low stock or absence. It is subtracted once per item and stor
 duplicate stacks before aggregation. It is independent of section 42's 2,500-unit plan-demand
 cap. A target accepts whole quantities from 0 through 2,147,483,647; zero clears it. An invalid
 entry or manual stack total outside this range leaves the previous valid reservation unchanged.
-Where an ALL selection and a finite target overlap, ALL wins. Current known limit: when a finite target is below the item's total in one store and that item's stacks differ in binding (for example account-bound and soulbound copies), the backend answers 409 `RESERVATION_ALLOCATION_UNDECIDED` instead of choosing which copies stay reserved; which stacks a partial reservation takes first is an open product decision, and no allocation rule is invented here.
+Where an ALL selection and a finite target overlap, ALL wins. A finite target below the item's total in the Materials store is taken from the item's stacks in a fixed order: bound copies first (character-owned/soulbound, then account-bound), then tradeable copies, with ties by owner, binding text and larger stack first; the result does not depend on row order.
 
 **Bank stacks (Product Owner decision, 2026-11-16; approved and shipped).** Clicking one Bank
 stack changes only that stack's allocation: a fully reserved stack becomes unreserved; an
