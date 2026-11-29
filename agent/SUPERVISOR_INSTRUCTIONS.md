@@ -57,7 +57,9 @@ Scoped workflow and documentation maintenance can be handled directly when autho
 programmer writes meaningful tests with the code; when the issue assigns independent QA, preserve that
 ownership and state it in the implementation contract.
 
-Before release, require goal, owner, dependencies, acceptance criteria, a meaningful verification plan, owning
+After a larger change, release a code-quality follow-up story in the `CLEAN` area (obsolete or duplicated code the
+change left behind; see the workflow document, section 1). Before release, require goal, owner, dependencies,
+acceptance criteria, a meaningful verification plan, owning
 references and unresolved decisions. Before acceptance, inspect the actual diff, assertions and evidence, and
 spot-check what a report claims (a pass in the criteria table is a claim, not evidence). Required local-only
 checks need supervision, not automatic repeated coding runs.
