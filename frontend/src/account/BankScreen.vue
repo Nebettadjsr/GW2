@@ -6,6 +6,7 @@ import PageHeader from '@/shell/PageHeader.vue'
 import BankSlotTile from './BankSlotTile.vue'
 import { useAccountRead } from './useAccountRead'
 import StaleDataStatus from '@/shell/StaleDataStatus.vue'
+import { automaticRefreshState } from '@/shell/automaticRefreshState'
 import { useAutomaticAccountRefresh } from './useAutomaticAccountRefresh'
 import MaterialItemActions, { type ItemActionTarget } from './MaterialItemActions.vue'
 import ReservationNotes, { type ReservationNote } from './ReservationNotes.vue'
@@ -105,7 +106,7 @@ const tabs = computed(() => {
          navigation and groups this page's own actions. -->
     <PageHeader heading="Bank">
       <template #actions>
-        <StaleDataStatus :state="automatic.updating.value ? 'refreshing' : automatic.failed.value ? 'failed' : 'idle'" :has-data="!!bank.data.value?.slots" @refresh="automatic.run(true)" />
+        <StaleDataStatus :state="automaticRefreshState(automatic.updating.value, automatic.failed.value)" :has-data="!!bank.data.value?.slots" @refresh="automatic.run(true)" />
       </template>
     </PageHeader>
 
