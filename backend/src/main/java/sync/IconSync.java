@@ -108,6 +108,12 @@ public final class IconSync {
         JsonNode fetchByIds(List<Integer> itemIds) throws Exception;
     }
 
+    /**
+     * Test seam: the upstream used by the live-endpoint entry points. Production never changes it; a test
+     * replaces it so those entry points run without a GW2 call.
+     */
+    static volatile ItemMetadataSource liveSource = IconSync::fetchItemMetadata;
+
     @FunctionalInterface
     interface ItemMetadataRepair {
         void repair(Collection<Integer> ids) throws Exception;
@@ -157,7 +163,7 @@ public final class IconSync {
 
         try (Connection con = Db.open()) {
 
-            MetadataRepair repair = repairItemIconMetadata(con, IconSync::fetchItemMetadata);
+            MetadataRepair repair = repairItemIconMetadata(con, liveSource);
 
             System.out.println("✅ icon metadata synced: " + repair);
         }
@@ -166,7 +172,7 @@ public final class IconSync {
     /** Fill metadata for explicitly requested item IDs using the same parser and upsert as the bulk refresh. */
     public static void syncItemMetadataByIds(Set<Integer> itemIds) throws Exception {
         for (List<Integer> batch : BatchUtils.chunk(new ArrayList<>(itemIds), SyncConstants.HTTP_IDS_BATCH)) {
-            List<ItemParser.ItemRow> rows = parseRequested(fetchItemMetadata(batch), batch);
+            List<ItemParser.ItemRow> rows = parseRequested(liveSource.fetchByIds(batch), batch);
             try (Connection con = Db.open()) {
                 applyItemMetadata(con, rows);
             }
@@ -320,7 +326,7 @@ public final class IconSync {
      * @return the ids whose metadata request failed
      */
     public static Set<Integer> completeMissingMetadata(Collection<Integer> itemIds) throws Exception {
-        return completeMissingMetadata(itemIds, IconSync::fetchItemMetadata);
+        return completeMissingMetadata(itemIds, liveSource);
     }
 
     static Set<Integer> completeMissingMetadata(Collection<Integer> itemIds, ItemMetadataSource source)
@@ -354,7 +360,7 @@ public final class IconSync {
 
     /** Live-endpoint form of {@link #repairMissingMetadata(Connection, Collection, ItemMetadataSource)}. */
     public static void repairMissingMetadata(Connection con, Collection<Integer> itemIds) throws Exception {
-        repairMissingMetadata(con, itemIds, IconSync::fetchItemMetadata);
+        repairMissingMetadata(con, itemIds, liveSource);
     }
 
     /** Parses one upstream batch, keeping each requested id once and dropping unrequested or unparsable entries. */
