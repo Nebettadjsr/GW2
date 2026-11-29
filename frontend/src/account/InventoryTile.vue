@@ -18,14 +18,16 @@ const props = withDefaults(defineProps<{
   finite?: boolean
   /** Cached item name used for title and accessible labels; null falls back to the item ID. */
   itemName?: string | null
-}>(), { showOne: false, selected: undefined, reserved: 0, mixed: false, finite: undefined, itemName: null })
+  /** A non-selectable tile may still offer the item menu (right-click) when true. */
+  menuOnly?: boolean
+}>(), { menuOnly: false, showOne: false, selected: undefined, reserved: 0, mixed: false, finite: undefined, itemName: null })
 
 const label = computed(() => props.itemName ?? props.title)
 const hasFiniteReservation = computed(() => props.finite ?? (props.reserved > 0 && props.selected !== true))
 const emit = defineEmits<{ toggle: [itemId: number]; menu: [itemId: number, x: number, y: number] }>()
 
 function openMenu(event: MouseEvent | KeyboardEvent, element: HTMLElement | null): void {
-  if (props.selected === undefined) return
+  if (props.selected === undefined && !props.menuOnly) return
   event.preventDefault()
   // Make the initiating tile's checkbox the focused control so the menu layer can restore focus to it.
   const host = element ?? (event.currentTarget instanceof HTMLElement ? event.currentTarget : null)

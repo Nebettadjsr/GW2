@@ -32,7 +32,7 @@ in ascending current Bank slot order. The kept target remains fixed after rearra
 splitting, absence or low stock. Materials item-wide actions and legacy/bulk ALL retain
 their meaning; they do not become permanent reservations of particular old slot numbers.
 
-Right-click, ContextMenu or Shift+F10 opens **Reserve quantity…** and **Open Crafting Profit**.
+Right-click, ContextMenu or Shift+F10 opens **Reserve quantity…**, **Open Crafting Profit** and **Open Mystic Forge**. The Forge entry opens the Mystic Forge page filtered by that item. The character inventory opens the same menu on its items with the two navigation entries only (no reservation, which does not apply to character inventory).
 The quantity editor is a small centered modal with one numeric input and Apply/Cancel;
 accept whole numbers from 0 to 2,147,483,647, zero clears, and invalid input stays visible
 with an explanation. The Profit shortcut fills the existing search with the cached item
