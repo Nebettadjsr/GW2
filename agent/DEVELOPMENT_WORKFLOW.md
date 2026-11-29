@@ -183,6 +183,12 @@ the `Checked` and `Not checked` lists, as a 30-day artifact, and the log prints 
 go into one open `docs-drift` issue (a comment when one is open); the owner or supervisor decides each
 finding, then fixes the document or opens a story.
 
+The same nightly workflow also runs `note_game_build.py`, a deterministic step without a model: it reads the public
+`GET /v2/build` and opens one issue `Game build <n>: read the patch notes`, labelled `game-build`, when no issue
+names that build yet. That is the supervisor's cue to read the patch notes and judge whether recipes, items, prices
+or currencies changed (recipe details reload by themselves when the build changes; see STORY-SYNC-012). A failing
+build request only prints a warning and never fails the night. `test_run` skips it.
+
 ## 7. Failed attempts
 
 [`save_claude_recovery.py`](../.github/scripts/save_claude_recovery.py) attempts to save a seven-day
