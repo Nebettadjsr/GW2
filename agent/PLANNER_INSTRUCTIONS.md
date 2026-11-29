@@ -15,7 +15,7 @@ credentials or runner are created by this contract.
 
 1. Read the owner's request, live GitHub issues and PRs, the pinned backlog issue (#398), the relevant owning
    documents and existing evidence. Verify whether old findings remain unresolved before proposing new work.
-   Ignore issues labelled `harness-feedback` and `docs-drift`: the supervisor owns them.
+   Ignore issues labelled `harness-feedback`, `docs-drift` and `game-build`: the supervisor owns them.
 2. Keep a brief reminder in the pinned backlog issue only for owner goals left unfinished across sessions. Put
    detailed proposals and execution state in GitHub. Do not invent a roadmap, a parallel queue or another
    planning report.

@@ -40,7 +40,7 @@ as well.
 The harness is improved only by the owner or a supervisor session. Programmer and planner report
 proposals instead of fixing: the run report's `## Harness feedback` section (what was wrong,
 missing or unclear, and what they would change, or `none`) becomes an issue labelled
-`harness-feedback`. The planner ignores issues labelled `harness-feedback` and `docs-drift`.
+`harness-feedback`. The planner ignores issues labelled `harness-feedback`, `docs-drift` and `game-build`.
 Supervisors correct the harness when the same deviation occurs twice, one deviation is costly,
 review findings recur or a drift finding confirms it. Prefer a deterministic check over prose,
 make each correction its own pull request with the evidence, and remove rules that no longer
