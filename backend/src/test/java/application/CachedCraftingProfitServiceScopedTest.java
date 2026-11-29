@@ -243,6 +243,37 @@ class CachedCraftingProfitServiceScopedTest {
     }
 
     @Test
+    void aPublishedEmptyRosterRejectsAnyNameBeforeCapture() {
+        roster = scope -> java.util.Optional.of(List.of());
+        AccountScope scope = AccountScope.of("11111111-2222-3333-4444-555555555555");
+        DiscChoice choice = DiscChoice.charDiscipline("Artificer", 400, "Anyone");
+        org.junit.jupiter.api.Assertions.assertThrows(CachedCraftingProfitService.CharacterNotOwnedException.class,
+                () -> service().profit(scope, choice, settings()));
+        org.junit.jupiter.api.Assertions.assertThrows(CachedCraftingProfitService.CharacterNotOwnedException.class,
+                () -> service().resolution(scope, RECIPE.recipeId, choice, settings(), "x", null, null));
+        assertEquals(List.of(), opened, "rejection happens before the input session is opened");
+    }
+
+    @Test
+    void aPublishedRosterWithoutTheNameRejectsIt() {
+        roster = scope -> java.util.Optional.of(List.of("Aria"));
+        AccountScope scope = AccountScope.of("11111111-2222-3333-4444-555555555555");
+        org.junit.jupiter.api.Assertions.assertThrows(CachedCraftingProfitService.CharacterNotOwnedException.class,
+                () -> service().profit(scope, DiscChoice.charDiscipline("Artificer", 400, "Other"), settings()));
+        assertEquals(List.of(), opened);
+    }
+
+    @Test
+    void aPublishedRosterWithTheNameAndAnUnpublishedRosterAreNotRejected() throws Exception {
+        AccountScope scope = AccountScope.of("11111111-2222-3333-4444-555555555555");
+        DiscChoice choice = DiscChoice.charDiscipline("Artificer", 400, "Aria");
+        roster = s -> java.util.Optional.of(List.of("Aria"));
+        service().profit(scope, choice, settings());
+        roster = s -> java.util.Optional.empty();
+        service().profit(scope, choice, settings());
+    }
+
+    @Test
     void aRosterFailureIsReportedAsDataStoreFailure() {
         DataStoreException failure = new DataStoreException("down", new SQLException("down"));
         roster = scope -> { throw failure; };

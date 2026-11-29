@@ -152,7 +152,7 @@ public class Gw2ApiApplication {
                 Clock.systemUTC(),
                 Duration.ofMillis(accountMaxAgeMs)).withScopedRefresh(scopedAccountRefreshCoordinator)
                 .withCharacterRoster(scope -> application.DataStoreException.translate(
-                        () -> new repo.CharacterRepository().loadAllCharacterNames(scope)));
+                        () -> new repo.CharacterRepository().loadPublishedCharacterNames(scope)));
     }
 
     /**
