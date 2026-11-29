@@ -17,7 +17,7 @@ permissions:
 
 jobs:
   implement:
-    if: github.actor == 'Nebettadjsr' && github.ref == 'refs/heads/master'
+    if: github.actor == 'Nebettadjsr' && github.ref == 'refs/heads/probe/code-mode'
     runs-on: ubuntu-latest
     timeout-minutes: 45
     services:
@@ -37,6 +37,7 @@ jobs:
     env:
       # Use the Claude subscription; do not fall back to Console/API billing.
       ANTHROPIC_API_KEY: ''
+      CLAUDE_CODE_EXPERIMENTAL_CODE_MODE: '1'
       CLAUDE_MAX_TURNS: ${{ vars.CLAUDE_MAX_TURNS || '40' }}
       DATABASE_URL: jdbc:postgresql://localhost:5432/gw2ci
       DATABASE_USER: gw2ci
