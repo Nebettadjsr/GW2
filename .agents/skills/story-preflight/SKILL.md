@@ -21,7 +21,8 @@ that actually happened; each one cost a rework or a renamed issue.
    qualified names, Javadoc, docs, tests and scripts before you write the criteria.
 6. **Criteria are literal and testable.** Use exact statuses, limits and wording ("only 200", "never"),
    one criterion per outcome, and a named test or evidence for each. No criterion may require changing a
-   harness path.
+   harness path. A measured target (coverage, size, time) is checked against the latest master measurement
+   first: a target the code already meets is not a target (STORY-COV-010).
 7. **Flows with several steps.** A refresh, sync or recovery that awaits several things (start, poll, reload,
    recalculate) gets a criterion that fixes the expected state after each step fails or is superseded (a small
    table: rows, flags, notice for each case), so the first run builds and tests the whole flow and review does not
