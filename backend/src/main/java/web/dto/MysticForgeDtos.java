@@ -11,7 +11,8 @@ public final class MysticForgeDtos {
                             String itemSubtype, String category, String outcome, int outputCount,
                             String expectedMean, Integer expectedMax, Integer buyUnitCopper, Integer sellUnitCopper,
                             String sourcePage, Long sourceRevision, String wikiUrl, int ingredientKinds,
-                            String rarity, String weightClass, String pathLabel, Integer materialTier) { }
+                            String rarity, String weightClass, String pathLabel, Integer materialTier,
+                            List<String> ingredientNames) { }
 
     public record Catalogue(String status, String source, String license, int recipeCount, int referenceCount,
                             List<RecipeRow> recipes, boolean completing) { }

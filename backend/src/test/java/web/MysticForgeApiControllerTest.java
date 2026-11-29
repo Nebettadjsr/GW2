@@ -69,6 +69,48 @@ class MysticForgeApiControllerTest {
                 "a random Clover row never claims a fixed or expected yield");
     }
 
+    /** The catalogue names the ingredients of the Full material list (same tree, depth limit and de-duplication), public data only. */
+    @Test
+    void catalogueCarriesTheNamesOfTheFullMaterialListWithoutAccountOrPriceData() throws Exception {
+        Recipe bow = new Recipe(-1, 500, 1, 0, "", List.of(new Ingredient(700, 1), new Ingredient(800, 2)),
+                List.of(), RecipeSource.MYSTIC_FORGE);
+        Recipe promo = Recipe.forgeWithExpectedYield(-2, 600, craft.ExpectedYield.of("18.92", 10, 40),
+                List.of(new Ingredient(800, 1)));
+        // 700 <- 900 <- 950 <- 960: the list shows 700, 900 and 950 but stops before 960.
+        List<Recipe> ordinary = List.of(
+                new Recipe(10, 700, 1, 0, "", List.of(new Ingredient(900, 1)), List.of(), RecipeSource.ORDINARY),
+                new Recipe(11, 900, 1, 0, "", List.of(new Ingredient(950, 1)), List.of(), RecipeSource.ORDINARY),
+                new Recipe(12, 950, 1, 0, "", List.of(new Ingredient(960, 1)), List.of(), RecipeSource.ORDINARY));
+        var items = new ItemRepository() {
+            @Override public Map<Integer, ItemInfo> loadItems(Set<Integer> ids) {
+                Map<Integer, ItemInfo> m = new HashMap<>();
+                for (int id : ids) {
+                    String name = switch (id) {
+                        case 500 -> "Aurene's Wing"; case 700 -> "Gift of Battle"; case 800 -> "Mystic Coin";
+                        case 900 -> "Obsidian Shard"; case 950 -> "Jade Dust"; case 960 -> "Hidden Core"; default -> null;
+                    };
+                    m.put(id, new ItemInfo(id, name, null, 0, id == 500 ? "Weapon" : "CraftingMaterial", id == 500 ? "LongBow" : null));
+                }
+                return m;
+            }
+        };
+        var tp = new TpPriceRepository() {
+            @Override public Map<Integer, PriceQuote> loadCurrentTradeableQuotes(Set<Integer> ids) { return Map.of(); }
+        };
+        var controller = new MysticForgeApiController(null, null, () -> new MysticForgeCatalog(List.of(bow, promo), 0, "test"),
+                items, tp, () -> ordinary);
+
+        var out = controller.recipes();
+
+        var wing = out.recipes().stream().filter(r -> r.recipeId() == -1).findFirst().orElseThrow();
+        assertEquals(List.of("Gift of Battle", "Obsidian Shard", "Jade Dust", "Mystic Coin"), wing.ingredientNames());
+        assertFalse(wing.ingredientNames().contains("Hidden Core"), "beyond the list's depth");
+        var scrap = out.recipes().stream().filter(r -> r.recipeId() == -2).findFirst().orElseThrow();
+        assertTrue(scrap.ingredientNames().isEmpty(), "an expected-yield row has no Full material list");
+        assertTrue(out.recipes().stream().filter(r -> "REFERENCE_RANDOM".equals(r.outcome()))
+                .allMatch(r -> r.ingredientNames().isEmpty()));
+    }
+
     /** Cold catalogue: a Weapon with no cached metadata demands exactly its public id on the shared run, nothing else. */
     @Test
     void coldCatalogueAdmitsOnlyThePublicIncompleteOutputIdsInTheBackgroundAndRereadFindsTheSubtype() throws Exception {

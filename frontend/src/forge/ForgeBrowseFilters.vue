@@ -37,7 +37,7 @@ const emit = defineEmits<{
       </select>
     </label>
     <label class="forge-filters__search">Search
-      <input type="search" :value="query" placeholder="Name, item ID or type" data-test="forge-search" @input="emit('query', ($event.target as HTMLInputElement).value)" />
+      <input type="search" :value="query" placeholder="Name, item ID, type or ingredient" data-test="forge-search" @input="emit('query', ($event.target as HTMLInputElement).value)" />
     </label>
   </section>
 </template>

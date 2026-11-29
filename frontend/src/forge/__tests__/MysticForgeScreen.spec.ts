@@ -16,9 +16,9 @@ const row = (o: Partial<ForgeRecipeRow>): ForgeRecipeRow => ({
 const catalogue: ForgeCatalogue = {
   status: 'OK', source: 'wiki', license: 'CC', recipeCount: 4, referenceCount: 1,
   recipes: [
-    row({ recipeId: -1, outputItemId: 101, name: 'Sunrise Longbow', itemSubtype: 'LongBow' }),
+    row({ recipeId: -1, outputItemId: 101, name: 'Sunrise Longbow', itemSubtype: 'LongBow', ingredientNames: ['Gift of Battle', 'Mystic Coin'] }),
     row({ recipeId: -2, outputItemId: 102, name: 'Shadow Shortbow', itemSubtype: 'ShortBow' }),
-    row({ recipeId: -3, outputItemId: 103, name: 'Gift Coat', itemType: 'Armor', itemSubtype: 'Coat', category: 'ARMOR', buyUnitCopper: null, sellUnitCopper: null }),
+    row({ recipeId: -3, outputItemId: 103, name: 'Gift Coat', itemType: 'Armor', itemSubtype: 'Coat', category: 'ARMOR', buyUnitCopper: null, sellUnitCopper: null, ingredientNames: ['Gift of Battle'] }),
     row({ recipeId: -4, outputItemId: 19745, name: 'Gossamer Scrap', itemType: 'CraftingMaterial', itemSubtype: null, category: 'MATERIALS', outcome: 'EXPECTED', outputCount: 10, expectedMean: '18.92', expectedMax: 40 }),
     row({ recipeId: -5, outputItemId: 104, name: 'Mystic Clover', itemType: 'CraftingMaterial', itemSubtype: null, category: 'MATERIALS', outcome: 'REFERENCE_RANDOM', outputCount: 0 })
   ]
@@ -217,6 +217,24 @@ describe('Mystic Forge overview', () => {
       expect.stringContaining('Shadow Shortbow'), expect.stringContaining('Sunrise Longbow')])
     await w.get('[data-test="forge-search"]').setValue('103')
     expect(w.findAll('[data-test="forge-row"]')).toHaveLength(1)
+    expect(projectCalls).toHaveLength(0)
+  })
+  it('searches the ingredient names of the Full material list and only shortens the list', async () => {
+    const w = await mounted()
+    const search = w.get('[data-test="forge-search"]')
+    expect((search.element as HTMLInputElement).placeholder).toBe('Name, item ID, type or ingredient')
+    await search.setValue('Gift of Battle')
+    expect(w.findAll('[data-test="forge-row"]').map((r) => r.text())).toEqual([
+      expect.stringContaining('Gift Coat'), expect.stringContaining('Sunrise Longbow')])
+    expect(w.text()).not.toContain('Mystic Coin')
+    await search.setValue('mystic coin')
+    expect(w.findAll('[data-test="forge-row"]')).toHaveLength(1)
+    await search.setValue('unicorn tears')
+    expect(w.findAll('[data-test="forge-row"]')).toHaveLength(0)
+    await search.setValue('longbow')
+    expect(w.findAll('[data-test="forge-row"]')).toHaveLength(1)
+    expect(searchText(catalogue.recipes[3]!)).not.toContain('battle')
+    expect(searchText({ ...catalogue.recipes[3]!, ingredientNames: undefined })).toContain('gossamer')
     expect(projectCalls).toHaveLength(0)
   })
   it('labels quotes honestly and shows reference clovers without yield or price', async () => {
