@@ -4,6 +4,7 @@ import { useMaterialProtection, validReservationQuantity, type SelectionView } f
 import { requestForgeSearch } from '@/forge/forgeSearchIntent'
 import { requestProfitSearch } from '@/materials/profitSearchIntent'
 import { useHashRoute } from '@/shell/useHashRoute'
+import { ensureMenuItemSets, menuItemSets } from '@/items/menuItemSets'
 
 export interface ItemActionTarget { itemId: number; name: string | null; count: number; x: number; y: number }
 
@@ -12,6 +13,12 @@ const props = defineProps<{ view: SelectionView | null; target: ItemActionTarget
 const emit = defineEmits<{ close: [] }>()
 const protection = useMaterialProtection()
 const route = useHashRoute()
+
+/** Unknown (not loaded / failed) never hides an entry; only a loaded set can. */
+const showForge = computed(() => menuItemSets.value === null || props.target === null || menuItemSets.value.forge.has(props.target.itemId))
+const showProfit = computed(() => menuItemSets.value === null || props.target === null || menuItemSets.value.crafting.has(props.target.itemId))
+/** A menu with no entry (character inventory item in no recipe) does not open at all. */
+const empty = computed(() => props.view === null && !showForge.value && !showProfit.value)
 
 const mode = ref<'menu' | 'editor'>('menu')
 const menu = ref<HTMLElement | null>(null)
@@ -40,6 +47,7 @@ watch(() => props.target, async (target, previous) => {
   error.value = null
   placed.value = null
   if (target === null) return
+  void ensureMenuItemSets()
   if (previous === null || previous === undefined) {
     opener = document.activeElement instanceof HTMLElement && document.activeElement !== document.body ? document.activeElement : null
   }
@@ -49,6 +57,16 @@ watch(() => props.target, async (target, previous) => {
   // Wait for the visible placement to be rendered; a visibility:hidden button cannot take focus.
   await nextTick()
   menu.value?.querySelector<HTMLElement>('button')?.focus()
+})
+
+// Nothing to offer: release the target so the parent state is clean, and give focus back to the opener.
+watch(empty, isEmpty => { if (isEmpty && props.target !== null) close() })
+// A late set can remove the focused entry: move focus to a surviving entry so keyboard handling keeps working.
+watch([showForge, showProfit], async () => {
+  if (props.target === null || empty.value || mode.value !== 'menu') return
+  await nextTick()
+  const el = menu.value
+  if (el !== null && !el.contains(document.activeElement)) el.querySelector<HTMLElement>('button')?.focus()
 })
 
 function restoreFocus(): void {
@@ -112,13 +130,13 @@ function onKeydown(event: KeyboardEvent): void {
 </script>
 
 <template>
-  <div v-if="target !== null" ref="root" class="item-actions" data-test="item-actions" @keydown.esc.stop="close()" @keydown="onKeydown">
+  <div v-if="target !== null && !empty" ref="root" class="item-actions" data-test="item-actions" @keydown.esc.stop="close()" @keydown="onKeydown">
     <div class="item-actions__backdrop" data-test="item-actions-backdrop" @click="close()" @contextmenu.prevent="close()" />
     <div v-if="mode === 'menu'" ref="menu" class="item-actions__menu" role="menu" :aria-label="`Actions for ${label}`"
       :style="position" data-test="item-menu">
       <button v-if="view !== null" type="button" role="menuitem" data-test="menu-reserve" @click="openEditor">Reserve quantity…</button>
-      <button type="button" role="menuitem" data-test="menu-open-profit" @click="openProfit">Open Crafting Profit</button>
-      <button type="button" role="menuitem" data-test="menu-open-forge" @click="openForge">Open Mystic Forge</button>
+      <button v-if="showProfit" type="button" role="menuitem" data-test="menu-open-profit" @click="openProfit">Open Crafting Profit</button>
+      <button v-if="showForge" type="button" role="menuitem" data-test="menu-open-forge" @click="openForge">Open Mystic Forge</button>
     </div>
     <form v-else class="item-actions__dialog" role="dialog" aria-modal="true" :aria-label="`Reserve ${label}`"
       data-test="reserve-dialog" @submit.prevent="apply">

@@ -133,7 +133,7 @@ public class MysticForgeApiController {
                     p == null ? null : p.page(), p == null ? null : p.revision(), info, quotes,
                     ForgeRecipePaths.label(paths.get(r.recipeId), info, r.outputItemId),
                     ingredientNames(listItems.get(r.recipeId), listCurrencies.get(r.recipeId), info),
-                    listItems.containsKey(r.recipeId) ? List.copyOf(listItems.get(r.recipeId)) : List.of()));
+                    searchableIngredientIds(listItems, r.recipeId)));
         }
         for (var ref : ForgeReferenceRecipes.all()) {
             rows.add(row(ref.recipeId(), ref.outputItemId(), "REFERENCE_RANDOM", 0, null, null, ref.ingredients().size(),
@@ -175,6 +175,56 @@ public class MysticForgeApiController {
         }
         return new Catalogue(c.status(), c.source(), c.license(), c.recipes().size(), ForgeReferenceRecipes.all().size(), rows,
                 completing);
+    }
+
+    /** Memo of the last item-id sets: valid while the catalogue fingerprint and the (rebuilt-on-invalidate) recipe list are the same. */
+    private record MenuMemo(String fingerprint, List<Recipe> graphRecipes, MenuItemSets sets) { }
+    private volatile MenuMemo menuMemo;
+
+    /**
+     * Public, account-free item-id sets for the item menu: items in a Mystic Forge recipe (output, any ingredient of
+     * the recipe, or an item of its Full material list) and items in an ordinary crafting recipe (output or direct
+     * ingredient, exactly what the Crafting Profit search matches). Cached with the catalogue and the crafting graph.
+     */
+    @GetMapping(path = "/menu-items", produces = MediaType.APPLICATION_JSON_VALUE)
+    public ResponseEntity<MenuItemSets> menuItems() throws Exception {
+        MysticForgeCatalog c = catalog.get();
+        List<Recipe> graph = ordinaryRecipes.get();
+        MenuMemo memo = menuMemo;
+        MenuItemSets sets;
+        if (memo != null && memo.fingerprint().equals(c.fingerprint()) && memo.graphRecipes() == graph) {
+            sets = memo.sets();
+        } else {
+            sets = computeMenuItems(c, graph);
+            menuMemo = new MenuMemo(c.fingerprint(), graph, sets);
+        }
+        return ResponseEntity.ok().cacheControl(org.springframework.http.CacheControl.maxAge(java.time.Duration.ofMinutes(5)).cachePublic())
+                .body(sets);
+    }
+
+    /** The ingredient ids a catalogue row carries (and the Forge search matches); shared by rows and the menu sets. */
+    private static List<Integer> searchableIngredientIds(Map<Integer, Set<Integer>> listItems, int recipeId) {
+        Set<Integer> ids = listItems.get(recipeId);
+        return ids == null ? List.of() : List.copyOf(ids);
+    }
+
+    private MenuItemSets computeMenuItems(MysticForgeCatalog c, List<Recipe> graph) throws Exception {
+        Set<Integer> forge = new java.util.TreeSet<>();
+        // Exactly what the Forge search matches in the serialized rows: outputItemId and ingredientIds.
+        for (Recipe r : c.recipes()) forge.add(r.outputItemId);
+        for (var ref : ForgeReferenceRecipes.all()) forge.add(ref.outputItemId());
+        Map<Integer, Set<Integer>> listItems = new java.util.HashMap<>();
+        collectMaterialListIds(c.recipes(), listItems, new java.util.HashMap<>());
+        for (Recipe r : c.recipes()) forge.addAll(searchableIngredientIds(listItems, r.recipeId));
+        Set<Integer> crafting = new java.util.TreeSet<>();
+        for (Recipe r : graph) {
+            if (r.source != craft.RecipeSource.ORDINARY) continue;
+            crafting.add(r.outputItemId);
+            for (var i : r.ingredients) crafting.add(i.itemId);
+        }
+        forge.removeIf(id -> id <= 0);
+        crafting.removeIf(id -> id <= 0);
+        return new MenuItemSets(List.copyOf(forge), List.copyOf(crafting));
     }
 
     private boolean completeCatalogueDetails(Map<Integer, ItemRepository.ItemInfo> info, Set<Integer> pathItemIds) {

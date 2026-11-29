@@ -113,7 +113,8 @@ describe('reservation editor and autosave', () => {
     expectNote(reopened.wrapper.get('[data-test="reservation-note"]'), 'Copper Ore', 250, 'bank')
     expect((reopened.wrapper.get('input[type="checkbox"]').element as HTMLInputElement).checked).toBe(true)
     expect(useMaterialProtection().quantityFor('bank', ITEM)).toBe(250)
-    expect(fetch).not.toHaveBeenCalled()
+    // The menu lazily loads the public item sets (STORY-UI-003); reservations themselves make no request.
+    expect(vi.mocked(fetch).mock.calls.filter(([url]) => !String(url).endsWith('/mystic-forge/menu-items'))).toEqual([])
   })
 
   it('counts a finite-only item in the store saved-selection summary', async () => {
