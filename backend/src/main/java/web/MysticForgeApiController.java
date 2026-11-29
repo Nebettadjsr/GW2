@@ -132,12 +132,13 @@ public class MysticForgeApiController {
                     y == null ? null : y.mean().toPlainString(), y == null ? null : y.max(), r.ingredients.size(),
                     p == null ? null : p.page(), p == null ? null : p.revision(), info, quotes,
                     ForgeRecipePaths.label(paths.get(r.recipeId), info, r.outputItemId),
-                    ingredientNames(listItems.get(r.recipeId), listCurrencies.get(r.recipeId), info)));
+                    ingredientNames(listItems.get(r.recipeId), listCurrencies.get(r.recipeId), info),
+                    listItems.containsKey(r.recipeId) ? List.copyOf(listItems.get(r.recipeId)) : List.of()));
         }
         for (var ref : ForgeReferenceRecipes.all()) {
             rows.add(row(ref.recipeId(), ref.outputItemId(), "REFERENCE_RANDOM", 0, null, null, ref.ingredients().size(),
                     ForgeReferenceRecipes.SOURCE_PAGE, ref.revision(), info, quotes,
-                    ref.possibleOutputs() == 1 ? "Single-Clover recipe" : "Ten-Clover recipe", List.of()));
+                    ref.possibleOutputs() == 1 ? "Single-Clover recipe" : "Ten-Clover recipe", List.of(), List.of()));
         }
         // Cold catalogue: output items whose cached metadata is incomplete (no name/type, so no Weapon subtype to
         // search) are completed in the background on the shared single-flight run (public ids only, no account, no
@@ -199,7 +200,8 @@ public class MysticForgeApiController {
 
     private static RecipeRow row(int recipeId, int out, String outcome, int count, String mean, Integer max, int kinds,
                                  String page, Long revision, Map<Integer, ItemRepository.ItemInfo> info,
-                                 Map<Integer, PriceQuote> quotes, String pathLabel, List<String> ingredientNames) {
+                                 Map<Integer, PriceQuote> quotes, String pathLabel, List<String> ingredientNames,
+                                 List<Integer> ingredientIds) {
         ItemRepository.ItemInfo it = info.get(out);
         PriceQuote q = quotes.get(out);
         String type = it == null ? null : it.type;
@@ -215,7 +217,7 @@ public class MysticForgeApiController {
                 q == null || q.sellUnit == null || q.sellUnit <= 0 ? null : q.sellUnit,
                 page, revision, wiki(it == null ? null : it.name), kinds,
                 it == null ? null : it.rarity, it == null ? null : it.weightClass, pathLabel,
-                "MATERIALS".equals(category) ? craft.MaterialTier.of(out) : null, ingredientNames);
+                "MATERIALS".equals(category) ? craft.MaterialTier.of(out) : null, ingredientNames, ingredientIds);
     }
 
     /**

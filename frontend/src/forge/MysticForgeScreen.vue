@@ -1,5 +1,6 @@
 <script setup lang="ts">
-import { computed, nextTick, onActivated, onDeactivated, onMounted, ref } from 'vue'
+import { computed, nextTick, onActivated, onDeactivated, onMounted, ref, watch } from 'vue'
+import { connection } from '@/api/accountSession'
 import { mysticForgeApi, type MysticForgeApi } from '@/api/mysticForgeApi'
 import type { ForgeCurrency, ForgeNotes, ForgeRecipeRow, NoteEstimate } from '@/api/types'
 import { formatCopper } from '@/crafting/formatCopper'
@@ -14,6 +15,7 @@ import ForgeEquipmentDetail from './ForgeEquipmentDetail.vue'
 import ForgeItemSummary from './ForgeItemSummary.vue'
 import ForgeBrowseFilters from './ForgeBrowseFilters.vue'
 import ForgeRecipePaths from './ForgeRecipePaths.vue'
+import { pendingForgeSearch, takeForgeSearch } from './forgeSearchIntent'
 import { forgeItemTypeLabel, TARGET_DEBOUNCE_MS, parseTarget, useMysticForge } from './useMysticForge'
 
 /**
@@ -30,7 +32,13 @@ const list = ref<HTMLElement | null>(null)
 void TARGET_DEBOUNCE_MS
 
 onMounted(() => f.activate())
-onActivated(() => f.activate())
+/** Item id handed over by another screen: written into the search field, consumed once. */
+function takeSearchIntent(): void {
+  const itemId = takeForgeSearch(connection.accountId)
+  if (itemId !== null) f.setQuery(String(itemId))
+}
+watch(pendingForgeSearch, takeSearchIntent, { immediate: true })
+onActivated(() => { takeSearchIntent(); f.activate() })
 onDeactivated(() => f.deactivate())
 
 const detail = computed(() => f.selectedRecipeId.value !== null)
