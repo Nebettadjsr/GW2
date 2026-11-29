@@ -517,7 +517,7 @@ try {
   const metadataReads = pathCount(METADATA_PATH)
   const luckReads = pathCount(LUCK_PATH)
   const refreshing = nextAnswer(PRICES_PATH)
-  await page.getByTestId('stale-refresh').click()
+  await page.locator('[data-test="stale-refresh"]').click()
   pricesBody = await liveBody(refreshing, PRICES_PATH)
   await page.waitForFunction(
     (expected) =>
