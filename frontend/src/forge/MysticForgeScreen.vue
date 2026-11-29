@@ -35,7 +35,10 @@ onMounted(() => f.activate())
 /** Item id handed over by another screen: written into the search field, consumed once. */
 function takeSearchIntent(): void {
   const itemId = takeForgeSearch(connection.accountId)
-  if (itemId !== null) f.setQuery(String(itemId))
+  if (itemId === null) return
+  // KeepAlive may preserve an open project: close it so the requested overview is visible at once.
+  if (f.selectedRecipeId.value !== null) f.back()
+  f.setQuery(String(itemId))
 }
 watch(pendingForgeSearch, takeSearchIntent, { immediate: true })
 onActivated(() => { takeSearchIntent(); f.activate() })

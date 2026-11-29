@@ -67,6 +67,23 @@ describe('Mystic Forge page taking the intent', () => {
     expect(takeForgeSearch('acc-1')).toBeNull()
     w.unmount()
   })
+  it('closes an open project when consuming the intent, without reloading it', async () => {
+    let projectLoads = 0
+    const projApi = { loadCatalogue: async () => catalogue, loadProject: async () => { projectLoads++; return null } } as unknown as MysticForgeApi
+    const w = mount(MysticForgeScreen, { props: { api: projApi } })
+    await flushPromises()
+    await w.findAll('[data-test="forge-row"]')[0]!.trigger('click')
+    await flushPromises()
+    const loadsAfterOpen = projectLoads
+    expect(w.find('[data-test="forge-overview"]').attributes('style') ?? '').toContain('display: none')
+    requestForgeSearch('acc-1', 999)
+    await flushPromises()
+    expect(w.find('[data-test="forge-overview"]').attributes('style') ?? '').not.toContain('display: none')
+    expect((w.find('[data-test="forge-search"]').element as HTMLInputElement).value).toBe('999')
+    expect(w.findAll('[data-test="forge-row"]')).toHaveLength(1)
+    expect(projectLoads).toBe(loadsAfterOpen)
+    w.unmount()
+  })
   it('leaves an intent of another account pending and the list unfiltered', async () => {
     requestForgeSearch('acc-2', 999)
     const w = mount(MysticForgeScreen, { props: { api } })
