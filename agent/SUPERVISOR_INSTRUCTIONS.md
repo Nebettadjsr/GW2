@@ -22,7 +22,8 @@ implementation and its limits.
   monitoring.
 - Merge what the automatic gate does not take (harness or manifest changes, unresolved gaps, own PRs) by the
   supervised-merge procedure in the workflow document: all checks green on the current head, the Codex
-  summary for that head without unresolved findings, every Codex thread answered after the fix and resolved,
+  summary for that head without unresolved findings, every Codex thread answered after the fix and resolved (after three rework rounds the review-loop rule of the workflow
+  document applies),
   a behind branch updated and re-checked. A new head needs fresh report, review and check evidence.
 - Obtain explicit Product Owner acceptance of new UI layouts in the running local app unless publication of
   that concrete result is already authorized. Provide the page and navigation; screenshots only when
