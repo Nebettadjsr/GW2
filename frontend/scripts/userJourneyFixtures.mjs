@@ -216,6 +216,13 @@ export function createJourneyBackend() {
         }
         return sendJson(200, value)
       }
+      if (path === '/api/mystic-forge/menu-items') {
+        assert.equal(request.method, 'GET')
+        assert.equal(ticket, undefined, 'Public menu item sets carried account context')
+        assert.equal(key, undefined, 'Public menu item sets carried a key')
+        const ids = [19721, 24277, 44602, 23041, 89409, 67027, 19986, 19745, 87001]
+        return sendJson(200, { forgeItemIds: ids, craftingItemIds: ids })
+      }
       const summary = /^\/api\/mystic-forge\/items\/(\d+)\/summary$/.exec(path)
       if (summary) {
         assert.equal(request.method, 'GET')

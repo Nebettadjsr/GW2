@@ -31,7 +31,7 @@ process.channel?.unref()
 const PREFIX = 'gw2.materialProtection.v1.00000000-0000-4000-8000-000000000194'
 const session = createControlledAccountSession({ calculationRoutes: [TABLE, DETAIL], searchQueries: ['Copper Ore', '19698'],
   searchResults: { '19698': [11] },
-  accountReadRoutes: ['/api/account/bank', '/api/account/materials'] })
+  accountReadRoutes: ['/api/account/bank', '/api/account/materials'], publicReadRoutes: ['/api/mystic-forge/menu-items'] })
 const failures = []
 const steps = []
 let stock = 300
@@ -42,6 +42,10 @@ function answerApi(context) {
   if (session.answer(context)) return
   const { url, body, sendJson } = context
   try {
+    if (url.pathname === '/api/mystic-forge/menu-items') {
+      const ids = [ITEM, 19721, 19698, 900001]
+      return sendJson(200, { forgeItemIds: ids, craftingItemIds: ids })
+    }
     if (url.pathname === '/api/account/bank') return sendJson(200, bankSnapshot(stock))
     if (url.pathname === '/api/account/materials') return sendJson(200, materials)
     if (url.pathname === '/api/crafting/selector-options') return sendJson(200, {

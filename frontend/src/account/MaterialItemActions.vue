@@ -59,8 +59,15 @@ watch(() => props.target, async (target, previous) => {
   menu.value?.querySelector<HTMLElement>('button')?.focus()
 })
 
-// Nothing to offer: release the target so the parent state is clean and the next right-click starts fresh.
-watch(empty, isEmpty => { if (isEmpty && props.target !== null) emit('close') })
+// Nothing to offer: release the target so the parent state is clean, and give focus back to the opener.
+watch(empty, isEmpty => { if (isEmpty && props.target !== null) close() })
+// A late set can remove the focused entry: move focus to a surviving entry so keyboard handling keeps working.
+watch([showForge, showProfit], async () => {
+  if (props.target === null || empty.value || mode.value !== 'menu') return
+  await nextTick()
+  const el = menu.value
+  if (el !== null && !el.contains(document.activeElement)) el.querySelector<HTMLElement>('button')?.focus()
+})
 
 function restoreFocus(): void {
   const el = opener

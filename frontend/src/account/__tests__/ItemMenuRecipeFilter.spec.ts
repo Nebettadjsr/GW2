@@ -116,3 +116,34 @@ it('loads the sets once per session', async () => {
   await rightClick(w)
   expect(load).toHaveBeenCalledTimes(1)
 })
+
+describe('a set that arrives while the menu is open', () => {
+  function delayed(loaded: MenuItemSets) {
+    let resolve: (value: MenuItemSets) => void = () => undefined
+    vi.spyOn(mysticForgeApi, 'loadMenuItems').mockReturnValue(new Promise(r => { resolve = r }))
+    return () => resolve(loaded)
+  }
+
+  it('moves focus to a surviving entry when the focused one is removed', async () => {
+    const release = delayed(sets([ITEM], []))
+    const w = await open('inventory')
+    await rightClick(w)
+    expect(document.activeElement?.getAttribute('data-test')).toBe('menu-open-profit')
+    release()
+    await flushPromises()
+    expect(entries(w)).toMatchObject({ menu: true, profit: false, forge: true })
+    expect(document.activeElement?.getAttribute('data-test')).toBe('menu-open-forge')
+  })
+
+  it('closes the menu and restores focus to the opener when nothing is left', async () => {
+    const release = delayed(sets([], []))
+    const w = await open('inventory')
+    const tile = w.get('[data-test="inventory-slot"]').element as HTMLElement
+    tile.focus()
+    await rightClick(w)
+    release()
+    await flushPromises()
+    expect(entries(w).menu).toBe(false)
+    expect(document.activeElement).toBe(tile)
+  })
+})
