@@ -68,6 +68,13 @@ jobs:
           persist-credentials: false
           fetch-depth: 0
 
+      - name: Note a new game build (patch notes)
+        # Deterministic and independent of the comparison below: one issue per new game build, labelled
+        # `game-build`, so the supervisor knows when the patch notes are worth reading. Never fails the night.
+        if: inputs.test_run != true
+        continue-on-error: true
+        run: python .github/scripts/note_game_build.py
+
       - name: Decide whether anything changed since the last check
         id: scope
         env:

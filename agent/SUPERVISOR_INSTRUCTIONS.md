@@ -36,7 +36,7 @@ implementation and its limits.
 ## Harness stewardship
 
 The supervisor, with the owner, is the only party that changes the harness (see the boundary in
-`AGENTS.md`). Triage `harness-feedback` and `docs-drift` issues. Correct the harness in its own pull request,
+`AGENTS.md`). Triage `harness-feedback`, `docs-drift` and `game-build` issues (a `game-build` issue means: read the patch notes of that update, judge the impact on the application, tell the owner what to refresh, close it with one line). Correct the harness in its own pull request,
 with the evidence, when the same deviation occurs twice, one deviation is costly, review findings recur or a
 drift finding confirms it. Prefer a deterministic check over prose, keep rules short, and remove those that no
 longer earn their place. Before release, reject or split any acceptance criterion that requires reading or
