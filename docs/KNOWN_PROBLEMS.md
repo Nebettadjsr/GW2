@@ -11,7 +11,7 @@ the retired capacity programme. Select any improvement through a bounded approve
 
 **Risk:** a stack moved between stores can temporarily appear in both cached source generations until the corresponding sources refresh. Single-writer admission prevents the previously claimed concurrent same-account writer race; it does not make independently refreshed source snapshots coherent.
 
-**Follow-up:** decide whether coherent cross-source publication is needed and preserve the accepted refresh scope and honest freshness reporting. Do not equate this finding with accepted upstream API lag.
+**Decision (owner, 29 November 2026):** accepted as is. The case is a rare edge case that a user notices quickly and that heals itself with the next refresh of the sources. Coherent cross-source publication is not pursued; reconsider only if many users report it. Preserve the accepted refresh scope and honest freshness reporting. Do not equate this finding with accepted upstream API lag.
 
 Evidence: `application/ScopedAccountRefreshCoordinator.java`, `application/AccountRefreshService.java`, `application/ProfitInputSession.java`, `sync/AccountSync.java` and `repo/AccountSourcePublication.java`. Existing single-writer and repeatable-read tests verify those protections; they do not prove a coherent upstream instant.
 
@@ -21,7 +21,7 @@ Evidence: `application/ScopedAccountRefreshCoordinator.java`, `application/Accou
 
 **Risk:** repeated graph construction, indexing and root iteration may do avoidable work. Shared dependency, alternative-recipe and valuation needs make filtering the entire graph to visible rows unsafe.
 
-**Follow-up:** consider graph-generation reuse and separate evaluation roots from the complete dependency graph, with targeted equivalence checks when pursued. No new load-testing programme or measured production speedup is claimed.
+**Decision (owner, 29 November 2026):** stays open without scheduled work until a measurement or a user report shows a real delay. Then consider graph-generation reuse and separate evaluation roots from the complete dependency graph, with targeted equivalence checks. No new load-testing programme or measured production speedup is claimed.
 
 Evidence: `repo/CraftingGraphCache.loadForSnapshot`, `application/CraftingProfitService`, `craft/CraftingPlanner`, `repo/RecipeRepository`.
 
