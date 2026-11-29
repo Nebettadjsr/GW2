@@ -44,7 +44,8 @@ The workflow commits, pushes and publishes PR evidence.
 
 ## Checks and care
 
-Before finishing, run the affected gates and report their exact results: in `backend/`
+Before finishing, run the affected gates and report their exact results (if `frontend/node_modules` is missing,
+run `npm ci` in `frontend/` first; the run starts without it): in `backend/`
 `./mvnw test` (includes Checkstyle, Error Prone and the ArchUnit architecture rules), in
 `frontend/` `npm run lint`, `npm run type-check` and the relevant Vitest files. If a gate
 rejects your change, fix the code. Never edit gate configuration, the ArchUnit store or the
