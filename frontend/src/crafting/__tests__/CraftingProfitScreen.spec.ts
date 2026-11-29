@@ -200,7 +200,7 @@ describe('CraftingProfitScreen', () => {
     await wrapper.find('[data-test="sort-outputName"]').trigger('click')
     const sortedBeforeReload = wrapper.findAll('[data-test="profit-row"]').map((row) => row.text())
 
-    await wrapper.find('[data-test="refresh-data-and-results"]').trigger('click')
+    await wrapper.find('[data-test="stale-refresh"]').trigger('click')
     await flushPromises()
 
     expect(api.profitRequests.at(3)).toEqual({
@@ -224,7 +224,7 @@ describe('CraftingProfitScreen', () => {
       characterOptions: selectorOptions.characterOptions.slice(0, 1)
     }
     api.selectorHandler = () => Promise.resolve(withoutThatCharacter)
-    await wrapper.find('[data-test="refresh-data-and-results"]').trigger('click')
+    await wrapper.find('[data-test="stale-refresh"]').trigger('click')
     await flushPromises()
 
     expect((wrapper.find('[data-test="scope-selector"]').element as HTMLSelectElement).value).toBe('ALL')
@@ -494,7 +494,7 @@ describe('CraftingProfitScreen', () => {
     await selectRecipe(wrapper, lessProfitableRow.outputName as string)
 
     api.profitHandler = () => Promise.resolve(profitResponse([profitableRow]))
-    await wrapper.find('[data-test="refresh-data-and-results"]').trigger('click')
+    await wrapper.find('[data-test="stale-refresh"]').trigger('click')
     await flushPromises()
 
     expect(wrapper.find('[data-test="detail-name"]').exists()).toBe(false)
@@ -533,7 +533,7 @@ describe('CraftingProfitScreen', () => {
     await wrapper.find('[data-test="sort-outputName"]').trigger('click')
     await selectRecipe(wrapper, lessProfitableRow.outputName as string)
 
-    await wrapper.find('[data-test="refresh-data-and-results"]').trigger('click')
+    await wrapper.find('[data-test="stale-refresh"]').trigger('click')
     await flushPromises()
 
     expect((wrapper.find('[data-test="search"]').element as HTMLInputElement).value).toBe('o')
@@ -871,7 +871,7 @@ describe('CraftingProfitScreen', () => {
 
     // But a replacement result set without that recipe still clears it, as WEB-005 requires.
     api.profitHandler = () => Promise.resolve(profitResponse([profitableRow]))
-    await wrapper.find('[data-test="refresh-data-and-results"]').trigger('click')
+    await wrapper.find('[data-test="stale-refresh"]').trigger('click')
     await flushPromises()
     expect(wrapper.find('[data-test="detail-name"]').exists()).toBe(false)
   })
@@ -885,7 +885,7 @@ describe('CraftingProfitScreen', () => {
     await typeMaximum(wrapper, '3')
     await wrapper.find('[data-test="show-all"]').setValue(true)
 
-    await wrapper.find('[data-test="refresh-data-and-results"]').trigger('click')
+    await wrapper.find('[data-test="stale-refresh"]').trigger('click')
     await flushPromises()
 
     expect(isChecked(wrapper, 'filter-zero-craftable')).toBe(false)

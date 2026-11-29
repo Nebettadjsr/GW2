@@ -166,12 +166,12 @@ function onReload(): void {
       <template #actions>
         <button
           type="button"
-          class="button--primary"
+          class="button--refresh"
           data-test="discovery-reload"
           :disabled="discovery.isLoading.value"
           @click="onReload"
         >
-          Refresh prices &amp; results
+          Refresh
         </button>
       </template>
     </PageHeader>

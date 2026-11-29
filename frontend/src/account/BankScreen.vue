@@ -103,8 +103,11 @@ const tabs = computed(() => {
   <div class="screen" data-test="bank-screen">
     <!-- The shared heading block, which carries the hooks `App.vue` moves focus to after a
          navigation and groups this page's own actions. -->
-    <PageHeader heading="Bank" />
-    <StaleDataStatus :state="automatic.updating.value ? 'refreshing' : automatic.failed.value ? 'failed' : 'idle'" :has-data="!!bank.data.value?.slots" @refresh="automatic.run(true)" />
+    <PageHeader heading="Bank">
+      <template #actions>
+        <StaleDataStatus :state="automatic.updating.value ? 'refreshing' : automatic.failed.value ? 'failed' : 'idle'" :has-data="!!bank.data.value?.slots" @refresh="automatic.run(true)" />
+      </template>
+    </PageHeader>
 
     <MaterialSelectionBar view="bank" :item-ids="pageItemIds" />
     <MaterialItemActions view="bank" :target="actionTarget" @close="actionTarget = null" />

@@ -420,6 +420,24 @@ button:disabled {
   border-color: var(--color-highlight);
 }
 
+/* The refresh action looks like the active navigation tab (raised surface, gold border, gold bar below), not
+   like a filled primary button; one per page, in the page header's actions. */
+.button--refresh {
+  border: 2px solid var(--color-stale);
+  background: var(--color-raised);
+  box-shadow: inset 0 -2px 0 0 var(--color-stale);
+  font-weight: 600;
+}
+
+.button--refresh:hover:not(:disabled) {
+  border-color: var(--color-stale);
+  background: var(--color-surface);
+}
+
+.button--refresh:disabled {
+  box-shadow: none;
+}
+
 input,
 select {
   min-height: 2.5rem;

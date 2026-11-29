@@ -1081,7 +1081,7 @@ describe('Crafting Profit provisional refresh workflow', () => {
       const { wrapper, clock } = await openScreen(api, sync)
       expect(sync.statusReads).toHaveLength(1)
 
-      await wrapper.find('[data-test="refresh-data-and-results"]').trigger('click')
+      await wrapper.find('[data-test="stale-refresh"]').trigger('click')
       await flushPromises()
       const pollsAfterReload = sync.statusReads.length
       expect(pollsAfterReload).toBe(2)
@@ -1130,7 +1130,7 @@ describe('Crafting Profit provisional refresh workflow', () => {
       const sync = recordingSyncApi(statesByTask({ 'task-account-1': 'SUCCEEDED' }))
       const { wrapper } = await openScreen(api, sync)
 
-      await wrapper.find('[data-test="refresh-data-and-results"]').trigger('click')
+      await wrapper.find('[data-test="stale-refresh"]').trigger('click')
       await flushPromises()
 
       expect(sync.writes).toEqual([])

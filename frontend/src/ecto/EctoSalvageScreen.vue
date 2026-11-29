@@ -563,20 +563,22 @@ onBeforeUnmount(() => {
 
 <template>
   <div class="screen" data-test="ecto-screen">
-    <div class="page-heading-wrap">
-      <PageHeader
-        heading="Ecto Salvage"
-        intro="Calculate how much Luck really costs after selling the Crystalline Dust recovered from salvaging your Ectos."
-      />
-      <button
-        type="button"
-        class="tp-refresh-button"
-        :disabled="tpRefreshing"
-        @click="refreshTradingPostPrices"
-      >
-        {{ tpRefreshing ? 'Refreshing…' : 'Refresh TP prices' }}
-      </button>
-    </div>
+    <PageHeader
+      heading="Ecto Salvage"
+      intro="Calculate how much Luck really costs after selling the Crystalline Dust recovered from salvaging your Ectos."
+    >
+      <template #actions>
+        <button
+          type="button"
+          class="button--refresh"
+          data-test="tp-refresh"
+          :disabled="tpRefreshing"
+          @click="refreshTradingPostPrices"
+        >
+          Refresh
+        </button>
+      </template>
+    </PageHeader>
 
     <p v-if="tpRefreshError" class="notice notice--warning" role="alert">
       {{ tpRefreshError }}
@@ -1068,16 +1070,6 @@ onBeforeUnmount(() => {
 /* Only page-specific layout lives here. Shared controls, panels, fieldsets,
    typography, colors, spacing and table-region styling come from styles.css. */
 
-.page-heading-wrap {
-  position: relative;
-}
-
-.tp-refresh-button {
-  position: absolute;
-  top: 0;
-  right: 0;
-}
-
 .tp-disclaimer-row {
   display: flex;
   justify-content: flex-end;
@@ -1530,11 +1522,6 @@ onBeforeUnmount(() => {
 }
 
 @media (max-width: 48rem) {
-  .tp-refresh-button {
-    position: static;
-    margin-bottom: var(--space-3);
-  }
-
   .salvage-header {
     display: none;
   }

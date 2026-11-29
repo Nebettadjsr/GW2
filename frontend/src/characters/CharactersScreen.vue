@@ -180,17 +180,17 @@ const inventoryProblem = computed(() => {
       <template v-if="c.selectedName.value !== null && c.shownDetail.value" #subtitle>
         <span :style="{ color: professionColors[c.shownDetail.value.profession] }" data-test="character-subtitle">Lvl {{ c.shownDetail.value.level ?? '?' }} {{ c.shownDetail.value.race }} {{ c.activeElite.value ?? c.shownDetail.value.profession }}</span>
       </template>
-      <template v-if="c.selectedName.value !== null || characters.length > 0" #actions>
+      <template #actions>
         <button v-if="c.selectedName.value !== null" type="button" data-test="character-back" @click="back()">← All characters</button>
-        <label v-else class="roster-sort">
+        <label v-else-if="characters.length > 0" class="roster-sort">
           <span>Sort by</span>
           <select v-model="rosterSort" data-test="roster-sort">
             <option v-for="sort in ROSTER_SORTS" :key="sort.value" :value="sort.value">{{ sort.label }}</option>
           </select>
         </label>
+        <StaleDataStatus :state="automatic.updating.value ? 'refreshing' : automatic.failed.value ? 'failed' : 'idle'" :has-data="!!c.roster.value" @refresh="automatic.run(true)" />
       </template>
     </PageHeader>
-    <StaleDataStatus :state="automatic.updating.value ? 'refreshing' : automatic.failed.value ? 'failed' : 'idle'" :has-data="!!c.roster.value" @refresh="automatic.run(true)" />
 
     <!-- Roster -->
     <p v-if="c.rosterPhase.value === 'loading' && !c.roster.value" class="notice notice--info" role="status" data-test="roster-loading">Loading characters…</p>

@@ -57,8 +57,11 @@ function presetSelected(preset: MaterialPreset): boolean {
   <div class="screen" data-test="materials-screen">
     <!-- The shared heading block, which carries the hooks `App.vue` moves focus to after a
          navigation and groups this page's own actions. -->
-    <PageHeader heading="Materials" />
-    <StaleDataStatus :state="automatic.updating.value ? 'refreshing' : automatic.failed.value ? 'failed' : 'idle'" :has-data="!!materials.data.value?.categories" @refresh="automatic.run(true)" />
+    <PageHeader heading="Materials">
+      <template #actions>
+        <StaleDataStatus :state="automatic.updating.value ? 'refreshing' : automatic.failed.value ? 'failed' : 'idle'" :has-data="!!materials.data.value?.categories" @refresh="automatic.run(true)" />
+      </template>
+    </PageHeader>
     <MaterialSelectionBar view="materials" :item-ids="pageItemIds" />
     <MaterialItemActions view="materials" :target="actionTarget" @close="actionTarget = null" />
     <div class="stack">

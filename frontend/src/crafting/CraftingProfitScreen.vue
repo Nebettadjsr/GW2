@@ -252,13 +252,18 @@ function onReload(): void {
   void profit.reload()
 }
 
+/**
+ * The one shared refresh button: normally the page's reload; after a recovery failed it is the page's bounded
+ * explicit retry of that recovery (the same two actions the page had behind two separate buttons).
+ */
+function onRefresh(): void {
+  if (profit.recoveryFailure.value !== null) void profit.retryRefresh()
+  else void profit.reload()
+}
+
 const staleState = computed<'idle' | 'refreshing' | 'failed'>(() =>
   profit.recoveryFailure.value !== null ? 'failed'
     : (profit.isProvisional.value || profit.isPending.value) && profit.isRecovering.value ? 'refreshing' : 'idle')
-
-function onRetryRefresh(): void {
-  void profit.retryRefresh()
-}
 
 function onMaximumDisplayedChange(event: Event): void {
   const target = event.target
@@ -271,33 +276,25 @@ function onMaximumDisplayedChange(event: Event): void {
   <div class="screen">
     <PageHeader heading="Crafting Profit">
       <template #actions>
-        <button
-          type="button"
-          class="button--primary"
-          data-test="refresh-data-and-results"
+        <!-- The shared stale-data convention; its one button is this page's refresh (the calculation is
+             asked for again and the backend admits the refresh its inputs still need). -->
+        <StaleDataStatus
+          :state="staleState"
+          :has-data="profit.hasResult.value"
           :disabled="profit.isLoading.value"
-          @click="onReload"
-        >
-          Refresh data &amp; results
-        </button>
+          @refresh="onRefresh"
+        />
       </template>
     </PageHeader>
 
-    <!-- The shared stale-data convention; its button is the page's existing bounded retry, and the
-         backend's freshness detail lines are supplied only while this page has some. -->
-    <StaleDataStatus
-      :state="staleState"
-      :has-data="profit.hasResult.value"
-      @refresh="onRetryRefresh"
-    >
-      <ProfitRefreshStatus
-        :is-recovering="profit.isRecovering.value"
-        :is-provisional="profit.isProvisional.value"
-        :is-pending="profit.isPending.value"
-        :failure="profit.recoveryFailure.value"
-        :freshness="profit.freshness.value"
-      />
-    </StaleDataStatus>
+    <!-- The backend's freshness detail lines appear only while this page has some. -->
+    <ProfitRefreshStatus
+      :is-recovering="profit.isRecovering.value"
+      :is-provisional="profit.isProvisional.value"
+      :is-pending="profit.isPending.value"
+      :failure="profit.recoveryFailure.value"
+      :freshness="profit.freshness.value"
+    />
 
     <section class="controls-panel" aria-label="Crafting profit controls">
       <div class="controls-grid">
