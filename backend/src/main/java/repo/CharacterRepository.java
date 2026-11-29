@@ -32,6 +32,22 @@ public class CharacterRepository {
         }
     }
 
+    /**
+     * The names on the account's published roster: empty when the CHARACTERS source was never
+     * published for the scope, a present (possibly empty) list when it was. Lets a caller tell a
+     * published empty roster from a roster that does not exist yet.
+     */
+    public java.util.Optional<List<String>> loadPublishedCharacterNames(model.AccountScope scope)
+            throws SQLException {
+        try (Connection con = Db.open()) {
+            ManagedSchema.requireManagedAccountSchema(con, "characters");
+            if (new AccountSourceStateRepository().read(con, scope, AccountSyncStateRepository.CHARACTERS).isEmpty()) {
+                return java.util.Optional.empty();
+            }
+            return java.util.Optional.of(loadAllCharacterNames(con, scope));
+        }
+    }
+
     /** @see #loadAllCharacterNames(model.AccountScope) */
     public List<String> loadAllCharacterNames(Connection con, model.AccountScope scope) throws SQLException {
         ManagedSchema.requireManagedAccountSchema(con, "characters");

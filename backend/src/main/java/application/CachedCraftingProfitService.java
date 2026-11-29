@@ -77,7 +77,11 @@ public class CachedCraftingProfitService {
     /** The names of the characters one account owns, read without recording activity. */
     @FunctionalInterface
     public interface CharacterRoster {
-        List<String> namesOf(AccountScope scope) throws DataStoreException;
+        /**
+         * The names on the account's published roster (possibly empty: a published empty roster), or
+         * {@link Optional#empty()} when the CHARACTERS source was never published for the scope.
+         */
+        Optional<List<String>> namesOf(AccountScope scope) throws DataStoreException;
     }
 
     /** The selected character is not on the authorized account's roster; nothing was calculated. */
@@ -95,13 +99,14 @@ public class CachedCraftingProfitService {
 
     /**
      * A selected character must be on the account's published roster before activity, capture or
-     * calculation. An account whose roster was never published has nothing to compare with; that
-     * stays the pending (no-result) case rather than a rejection.
+     * calculation. A published roster rejects every name not on it, including any name when the
+     * published roster is empty. An account whose roster was never published has nothing to compare
+     * with; that stays the pending (no-result) case rather than a rejection.
      */
     private void verifyCharacter(AccountScope scope, DiscChoice choice) throws DataStoreException {
         if (roster == null || choice == null || choice.kind != DiscChoice.Kind.CHAR_DISCIPLINE) return;
-        List<String> owned = roster.namesOf(scope);
-        if (!owned.isEmpty() && !owned.contains(choice.charName)) throw new CharacterNotOwnedException();
+        Optional<List<String>> owned = roster.namesOf(scope);
+        if (owned.isPresent() && !owned.get().contains(choice.charName)) throw new CharacterNotOwnedException();
     }
 
     /**
