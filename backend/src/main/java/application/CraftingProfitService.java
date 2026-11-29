@@ -237,6 +237,23 @@ public class CraftingProfitService {
         return all;
     }
 
+    /**
+     * Whether any recipe this calculation can use, nested recipes included, consumes a currency; only then can the
+     * wallet change a result. Uses the already cached graph (plus the Forge/vendor recipes when {@code withForge}).
+     */
+    public boolean currencyReachable(boolean withForge) {
+        List<Recipe> recipes;
+        try {
+            recipes = graphCache.load().getRecipes();
+        } catch (Exception e) {
+            throw new RuntimeException("Failed to load crafting graph cache", e);
+        }
+        if (recipes.stream().anyMatch(r -> !r.currencies.isEmpty())) return true;
+        return withForge && (MysticForgeCatalogLoader.bundled().recipes().stream().anyMatch(r -> !r.currencies.isEmpty())
+                || craft.VendorAcquisitions.recipes().stream().anyMatch(r -> !r.currencies.isEmpty())
+                || craft.VendorAcquisitions.forgeProjectRecipes().stream().anyMatch(r -> !r.currencies.isEmpty()));
+    }
+
     private List<Recipe> forgeProducers() throws SQLException {
         List<Recipe> producers = new ArrayList<>();
         try {

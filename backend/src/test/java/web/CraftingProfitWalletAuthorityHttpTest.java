@@ -56,10 +56,13 @@ class CraftingProfitWalletAuthorityHttpTest {
                 .setControllerAdvice(new ApiExceptionHandler()).build();
     }
 
+    private boolean currencyPath = true;
+
     private CachedCraftingProfitService service() {
         return new CachedCraftingProfitService(
                 scope -> ProfitInputSession.detached(scope),
                 session -> new CraftingProfitService(null, null, null, null, null, null, null, session) {
+                    @Override public boolean currencyReachable(boolean withForge) { return currencyPath; }
                     @Override public ProfitData reload(repo.DiscChoice choice, craft.CraftingSettings settings) {
                         walletAuthorizedAtCalculation.add(session.walletAuthorized());
                         return new ProfitData(List.of(), List.of(), Map.of(), Map.of(), Map.of());

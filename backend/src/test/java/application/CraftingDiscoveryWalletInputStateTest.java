@@ -73,8 +73,23 @@ class CraftingDiscoveryWalletInputStateTest {
         }
     }
 
+    private static final craft.Recipe ITEM_ONLY = new craft.Recipe(1, 100, 1, 0, "Artificer", java.util.List.of());
+    private static final craft.Recipe CURRENCY = craft.Recipe.vendor(-5, 200, 1,
+            java.util.List.of(new craft.CurrencyRequirement(1, 10)), 0);
+
+    private static repo.CraftingGraphCache graph(craft.Recipe... recipes) {
+        return new repo.CraftingGraphCache(null) {
+            @Override public craft.CraftingGraph load() { return new craft.CraftingGraph(java.util.List.of(recipes)); }
+        };
+    }
+
+    /** The graph reaches a currency requirement, so an authorized wallet is tracked (the pre-#376 fixture). */
     private CraftingDiscoveryService service(boolean wallet) {
-        return new CraftingDiscoveryService(null, null, null, null, (scope, clock) -> null)
+        return service(wallet, ITEM_ONLY, CURRENCY);
+    }
+
+    private CraftingDiscoveryService service(boolean wallet, craft.Recipe... recipes) {
+        return new CraftingDiscoveryService(null, null, graph(recipes), null, (scope, clock) -> null)
                 .withFreshness(CLOCK, Duration.ofHours(1)).forScope(AccountScope.of(A), wallet);
     }
 
@@ -109,6 +124,22 @@ class CraftingDiscoveryWalletInputStateTest {
         assertFalse(state.stale().contains("WALLET"));
         assertTrue(state.needingRefresh().isEmpty());
         assertFalse(CraftingDiscoveryService.SOURCES.contains("WALLET"), "never a mandatory source");
+    }
+
+    @Test
+    void anItemOnlyGraphNeverTracksOrDemandsTheWalletEvenWhenAuthorized() throws Exception {
+        assertTrue(service(true, ITEM_ONLY).inputState().needingRefresh().isEmpty(), "unpublished wallet not requested");
+        marker("WALLET", NOW.minus(Duration.ofHours(3)));
+        var state = service(true, ITEM_ONLY).inputState();
+        assertFalse(state.stale().contains("WALLET"), "an expired wallet is irrelevant to item-only results");
+        assertTrue(state.needingRefresh().isEmpty());
+    }
+
+    @Test
+    void aCurrencyRequirementOnlyReachedThroughNestedRecipesStillTracksTheWallet() throws Exception {
+        var nestedParent = new craft.Recipe(2, 300, 1, 0, "Artificer",
+                java.util.List.of(new craft.Ingredient(200, 1)));
+        assertEquals(Set.of("WALLET"), service(true, nestedParent, CURRENCY).inputState().needingRefresh());
     }
 
     @Test

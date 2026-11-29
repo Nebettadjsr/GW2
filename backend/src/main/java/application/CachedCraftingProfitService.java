@@ -206,10 +206,12 @@ public class CachedCraftingProfitService {
         verifyProof(keyed);
         verifyCharacter(scope, choice);
         boolean wallet = walletAuthorized(readContext, keyed);
-        try (ProfitInputSession session = sessions.open(scope).authorizeWallet(wallet)) {
+        try (ProfitInputSession session = sessions.open(scope)) {
+            CraftingProfitService service = authorizedService(session, wallet, settings);
+            wallet = session.walletAuthorized();
             captured = capture(session, scope, wallet, settings);
             if (captured.usable()) {
-                data = profitServices.apply(session).reload(choice, settings);
+                data = (service != null ? service : profitServices.apply(session)).reload(choice, settings);
             }
         }
 
@@ -255,10 +257,13 @@ public class CachedCraftingProfitService {
         verifyProof(keyed);
         verifyCharacter(scope, choice);
         boolean wallet = walletAuthorized(readContext, keyed);
-        try (ProfitInputSession session = sessions.open(scope).authorizeWallet(wallet)) {
+        try (ProfitInputSession session = sessions.open(scope)) {
+            CraftingProfitService service = authorizedService(session, wallet, settings);
+            wallet = session.walletAuthorized();
             captured = capture(session, scope, wallet, settings);
             if (captured.usable()) {
-                detail = profitServices.apply(session).resolveDetail(recipeId, choice, settings);
+                detail = (service != null ? service : profitServices.apply(session))
+                        .resolveDetail(recipeId, choice, settings);
             }
         }
 
@@ -299,8 +304,10 @@ public class CachedCraftingProfitService {
         }
         verifyProof(keyed);
         boolean wallet = walletAuthorized(readContext, keyed);
-        try (ProfitInputSession session = sessions.open(scope).authorizeWallet(wallet)) {
-            CraftingProfitService service = profitServices.apply(session);
+        try (ProfitInputSession session = sessions.open(scope)) {
+            CraftingProfitService service = authorizedService(session, wallet, null);
+            if (service == null) service = profitServices.apply(session);
+            wallet = session.walletAuthorized();
             // Source identity and price demand are this project's own public path, never the ordinary set or the
             // whole catalogue.
             java.util.Set<Integer> pathIds = service.forgeProjectPriceIds(recipeId, settings);
@@ -309,6 +316,24 @@ public class CachedCraftingProfitService {
             if (captured.usable()) data = service.planForgeProject(recipeId, target, settings);
         }
         return new ForgeProjectOutcome(data, false, describe(requestId, captured, data != null, scope, keyed));
+    }
+
+    /**
+     * Applies the wallet decision to the session: the wallet is tracked only when the request is authorized AND the
+     * calculation's graph has a currency-consuming recipe (nested recipes included), so an item-only calculation
+     * behaves exactly as an unauthorized one. Returns the service created for that decision (null when none was
+     * needed), so the calculation reuses it rather than creating a second one.
+     */
+    private CraftingProfitService authorizedService(ProfitInputSession session, boolean authorized,
+                                                    CraftingSettings settings) {
+        CraftingProfitService service = null;
+        boolean tracked = false;
+        if (authorized) {
+            service = profitServices.apply(session);
+            tracked = service.currencyReachable(settings == null || settings.allowMysticForge);
+        }
+        session.authorizeWallet(tracked);
+        return service;
     }
 
     /** Validated session authority; a presented key must additionally have proved its own wallet scope. */

@@ -470,12 +470,14 @@ class CachedCraftingProfitServiceTest {
                 List.of(RECIPE), List.of(RECIPE), Map.of(RECIPE.recipeId, RESULT), Map.of(), Map.of());
         /** The row a detail response recomputes from its own generation. */
         CraftResult cannedRow = RESULT;
+        boolean currencyPath = true;
         Runnable onReload;
 
         @Override
         public CraftingProfitService apply(ProfitInputSession session) {
             CraftingProfitService service = new CraftingProfitService(
                     null, null, null, null, null, null, null, session) {
+                @Override public boolean currencyReachable(boolean withForge) { return currencyPath; }
                 @Override
                 public ProfitData reload(DiscChoice choice, CraftingSettings settings) {
                     if (onReload != null) onReload.run();

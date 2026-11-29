@@ -50,6 +50,7 @@ class CachedCraftingProfitServiceScopedTest {
     private long sourceGeneration = 5L;
     private Instant evaluatedAt = NOW;
     private Instant walletCompletedAt = FRESH_AT;
+    private boolean currencyPath = true;
     private CraftResult calculationResult = RESULT;
     private final List<CraftingSettings> calculatedSettings = new ArrayList<>();
     private SQLException stateFailure;
@@ -222,6 +223,72 @@ class CachedCraftingProfitServiceScopedTest {
                         .freshness().calculationId(), "unknown wallet identity is stable too");
     }
 
+    private application.access.AccountContext walletContext(AccountScope scope) {
+        return new application.access.AccountContext(scope.id(),
+                java.util.Set.of(domain.access.AccountGrant.ACCOUNT, domain.access.AccountGrant.WALLET),
+                java.util.Set.of(), "ctx", NOW.plusSeconds(3600));
+    }
+
+    @Test
+    void anItemOnlyCalculationNeitherTracksNorDemandsTheWalletAndItsIdentityIgnoresIt() throws Exception {
+        currencyPath = false;
+        completedAt = NOW;
+        covered = true;
+        walletCompletedAt = NOW.minus(Duration.ofMinutes(15));
+        AccountScope scope = AccountScope.of("11111111-2222-3333-4444-555555555555");
+        var context = walletContext(scope);
+
+        var first = service().profit(scope, DiscChoice.all(), settings(), null, context);
+        walletCompletedAt = NOW.minusSeconds(1); // the wallet changed
+        evaluatedAt = NOW.plusSeconds(60);       // and the old publication would now be expired
+        var second = service().profit(scope, DiscChoice.all(), settings(), null, context);
+
+        assertEquals(first.freshness().calculationId(), second.freshness().calculationId());
+        assertTrue(first.freshness().accountSources().stream()
+                .noneMatch(src -> repo.AccountSyncStateRepository.WALLET.equals(src.source())), "no WALLET source");
+        assertFalse(first.freshness().sourceGenerations().containsKey(repo.AccountSyncStateRepository.WALLET));
+        assertTrue(tasks.admitted.isEmpty(), "no refresh demand for the wallet");
+    }
+
+    @Test
+    void aDirectOrNestedCurrencyRequirementTracksTheWalletAndItsChangeChangesIdentity() throws Exception {
+        currencyPath = true; // the graph has a currency-consuming recipe, directly or only through nested recipes
+        completedAt = NOW;
+        covered = true;
+        AccountScope scope = AccountScope.of("11111111-2222-3333-4444-555555555555");
+        var context = walletContext(scope);
+
+        var before = service().profit(scope, DiscChoice.all(), settings(), null, context);
+        walletCompletedAt = NOW.minusSeconds(1);
+        var after = service().profit(scope, DiscChoice.all(), settings(), null, context);
+
+        assertTrue(before.freshness().sourceGenerations().containsKey(repo.AccountSyncStateRepository.WALLET));
+        assertNotEquals(before.freshness().calculationId(), after.freshness().calculationId());
+    }
+
+    @Test
+    void aMissingWalletNeverBlocksAnItemOnlyResult() throws Exception {
+        currencyPath = false;
+        completedAt = NOW;
+        covered = true;
+        AccountScope scope = AccountScope.of("11111111-2222-3333-4444-555555555555");
+        var outcome = service().profit(scope, DiscChoice.all(), settings(), null, walletContext(scope));
+        assertTrue(outcome.hasResult());
+        assertTrue(outcome.freshness().resultAvailable());
+    }
+
+    @Test
+    void anUnauthorizedContextNeverTracksTheWalletEvenWithACurrencyPath() throws Exception {
+        currencyPath = true;
+        completedAt = NOW;
+        covered = true;
+        AccountScope scope = AccountScope.of("11111111-2222-3333-4444-555555555555");
+        var noWallet = new application.access.AccountContext(scope.id(),
+                java.util.Set.of(domain.access.AccountGrant.ACCOUNT), java.util.Set.of(), "ctx", NOW.plusSeconds(3600));
+        var outcome = service().profit(scope, DiscChoice.all(), settings(), null, noWallet);
+        assertFalse(outcome.freshness().sourceGenerations().containsKey(repo.AccountSyncStateRepository.WALLET));
+    }
+
     @Test
     void untrackedWalletExpiryDoesNotChangeItemOnlyCalculationIdentity() throws Exception {
         completedAt = NOW;
@@ -266,6 +333,7 @@ class CachedCraftingProfitServiceScopedTest {
                     }
                 },
                 session -> new CraftingProfitService(null, null, null, null, null, null, null, session) {
+                    @Override public boolean currencyReachable(boolean withForge) { return currencyPath; }
                     @Override public ProfitData reload(DiscChoice choice, CraftingSettings settings) {
                         calculatedSettings.add(settings);
                         return new ProfitData(List.of(RECIPE), List.of(RECIPE),

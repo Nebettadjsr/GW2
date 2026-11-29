@@ -109,6 +109,8 @@ class CachedCraftingProfitServiceKeyedTest {
         }
     }
 
+    private boolean currencyPath = true;
+
     private CachedCraftingProfitService service() {
         return new CachedCraftingProfitService(
                 scope -> {
@@ -116,6 +118,7 @@ class CachedCraftingProfitServiceKeyedTest {
                     return recordingSession(scope);
                 },
                 session -> new CraftingProfitService(null, null, null, null, null, null, null, session) {
+                    @Override public boolean currencyReachable(boolean withForge) { return currencyPath; }
                     @Override public ProfitData reload(DiscChoice choice, CraftingSettings settings) {
                         events.add("calculate");
                         return new ProfitData(List.of(RECIPE), List.of(RECIPE),

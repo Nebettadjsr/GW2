@@ -260,7 +260,7 @@ public class CraftingDiscoveryService {
         // Optional wallet: tracked only with authority. Unpublished is an explicit unknown (never pending,
         // never blocking item-only rows); an expired publication is stale like any other source.
         java.util.Set<String> optional = new java.util.TreeSet<>();
-        if (walletAuthorized) {
+        if (walletAuthorized && graphHasCurrencyRequirement()) {
             try (java.sql.Connection con = repo.Db.open()) {
                 var state = new repo.AccountSourceStateRepository().read(con, scope, repo.AccountSyncStateRepository.WALLET);
                 if (state.isEmpty()) optional.add(repo.AccountSyncStateRepository.WALLET);
@@ -270,6 +270,18 @@ public class CraftingDiscoveryService {
             }
         }
         return new InputState(missing, stale, optional);
+    }
+
+    /**
+     * Whether any recipe of the crafting graph (nested recipes included) consumes a currency; without one the
+     * wallet cannot influence a Discovery result, so it is neither tracked nor demanded.
+     */
+    private boolean graphHasCurrencyRequirement() throws SQLException {
+        try {
+            return graphCache.load().getRecipes().stream().anyMatch(r -> !r.currencies.isEmpty());
+        } catch (java.io.IOException e) {
+            throw new RuntimeException("Failed to load crafting graph cache", e);
+        }
     }
 
     /** Records ordinary authorized use (activity only, never freshness) for a request that calculated nothing. */
