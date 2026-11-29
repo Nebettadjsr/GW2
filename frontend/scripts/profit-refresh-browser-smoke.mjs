@@ -746,7 +746,7 @@ async function run() {
         (await tableProfits(page)).at(0) === CACHED_PROFIT,
       `The last usable rows were not retained: ${JSON.stringify(await tableProfits(page))}`
     )
-    check(await present(page, 'refresh-retry'), 'No retry is offered after recovery stopped.')
+    check(await present(page, 'stale-refresh'), 'No Refresh button (the retry) is offered after recovery stopped.')
     const failedAccount = await textOf(page, 'refresh-failed-account')
     const failedPrices = await textOf(page, 'refresh-failed-trading-post')
     // The values are the failedEnvelope fixture's own: three of four sources fresh, CHARACTERS
@@ -783,7 +783,7 @@ async function run() {
     ).length
     detailConsistency = 'FRESH_CALCULATION'
     phase = 'replace'
-    await page.click('[data-test="refresh-retry"]')
+    await page.click('[data-test="stale-refresh"]')
     await page.waitForFunction(
       (expected) =>
         document.querySelector('[data-test="total-profit"]')?.textContent?.replace(/\s+/g, ' ').trim() ===

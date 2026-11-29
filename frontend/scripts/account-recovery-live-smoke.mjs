@@ -107,7 +107,7 @@ try {
     await page.unroute('**/api/crafting/profit', profitRoute)
     await page.unroute('**/api/sync/account/crafting-profit', refreshRoute)
     const retried = page.waitForResponse((response) => new URL(response.url()).pathname === '/api/crafting/profit' && response.status() === 200)
-    await page.locator('[data-test="refresh-retry"]').click()
+    await page.locator('[data-test="stale-refresh"]').click()
     await retried
     await page.waitForFunction(() => !document.querySelector('[data-test="refresh-failed"]'))
   }
