@@ -91,7 +91,8 @@ public class MysticForgeApiController {
         this(profitService, accessHttp, catalog, items, tp, null, null, ordinaryRecipes);
     }
 
-    private MysticForgeApiController(CachedCraftingProfitService profitService, web.access.AccountAccessHttp accessHttp,
+    /** Full wiring; package-private so a test can supply the background-task facility the catalogue completion uses. */
+    MysticForgeApiController(CachedCraftingProfitService profitService, web.access.AccountAccessHttp accessHttp,
                                     Supplier<MysticForgeCatalog> catalog, ItemRepository items, TpPriceRepository tp,
                                     application.TradingPostRefreshCoordinator priceRefresh,
                                     application.BackgroundTasks tasks,
