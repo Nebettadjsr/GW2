@@ -168,7 +168,7 @@ jobs:
             Java 25 and disposable PostgreSQL are available with the CI environment variables.
             Before you write the report, invoke the `boundary-review` skill once and apply its checklist to
             your diff (the skill is part of the harness; use it, do not read or edit its files). Write the
-            standalone line `Boundary review: done` in the report, or `Boundary review: skill unavailable`
+            standalone line the skill tells you to write in the report, or `Boundary review: skill unavailable`
             if the skill could not be loaded.
             Run required database checks against isolated test schemas, never the public schema.
             This run allows ${{ steps.limits.outputs.max_turns }} turns. Batch related reads,

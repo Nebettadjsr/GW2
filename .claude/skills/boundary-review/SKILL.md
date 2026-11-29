@@ -26,3 +26,6 @@ Run this list against your diff once, then fix or report what it shows. Do not r
    path you may not edit is a harness gap: put it under `## Harness feedback`, do not skip it.
 7. **Report honestly.** One row per criterion with the concrete test; anything not run or not verifiable
    is written down as such.
+
+When the review is finished, put this exact standalone line in the run report:
+`Boundary review: done (code BR-4471)`
