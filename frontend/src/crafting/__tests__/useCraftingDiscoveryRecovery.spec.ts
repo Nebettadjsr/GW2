@@ -371,3 +371,100 @@ describe('refreshNow (the Refresh button)', () => {
     expect(state.isRefreshing.value).toBe(false)
   })
 })
+
+describe('refreshNow state table', () => {
+  const down = () => Promise.reject(new ApiRequestError('down', 'BACKEND_UNREACHABLE', null))
+  const empty = async () => ({ ...selectorOptions, characterOptions: [], characterOptionCount: 0 })
+  interface Row {
+    name: string
+    key: boolean
+    emptyScope?: boolean
+    start?: () => Promise<SyncTaskAccepted>
+    read?: () => Promise<SyncTaskStatus>
+    reloadFails?: boolean
+    calcFails?: boolean
+    // expected
+    rows: 'kept' | 'empty'
+    hasResult: boolean
+    failed: boolean
+    notice: string | null
+    calcs: number // calculation requests after the initial open
+  }
+  const rowsTable: Row[] = [
+    { name: 'no key, scope present, calculation ok', key: false, rows: 'kept', hasResult: true, failed: false, notice: 'no GW2 API key', calcs: 1 },
+    { name: 'no key, scope present, calculation fails', key: false, calcFails: true, rows: 'kept', hasResult: true, failed: true, notice: null, calcs: 1 },
+    { name: 'no key, empty scope', key: false, emptyScope: true, rows: 'empty', hasResult: false, failed: false, notice: 'no GW2 API key', calcs: 0 },
+    { name: 'key, empty scope, refresh succeeds, scope appears', key: true, emptyScope: true, rows: 'kept', hasResult: true, failed: false, notice: null, calcs: 1 },
+    { name: 'key, scope, refresh queued', key: true, start: async () => accepted(false), rows: 'kept', hasResult: true, failed: true, notice: 'waiting behind another task', calcs: 0 },
+    { name: 'key, scope, refresh start rejects', key: true, start: down, rows: 'kept', hasResult: true, failed: true, notice: 'could not be completed', calcs: 0 },
+    { name: 'key, scope, task failed', key: true, read: async () => status('FAILED', { error: 'BOOM', message: 'm' }), rows: 'kept', hasResult: true, failed: true, notice: 'failed (BOOM)', calcs: 0 },
+    { name: 'key, scope, task times out', key: true, read: async () => status('RUNNING'), rows: 'kept', hasResult: true, failed: true, notice: 'did not finish in time', calcs: 0 },
+    { name: 'key, scope, succeeded, reload fails', key: true, reloadFails: true, rows: 'kept', hasResult: true, failed: true, notice: 'could not be reloaded', calcs: 0 },
+    { name: 'key, scope, succeeded, calculation fails', key: true, calcFails: true, rows: 'kept', hasResult: true, failed: true, notice: 'could not be completed', calcs: 1 },
+    { name: 'key, scope, succeeded, everything ok', key: true, rows: 'kept', hasResult: true, failed: false, notice: null, calcs: 1 }
+  ]
+
+  it.each(rowsTable)('$name', async (row) => {
+    const state = open({
+      ...ports,
+      hasKey: () => row.key,
+      sleep: async () => undefined,
+      ...(row.start ? { startAccountRefresh: row.start } : {}),
+      ...(row.read ? { readTaskStatus: row.read } : {})
+    })
+    await state.open()
+    const kept = state.rows.value
+    expect(kept.length).toBeGreaterThan(0)
+    const opened = api.discoveryRequests.length
+    if (row.emptyScope) {
+      api.selectorHandler = empty
+      await state.reload()
+      expect(state.hasResult.value).toBe(false)
+      api.selectorHandler = async () => selectorOptions
+      if (!row.key || row.read || row.start) api.selectorHandler = empty
+    }
+    const before = api.discoveryRequests.length
+    if (row.reloadFails) api.selectorHandler = down
+    if (row.calcFails) api.discoveryHandler = down
+    await state.refreshNow()
+    expect(api.discoveryRequests.length - before).toBe(row.calcs)
+    expect(state.isRefreshing.value).toBe(false)
+    expect(state.isLoading.value).toBe(false)
+    expect(state.hasResult.value).toBe(row.hasResult)
+    expect(state.refreshFailed.value).toBe(row.failed)
+    if (row.notice === null) expect(state.refreshNotice.value).toBeNull()
+    else expect(state.refreshNotice.value).toContain(row.notice)
+    if (row.rows === 'kept') expect(state.rows.value.length).toBeGreaterThan(0)
+    else expect(state.rows.value).toEqual([])
+    expect(opened).toBe(1)
+  })
+
+  it('does not recalculate with the stale scope when the options cannot be reloaded', async () => {
+    const state = open()
+    await state.open()
+    const kept = state.rows.value
+    const id = state.selectedScopeId.value
+    api.selectorHandler = down
+    await state.refreshNow()
+    expect(api.discoveryRequests).toHaveLength(1)
+    expect(state.rows.value).toBe(kept)
+    expect(state.selectedScopeId.value).toBe(id)
+    expect(state.selectorError.value).not.toBeNull()
+  })
+
+  it('lets a newer open() during the option reload win over the refresh', async () => {
+    const state = open()
+    await state.open()
+    const gate = deferred<typeof selectorOptions>()
+    api.selectorHandler = () => gate.promise
+    const running = state.refreshNow()
+    await flushPromises()
+    api.selectorHandler = async () => selectorOptions
+    await state.open()
+    gate.resolve(selectorOptions)
+    await running
+    expect(state.isRefreshing.value).toBe(false)
+    expect(state.refreshFailed.value).toBe(false)
+    expect(state.hasResult.value).toBe(true)
+  })
+})

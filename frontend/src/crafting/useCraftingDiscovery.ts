@@ -109,11 +109,12 @@ export function useCraftingDiscovery(
 
   const canCalculate = computed(() => selectedScope.value !== null)
 
-  async function loadSelectorOptions(): Promise<void> {
+  /** Resolves true when the options were loaded (or the owner is gone); false when the read failed. */
+  async function loadSelectorOptions(): Promise<boolean> {
     selectorError.value = null
     try {
       const loaded = await api.loadSelectorOptions()
-      if (disposed) return
+      if (disposed) return true
       const options = buildDiscoveryScopeOptions(loaded)
       scopeOptions.value = options
       // A selection the backend no longer offers falls back to the first entry it does offer; with no
@@ -121,9 +122,11 @@ export function useCraftingDiscovery(
       if (!options.some((option) => option.id === selectedScopeId.value)) {
         selectedScopeId.value = options[0]?.id ?? null
       }
+      return true
     } catch (cause) {
-      if (disposed) return
+      if (disposed) return true
       selectorError.value = describeFailure(cause)
+      return false
     }
   }
 
@@ -246,8 +249,15 @@ export function useCraftingDiscovery(
         if (status.state === 'SUCCEEDED') {
           // The refresh may have changed ratings, disciplines or characters: reload the options and
           // keep the selected id when it is still offered (else the first one, DOMAIN_SPEC 2.2.1).
-          await loadSelectorOptions()
+          const reloaded = await loadSelectorOptions()
           if (requestId !== newestRequestId) return
+          if (!reloaded) {
+            // The old rating/discipline could be stale (the rating is the recipe ceiling): no calculation
+            // with it. The saved rows stay and the refresh counts as failed.
+            refreshNotice.value =
+              'The account was refreshed, but the character options could not be reloaded, so nothing was recalculated. The saved result is kept; reload to retry.'
+            return
+          }
           const scope = selectedScope.value ?? initialScope
           if (scope === null) return
           const recalculated = await api.calculateDiscovery(currentRequest(scope))
