@@ -439,6 +439,46 @@ describe('refreshNow state table', () => {
     expect(opened).toBe(1)
   })
 
+  it('keeps the selected character and discipline when only its rating changes, adopting the new rating', async () => {
+    const state = open()
+    await state.open()
+    await state.selectScope(state.scopeOptions.value[1]!.id)
+    api.selectorHandler = async () => ({
+      ...selectorOptions,
+      characterOptions: selectorOptions.characterOptions.map((o) => (o.discipline === 'Chef' ? { ...o, rating: 425 } : o))
+    })
+    await state.refreshNow()
+    expect(state.selectedScopeId.value).toBe('Chef|425|Sat Anat')
+    expect(api.discoveryRequests.at(-1)?.scope).toEqual({ discipline: 'Chef', characterName: 'Sat Anat', rating: 425 })
+  })
+
+  it('does not calculate a scope the refresh removed; the refresh stays a success and the rows clear', async () => {
+    const state = open()
+    await state.open()
+    const before = api.discoveryRequests.length
+    api.selectorHandler = empty
+    await state.refreshNow()
+    expect(api.discoveryRequests.length).toBe(before)
+    expect(state.refreshFailed.value).toBe(false)
+    expect(state.refreshNotice.value).toBeNull()
+    expect(state.hasResult.value).toBe(false)
+    expect(state.rows.value).toEqual([])
+  })
+
+  it.each([true, false])('keeps the saved rows and reports an incomplete refresh on a PENDING answer (key %s)', async (key) => {
+    const state = open({ ...ports, hasKey: () => key })
+    await state.open()
+    const kept = state.rows.value
+    api.discoveryHandler = async (request) =>
+      ({ ...echoedDiscoveryResponse(request), rows: null, freshness: { status: 'PENDING' } }) as unknown as CraftingDiscoveryResponse
+    await state.refreshNow()
+    expect(state.rows.value).toBe(kept)
+    expect(state.hasResult.value).toBe(true)
+    expect(state.refreshFailed.value).toBe(true)
+    expect(state.refreshNotice.value).toContain('still needs a refresh')
+    expect(state.requestError.value).toBeNull()
+  })
+
   it('does not recalculate with the stale scope when the options cannot be reloaded', async () => {
     const state = open()
     await state.open()

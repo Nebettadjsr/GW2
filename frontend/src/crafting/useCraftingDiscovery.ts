@@ -116,10 +116,21 @@ export function useCraftingDiscovery(
       const loaded = await api.loadSelectorOptions()
       if (disposed) return true
       const options = buildDiscoveryScopeOptions(loaded)
+      const previous = scopeOptions.value.find((option) => option.id === selectedScopeId.value)
       scopeOptions.value = options
-      // A selection the backend no longer offers falls back to the first entry it does offer; with no
-      // entry at all the selection is emptied rather than left naming a character that is not there.
-      if (!options.some((option) => option.id === selectedScopeId.value)) {
+      // The id contains the mutable rating, so the earlier selection is matched by character and
+      // discipline and adopts the new rating. Only when that pair is gone does the selection fall back
+      // to the first entry offered; with no entry at all it is emptied rather than left naming a
+      // character that is not there.
+      const same = previous
+        ? options.find(
+            (option) =>
+              option.request.characterName === previous.request.characterName &&
+              option.request.discipline === previous.request.discipline
+          )
+        : undefined
+      if (same) selectedScopeId.value = same.id
+      else if (!options.some((option) => option.id === selectedScopeId.value)) {
         selectedScopeId.value = options[0]?.id ?? null
       }
       return true
@@ -159,10 +170,16 @@ export function useCraftingDiscovery(
     try {
       const response = await api.calculateDiscovery(currentRequest(scope))
       if (requestId !== newestRequestId) return requestId
+      if (mode === 'refresh' && isPending(response)) {
+        // Not a completed replacement calculation: the saved rows stay, the attempt is incomplete.
+        refreshNotice.value = PENDING_NOTICE
+        refreshFailed.value = true
+        return requestId
+      }
       apply(response)
       if (needsKeyedRefresh(response)) {
         isLoading.value = false
-        await refreshThenRecalculate(requestId, scope)
+        await refreshThenRecalculate(requestId)
       }
     } catch (cause) {
       if (requestId !== newestRequestId) return requestId
@@ -186,6 +203,8 @@ export function useCraftingDiscovery(
 
   const NO_KEY_NOTICE = 'Account data needs a refresh, but no GW2 API key is connected. Connect a key to refresh.'
 
+  const PENDING_NOTICE = 'Account data still needs a refresh. Reload to try again.'
+
   async function runRefreshNow(): Promise<void> {
     if (disposed || isRefreshing.value) return
     const requestId = ++newestRequestId
@@ -199,14 +218,13 @@ export function useCraftingDiscovery(
         await loadSelectorOptions()
         if (requestId !== newestRequestId) return
       }
-      const scope = selectedScope.value
       if (refresh === null || !refresh.hasKey()) {
         // No account refresh is possible; the calculation still refreshes the Trading Post prices.
         const answered = await requestDiscovery('refresh')
-        if (!disposed && answered === newestRequestId && requestError.value === null) refreshNotice.value = NO_KEY_NOTICE
+        if (!disposed && answered === newestRequestId && requestError.value === null && refreshNotice.value === null) refreshNotice.value = NO_KEY_NOTICE
         return
       }
-      await refreshThenRecalculate(requestId, scope)
+      await refreshThenRecalculate(requestId, 'refresh')
       if (requestId !== newestRequestId) return
       if (selectedScope.value === null) {
         // Still no character discipline: nothing can be calculated; keep the refresh notice, if any.
@@ -226,7 +244,7 @@ export function useCraftingDiscovery(
    * for a bounded number of reads, and the calculation asked once more (still keyless). Any newer
    * selection ends the follow-up. Nothing is claimed fresh here: the recalculated answer says so.
    */
-  async function refreshThenRecalculate(requestId: number, initialScope: DiscoveryScopeOption | null): Promise<void> {
+  async function refreshThenRecalculate(requestId: number, calculateMode: 'load' | 'refresh' = 'load'): Promise<void> {
     if (refresh === null || !refresh.hasKey()) {
       refreshNotice.value = NO_KEY_NOTICE
       return
@@ -258,10 +276,16 @@ export function useCraftingDiscovery(
               'The account was refreshed, but the character options could not be reloaded, so nothing was recalculated. The saved result is kept; reload to retry.'
             return
           }
-          const scope = selectedScope.value ?? initialScope
+          // Only a scope the reloaded options still offer is calculated; with none left the refresh
+          // stays a success and the caller applies the no-scope clearing.
+          const scope = selectedScope.value
           if (scope === null) return
           const recalculated = await api.calculateDiscovery(currentRequest(scope))
           if (requestId !== newestRequestId) return
+          if (calculateMode === 'refresh' && isPending(recalculated)) {
+            refreshNotice.value = PENDING_NOTICE
+            return
+          }
           apply(recalculated)
           if (needsKeyedRefresh(recalculated)) {
             refreshNotice.value = 'Account data still needs a refresh. Reload to try again.'
@@ -373,6 +397,10 @@ export function settingsRequestOf(settings: EffectiveDiscoverySettings): Discove
 }
 
 /** The backend's own signal that a refresh is needed which this keyless read could not admit. */
+function isPending(response: CraftingDiscoveryResponse): boolean {
+  return response.rows === null || response.rows === undefined
+}
+
 function needsKeyedRefresh(response: CraftingDiscoveryResponse): boolean {
   return response.freshness?.refresh === 'CREDENTIAL_REQUIRED'
 }
