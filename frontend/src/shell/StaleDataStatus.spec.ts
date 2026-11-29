@@ -60,4 +60,12 @@ describe('StaleDataStatus', () => {
     expect(source).toMatch(/prefers-reduced-motion: reduce\) \{ \.stale-status__chip, \.stale-status__loading \{ animation: none/)
     expect(source).toMatch(/\.stale-status__loading \{[^}]*color: var\(--color-stale\)/)
   })
+  it('loading label has the same 2px rim, padding, radius and pulse as the refreshing label', () => {
+    const rule = (name: string) => source.match(new RegExp(`\\.stale-status__${name} \\{([^}]*)\\}`))![1]!
+    const loading = rule('loading')
+    expect(loading).toContain('border: 2px solid currentColor')
+    expect(loading).toContain('padding: var(--space-1) var(--space-2)')
+    expect(loading).toContain('border-radius: var(--radius-control)')
+    expect(loading).toContain('animation: stale-pulse 1.5s ease-in-out infinite')
+  })
 })

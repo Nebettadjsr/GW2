@@ -50,6 +50,10 @@ export interface CraftingDiscoveryState {
   rows: Ref<readonly CraftingRow[]>
   effectiveScope: Ref<EffectiveDiscoveryScope | null>
   isLoading: Ref<boolean>
+  /** True while `refreshNow()` runs (account refresh, polling, recalculation). */
+  isRefreshing: Ref<boolean>
+  /** True when the last `refreshNow()` ended without refreshing (failed, timed out, waiting). */
+  refreshFailed: Ref<boolean>
   hasResult: Ref<boolean>
   /** Changes whenever a calculation is applied, including a background refresh of the same scope. */
   resultVersion: Ref<number>
@@ -62,6 +66,8 @@ export interface CraftingDiscoveryState {
 
   open(): Promise<void>
   reload(): Promise<void>
+  /** The Refresh button: forces the page-scoped account refresh, then asks for the calculation again. */
+  refreshNow(): Promise<void>
   selectScope(scopeOptionId: string): Promise<void>
   applySettings(settings: EffectiveDiscoverySettings): Promise<void>
 }
@@ -76,6 +82,8 @@ export function useCraftingDiscovery(
   const rows = shallowRef<readonly CraftingRow[]>([])
   const effectiveScope = ref<EffectiveDiscoveryScope | null>(null)
   const isLoading = ref(false)
+  const isRefreshing = ref(false)
+  const refreshFailed = ref(false)
   const hasResult = ref(false)
   const resultVersion = ref(0)
   const requestError = ref<string | null>(null)
@@ -120,8 +128,8 @@ export function useCraftingDiscovery(
   }
 
   /** Keep the selected option when still available; otherwise use the first available character/discipline. */
-  async function requestDiscovery(): Promise<void> {
-    if (disposed) return
+  async function requestDiscovery(mode: 'load' | 'refresh' = 'load'): Promise<number> {
+    if (disposed) return newestRequestId
     const scope = selectedScope.value
     if (scope === null) {
       // Nothing valid to ask: the route requires a complete scope, so no request is sent and no
@@ -130,31 +138,72 @@ export function useCraftingDiscovery(
       rows.value = []
       hasResult.value = false
       isLoading.value = false
+      isRefreshing.value = false
       requestError.value = null
-      return
+      return newestRequestId
     }
 
     const requestId = ++newestRequestId
-    isLoading.value = true
+    if (mode === 'load') {
+      isLoading.value = true
+      isRefreshing.value = false
+    }
     requestError.value = null
     refreshNotice.value = null
 
     try {
       const response = await api.calculateDiscovery(currentRequest(scope))
-      if (requestId !== newestRequestId) return
+      if (requestId !== newestRequestId) return requestId
       apply(response)
       if (needsKeyedRefresh(response)) {
         isLoading.value = false
         await refreshThenRecalculate(requestId, scope)
       }
     } catch (cause) {
-      if (requestId !== newestRequestId) return
+      if (requestId !== newestRequestId) return requestId
       requestError.value = describeFailure(cause)
       // Cleared rather than kept: an earlier selection's rows are not this selection's answer.
       rows.value = []
       hasResult.value = false
     } finally {
-      if (requestId === newestRequestId) isLoading.value = false
+      if (requestId === newestRequestId) {
+        isLoading.value = false
+        isRefreshing.value = false
+      }
+    }
+    return requestId
+  }
+
+  const NO_KEY_NOTICE = 'Account data needs a refresh, but no GW2 API key is connected. Connect a key to refresh.'
+
+  async function runRefreshNow(): Promise<void> {
+    if (disposed || isRefreshing.value) return
+    const requestId = ++newestRequestId
+    isRefreshing.value = true
+    refreshFailed.value = false
+    refreshNotice.value = null
+    requestError.value = null
+    try {
+      // The scope options are reloaded only when they failed to load before.
+      if (selectorError.value !== null) {
+        await loadSelectorOptions()
+        if (requestId !== newestRequestId) return
+      }
+      const scope = selectedScope.value
+      if (scope === null) {
+        await requestDiscovery()
+        return
+      }
+      if (refresh === null || !refresh.hasKey()) {
+        // No account refresh is possible; the calculation still refreshes the Trading Post prices.
+        const answered = await requestDiscovery('refresh')
+        if (!disposed && answered === newestRequestId && requestError.value === null) refreshNotice.value = NO_KEY_NOTICE
+        return
+      }
+      await refreshThenRecalculate(requestId, scope)
+      if (requestId === newestRequestId) refreshFailed.value = refreshNotice.value !== null
+    } finally {
+      if (requestId === newestRequestId) isRefreshing.value = false
     }
   }
 
@@ -166,7 +215,7 @@ export function useCraftingDiscovery(
    */
   async function refreshThenRecalculate(requestId: number, scope: DiscoveryScopeOption): Promise<void> {
     if (refresh === null || !refresh.hasKey()) {
-      refreshNotice.value = 'Account data needs a refresh, but no GW2 API key is connected. Connect a key to refresh.'
+      refreshNotice.value = NO_KEY_NOTICE
       return
     }
     const sleep = refresh.sleep ?? ((ms: number) => new Promise<void>((resolve) => window.setTimeout(resolve, ms)))
@@ -236,6 +285,8 @@ export function useCraftingDiscovery(
     rows,
     effectiveScope,
     isLoading,
+    isRefreshing,
+    refreshFailed,
     hasResult,
     resultVersion,
     requestError,
@@ -264,6 +315,8 @@ export function useCraftingDiscovery(
       await loadSelectorOptions()
       await requestDiscovery()
     },
+
+    refreshNow: runRefreshNow,
 
     async selectScope(scopeOptionId: string): Promise<void> {
       selectedScopeId.value = scopeOptionId

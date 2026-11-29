@@ -217,3 +217,84 @@ describe('the keyed refresh behind cached rows', () => {
     }
   })
 })
+
+describe('refreshNow (the Refresh button)', () => {
+  it('with a key runs the account refresh and asks for the calculation once more, regardless of freshness', async () => {
+    const start = vi.fn(async () => accepted(true))
+    const read = vi.fn(async () => status('SUCCEEDED'))
+    const state = open({ ...ports, startAccountRefresh: start, readTaskStatus: read })
+    await state.open()
+    expect(api.discoveryRequests).toHaveLength(1)
+    const running = state.refreshNow()
+    expect(state.isRefreshing.value).toBe(true)
+    expect(state.isLoading.value).toBe(false)
+    await running
+    expect(start).toHaveBeenCalledTimes(1)
+    expect(read).toHaveBeenCalledTimes(1)
+    expect(api.discoveryRequests).toHaveLength(2)
+    expect(state.isRefreshing.value).toBe(false)
+    expect(state.refreshFailed.value).toBe(false)
+    expect(state.refreshNotice.value).toBeNull()
+  })
+
+  it('without a key skips the account refresh, still calculates and shows the connect-a-key notice', async () => {
+    const start = vi.fn(async () => accepted(true))
+    const state = open({ ...ports, hasKey: () => false, startAccountRefresh: start })
+    await state.open()
+    await state.refreshNow()
+    expect(start).not.toHaveBeenCalled()
+    expect(api.discoveryRequests).toHaveLength(2)
+    expect(state.refreshNotice.value).toContain('no GW2 API key is connected')
+    expect(state.isRefreshing.value).toBe(false)
+  })
+
+  it('reports a failed task, a task that never finishes and a queued refresh as not refreshed', async () => {
+    const failed = open({ ...ports, readTaskStatus: async () => status('FAILED', { error: 'BOOM', message: 'm' }) })
+    await failed.open()
+    await failed.refreshNow()
+    expect(failed.refreshNotice.value).toContain('The account refresh failed (BOOM)')
+    expect(failed.refreshFailed.value).toBe(true)
+    expect(failed.hasResult.value).toBe(true)
+
+    const queued = open({ ...ports, startAccountRefresh: async () => accepted(false) })
+    await queued.open()
+    await queued.refreshNow()
+    expect(queued.refreshNotice.value).toContain('waiting behind another task')
+    expect(queued.refreshFailed.value).toBe(true)
+
+    const slow = open({ ...ports, readTaskStatus: async () => status('RUNNING'), sleep: async () => undefined })
+    await slow.open()
+    await slow.refreshNow()
+    expect(slow.refreshNotice.value).toContain('did not finish in time')
+    expect(slow.refreshFailed.value).toBe(true)
+    expect(slow.isRefreshing.value).toBe(false)
+  })
+
+  it('ends the follow-up when a newer selection supersedes it', async () => {
+    const state = open()
+    await state.open()
+    const running = state.refreshNow()
+    await flushPromises()
+    await state.selectScope('Chef|400|Sat Anat')
+    await running
+    expect(state.isRefreshing.value).toBe(false)
+    expect(state.isLoading.value).toBe(false)
+    expect(state.refreshFailed.value).toBe(false)
+  })
+
+  it('reloads the scope options first only when they failed to load before', async () => {
+    const state = open()
+    await state.open()
+    const loads = vi.spyOn(api, 'loadSelectorOptions')
+    await state.refreshNow()
+    expect(loads).not.toHaveBeenCalled()
+    api.selectorHandler = () => Promise.reject(new ApiRequestError('down', 'BACKEND_UNREACHABLE', null))
+    await state.reload()
+    expect(state.selectorError.value).not.toBeNull()
+    api.selectorHandler = async () => selectorOptions
+    loads.mockClear()
+    await state.refreshNow()
+    expect(loads).toHaveBeenCalledTimes(1)
+    expect(state.selectorError.value).toBeNull()
+  })
+})
