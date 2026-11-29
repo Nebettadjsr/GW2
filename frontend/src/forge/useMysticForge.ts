@@ -36,6 +36,15 @@ export const SOURCE_MAX_ADMISSIONS = 3
 const SOURCE_ADMISSION_DELAY_MS = 2_000
 const SOURCE_ADMISSION_DELAY_MAX_MS = 10_000
 
+/** A query that is one whole number matches only an equal output item id, recipe id or ingredient id. */
+export function matchesQuery(row: ForgeRecipeRow, words: readonly string[]): boolean {
+  if (words.length === 1 && /^-?\d+$/.test(words[0]!)) {
+    const id = Number(words[0])
+    return row.outputItemId === id || row.recipeId === id || (row.ingredientIds ?? []).includes(id)
+  }
+  return words.every((w) => searchText(row).includes(w))
+}
+
 /** Text searched per row: name, ids, ingredient names and the real item type/subtype ("bow" matches LongBow and ShortBow). */
 export function searchText(row: ForgeRecipeRow): string {
   return [row.name, row.outputItemId, row.recipeId, row.itemType, row.itemSubtype,
@@ -140,7 +149,7 @@ export function useMysticForge(api: MysticForgeApi, sleep: (ms: number) => Promi
       .filter((row) => subtype.value === 'ALL' || (tab.value === 'ARMOR' ? row.weightClass
         : tab.value === 'MATERIALS' ? `T${row.materialTier}` : tab.value === 'OTHER' ? otherType(row) : row.itemSubtype) === subtype.value)
       .filter((row) => rarity.value === 'ALL' || row.rarity === rarity.value)
-      .filter((row) => words.every((w) => searchText(row).includes(w)))
+      .filter((row) => matchesQuery(row, words))
     // Filter before grouping so a rarity or exact item/recipe-id search can open that variant directly.
     const unique = new Map<string, ForgeRecipeRow>()
     for (const row of matching) if (!unique.has(itemGroup(row))) unique.set(itemGroup(row), row)

@@ -12,7 +12,7 @@ public final class MysticForgeDtos {
                             String expectedMean, Integer expectedMax, Integer buyUnitCopper, Integer sellUnitCopper,
                             String sourcePage, Long sourceRevision, String wikiUrl, int ingredientKinds,
                             String rarity, String weightClass, String pathLabel, Integer materialTier,
-                            List<String> ingredientNames) { }
+                            List<String> ingredientNames, List<Integer> ingredientIds) { }
 
     public record Catalogue(String status, String source, String license, int recipeCount, int referenceCount,
                             List<RecipeRow> recipes, boolean completing) { }

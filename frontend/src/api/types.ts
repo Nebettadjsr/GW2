@@ -926,6 +926,8 @@ export interface ForgeRecipeRow {
   ingredientKinds: number
   /** Names the project's Full material list shows (public recipe data only); absent on older responses. */
   ingredientNames?: string[]
+  /** Item ids of the same ingredients, same order; used for the exact numeric search. */
+  ingredientIds?: number[]
 }
 
 export interface ForgeCatalogue {

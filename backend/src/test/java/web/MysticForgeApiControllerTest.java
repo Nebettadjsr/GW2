@@ -105,8 +105,11 @@ class MysticForgeApiControllerTest {
         var wing = out.recipes().stream().filter(r -> r.recipeId() == -1).findFirst().orElseThrow();
         assertEquals(List.of("Gift of Battle", "Obsidian Shard", "Jade Dust", "Mystic Coin"), wing.ingredientNames());
         assertFalse(wing.ingredientNames().contains("Hidden Core"), "beyond the list's depth");
+        assertEquals(List.of(700, 900, 950, 800), wing.ingredientIds(), "same order as ingredientNames, nested ingredient included");
+        assertFalse(wing.ingredientIds().contains(960), "beyond the list's depth");
         var scrap = out.recipes().stream().filter(r -> r.recipeId() == -2).findFirst().orElseThrow();
         assertTrue(scrap.ingredientNames().isEmpty(), "an expected-yield row has no Full material list");
+        assertTrue(scrap.ingredientIds().isEmpty());
         assertTrue(out.recipes().stream().filter(r -> "REFERENCE_RANDOM".equals(r.outcome()))
                 .allMatch(r -> r.ingredientNames().isEmpty()));
     }
