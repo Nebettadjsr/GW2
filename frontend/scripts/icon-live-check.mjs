@@ -38,6 +38,7 @@ import { existsSync, readFileSync, rmSync } from 'node:fs'
 import { chromium } from 'playwright-core'
 import { resolveBrowserPath } from './resolveBrowserPath.mjs'
 import { startRequestObserver } from './requestObserver.mjs'
+import { BROWSER_LOCALE, BROWSER_TIMEZONE } from './browserLocale.mjs'
 
 const PHASE = process.argv[2] ?? 'pre-restart'
 const PAGE_URL = process.env.GW2_LIVE_PAGE_URL ?? 'http://127.0.0.1:5178'
@@ -143,6 +144,8 @@ async function run() {
 
   const context = await chromium.launchPersistentContext(PROFILE_DIR, {
     executablePath: browserPath,
+    locale: BROWSER_LOCALE,
+    timezoneId: BROWSER_TIMEZONE,
     viewport: { width: 1440, height: 900 }
   })
   const page = context.pages()[0] ?? (await context.newPage())

@@ -17,6 +17,7 @@ import { resolveBrowserPath } from './resolveBrowserPath.mjs'
 import { startStubOrigin } from './stubOrigin.mjs'
 import { createControlledAccountSession } from './controlledAccountSession.mjs'
 import { ITEM, TABLE, DETAIL, bankSnapshot, materials, tableResponse, detailResponse } from './reservationBrowserFixtures.mjs'
+import { newLocalePage } from './browserLocale.mjs'
 
 const TIMEOUT = Number(process.env.GW2_SMOKE_TIMEOUT_MS ?? 15000)
 const OUTPUT = resolve(process.env.GW2_SMOKE_OUTPUT ?? 'quality-reports/desktop-journeys')
@@ -153,7 +154,7 @@ async function reservationPresentation(page, gridSelector, quantity, source) {
 }
 
 async function runViewport(browser, stub, viewport) {
-  const page = await browser.newPage({ viewport })
+  const page = await newLocalePage(browser, { viewport })
   page.setDefaultTimeout(TIMEOUT)
   page.on('pageerror', error => failures.push(error.message))
   page.on('console', message => { if (message.type() === 'error') failures.push(message.text()) })

@@ -38,6 +38,7 @@ import { requireFreshBundle } from './bundleFreshness.mjs'
 import { createControlledAccountSession } from './controlledAccountSession.mjs'
 import { resolveBrowserPath } from './resolveBrowserPath.mjs'
 import { startStubOrigin } from './stubOrigin.mjs'
+import { newLocalePage } from './browserLocale.mjs'
 
 const PORT = Number(process.env.GW2_ICON_SMOKE_PORT ?? 5177)
 const TIMEOUT_MS = Number(process.env.GW2_SMOKE_TIMEOUT_MS ?? 30_000)
@@ -365,7 +366,7 @@ async function run() {
   console.log(`Page    : ${stub.origin} (stub backend and stub images in this process)\n`)
 
   const browser = await chromium.launch({ executablePath: browserPath })
-  const page = await browser.newPage({ viewport: WIDE })
+  const page = await newLocalePage(browser, { viewport: WIDE })
   await session.install(page, stub.origin)
 
   /** Every request the browser issued, whatever its origin — the record AC 4 is asserted from. */

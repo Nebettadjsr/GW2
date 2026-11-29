@@ -8,13 +8,14 @@
 import assert from 'node:assert/strict'
 import { chromium } from 'playwright-core'
 import { resolveBrowserPath } from './resolveBrowserPath.mjs'
+import { newLocalePage } from './browserLocale.mjs'
 
 const origin = process.env.GW2_FRONTEND_URL ?? 'http://localhost:5173'
 const timeout = Number(process.env.GW2_SMOKE_TIMEOUT_MS ?? 60_000)
 const profitPath = '/api/crafting/profit'
 const detailPath = `${profitPath}/resolution`
 const browser = await chromium.launch({ executablePath: resolveBrowserPath() })
-const page = await browser.newPage()
+const page = await newLocalePage(browser)
 page.setDefaultTimeout(timeout)
 const locator = (name) => page.locator(`[data-test="${name}"]`)
 

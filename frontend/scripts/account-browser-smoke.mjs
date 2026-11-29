@@ -31,6 +31,7 @@
  */
 import { chromium } from 'playwright-core'
 import { resolveBrowserPath } from './resolveBrowserPath.mjs'
+import { newLocalePage } from './browserLocale.mjs'
 
 const FRONTEND_URL = process.env.GW2_FRONTEND_URL ?? 'http://localhost:5173'
 const TIMEOUT_MS = Number(process.env.GW2_SMOKE_TIMEOUT_MS ?? 60_000)
@@ -132,7 +133,7 @@ async function run() {
   console.log(`Page    : ${FRONTEND_URL}\n`)
 
   const browser = await chromium.launch({ executablePath: browserPath })
-  const page = await browser.newPage()
+  const page = await newLocalePage(browser)
 
   /** Every request the browser issued, whatever its origin — what proves where images came from. */
   const browserRequests = []

@@ -44,6 +44,7 @@
 import assert from 'node:assert/strict'
 import { chromium } from 'playwright-core'
 import { resolveBrowserPath } from './resolveBrowserPath.mjs'
+import { newLocalePage } from './browserLocale.mjs'
 
 const origin = process.env.GW2_FRONTEND_URL ?? 'http://127.0.0.1:5173'
 const backendOrigin = process.env.GW2_BACKEND_ORIGIN ?? 'http://127.0.0.1:8080'
@@ -376,7 +377,7 @@ async function compareTargets(page, luckBody, inputs) {
 }
 
 const browser = await chromium.launch({ executablePath: resolveBrowserPath() })
-const page = await browser.newPage({ viewport: { width: 1440, height: 900 } })
+const page = await newLocalePage(browser, { viewport: { width: 1440, height: 900 } })
 page.setDefaultTimeout(timeout)
 
 /** Every path the browser asked for, so the removed route's absence is asserted over the whole run. */

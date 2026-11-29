@@ -10,6 +10,7 @@ import { requireFreshBundle } from './bundleFreshness.mjs'
 import { resolveBrowserPath } from './resolveBrowserPath.mjs'
 import { startStubOrigin } from './stubOrigin.mjs'
 import { createJourneyBackend, KEY_A, KEY_B, BAD_KEY, ACCOUNT_A, ACCOUNT_B, storageKey, FORGE_BOW, FORGE_SCRAP, FORGE_DEFAULT_SETTINGS } from './userJourneyFixtures.mjs'
+import { newLocaleContext } from './browserLocale.mjs'
 
 selectors.setTestIdAttribute('data-test')
 const OUTPUT = resolve(process.env.GW2_SMOKE_OUTPUT ?? 'quality-reports/desktop-journeys')
@@ -64,7 +65,7 @@ async function journey(name, run, viewport = WIDE) {
   let traceStarted = false
   const step = label => { log.push(label); console.log(`  ok ${name}: ${label}`) }
   try {
-    context = await browser.newContext({ viewport })
+    context = await newLocaleContext(browser, { viewport })
     await context.tracing.start({ screenshots: true, snapshots: true, sources: false })
     traceStarted = true
     await context.route('**/*', route => {

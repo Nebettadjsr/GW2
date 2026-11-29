@@ -9,12 +9,13 @@
 import assert from 'node:assert/strict'
 import { chromium } from 'playwright-core'
 import { resolveBrowserPath } from './resolveBrowserPath.mjs'
+import { newLocalePage } from './browserLocale.mjs'
 
 const key = process.env.GW2_API_KEY
 if (!key) throw new Error('Supply GW2_API_KEY for the live integrated check')
 const timeout = Number(process.env.GW2_SMOKE_TIMEOUT_MS ?? 240_000)
 const browser = await chromium.launch({ executablePath: resolveBrowserPath(), headless: true })
-const page = await browser.newPage()
+const page = await newLocalePage(browser)
 page.setDefaultTimeout(timeout)
 const calls = []
 let stage = 'open key entry'
