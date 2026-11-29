@@ -1,21 +1,15 @@
-import { ref } from 'vue'
+import { createAccountIntent } from '@/navigation/accountIntent'
 
-/**
- * A small account-scoped navigation intent: "open the Mystic Forge filtered by this item id". It carries no
- * authentication data, is never written to the URL and is consumed exactly once by the Forge page.
- */
-const intent = ref<{ accountId: string; itemId: number } | null>(null)
+/** "Open the Mystic Forge filtered by this item id"; consumed exactly once by the Forge page. */
+const intent = createAccountIntent<{ itemId: number }>()
 
 export function requestForgeSearch(accountId: string, itemId: number): void {
-  intent.value = { accountId, itemId }
+  intent.request(accountId, { itemId })
 }
 
 /** Returns and clears the pending item id when it belongs to `accountId`; otherwise leaves it alone. */
 export function takeForgeSearch(accountId: string | null): number | null {
-  const pending = intent.value
-  if (pending === null || accountId === null || pending.accountId !== accountId) return null
-  intent.value = null
-  return pending.itemId
+  return intent.take(accountId)?.itemId ?? null
 }
 
-export const pendingForgeSearch = intent
+export const pendingForgeSearch = intent.pending
