@@ -3,6 +3,7 @@ import { flushPromises, mount, type VueWrapper } from '@vue/test-utils'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { connection } from '@/api/accountSession'
 import type { BankContents, MaterialStorage } from '@/api/types'
+import { pendingForgeSearch } from '@/forge/forgeSearchIntent'
 import { PREFERENCE_KEY_PREFIX, resetMaterialProtection, useMaterialProtection } from '@/materials/materialProtectionState'
 import BankScreen from '../BankScreen.vue'
 import MaterialsScreen from '../MaterialsScreen.vue'
@@ -55,6 +56,20 @@ async function editor(wrapper: VueWrapper) {
   await flushPromises()
   return wrapper.get('[data-test="reserve-dialog"]')
 }
+
+describe('Open Mystic Forge entry', () => {
+  it.each([['Bank', BankScreen], ['Materials', MaterialsScreen]] as const)('hands the item id to the Forge intent and navigates from %s', async (_name, screen) => {
+    const { wrapper } = await open(screen)
+    await wrapper.get('.inventory-tile').trigger('contextmenu', { button: 2, clientX: 12, clientY: 20 })
+    await flushPromises()
+    expect(wrapper.find('[data-test="menu-reserve"]').exists()).toBe(true)
+    await wrapper.get('[data-test="menu-open-forge"]').trigger('click')
+    expect(pendingForgeSearch.value).toEqual({ accountId: ACCOUNT, itemId: expect.any(Number) })
+    expect(window.location.hash).toBe('#/mystic-forge')
+    expect(wrapper.find('[data-test="item-menu"]').exists()).toBe(false)
+    pendingForgeSearch.value = null
+  })
+})
 
 describe('reservation editor and autosave', () => {
   it('shows summed duplicate Bank stock and the cached name in an accessible focused editor', async () => {

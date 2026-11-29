@@ -1,12 +1,14 @@
 <script setup lang="ts">
 import { computed, nextTick, ref, watch } from 'vue'
 import { useMaterialProtection, validReservationQuantity, type SelectionView } from '@/materials/materialProtectionState'
+import { requestForgeSearch } from '@/forge/forgeSearchIntent'
 import { requestProfitSearch } from '@/materials/profitSearchIntent'
 import { useHashRoute } from '@/shell/useHashRoute'
 
 export interface ItemActionTarget { itemId: number; name: string | null; count: number; x: number; y: number }
 
-const props = defineProps<{ view: SelectionView; target: ItemActionTarget | null }>()
+/** `view` null (character inventory): reservations do not apply, so the menu has the two navigation entries only. */
+const props = defineProps<{ view: SelectionView | null; target: ItemActionTarget | null }>()
 const emit = defineEmits<{ close: [] }>()
 const protection = useMaterialProtection()
 const route = useHashRoute()
@@ -41,7 +43,7 @@ watch(() => props.target, async (target, previous) => {
   if (previous === null || previous === undefined) {
     opener = document.activeElement instanceof HTMLElement && document.activeElement !== document.body ? document.activeElement : null
   }
-  draft.value = String(protection.quantityFor(props.view, target.itemId) || '')
+  draft.value = props.view === null ? '' : String(protection.quantityFor(props.view, target.itemId) || '')
   await nextTick()
   clampToViewport()
   // Wait for the visible placement to be rendered; a visibility:hidden button cannot take focus.
@@ -70,10 +72,16 @@ function openProfit(): void {
   close(false)
   route.navigate('crafting')
 }
+function openForge(): void {
+  const accountId = protection.state.accountId
+  if (accountId !== null && props.target !== null) requestForgeSearch(accountId, props.target.itemId)
+  close(false)
+  route.navigate('forge')
+}
 function apply(): void {
   const text = draft.value.trim()
   const value = text === '' ? 0 : /^\d+$/.test(text) ? Number(text) : Number.NaN
-  if (props.target === null || !validReservationQuantity(value)) {
+  if (props.view === null || props.target === null || !validReservationQuantity(value)) {
     error.value = 'Enter a whole number from 0 to 2,147,483,647.'
     return
   }
@@ -108,8 +116,9 @@ function onKeydown(event: KeyboardEvent): void {
     <div class="item-actions__backdrop" data-test="item-actions-backdrop" @click="close()" @contextmenu.prevent="close()" />
     <div v-if="mode === 'menu'" ref="menu" class="item-actions__menu" role="menu" :aria-label="`Actions for ${label}`"
       :style="position" data-test="item-menu">
-      <button type="button" role="menuitem" data-test="menu-reserve" @click="openEditor">Reserve quantity…</button>
+      <button v-if="view !== null" type="button" role="menuitem" data-test="menu-reserve" @click="openEditor">Reserve quantity…</button>
       <button type="button" role="menuitem" data-test="menu-open-profit" @click="openProfit">Open Crafting Profit</button>
+      <button type="button" role="menuitem" data-test="menu-open-forge" @click="openForge">Open Mystic Forge</button>
     </div>
     <form v-else class="item-actions__dialog" role="dialog" aria-modal="true" :aria-label="`Reserve ${label}`"
       data-test="reserve-dialog" @submit.prevent="apply">

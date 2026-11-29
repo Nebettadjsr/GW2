@@ -1,7 +1,8 @@
 <script setup lang="ts">
-import { computed } from 'vue'
+import { computed, ref } from 'vue'
 import ItemIcon from '@/items/ItemIcon.vue'
 import InventoryTile from '@/account/InventoryTile.vue'
+import MaterialItemActions, { type ItemActionTarget } from '@/account/MaterialItemActions.vue'
 import type { InventoryBag, InventoryItemRef, InventorySlot } from '@/api/types'
 
 /**
@@ -18,6 +19,20 @@ function railText(bag: InventoryBag): string {
   if (!bag.installed) return `Bag ${bag.bag + 1}: no bag installed in this position`
   const name = bag.container ? `: ${label(bag.container)}` : ''
   return `Bag ${bag.bag + 1}${name}${bag.capacity !== undefined ? `, ${bag.capacity} slots` : ''}`
+}
+
+const actionTarget = ref<ItemActionTarget | null>(null)
+function openActions(slot: InventorySlot, x: number, y: number): void {
+  if (slot.item) actionTarget.value = { itemId: slot.item.itemId, name: slot.item.resolved && slot.item.name ? slot.item.name : null, count: slot.quantity ?? 0, x, y }
+}
+/** ContextMenu / Shift+F10 on the focused slot opens the same menu below the slot. */
+function onSlotKey(event: KeyboardEvent, slot: InventorySlot): void {
+  if (event.target !== event.currentTarget) return
+  if (event.key !== 'ContextMenu' && !(event.key === 'F10' && event.shiftKey)) return
+  if (slot.empty || !slot.item) return
+  event.preventDefault()
+  const rect = (event.currentTarget as HTMLElement).getBoundingClientRect()
+  openActions(slot, rect.left, rect.bottom)
 }
 
 function label(item: InventoryItemRef): string {
@@ -38,11 +53,12 @@ function describe(slot: InventorySlot, bag: number): string {
       <p v-if="bags.length === 0" class="notice" data-test="inventory-no-bags">The saved data lists no bags for this character.</p>
       <ul v-else class="inventory__slots" aria-label="Inventory slots" data-test="inventory-grid">
         <li v-for="cell in cells" :key="`${cell.bag}:${cell.slot.slot}`" class="inventory__slot" :class="{ 'inventory__slot--empty': cell.slot.empty }"
-          :data-bag="cell.bag" :data-slot="cell.slot.slot" :title="describe(cell.slot, cell.bag)" :aria-label="describe(cell.slot, cell.bag)" tabindex="0" data-test="inventory-slot">
+          :data-bag="cell.bag" :data-slot="cell.slot.slot" :title="describe(cell.slot, cell.bag)" :aria-label="describe(cell.slot, cell.bag)" tabindex="0" data-test="inventory-slot" @keydown="onSlotKey($event, cell.slot)">
           <span v-if="cell.slot.empty" class="sr-only" data-test="inventory-slot-empty">Empty</span>
           <template v-else>
             <InventoryTile v-if="cell.slot.item && cell.slot.quantity !== undefined" :item-id="cell.slot.item.itemId" :count="cell.slot.quantity"
-              :icon-url="cell.slot.item.icon ?? null" :title="describe(cell.slot, cell.bag)" show-one />
+              :icon-url="cell.slot.item.icon ?? null" :title="describe(cell.slot, cell.bag)" show-one menu-only
+              @menu="(_id: number, x: number, y: number) => openActions(cell.slot, x, y)" />
             <span v-else class="inventory__unknown" data-test="inventory-slot-unknown">?</span>
             <span class="sr-only" data-test="inventory-slot-item">{{ cell.slot.item ? label(cell.slot.item) : 'Item details not supplied' }}</span>
             <span v-if="cell.slot.quantity !== undefined" class="sr-only" data-test="inventory-slot-quantity">×{{ cell.slot.quantity }}</span>
@@ -59,6 +75,7 @@ function describe(slot: InventorySlot, bag: number): string {
         <span class="inventory__rail-label" aria-hidden="true">{{ bag.installed ? (bag.capacity ?? '?') : '–' }}</span>
       </li>
     </ol>
+    <MaterialItemActions :view="null" :target="actionTarget" @close="actionTarget = null" />
   </div>
 </template>
 
