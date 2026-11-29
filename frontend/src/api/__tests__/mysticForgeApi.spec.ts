@@ -16,3 +16,11 @@ describe('Mystic Forge project request', () => {
     expect(postJson).toHaveBeenCalledWith('/mystic-forge/project', { recipeId: -3, target: 5 })
   })
 })
+
+describe('Mystic Forge other requests', () => {
+  it('forwards project settings in the request body', async () => {
+    const { mysticForgeApi } = await import('@/api/mysticForgeApi')
+    await mysticForgeApi.loadProject(7, 2, { includeOwned: false } as never)
+    expect(postJson).toHaveBeenCalledWith('/mystic-forge/project', { recipeId: 7, target: 2, includeOwned: false })
+  })
+})
