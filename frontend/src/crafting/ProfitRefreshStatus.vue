@@ -8,11 +8,11 @@ import type { CalculationFreshness } from '@/api/types'
  *
  * Three situations, never two at once:
  *
- * - **refreshing** — (with last-good rows the chip stands alone; the explanatory lines appear only
+ * - **refreshing** — (the shared chip stands alone with last-good rows; the explanatory lines appear only
  *   when there are no rows to show) the backend answered from inputs it does not consider current, so the cached
- *   result stays on screen while the refresh it admitted runs. The chip reuses the Trading Post
- *   price warning's visual form (a small bordered label beside the results) with a green animated
- *   border instead of the red outline.
+ *   result stays on screen while the refresh it admitted runs. The chip, the failure line
+ *   and the refresh button are the shared `shell/StaleDataStatus.vue`; this component only supplies
+ *   the page-specific detail lines to it.
  * - **failed** — automatic recovery stopped: the animation ends, the last usable rows stay, and the
  *   backend's own reason is offered with a retry.
  * - nothing at all once a final calculation for the current context has replaced the result.
@@ -33,8 +33,6 @@ const props = defineProps<{
   failure: string | null
   freshness: CalculationFreshness | null
 }>()
-
-const emit = defineEmits<{ retry: [] }>()
 
 const isVisible = computed(
   () => props.failure !== null || ((props.isProvisional || props.isPending) && props.isRecovering)
@@ -100,16 +98,7 @@ function names(sources: { source: string }[]): string {
 
 <template>
   <div v-if="isVisible" class="refresh-status" data-test="refresh-status">
-    <p
-      v-if="failure === null"
-      class="refresh-status__line"
-      role="status"
-      data-test="stale-data-indicator"
-    >
-      <span class="refresh-status__chip" data-test="stale-data-chip">
-        <span aria-hidden="true">↻</span> Stale data – refreshing…
-      </span>
-
+    <p v-if="failure === null" class="refresh-status__line">
       <span v-if="isPending" class="meta detail-line" data-test="stale-data-explanation">
         {{ explanation }}
       </span>
@@ -139,12 +128,6 @@ function names(sources: { source: string }[]): string {
       <span class="meta detail-line" data-test="refresh-failed-trading-post">
         {{ tradingPostSummary }}
       </span>
-
-      <span class="notice__actions">
-        <button type="button" data-test="refresh-retry" @click="emit('retry')">
-          Try refreshing again
-        </button>
-      </span>
     </p>
   </div>
 </template>
@@ -152,40 +135,5 @@ function names(sources: { source: string }[]): string {
 <style scoped>
 .refresh-status__line {
   margin: 0;
-}
-
-/*
- * The Trading Post price warning's own form — a small bordered label with its own tone, beside the
- * results — with UD-015's green animated border in place of that one's red outline. The words say
- * what the state is, so the colour and the motion only reinforce them. The shell switches every
- * animation off under `prefers-reduced-motion`, which leaves the label and its border in place.
- */
-.refresh-status__chip {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-2);
-  padding: var(--space-1) var(--space-2);
-  border: 2px solid var(--color-success);
-  border-radius: var(--radius-control);
-  color: var(--color-success);
-  font-size: var(--text-sm);
-  animation: refresh-cycle 1.6s ease-in-out infinite;
-}
-
-@keyframes refresh-cycle {
-  0% {
-    border-color: var(--color-success);
-    box-shadow: 0 0 0 0 rgb(136 212 161 / 45%);
-  }
-
-  50% {
-    border-color: var(--color-border);
-    box-shadow: 0 0 0 4px rgb(136 212 161 / 0%);
-  }
-
-  100% {
-    border-color: var(--color-success);
-    box-shadow: 0 0 0 0 rgb(136 212 161 / 45%);
-  }
 }
 </style>

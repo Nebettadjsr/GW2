@@ -30,6 +30,19 @@ function categoryNames(wrapper: VueWrapper): string[] {
 }
 
 describe('MaterialsScreen', () => {
+  it('showsTheSharedStaleStatusWithItsRefreshButtonWhichStartsThePageRefreshOnce', async () => {
+    const api = new FakeAccountApi()
+    const wrapper = mount(MaterialsScreen, { props: { api }, global: { provide: shellProvide() } })
+    mounted.push(wrapper)
+    await flushPromises()
+    expect(wrapper.find('[data-test="stale-status"]').exists()).toBe(true)
+    const reads = api.materialCalls
+    await wrapper.get('[data-test="stale-refresh"]').trigger('click')
+    await flushPromises()
+    expect(api.materialCalls).toBe(reads + 1)
+    expect(api.bankCalls).toBe(0)
+  })
+
   it('readsTheMaterialsRouteOnceWhenOpenedAndNothingElse', async () => {
     const api = new FakeAccountApi()
 
@@ -141,7 +154,7 @@ describe('MaterialsScreen', () => {
     await flushPromises()
 
     // The automatic refresh reports its own failure and keeps the saved snapshot on screen.
-    expect(wrapper.find('.refresh-error').text()).toContain('Update failed — showing saved data')
+    expect(wrapper.find('[data-test="stale-status-failed"]').text()).toContain('Update failed — showing saved data')
     expect(wrapper.findAll('[data-test="material-category"]')).toHaveLength(2)
     expect(wrapper.find('[data-test="materials-empty"]').exists()).toBe(false)
   })

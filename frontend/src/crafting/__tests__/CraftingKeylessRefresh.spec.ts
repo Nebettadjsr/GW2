@@ -113,7 +113,7 @@ describe('Profit: keyless read, then a keyed refresh behind the cached result', 
 
     // Retry admits again and recovers.
     sync.startProfitDataRefresh = () => Promise.resolve(accepted)
-    await wrapper.find('[data-test="refresh-retry"]').trigger('click')
+    await wrapper.find('[data-test="stale-refresh"]').trigger('click')
     await flushPromises()
     expect(profits(wrapper)).toEqual(['+43s 21c'])
   })

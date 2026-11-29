@@ -35,6 +35,17 @@ describe('BankScreen', () => {
     expect(api.materialCalls).toBe(0)
   })
 
+  it('showsTheSharedStaleStatusWithItsRefreshButtonWhichStartsThePageRefreshOnce', async () => {
+    const api = new FakeAccountApi()
+    const wrapper = await openScreen(api)
+    expect(wrapper.find('[data-test="stale-status"]').exists()).toBe(true)
+    const reads = api.bankCalls
+    await wrapper.get('[data-test="stale-refresh"]').trigger('click')
+    await flushPromises()
+    expect(api.bankCalls).toBe(reads + 1)
+    expect(api.materialCalls).toBe(0)
+  })
+
   it('repeatsOnlyThatOneReadWhenTheViewIsAutomaticallyReloaded', async () => {
     const api = new FakeAccountApi()
     await openScreen(api)
@@ -162,7 +173,7 @@ describe('BankScreen', () => {
     await flushPromises()
 
     // The automatic refresh reports its own failure and keeps the saved snapshot on screen.
-    expect(wrapper.find('.refresh-error').text()).toContain('Update failed — showing saved data')
+    expect(wrapper.find('[data-test="stale-status-failed"]').text()).toContain('Update failed — showing saved data')
     expect(wrapper.findAll('[data-test="bank-slot"]')).toHaveLength(5)
     expect(wrapper.find('[data-test="bank-no-slots"]').exists()).toBe(false)
   })

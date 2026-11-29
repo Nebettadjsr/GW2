@@ -868,10 +868,11 @@ describe('Character inventory section', () => {
       try {
         await flushPromises()
         await w.find('[data-test="roster-item"]').trigger('click')
-        await vi.waitFor(() => expect(w.find('.refresh-error').exists()).toBe(true))
-        expect(w.find('.refresh-error').text()).toContain('Update failed — showing saved data.')
+        await vi.waitFor(() => expect(w.find('[data-test="stale-status-failed"]').exists()).toBe(true))
+        expect(w.find('[data-test="stale-status-failed"]').text()).toContain('Update failed — showing saved data.')
+        expect(w.find('[data-test="stale-refresh"]').exists()).toBe(true) // the shared button
         expect(api.calls.filter((x) => x === 'build-refresh')).toHaveLength(3) // bounded: no further admissions
-        expect(w.find('.refresh-status').exists()).toBe(false) // never left claiming an update in progress
+        expect(w.find('[data-test="stale-data-indicator"]').exists()).toBe(false) // never left claiming an update in progress
         expect(w.find('[data-test="character-subtitle"]').text()).toBe('Lvl 80 Human Guardian') // base profession, no elite claimed
         expect(w.find('[data-test="equipment-panel"]').exists()).toBe(true) // the covered equipment stays usable
         await flushPromises()

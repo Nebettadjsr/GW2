@@ -19,6 +19,8 @@
   --color-primary: #b83a32;
   --color-secondary: #79c9c0;
   --color-highlight: #e1ba70;
+  /* Stale-data indicator (shell/StaleDataStatus.vue); declared once so the owner can change it here. */
+  --color-stale: var(--color-highlight);
   --color-success: #88d4a1;
   --color-danger: #ff9990;
   --color-warning: #f0c36a;

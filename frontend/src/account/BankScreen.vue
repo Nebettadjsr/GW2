@@ -5,7 +5,7 @@ import type { BankContents, BankSlot } from '@/api/types'
 import PageHeader from '@/shell/PageHeader.vue'
 import BankSlotTile from './BankSlotTile.vue'
 import { useAccountRead } from './useAccountRead'
-import AutomaticRefreshStatus from './AutomaticRefreshStatus.vue'
+import StaleDataStatus from '@/shell/StaleDataStatus.vue'
 import { useAutomaticAccountRefresh } from './useAutomaticAccountRefresh'
 import MaterialItemActions, { type ItemActionTarget } from './MaterialItemActions.vue'
 import ReservationNotes, { type ReservationNote } from './ReservationNotes.vue'
@@ -104,7 +104,7 @@ const tabs = computed(() => {
     <!-- The shared heading block, which carries the hooks `App.vue` moves focus to after a
          navigation and groups this page's own actions. -->
     <PageHeader heading="Bank" />
-    <AutomaticRefreshStatus :updating="automatic.updating.value" :failed="automatic.failed.value" :has-data="!!bank.data.value?.slots" />
+    <StaleDataStatus :state="automatic.updating.value ? 'refreshing' : automatic.failed.value ? 'failed' : 'idle'" :has-data="!!bank.data.value?.slots" @refresh="automatic.run(true)" />
 
     <MaterialSelectionBar view="bank" :item-ids="pageItemIds" />
     <MaterialItemActions view="bank" :target="actionTarget" @close="actionTarget = null" />

@@ -12,7 +12,7 @@ import { characterIcon } from './characterIcons'
 import InventoryPanel from './InventoryPanel.vue'
 import BuildsPanel from './BuildsPanel.vue'
 import { useCharacters } from './useCharacters'
-import AutomaticRefreshStatus from '@/account/AutomaticRefreshStatus.vue'
+import StaleDataStatus from '@/shell/StaleDataStatus.vue'
 import { useAutomaticAccountRefresh } from '@/account/useAutomaticAccountRefresh'
 
 /**
@@ -190,7 +190,7 @@ const inventoryProblem = computed(() => {
         </label>
       </template>
     </PageHeader>
-    <AutomaticRefreshStatus :updating="automatic.updating.value" :failed="automatic.failed.value" :has-data="!!c.roster.value" />
+    <StaleDataStatus :state="automatic.updating.value ? 'refreshing' : automatic.failed.value ? 'failed' : 'idle'" :has-data="!!c.roster.value" @refresh="automatic.run(true)" />
 
     <!-- Roster -->
     <p v-if="c.rosterPhase.value === 'loading' && !c.roster.value" class="notice notice--info" role="status" data-test="roster-loading">Loading characters…</p>

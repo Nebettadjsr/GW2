@@ -13,6 +13,7 @@ import { useMaterialProtection } from '@/materials/materialProtectionState'
 import CraftingProfitTable from './CraftingProfitTable.vue'
 import MaterialProtectionControl from './MaterialProtectionControl.vue'
 import ProfitRefreshStatus from './ProfitRefreshStatus.vue'
+import StaleDataStatus from '@/shell/StaleDataStatus.vue'
 import ProfitSettingsForm from './ProfitSettingsForm.vue'
 import ResultDisplayControls from './ResultDisplayControls.vue'
 import ScopeSelector from './ScopeSelector.vue'
@@ -251,6 +252,10 @@ function onReload(): void {
   void profit.reload()
 }
 
+const staleState = computed<'idle' | 'refreshing' | 'failed'>(() =>
+  profit.recoveryFailure.value !== null ? 'failed'
+    : (profit.isProvisional.value || profit.isPending.value) && profit.isRecovering.value ? 'refreshing' : 'idle')
+
 function onRetryRefresh(): void {
   void profit.retryRefresh()
 }
@@ -277,6 +282,22 @@ function onMaximumDisplayedChange(event: Event): void {
         </button>
       </template>
     </PageHeader>
+
+    <!-- The shared stale-data convention; its button is the page's existing bounded retry, and the
+         backend's freshness detail lines are supplied only while this page has some. -->
+    <StaleDataStatus
+      :state="staleState"
+      :has-data="profit.hasResult.value"
+      @refresh="onRetryRefresh"
+    >
+      <ProfitRefreshStatus
+        :is-recovering="profit.isRecovering.value"
+        :is-provisional="profit.isProvisional.value"
+        :is-pending="profit.isPending.value"
+        :failure="profit.recoveryFailure.value"
+        :freshness="profit.freshness.value"
+      />
+    </StaleDataStatus>
 
     <section class="controls-panel" aria-label="Crafting profit controls">
       <div class="controls-grid">
@@ -399,19 +420,6 @@ function onMaximumDisplayedChange(event: Event): void {
             <TradingPostPriceDisclaimer v-if="profit.hasResult.value" />
           </div>
         </div>
-
-        <!--
-          Beside the results, in the Trading Post warning's own visual form: what the backend said
-          about the inputs behind the result below, and the only retry the page offers for refresh.
-        -->
-        <ProfitRefreshStatus
-          :is-recovering="profit.isRecovering.value"
-          :is-provisional="profit.isProvisional.value"
-          :is-pending="profit.isPending.value"
-          :failure="profit.recoveryFailure.value"
-          :freshness="profit.freshness.value"
-          @retry="onRetryRefresh"
-        />
 
         <p
           v-if="profit.isLoading.value"
