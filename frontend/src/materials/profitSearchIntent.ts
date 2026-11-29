@@ -1,21 +1,15 @@
-import { ref } from 'vue'
+import { createAccountIntent } from '@/navigation/accountIntent'
 
-/**
- * A small account-scoped navigation intent: "open Crafting Profit searching for this text". It carries no
- * authentication data, is never written to the URL and is consumed exactly once by the Profit screen.
- */
-const intent = ref<{ accountId: string; text: string } | null>(null)
+/** "Open Crafting Profit searching for this text"; consumed exactly once by the Profit screen. */
+const intent = createAccountIntent<{ text: string }>()
 
 export function requestProfitSearch(accountId: string, text: string): void {
-  intent.value = { accountId, text }
+  intent.request(accountId, { text })
 }
 
 /** Returns and clears the pending search when it belongs to `accountId`; otherwise leaves it alone. */
 export function takeProfitSearch(accountId: string | null): string | null {
-  const pending = intent.value
-  if (pending === null || accountId === null || pending.accountId !== accountId) return null
-  intent.value = null
-  return pending.text
+  return intent.take(accountId)?.text ?? null
 }
 
-export const pendingProfitSearch = intent
+export const pendingProfitSearch = intent.pending
