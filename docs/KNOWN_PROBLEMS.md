@@ -25,16 +25,6 @@ Evidence: `application/ScopedAccountRefreshCoordinator.java`, `application/Accou
 
 Evidence: `repo/CraftingGraphCache.loadForSnapshot`, `application/CraftingProfitService`, `craft/CraftingPlanner`, `repo/RecipeRepository`.
 
-## KP-32 Incremental recipe checks miss changes under unchanged IDs
-
-**Observed:** `sync.RecipeSync.syncAllRecipesGlobalSafe()` skips detail fetches when recipe IDs match a complete local publication. In-place changes to a recipe's output, ingredients or disciplines are therefore not detected by that check. The separate owner full-catalog operation deliberately reloads all details even when IDs match.
-
-**Risk:** the periodic membership check can leave changed details stale until another trigger downloads them.
-
-**Follow-up:** retain the cheap membership check while defining an affordable policy for detecting same-ID edits. Do not claim the owner full operation has the same limitation.
-
-Evidence: `sync/RecipeSync.java` (`syncAllRecipesGlobalSafe`, `syncAllRecipesFull`).
-
 ## Further performance opportunities
 
 - **Bound ordinary upstream waits and release database leases.** Ordinary TP refresh uses
@@ -57,6 +47,7 @@ Evidence: `sync/RecipeSync.java` (`syncAllRecipesGlobalSafe`, `syncAllRecipesFul
 
 ## Other open follow-ups
 
+- **Data changes published by ArenaNet without a new build number are only picked up by the owner's full refresh.** The periodic recipe check reloads all details when the game build changes, not otherwise.
 - **Authenticated account endpoint payloads are not live-verified.** The API compatibility check samples a small fixed set of public endpoints only; an upstream change to an account endpoint would show up at refresh time, not in the check.
 - **Legacy branding images are packaged without a runtime caller.**
   `backend/src/main/resources/images` includes originals (for example the two

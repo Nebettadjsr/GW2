@@ -30,9 +30,47 @@ public final class RecipeSync {
     }
 
     /** Test seam: upstream fetch. Production keeps the real HTTP client. */
-    static volatile PublicArrayFetcher fetcher = Gw2ApiClient::getPublicArray;
+    static volatile PublicArrayFetcher fetcher = RecipeSync::fetchPublic;
+
+    /** Current game build endpoint: a small JSON object {@code {"id": <int>}}, not an array. */
+    static final String BUILD_URL = "https://api.guildwars2.com/v2/build";
+
+    static JsonNode fetchPublic(String url) throws Exception {
+        return BUILD_URL.equals(url) ? Gw2ApiClient.getPublic(url) : Gw2ApiClient.getPublicArray(url);
+    }
+
+    /**
+     * Reads the current game build through the public fetch seam. Any failure (transport, status, unusable
+     * body) yields {@code null} and one warning without the response body: the build check never fails the sync.
+     */
+    private static Integer readGameBuild() throws InterruptedException {
+        try {
+            JsonNode id = fetcher.get(BUILD_URL).path("id");
+            if (id.isInt() && id.intValue() > 0) return id.intValue();
+            System.out.println("WARN: game build check skipped: unusable build response");
+        } catch (InterruptedException ie) {
+            throw ie;
+        } catch (Exception e) {
+            System.out.println("WARN: game build check skipped: " + e.getClass().getSimpleName());
+        }
+        return null;
+    }
+
+    private static Integer loadStoredBuild() throws SQLException {
+        try (Connection con = Db.open();
+             PreparedStatement ps = con.prepareStatement("SELECT game_build FROM recipe_catalog_publication");
+             ResultSet rs = ps.executeQuery()) {
+            if (!rs.next()) return null;
+            int v = rs.getInt(1);
+            return rs.wasNull() ? null : v;
+        }
+    }
 
     public static boolean syncAllRecipesGlobalSafe() throws Exception {
+
+        // Read once before the reload; this is the number stored on completion.
+        Integer currentBuild = readGameBuild();
+        boolean buildChanged = currentBuild != null && !currentBuild.equals(loadStoredBuild());
 
         JsonNode idsRoot = fetcher.get(
                 CATALOG_URL);
@@ -49,7 +87,7 @@ public final class RecipeSync {
         // Complete observed catalog: stored ids plus ids the last complete publication knowingly skipped.
         Set<Integer> observed = new HashSet<>(localIds);
         observed.addAll(loadSkippedIds());
-        if (!IdListDiff.between(observed, remoteIds).changed() && isPublicationComplete()) return false;
+        if (!IdListDiff.between(observed, remoteIds).changed() && isPublicationComplete() && !buildChanged) return false;
         Set<Integer> skippedIds = new HashSet<>();
         boolean incompleteDetails = false;
 
@@ -203,7 +241,7 @@ public final class RecipeSync {
         removeDeletedRecipes(remoteIds, TaskDeadline.NONE);
         // Transient missing/malformed details must be retried even when the catalog IDs are unchanged.
         // Only an entirely accounted-for publication may use its skipped IDs for the fast path.
-        markPublication(!incompleteDetails, TaskDeadline.NONE, skippedIds);
+        markPublication(!incompleteDetails, TaskDeadline.NONE, skippedIds, currentBuild);
         return true;
     }
 
@@ -216,6 +254,7 @@ public final class RecipeSync {
      */
     static void syncAllRecipesFull(TaskDeadline deadline) throws Exception {
         deadline.check();
+        Integer currentBuild = readGameBuild();
         List<Integer> ids = FullCatalogSupport.parseIdSnapshot(fetcher.get(CATALOG_URL), "recipes");
         Set<Integer> remoteIds = new HashSet<>(ids);
         Set<Integer> skippedIds = new HashSet<>();
@@ -293,7 +332,7 @@ public final class RecipeSync {
         deadline.check();
         removeDeletedRecipes(remoteIds, deadline);
         deadline.check();
-        markPublication(true, deadline, skippedIds);
+        markPublication(true, deadline, skippedIds, currentBuild);
         deadline.check();
     }
 
@@ -366,18 +405,18 @@ public final class RecipeSync {
     /** Publication flag write inside one transaction limited to the remaining task budget. */
     private static void markPublication(boolean complete, TaskDeadline deadline)
             throws SQLException, InterruptedException {
-        markPublication(complete, deadline, null);
+        markPublication(complete, deadline, null, null);
     }
 
     /** {@code skipped} is stored only for a complete publication; an unfinished marker never claims a catalog. */
-    private static void markPublication(boolean complete, TaskDeadline deadline, Set<Integer> skipped)
-            throws SQLException, InterruptedException {
+    private static void markPublication(boolean complete, TaskDeadline deadline, Set<Integer> skipped,
+                                        Integer gameBuild) throws SQLException, InterruptedException {
         deadline.check();
         try (Connection con = Db.open()) {
             con.setAutoCommit(false);
             try {
                 deadline.limitTransaction(con);
-                writePublication(con, complete, skipped);
+                writePublication(con, complete, skipped, gameBuild);
                 deadline.check();
                 con.commit();
             } catch (Exception ex) {
@@ -387,17 +426,21 @@ public final class RecipeSync {
         }
     }
 
-    private static void writePublication(Connection con, boolean complete, Set<Integer> skipped) throws SQLException {
+    private static void writePublication(Connection con, boolean complete, Set<Integer> skipped,
+                                         Integer gameBuild) throws SQLException {
         try (PreparedStatement ps = con.prepareStatement("""
-                     INSERT INTO recipe_catalog_publication (singleton, complete, updated_at, skipped_recipe_ids)
-                     VALUES (TRUE, ?, now(), ?)
+                     INSERT INTO recipe_catalog_publication (singleton, complete, updated_at, skipped_recipe_ids, game_build)
+                     VALUES (TRUE, ?, now(), ?, ?)
                      ON CONFLICT (singleton) DO UPDATE SET complete = EXCLUDED.complete, updated_at = now(),
                          skipped_recipe_ids = CASE WHEN EXCLUDED.complete THEN EXCLUDED.skipped_recipe_ids
-                                                   ELSE recipe_catalog_publication.skipped_recipe_ids END
+                                                   ELSE recipe_catalog_publication.skipped_recipe_ids END,
+                         game_build = CASE WHEN EXCLUDED.complete AND EXCLUDED.game_build IS NOT NULL
+                                           THEN EXCLUDED.game_build ELSE recipe_catalog_publication.game_build END
                      """)) {
             ps.setBoolean(1, complete);
             ps.setArray(2, con.createArrayOf("int4",
                     (complete && skipped != null ? skipped : Set.<Integer>of()).toArray(Integer[]::new)));
+            ps.setObject(3, complete ? gameBuild : null);
             ps.executeUpdate();
         }
     }
