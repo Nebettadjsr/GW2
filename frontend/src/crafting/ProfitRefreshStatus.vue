@@ -97,7 +97,7 @@ function names(sources: { source: string }[]): string {
 </script>
 
 <template>
-  <div v-if="isVisible" class="refresh-status" data-test="refresh-status">
+  <div v-if="isVisible">
     <p v-if="failure === null" class="refresh-status__line">
       <span v-if="isPending" class="meta detail-line" data-test="stale-data-explanation">
         {{ explanation }}

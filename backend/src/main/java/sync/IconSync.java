@@ -14,7 +14,6 @@ import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
-import java.sql.Statement;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.HashSet;
@@ -531,21 +530,6 @@ public final class IconSync {
                 while (rs.next()) ids.add(rs.getInt(1));
             }
         }
-        return ids;
-    }
-
-    /** Runs one parameterless item-id selection, in the order the statement itself established. */
-    private static List<Integer> selectItemIds(Connection con, String sql) throws SQLException {
-
-        List<Integer> ids = new ArrayList<>();
-
-        try (Statement st = con.createStatement();
-             ResultSet rs = st.executeQuery(sql)) {
-
-            while (rs.next())
-                ids.add(rs.getInt(1));
-        }
-
         return ids;
     }
 

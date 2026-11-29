@@ -393,27 +393,7 @@ public class CraftingProfitService {
         }
 
         List<Recipe> allRecipes = graph.getRecipes();
-        if (settings != null && settings.allowMysticForge) {
-            // Forge recipes are a separate, setting-gated source: negative ids never collide with ordinary
-            // ids or account unlocks, and the toggle-off path above is untouched.
-            List<Recipe> forge = MysticForgeCatalogLoader.bundled().recipes();
-            if (!forge.isEmpty()) {
-                visibleRecipes = concat(visibleRecipes, forge);
-                // Vendor purchases of Forge inputs resolve nested needs only: not visible roots, never unlocks.
-                allRecipes = concat(concat(allRecipes, forge), craft.VendorAcquisitions.recipes());
-                Set<Integer> withForge = new HashSet<>(allowedRecipeIds);
-                forge.forEach(r -> withForge.add(r.recipeId));
-                allowedRecipeIds = withForge;
-            }
-        }
         return new Candidates(visibleRecipes, allRecipes, allowedRecipeIds);
-    }
-
-    private static List<Recipe> concat(List<Recipe> a, List<Recipe> b) {
-        List<Recipe> out = new java.util.ArrayList<>(a.size() + b.size());
-        out.addAll(a);
-        out.addAll(b);
-        return out;
     }
 
     private CalculationInputs loadCalculationInputs(DiscChoice choice,
@@ -436,8 +416,7 @@ public class CraftingProfitService {
         Map<Integer, Integer> sellableInv = Map.of();
         Map<Integer, Integer> accountBoundInv = Map.of();
         Map<String, Map<Integer, Integer>> characterBoundInv = Map.of();
-        // Enabled Forge needs no crafting character: shared Bank/Materials stock stays available with an empty roster.
-        if (settings.useOwnMats && (!roster.isEmpty() || settings.allowMysticForge)) {
+        if (settings.useOwnMats && !roster.isEmpty()) {
             Set<String> names = roster.stream().map(CharacterCraftingProfile::name).collect(Collectors.toSet());
             InventoryRepository.CoordinatedInventory inv = loadOwnedInventory(con, names, settings);
             sellableInv = inv.sellable();
@@ -462,15 +441,9 @@ public class CraftingProfitService {
         if (settings.materialProtectionEnabled
                 && (!settings.protectedBankItemIds.isEmpty() || !settings.protectedMaterialItemIds.isEmpty()
                     || settings.hasFiniteReservations())) {
-            // Forge keeps every account character's carried stock under its actual owner; off keeps the legacy overloads.
-            if (settings.allowMysticForge) {
-                return invRepo.loadOwnedInventoryForCharacters(con, scope, names, settings.protectedBankItemIds, settings.protectedMaterialItemIds,
-                        settings.protectedBankQuantities, settings.protectedMaterialQuantities, settings.protectedBankAllocations, true);
-            }
             return invRepo.loadOwnedInventoryForCharacters(con, scope, names, settings.protectedBankItemIds, settings.protectedMaterialItemIds,
                     settings.protectedBankQuantities, settings.protectedMaterialQuantities, settings.protectedBankAllocations);
         }
-        if (settings.allowMysticForge) return invRepo.loadOwnedInventoryForCharacters(con, scope, names, true);
         return invRepo.loadOwnedInventoryForCharacters(con, scope, names);
     }
 
