@@ -23,7 +23,9 @@ that actually happened; each one cost a rework or a renamed issue.
    one criterion per outcome, and a named test or evidence for each. No criterion may require changing a
    harness path.
 7. **Frontend stories.** Add a criterion for no layout shift (space reserved for things that appear or
-   disappear), keep existing `data-test` hooks, reuse shared components.
+   disappear), keep existing `data-test` hooks, reuse shared components. Add a consistency criterion: name
+   the existing control, label or notice that does the same or a similar job and require the same look,
+   texts, place and behavior (UX guidelines, section 10); states of one thing differ only in colour or text.
 8. **Choices are not yours.** A product or budget choice goes to the owner with `needs-decision`; do not
    decide it inside the story.
 
