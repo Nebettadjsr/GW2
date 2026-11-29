@@ -132,6 +132,38 @@ describe('the keyed refresh behind cached rows', () => {
     expect(other.refreshNotice.value).toContain('(unknown)')
   })
 
+  it('clears the result without a failure notice when the refreshed selector is empty', async () => {
+    ports.startAccountRefresh = async () => {
+      api.selectorHandler = async () => ({ ...selectorOptions, characterOptions: [], characterOptionCount: 0 })
+      return accepted(true)
+    }
+    const state = open()
+    await state.open()
+    expect(state.rows.value).toEqual([])
+    expect(state.hasResult.value).toBe(false)
+    expect(state.effectiveScope.value).toBeNull()
+    expect(state.refreshNotice.value).toBeNull()
+    expect(state.refreshFailed.value).toBe(false)
+    expect(state.requestError.value).toBeNull()
+    expect(state.isLoading.value).toBe(false)
+  })
+
+  it('keeps the cached rows and reports the shared failed state on a PENDING post-refresh answer', async () => {
+    api.discoveryHandler = (request, index) =>
+      Promise.resolve(
+        index === 0
+          ? needsKey(request)
+          : ({ ...echoedDiscoveryResponse(request), rows: null, freshness: { status: 'PENDING' } }) as unknown as CraftingDiscoveryResponse
+      )
+    const state = open()
+    await state.open()
+    expect(state.hasResult.value).toBe(true)
+    expect(state.rows.value.length).toBeGreaterThan(0)
+    expect(state.refreshNotice.value).toBe('Account data still needs a refresh. Reload to try again.')
+    expect(state.refreshFailed.value).toBe(true)
+    expect(state.requestError.value).toBeNull()
+  })
+
   it('says the refresh is still needed when the recalculation reports it again', async () => {
     api.discoveryHandler = (request) => Promise.resolve(needsKey(request))
     const state = open()
