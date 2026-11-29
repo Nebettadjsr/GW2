@@ -32,6 +32,7 @@ List prerequisite story IDs under `## Dependencies`; keep unrelated prose under 
 | `needs-rework` | Continue the existing eligible PR before selecting new work; blocks merge. |
 | `harness-feedback` | A proposal about the harness from a run; the supervisor triages it. Never an `auto` story. |
 | `docs-drift` | Findings of the nightly documentation check (section 6). Never an `auto` story. |
+| `game-build` | A new game build was seen (section 6): the supervisor reads the patch notes. Never an `auto` story. |
 | `backlog` | The pinned standing list of unfinished owner goals. Not a story. |
 
 Selection reads issue holds; merge and requeue also check PR holds. Draft PRs are held. Dependencies
@@ -40,6 +41,13 @@ ambiguous PR matches, forks and other bases, and chooses rework first, then the 
 
 Acceptance criteria describe application behavior only. A criterion that requires reading or changing a
 harness path cannot be satisfied by the programmer and is rejected or split by the supervisor.
+
+**Quality review after larger changes.** When a change is larger (a shared component or helper that replaces
+several implementations, a change across many pages or packages, a story that deletes or moves code), the
+supervisor releases a follow-up story in the `CLEAN` area that depends on it. It looks for obsolete or duplicated
+code the change left behind and simplifies it without changing behavior: findings with evidence first, only what
+is proven unused is removed, other candidates are reported, not changed. It is a separate story, not part of the
+change itself, so that the restructuring stays reviewable; release it right after the change merges.
 
 ## 2. The programmer run
 
