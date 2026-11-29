@@ -199,13 +199,14 @@ function matchesSearch(row: CraftingRow, searchText: string): boolean {
   const needle = searchText.trim().toLowerCase()
   if (needle === '') return true
 
+  // Only values a user can see: the raw blocked-reason code is shown nowhere.
   return [
     row.outputName ?? '',
     ...(row.ingredientNames ?? []),
     row.disciplines,
-    row.blockedReason ?? '',
     String(row.recipeId),
-    String(row.outputItemId)
+    String(row.outputItemId),
+    String(row.minRating)
   ]
     .join(' ')
     .toLowerCase()

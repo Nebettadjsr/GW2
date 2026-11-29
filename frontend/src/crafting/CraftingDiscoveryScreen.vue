@@ -207,7 +207,7 @@ const refreshState = computed<'idle' | 'refreshing' | 'loading' | 'failed'>(() =
                 <input
                   type="search"
                   data-test="discovery-search"
-                  placeholder="Recipe, level, item id, discipline, state"
+                  placeholder="Recipe, level, item id, discipline"
                   :value="table.searchText.value"
                   @input="onSearchInput"
                 />

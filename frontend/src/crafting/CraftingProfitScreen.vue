@@ -349,7 +349,7 @@ function onMaximumDisplayedChange(event: Event): void {
                 <input
                   type="search"
                   data-test="search"
-                  placeholder="Recipe, item id, discipline, state"
+                  placeholder="Recipe, level, item id, discipline"
                   :value="table.searchText.value"
                   @input="onSearchInput"
                 />

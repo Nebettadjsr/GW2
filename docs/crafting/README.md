@@ -193,8 +193,9 @@ Trading Post (§18):
   modes below), and that cost is added to the plan's total.
 
 You can also cap how much cash the plan is allowed to spend on purchases (§19). Zero or a negative
-value means no limit. When a positive budget is set, any plan whose total purchase cost would
-exceed it is not treated as feasible.
+value means no limit. When a positive budget is set, a craft whose purchases would exceed it is
+first retried once choosing the lowest immediate cash at each step; it is blocked as over budget
+only when that retry still exceeds the budget.
 
 ## Materials unavailable on the Trading Post
 
@@ -211,7 +212,7 @@ Its enabled behavior is now the only behavior.
 ## Choosing between crafting and buying an ingredient
 
 When an ingredient could be either crafted or bought, the tool picks whichever path has the lower
-**total effective cost** — cash cost plus opportunity cost — not whichever path spends less cash
+**total effective cost** (except in the cheaper-cash retry under a positive budget, which compares immediate cash first) — cash cost plus opportunity cost — not whichever path spends less cash
 right now (§22, decision DQ-002). This matters because owned materials are never treated as "free"
 just because using them requires no new purchase.
 

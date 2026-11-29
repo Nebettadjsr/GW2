@@ -160,7 +160,8 @@ cost/excessive-expansion bug. DOMAIN_SPEC owns economic semantics and exact nume
 
 Global metadata checks run at a six-hour fixed delay with one-minute initial delay. Changed
 recipe data is persisted before graph rebuilding; incomplete publication remains retryable.
-Unchanged ID lists do not detect in-place recipe edits.
+Unchanged ID lists do not detect in-place recipe edits by themselves; when the game build number
+changed since the stored one, the check also reloads all recipe details once (STORY-SYNC-012).
 Account writers are serialized per GUID. Sessions, global/TP coordination, task history and global
 check/error timestamps are process-local; persisted source generations remain freshness authority.
 
