@@ -28,6 +28,13 @@ describe('exact numeric Forge search', () => {
     expect(matchesQuery(viaRecipe, ['556'])).toBe(true)
     expect(matchesQuery(row({ recipeId: 77, outputItemId: 1 }), ['77'])).toBe(true)
   })
+  it('treats a negative recipe id as an exact number', () => {
+    const a = row({ recipeId: -123, outputItemId: 900 })
+    const b = row({ recipeId: -1234, outputItemId: 901 })
+    expect(matchesQuery(a, ['-123'])).toBe(true)
+    expect(matchesQuery(b, ['-123'])).toBe(false)
+    expect(matchesQuery(b, ['-1234'])).toBe(true)
+  })
   it('keeps substring matching for text and multi-word queries', () => {
     expect(matchesQuery(longRow, ['long'])).toBe(true)
     expect(matchesQuery(longRow, ['123'.concat('x')])).toBe(false)

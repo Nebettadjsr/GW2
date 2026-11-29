@@ -38,7 +38,7 @@ const SOURCE_ADMISSION_DELAY_MAX_MS = 10_000
 
 /** A query that is one whole number matches only an equal output item id, recipe id or ingredient id. */
 export function matchesQuery(row: ForgeRecipeRow, words: readonly string[]): boolean {
-  if (words.length === 1 && /^\d+$/.test(words[0]!)) {
+  if (words.length === 1 && /^-?\d+$/.test(words[0]!)) {
     const id = Number(words[0])
     return row.outputItemId === id || row.recipeId === id || (row.ingredientIds ?? []).includes(id)
   }
