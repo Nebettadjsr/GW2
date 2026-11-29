@@ -678,7 +678,10 @@ class MysticForgeApiControllerTest {
         var sets = response.getBody();
 
         assertTrue(sets.forgeItemIds().containsAll(List.of(500, 600)), "Forge output only");
-        assertTrue(sets.forgeItemIds().contains(800) && sets.forgeItemIds().contains(810), "Forge ingredient only");
+        assertTrue(sets.forgeItemIds().contains(800), "Forge ingredient only");
+        assertFalse(sets.forgeItemIds().contains(810), "ingredient of an expected-yield row: the Forge search cannot find it");
+        var cloverIngredient = craft.ForgeReferenceRecipes.all().get(0).ingredients().get(0).itemId;
+        assertFalse(sets.forgeItemIds().contains(cloverIngredient), "ingredient of a Clover reference row only: not searchable");
         assertTrue(sets.forgeItemIds().containsAll(List.of(700, 900, 950)), "Full material list items");
         assertFalse(sets.forgeItemIds().contains(960), "below the list depth and in no Forge recipe");
         assertFalse(sets.forgeItemIds().contains(999));

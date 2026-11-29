@@ -133,7 +133,7 @@ public class MysticForgeApiController {
                     p == null ? null : p.page(), p == null ? null : p.revision(), info, quotes,
                     ForgeRecipePaths.label(paths.get(r.recipeId), info, r.outputItemId),
                     ingredientNames(listItems.get(r.recipeId), listCurrencies.get(r.recipeId), info),
-                    listItems.containsKey(r.recipeId) ? List.copyOf(listItems.get(r.recipeId)) : List.of()));
+                    searchableIngredientIds(listItems, r.recipeId)));
         }
         for (var ref : ForgeReferenceRecipes.all()) {
             rows.add(row(ref.recipeId(), ref.outputItemId(), "REFERENCE_RANDOM", 0, null, null, ref.ingredients().size(),
@@ -202,19 +202,20 @@ public class MysticForgeApiController {
                 .body(sets);
     }
 
+    /** The ingredient ids a catalogue row carries (and the Forge search matches); shared by rows and the menu sets. */
+    private static List<Integer> searchableIngredientIds(Map<Integer, Set<Integer>> listItems, int recipeId) {
+        Set<Integer> ids = listItems.get(recipeId);
+        return ids == null ? List.of() : List.copyOf(ids);
+    }
+
     private MenuItemSets computeMenuItems(MysticForgeCatalog c, List<Recipe> graph) throws Exception {
         Set<Integer> forge = new java.util.TreeSet<>();
-        for (Recipe r : c.recipes()) {
-            forge.add(r.outputItemId);
-            for (var i : r.ingredients) forge.add(i.itemId);
-        }
-        for (var ref : ForgeReferenceRecipes.all()) {
-            forge.add(ref.outputItemId());
-            for (var i : ref.ingredients()) forge.add(i.itemId);
-        }
+        // Exactly what the Forge search matches in the serialized rows: outputItemId and ingredientIds.
+        for (Recipe r : c.recipes()) forge.add(r.outputItemId);
+        for (var ref : ForgeReferenceRecipes.all()) forge.add(ref.outputItemId());
         Map<Integer, Set<Integer>> listItems = new java.util.HashMap<>();
         collectMaterialListIds(c.recipes(), listItems, new java.util.HashMap<>());
-        listItems.values().forEach(forge::addAll);
+        for (Recipe r : c.recipes()) forge.addAll(searchableIngredientIds(listItems, r.recipeId));
         Set<Integer> crafting = new java.util.TreeSet<>();
         for (Recipe r : graph) {
             if (r.source != craft.RecipeSource.ORDINARY) continue;
