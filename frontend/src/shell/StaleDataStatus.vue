@@ -52,7 +52,7 @@ defineEmits<{ refresh: [] }>()
 .stale-status__line { display: flex; justify-content: flex-end; align-items: center; min-height: 2.25rem; width: 100%; }
 .stale-status__chip, .stale-status__loading, .stale-status__failed { margin: 0; font-size: var(--text-sm); text-align: right; }
 .stale-status__chip { display: inline-flex; padding: var(--space-1) var(--space-2); color: var(--color-success); border: 2px solid currentColor; border-radius: var(--radius-control); animation: stale-pulse 1.5s ease-in-out infinite; }
-.stale-status__loading { color: var(--color-stale); font-weight: 600; animation: stale-pulse 1.5s ease-in-out infinite; }
+.stale-status__loading { display: inline-flex; padding: var(--space-1) var(--space-2); color: var(--color-stale); border: 2px solid currentColor; border-radius: var(--radius-control); font-weight: 600; animation: stale-pulse 1.5s ease-in-out infinite; }
 .stale-status__failed { color: var(--color-warning); }
 .stale-status__failed a { color: var(--color-warning); }
 @keyframes stale-pulse { 50% { opacity: .55; } }

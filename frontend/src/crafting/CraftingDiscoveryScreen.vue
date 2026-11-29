@@ -156,6 +156,17 @@ function onMaximumDisplayedChange(event: Event): void {
 function onReload(): void {
   void discovery.reload()
 }
+
+function onRefresh(): void {
+  void discovery.refreshNow()
+}
+
+/** Loading only for opening/scope/settings; the Refresh button shows the refreshing state. */
+const refreshState = computed<'idle' | 'refreshing' | 'loading' | 'failed'>(() => {
+  if (discovery.isLoading.value) return 'loading'
+  if (discovery.isRefreshing.value) return 'refreshing'
+  return discovery.refreshFailed.value ? 'failed' : 'idle'
+})
 </script>
 
 <template>
@@ -166,9 +177,9 @@ function onReload(): void {
     >
       <template #actions>
         <StaleDataStatus
-          :state="discovery.isLoading.value ? 'loading' : 'idle'"
+          :state="refreshState"
           :has-data="discovery.hasResult.value"
-          @refresh="onReload"
+          @refresh="onRefresh"
         />
       </template>
     </PageHeader>

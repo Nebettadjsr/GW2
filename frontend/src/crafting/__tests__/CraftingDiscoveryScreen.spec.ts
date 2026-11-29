@@ -1,5 +1,6 @@
 import { flushPromises, mount, type VueWrapper } from '@vue/test-utils'
 import { describe, expect, it } from 'vitest'
+import { STORAGE_KEY } from '@/api/accountSession'
 import { ApiRequestError } from '@/api/http'
 import type { CraftingDiscoveryResponse } from '@/api/types'
 import CraftingDiscoveryScreen from '../CraftingDiscoveryScreen.vue'
@@ -746,5 +747,70 @@ describe('CraftingDiscoveryScreen', () => {
     // Decorative, so the selection control's accessible name stays the recipe alone.
     expect(images[0]?.attributes('alt')).toBe('')
     expect(images[0]?.attributes('aria-hidden')).toBe('true')
+  })
+})
+
+describe('Refresh button label states', () => {
+  it('shows Loading on open, Stale data refreshing on the button, and the failed state after a failure', async () => {
+    const api = new FakeCraftingApi()
+    const firstOpen = deferred<CraftingDiscoveryResponse>()
+    api.discoveryHandler = (request, callIndex) =>
+      callIndex === 0 ? firstOpen.promise : Promise.resolve(echoedDiscoveryResponse(request))
+    const admission = deferred<never>()
+    const wrapper = mount(CraftingDiscoveryScreen, {
+      props: {
+        api,
+        refreshApi: {
+          startProfitDataRefresh: () => admission.promise,
+          readTaskStatus: () => Promise.reject(new Error('down'))
+        } as never
+      }
+    })
+    await flushPromises()
+    expect(wrapper.find('[data-test="stale-loading"]').exists()).toBe(true)
+    expect(wrapper.find('[data-test="stale-data-indicator"]').exists()).toBe(false)
+    firstOpen.resolve(echoedDiscoveryResponse({ scope: FIRST_SCOPE }))
+    await flushPromises()
+    expect(wrapper.find('[data-test="stale-loading"]').exists()).toBe(false)
+
+    window.sessionStorage.setItem(STORAGE_KEY, 'KEY-A')
+    try {
+      const next = deferred<CraftingDiscoveryResponse>()
+      api.discoveryHandler = () => next.promise
+      await wrapper.get('[data-test="stale-refresh"]').trigger('click')
+      expect(wrapper.find('[data-test="stale-loading"]').exists()).toBe(false)
+      expect(wrapper.get('[data-test="stale-data-indicator"]').text()).toContain('Stale data – refreshing')
+      expect(wrapper.get('[data-test="stale-refresh"]').attributes('disabled')).toBeDefined()
+      admission.reject(new Error('down'))
+      next.resolve(echoedDiscoveryResponse({ scope: FIRST_SCOPE }))
+      await flushPromises()
+    } finally {
+      window.sessionStorage.removeItem(STORAGE_KEY)
+    }
+  })
+
+  it('shows the failed state while the refresh notice stays and the rows stay', async () => {
+    const api = new FakeCraftingApi()
+    withRows(api)
+    window.sessionStorage.setItem(STORAGE_KEY, 'KEY-A')
+    try {
+      const wrapper = mount(CraftingDiscoveryScreen, {
+        props: {
+          api,
+          refreshApi: {
+            startProfitDataRefresh: () => Promise.reject(new Error('down')),
+            readTaskStatus: () => Promise.reject(new Error('down'))
+          } as never
+        }
+      })
+      await flushPromises()
+      await wrapper.get('[data-test="stale-refresh"]').trigger('click')
+      await flushPromises()
+      expect(wrapper.find('[data-test="stale-status-failed"]').exists()).toBe(true)
+      expect(wrapper.text()).toContain('The account refresh could not be completed')
+      expect(recipeNames(wrapper).length).toBeGreaterThan(0)
+    } finally {
+      window.sessionStorage.removeItem(STORAGE_KEY)
+    }
   })
 })
