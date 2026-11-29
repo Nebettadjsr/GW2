@@ -130,7 +130,7 @@ supervisor's own PR). Branch protection requires `Backend tests (Maven)` and `Fr
 the head, a branch that is up to date with `master`, and resolved conversations; no human review is
 required, and administrators are not exempt. The supervisor merges only when all five checks are green on
 the current head and the Codex summary for that head has no unresolved finding. Every Codex thread is
-answered and resolved (fix first, then reply). A PR that is behind `master` is updated
+answered and resolved (fix first, then reply; the one exception is the review-loop rule in section 4). A PR that is behind `master` is updated
 (`gh pr update-branch`) and the checks are awaited again. Merge with a squash commit titled
 `Title (#N)`. Required local-only checks need recorded evidence; green CI does not stand in for them. New
 UI layouts need the owner's acceptance in the running local app unless that publication is already
@@ -142,7 +142,17 @@ CI failures, completed review findings or a behind-base eligible PR queue `needs
 stale result does not. The next explicit dispatch continues the PR before new work: it merges current
 `master` into the branch first (a conflict stops before any model use), then runs the agent with the
 context file. A rework that changes nothing, not even the prepared merge, fails visibly and keeps
-`needs-rework`; it does not publish a report. The rework is pushed with the automation token so the normal
+`needs-rework`; it does not publish a report.
+
+**Review loops.** A rework adds code, and the next review round can find an edge of that new code (STORY-CRAFT-377
+needed five rounds, each with a new finding in the same flow). After the third rework round of one PR the
+supervisor ends the loop: a finding about the story's own acceptance criteria is still fixed; a finding about
+behavior outside the criteria (a pre-existing or neighbouring path, an unlikely combination) becomes a follow-up
+issue, the thread gets a reply with its link and is then resolved, and the PR states the decision. Before that, the
+supervisor can shorten the loop by giving the programmer the whole flow at once (a table of the expected state after
+each step fails) instead of one finding per run. A rework push can end `action_required` (approval hold); the
+supervisor then approves the held run (`gh api -X POST repos/<repo>/actions/runs/<id>/approve`), because the gate
+does not run on a PR without checks. The rework is pushed with the automation token so the normal
 `pull_request` CI runs; if that push is refused the workflow falls back to the workflow token and
 dispatches CI explicitly. A missing report or a pending local check holds the merge without starting
 another coding run.
