@@ -544,7 +544,7 @@ stock and survives low stock or absence. It is subtracted once per item and stor
 duplicate stacks before aggregation. It is independent of section 42's 2,500-unit plan-demand
 cap. A target accepts whole quantities from 0 through 2,147,483,647; zero clears it. An invalid
 entry or manual stack total outside this range leaves the previous valid reservation unchanged.
-Where an ALL selection and a finite target overlap, ALL wins.
+Where an ALL selection and a finite target overlap, ALL wins. Current known limit: when a finite target is below the item's total in one store and that item's stacks differ in binding (for example account-bound and soulbound copies), the backend answers 409 `RESERVATION_ALLOCATION_UNDECIDED` instead of choosing which copies stay reserved; which stacks a partial reservation takes first is an open product decision, and no allocation rule is invented here.
 
 **Bank stacks (Product Owner decision, 2026-11-16; approved and shipped).** Clicking one Bank
 stack changes only that stack's allocation: a fully reserved stack becomes unreserved; an
@@ -671,7 +671,7 @@ They do not receive a direct Trading Post resale opportunity cost. Their consume
 
 ## 11.2 Non-Tradable Material Valuation
 
-Non-tradable materials are valued using the following fallback order:
+Non-tradable materials, and sellable owned copies that have no Trading Post quote, are valued using the following fallback order:
 
 1. If the item has a crafting recipe, use its calculated crafting cost as its economic value. The recipe may be considered for valuation even when it is not currently unlocked by the account.
 2. If the item cannot be crafted, use its vendor sell value if one exists.

@@ -112,31 +112,20 @@ describe('useProfitTableView', () => {
     ])
   })
 
-  it('searchesRecipeNameDisciplineIdsAndReportedState', () => {
+  it('searchesRecipeNameDisciplineAndIdsButNotTheBlockedReasonCode', () => {
     const view = viewOf()
 
     view.searchText.value = 'soup'
     expect(view.visibleRows.value.map((row) => row.recipeId)).toEqual([lessProfitableRow.recipeId])
 
     view.searchText.value = 'PRICE_UNAVAILABLE'
-    expect(view.visibleRows.value.map((row) => row.recipeId)).toEqual([priceUnavailableRow.recipeId])
+    expect(view.visibleRows.value).toHaveLength(0)
 
     view.searchText.value = '1404'
     expect(view.visibleRows.value.map((row) => row.recipeId)).toEqual([noResultRow.recipeId])
 
     view.searchText.value = '   '
     expect(view.visibleRows.value).toHaveLength(allRows.length)
-  })
-
-  it('searchesTheSuppliedBackendStateCodeWithoutAddingGenericStateLabels', () => {
-    const view = viewOf()
-
-    view.searchText.value = 'PRICE_UNAVAILABLE'
-
-    expect(view.visibleRows.value.map((row) => row.recipeId)).toEqual([priceUnavailableRow.recipeId])
-
-    view.searchText.value = 'price missing'
-    expect(view.visibleRows.value).toHaveLength(0)
   })
 
   it('keepsTheSelectionThroughSortingAndFiltering', () => {
