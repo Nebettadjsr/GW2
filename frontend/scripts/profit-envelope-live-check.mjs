@@ -32,6 +32,7 @@
  */
 import { chromium } from 'playwright-core'
 import { resolveBrowserPath } from './resolveBrowserPath.mjs'
+import { newLocalePage } from './browserLocale.mjs'
 
 const ORIGIN = process.env.GW2_FRONTEND_URL ?? 'http://127.0.0.1:5173'
 const TIMEOUT_MS = Number(process.env.GW2_SMOKE_TIMEOUT_MS ?? 60_000)
@@ -95,7 +96,7 @@ async function run() {
   console.log(`Page    : ${ORIGIN} (real backend behind its /api proxy)\n`)
 
   const browser = await chromium.launch({ executablePath: browserPath })
-  const page = await browser.newPage({ viewport: { width: 1440, height: 900 } })
+  const page = await newLocalePage(browser, { viewport: { width: 1440, height: 900 } })
   const pageErrors = []
   const apiRequests = []
   page.on('pageerror', (error) => pageErrors.push(String(error)))

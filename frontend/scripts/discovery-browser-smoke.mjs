@@ -33,6 +33,7 @@ import { requireFreshBundle } from './bundleFreshness.mjs'
 import { resolveBrowserPath } from './resolveBrowserPath.mjs'
 import { startStubOrigin } from './stubOrigin.mjs'
 import { createControlledAccountSession } from './controlledAccountSession.mjs'
+import { newLocalePage } from './browserLocale.mjs'
 
 const PORT = Number(process.env.GW2_DISCOVERY_SMOKE_PORT ?? 5179)
 const TIMEOUT_MS = Number(process.env.GW2_SMOKE_TIMEOUT_MS ?? 30_000)
@@ -382,7 +383,7 @@ async function run() {
   try {
     browser = await chromium.launch({ executablePath: browserPath, timeout: TIMEOUT_MS,
       headless: process.env.GW2_SMOKE_HEADLESS !== 'false' })
-    const page = await browser.newPage({ viewport: WIDE })
+    const page = await newLocalePage(browser, { viewport: WIDE })
     await session.install(page, stub.origin)
     const pageErrors = []
     page.on('pageerror', (error) => pageErrors.push(String(error)))

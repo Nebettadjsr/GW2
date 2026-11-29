@@ -27,6 +27,7 @@ import { chromium } from 'playwright-core'
 import { requireFreshBundle } from './bundleFreshness.mjs'
 import { resolveBrowserPath } from './resolveBrowserPath.mjs'
 import { startStubOrigin } from './stubOrigin.mjs'
+import { newLocalePage } from './browserLocale.mjs'
 
 const PORT = Number(process.env.GW2_FAVICON_SMOKE_PORT ?? 5186)
 const TIMEOUT_MS = Number(process.env.GW2_SMOKE_TIMEOUT_MS ?? 30_000)
@@ -96,7 +97,7 @@ async function run() {
   console.log(`Page    : ${origin.origin} (every /api/ call answered 404 by this process)\n`)
 
   const browser = await chromium.launch({ executablePath: browserPath })
-  const page = await browser.newPage({ viewport: { width: 1280, height: 800 } })
+  const page = await newLocalePage(browser, { viewport: { width: 1280, height: 800 } })
   const pageErrors = []
   page.on('pageerror', (error) => pageErrors.push(String(error)))
   const browserRequests = []

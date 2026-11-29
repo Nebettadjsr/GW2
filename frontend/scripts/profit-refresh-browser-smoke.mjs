@@ -30,6 +30,7 @@ import { chromium } from 'playwright-core'
 import { requireFreshBundle } from './bundleFreshness.mjs'
 import { resolveBrowserPath } from './resolveBrowserPath.mjs'
 import { startStubOrigin } from './stubOrigin.mjs'
+import { newLocalePage } from './browserLocale.mjs'
 
 const PORT = Number(process.env.GW2_PROFIT_REFRESH_SMOKE_PORT ?? 5177)
 const TIMEOUT_MS = Number(process.env.GW2_SMOKE_TIMEOUT_MS ?? 30_000)
@@ -438,7 +439,7 @@ async function run() {
   console.log(`Page    : ${stub.origin} (stub backend in this process)\n`)
 
   const browser = await chromium.launch({ executablePath: browserPath })
-  const page = await browser.newPage({ viewport: VIEWPORT })
+  const page = await newLocalePage(browser, { viewport: VIEWPORT })
   const pageErrors = []
   page.on('pageerror', (error) => pageErrors.push(String(error)))
 
