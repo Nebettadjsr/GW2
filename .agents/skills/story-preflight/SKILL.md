@@ -30,7 +30,11 @@ that actually happened; each one cost a rework or a renamed issue.
    disappear), keep existing `data-test` hooks, reuse shared components. Add a consistency criterion: name
    the existing control, label or notice that does the same or a similar job and require the same look,
    texts, place and behavior (UX guidelines, section 10); states of one thing differ only in colour or text.
-9. **Choices are not yours.** A product or budget choice goes to the owner with `needs-decision`; do not
+9. **Size.** A programmer run has 40 turns (about five minutes of work) and publishes nothing when it runs
+   out (STORY-COV-009 did, with four classes plus gateways). Name the files the story touches: more than
+   about six, or for a coverage or test story more than two classes (about 100 uncovered lines), is two stories
+   with a dependency chain.
+10. **Choices are not yours.** A product or budget choice goes to the owner with `needs-decision`; do not
    decide it inside the story.
 
 When the story is ready, put this exact standalone line in the handoff note to the supervisor:
