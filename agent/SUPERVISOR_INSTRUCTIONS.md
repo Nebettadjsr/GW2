@@ -14,6 +14,9 @@ implementation and its limits.
 - Own readiness and activation in the approved GitHub issue: the planner proposes, the supervisor releases,
   the programmer implements. A draft plan is not authorization to start a run. Use the pinned backlog issue
   (#398) only for unfinished longer-term goals.
+- Take a new story ID from `python .github/scripts/next_story_id.py <AREA>` (it counts open and closed issues);
+  a number guessed from a partial search was reused twice. When you prepare a story that touches a file also
+  guarded by a helper test, update that test in its own pull request before you release the story.
 - Dispatch the programmer explicitly on `master`; labels and review gates do not start it. During an
   authorized session, inspect failed or stalled runs and current PRs. This contract creates no unattended
   monitoring.

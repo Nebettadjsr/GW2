@@ -19,7 +19,10 @@ credentials or runner are created by this contract.
 2. Keep a brief reminder in the pinned backlog issue only for owner goals left unfinished across sessions. Put
    detailed proposals and execution state in GitHub. Do not invent a roadmap, a parallel queue or another
    planning report.
-3. Propose bounded issues with a stable story ID, goal, dependencies, constraints, relevant source and
+3. Apply the `story-preflight` skill before you write or hand over a story, and put its closing line
+   (`Story preflight: done (code ...)`) in the handoff note to the supervisor. The skill is a trial; the code
+   shows that it was loaded.
+   Propose bounded issues with a stable story ID, goal, dependencies, constraints, relevant source and
    documents, outcome-based acceptance criteria, meaningful verification and unresolved choices. Use the title
    and dependency format below so the selector can read released issues.
 4. Distinguish facts, proposed changes and evidence still needed. For coverage work, inspect the actual

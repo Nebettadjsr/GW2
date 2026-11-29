@@ -36,7 +36,7 @@ class PathListTest(unittest.TestCase):
                      "backend/config/checkstyle/checkstyle.xml", "frontend/eslint.config.js",
                      "backend/src/test/java/architecture/ArchitectureTest.java",
                      "backend/src/test/resources/archunit_store/stored.rules", ".claude/settings.local.json",
-                     "docs/CODING_GUIDELINES.md", "docs/TEST_STRATEGY.md", "docs/FRONTEND_UX_GUIDELINES.md"):
+                     ".agents/skills/story-preflight/SKILL.md", "docs/CODING_GUIDELINES.md", "docs/TEST_STRATEGY.md", "docs/FRONTEND_UX_GUIDELINES.md"):
             self.assertTrue(paths.is_off_limits(path), path)
         for path in ("backend/src/main/java/sync/TpSync.java", "frontend/src/App.vue", "docs/DOMAIN_SPEC.md",
                      "docs/KNOWN_PROBLEMS.md", "backend/pom.xml", "docs/ARCHITECTURE.md", "docs/CURRENT_STATE_SPEC.md"):
