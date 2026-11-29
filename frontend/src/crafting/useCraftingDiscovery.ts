@@ -141,6 +141,15 @@ export function useCraftingDiscovery(
     }
   }
 
+  /** The no-scope state shared by every path that finds no selectable scope: no earlier answer stays. */
+  function clearResultForNoScope(): void {
+    rows.value = []
+    hasResult.value = false
+    effectiveScope.value = null
+    isLoading.value = false
+    requestError.value = null
+  }
+
   /** Keep the selected option when still available; otherwise use the first available character/discipline. */
   async function requestDiscovery(mode: 'load' | 'refresh' = 'load'): Promise<number> {
     if (disposed) return newestRequestId
@@ -149,11 +158,8 @@ export function useCraftingDiscovery(
       // Nothing valid to ask: the route requires a complete scope, so no request is sent and no
       // earlier answer is left standing as if it described the current (absent) selection.
       newestRequestId += 1
-      rows.value = []
-      hasResult.value = false
-      isLoading.value = false
+      clearResultForNoScope()
       isRefreshing.value = false
-      requestError.value = null
       return newestRequestId
     }
 
@@ -224,7 +230,7 @@ export function useCraftingDiscovery(
         if (!disposed && answered === newestRequestId && requestError.value === null && refreshNotice.value === null) refreshNotice.value = NO_KEY_NOTICE
         return
       }
-      await refreshThenRecalculate(requestId, 'refresh')
+      await refreshThenRecalculate(requestId)
       if (requestId !== newestRequestId) return
       if (selectedScope.value === null) {
         // Still no character discipline: nothing can be calculated; keep the refresh notice, if any.
@@ -244,7 +250,7 @@ export function useCraftingDiscovery(
    * for a bounded number of reads, and the calculation asked once more (still keyless). Any newer
    * selection ends the follow-up. Nothing is claimed fresh here: the recalculated answer says so.
    */
-  async function refreshThenRecalculate(requestId: number, calculateMode: 'load' | 'refresh' = 'load'): Promise<void> {
+  async function refreshThenRecalculate(requestId: number): Promise<void> {
     if (refresh === null || !refresh.hasKey()) {
       refreshNotice.value = NO_KEY_NOTICE
       return
@@ -279,11 +285,16 @@ export function useCraftingDiscovery(
           // Only a scope the reloaded options still offer is calculated; with none left the refresh
           // stays a success and the caller applies the no-scope clearing.
           const scope = selectedScope.value
-          if (scope === null) return
+          if (scope === null) {
+            clearResultForNoScope()
+            return
+          }
           const recalculated = await api.calculateDiscovery(currentRequest(scope))
           if (requestId !== newestRequestId) return
-          if (calculateMode === 'refresh' && isPending(recalculated)) {
+          if (isPending(recalculated)) {
+            // Not a completed replacement calculation: the saved rows stay, the attempt is incomplete.
             refreshNotice.value = PENDING_NOTICE
+            refreshFailed.value = true
             return
           }
           apply(recalculated)
