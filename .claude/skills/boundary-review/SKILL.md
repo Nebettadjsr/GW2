@@ -24,7 +24,11 @@ Run this list against your diff once, then fix or report what it shows. Do not r
 6. **Changing a contract means finding its old assertions.** Search tests, fixtures, docs and scripts for
    the old behavior (grep the method and its callers, the old constant, the old message). A test under a
    path you may not edit is a harness gap: put it under `## Harness feedback`, do not skip it.
-7. **Report honestly.** One row per criterion with the concrete test; anything not run or not verifiable
+7. **UI consistency.** For every control, label, status or notice you add or change, find the existing
+   one that does the same or a similar job and compare shape, tokens, texts, place and behavior (UX
+   guidelines, section 10). Reuse it; a deliberate difference gets a reason in the report; an
+   inconsistency you meet in the area is fixed or listed.
+8. **Report honestly.** One row per criterion with the concrete test; anything not run or not verifiable
    is written down as such.
 
 When the review is finished, put this exact standalone line in the run report:
