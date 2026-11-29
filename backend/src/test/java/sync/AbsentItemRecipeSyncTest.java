@@ -52,7 +52,7 @@ class AbsentItemRecipeSyncTest {
     @AfterEach
     void tearDown() throws Exception {
         ItemSync.fetcher = api.Gw2ApiClient::getPublicArray;
-        RecipeSync.fetcher = api.Gw2ApiClient::getPublicArray;
+        RecipeSync.fetcher = RecipeSync::fetchPublic;
         ItemSync.singleFetcher = url -> { throw new IOException("single item fetch not stubbed"); };
         System.clearProperty(Db.TEST_SCHEMA_PROPERTY);
         try (Statement st = admin.createStatement()) { st.execute("DROP SCHEMA IF EXISTS " + schema + " CASCADE"); }

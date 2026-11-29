@@ -63,7 +63,7 @@ class SyncFetchPublicationTest {
     @AfterEach
     void tearDown() throws Exception {
         ItemSync.fetcher = api.Gw2ApiClient::getPublicArray;
-        RecipeSync.fetcher = api.Gw2ApiClient::getPublicArray;
+        RecipeSync.fetcher = RecipeSync::fetchPublic;
         TpSync.upstream = new TpSync.TpUpstream() {
             public TpPriceApi.BatchResult fetchBatch(List<Integer> b) throws Exception { return TpPriceApi.fetchBatch(b); }
             public JsonNode fetchSingle(int id) throws Exception { return TpPriceApi.fetchSingle(id); }
@@ -97,6 +97,24 @@ class SyncFetchPublicationTest {
                 + "IF NEW." + idColumn + " = " + id + " THEN RAISE EXCEPTION 'rejected'; END IF; RETURN NEW; END; $$ LANGUAGE plpgsql");
         exec("CREATE TRIGGER reject_" + table + " BEFORE INSERT ON " + table
                 + " FOR EACH ROW EXECUTE FUNCTION reject_" + table + "()");
+    }
+
+    /**
+     * Runs the periodic sync with the build endpoint failing (KP-32 build check unusable), so these tests keep
+     * asserting the ID-list behavior and their exact upstream URL lists; build-driven reloads are covered by
+     * {@code RecipeBuildSyncTest}.
+     */
+    private boolean syncSafe() throws Exception {
+        PublicArrayFetcher inner = RecipeSync.fetcher;
+        RecipeSync.fetcher = url -> {
+            if (url.equals(RecipeSync.BUILD_URL)) throw new IOException("build endpoint unavailable");
+            return inner.get(url);
+        };
+        try {
+            return RecipeSync.syncAllRecipesGlobalSafe();
+        } finally {
+            RecipeSync.fetcher = inner;
+        }
     }
 
     private static JsonNode json(String s) {
@@ -227,7 +245,7 @@ class SyncFetchPublicationTest {
         };
         ItemSync.fetcher = RecipeSync.fetcher::get;
 
-        assertTrue(RecipeSync.syncAllRecipesGlobalSafe());
+        assertTrue(syncSafe());
 
         assertNull(scalar("SELECT 1 FROM recipes WHERE recipe_id=13324"), "never usable as item-only");
         assertNull(scalar("SELECT 1 FROM recipe_ingredients WHERE recipe_id=13324"));
@@ -251,13 +269,13 @@ class SyncFetchPublicationTest {
         };
         ItemSync.fetcher = RecipeSync.fetcher::get;
 
-        assertTrue(RecipeSync.syncAllRecipesGlobalSafe());
+        assertTrue(syncSafe());
         assertEquals("1", scalar("SELECT string_agg(recipe_id::text, ',') FROM recipes"), "placeholder is never published");
         assertEquals("t", scalar("SELECT complete FROM recipe_catalog_publication"), "skipped, not an unfinished publication");
         assertEquals("13373", scalar("SELECT skipped_recipe_ids[1] FROM recipe_catalog_publication"));
 
         urls.clear();
-        assertFalse(RecipeSync.syncAllRecipesGlobalSafe(), "unchanged catalog with a placeholder is skipped next run");
+        assertFalse(syncSafe(), "unchanged catalog with a placeholder is skipped next run");
         assertEquals(List.of(RecipeSync.CATALOG_URL), urls);
 
         RecipeSync.fetcher = url -> {
@@ -265,7 +283,7 @@ class SyncFetchPublicationTest {
             if (url.contains("/v2/recipes?ids=")) return json("[" + plain + "," + placeholder + "]");
             return json("[" + itemJson(10) + "," + itemJson(20) + "]");
         };
-        assertTrue(RecipeSync.syncAllRecipesGlobalSafe(), "a changed catalog still syncs");
+        assertTrue(syncSafe(), "a changed catalog still syncs");
     }
 
     private static final String GUILD_AND_PLAIN = """
@@ -286,11 +304,11 @@ class SyncFetchPublicationTest {
         };
         ItemSync.fetcher = RecipeSync.fetcher::get;
 
-        assertTrue(RecipeSync.syncAllRecipesGlobalSafe());
+        assertTrue(syncSafe());
         assertEquals("13324", scalar("SELECT skipped_recipe_ids[1] FROM recipe_catalog_publication"));
 
         urls.clear();
-        assertFalse(RecipeSync.syncAllRecipesGlobalSafe(), "an unchanged observed catalog is not re-synced");
+        assertFalse(syncSafe(), "an unchanged observed catalog is not re-synced");
         assertEquals(List.of(RecipeSync.CATALOG_URL), urls, "no detail or item fetch on the second run");
 
         urls.clear();
@@ -300,7 +318,7 @@ class SyncFetchPublicationTest {
             if (url.contains("/v2/recipes?ids=")) return json(GUILD_AND_PLAIN);
             return json("[" + itemJson(10) + "," + itemJson(20) + "]");
         };
-        assertTrue(RecipeSync.syncAllRecipesGlobalSafe(), "a changed upstream catalog triggers a sync");
+        assertTrue(syncSafe(), "a changed upstream catalog triggers a sync");
         assertTrue(urls.size() > 1);
     }
 
@@ -312,14 +330,14 @@ class SyncFetchPublicationTest {
             return json("[" + itemJson(10) + "," + itemJson(20) + "]");
         };
         ItemSync.fetcher = url -> { throw new IOException("items down"); };
-        assertThrows(IOException.class, RecipeSync::syncAllRecipesGlobalSafe);
+        assertThrows(IOException.class, this::syncSafe);
 
         assertEquals("f", scalar("SELECT complete FROM recipe_catalog_publication"));
         assertEquals("0", scalar("SELECT cardinality(skipped_recipe_ids) FROM recipe_catalog_publication"));
         urls.clear();
         RecipeSync.fetcher = url -> { urls.add(url); return url.equals(RecipeSync.CATALOG_URL) ? json("[1, 13324]") : json(GUILD_AND_PLAIN); };
         ItemSync.fetcher = url -> json("[" + itemJson(10) + "," + itemJson(20) + "]");
-        assertTrue(RecipeSync.syncAllRecipesGlobalSafe(), "an unfinished publication still syncs");
+        assertTrue(syncSafe(), "an unfinished publication still syncs");
     }
 
     @Test
@@ -330,7 +348,7 @@ class SyncFetchPublicationTest {
         RecipeSync.fetcher = url -> { urls.add(url); return recipesFixture(url); };
         ItemSync.fetcher = RecipeSync.fetcher::get;
 
-        assertTrue(RecipeSync.syncAllRecipesGlobalSafe());
+        assertTrue(syncSafe());
 
         assertEquals("2", scalar("SELECT count(*) FROM recipes"));
         assertNull(scalar("SELECT 1 FROM recipes WHERE recipe_id=3"));
@@ -359,14 +377,14 @@ class SyncFetchPublicationTest {
         ItemSync.fetcher = url -> json(java.util.Arrays.stream(idsOf(url).split(","))
                 .map(Integer::parseInt).map(SyncFetchPublicationTest::itemJson)
                 .collect(Collectors.joining(",", "[", "]")));
-        assertTrue(RecipeSync.syncAllRecipesGlobalSafe());
+        assertTrue(syncSafe());
         assertEquals(3, urls.stream().filter(url -> url.contains("?ids=")).count());
         assertEquals(4, new HashSet<>(urls).size(), "Each batch downloaded exactly once plus the ID list");
         assertEquals(String.valueOf(count), scalar("SELECT count(*) FROM recipes WHERE output_item_count=6"));
         assertEquals(String.valueOf(count), scalar("SELECT count(*) FROM recipe_ingredients WHERE count=5 AND item_id=20000+recipe_id"));
         assertEquals(String.valueOf(count * 2), scalar("SELECT count(*) FROM items"));
         assertEquals("t", scalar("SELECT complete FROM recipe_catalog_publication"));
-        assertFalse(RecipeSync.syncAllRecipesGlobalSafe());
+        assertFalse(syncSafe());
         assertEquals(3, urls.stream().filter(url -> url.contains("?ids=")).count());
     }
 
@@ -380,7 +398,7 @@ class SyncFetchPublicationTest {
             throw new AssertionError("no detail fetch expected: " + url);
         };
 
-        assertFalse(RecipeSync.syncAllRecipesGlobalSafe());
+        assertFalse(syncSafe());
         assertEquals(1, urls.size());
         assertEquals("Keep,Keep", scalar("SELECT string_agg(type, ',') FROM recipes"));
     }
@@ -388,16 +406,16 @@ class SyncFetchPublicationTest {
     @Test
     void recipeSync_malformedIdListAndTransportFailureLeaveDatabaseUntouched() throws Exception {
         RecipeSync.fetcher = url -> json("{\"text\":\"error\"}");
-        assertThrows(IllegalArgumentException.class, RecipeSync::syncAllRecipesGlobalSafe);
+        assertThrows(IllegalArgumentException.class, this::syncSafe);
 
         RecipeSync.fetcher = url -> { throw new IOException("timeout"); };
-        assertThrows(IOException.class, RecipeSync::syncAllRecipesGlobalSafe);
+        assertThrows(IOException.class, this::syncSafe);
 
         RecipeSync.fetcher = url -> {
             if (url.equals(RecipeSync.CATALOG_URL)) return json("[1]");
             throw new IOException("detail timeout");
         };
-        assertThrows(IOException.class, RecipeSync::syncAllRecipesGlobalSafe);
+        assertThrows(IOException.class, this::syncSafe);
         assertEquals("0", scalar("SELECT count(*) FROM recipes"));
     }
 
@@ -407,7 +425,7 @@ class SyncFetchPublicationTest {
         RecipeSync.fetcher = url -> { urls.add(url); return recipesFixture(url); };
         ItemSync.fetcher = url -> { throw new AssertionError("items must not be fetched after a failed publish"); };
 
-        assertThrows(java.sql.SQLException.class, RecipeSync::syncAllRecipesGlobalSafe);
+        assertThrows(java.sql.SQLException.class, this::syncSafe);
         assertEquals("0", scalar("SELECT count(*) FROM recipes"));
         assertEquals("0", scalar("SELECT count(*) FROM recipe_ingredients"));
     }
@@ -418,7 +436,7 @@ class SyncFetchPublicationTest {
         RecipeSync.fetcher = url -> recipesFixture(url);
         ItemSync.fetcher = url -> { throw new IOException("items down"); };
 
-        assertThrows(IOException.class, RecipeSync::syncAllRecipesGlobalSafe);
+        assertThrows(IOException.class, this::syncSafe);
         assertEquals("1,2,3", scalar("SELECT string_agg(recipe_id::text, ',' ORDER BY recipe_id) FROM recipes"));
         assertEquals("0", scalar("SELECT count(*) FROM recipe_ingredients"));
     }
@@ -427,12 +445,12 @@ class SyncFetchPublicationTest {
     void recipeSync_retryWithUnchangedIdsAfterItemFailureCompletesItemsAndIngredients() throws Exception {
         RecipeSync.fetcher = url -> recipesFixture(url);
         ItemSync.fetcher = url -> { throw new IOException("items down"); };
-        assertThrows(IOException.class, RecipeSync::syncAllRecipesGlobalSafe);
+        assertThrows(IOException.class, this::syncSafe);
         assertEquals("1,2", scalar("SELECT string_agg(recipe_id::text, ',' ORDER BY recipe_id) FROM recipes"));
         assertEquals("0", scalar("SELECT count(*) FROM items"));
 
         ItemSync.fetcher = RecipeSync.fetcher::get;
-        assertTrue(RecipeSync.syncAllRecipesGlobalSafe(), "incomplete catalog must report changed so the graph refreshes");
+        assertTrue(syncSafe(), "incomplete catalog must report changed so the graph refreshes");
 
         assertEquals("1:10:4,2:11:1",
                 scalar("SELECT string_agg(recipe_id||':'||item_id||':'||count, ',' ORDER BY recipe_id) FROM recipe_ingredients"));
@@ -440,7 +458,7 @@ class SyncFetchPublicationTest {
 
         urls.clear();
         RecipeSync.fetcher = url -> { urls.add(url); if (url.equals(RecipeSync.CATALOG_URL)) return json("[1,2]"); throw new AssertionError(url); };
-        assertFalse(RecipeSync.syncAllRecipesGlobalSafe(), "completed catalog takes the fast path");
+        assertFalse(syncSafe(), "completed catalog takes the fast path");
         assertEquals(1, urls.size());
     }
 
@@ -449,12 +467,12 @@ class SyncFetchPublicationTest {
         RecipeSync.fetcher = url -> recipesFixture(url);
         ItemSync.fetcher = RecipeSync.fetcher::get;
         failInsertOf("recipe_ingredients", "recipe_id", 2);
-        assertThrows(java.sql.SQLException.class, RecipeSync::syncAllRecipesGlobalSafe);
+        assertThrows(java.sql.SQLException.class, this::syncSafe);
         assertEquals("1,2", scalar("SELECT string_agg(recipe_id::text, ',' ORDER BY recipe_id) FROM recipes"));
         assertEquals("0", scalar("SELECT count(*) FROM recipe_ingredients WHERE recipe_id=2"));
 
         exec("DROP TRIGGER reject_recipe_ingredients ON recipe_ingredients");
-        assertTrue(RecipeSync.syncAllRecipesGlobalSafe());
+        assertTrue(syncSafe());
         assertEquals("1:10:4,2:11:1",
                 scalar("SELECT string_agg(recipe_id||':'||item_id||':'||count, ',' ORDER BY recipe_id) FROM recipe_ingredients"));
     }
@@ -467,7 +485,7 @@ class SyncFetchPublicationTest {
                 : json("[{\"id\":1,\"ingredients\":[{\"item_id\":0,\"count\":1}]}]");
         ItemSync.fetcher = url -> { throw new AssertionError("no valid item IDs to fetch: " + url); };
 
-        assertTrue(RecipeSync.syncAllRecipesGlobalSafe());
+        assertTrue(syncSafe());
         assertEquals("0", scalar("SELECT count(*) FROM items"));
         assertEquals("0", scalar("SELECT count(*) FROM recipe_ingredients"));
         assertNull(scalar("SELECT output_item_id FROM recipes WHERE recipe_id=1"), "invalid legacy ingredients quarantine the recipe");
@@ -522,7 +540,7 @@ class SyncFetchPublicationTest {
         };
         ItemSync.fetcher = RecipeSync.fetcher::get;
 
-        assertTrue(RecipeSync.syncAllRecipesGlobalSafe());
+        assertTrue(syncSafe());
 
         assertEquals("1", scalar("SELECT string_agg(recipe_id::text, ',') FROM recipes"), "only the valid recipe publishes");
         assertEquals("1", scalar("SELECT count(*) FROM recipe_non_item_requirements WHERE recipe_id=1 AND ref_id=61 AND count=30"));
@@ -557,7 +575,7 @@ class SyncFetchPublicationTest {
         };
         ItemSync.fetcher = RecipeSync.fetcher::get;
 
-        assertTrue(RecipeSync.syncAllRecipesGlobalSafe());
+        assertTrue(syncSafe());
 
         assertEquals("1", scalar("SELECT string_agg(recipe_id::text, ',') FROM recipes"), "malformed collections never publish or clear to free");
         assertEquals("f", scalar("SELECT complete FROM recipe_catalog_publication"));
@@ -579,7 +597,7 @@ class SyncFetchPublicationTest {
         RecipeSync.fetcher = url -> json(url.equals(RecipeSync.CATALOG_URL) ? "[300,301]" : detail);
         ItemSync.fetcher = url -> json("[" + itemJson(10) + "," + itemJson(20) + "]");
 
-        assertTrue(RecipeSync.syncAllRecipesGlobalSafe());
+        assertTrue(syncSafe());
 
         assertEquals("10:3", scalar("SELECT string_agg(item_id||':'||count, ',') FROM recipe_ingredients WHERE recipe_id=300"));
         assertEquals("61:30", scalar("SELECT string_agg(ref_id||':'||count, ',') FROM recipe_non_item_requirements WHERE recipe_id=300"));
@@ -609,7 +627,7 @@ class SyncFetchPublicationTest {
             return json(malformed);
         };
         ItemSync.fetcher = url -> json("[" + itemJson(10) + "," + itemJson(20) + "]");
-        assertTrue(RecipeSync.syncAllRecipesGlobalSafe());
+        assertTrue(syncSafe());
         assertEquals("1", scalar("SELECT string_agg(recipe_id::text, ',') FROM recipes"));
         assertEquals("0", scalar("SELECT count(*) FROM recipe_ingredients WHERE recipe_id>=300"));
         assertEquals("0", scalar("SELECT count(*) FROM recipe_non_item_requirements WHERE recipe_id>=300"));
@@ -624,12 +642,12 @@ class SyncFetchPublicationTest {
             detailRequests[0]++;
             return json(corrected);
         };
-        assertTrue(RecipeSync.syncAllRecipesGlobalSafe(), "unknown kinds must not establish a permanent skip");
+        assertTrue(syncSafe(), "unknown kinds must not establish a permanent skip");
         assertEquals("3", scalar("SELECT count(*) FROM recipe_ingredients WHERE recipe_id>=300 AND item_id=10 AND count=1"));
         assertEquals("3", scalar("SELECT count(*) FROM recipe_non_item_requirements WHERE recipe_id>=300 AND ref_id=61 AND count=60"));
         assertEquals("t", scalar("SELECT complete FROM recipe_catalog_publication"));
         assertEquals("{13324}", scalar("SELECT skipped_recipe_ids::text FROM recipe_catalog_publication"));
-        assertFalse(RecipeSync.syncAllRecipesGlobalSafe());
+        assertFalse(syncSafe());
         assertEquals(2, detailRequests[0], "only the now-complete known Guild skip participates in the fast path");
     }
 
@@ -643,7 +661,7 @@ class SyncFetchPublicationTest {
         RecipeSync.fetcher = url -> json(url.equals(RecipeSync.CATALOG_URL) ? "[300]" : "[" + empty + "]");
         ItemSync.fetcher = url -> json("[" + itemJson(10) + "," + itemJson(20) + "]");
 
-        assertTrue(RecipeSync.syncAllRecipesGlobalSafe());
+        assertTrue(syncSafe());
         assertEquals("0", scalar("SELECT count(*) FROM recipes WHERE recipe_id=300"));
         assertEquals("0", scalar("SELECT count(*) FROM recipe_ingredients WHERE recipe_id=300"));
         assertEquals("0", scalar("SELECT count(*) FROM recipe_non_item_requirements WHERE recipe_id=300"));
@@ -652,11 +670,11 @@ class SyncFetchPublicationTest {
 
         RecipeSync.fetcher = url -> json(url.equals(RecipeSync.CATALOG_URL) ? "[300]"
                 : "[" + currencyRecipe(300, "{\"type\":\"Currency\",\"id\":61,\"count\":60}") + "]");
-        assertTrue(RecipeSync.syncAllRecipesGlobalSafe(), "the unchanged catalog must retry corrected requirements");
+        assertTrue(syncSafe(), "the unchanged catalog must retry corrected requirements");
         assertEquals("1", scalar("SELECT count FROM recipe_ingredients WHERE recipe_id=300 AND item_id=10"));
         assertEquals("61:60", scalar("SELECT ref_id||':'||count FROM recipe_non_item_requirements WHERE recipe_id=300"));
         assertEquals("t", scalar("SELECT complete FROM recipe_catalog_publication"));
-        assertFalse(RecipeSync.syncAllRecipesGlobalSafe());
+        assertFalse(syncSafe());
     }
 
     @Test
@@ -672,7 +690,7 @@ class SyncFetchPublicationTest {
         };
         ItemSync.fetcher = RecipeSync.fetcher::get;
 
-        assertTrue(RecipeSync.syncAllRecipesGlobalSafe());
+        assertTrue(syncSafe());
 
         assertEquals("1", scalar("SELECT string_agg(recipe_id::text, ',') FROM recipes"),
                 "omitted/unparseable ids never remain as requirement-free recipes");
@@ -688,12 +706,12 @@ class SyncFetchPublicationTest {
                     + currencyRecipe(300, "{\"type\":\"Currency\",\"id\":61,\"count\":60}") + "]");
         };
         ItemSync.fetcher = url -> json("[" + itemJson(10) + "," + itemJson(20) + "]");
-        assertTrue(RecipeSync.syncAllRecipesGlobalSafe(), "same IDs retry omitted/unparseable details");
+        assertTrue(syncSafe(), "same IDs retry omitted/unparseable details");
         assertEquals("1,2,300", scalar("SELECT string_agg(recipe_id::text, ',' ORDER BY recipe_id) FROM recipes"));
         assertEquals("60", scalar("SELECT count FROM recipe_non_item_requirements WHERE recipe_id=300 AND ref_id=61"));
         assertEquals("t", scalar("SELECT complete FROM recipe_catalog_publication"));
         urls.clear();
-        assertFalse(RecipeSync.syncAllRecipesGlobalSafe(), "a corrected complete publication uses the fast path again");
+        assertFalse(syncSafe(), "a corrected complete publication uses the fast path again");
         assertEquals(List.of(RecipeSync.CATALOG_URL), urls);
     }
 
@@ -702,15 +720,15 @@ class SyncFetchPublicationTest {
         RecipeSync.fetcher = url -> url.equals(RecipeSync.CATALOG_URL) ? json("[1]")
                 : json("[" + currencyRecipe(1, "{\"type\":\"Currency\",\"id\":61,\"count\":0}") + "]");
         ItemSync.fetcher = url -> json("[" + itemJson(10) + "," + itemJson(20) + "]");
-        assertTrue(RecipeSync.syncAllRecipesGlobalSafe());
+        assertTrue(syncSafe());
         assertEquals("f", scalar("SELECT complete FROM recipe_catalog_publication"));
 
         RecipeSync.fetcher = url -> url.equals(RecipeSync.CATALOG_URL) ? json("[1]")
                 : json("[" + currencyRecipe(1, "{\"type\":\"Currency\",\"id\":61,\"count\":30}") + "]");
-        assertTrue(RecipeSync.syncAllRecipesGlobalSafe());
+        assertTrue(syncSafe());
         assertEquals("30", scalar("SELECT count FROM recipe_non_item_requirements WHERE recipe_id=1 AND ref_id=61"));
         assertEquals("t", scalar("SELECT complete FROM recipe_catalog_publication"));
-        assertFalse(RecipeSync.syncAllRecipesGlobalSafe());
+        assertFalse(syncSafe());
     }
 
     @Test
@@ -725,7 +743,7 @@ class SyncFetchPublicationTest {
                 : json("[" + currencyRecipe(1, null) + "," + first + "," + second + "]");
         ItemSync.fetcher = url -> json("[" + itemJson(10) + "," + itemJson(20) + "]");
 
-        assertTrue(RecipeSync.syncAllRecipesGlobalSafe());
+        assertTrue(syncSafe());
         assertEquals("1", scalar("SELECT string_agg(recipe_id::text, ',') FROM recipes"));
         assertEquals("0", scalar("SELECT count(*) FROM recipe_ingredients WHERE recipe_id=300"));
         assertEquals("0", scalar("SELECT count(*) FROM recipe_non_item_requirements WHERE recipe_id=300"));
@@ -738,12 +756,12 @@ class SyncFetchPublicationTest {
                     : json("[" + currencyRecipe(1, null) + "," + currencyRecipe(300,
                             "{\"type\":\"Currency\",\"id\":61,\"count\":60}") + "]");
         };
-        assertTrue(RecipeSync.syncAllRecipesGlobalSafe(), "a duplicate never establishes a permanent skipped id");
+        assertTrue(syncSafe(), "a duplicate never establishes a permanent skipped id");
         assertEquals("1", scalar("SELECT count FROM recipe_ingredients WHERE recipe_id=300 AND item_id=10"));
         assertEquals("61:60", scalar("SELECT ref_id||':'||count FROM recipe_non_item_requirements WHERE recipe_id=300"));
         assertEquals("t", scalar("SELECT complete FROM recipe_catalog_publication"));
         urls.clear();
-        assertFalse(RecipeSync.syncAllRecipesGlobalSafe());
+        assertFalse(syncSafe());
         assertEquals(List.of(RecipeSync.CATALOG_URL), urls);
     }
 

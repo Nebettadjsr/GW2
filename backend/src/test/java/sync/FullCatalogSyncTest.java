@@ -53,7 +53,7 @@ class FullCatalogSyncTest {
     @AfterEach
     void tearDown() throws Exception {
         ItemSync.fetcher = api.Gw2ApiClient::getPublicArray;
-        RecipeSync.fetcher = api.Gw2ApiClient::getPublicArray;
+        RecipeSync.fetcher = RecipeSync::fetchPublic;
         TpSync.upstream = new TpSync.TpUpstream() {
             public TpPriceApi.BatchResult fetchBatch(List<Integer> b) throws Exception { return TpPriceApi.fetchBatch(b); }
             public JsonNode fetchSingle(int id) throws Exception { return TpPriceApi.fetchSingle(id); }
