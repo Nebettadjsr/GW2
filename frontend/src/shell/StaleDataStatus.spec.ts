@@ -19,6 +19,18 @@ describe('StaleDataStatus', () => {
     expect(w.get('[data-test="stale-data-indicator"]').text()).toBe('↻ Stale data – refreshing…')
     expect(w.get('[data-test="stale-refresh"]').attributes('disabled')).toBeDefined()
   })
+  it('loading: gold label in the same reserved place, never together with the refreshing label, button disabled', () => {
+    const w = make({ state: 'loading' })
+    expect(w.get('[data-test="stale-loading"]').text()).toBe('Loading…')
+    expect(w.find('[data-test="stale-data-indicator"]').exists()).toBe(false)
+    expect(w.find('.stale-status__line [data-test="stale-loading"]').exists()).toBe(true)
+    expect(w.get('[data-test="stale-refresh"]').attributes('disabled')).toBeDefined()
+  })
+  it('the button always reads exactly Refresh', () => {
+    for (const state of ['idle', 'refreshing', 'loading', 'failed']) {
+      expect(make({ state }).get('[data-test="stale-refresh"]').text()).toBe('Refresh')
+    }
+  })
   it('a busy page disables the button without showing the label', () => {
     const w = make({ state: 'idle', disabled: true })
     expect(w.find('[data-test="stale-data-indicator"]').exists()).toBe(false)
@@ -45,6 +57,7 @@ describe('StaleDataStatus', () => {
     expect(source).not.toMatch(/#[0-9a-fA-F]{3,6}\b|rgb\(/)
     expect(source).toMatch(/\.stale-status__chip \{[^}]*color: var\(--color-success\)/)
     expect(source).toContain('class="button--refresh"')
-    expect(source).toMatch(/prefers-reduced-motion: reduce\) \{ \.stale-status__chip \{ animation: none/)
+    expect(source).toMatch(/prefers-reduced-motion: reduce\) \{ \.stale-status__chip, \.stale-status__loading \{ animation: none/)
+    expect(source).toMatch(/\.stale-status__loading \{[^}]*color: var\(--color-stale\)/)
   })
 })

@@ -730,7 +730,7 @@ async function run() {
     // 7. Bounded failure: the backend reports recovery as finished unsuccessfully. The animation
     //    ends, the last usable rows stay, the reason is the backend's own and a retry is offered.
     phase = 'failing'
-    await page.click('[data-test="refresh-data-and-results"]')
+    await page.click('[data-test="stale-refresh"]')
     await page.waitForSelector('[data-test="refresh-failed"]', { timeout: TIMEOUT_MS })
     check(
       !(await present(page, 'stale-data-indicator')),
@@ -766,7 +766,7 @@ async function run() {
     )
     check(await present(page, 'summary'), 'The ordinary summary is missing after the refresh ended.')
     const animating = await page.evaluate(() =>
-      [...document.querySelectorAll('[data-test="refresh-status"] *')].some(
+      [...document.querySelectorAll('[data-test="stale-data-indicator"], [data-test="stale-data-indicator"] *')].some(
         (element) => getComputedStyle(element).animationName !== 'none'
       )
     )

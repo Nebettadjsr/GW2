@@ -261,9 +261,10 @@ function onRefresh(): void {
   else void profit.reload()
 }
 
-const staleState = computed<'idle' | 'refreshing' | 'failed'>(() =>
+const staleState = computed<'idle' | 'refreshing' | 'loading' | 'failed'>(() =>
   profit.recoveryFailure.value !== null ? 'failed'
-    : (profit.isProvisional.value || profit.isPending.value) && profit.isRecovering.value ? 'refreshing' : 'idle')
+    : profit.isRecovering.value ? 'refreshing'
+      : profit.isLoading.value ? 'loading' : 'idle')
 
 function onMaximumDisplayedChange(event: Event): void {
   const target = event.target
@@ -281,7 +282,6 @@ function onMaximumDisplayedChange(event: Event): void {
         <StaleDataStatus
           :state="staleState"
           :has-data="profit.hasResult.value"
-          :disabled="profit.isLoading.value"
           @refresh="onRefresh"
         />
       </template>

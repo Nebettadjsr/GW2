@@ -211,6 +211,26 @@ describe('CraftingProfitScreen', () => {
     expect(wrapper.findAll('[data-test="profit-row"]').map((row) => row.text())).toEqual(sortedBeforeReload)
   })
 
+  it('showsTheSharedGoldLoadingLabelAndAWaitingButtonWhileTheCalculationRuns', async () => {
+    const api = new FakeCraftingApi()
+    const wrapper = await openScreen(api)
+    expect(wrapper.find('[data-test="stale-loading"]').exists()).toBe(false)
+    expect(wrapper.get('[data-test="stale-refresh"]').text()).toBe('Refresh')
+
+    const pending = deferred<ReturnType<typeof profitResponse>>()
+    api.profitHandler = () => pending.promise
+    await wrapper.get('[data-test="stale-refresh"]').trigger('click')
+    await flushPromises()
+    expect(wrapper.get('[data-test="stale-loading"]').text()).toBe('Loading…')
+    expect(wrapper.find('[data-test="stale-data-indicator"]').exists()).toBe(false)
+    expect(wrapper.get('[data-test="stale-refresh"]').attributes('disabled')).toBeDefined()
+
+    pending.resolve(profitResponse())
+    await flushPromises()
+    expect(wrapper.find('[data-test="stale-loading"]').exists()).toBe(false)
+    expect(wrapper.get('[data-test="stale-refresh"]').attributes('disabled')).toBeUndefined()
+  })
+
   it('fallsBackToTheDefaultScopeWhenTheSelectedOptionIsNoLongerOffered', async () => {
     const api = new FakeCraftingApi()
     const wrapper = await openScreen(api)

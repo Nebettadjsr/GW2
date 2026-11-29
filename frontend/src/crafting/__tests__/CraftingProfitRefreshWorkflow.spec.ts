@@ -1,3 +1,4 @@
+import StaleDataStatus from '@/shell/StaleDataStatus.vue'
 import { flushPromises, mount, type VueWrapper } from '@vue/test-utils'
 import { describe, expect, it, vi } from 'vitest'
 import { ApiRequestError } from '@/api/http'
@@ -1081,7 +1082,10 @@ describe('Crafting Profit provisional refresh workflow', () => {
       const { wrapper, clock } = await openScreen(api, sync)
       expect(sync.statusReads).toHaveLength(1)
 
-      await wrapper.find('[data-test="stale-refresh"]').trigger('click')
+      // The shared button is disabled while a recovery runs (a click would do nothing), so the page's
+      // reload that supersedes the running cycle is raised through the component's refresh event.
+      expect(wrapper.get('[data-test="stale-refresh"]').attributes('disabled')).toBeDefined()
+      wrapper.findComponent(StaleDataStatus).vm.$emit('refresh')
       await flushPromises()
       const pollsAfterReload = sync.statusReads.length
       expect(pollsAfterReload).toBe(2)

@@ -6,6 +6,7 @@ import { formatCopper } from '@/crafting/formatCopper'
 import ItemIcon from '@/items/ItemIcon.vue'
 import TradingPostPriceDisclaimer from '@/items/TradingPostPriceDisclaimer.vue'
 import PageHeader from '@/shell/PageHeader.vue'
+import StaleDataStatus from '@/shell/StaleDataStatus.vue'
 
 type BuyMode = 'instant' | 'order'
 type SellMode = 'instant' | 'listing'
@@ -568,15 +569,11 @@ onBeforeUnmount(() => {
       intro="Calculate how much Luck really costs after selling the Crystalline Dust recovered from salvaging your Ectos."
     >
       <template #actions>
-        <button
-          type="button"
-          class="button--refresh"
-          data-test="tp-refresh"
-          :disabled="tpRefreshing"
-          @click="refreshTradingPostPrices"
-        >
-          Refresh
-        </button>
+        <StaleDataStatus
+          :state="tpRefreshing ? 'refreshing' : 'idle'"
+          :has-data="true"
+          @refresh="refreshTradingPostPrices"
+        />
       </template>
     </PageHeader>
 

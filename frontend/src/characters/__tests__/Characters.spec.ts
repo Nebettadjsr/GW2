@@ -858,6 +858,29 @@ describe('Character inventory section', () => {
       }
     })
 
+    it('Refresh forces the page-scoped CHARACTERS_SYNC even while the roster is marked fresh', async () => {
+      const api = fakeApi()
+      const provided = shellProvide()
+      const shared = provided[Object.getOwnPropertySymbols(provided)[0]!]!
+      const original = shared.trigger
+      const triggered: string[] = []
+      shared.trigger = async (key) => { triggered.push(key); return original(key) }
+      const w = baseMount(CharactersScreen, { props: { api }, global: { provide: provided } })
+      mounted.push(w)
+      try {
+        await flushPromises()
+        expect(w.get('[data-test="stale-refresh"]').text()).toBe('Refresh')
+        const before = api.calls.filter((x) => x === 'roster').length
+        await w.get('[data-test="stale-refresh"]').trigger('click')
+        await flushPromises()
+        // The forced run re-reads the roster after submitting the page's own operation.
+        expect(api.calls.filter((x) => x === 'roster').length).toBeGreaterThan(before)
+        expect(triggered).toEqual(['CHARACTERS_SYNC'])
+      } finally {
+        w.unmount()
+      }
+    })
+
     it('managed screen: non-covering Builds refresh is bounded, surfaces the failure and keeps the usable character data', async () => {
       const api = fakeApi({
         loadBuildTabs: async (n) => { api.calls.push(`builds:${n}`); return pending },

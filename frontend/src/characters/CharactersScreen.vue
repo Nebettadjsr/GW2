@@ -49,8 +49,8 @@ const automatic = useAutomaticAccountRefresh({
     c.detailFailure.value !== null || (c.section.value === 'equipment' && c.equipmentFailure.value !== null)
     || (c.section.value === 'inventory' && c.inventoryFailure.value !== null)
     || (c.section.value === 'builds' && c.buildFailure.value !== null))),
-  refresh: async () => {
-    if (parentNeedsRefresh()) { await automatic.refreshSource(); if (!live()) return; await loadVisible() }
+  refresh: async (forced) => {
+    if (forced || parentNeedsRefresh()) { await automatic.refreshSource(); if (!live()) return; await loadVisible() }
     if (!live()) return
     if (c.section.value === 'equipment' && needsRefresh(c.equipmentResponse.value?.state)) {
       await c.refreshEquipment()
