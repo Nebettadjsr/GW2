@@ -36,7 +36,7 @@ review guidance are [`../AGENTS.md`](../AGENTS.md).
 
 ## The harness boundary
 
-The harness (this folder, `.github/`, `tasks/`, `.claude/`, `AGENTS.md`, `CLAUDE.md`, the rule
+The harness (this folder, `.github/`, `tasks/`, `.claude/`, `.agents/`, `AGENTS.md`, `CLAUDE.md`, the rule
 documents and the quality-gate configuration) belongs to the owner and the supervisor. The programmer
 and the planner work only on the application and never change it; they send proposals as
 `## Harness feedback` ([boundary](../AGENTS.md#scope-and-the-harness-boundary)).

@@ -27,6 +27,7 @@ OFF_LIMITS_FILES = frozenset({
 OFF_LIMITS_PREFIXES = (
     ".github/",
     ".claude/",
+    ".agents/",
     "agent/",
     "tasks/",
     "backend/config/",

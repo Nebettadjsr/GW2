@@ -142,7 +142,7 @@ another coding run.
 ## 5. Harness boundary, feedback and stewardship
 
 The harness is everything that steers or checks the agents. `harness_paths.py` lists it once for the
-merge gate and the post-run step: `.github/`, `agent/`, `tasks/`, `.claude/`, `AGENTS.md`, `CLAUDE.md`,
+merge gate and the post-run step: `.github/`, `agent/`, `tasks/`, `.claude/`, `.agents/`, `AGENTS.md`, `CLAUDE.md`,
 the rule documents (coding guidelines, test strategy, frontend UX guidelines) and the quality-gate
 configuration. Dependency manifests are supervised-only but editable by a story. The programmer and the
 planner work only on the application: the run denies reading `agent/` and `.github/` and editing harness

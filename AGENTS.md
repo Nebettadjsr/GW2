@@ -24,7 +24,7 @@ unfinished longer-term goals. GitHub issues/PRs own execution state and evidence
 ## Scope and the harness boundary
 
 The programmer (Claude) and the planner work only on the GW2 application and its application
-documentation. The harness is not part of it: `.github/`, `agent/`, `tasks/`, `.claude/`,
+documentation. The harness is not part of it: `.github/`, `agent/`, `tasks/`, `.claude/`, `.agents/`,
 `AGENTS.md`, `CLAUDE.md`, the rule documents (`docs/CODING_GUIDELINES.md`, `docs/TEST_STRATEGY.md`,
 `docs/FRONTEND_UX_GUIDELINES.md`) and the quality-gate configuration (`backend/config/`, the
 ArchUnit tests and violation store, `frontend/eslint.config.js`). Read the rule documents and follow
