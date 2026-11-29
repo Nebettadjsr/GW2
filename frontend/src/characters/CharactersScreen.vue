@@ -13,6 +13,7 @@ import InventoryPanel from './InventoryPanel.vue'
 import BuildsPanel from './BuildsPanel.vue'
 import { useCharacters } from './useCharacters'
 import StaleDataStatus from '@/shell/StaleDataStatus.vue'
+import { automaticRefreshState } from '@/shell/automaticRefreshState'
 import { useAutomaticAccountRefresh } from '@/account/useAutomaticAccountRefresh'
 
 /**
@@ -188,7 +189,7 @@ const inventoryProblem = computed(() => {
             <option v-for="sort in ROSTER_SORTS" :key="sort.value" :value="sort.value">{{ sort.label }}</option>
           </select>
         </label>
-        <StaleDataStatus :state="automatic.updating.value ? 'refreshing' : automatic.failed.value ? 'failed' : 'idle'" :has-data="!!c.roster.value" @refresh="automatic.run(true)" />
+        <StaleDataStatus :state="automaticRefreshState(automatic.updating.value, automatic.failed.value)" :has-data="!!c.roster.value" @refresh="automatic.run(true)" />
       </template>
     </PageHeader>
 
