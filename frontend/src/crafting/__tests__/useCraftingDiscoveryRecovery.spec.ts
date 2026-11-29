@@ -292,6 +292,43 @@ describe('refreshNow (the Refresh button)', () => {
     expect(state.refreshNotice.value).toBeNull()
   })
 
+  it('runs the account refresh with a key although the selector offered no character yet', async () => {
+    api.selectorHandler = async () => ({ ...selectorOptions, characterOptions: [], characterOptionCount: 0 })
+    const started = vi.fn(ports.startAccountRefresh)
+    const state = open({ ...ports, startAccountRefresh: started })
+    await state.open()
+    api.selectorHandler = async () => selectorOptions
+    await state.refreshNow()
+    expect(started).toHaveBeenCalledTimes(1)
+    expect(state.canCalculate.value).toBe(true)
+    expect(api.discoveryRequests).toHaveLength(1)
+    expect(state.hasResult.value).toBe(true)
+    expect(state.isRefreshing.value).toBe(false)
+  })
+
+  it('keeps the refresh notice when the account refresh fails and still no character exists', async () => {
+    api.selectorHandler = async () => ({ ...selectorOptions, characterOptions: [], characterOptionCount: 0 })
+    const state = open({ ...ports, readTaskStatus: async () => status('FAILED', { error: 'BOOM', message: 'm' }) })
+    await state.open()
+    await state.refreshNow()
+    expect(api.discoveryRequests).toHaveLength(0)
+    expect(state.refreshNotice.value).toContain('failed')
+    expect(state.refreshFailed.value).toBe(true)
+    expect(state.isRefreshing.value).toBe(false)
+  })
+
+  it('runs no account refresh without a key and shows the notice when no character exists', async () => {
+    api.selectorHandler = async () => ({ ...selectorOptions, characterOptions: [], characterOptionCount: 0 })
+    const started = vi.fn(ports.startAccountRefresh)
+    const state = open({ ...ports, hasKey: () => false, startAccountRefresh: started })
+    await state.open()
+    await state.refreshNow()
+    expect(started).not.toHaveBeenCalled()
+    expect(api.discoveryRequests).toHaveLength(0)
+    expect(state.refreshNotice.value).toContain('no GW2 API key')
+    expect(state.isRefreshing.value).toBe(false)
+  })
+
   it('reloads the scope options first only when they failed to load before', async () => {
     const state = open()
     await state.open()

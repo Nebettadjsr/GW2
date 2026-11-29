@@ -192,10 +192,6 @@ export function useCraftingDiscovery(
         if (requestId !== newestRequestId) return
       }
       const scope = selectedScope.value
-      if (scope === null) {
-        await requestDiscovery()
-        return
-      }
       if (refresh === null || !refresh.hasKey()) {
         // No account refresh is possible; the calculation still refreshes the Trading Post prices.
         const answered = await requestDiscovery('refresh')
@@ -203,7 +199,14 @@ export function useCraftingDiscovery(
         return
       }
       await refreshThenRecalculate(requestId, scope)
-      if (requestId === newestRequestId) refreshFailed.value = refreshNotice.value !== null
+      if (requestId !== newestRequestId) return
+      if (selectedScope.value === null) {
+        // Still no character discipline: nothing can be calculated; keep the refresh notice, if any.
+        const notice = refreshNotice.value
+        await requestDiscovery()
+        refreshNotice.value = notice
+      }
+      refreshFailed.value = refreshNotice.value !== null
     } finally {
       if (requestId === newestRequestId) isRefreshing.value = false
     }
@@ -215,7 +218,7 @@ export function useCraftingDiscovery(
    * for a bounded number of reads, and the calculation asked once more (still keyless). Any newer
    * selection ends the follow-up. Nothing is claimed fresh here: the recalculated answer says so.
    */
-  async function refreshThenRecalculate(requestId: number, scope: DiscoveryScopeOption): Promise<void> {
+  async function refreshThenRecalculate(requestId: number, initialScope: DiscoveryScopeOption | null): Promise<void> {
     if (refresh === null || !refresh.hasKey()) {
       refreshNotice.value = NO_KEY_NOTICE
       return
@@ -236,6 +239,14 @@ export function useCraftingDiscovery(
           return
         }
         if (status.state === 'SUCCEEDED') {
+          let scope = initialScope
+          if (scope === null) {
+            // The refresh may have made a character discipline available: reload the selector first.
+            await loadSelectorOptions()
+            if (requestId !== newestRequestId) return
+            scope = selectedScope.value
+            if (scope === null) return
+          }
           const recalculated = await api.calculateDiscovery(currentRequest(scope))
           if (requestId !== newestRequestId) return
           apply(recalculated)
