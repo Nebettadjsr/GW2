@@ -166,6 +166,10 @@ jobs:
             classes you found. A rework that changes nothing is a failed attempt: say so in the report.
             Run narrow checks and report the exact results. Do not start another issue.
             Java 25 and disposable PostgreSQL are available with the CI environment variables.
+            Before you write the report, invoke the `boundary-review` skill once and apply its checklist to
+            your diff (the skill is part of the harness; use it, do not read or edit its files). Write the
+            standalone line `Boundary review: done` in the report, or `Boundary review: skill unavailable`
+            if the skill could not be loaded.
             Run required database checks against isolated test schemas, never the public schema.
             This run allows ${{ steps.limits.outputs.max_turns }} turns. Batch related reads,
             focus on the remaining acceptance gaps, and write the run report before lengthy checks.
@@ -189,7 +193,7 @@ jobs:
             Leave committing, pushing, and PR creation to the workflow steps after this action.
           claude_args: |
             --max-turns ${{ steps.limits.outputs.max_turns }}
-            --allowedTools Read,Edit,Write,Glob,Grep,Bash
+            --allowedTools Read,Edit,Write,Glob,Grep,Bash,Skill
             --disallowedTools "Read(./agent/**),Read(./.github/**),Edit(./agent/**),Edit(./.github/**),Edit(./tasks/**),Edit(./.claude/**),Edit(./AGENTS.md),Edit(./CLAUDE.md),Write(./agent/**),Write(./.github/**),Write(./tasks/**),Write(./.claude/**),Write(./AGENTS.md),Write(./CLAUDE.md),Edit(./docs/CODING_GUIDELINES.md),Edit(./docs/TEST_STRATEGY.md),Edit(./docs/FRONTEND_UX_GUIDELINES.md),Write(./docs/CODING_GUIDELINES.md),Write(./docs/TEST_STRATEGY.md),Write(./docs/FRONTEND_UX_GUIDELINES.md)"
 
       - name: Discard out-of-scope changes
