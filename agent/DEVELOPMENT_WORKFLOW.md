@@ -77,6 +77,10 @@ focused checks. It writes the temporary report named by `GW2_RUN_REPORT` with th
 - `## Harness feedback`: what in the instructions, rules or tools was wrong, missing or unclear, or `none`;
 - the standalone lines `Local-only checks still needed: none` and `Unresolved gaps: none`, only when true.
   Local-only means a check that needs the owner's machine; the complete CI suites are never listed there.
+- the standalone line `Boundary review: done` after the programmer invoked the project skill
+  `.claude/skills/boundary-review` (a short checklist built from recurring review findings), or
+  `Boundary review: skill unavailable`. The skill is a trial: compare run metrics and review findings per PR
+  over the next stories before keeping it.
 
 The workflow publishes the PR with `Closes #N` and an exact-head marker
 `<!-- gw2-claude-run-report:v1 head=<40-character-SHA> -->`. The body ends with `## Run metrics` (turns,
