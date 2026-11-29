@@ -36,6 +36,7 @@ class IconSyncEdgeTest {
 
     private final String schema = "test_iconsync_edge_" + UUID.randomUUID().toString().replace("-", "");
     private Connection admin;
+    private final List<Connection> opened = new ArrayList<>();
     private final List<List<Integer>> requests = new ArrayList<>();
 
     @BeforeEach
@@ -56,6 +57,8 @@ class IconSyncEdgeTest {
         IconSync.forgeReferenceIds = parser.MysticForgeCatalogLoader::referencedItemIds;
         IconSync.liveSource = IconSync::fetchItemMetadata;
         Thread.interrupted();
+        for (Connection c : opened) { c.close(); }
+        opened.clear();
         System.clearProperty(Db.TEST_SCHEMA_PROPERTY);
         try (Statement s = admin.createStatement()) { s.execute("DROP SCHEMA IF EXISTS " + schema + " CASCADE"); }
         admin.close();
@@ -230,6 +233,7 @@ class IconSyncEdgeTest {
         Connection c = DriverManager.getConnection(EnvConfig.require("DATABASE_URL"), EnvConfig.require("DATABASE_USER"),
                 EnvConfig.require("DATABASE_PASSWORD"));
         c.setSchema(schema);
+        opened.add(c);
         return c;
     }
 }
