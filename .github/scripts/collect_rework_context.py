@@ -3,8 +3,13 @@
 
 A rework run used to receive only "address review and CI feedback" and had to find the failures on
 its own. This collects, for the PR's current head commit, the failing checks with their annotation
-messages (the test summaries written by summarize_test_failures.py) and the unresolved review
-threads, and writes them to a Markdown file.
+messages (the test summaries written by summarize_test_failures.py), the unresolved review
+threads and the supervisor's direction, and writes them to a Markdown file.
+
+Supervisor direction is a PR comment that contains DIRECTION_MARKER, was written by the repository
+owner (the only account allowed to dispatch) and is newer than the latest run report. Without it a
+rework the supervisor starts for a gap that is neither a failing check nor a review thread reaches the
+programmer with nothing to do (PR #546).
 
 Environment: GH_TOKEN, GITHUB_REPOSITORY, REWORK_BRANCH, REWORK_CONTEXT_FILE.
 Collection is best effort: a failed lookup is reported in the file instead of failing the run.
@@ -17,6 +22,9 @@ from pathlib import Path
 
 MAX_ANNOTATIONS_PER_CHECK = 15
 MAX_TEXT = 900
+MAX_DIRECTION_TEXT = 4000
+DIRECTION_MARKER = "<!-- gw2-supervisor-direction -->"
+REPORT_MARKER = "<!-- gw2-claude-run-report:v1"
 FAILED = {"failure", "timed_out", "cancelled", "action_required", "startup_failure"}
 
 
@@ -25,11 +33,29 @@ def clip(text: str, limit: int = MAX_TEXT) -> str:
     return text if len(text) <= limit else text[: limit - 3] + "..."
 
 
+def supervisor_directions(comments: list[dict], owner: str) -> list[str]:
+    """Owner comments carrying the direction marker that are newer than the latest run report."""
+    def created(comment: dict) -> str:
+        return comment.get("createdAt") or ""
+    reports = [created(c) for c in comments if REPORT_MARKER in (c.get("body") or "")]
+    since = max(reports) if reports else ""
+    return [clip((c.get("body") or "").replace(DIRECTION_MARKER, ""), MAX_DIRECTION_TEXT)
+            for c in sorted(comments, key=created)
+            if DIRECTION_MARKER in (c.get("body") or "")
+            and ((c.get("author") or {}).get("login") or "").lower() == owner.lower()
+            and created(c) > since]
+
+
 def render(pr_number, head_sha: str, checks: list[dict], annotations: dict[str, list[dict]],
-           threads: list[dict], notes: list[str]) -> str:
+           threads: list[dict], notes: list[str], directions: list[str] | None = None) -> str:
     lines = [f"# Rework context for PR #{pr_number}", "",
              f"Current head commit: `{head_sha}`. Fix every item below before finishing; do not report "
              "`Unresolved gaps: none` while one is unaddressed.", ""]
+    if directions:
+        lines.append("## Supervisor direction")
+        for direction in directions:
+            lines += ["", direction]
+        lines.append("")
     failing = [c for c in checks if c.get("conclusion") in FAILED]
     lines.append("## Failing checks")
     if not failing:
@@ -69,7 +95,7 @@ def gh_json(*args: str):
 
 def collect(repo: str, branch: str) -> str:
     notes: list[str] = []
-    pr = gh_json("pr", "view", branch, "--repo", repo, "--json", "number,headRefOid")
+    pr = gh_json("pr", "view", branch, "--repo", repo, "--json", "number,headRefOid,comments")
     sha = pr["headRefOid"]
     checks: list[dict] = []
     annotations: dict[str, list[dict]] = {}
@@ -100,7 +126,8 @@ def collect(repo: str, branch: str) -> str:
                 threads.append({"path": first.get("path"), "body": first.get("body")})
     except (RuntimeError, ValueError, KeyError, TypeError) as error:
         notes.append(f"review threads unavailable: {error}")
-    return render(pr["number"], sha, checks, annotations, threads, notes)
+    directions = supervisor_directions(pr.get("comments") or [], repo.split("/", 1)[0])
+    return render(pr["number"], sha, checks, annotations, threads, notes, directions)
 
 
 def main() -> int:
