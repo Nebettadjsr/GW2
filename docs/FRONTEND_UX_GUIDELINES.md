@@ -221,3 +221,22 @@ populated desktop pages, the support notice and public-page reflow. Check consis
 palette/type/spacing, keyboard/focus, contrast, reduced motion and layout stability. Capture
 representative browser evidence. Decorative polish preserves real-data completeness and the
 existing page-load budget; a loading animation does not establish completed loading.
+
+## 14. Player first: the important thing at first glance
+
+Product Owner rule of 2026-11-30, based on [PLAYER_AND_PAGE_PURPOSE](PLAYER_AND_PAGE_PURPOSE.md).
+Before designing or changing a page, name the player's question for that page from that document and
+build the page around its answer.
+
+- **First glance.** The answer to the player's question sits above the fold, where colour, size,
+  symbols and structure draw the eye first. Secondary facts are visually quieter.
+- **No developer text, ever.** The reader knows Guild Wars 2, not programming: no internal terms,
+  states, IDs, endpoints or explanations of how the application works inside (see section 13).
+- **The UI should need no explanation.** Do not explain what a player already knows, does not need
+  or understands after two seconds. Visible explanation is at most one short sentence per area.
+- **Details go behind (i).** Facts needed for correctness, deeper function or limits go into an (i)
+  hover/focus panel or a popup, using the existing (i) pattern, not into paragraphs on the page.
+- **"Unknown" is not a design.** Do not fill a page with "not known" or "not available" notes for
+  things the game or the wiki can answer; find the source instead. A genuine limit gets a short note.
+- **New feature, same page.** A new feature fits into the existing page hierarchy; it must not push
+  the page's main answer below new text or controls.
