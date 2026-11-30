@@ -42,7 +42,8 @@ describe('Profit finite reservation contract', () => {
     expect(api.profitRequests[0]!.settings).toEqual({
       materialProtectionEnabled: true, protectedItemIds: [],
       protectedBankItemIds: [19721], protectedMaterialItemIds: [],
-      protectedBankQuantities: { [ITEM]: 250 }, protectedMaterialQuantities: { [ITEM]: 30 }, protectedBankAllocations: []
+      protectedBankQuantities: { [ITEM]: 250 }, protectedMaterialQuantities: { [ITEM]: 30 }, protectedBankAllocations: [],
+      protectedCharacterQuantities: {}, protectedCharacterAllocations: []
     })
     await wrapper.get('[data-test="select-row"]').trigger('click')
     await flushPromises()
@@ -236,4 +237,23 @@ describe('Bank allocation settings association', () => {
       expect(calculationKey({ ...inputs, settings: different })).not.toBe(key)
     }
   )
+})
+
+describe('Character reservation request', () => {
+  it('sends a reserved character stack as quantities and slot allocations in the Crafting Profit request', async () => {
+    const state = useMaterialProtection()
+    const guards = [{ slot: 7, itemId: ITEM, count: 120, binding: null, boundTo: null },
+      { slot: 9, itemId: ITEM, count: 80, binding: null, boundTo: null }]
+    state.toggleCharacterStack('Aria', ITEM, 9, guards)
+    state.setActivation(true)
+    const { api } = await open()
+    const settings = api.profitRequests[0]!.settings!
+    expect(settings.protectedCharacterQuantities).toEqual({ Aria: { [ITEM]: 80 } })
+    expect(settings.protectedCharacterAllocations).toEqual([
+      { character: 'Aria', slot: 7, itemId: ITEM, reservedUnits: 0, observedCount: 120, binding: null, boundTo: null },
+      { character: 'Aria', slot: 9, itemId: ITEM, reservedUnits: 80, observedCount: 80, binding: null, boundTo: null }
+    ])
+    expect(settings.protectedBankQuantities).toEqual({})
+    expect(settings.protectedMaterialQuantities).toEqual({})
+  })
 })

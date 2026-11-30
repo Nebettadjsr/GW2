@@ -1,5 +1,5 @@
 import { computed, getCurrentInstance, onActivated, onDeactivated, onScopeDispose, ref, shallowRef, watch, type ComputedRef, type Ref } from 'vue'
-import type { BankAllocation } from '@/api/types'
+import type { BankAllocation, CharacterAllocation } from '@/api/types'
 import type { CraftingApi } from '@/api/craftingApi'
 import { ApiRequestError } from '@/api/http'
 import {
@@ -14,7 +14,7 @@ import {
   type SyncTaskAccepted,
   type SyncTaskStatus
 } from '@/api/types'
-import { canonicalAllocationKey, canonicalIds, canonicalQuantityKey, useMaterialProtection, type MaterialProtectionState } from '@/materials/materialProtectionState'
+import { canonicalAllocationKey, canonicalCharacterAllocationKey, canonicalCharacterQuantityKey, canonicalIds, canonicalQuantityKey, useMaterialProtection, type MaterialProtectionState } from '@/materials/materialProtectionState'
 import { buildScopeOptions, defaultScopeOptionId, type ScopeOption } from './scopeOptions'
 
 /**
@@ -299,22 +299,25 @@ export function useCraftingProfit(
    */
   function protectionContext(): { enabled: boolean; ids: number[]; bankIds: number[]; materialIds: number[];
     bankQuantities: Record<number, number>; materialQuantities: Record<number, number>;
-    bankAllocations: BankAllocation[] } | null {
+    bankAllocations: BankAllocation[]; characterQuantities: Record<string, Record<number, number>>;
+    characterAllocations: CharacterAllocation[] } | null {
     if (protection.state.status !== 'ready' || protection.state.accountId === null) return null
     const ids = [...protection.state.committed]
     const bankQuantities = protection.quantitiesFor('bank')
     const materialQuantities = protection.quantitiesFor('materials')
-    const hasFinite = Object.keys(bankQuantities).length + Object.keys(materialQuantities).length > 0
+    const characterQuantities = protection.characterQuantitiesFor()
+    const hasFinite = Object.keys(bankQuantities).length + Object.keys(materialQuantities).length + Object.keys(characterQuantities).length > 0
     return { enabled: protection.state.activation && (ids.length > 0 || hasFinite), ids,
       bankIds: [...protection.committedFor('bank')], materialIds: [...protection.committedFor('materials')],
-      bankQuantities, materialQuantities, bankAllocations: protection.allocationsFor() }
+      bankQuantities, materialQuantities, bankAllocations: protection.allocationsFor(),
+      characterQuantities, characterAllocations: protection.characterAllocationsFor() }
   }
 
   /** Request-relevant context: saved IDs matter only while protection is effectively enabled. */
   function effectiveKey(): string {
     const context = protectionContext()
     if (context === null) return 'none'
-    return `${protection.state.accountId}|${context.enabled}|${context.enabled ? JSON.stringify([context.bankIds, context.materialIds, canonicalQuantityKey(context.bankQuantities), canonicalQuantityKey(context.materialQuantities), canonicalAllocationKey(context.bankAllocations)]) : ''}`
+    return `${protection.state.accountId}|${context.enabled}|${context.enabled ? JSON.stringify([context.bankIds, context.materialIds, canonicalQuantityKey(context.bankQuantities), canonicalQuantityKey(context.materialQuantities), canonicalAllocationKey(context.bankAllocations), canonicalCharacterQuantityKey(context.characterQuantities), canonicalCharacterAllocationKey(context.characterAllocations)]) : ''}`
   }
 
   /** Whether an enabled-protection request was echoed back as such (order/duplicate insensitive). */
@@ -333,6 +336,8 @@ export function useCraftingProfit(
       return (echoed[field] === undefined ? '[]' : canonicalQuantityKey(echoed[field])) === wanted
     }) && canonicalAllocationKey(request.settings?.protectedBankAllocations)
       === canonicalAllocationKey(echoed.protectedBankAllocations)
+      && canonicalCharacterQuantityKey(request.settings?.protectedCharacterQuantities) === canonicalCharacterQuantityKey(echoed.protectedCharacterQuantities)
+      && canonicalCharacterAllocationKey(request.settings?.protectedCharacterAllocations) === canonicalCharacterAllocationKey(echoed.protectedCharacterAllocations)
   }
 
   /**
@@ -635,6 +640,8 @@ export function useCraftingProfit(
         request.settings.protectedBankQuantities = { ...context.bankQuantities }
         request.settings.protectedMaterialQuantities = { ...context.materialQuantities }
         request.settings.protectedBankAllocations = context.bankAllocations.map(row => ({ ...row }))
+        request.settings.protectedCharacterQuantities = Object.fromEntries(Object.entries(context.characterQuantities).map(([name, map]) => [name, { ...map }]))
+        request.settings.protectedCharacterAllocations = context.characterAllocations.map(row => ({ ...row }))
       } else {
         delete request.settings.materialProtectionEnabled
         delete request.settings.protectedItemIds
@@ -643,13 +650,17 @@ export function useCraftingProfit(
         delete request.settings.protectedBankQuantities
         delete request.settings.protectedMaterialQuantities
         delete request.settings.protectedBankAllocations
+        delete request.settings.protectedCharacterQuantities
+        delete request.settings.protectedCharacterAllocations
       }
     } else if (context !== null && context.enabled) {
       // Backend defaults for everything else; only the committed protection and Forge flag are supplied.
       request.settings = { materialProtectionEnabled: context.enabled, protectedItemIds: [],
         protectedBankItemIds: context.bankIds, protectedMaterialItemIds: context.materialIds,
         protectedBankQuantities: { ...context.bankQuantities }, protectedMaterialQuantities: { ...context.materialQuantities },
-        protectedBankAllocations: context.bankAllocations.map(row => ({ ...row })) }
+        protectedBankAllocations: context.bankAllocations.map(row => ({ ...row })),
+        protectedCharacterQuantities: Object.fromEntries(Object.entries(context.characterQuantities).map(([name, map]) => [name, { ...map }])),
+        protectedCharacterAllocations: context.characterAllocations.map(row => ({ ...row })) }
     }
     return request
   }

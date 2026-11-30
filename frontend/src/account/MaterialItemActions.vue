@@ -8,8 +8,12 @@ import { ensureMenuItemSets, menuItemSets } from '@/items/menuItemSets'
 
 export interface ItemActionTarget { itemId: number; name: string | null; count: number; x: number; y: number }
 
-/** `view` null (character inventory): reservations do not apply, so the menu has the two navigation entries only. */
-const props = defineProps<{ view: SelectionView | null; target: ItemActionTarget | null }>()
+/**
+ * `view` null with no `character`: reservations do not apply, so the menu has the two navigation entries only.
+ * `view` null with a `character` name: the character inventory, reserving per character like Bank.
+ */
+const props = defineProps<{ view: SelectionView | null; target: ItemActionTarget | null; character?: string | null }>()
+const reservable = computed(() => props.view !== null || (props.character ?? null) !== null)
 const emit = defineEmits<{ close: [] }>()
 const protection = useMaterialProtection()
 const route = useHashRoute()
@@ -18,7 +22,7 @@ const route = useHashRoute()
 const showForge = computed(() => menuItemSets.value === null || props.target === null || menuItemSets.value.forge.has(props.target.itemId))
 const showProfit = computed(() => menuItemSets.value === null || props.target === null || menuItemSets.value.crafting.has(props.target.itemId))
 /** A menu with no entry (character inventory item in no recipe) does not open at all. */
-const empty = computed(() => props.view === null && !showForge.value && !showProfit.value)
+const empty = computed(() => !reservable.value && !showForge.value && !showProfit.value)
 
 const mode = ref<'menu' | 'editor'>('menu')
 const menu = ref<HTMLElement | null>(null)
@@ -26,7 +30,7 @@ const input = ref<HTMLInputElement | null>(null)
 const draft = ref('')
 const error = ref<string | null>(null)
 const label = computed(() => props.target === null ? '' : props.target.name ?? `Item #${props.target.itemId}`)
-const storeLabel = computed(() => props.view === 'bank' ? 'bank' : 'material storage')
+const storeLabel = computed(() => props.view === null ? `${props.character}'s inventory` : props.view === 'bank' ? 'bank' : 'material storage')
 const placed = ref<{ left: string; top: string } | null>(null)
 const position = computed(() => placed.value ?? { left: '4px', top: '4px', visibility: 'hidden' as const })
 /** The control that opened this layer; focus returns to it when it is still connected. */
@@ -51,7 +55,9 @@ watch(() => props.target, async (target, previous) => {
   if (previous === null || previous === undefined) {
     opener = document.activeElement instanceof HTMLElement && document.activeElement !== document.body ? document.activeElement : null
   }
-  draft.value = props.view === null ? '' : String(protection.quantityFor(props.view, target.itemId) || '')
+  const kept = props.view !== null ? protection.quantityFor(props.view, target.itemId)
+    : props.character != null ? protection.characterQuantityFor(props.character, target.itemId) : 0
+  draft.value = kept > 0 ? String(kept) : ''
   await nextTick()
   clampToViewport()
   // Wait for the visible placement to be rendered; a visibility:hidden button cannot take focus.
@@ -99,11 +105,12 @@ function openForge(): void {
 function apply(): void {
   const text = draft.value.trim()
   const value = text === '' ? 0 : /^\d+$/.test(text) ? Number(text) : Number.NaN
-  if (props.view === null || props.target === null || !validReservationQuantity(value)) {
+  if (!reservable.value || props.target === null || !validReservationQuantity(value)) {
     error.value = 'Enter a whole number from 0 to 2,147,483,647.'
     return
   }
-  protection.reserveQuantity(props.target.itemId, props.view, value)
+  if (props.view !== null) protection.reserveQuantity(props.target.itemId, props.view, value)
+  else protection.reserveCharacterQuantity(props.character!, props.target.itemId, value)
   close()
 }
 
@@ -134,7 +141,7 @@ function onKeydown(event: KeyboardEvent): void {
     <div class="item-actions__backdrop" data-test="item-actions-backdrop" @click="close()" @contextmenu.prevent="close()" />
     <div v-if="mode === 'menu'" ref="menu" class="item-actions__menu" role="menu" :aria-label="`Actions for ${label}`"
       :style="position" data-test="item-menu">
-      <button v-if="view !== null" type="button" role="menuitem" data-test="menu-reserve" @click="openEditor">Reserve quantity…</button>
+      <button v-if="reservable" type="button" role="menuitem" data-test="menu-reserve" @click="openEditor">Reserve quantity…</button>
       <button v-if="showProfit" type="button" role="menuitem" data-test="menu-open-profit" @click="openProfit">Open Crafting Profit</button>
       <button v-if="showForge" type="button" role="menuitem" data-test="menu-open-forge" @click="openForge">Open Mystic Forge</button>
     </div>
