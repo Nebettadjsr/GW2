@@ -60,6 +60,8 @@ public record CraftingProfitResponse(String status,
                                        java.util.Map<Integer, Integer> protectedBankQuantities,
                                        java.util.Map<Integer, Integer> protectedMaterialQuantities,
                                        List<craft.BankAllocation> protectedBankAllocations,
-                                       boolean allowMysticForge) {
+                                       boolean allowMysticForge,
+                                       java.util.Map<String, java.util.Map<Integer, Integer>> protectedCharacterQuantities,
+                                       List<craft.CharacterAllocation> protectedCharacterAllocations) {
     }
 }

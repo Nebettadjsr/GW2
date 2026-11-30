@@ -39,6 +39,23 @@ public class InventoryRepository {
     };
 
     /**
+     * Character bag stacks with their owner and in-game position: bag capacities of the earlier installed
+     * bags plus the slot in the bag. Equipment rows are not inventory stacks and are not selected. Only
+     * used when a character reservation exists; the ordinary streaming query is unchanged.
+     */
+    private static final String CHARACTER_STACK_QUERY = """
+            SELECT ci.item_id, ci.count, ci.binding, ci.bound_to, c.name AS character_name,
+                                      ci.location,
+                   CASE WHEN ci.location = 'BAG' AND ci.bag_index IS NOT NULL AND ci.slot_index IS NOT NULL
+                   THEN COALESCE((SELECT SUM(b.capacity) FROM character_bags b
+                             WHERE b.account_id = ci.account_id AND b.character_id = ci.character_id
+                               AND b.installed AND b.bag_index < ci.bag_index), 0) + ci.slot_index END AS position
+            FROM character_items ci
+            JOIN characters c ON c.account_id = ci.account_id AND c.character_id = ci.character_id
+            WHERE ci.account_id = ? AND ci.item_id IS NOT NULL
+            """;
+
+    /**
      * One account's total owned quantity per item, binding deliberately not filtered.
      *
      * <p>The pool is material storage plus bank plus every character's bags and equipment
@@ -142,7 +159,7 @@ public class InventoryRepository {
         Map<Integer, Integer> sellable = new HashMap<>();
         Map<Integer, Integer> accountBound = new HashMap<>();
         Map<String, Map<Integer, Integer>> characterBound = new HashMap<>();
-        forEachScopedRow(con, scope, Set.of(), Set.of(), Map.of(), Map.of(), List.of(),
+        forEachScopedRow(con, scope, Set.of(), Set.of(), Map.of(), Map.of(), List.of(), Map.of(), List.of(),
                 coordinatedHandler(characterNames, keepAllCarriedOwners, sellable, accountBound, characterBound));
         return new CoordinatedInventory(sellable, accountBound, characterBound);
     }
@@ -194,7 +211,8 @@ public class InventoryRepository {
     private static void forEachScopedRow(Connection con, model.AccountScope scope,
                                          Set<Integer> excludedBankIds, Set<Integer> excludedMaterialIds,
                                          OwnedRowHandler handler) throws SQLException {
-        forEachScopedRow(con, scope, excludedBankIds, excludedMaterialIds, Map.of(), Map.of(), List.of(), handler);
+        forEachScopedRow(con, scope, excludedBankIds, excludedMaterialIds, Map.of(), Map.of(), List.of(),
+                Map.of(), List.of(), handler);
     }
 
     /** One stored stack of an item (package-private for tests). */
@@ -204,8 +222,14 @@ public class InventoryRepository {
                                          Set<Integer> excludedBankIds, Set<Integer> excludedMaterialIds,
                                          Map<Integer, Integer> bankQuantities, Map<Integer, Integer> materialQuantities,
                                          List<craft.BankAllocation> bankAllocations,
+                                         Map<String, Map<Integer, Integer>> characterQuantities,
+                                         List<craft.CharacterAllocation> characterAllocations,
                                          OwnedRowHandler handler) throws SQLException {
         for (int pool = 0; pool < SCOPED_POOL_QUERIES.length; pool++) {
+            if (pool == 2 && characterQuantities != null && !characterQuantities.isEmpty()) {
+                forEachCharacterRowReserved(con, scope, characterQuantities, characterAllocations, handler);
+                continue;
+            }
             String sql = SCOPED_POOL_QUERIES[pool];
             Set<Integer> excluded = pool == 0 ? excludedMaterialIds : pool == 1 ? excludedBankIds : Set.of();
             Map<Integer, Integer> target = pool == 0 ? materialQuantities : pool == 1 ? bankQuantities : Map.of();
@@ -244,6 +268,54 @@ public class InventoryRepository {
                     count -= bankKept.getOrDefault(r.slot(), 0);
                 }
                 if (count > 0) handler.acceptPooled(pool, r.itemId(), count, r.binding(), r.boundTo());
+            }
+        }
+    }
+
+    /**
+     * Character inventory rows after the per-character finite reservations: each reserved (character, item)
+     * target is taken from that character's current bag stacks by the Bank allocation rules (guarded hints,
+     * else ascending in-game position). Equipment and every other character, item, Bank and Materials row
+     * keep their full counts.
+     */
+    private static void forEachCharacterRowReserved(Connection con, model.AccountScope scope,
+                                                    Map<String, Map<Integer, Integer>> targets,
+                                                    List<craft.CharacterAllocation> hints,
+                                                    OwnedRowHandler handler) throws SQLException {
+        record Stack(int itemId, int count, String binding, String boundTo, String character, int position) { }
+        List<Stack> reservable = new ArrayList<>();
+        try (PreparedStatement ps = con.prepareStatement(CHARACTER_STACK_QUERY)) {
+            ps.setObject(1, scope.accountId());
+            try (ResultSet rs = ps.executeQuery()) {
+                while (rs.next()) {
+                    int itemId = rs.getInt("item_id");
+                    int count = rs.getInt("count");
+                    if (count <= 0) continue;
+                    String character = rs.getString("character_name");
+                    int position = rs.getInt("position");
+                    boolean bag = !rs.wasNull() && "BAG".equals(rs.getString("location"));
+                    if (bag && targets.getOrDefault(character, Map.of()).containsKey(itemId)) {
+                        reservable.add(new Stack(itemId, count, rs.getString("binding"), rs.getString("bound_to"),
+                                character, position));
+                    } else {
+                        handler.acceptPooled(2, itemId, count, rs.getString("binding"), rs.getString("bound_to"));
+                    }
+                }
+            }
+        }
+        Map<String, List<Stack>> byCharacter = new HashMap<>();
+        for (Stack st : reservable) byCharacter.computeIfAbsent(st.character(), k -> new ArrayList<>()).add(st);
+        for (Map.Entry<String, List<Stack>> e : byCharacter.entrySet()) {
+            List<Row> rows = new ArrayList<>();
+            for (Stack st : e.getValue()) rows.add(new Row(st.position(), st.itemId(), st.count(), st.binding(), st.boundTo()));
+            List<craft.BankAllocation> characterHints = new ArrayList<>();
+            if (hints != null) for (craft.CharacterAllocation h : hints) {
+                if (h.character().equals(e.getKey())) characterHints.add(h.toBankAllocation());
+            }
+            Map<Integer, Integer> kept = bankReservedBySlot(rows, targets.get(e.getKey()), characterHints);
+            for (Row r : rows) {
+                int count = r.count() - kept.getOrDefault(r.slot(), 0);
+                if (count > 0) handler.acceptPooled(2, r.itemId(), count, r.binding(), r.boundTo());
             }
         }
     }
@@ -441,11 +513,28 @@ public class InventoryRepository {
                                                                 Map<Integer, Integer> materialQuantities,
                                                                 List<craft.BankAllocation> bankAllocations,
                                                                 boolean keepAllCarriedOwners) throws SQLException {
+        return loadOwnedInventoryForCharacters(con, scope, characterNames, excludedBankIds, excludedMaterialIds,
+                bankQuantities, materialQuantities, bankAllocations, keepAllCarriedOwners, Map.of(), List.of());
+    }
+
+    /** As above with per-character stack reservations (character name -> item -> target, plus guarded hints). */
+    public CoordinatedInventory loadOwnedInventoryForCharacters(Connection con, model.AccountScope scope,
+                                                                Set<String> characterNames,
+                                                                Set<Integer> excludedBankIds,
+                                                                Set<Integer> excludedMaterialIds,
+                                                                Map<Integer, Integer> bankQuantities,
+                                                                Map<Integer, Integer> materialQuantities,
+                                                                List<craft.BankAllocation> bankAllocations,
+                                                                boolean keepAllCarriedOwners,
+                                                                Map<String, Map<Integer, Integer>> characterQuantities,
+                                                                List<craft.CharacterAllocation> characterAllocations)
+            throws SQLException {
         ManagedSchema.requireManagedAccountSchema(con, "owned inventory");
         Map<Integer, Integer> sellable = new HashMap<>();
         Map<Integer, Integer> accountBound = new HashMap<>();
         Map<String, Map<Integer, Integer>> characterBound = new HashMap<>();
         forEachScopedRow(con, scope, excludedBankIds, excludedMaterialIds, bankQuantities, materialQuantities, bankAllocations,
+                characterQuantities, characterAllocations,
                 coordinatedHandler(characterNames, keepAllCarriedOwners, sellable, accountBound, characterBound));
         return new CoordinatedInventory(sellable, accountBound, characterBound);
     }

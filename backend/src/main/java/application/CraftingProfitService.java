@@ -441,6 +441,12 @@ public class CraftingProfitService {
         if (settings.materialProtectionEnabled
                 && (!settings.protectedBankItemIds.isEmpty() || !settings.protectedMaterialItemIds.isEmpty()
                     || settings.hasFiniteReservations())) {
+            if (!settings.protectedCharacterQuantities.isEmpty()) {
+                return invRepo.loadOwnedInventoryForCharacters(con, scope, names, settings.protectedBankItemIds,
+                        settings.protectedMaterialItemIds, settings.protectedBankQuantities,
+                        settings.protectedMaterialQuantities, settings.protectedBankAllocations, false,
+                        settings.protectedCharacterQuantities, settings.protectedCharacterAllocations);
+            }
             return invRepo.loadOwnedInventoryForCharacters(con, scope, names, settings.protectedBankItemIds, settings.protectedMaterialItemIds,
                     settings.protectedBankQuantities, settings.protectedMaterialQuantities, settings.protectedBankAllocations);
         }

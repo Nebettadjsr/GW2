@@ -102,6 +102,10 @@ final class CraftingProfitApiMapper {
         List<craft.BankAllocation> rawAllocations = canonicalAllocations(
                 settings == null ? null : settings.protectedBankAllocations());
         List<craft.BankAllocation> bankAllocations = validatedAllocations(rawAllocations, bankQty, bankAll, globalAll);
+        Map<String, Map<Integer, Integer>> charQty = canonicalCharacterQuantities(
+                settings == null ? null : settings.protectedCharacterQuantities());
+        List<craft.CharacterAllocation> charAllocations = validatedCharacterAllocations(
+                canonicalCharacterAllocations(settings == null ? null : settings.protectedCharacterAllocations()), charQty);
         return new CraftingProfitResponse.EffectiveSettingsDto(
                 orDefault(settings == null ? null : settings.useOwnMats(), DEFAULT_USE_OWN_MATS),
                 orDefault(settings == null ? null : settings.allowBuying(), DEFAULT_ALLOW_BUYING),
@@ -112,8 +116,13 @@ final class CraftingProfitApiMapper {
                         DEFAULT_ALLOW_DAILY_CRAFTS),
                 orDefault(settings == null ? null : settings.materialProtectionEnabled(), false),
                 globalAll, bankAll, materialAll, bankQty, materialQty, bankAllocations,
-                false); // Profit is ordinary crafting only; a stale Forge request flag is ignored
+                false, // Profit is ordinary crafting only; a stale Forge request flag is ignored
+                charQty, charAllocations);
     }
+
+    private static final String FIELD_BANK_ALLOCATIONS = "protectedBankAllocations";
+    private static final String FIELD_CHARACTER_ALLOCATIONS = "protectedCharacterAllocations";
+    private static final String FIELD_CHARACTER_QUANTITIES = "protectedCharacterQuantities";
 
     /** Entry shape and ranges only; sorted by slot. Duplicate slots are rejected. */
     private static List<craft.BankAllocation> canonicalAllocations(Object raw) {
@@ -127,15 +136,15 @@ final class CraftingProfitApiMapper {
             if (!(entry instanceof Map<?, ?> m)) {
                 throw new ApiValidationException("settings.protectedBankAllocations entries must be objects");
             }
-            int slot = wholeInt(m, "slot", 0);
-            int itemId = wholeInt(m, "itemId", 1);
-            int observed = wholeInt(m, "observedCount", 1);
-            int reserved = wholeInt(m, "reservedUnits", 0);
+            int slot = wholeInt(m, "slot", 0, FIELD_BANK_ALLOCATIONS);
+            int itemId = wholeInt(m, "itemId", 1, FIELD_BANK_ALLOCATIONS);
+            int observed = wholeInt(m, "observedCount", 1, FIELD_BANK_ALLOCATIONS);
+            int reserved = wholeInt(m, "reservedUnits", 0, FIELD_BANK_ALLOCATIONS);
             if (reserved > observed) {
                 throw new ApiValidationException("settings.protectedBankAllocations reservedUnits must not exceed observedCount");
             }
-            String binding = nullableString(m, "binding");
-            String boundTo = nullableString(m, "boundTo");
+            String binding = nullableString(m, "binding", FIELD_BANK_ALLOCATIONS);
+            String boundTo = nullableString(m, "boundTo", FIELD_BANK_ALLOCATIONS);
             if (!slots.add(slot)) {
                 throw new ApiValidationException("settings.protectedBankAllocations slots must be unique");
             }
@@ -145,25 +154,25 @@ final class CraftingProfitApiMapper {
         return java.util.Collections.unmodifiableList(out);
     }
 
-    private static int wholeInt(Map<?, ?> m, String key, int min) {
+    private static int wholeInt(Map<?, ?> m, String key, int min, String field) {
         Object v = m.get(key);
         long n;
         if (v instanceof Integer || v instanceof Long || v instanceof Short || v instanceof Byte) {
             n = ((Number) v).longValue();
         } else {
-            throw new ApiValidationException("settings.protectedBankAllocations " + key + " must be a whole number");
+            throw new ApiValidationException("settings." + field + " " + key + " must be a whole number");
         }
         if (n < min || n > Integer.MAX_VALUE) {
-            throw new ApiValidationException("settings.protectedBankAllocations " + key + " is out of range");
+            throw new ApiValidationException("settings." + field + " " + key + " is out of range");
         }
         return (int) n;
     }
 
-    private static String nullableString(Map<?, ?> m, String key) {
+    private static String nullableString(Map<?, ?> m, String key, String field) {
         Object v = m.get(key);
         if (v == null) return null;
         if (v instanceof String str) return str;
-        throw new ApiValidationException("settings.protectedBankAllocations " + key + " must be a string or null");
+        throw new ApiValidationException("settings." + field + " " + key + " must be a string or null");
     }
 
     /** Applies dominant ALL, then checks each remaining group against its fixed target. */
@@ -188,6 +197,81 @@ final class CraftingProfitApiMapper {
             }
         }
         return java.util.Collections.unmodifiableList(kept);
+    }
+
+    /** Character name -> item -> fixed target; names must be non-blank, targets follow the Bank target rules. */
+    private static Map<String, Map<Integer, Integer>> canonicalCharacterQuantities(Map<?, ?> raw) {
+        if (raw == null) return Map.of();
+        java.util.TreeMap<String, Map<Integer, Integer>> out = new java.util.TreeMap<>();
+        for (Map.Entry<?, ?> e : raw.entrySet()) {
+            if (!(e.getKey() instanceof String name) || name.isBlank()) {
+                throw new ApiValidationException("settings." + FIELD_CHARACTER_QUANTITIES + " keys must be character names");
+            }
+            if (!(e.getValue() instanceof Map<?, ?> items)) {
+                throw new ApiValidationException("settings." + FIELD_CHARACTER_QUANTITIES + " values must be objects of item targets");
+            }
+            Map<Integer, Integer> targets = canonicalQuantities(items, FIELD_CHARACTER_QUANTITIES);
+            if (!targets.isEmpty()) out.put(name, targets);
+        }
+        return java.util.Collections.unmodifiableMap(out);
+    }
+
+    /** Entry shape and ranges only; sorted by character, then slot. Duplicate (character, slot) is rejected. */
+    private static List<craft.CharacterAllocation> canonicalCharacterAllocations(Object raw) {
+        if (raw == null) return List.of();
+        String f = FIELD_CHARACTER_ALLOCATIONS;
+        if (!(raw instanceof List<?> list)) {
+            throw new ApiValidationException("settings." + f + " must be an array");
+        }
+        java.util.ArrayList<craft.CharacterAllocation> out = new java.util.ArrayList<>();
+        java.util.HashSet<String> keys = new java.util.HashSet<>();
+        for (Object entry : list) {
+            if (!(entry instanceof Map<?, ?> m)) {
+                throw new ApiValidationException("settings." + f + " entries must be objects");
+            }
+            if (!(m.get("character") instanceof String character) || character.isBlank()) {
+                throw new ApiValidationException("settings." + f + " character must be a non-blank string");
+            }
+            int slot = wholeInt(m, "slot", 0, f);
+            int itemId = wholeInt(m, "itemId", 1, f);
+            int observed = wholeInt(m, "observedCount", 1, f);
+            int reserved = wholeInt(m, "reservedUnits", 0, f);
+            if (reserved > observed) {
+                throw new ApiValidationException("settings." + f + " reservedUnits must not exceed observedCount");
+            }
+            String binding = nullableString(m, "binding", f);
+            String boundTo = nullableString(m, "boundTo", f);
+            if (!keys.add(character + "\u0000" + slot)) {
+                throw new ApiValidationException("settings." + f + " slots must be unique per character");
+            }
+            out.add(new craft.CharacterAllocation(character, slot, itemId, reserved, observed, binding, boundTo));
+        }
+        out.sort(java.util.Comparator.comparing(craft.CharacterAllocation::character)
+                .thenComparingInt(craft.CharacterAllocation::slot));
+        return java.util.Collections.unmodifiableList(out);
+    }
+
+    /** Each (character, item) hint group needs a target and must sum to min(target, observed total). */
+    private static List<craft.CharacterAllocation> validatedCharacterAllocations(
+            List<craft.CharacterAllocation> all, Map<String, Map<Integer, Integer>> target) {
+        String f = FIELD_CHARACTER_ALLOCATIONS;
+        Map<String, long[]> sums = new java.util.HashMap<>();
+        for (craft.CharacterAllocation a : all) {
+            long[] s = sums.computeIfAbsent(a.character() + "\u0000" + a.itemId(), k -> new long[2]);
+            s[0] += a.reservedUnits();
+            s[1] += a.observedCount();
+        }
+        for (craft.CharacterAllocation a : all) {
+            Integer t = target.getOrDefault(a.character(), Map.of()).get(a.itemId());
+            if (t == null) {
+                throw new ApiValidationException("settings." + f + " item has no " + FIELD_CHARACTER_QUANTITIES + " target");
+            }
+            long[] s = sums.get(a.character() + "\u0000" + a.itemId());
+            if (s[0] != Math.min((long) t, s[1])) {
+                throw new ApiValidationException("settings." + f + " reservedUnits must sum to the item's reserved quantity");
+            }
+        }
+        return all;
     }
 
     /** Reserve-ALL for an item takes precedence over its finite target. */
@@ -267,7 +351,8 @@ final class CraftingProfitApiMapper {
                     settings.materialProtectionEnabled(),
                     settings.protectedItemIds(), settings.protectedBankItemIds(), settings.protectedMaterialItemIds(),
                     settings.protectedBankQuantities(), settings.protectedMaterialQuantities(),
-                    settings.protectedBankAllocations(), false);
+                    settings.protectedBankAllocations(), false,
+                    settings.protectedCharacterQuantities(), settings.protectedCharacterAllocations());
         }
     }
 
