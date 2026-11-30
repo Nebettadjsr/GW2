@@ -69,6 +69,7 @@ class CharacterReservationInventoryPostgresTest {
         execute("INSERT INTO account_registry (account_id) VALUES (" + a + ")",
                 "INSERT INTO account_bank (account_id, slot, item_id, count) VALUES (" + a + ", 0, 200, 30)",
                 "INSERT INTO account_materials (account_id, item_id, count) VALUES (" + a + ", 200, 40)",
+                "INSERT INTO character_bag_layout_publication (account_id) VALUES (" + a + ")",
                 "INSERT INTO characters (account_id, character_id, name) VALUES (" + a + ", 1, 'Aria'), (" + a + ", 2, 'Bran')",
                 "INSERT INTO character_bags (account_id, character_id, bag_index, installed, container_item_id, capacity)"
                         + " VALUES (" + a + ", 1, 0, true, 9, 20), (" + a + ", 1, 1, true, 9, 20),"
@@ -112,6 +113,15 @@ class CharacterReservationInventoryPostgresTest {
     void noCharacterReservationLeavesEveryCountUntouched() throws Exception {
         var inv = load(Map.of(), List.of());
         assertEquals(245, sellable(inv));
+        assertEquals(50, accountBound(inv));
+    }
+
+    @Test
+    void snapshotWithoutBagManifestKeepsBagsApartAndSubtractsTheTargetOnce() throws Exception {
+        execute("DELETE FROM character_bag_layout_publication", "DELETE FROM character_bags");
+        var inv = load(Map.of("Aria", Map.of(200, 50)), List.of());
+        // Both stacks sit at slot 0 of different bags: the 50 come from bag 0 only, not from each.
+        assertEquals(245 - 50, sellable(inv));
         assertEquals(50, accountBound(inv));
     }
 

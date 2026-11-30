@@ -41,15 +41,20 @@ public class InventoryRepository {
     /**
      * Character bag stacks with their owner and in-game position: bag capacities of the earlier installed
      * bags plus the slot in the bag. Equipment rows are not inventory stacks and are not selected. Only
-     * used when a character reservation exists; the ordinary streaming query is unchanged.
+     * used when a character reservation exists; the ordinary streaming query is unchanged. A CHARACTERS
+     * generation published without a bag manifest has no capacities, so each stack keeps a unique
+     * (bag, slot) position ordered by bag then slot instead of collapsing bags onto the same slot.
      */
     private static final String CHARACTER_STACK_QUERY = """
             SELECT ci.item_id, ci.count, ci.binding, ci.bound_to, c.name AS character_name,
                                       ci.location,
                    CASE WHEN ci.location = 'BAG' AND ci.bag_index IS NOT NULL AND ci.slot_index IS NOT NULL
-                   THEN COALESCE((SELECT SUM(b.capacity) FROM character_bags b
+                   THEN CASE WHEN EXISTS (SELECT 1 FROM character_bag_layout_publication p
+                                          WHERE p.account_id = ci.account_id)
+                        THEN COALESCE((SELECT SUM(b.capacity) FROM character_bags b
                              WHERE b.account_id = ci.account_id AND b.character_id = ci.character_id
-                               AND b.installed AND b.bag_index < ci.bag_index), 0) + ci.slot_index END AS position
+                               AND b.installed AND b.bag_index < ci.bag_index), 0) + ci.slot_index
+                        ELSE ci.bag_index * 100000 + ci.slot_index END END AS position
             FROM character_items ci
             JOIN characters c ON c.account_id = ci.account_id AND c.character_id = ci.character_id
             WHERE ci.account_id = ? AND ci.item_id IS NOT NULL
