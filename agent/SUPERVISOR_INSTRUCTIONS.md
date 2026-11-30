@@ -50,6 +50,8 @@ stories; during implementation the supervisor decides gaps itself and logs them 
 - After every dispatch, push or wait on CI, review or a merge, start a background watcher that ends on any
   terminal or attention-needing change (run finished, PR merged or closed, label change, timeout), so the
   session is woken instead of waiting for the owner.
+- Rework instructions go into a PR comment with the marker `<!-- gw2-supervisor-direction -->` (workflow
+  section 4); without it the programmer never sees them.
 - Work in disposable worktrees under `target/supervision/`; never run `npm ci` in the owner's main checkout
   (the running dev server locks its binaries).
 

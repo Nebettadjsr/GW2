@@ -183,6 +183,13 @@ stale result does not. The next explicit dispatch continues the PR before new wo
 context file. A rework that changes nothing, not even the prepared merge, fails visibly and keeps
 `needs-rework`; it does not publish a report.
 
+**Supervisor direction.** The context file contains the failing checks, the unresolved review threads and,
+first, the supervisor's direction: PR comments by the repository owner that contain
+`<!-- gw2-supervisor-direction -->` and are newer than the latest run report. This is the only way an
+instruction outside checks and threads reaches the programmer (a gap in the report, a criterion it skipped);
+plain PR comments are not read. For such a gap the supervisor posts the direction, adds `needs-rework` to the
+issue and dispatches.
+
 **Review loops.** A rework adds code, and the next review round can find an edge of that new code (STORY-CRAFT-377
 needed five rounds, each with a new finding in the same flow). After the third rework round of one PR the
 supervisor ends the loop: a finding about the story's own acceptance criteria is still fixed; a finding about
