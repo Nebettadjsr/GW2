@@ -16,7 +16,7 @@ from pathlib import Path
 NONE_VALUES = {"", "none", "none.", "n/a", "-", "keine", "no harness feedback"}
 # Standalone status lines the report contract puts after its sections (see claude.yml); they are
 # never part of a section's content, even when the section is the last one.
-STATUS_LINE = re.compile(r"^(Local-only checks still needed|Unresolved gaps):", re.IGNORECASE)
+STATUS_LINE = re.compile(r"^(Local-only checks still needed|Unresolved gaps|Boundary review):", re.IGNORECASE)
 
 
 def feedback_section(report: str) -> str:
