@@ -205,18 +205,18 @@ const detailPlaceholder = computed(() => {
   if (profit.isLoading.value) return 'Details appear once the calculation has answered.'
 
   if (profit.requestError.value !== null) {
-    return 'No result was loaded for this scope, so there is nothing to select.'
+    return 'Nothing to show yet: the opportunities could not be loaded.'
   }
 
   if (profit.isPending.value) {
-    return 'No calculation exists yet for this scope, so there is nothing to select.'
+    return 'Nothing to show yet: your account data is still loading.'
   }
 
   if (isEmptyResult.value) {
-    return 'The backend returned no recipes for this scope, so there is nothing to select.'
+    return 'Nothing to show: no recipe fits these settings.'
   }
 
-  return 'Choose a recipe in the comparison table to see everything the backend supplied for it.'
+  return 'Choose a recipe to see what to buy and how to craft it.'
 })
 
 function onSearchInput(event: Event): void {
@@ -461,35 +461,27 @@ function onMaximumDisplayedChange(event: Event): void {
         </p>
 
         <p v-else-if="isEmptyResult" class="notice" data-test="empty">
-          The backend returned no recipes for this scope.
+          No recipe fits these settings. Try another discipline or allow buying.
         </p>
 
         <template v-else-if="profit.hasResult.value">
           <p v-if="!isActiveRefresh" class="meta" data-test="summary">
             Showing {{ displayedCount }} of {{ matchingCount }} matching
             {{ matchingCount === 1 ? 'recipe' : 'recipes' }} ·
-            {{ calculatedCount }} calculated for this scope
+            {{ calculatedCount }} calculated
 
             <span
               v-if="profit.effectiveScope.value !== null"
               data-test="effective-scope"
             >
-              · scope {{ profit.effectiveScope.value.kind }}
-
-              <template v-if="profit.effectiveScope.value.discipline !== null">
-                / {{ profit.effectiveScope.value.discipline }}
-              </template>
-
-              <template v-if="profit.effectiveScope.value.characterName !== null">
-                / {{ profit.effectiveScope.value.characterName }}
-              </template>
+              · {{ [profit.effectiveScope.value.discipline ?? 'All disciplines', profit.effectiveScope.value.characterName].filter(part => part !== null).join(' / ') }}
             </span>
           </p>
 
           <p v-if="isFilteredEmpty" class="notice" data-test="no-matches">
             No recipe matches the current search and display filters. The calculation returned
             {{ calculatedCount }}
-            {{ calculatedCount === 1 ? 'recipe' : 'recipes' }} for this scope and still holds all
+            {{ calculatedCount === 1 ? 'recipe' : 'recipes' }} and still holds all
             of them; change the search or switch a filter off to see them again.
 
             <span

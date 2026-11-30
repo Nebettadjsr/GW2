@@ -3,6 +3,7 @@ import { nextTick, ref } from 'vue'
 import PageHeader from '../shell/PageHeader.vue'
 import { destinationOf, type DestinationId } from '../shell/destinations'
 import BeginnerTips from './BeginnerTips.vue'
+import HowToUse from './HowToUse.vue'
 import goldCrafting from './images/gold-crafting.webp?no-inline'
 import goldCraftingSmall from './images/gold-crafting-640.webp?no-inline'
 import goldCraftingMedium from './images/gold-crafting-960.webp?no-inline'
@@ -10,6 +11,7 @@ import goldCraftingMedium from './images/gold-crafting-960.webp?no-inline'
 const emit = defineEmits<{ navigate: [id: DestinationId] }>()
 const TABS = [
   { id: 'welcome', label: 'About this tool' },
+  { id: 'howto', label: 'How to use this app' },
   { id: 'features', label: 'What you can do' },
   { id: 'tips', label: 'GW2 beginner tips' }
 ] as const
@@ -110,6 +112,10 @@ const tools: { id: DestinationId; description: string }[] = [
           <p>{{ tool.description }}</p>
         </article>
       </div>
+    </div>
+
+    <div v-show="selected === 'howto'" id="home-panel-howto" class="home__panel" role="tabpanel" aria-labelledby="home-tab-howto" tabindex="0">
+      <HowToUse @navigate="id => emit('navigate', id)" />
     </div>
 
     <div v-show="selected === 'tips'" id="home-panel-tips" class="home__panel" role="tabpanel" aria-labelledby="home-tab-tips" tabindex="0">
