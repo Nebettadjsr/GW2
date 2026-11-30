@@ -110,8 +110,8 @@ function describe(slot: InventorySlot, bag: number): string {
           <span v-if="cell.slot.empty" class="sr-only" data-test="inventory-slot-empty">Empty</span>
           <template v-else>
             <InventoryTile v-if="cell.slot.item && cell.slot.quantity !== undefined" :item-id="cell.slot.item.itemId" :count="cell.slot.quantity"
-              :icon-url="cell.slot.item.icon ?? null" :title="describe(cell.slot, cell.bag)" show-one :menu-only="!selectable"
-              :selected="selectable ? stackState(cell.bag, cell.slot).selected : undefined" :mixed="stackState(cell.bag, cell.slot).mixed"
+              :icon-url="cell.slot.item.icon ?? null" :title="describe(cell.slot, cell.bag)" show-one :menu-only="!selectable || cell.slot.protectionSelectable === false"
+              :selected="selectable && cell.slot.protectionSelectable !== false ? stackState(cell.bag, cell.slot).selected : undefined" :mixed="stackState(cell.bag, cell.slot).mixed"
               :finite="stackState(cell.bag, cell.slot).finite" :reserved="stackState(cell.bag, cell.slot).reserved" :item-name="cell.slot.item.resolved ? (cell.slot.item.name ?? null) : null"
               @toggle="toggle(cell.bag, cell.slot)"
               @menu="(_id: number, x: number, y: number) => openActions(cell.slot, x, y)" />

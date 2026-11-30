@@ -882,6 +882,8 @@ export interface InventorySlot {
   quantity?: number
   binding?: string
   boundTo?: string
+  /** Backend Bank eligibility decision; false only when the complete catalog rules the item out. Absent = selectable. */
+  protectionSelectable?: boolean
 }
 
 export interface InventoryBag {

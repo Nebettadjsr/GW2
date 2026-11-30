@@ -168,6 +168,19 @@ class CharacterInventoryLayoutTest {
     }
 
     @Test
+    void slotsCarryTheBankEligibilityDecision() throws Exception {
+        try (var st = admin.createStatement()) {
+            st.executeUpdate("INSERT INTO items(item_id,name,type,rarity,icon_url,no_mystic_forge) VALUES "
+                    + "(100,'Ore','Gathering','Basic',NULL,false),(101,'Junk','Trophy','Basic',NULL,true),(102,'Gem','Trophy','Basic',NULL,false)");
+            st.executeUpdate("INSERT INTO recipe_catalog_publication(complete) VALUES (true)");
+        }
+        publish(A, payload("Ana", manifest(), bagItem(0, 0, 100, 5), bagItem(0, 1, 101, 1), bagItem(0, 2, 102, 1)));
+        var slots = service().read(ctx(A_ID), A, "Ana").bags().get(0).slots();
+        assertEquals(List.of(true, false, true), slots.stream().map(s -> s.protectionSelectable()).toList(),
+                "a complete catalog with NoMysticForge and no recipe/material use is not selectable; others are");
+    }
+
+    @Test
     void installedBagsAllEmptyAndNoBagsAreDistinctSuccesses() throws Exception {
         publish(A, payload("Ana", List.of(new CharacterBagRow(0, true, 1, 2))), payload("Bo", List.of()));
         var empty = service().read(ctx(A_ID), A, "Ana");

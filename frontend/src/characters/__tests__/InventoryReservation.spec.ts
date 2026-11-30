@@ -130,4 +130,13 @@ describe('Crafting Profit (i) panel and request', () => {
     expect(p.characterQuantitiesFor()).toEqual({ Aria: { 11: 40 } })
     expect(p.state.activation).toBe(true)
   })
+
+  it('gives no checkbox to a stack the backend marks ineligible, keeping unknown metadata selectable', () => {
+    const mixedBags: InventoryBag[] = [{ bag: 0, installed: true, capacity: 2, slots: [
+      { slot: 0, empty: false, item: ore, quantity: 5, protectionSelectable: false },
+      { slot: 1, empty: false, item: { itemId: 12, resolved: false }, quantity: 5 }] }]
+    const w = mount(InventoryPanel, { props: { bags: mixedBags, character: 'Aria' }, attachTo: document.body })
+    mounted.push(w)
+    expect(boxes(w)).toHaveLength(1)
+  })
 })

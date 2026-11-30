@@ -23,7 +23,8 @@ public record CharacterInventoryResponse(String state, String reason, String mes
     public record ItemDto(int itemId, boolean resolved, String name, String icon) {}
 
     @JsonInclude(JsonInclude.Include.NON_NULL)
-    public record SlotDto(int slot, boolean empty, ItemDto item, Integer quantity, String binding, String boundTo) {}
+    public record SlotDto(int slot, boolean empty, ItemDto item, Integer quantity, String binding, String boundTo,
+                          Boolean protectionSelectable) {}
 
     @JsonInclude(JsonInclude.Include.NON_NULL)
     public record BagDto(int bag, boolean installed, ItemDto container, Integer capacity, List<SlotDto> slots) {}
@@ -34,7 +35,8 @@ public record CharacterInventoryResponse(String state, String reason, String mes
                 r.bags() == null ? null : r.bags().stream().map(b -> new BagDto(b.bag(), b.installed(),
                         item(b.container()), b.capacity(),
                         b.slots().stream().map(s -> new SlotDto(s.slot(), s.empty(), item(s.item()),
-                                s.quantity(), s.binding(), s.boundTo())).toList())).toList());
+                                s.quantity(), s.binding(), s.boundTo(),
+                                s.empty() ? null : s.protectionSelectable())).toList())).toList());
         HttpStatus status = switch (r.state()) {
             case AVAILABLE, STALE -> HttpStatus.OK;
             case PENDING -> HttpStatus.ACCEPTED;

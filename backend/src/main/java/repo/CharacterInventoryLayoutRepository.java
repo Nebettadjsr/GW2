@@ -27,7 +27,11 @@ public class CharacterInventoryLayoutRepository {
     public record ItemRef(int itemId, boolean resolved, String name, String icon) {}
 
     /** One capacity-defined cell; {@code item} is null exactly when empty. */
-    public record Slot(int slot, ItemRef item, Integer quantity, String binding, String boundTo) {
+    public record Slot(int slot, ItemRef item, Integer quantity, String binding, String boundTo,
+                       boolean protectionSelectable) {
+        public Slot(int slot, ItemRef item, Integer quantity, String binding, String boundTo) {
+            this(slot, item, quantity, binding, boundTo, true);
+        }
         public boolean empty() { return item == null; }
     }
 
@@ -96,7 +100,8 @@ public class CharacterInventoryLayoutRepository {
             }
         }
         for (RawBag b : rawBags) if (b.container() != null) ids.add(b.container());
-        Map<Integer, ItemRef> refs = metadata(con, ids);
+        Set<Integer> unselectable = new LinkedHashSet<>();
+        Map<Integer, ItemRef> refs = metadata(con, ids, unselectable);
 
         Map<Integer, Map<Integer, RawItem>> byBag = new HashMap<>();
         for (RawItem it : rawItems) byBag.computeIfAbsent(it.bag(), k -> new HashMap<>()).put(it.slot(), it);
@@ -115,7 +120,8 @@ public class CharacterInventoryLayoutRepository {
             for (int s = 0; s < b.capacity(); s++) {
                 RawItem it = occupied.get(s);
                 slots.add(it == null ? new Slot(s, null, null, null, null)
-                        : new Slot(s, refs.get(it.itemId()), it.count(), it.binding(), it.boundTo()));
+                        : new Slot(s, refs.get(it.itemId()), it.count(), it.binding(), it.boundTo(),
+                                !unselectable.contains(it.itemId())));
             }
             for (int s : occupied.keySet()) if (s < 0 || s >= b.capacity()) inconsistent = true;
             bags.add(new Bag(b.bag(), true, refs.get(b.container()), b.capacity(), slots));
@@ -124,17 +130,25 @@ public class CharacterInventoryLayoutRepository {
         return new Snapshot(true, true, bags, parent, inconsistent);
     }
 
-    private static Map<Integer, ItemRef> metadata(Connection con, Set<Integer> ids) throws SQLException {
+    private static Map<Integer, ItemRef> metadata(Connection con, Set<Integer> ids,
+                                                  Set<Integer> unselectable) throws SQLException {
         Map<Integer, ItemRef> refs = new HashMap<>();
         if (!ids.isEmpty()) {
             try (PreparedStatement ps = con.prepareStatement(
-                    "SELECT item_id, name, icon_url FROM items WHERE item_id = ANY(?)")) {
+                    """
+                    SELECT item_id, name, icon_url, no_mystic_forge,
+                           EXISTS (SELECT 1 FROM material_category_items m WHERE m.item_id = items.item_id),
+                           EXISTS (SELECT 1 FROM recipe_ingredients r WHERE r.item_id = items.item_id),
+                           EXISTS (SELECT 1 FROM recipe_catalog_publication WHERE complete)
+                    FROM items WHERE item_id = ANY(?)""")) {
                 ps.setArray(1, con.createArrayOf("integer", ids.toArray()));
                 try (ResultSet rs = ps.executeQuery()) {
                     while (rs.next()) {
                         String name = rs.getString(2);
                         boolean ok = name != null && !name.isBlank();
                         String icon = domain.icons.ItemIconUrls.iconUrlFor(rs.getInt(1), rs.getString(3));
+                        if (!domain.CraftingIngredientEligibility.isSelectable(rs.getBoolean(5), rs.getBoolean(6),
+                                rs.getBoolean(7), (Boolean) rs.getObject(4))) unselectable.add(rs.getInt(1));
                         refs.put(rs.getInt(1), new ItemRef(rs.getInt(1), ok, ok ? name : null, icon));
                     }
                 }
