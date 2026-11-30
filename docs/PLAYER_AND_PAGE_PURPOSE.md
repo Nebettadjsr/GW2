@@ -39,7 +39,7 @@ Every visible text is read by someone who knows Guild Wars 2 but not programming
 | Mystic Forge | What do I still need for this recipe, what does the rest cost, and where do I get each part (vendor, currency, waypoint)? Progress bars serve the long build; favourites are planned. |
 | Ecto Salvage | Does salvaging ectos for luck pay off, and how much does the dust give back? |
 | Bank, Materials | What do I have, and what must Crafting Profit leave alone? These pages are also the account knowledge Profit and Forge build on. |
-| Characters | What lies on which character, and who can craft what? |
+| Characters | A nice-to-have overview, not part of crafting or profit. Its crafting link: open an inventory item in Mystic Forge or Crafting Profit to see what it can become. Keep it light. |
 
 ## Feature ideas from this analysis (not yet planned)
 
