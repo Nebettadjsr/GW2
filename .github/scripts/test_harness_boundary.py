@@ -121,6 +121,12 @@ class FeedbackTest(unittest.TestCase):
         self.assertTrue(feedback.is_none(feedback.feedback_section(
             "## Harness feedback\nnone\nLocal-only checks still needed: none\nUnresolved gaps: none")))
 
+    def test_boundary_review_line_after_none_is_not_feedback(self):
+        # Issues #547/#548: "none" followed by the boundary-review status line opened empty issues.
+        report = ("## Harness feedback\nnone\n\nBoundary review: done (code X)\n\n"
+                  "Local-only checks still needed: none\n")
+        self.assertTrue(feedback.is_none(feedback.feedback_section(report)))
+
     def test_missing_section_counts_as_none_here(self):
         self.assertEqual("", feedback.feedback_section("## Changes\nx\n"))
 
