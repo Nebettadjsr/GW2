@@ -48,6 +48,8 @@ public record CraftingProfitRequest(ScopeDto scope, SettingsDto settings) {
                               java.util.Map<?, ?> protectedBankQuantities,
                               java.util.Map<?, ?> protectedMaterialQuantities,
                               Object protectedBankAllocations,
-                              Boolean allowMysticForge) {
+                              Boolean allowMysticForge,
+                              java.util.Map<?, ?> protectedCharacterQuantities,
+                              Object protectedCharacterAllocations) {
     }
 }

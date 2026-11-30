@@ -27,6 +27,10 @@ public class CraftingSettings {
     public final Map<Integer, Integer> protectedMaterialQuantities;
     /** Canonical manual Bank row intent (ascending slot); a guard over the fixed totals, never authority. */
     public final List<BankAllocation> protectedBankAllocations;
+    /** Finite per-character reservation targets (character name -> item id -> units to keep); positive values only. */
+    public final Map<String, Map<Integer, Integer>> protectedCharacterQuantities;
+    /** Canonical character stack hints (character, then slot ascending); a guard over the fixed totals. */
+    public final List<CharacterAllocation> protectedCharacterAllocations;
 
     public CraftingSettings(boolean useOwnMats,
                             boolean allowBuy,
@@ -90,6 +94,25 @@ public class CraftingSettings {
                             Map<Integer, Integer> protectedMaterialQuantities,
                             List<BankAllocation> protectedBankAllocations,
                             boolean allowMysticForge) {
+        this(useOwnMats, allowBuy, maxBuyCopper, listingSell, listingBuy, allowDailyCrafts,
+                materialProtectionEnabled, protectedItemIds, protectedBankItemIds, protectedMaterialItemIds,
+                protectedBankQuantities, protectedMaterialQuantities, protectedBankAllocations, allowMysticForge,
+                Map.of(), List.of());
+    }
+
+    public CraftingSettings(boolean useOwnMats, boolean allowBuy, int maxBuyCopper,
+                            boolean listingSell, boolean listingBuy, boolean allowDailyCrafts,
+                            boolean materialProtectionEnabled, Collection<Integer> protectedItemIds,
+                            Collection<Integer> protectedBankItemIds, Collection<Integer> protectedMaterialItemIds,
+                            Map<Integer, Integer> protectedBankQuantities,
+                            Map<Integer, Integer> protectedMaterialQuantities,
+                            List<BankAllocation> protectedBankAllocations,
+                            boolean allowMysticForge,
+                            Map<String, Map<Integer, Integer>> protectedCharacterQuantities,
+                            List<CharacterAllocation> protectedCharacterAllocations) {
+        this.protectedCharacterQuantities = canonicalCharacterQuantities(protectedCharacterQuantities);
+        this.protectedCharacterAllocations = protectedCharacterAllocations == null ? List.of()
+                : List.copyOf(protectedCharacterAllocations);
         this.allowMysticForge = allowMysticForge;
         this.protectedBankAllocations = protectedBankAllocations == null ? List.of()
                 : List.copyOf(protectedBankAllocations);
@@ -122,10 +145,22 @@ public class CraftingSettings {
         return Map.copyOf(out);
     }
 
+    private static Map<String, Map<Integer, Integer>> canonicalCharacterQuantities(
+            Map<String, Map<Integer, Integer>> raw) {
+        if (raw == null || raw.isEmpty()) return Map.of();
+        Map<String, Map<Integer, Integer>> out = new TreeMap<>();
+        raw.forEach((name, items) -> {
+            Map<Integer, Integer> kept = canonicalQuantities(items, null, null);
+            if (name != null && !kept.isEmpty()) out.put(name, kept);
+        });
+        return Map.copyOf(out);
+    }
+
     /** True when any source-specific finite reservation is present. */
     public boolean hasFiniteReservations() {
         return materialProtectionEnabled
-                && (!protectedBankQuantities.isEmpty() || !protectedMaterialQuantities.isEmpty());
+                && (!protectedBankQuantities.isEmpty() || !protectedMaterialQuantities.isEmpty()
+                    || !protectedCharacterQuantities.isEmpty());
     }
 
     /** True when pre-existing owned copies of {@code itemId} must not be consumed. */
@@ -138,7 +173,8 @@ public class CraftingSettings {
     public CraftingSettings withBuyingDisabled() {
         return new CraftingSettings(useOwnMats, false, 0, listingSell, listingBuy, allowDailyCrafts,
                 materialProtectionEnabled, protectedItemIds, protectedBankItemIds, protectedMaterialItemIds,
-                protectedBankQuantities, protectedMaterialQuantities, protectedBankAllocations, allowMysticForge);
+                protectedBankQuantities, protectedMaterialQuantities, protectedBankAllocations, allowMysticForge,
+                protectedCharacterQuantities, protectedCharacterAllocations);
     }
 
     /** Crafting Profit is ordinary crafting only: a stale Forge opt-in never survives this boundary. */
@@ -150,7 +186,8 @@ public class CraftingSettings {
     public CraftingSettings withMysticForge(boolean allow) {
         return new CraftingSettings(useOwnMats, allowBuying, maxBuyCopper, listingSell, listingBuy, allowDailyCrafts,
                 materialProtectionEnabled, protectedItemIds, protectedBankItemIds, protectedMaterialItemIds,
-                protectedBankQuantities, protectedMaterialQuantities, protectedBankAllocations, allow);
+                protectedBankQuantities, protectedMaterialQuantities, protectedBankAllocations, allow,
+                protectedCharacterQuantities, protectedCharacterAllocations);
     }
 
 }
