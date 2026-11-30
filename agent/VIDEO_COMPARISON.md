@@ -43,10 +43,10 @@ Status: **Implemented**, **Partly**, **Different** (deliberately), **Open**.
 | Coding guideline | Cross-language principles and rules per language, including comments and simplicity | [CODING_GUIDELINES.md](../docs/CODING_GUIDELINES.md) | Implemented |
 | Analyzers as the gate after every change | ArchUnit, Checkstyle and Error Prone for Java, ESLint for TypeScript and Vue; the agent runs them before it finishes and CI enforces them | `backend/config/`, `backend/pom.xml`, `frontend/eslint.config.js` | Implemented (other tools; the reference tools are .NET) |
 | Harness-correction development | Agents report `## Harness feedback`, which opens an issue; the supervisor corrects the harness in its own PR when a deviation recurs, is costly or is confirmed by a drift finding | [DEVELOPMENT_WORKFLOW](DEVELOPMENT_WORKFLOW.md) section 5 | Implemented (and answers who and when, which the reference leaves open) |
-| Spec-driven development | Stories are issues with numbered acceptance criteria; the domain specification is the source of intended behavior | [PLANNER_INSTRUCTIONS](PLANNER_INSTRUCTIONS.md), [DOMAIN_SPEC](../docs/DOMAIN_SPEC.md) | Partly (stories yes; whole requirement specs written before the stories, no) |
+| Spec-driven development | Stories are issues with numbered acceptance criteria; for a theme the specification PR with AC ids is approved before any story exists | [PLANNER_INSTRUCTIONS](PLANNER_INSTRUCTIONS.md), [DOMAIN_SPEC](../docs/DOMAIN_SPEC.md), [DEVELOPMENT_WORKFLOW](DEVELOPMENT_WORKFLOW.md) section 0 | Implemented for themes (smaller changes still start at story level) |
 | Tests derived from the criteria | The report must map every criterion to a concrete test or evidence and the merge gate rejects an empty table | `.github/scripts/merge_ready_pr.py` | Partly (traceability yes; test-first is not enforced) |
 | Test layers | Domain unit, property, application, real-PostgreSQL integration, HTTP contract and parity, controlled browser journeys, container smoke | [TEST_STRATEGY](../docs/TEST_STRATEGY.md) | Implemented (different layering: real database and fixtures instead of mocked services) |
-| Idea-driven development by voice | Requests reach the planner or supervisor in chat; there is no idea intake, vision or requirement stage | none | Open (item 1) |
+| Idea-driven development by voice | An idea conversation in chat becomes an idea document with numbered requirements, a technical analysis, an owner-approved specification PR and a theme issue with ordered stories; the player context is [PLAYER_AND_PAGE_PURPOSE](../docs/PLAYER_AND_PAGE_PURPOSE.md) | [DEVELOPMENT_WORKFLOW](DEVELOPMENT_WORKFLOW.md) section 0 | Partly (process written, first theme pending; no voice intake, no issue forms) |
 | Agent with access to environments | The programmer runs in an isolated runner with a database service and a browser; it cannot reach a test or production environment, and deployment stays manual | [DEVELOPMENT_WORKFLOW](DEVELOPMENT_WORKFLOW.md) sections 2 and 8 | Different (deliberate) |
 | Nightly documentation | A nightly drift check of the application documents (domain, UI, architecture, current state, known problems) against code and tests, with git history per finding; it reports in one issue and does not rewrite the documents | [docs-drift.yml](../.github/workflows/docs-drift.yml) | Implemented (detects instead of regenerating) |
 | Measurements | Per-run turns, time, tokens and API-equivalent cost; a coverage KPI with a 90% target that only warns | `.github/scripts/summarize_claude_run.py`, `.github/scripts/publish_coverage_kpi.py` | Partly (no structural-debt measure over time) |
@@ -68,17 +68,10 @@ Status: **Implemented**, **Partly**, **Different** (deliberately), **Open**.
 
 ## Open items
 
-1. **Idea, vision, requirements, themed backlog, stories.** The planner works at story level. No document
-   says who uses the application and what they want to achieve, so the programmer and the supervisor lack
-   the product context. Proposal: a short, owner-approved vision document (`VISION.md`: purpose, users and goals, key
-   scenarios, success criteria, non-goals, principles); `idea` and `theme` issue forms and story fields for
-   value, theme and spec references; a planner that takes a whole theme (critical check of the idea against
-   the vision, requirements written first as a specification PR the owner approves, a theme issue with an
-   ordered list of stories, then the stories); a product block in the programmer guide; and a value check in
-   the supervisor's acceptance. The pinned backlog becomes the roadmap of themes. Decisions needed from the
-   owner: who the application is for, what the user wants to achieve, what it must never become, the two or
-   three scenarios that carry its value, and how success is recognized. Tracked in the pinned backlog issue
-   (#398).
+1. **Idea to theme.** The process is written (workflow section 0) and the player context exists
+   ([PLAYER_AND_PAGE_PURPOSE](../docs/PLAYER_AND_PAGE_PURPOSE.md)); it still has to prove itself on a first theme
+   (pilot: Order Book). Still open: `idea` and `theme` issue forms, and story fields for theme and spec
+   references that the selector or merge gate could check. Tracked in the pinned backlog issue (#398).
 2. **Boundary in a real run:** the discard step and the read-deny rules are unit-tested but no agent has yet
    tried to cross the boundary in a live run.
 3. **Test-first** is not enforced; tests are written with the code and mapped afterwards.

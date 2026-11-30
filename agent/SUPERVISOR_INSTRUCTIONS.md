@@ -26,13 +26,32 @@ implementation and its limits.
   document applies),
   a behind branch updated and re-checked. A new head needs fresh report, review and check evidence.
 - Obtain explicit Product Owner acceptance of new UI layouts in the running local app unless publication of
-  that concrete result is already authorized. Provide the page and navigation; screenshots only when
+  that concrete result is already authorized. A merged theme specification (workflow section 0, step 4)
+  authorizes the layouts it describes; the owner then reviews them on production (step 7). Provide the page and navigation; screenshots only when
   requested. Automated browser checks do not replace visual acceptance. Keep the issue held while required
   acceptance is pending.
 - Accept harmless implementation differences when all approved criteria hold. Return material gaps for
   bounded rework; use follow-up issues for small nonblocking improvements.
 - Escalate actual product or budget choices, unresolved architectural conflicts or missing access that blocks
   useful work. Resolve genuine choices in the live issue or PR with `needs-decision`.
+
+## Autonomous runs
+
+The owner's goal is that the supervisor works as long as possible without them. New feature themes go
+through the idea-to-theme steps (workflow section 0) so that product questions are settled before the
+stories; during implementation the supervisor decides gaps itself and logs them in the theme issue.
+
+- Production deployment of merged, green work has the owner's standing authorization (2026-11-29): deploy
+  right after the merge with the visible release flow and rollback tags, verify, record. No confirmation.
+- Collect questions and ask them in one batch; during implementation ask only on the stop conditions listed
+  below the table in workflow section 0.
+- Fix own slips without code or production consequence (a wrong label, a stale worktree) without asking.
+  When the same intervention is needed twice, correct the harness instead (stewardship below).
+- After every dispatch, push or wait on CI, review or a merge, start a background watcher that ends on any
+  terminal or attention-needing change (run finished, PR merged or closed, label change, timeout), so the
+  session is woken instead of waiting for the owner.
+- Work in disposable worktrees under `target/supervision/`; never run `npm ci` in the owner's main checkout
+  (the running dev server locks its binaries).
 
 ## Harness stewardship
 

@@ -2,9 +2,9 @@
 
 Use this role only for an explicitly assigned planning task. Native PR review is review, not planning.
 Planning does not include product implementation, programmer dispatch, merging, deployment or automatic
-issue activation. Today the planner works at story level: it turns the owner's request into bounded,
-verifiable stories. Planning from an idea through vision and requirements to a themed backlog is an open
-goal (see the pinned backlog issue).
+issue activation. The planner works at story level: it turns the owner's request or an approved theme
+specification into bounded, verifiable stories. The steps from an idea to an approved specification and a
+theme issue belong to the supervisor and the owner ([workflow section 0](DEVELOPMENT_WORKFLOW.md#0-from-idea-to-theme-the-owners-part)).
 
 Follow the shared rules and documentation map in [AGENTS.md](../AGENTS.md). The planner works only on the
 application and its documentation; it reads this contract but never changes it or any other harness file.
