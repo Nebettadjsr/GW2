@@ -1,17 +1,55 @@
 # Agent development workflow
 
-How a change travels from an owner's request to a merged, optionally released result. GitHub issues,
+How a change travels from an owner's idea to a merged and released result. GitHub issues,
 pull requests and Actions hold plans, execution state and evidence; no background planner or
 supervisor service exists. [AGENTS.md](../AGENTS.md) has the binding shared rules,
 [README](README.md) the roles, and [VIDEO_COMPARISON](VIDEO_COMPARISON.md) how this process relates to
 the reference workflow it was modelled on.
 
 ```text
+idea conversation ─► requirements ─► technical analysis ─► spec PR (owner merge = approval) ─► theme issue
+                                                                                                │
 owner request ─► planner proposes stories ─► supervisor releases one ─► owner/supervisor dispatches
                                                                               │
    merge (auto or supervised) ◄─ CI + Codex review + merge gate ◄─ PR with report ◄─ programmer run
         │                                                                     ▲
-        └─ release (separate, owner-authorized)          rework ──────────────┘ (CI/review findings)
+        └─ release (standing authorization) ─► owner review on production  rework ┘ (CI/review findings)
+```
+
+## 0. From idea to theme (the owner's part)
+
+The aim of this process is the longest possible autonomous run: the owner brings an idea, takes part in one
+conversation about it and one question batch, approves one specification PR, and then reviews the result on
+production. Everything between the approval and the review is the supervisor's job. Product questions are
+settled before the stories exist, so implementation does not stop for them. A new feature theme always
+goes through steps 1 to 4; small fixes and follow-ups inside an approved theme start at section 1.
+
+| Step | Who | Result |
+|---|---|---|
+| 1. Idea conversation | owner and supervisor | `docs/ideas/<THEME>.md`: the player question, what exists today, the idea, open questions. The supervisor checks the idea critically against [Player and page purpose](../docs/PLAYER_AND_PAGE_PURPOSE.md) and the domain, and asks its questions in one batch, not one by one. |
+| 2. Business requirements | supervisor, owner answers | Numbered requirements `REQ-<THEME>-<n>` in the idea document: what the player can do and see, in game terms, without technical design. |
+| 3. Technical analysis | supervisor | Current code, data and API facts, small measurements where a number decides something (load, sizes, call counts), risks and the choices that are left. At most one more question batch to the owner. |
+| 4. Specification PR | supervisor writes, owner merges | `DOMAIN_SPEC` and `UI_SPEC` changes with acceptance criteria ids, linked to the REQ ids. **The owner's merge is the approval** of behavior and layout for the whole theme. |
+| 5. Theme issue | supervisor | One issue `THEME: <name>` with the ordered list of stories (backend before UI, a `CLEAN` story after larger changes) and a `## Decisions` section. Each story is a normal story (section 1) that cites its REQ and AC ids. |
+| 6. Autonomous implementation | supervisor, programmer | Sections 1 to 4 and 8, story after story, including deployment (standing authorization, see the supervisor contract). A gap the spec does not settle is decided by the supervisor in the spirit of the requirements and logged in the theme issue under `## Decisions` (date, question, decision, reason). The owner can veto a decision; a veto becomes a follow-up story. |
+| 7. Owner review | owner | The owner uses the theme on production and reports what is wrong or missing; each finding becomes a story in the theme or a new idea. The supervisor closes the theme issue when the owner is content. |
+
+The supervisor stops the autonomous run and asks only for a genuine product choice the approved spec and the
+requirements do not answer and that cannot be reversed cheaply, for paid services or budget, for missing
+access, and for irreversible harm to production data. Everything else it decides, logs and continues.
+
+**Idea document template** (`docs/ideas/<THEME>.md`):
+
+```md
+# <Theme>
+Status: idea | requirements | analysed | specified (PR #n) | theme issue #n | done
+## Player question      — the question a player asks that this answers, in their words
+## Today                — what the application does now (facts, with code or page references)
+## Idea                 — what should change, as the owner described it
+## Questions and answers — batched; each answer dated
+## Requirements         — REQ-<THEME>-1 ... (step 2)
+## Technical analysis   — facts, measurements, risks, remaining choices (step 3)
+## Non-goals            — what this theme deliberately does not do
 ```
 
 ## 1. Prepare and release work
@@ -134,7 +172,8 @@ answered and resolved (fix first, then reply; the one exception is the review-lo
 (`gh pr update-branch`) and the checks are awaited again. Merge with a squash commit titled
 `Title (#N)`. Required local-only checks need recorded evidence; green CI does not stand in for them. New
 UI layouts need the owner's acceptance in the running local app unless that publication is already
-approved; browser automation does not replace it.
+approved (a merged theme specification approves the layouts it describes; section 0); browser automation
+does not replace it.
 
 ## 4. Rework
 
