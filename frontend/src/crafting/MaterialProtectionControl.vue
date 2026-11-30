@@ -11,8 +11,11 @@ import { useMaterialProtection } from '@/materials/materialProtectionState'
 const protection = useMaterialProtection()
 const ready = computed(() => protection.state.status === 'ready')
 /** Distinct item types across ALL and finite reservations in both stores. */
+const characterItems = computed(() => Object.values(protection.state.characterQuantities).flatMap(map => Object.keys(map).map(Number)))
+const hasCharacters = computed(() => characterItems.value.length > 0)
 const count = computed(() => new Set([...protection.state.committed,
-  ...Object.keys(protection.state.quantitiesByView.bank).map(Number), ...Object.keys(protection.state.quantitiesByView.materials).map(Number)]).size)
+  ...Object.keys(protection.state.quantitiesByView.bank).map(Number), ...Object.keys(protection.state.quantitiesByView.materials).map(Number),
+  ...characterItems.value]).size)
 const enabled = computed(() => protection.state.activation && count.value > 0)
 const warning = ref(false)
 const hovered = ref(false)
@@ -22,7 +25,7 @@ const infoDismissed = ref(false)
 /** UI-only origin hint; an unknown (legacy) origin honestly shows both destinations. */
 const sources = computed(() => {
   const s = protection.state.committedSources
-  return s === null || s.length === 0 ? (['bank', 'materials'] as const) : s
+  return s === null || (s.length === 0 && !hasCharacters.value) ? (['bank', 'materials'] as const) : s
 })
 const showBank = computed(() => sources.value.includes('bank'))
 const showMaterials = computed(() => sources.value.includes('materials'))
@@ -99,6 +102,8 @@ function onToggle(event: Event): void {
             <a v-if="showBank" href="#/bank" data-test="protection-bank-link">Bank</a>
             <template v-if="showBank && showMaterials"> or </template>
             <a v-if="showMaterials" href="#/materials" data-test="protection-materials-link">Materials</a>
+            <template v-if="hasCharacters && (showBank || showMaterials)"> or </template>
+            <a v-if="hasCharacters" href="#/characters" data-test="protection-characters-link">Characters</a>
           </span>
         </span>
       </span>

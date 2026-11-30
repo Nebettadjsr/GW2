@@ -42,7 +42,8 @@ describe('Profit finite reservation contract', () => {
     expect(api.profitRequests[0]!.settings).toEqual({
       materialProtectionEnabled: true, protectedItemIds: [],
       protectedBankItemIds: [19721], protectedMaterialItemIds: [],
-      protectedBankQuantities: { [ITEM]: 250 }, protectedMaterialQuantities: { [ITEM]: 30 }, protectedBankAllocations: []
+      protectedBankQuantities: { [ITEM]: 250 }, protectedMaterialQuantities: { [ITEM]: 30 }, protectedBankAllocations: [],
+      protectedCharacterQuantities: {}, protectedCharacterAllocations: []
     })
     await wrapper.get('[data-test="select-row"]').trigger('click')
     await flushPromises()

@@ -326,7 +326,7 @@ const inventoryProblem = computed(() => {
           <button type="button" data-test="inventory-recheck" :disabled="c.inventoryPhase.value === 'loading'" @click="c.loadInventory(c.selectedName.value!)">check again</button>.
         </p>
         <p v-if="c.inventorySource.value?.contents === 'ALL_SLOTS_EMPTY'" class="meta" data-test="inventory-all-empty">All listed bag slots are empty.</p>
-        <InventoryPanel v-if="c.inventorySource.value?.bags" :bags="c.inventorySource.value.bags" />
+        <InventoryPanel v-if="c.inventorySource.value?.bags" :bags="c.inventorySource.value.bags" :character="c.selectedName.value" />
       </template>
       <template v-else>
         <p v-if="c.buildPhase.value === 'loading' && !c.buildSource.value" class="meta" role="status" data-test="builds-loading">Loading builds…</p>

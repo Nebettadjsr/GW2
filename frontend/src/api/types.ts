@@ -181,6 +181,9 @@ export interface EffectiveSettings {
   protectedMaterialQuantities?: Record<string, number>
   /** Canonical manual Bank row intent the backend calculated with; absent from older backends. */
   protectedBankAllocations?: BankAllocation[]
+  /** Finite keep-targets per character name (character -> item id -> units); absent from older backends. */
+  protectedCharacterQuantities?: Record<string, Record<string, number>>
+  protectedCharacterAllocations?: CharacterAllocation[]
 }
 
 /**
@@ -640,6 +643,11 @@ export interface BankAllocation {
   observedCount: number
   binding: string | null
   boundTo: string | null
+}
+
+/** One observed character inventory stack of a manually edited item (complete layout guard). */
+export interface CharacterAllocation extends BankAllocation {
+  character: string
 }
 
 /** Response body of `GET /api/account/bank`. `slots` is in the backend's slot order. */
