@@ -535,7 +535,7 @@ It does not necessarily represent what the Guild Wars 2 crafting UI can physical
 The user can protect items independently in Bank and Materials. With protection enabled, only
 the owned quantity in the selected store is unavailable to Crafting Profit. The same item can
 be protected in Bank while its material-storage quantity remains usable, or vice versa;
-selecting both protects both stores. Character inventory is unaffected by these selections.
+selecting both protects both stores. Character inventory stacks are a third store with the Bank stack rules, per character (see "Character inventory stacks" below).
 
 A reservation either excludes ALL units of the item in that store or keeps a fixed finite
 quantity. For example, 300 owned with a target of 250 leaves 50 usable; stock of 200 leaves
@@ -564,6 +564,18 @@ ascending current slot order. Reserve trusted rows before binding/owner classifi
 not treat client hints as inventory facts. Materials item-wide actions and legacy/bulk ALL
 selections retain their store-wide meaning. The store-specific scope was confirmed on
 2026-11-08; the subsequent stack correction does not change Materials behavior.
+
+**Character inventory stacks (Product Owner decision, 2026-11-30).** Similar screens must behave
+alike, so character inventories get the same per-stack reservation as Bank. This replaces the
+earlier rule that character inventory is unaffected by protection, which only kept the original
+scope small. A reservation belongs to one character and item: clicking a stack, numeric entry,
+the fixed target, ascending inventory-slot allocation (bags in in-game order, then slot), the
+redistribution after rearranging or splitting and the guarded allocation hints follow the Bank
+rules above, with the character name as part of each hint and of the target's key. Reserving on
+one character never touches another character, Bank or Materials. Equipped items are not
+inventory stacks and are not reservable. Crafting Profit subtracts reserved character stacks only
+where it already counts character inventory (owned materials with character inventories in
+scope), before the reservation order of MAT-007, and the result identity includes them.
 
 Protection restricts owned-stock availability; it does not ban the item from the recipe graph. Only when the "Allow buying" checkbox is enabled may the calculation buy replacements, under the existing prices, budget and acquisition rules. Existing intermediate-crafting rules still apply without consuming protected owned copies, including indirectly through subrecipes. Do not remove or overwrite actual cached inventory to apply protection.
 
