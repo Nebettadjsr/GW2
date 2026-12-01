@@ -729,7 +729,7 @@ async function run() {
     )
 
     // 7. Bounded failure: the backend reports recovery as finished unsuccessfully. The animation
-    //    ends, the last usable rows stay, the reason is the backend's own and a retry is offered.
+    //    ends, the last usable rows stay, the plain sentence is shown without raw diagnostics and a retry is offered.
     phase = 'failing'
     await page.click('[data-test="stale-refresh"]')
     await page.waitForSelector('[data-test="refresh-failed"]', { timeout: TIMEOUT_MS })
@@ -737,10 +737,16 @@ async function run() {
       !(await present(page, 'stale-data-indicator')),
       'The refreshing animation is still shown after recovery stopped.'
     )
-    const failureDetail = await textOf(page, 'refresh-failure-detail')
+    const failureText = await textOf(page, 'refresh-failed')
     check(
-      failureDetail !== null && failureDetail.includes('ACCOUNT_REFRESH_FAILED'),
-      `The failure does not carry the backend's own reason: ${JSON.stringify(failureDetail)}`
+      failureText !== null && failureText.includes('The automatic refresh did not finish.'),
+      `The failure does not show its plain sentence: ${JSON.stringify(failureText)}`
+    )
+    check(
+      !(await present(page, 'refresh-failure-detail')) &&
+        !failureText.includes('Backend answer') &&
+        !failureText.includes('ACCOUNT_REFRESH_FAILED'),
+      `The failure shows raw diagnostics: ${JSON.stringify(failureText)}`
     )
     check(
       (await listedRecipes(page)).length === 1 &&
@@ -774,7 +780,7 @@ async function run() {
     check(animating === false, 'Something in the refresh status is still animating after failure.')
     record(
       'bounded failure keeps the rows, stops the animation and offers a retry',
-      `reason "${failureDetail}", ${(await listedRecipes(page)).length} row kept`
+      `plain sentence shown, no raw diagnostics, ${(await listedRecipes(page)).length} row kept`
     )
 
     // 8. The retry starts one new bounded cycle: it asks for the calculation again — which is what

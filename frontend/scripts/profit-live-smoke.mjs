@@ -196,7 +196,7 @@ try {
     && row.outputCount > 1 && row.craftableCount > 1 && row.outputName !== null)
   assert.ok(candidate, 'Live fixture needs a multi-output, multi-craft available candidate')
   await locator('search').fill(candidate.outputName)
-  const rowLabel = `${candidate.outputName} recipe ${candidate.recipeId}`
+  const rowLabel = candidate.outputName
   const detail = nextResponse(detailPath)
   await page.getByRole('button', { name: rowLabel, exact: true }).click()
   await checkDetail(detail, table, candidate.recipeId)

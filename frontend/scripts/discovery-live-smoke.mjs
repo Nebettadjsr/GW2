@@ -139,7 +139,7 @@ async function checkList(table) {
   const rendered = await page.$$eval('[data-test="discovery-row"]', (rows) =>
     rows.map((row) => ({
       name: row.querySelector('.recipe-name').textContent.trim(),
-      recipe: row.querySelector('.recipe-ids').textContent.trim(),
+      recipeId: Number.parseInt(row.dataset.recipeId, 10),
       level: row.querySelector('[data-test="discovery-level"]').textContent.trim(),
       buyCost: row.querySelector('[data-test="discovery-buy-cost"]').textContent.trim(),
       sellValue: row.querySelector('[data-test="discovery-sell-value"]').textContent.trim(),
@@ -155,7 +155,7 @@ async function checkList(table) {
     .slice(0, visible)
     .map((row) => ({
       name: row.outputName ?? `Item #${row.outputItemId}`,
-      recipe: `recipe ${row.recipeId}`,
+      recipeId: row.recipeId,
       level: String(row.minRating),
       buyCost: money(row.buyCostCopper),
       sellValue: money(row.totalSellValueCopper),
@@ -305,7 +305,7 @@ try {
 
   await locator('discovery-search').fill(candidate.outputName)
   const detail = nextResponse(detailPath)
-  await page.getByRole('button', { name: `${candidate.outputName} recipe ${candidate.recipeId}`, exact: true }).click()
+  await page.getByRole('button', { name: candidate.outputName, exact: true }).click()
   await checkDetail(detail, table, candidate)
 
   // A reload keeps the scope and the settings, and asks for the detail again. `checkContract` is what

@@ -164,6 +164,7 @@ function onRowClick(event: MouseEvent, recipeId: number): void {
         v-for="row in displayRows"
         :key="row.recipeId"
         data-test="profit-row"
+        :data-recipe-id="row.recipeId"
         :class="{ selected: row.recipeId === selectedRecipeId }"
         :aria-current="row.recipeId === selectedRecipeId ? 'true' : undefined"
         @click="onRowClick($event, row.recipeId)"
