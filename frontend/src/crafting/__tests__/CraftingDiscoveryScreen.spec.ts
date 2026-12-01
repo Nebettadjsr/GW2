@@ -648,7 +648,7 @@ describe('CraftingDiscoveryScreen', () => {
       Promise.reject(new ApiRequestError('The data store is unavailable.', 'DATA_STORE_UNAVAILABLE', 503))
     const failed = await openScreen(failing)
     expect(failed.find('[data-test="discovery-request-error"]').text()).toContain(
-      'DATA_STORE_UNAVAILABLE'
+      'The calculation could not be loaded'
     )
     expect(failed.find('[data-test="discovery-table"]').exists()).toBe(false)
     expect(failed.find('[data-test="discovery-empty"]').exists()).toBe(false)

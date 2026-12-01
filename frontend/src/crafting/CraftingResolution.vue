@@ -79,13 +79,11 @@ watch(
       A fresh calculation with the same scope and settings no longer offers this recipe, so there is
       nothing to explain. That does not mean the recipe is gone from the database — reload the
       results to see what the calculation offers now.
-      <span class="meta detail-line">Backend answer: {{ failure }}</span>
     </p>
 
     <p v-else-if="phase === 'failed'" class="notice notice--error" data-test="resolution-failed">
       The explanation could not be loaded, so none is shown. This is a request that did not work, not
       something the calculation established about the recipe.
-      <span class="meta detail-line">Backend answer: {{ failure }}</span>
     </p>
 
     <p

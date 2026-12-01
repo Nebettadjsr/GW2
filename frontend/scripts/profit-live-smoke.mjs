@@ -165,13 +165,11 @@ async function checkDetail(result, table, recipeId) {
     nestedLeftCollapsed: disclosure.nestedLeftCollapsed }))
 }
 
-async function checkGross(table, recipeId, rowLabel) {
+async function checkGross(table, recipeId) {
   const row = table.rows.find((candidate) => candidate.recipeId === recipeId)
   assert.ok(row?.resultAvailable)
   assert.notEqual(row.totalSellValueCopper, null)
-  const displayed = locator('profit-row').filter({
-    has: page.getByRole('button', { name: `${rowLabel} Selected`, exact: true })
-  })
+  const displayed = page.locator(`[data-test="profit-row"][data-recipe-id="${recipeId}"]`)
   assert.equal((await displayed.locator('[data-test="total-sell-value"]').textContent()).trim(),
     money(row.totalSellValueCopper))
   assert.equal((await locator('detail-total-sell-value').textContent()).trim(), money(row.totalSellValueCopper))
@@ -196,11 +194,10 @@ try {
     && row.outputCount > 1 && row.craftableCount > 1 && row.outputName !== null)
   assert.ok(candidate, 'Live fixture needs a multi-output, multi-craft available candidate')
   await locator('search').fill(candidate.outputName)
-  const rowLabel = `${candidate.outputName} recipe ${candidate.recipeId}`
   const detail = nextResponse(detailPath)
-  await page.getByRole('button', { name: rowLabel, exact: true }).click()
+  await page.locator(`[data-test="profit-row"][data-recipe-id="${candidate.recipeId}"] [data-test="select-row"]`).click()
   await checkDetail(detail, table, candidate.recipeId)
-  await checkGross(table, candidate.recipeId, rowLabel)
+  await checkGross(table, candidate.recipeId)
 
   const reload = nextResponse(profitPath)
   const reloadedDetail = nextResponse(detailPath)
@@ -218,7 +215,7 @@ try {
     assert.equal(table.settings.listingSell, mode === 'listing')
     await settled()
     await checkDetail(resolution, table, candidate.recipeId)
-    await checkGross(table, candidate.recipeId, rowLabel)
+    await checkGross(table, candidate.recipeId)
   }
   console.log('Profit live smoke PASSED: gross values, resolution and reload.')
 } finally {

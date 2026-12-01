@@ -101,7 +101,8 @@ describe('CraftingResolution', () => {
       expect(failed.find('[data-test="resolution-failed"]').text()).toContain(
         'a request that did not work'
       )
-      expect(failed.text()).toContain('DATA_STORE_UNAVAILABLE')
+      expect(failed.text()).toContain('The explanation could not be loaded')
+      expect(failed.text()).not.toContain('DATA_STORE_UNAVAILABLE')
       expect(failed.find('[data-test="resolution-absent"]').exists()).toBe(false)
     })
 

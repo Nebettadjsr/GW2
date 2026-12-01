@@ -36,9 +36,22 @@ const props = defineProps<{
 const emit = defineEmits<{ sort: [key: SortKey]; select: [recipeId: number] }>()
 
 /** Each row's rendered text, prepared once per row set rather than on every re-render. */
+/** Output names that more than one row in the current result carries; only those rows show their id. */
+const sharedNames = computed(() => {
+  const seen = new Set<string>()
+  const shared = new Set<string>()
+  for (const row of props.rows) {
+    const name = recipeLabel(row)
+    if (seen.has(name)) shared.add(name)
+    seen.add(name)
+  }
+  return shared
+})
+
 const displayRows = computed(() =>
   props.rows.map((row) => ({
     recipeId: row.recipeId,
+    sharesName: sharedNames.value.has(recipeLabel(row)),
     // The recipe's *output item* — a recipe has no icon of its own, and no URL is built from an id.
     outputItemId: row.outputItemId,
     iconUrl: row.iconUrl,
@@ -151,6 +164,7 @@ function onRowClick(event: MouseEvent, recipeId: number): void {
         v-for="row in displayRows"
         :key="row.recipeId"
         data-test="profit-row"
+        :data-recipe-id="row.recipeId"
         :class="{ selected: row.recipeId === selectedRecipeId }"
         :aria-current="row.recipeId === selectedRecipeId ? 'true' : undefined"
         @click="onRowClick($event, row.recipeId)"
@@ -175,7 +189,7 @@ function onRowClick(event: MouseEvent, recipeId: number): void {
             <span class="recipe-text">
               <span class="recipe-name">{{ row.name }}</span>
               <span v-if="row.forge" class="recipe-ids" data-test="forge-source">Mystic Forge</span>
-              <span v-else class="recipe-ids">recipe {{ row.recipeId }}</span>
+              <span v-else-if="row.sharesName" class="recipe-ids" data-test="recipe-id">recipe {{ row.recipeId }}</span>
               <span
                 v-if="row.estimated"
                 class="estimated-hint"

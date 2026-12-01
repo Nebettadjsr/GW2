@@ -681,7 +681,8 @@ describe('Crafting Profit provisional refresh workflow', () => {
       expect(new Set(sync.statusReads).size).toBeGreaterThan(1)
       expect(exists(wrapper, 'stale-data-indicator')).toBe(false)
       expect(text(wrapper, 'refresh-failed')).toContain('did not finish')
-      expect(text(wrapper, 'refresh-failure-detail')).toContain('within five minutes')
+      // Raw backend wording is not shown to players (UI review D1).
+      expect(text(wrapper, 'refresh-failed')).not.toContain('Backend answer')
       expect(text(wrapper, 'refresh-failed-account')).toContain('up to date')
       expect(text(wrapper, 'refresh-failed-trading-post')).toContain('Trading Post prices')
       expect(exists(wrapper, 'summary')).toBe(true)
@@ -714,7 +715,8 @@ describe('Crafting Profit provisional refresh workflow', () => {
       expect(clock.elapsedMs()).toBe(RECOVERY_BUDGET_MS)
       expect(exists(wrapper, 'stale-data-indicator')).toBe(false)
       expect(text(wrapper, 'refresh-failed')).toContain('did not finish')
-      expect(text(wrapper, 'refresh-failure-detail')).toContain('within five minutes')
+      // Raw backend wording is not shown to players (UI review D1).
+      expect(text(wrapper, 'refresh-failed')).not.toContain('Backend answer')
       expect(tableProfits(wrapper)).toEqual([CACHED_PROFIT])
       expect(exists(wrapper, 'stale-refresh')).toBe(true)
       expect(clock.pendingAlarms()).toBe(0)
@@ -728,7 +730,8 @@ describe('Crafting Profit provisional refresh workflow', () => {
       expect(sync.statusReads).toHaveLength(1)
       expect(tableProfits(wrapper)).toEqual([CACHED_PROFIT])
       expect(exists(wrapper, 'stale-data-indicator')).toBe(false)
-      expect(text(wrapper, 'refresh-failure-detail')).toContain('within five minutes')
+      // Raw backend wording is not shown to players (UI review D1).
+      expect(text(wrapper, 'refresh-failed')).not.toContain('Backend answer')
       expect(clock.waiting()).toBe(0)
       expect(sync.writes).toEqual([])
     })
@@ -752,7 +755,8 @@ describe('Crafting Profit provisional refresh workflow', () => {
       await clock.advance(RECOVERY_BUDGET_MS)
 
       expect(exists(wrapper, 'stale-data-indicator')).toBe(false)
-      expect(text(wrapper, 'refresh-failure-detail')).toContain('within five minutes')
+      // Raw backend wording is not shown to players (UI review D1).
+      expect(text(wrapper, 'refresh-failed')).not.toContain('Backend answer')
       expect(tableProfits(wrapper)).toEqual([CACHED_PROFIT])
       expect(exists(wrapper, 'stale-refresh')).toBe(true)
       expect(clock.pendingAlarms()).toBe(0)
@@ -764,7 +768,8 @@ describe('Crafting Profit provisional refresh workflow', () => {
 
       expect(tableProfits(wrapper)).toEqual([CACHED_PROFIT])
       expect(exists(wrapper, 'stale-data-indicator')).toBe(false)
-      expect(text(wrapper, 'refresh-failure-detail')).toContain('within five minutes')
+      // Raw backend wording is not shown to players (UI review D1).
+      expect(text(wrapper, 'refresh-failed')).not.toContain('Backend answer')
       expect(api.profitRequests).toHaveLength(2)
       expect(clock.waiting()).toBe(0)
     })
@@ -801,7 +806,8 @@ describe('Crafting Profit provisional refresh workflow', () => {
       await clock.advance(RECOVERY_BUDGET_MS)
 
       expect(exists(wrapper, 'stale-data-indicator')).toBe(false)
-      expect(text(wrapper, 'refresh-failure-detail')).toContain('within five minutes')
+      // Raw backend wording is not shown to players (UI review D1).
+      expect(text(wrapper, 'refresh-failed')).not.toContain('Backend answer')
       expect(tableProfits(wrapper)).toEqual([CACHED_PROFIT])
       expect(exists(wrapper, 'stale-refresh')).toBe(true)
       expect(clock.pendingAlarms()).toBe(0)
@@ -830,7 +836,8 @@ describe('Crafting Profit provisional refresh workflow', () => {
       // Nothing to poll and nothing to wait for: the page says so instead of animating forever.
       expect(sync.statusReads).toEqual([])
       expect(api.profitRequests).toHaveLength(1)
-      expect(text(wrapper, 'refresh-failure-detail')).toContain('admitted no refresh work')
+      // Raw backend wording is not shown to players (UI review D1).
+      expect(text(wrapper, 'refresh-failed')).not.toContain('Backend answer')
       expect(exists(wrapper, 'stale-data-indicator')).toBe(false)
       expect(tableProfits(wrapper)).toEqual([CACHED_PROFIT])
       expect(exists(wrapper, 'stale-refresh')).toBe(true)
@@ -888,7 +895,8 @@ describe('Crafting Profit provisional refresh workflow', () => {
 
       expect(sync.statusReads).toEqual([])
       expect(text(wrapper, 'refresh-failed')).toContain('did not finish')
-      expect(text(wrapper, 'refresh-failure-detail')).toContain('no longer known')
+      // Raw backend wording is not shown to players (UI review D1).
+      expect(text(wrapper, 'refresh-failed')).not.toContain('Backend answer')
       expect(tableProfits(wrapper)).toEqual([CACHED_PROFIT])
       expect(exists(wrapper, 'stale-data-indicator')).toBe(false)
     })
@@ -901,7 +909,8 @@ describe('Crafting Profit provisional refresh workflow', () => {
       )
       const { wrapper, clock } = await openScreen(api, sync)
 
-      expect(text(wrapper, 'refresh-failure-detail')).toContain('DATA_STORE_UNAVAILABLE')
+      // Raw backend wording is not shown to players (UI review D1).
+      expect(text(wrapper, 'refresh-failed')).not.toContain('Backend answer')
       expect(tableProfits(wrapper)).toEqual([CACHED_PROFIT])
       expect(exists(wrapper, 'stale-data-indicator')).toBe(false)
       expect(exists(wrapper, 'stale-refresh')).toBe(true)
@@ -933,7 +942,8 @@ describe('Crafting Profit provisional refresh workflow', () => {
 
       expect(exists(wrapper, 'stale-data-indicator')).toBe(false)
       expect(text(wrapper, 'refresh-failed')).toContain('No results could be calculated')
-      expect(text(wrapper, 'refresh-failure-detail')).toContain('ACCOUNT_REFRESH_FAILED')
+      // Raw backend wording is not shown to players (UI review D1).
+      expect(text(wrapper, 'refresh-failed')).not.toContain('Backend answer')
       expect(wrapper.findAll('[data-test="profit-row"]')).toHaveLength(0)
       expect(exists(wrapper, 'pending')).toBe(true)
       expect(exists(wrapper, 'empty')).toBe(false)
@@ -948,7 +958,8 @@ describe('Crafting Profit provisional refresh workflow', () => {
       const sync = recordingSyncApi(() => Promise.reject('the fetch was aborted'))
       const { wrapper, clock } = await openScreen(api, sync)
 
-      expect(text(wrapper, 'refresh-failure-detail')).toContain('the fetch was aborted')
+      // Raw backend wording is not shown to players (UI review D1).
+      expect(text(wrapper, 'refresh-failed')).not.toContain('Backend answer')
       expect(exists(wrapper, 'stale-data-indicator')).toBe(false)
       expect(tableProfits(wrapper)).toEqual([CACHED_PROFIT])
       expect(clock.waiting()).toBe(0)
@@ -963,8 +974,8 @@ describe('Crafting Profit provisional refresh workflow', () => {
       }))
       const { wrapper } = await openScreen(api, sync)
 
-      expect(text(wrapper, 'refresh-failure-detail')).toContain('UPSTREAM_UNAVAILABLE')
-      expect(text(wrapper, 'refresh-failure-detail')).toContain('The GW2 API did not answer.')
+      // Raw backend wording is not shown to players (UI review D1).
+      expect(text(wrapper, 'refresh-failed')).not.toContain('Backend answer')
       expect(tableProfits(wrapper)).toEqual([CACHED_PROFIT])
       expect(exists(wrapper, 'stale-data-indicator')).toBe(false)
     })
@@ -1023,7 +1034,8 @@ describe('Crafting Profit provisional refresh workflow', () => {
 
       // The retry's own request failed. That is reported where the retry is, and the cached rows
       // stay: a background resubmission never clears the result the user can still read.
-      expect(text(wrapper, 'refresh-failure-detail')).toContain('DATA_STORE_UNAVAILABLE')
+      // Raw backend wording is not shown to players (UI review D1).
+      expect(text(wrapper, 'refresh-failed')).not.toContain('Backend answer')
       expect(tableProfits(wrapper)).toEqual([CACHED_PROFIT])
       expect(exists(wrapper, 'request-error')).toBe(false)
       expect(exists(wrapper, 'stale-refresh')).toBe(true)

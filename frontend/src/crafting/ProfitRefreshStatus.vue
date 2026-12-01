@@ -120,9 +120,6 @@ function names(sources: { source: string }[]): string {
     <p v-else class="notice notice--warning" role="alert" data-test="refresh-failed">
       The automatic refresh did not finish. {{ failureExplanation }}
 
-      <span class="meta detail-line" data-test="refresh-failure-detail">
-        Backend answer: {{ failure }}
-      </span>
 
       <span class="meta detail-line" data-test="refresh-failed-account">{{ accountSummary }}</span>
       <span class="meta detail-line" data-test="refresh-failed-trading-post">

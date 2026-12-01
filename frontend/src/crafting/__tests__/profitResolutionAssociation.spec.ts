@@ -244,7 +244,7 @@ describe('Crafting Profit resolution detail association', () => {
       await selectRecipe(wrapper, 'Iron Ingot')
 
       expect(wrapper.find('[data-test="resolution-failed"]').text()).toContain(
-        'a different recipe or different calculation inputs'
+        'The explanation could not be loaded'
       )
       expect(wrapper.find('[data-test="resolution-tree"]').exists()).toBe(false)
 
@@ -306,7 +306,7 @@ describe('Crafting Profit resolution detail association', () => {
       await selectRecipe(wrapper, 'Bowl of Soup')
 
       expect(wrapper.find('[data-test="resolution-failed"]').text()).toContain(
-        'DATA_STORE_UNAVAILABLE'
+        'The explanation could not be loaded'
       )
       expect(rootItem(wrapper)).toBeNull()
     })

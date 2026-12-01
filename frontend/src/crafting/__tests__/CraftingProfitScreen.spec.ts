@@ -288,7 +288,11 @@ describe('CraftingProfitScreen', () => {
 
     const wrapper = await openScreen(api)
 
-    expect(wrapper.find('[data-test="request-error"]').text()).toContain('DATA_STORE_UNAVAILABLE')
+    expect(wrapper.find('[data-test="request-error"]').text()).toContain(
+      'The calculation could not be loaded'
+    )
+    expect(wrapper.text()).not.toContain('Backend answer')
+    expect(wrapper.text()).not.toContain('DATA_STORE_UNAVAILABLE')
     expect(wrapper.find('[data-test="profit-table"]').exists()).toBe(false)
   })
 

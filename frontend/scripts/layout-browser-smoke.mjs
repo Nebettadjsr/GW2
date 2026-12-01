@@ -586,7 +586,7 @@ async function moneyColumn(page, rowTest, cellTest) {
     (rows, cellSelector) =>
       rows.map((row) => ({
         recipeId: Number.parseInt(
-          (row.querySelector('.recipe-ids')?.textContent ?? '').replace(/\D+/g, ''),
+          row.dataset.recipeId ?? '',
           10
         ),
         text: (row.querySelector(cellSelector)?.textContent ?? '').replace(/\s+/g, ' ').trim()
@@ -683,7 +683,7 @@ async function measureContrast(page, { only = null } = {}) {
     sample('other destination', document.querySelector('.site-nav__link:not([aria-current])'))
     sample('table cell', document.querySelector('.profit-table tbody td'))
     sample('column basis note', document.querySelector('.column-note'))
-    sample('recipe identifier', document.querySelector('.recipe-ids'))
+    sample('recipe name', document.querySelector('.recipe-name'))
     sample('settings summary', document.querySelector('.settings-disclosure > summary'))
     sample('blocked row state', document.querySelector('.status--caution'))
     sample('unavailable row state', document.querySelector('.status--unknown'))
