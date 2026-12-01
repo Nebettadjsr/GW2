@@ -1,6 +1,7 @@
 package craft;
 
 import java.util.Map;
+import java.util.Set;
 
 public class CraftResult {
     public final int                   outputItemId;
@@ -178,5 +179,55 @@ public class CraftResult {
         this.totalProfitCopper = totalProfitCopper;
         this.totalSellValueCopper = totalSellValueCopper;
         this.tree = tree;
+    }
+
+    /** Order-book outcome of this row (DOMAIN_SPEC.md 20.1); null = the row was never considered (not needed). */
+    public OrderBookResult orderBook;
+
+    /** A copy of this result carrying {@code result} as its order-book outcome; every other value is unchanged. */
+    public CraftResult withOrderBook(OrderBookResult result) {
+        CraftResult copy = copyWith(craftableCount, buyCostCopper, totalSellValueCopper, totalProfitCopper);
+        copy.orderBook = result;
+        return copy;
+    }
+
+    /**
+     * The row for the depth-planned count (AC-OB-9): {@code base} is this row's ordinary result for exactly the
+     * planned count (or the unit result when that is 0), and the count and the three totals are the depth values.
+     * Unit quotes and per-craft values stay as {@code base} holds them.
+     */
+    public static CraftResult atDepth(CraftResult base, DepthPlan plan, Set<Integer> itemIds) {
+        CraftResult out = base.copyWith(plan.plannedCount(), Math.toIntExact(plan.totalBuyCost()),
+                Math.toIntExact(plan.totalSellValue()), Math.toIntExact(plan.totalProfit()));
+        out.orderBook = OrderBookResult.applied(plan, itemIds);
+        return out;
+    }
+
+    private CraftResult copyWith(int count, int buyCost, int totalSellValue, int totalProfit) {
+        boolean zero = count == 0 && craftableCount != 0;
+        CraftResult c = new CraftResult(outputItemId, discipline, count, zero ? Map.of() : missingToBuy,
+                missingToBuyOne, buyCost, matsSellValueCopper, revenueCopper, profitCopper, totalProfit,
+                totalSellValue, tree, blockedReason, zero ? 0 : totalMatsSellValueCopper,
+                zero ? Map.of() : materialPurchaseCosts, materialPurchaseCostsOne);
+        c.unvaluedOwnedInput = unvaluedOwnedInput;
+        c.currencyPerCraft = currencyPerCraft;
+        c.currencyTotal = zero ? Map.of() : currencyTotal;
+        c.walletState = walletState;
+        c.unpricedCurrency = unpricedCurrency;
+        c.unpricedCurrencyIds = unpricedCurrencyIds;
+        c.estimatedNotesPerCraft = estimatedNotesPerCraft;
+        c.estimatedNotesTotal = zero ? 0 : estimatedNotesTotal;
+        c.estimatedNotesCostPerCraftCopper = estimatedNotesCostPerCraftCopper;
+        c.estimatedNotesCostTotalCopper = zero ? 0 : estimatedNotesCostTotalCopper;
+        c.noteEstimate = noteEstimate;
+        c.economicsFromHypotheticalCraft = economicsFromHypotheticalCraft;
+        c.profitUnknown = profitUnknown;
+        c.expectedYield = expectedYield;
+        c.estimated = estimated;
+        c.expectedSellableUnitsTotal = expectedSellableUnitsTotal;
+        c.guaranteedSellableUnitsTotal = guaranteedSellableUnitsTotal;
+        c.reusedSeedUnits = reusedSeedUnits;
+        c.orderBook = orderBook;
+        return c;
     }
 }

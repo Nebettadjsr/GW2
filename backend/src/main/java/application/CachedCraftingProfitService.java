@@ -215,6 +215,8 @@ public class CachedCraftingProfitService {
             captured = capture(session, scope, wallet, settings);
             if (captured.usable()) {
                 data = profitServices.apply(session).reload(choice, settings);
+                captured = withOrderBooks(session, captured, data.resultsByRecipeId().values().stream()
+                        .map(r -> r.orderBook));
             }
         }
 
@@ -264,6 +266,9 @@ public class CachedCraftingProfitService {
             captured = capture(session, scope, wallet, settings);
             if (captured.usable()) {
                 detail = profitServices.apply(session).resolveDetail(recipeId, choice, settings);
+                if (detail.row() != null) {
+                    captured = withOrderBooks(session, captured, java.util.stream.Stream.of(detail.row().orderBook));
+                }
             }
         }
 
@@ -314,6 +319,21 @@ public class CachedCraftingProfitService {
             if (captured.usable()) data = service.planForgeProject(recipeId, target, settings);
         }
         return new ForgeProjectOutcome(data, false, describe(requestId, captured, data != null, scope, keyed));
+    }
+
+    /**
+     * Joins the coverage of the order books the calculation needed to the captured identity (AC-OB-10), read from
+     * the same snapshot. Nothing needed (or no database connection) leaves the identity unchanged.
+     */
+    private CalculationInputVersions withOrderBooks(ProfitInputSession session, CalculationInputVersions captured,
+                                                    java.util.stream.Stream<craft.OrderBookResult> results)
+            throws DataStoreException {
+        Set<Integer> ids = new java.util.TreeSet<>();
+        results.filter(java.util.Objects::nonNull).forEach(r -> ids.addAll(r.itemIds()));
+        if (ids.isEmpty() || session.connection() == null) return captured;
+        return DataStoreException.translate(() -> captured.withOrderBooks(
+                new CalculationInputVersions.DatabaseOrderBookCoverageReader().read(session.connection(), ids),
+                repo.tp.OrderBookRepository.staleOrMissing(session.connection(), ids)));
     }
 
     /** Validated session authority; a presented key must additionally have proved its own wallet scope. */
@@ -430,6 +450,15 @@ public class CachedCraftingProfitService {
             priceRefresh.lastFailure().ifPresent(failures::add);
             unknownTask(CalculationFreshness.RefreshKind.TRADING_POST, admission.taskId())
                     .ifPresent(failures::add);
+        }
+        if (!captured.orderBooksCovered()) {
+            // Every request re-admits the still-missing books, whether or not a refresh task is running: a demand
+            // rejected while the previous task completes is retried on the next poll. Never awaited.
+            TradingPostRefreshCoordinator.Admission admission = priceRefresh.requireOrderBooks(captured.orderBookPendingIds());
+            outstanding.add(new CalculationFreshness.OutstandingRefresh(
+                    CalculationFreshness.RefreshKind.TRADING_POST, Set.of(), admission.taskId(),
+                    stateOf(admission.taskId()), admission.reuse()));
+            priceRefresh.lastOrderBookFailure().ifPresent(failures::add);
         }
         return new CalculationFreshness(
                 requestId,

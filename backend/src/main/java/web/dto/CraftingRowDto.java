@@ -80,5 +80,6 @@ public record CraftingRowDto(int recipeId,
                              String iconUrl,
                              boolean unvaluedOwnedInput,
                              CurrencyCostsDto currencyCosts,
-                             ExpectedYieldDto expectedYield) {
+                             ExpectedYieldDto expectedYield,
+                             OrderBookDto orderBook) {
 }

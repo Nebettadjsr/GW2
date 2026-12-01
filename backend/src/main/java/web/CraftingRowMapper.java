@@ -7,6 +7,7 @@ import craft.Recipe;
 import craft.MaterialPurchaseCost;
 import repo.ItemRepository;
 import web.dto.CraftingRowDto;
+import web.dto.OrderBookDto;
 import web.dto.ExpectedYieldDto;
 import web.dto.CurrencyCostsDto;
 import web.dto.MissingItemDto;
@@ -74,7 +75,7 @@ final class CraftingRowMapper {
                     false, null, null, null, null, null, null, null, null, null,
                     toQuote(tp.get(recipe.outputItemId)), List.of(), List.of(),
                     ingredientNames(recipe, items),
-                    iconUrl(recipe.outputItemId, items), false, null, forgeHint(recipe, null));
+                    iconUrl(recipe.outputItemId, items), false, null, forgeHint(recipe, null), OrderBookDto.NOT_NEEDED);
         }
 
         // WORK_LIMIT with no accepted craft: the plan's costs were never established, so they are unknown (null),
@@ -105,7 +106,17 @@ final class CraftingRowMapper {
                 iconUrl(recipe.outputItemId, items),
                 result.unvaluedOwnedInput,
                 toCurrencyCosts(result, items, detail),
-                forgeHint(recipe, result));
+                forgeHint(recipe, result),
+                toOrderBook(result));
+    }
+
+    private static OrderBookDto toOrderBook(CraftResult result) {
+        craft.OrderBookResult ob = result.orderBook;
+        if (ob == null || ob.state() == craft.OrderBookResult.State.NOT_NEEDED) return OrderBookDto.NOT_NEEDED;
+        craft.DepthPlan p = ob.plan();
+        if (p == null) return new OrderBookDto(ob.state().name(), null, null, null, null, null, null, null, null);
+        return new OrderBookDto(ob.state().name(), p.plannedCount(), p.possibleCount(), p.totalBuyCost(),
+                p.totalSellValue(), p.totalProfit(), p.stopReason().name(), p.lossPoint(), p.limitingItemId());
     }
 
     private static ExpectedYieldDto forgeHint(Recipe recipe, CraftResult result) {

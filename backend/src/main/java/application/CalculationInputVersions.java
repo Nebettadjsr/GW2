@@ -166,6 +166,31 @@ public final class CalculationInputVersions {
      * Includes the optional wallet source in this capture's identity and freshness (only when the request is
      * authorized to read it). It never makes a calculation unusable: item-only access keeps working without it.
      */
+    /**
+     * Joins the coverage of the order books the calculation needed (DOMAIN_SPEC.md 20.1, AC-OB-10) to the identity
+     * and the freshness verdict: a book arriving or changing is a different generation, and a missing or
+     * older-than-ten-minutes book keeps the result provisional. {@code pendingItemIds} are the items to refresh.
+     */
+    public CalculationInputVersions withOrderBooks(CalculationFreshness.PriceCoverage coverage,
+                                                   java.util.Set<Integer> pendingItemIds) {
+        this.orderBookCoverage = coverage;
+        this.orderBookPendingIds = java.util.Set.copyOf(pendingItemIds);
+        return this;
+    }
+
+    private CalculationFreshness.PriceCoverage orderBookCoverage;
+    private java.util.Set<Integer> orderBookPendingIds = java.util.Set.of();
+
+    /** True when no order book was needed or every needed one is fresh. */
+    public boolean orderBooksCovered() {
+        return orderBookCoverage == null || orderBookCoverage.covered();
+    }
+
+    /** The needed order books that are missing or older than ten minutes. */
+    public java.util.Set<Integer> orderBookPendingIds() {
+        return orderBookPendingIds;
+    }
+
     public CalculationInputVersions withWalletTracked(boolean tracked) {
         this.walletTracked = tracked;
         return this;
@@ -259,7 +284,8 @@ public final class CalculationInputVersions {
 
     /** Every required account source is fresh and every required quote is inside the TP policy. */
     public boolean confirmedCurrent() {
-        return sourcesNeedingRefresh().isEmpty() && coverage.covered() && !projectMetadataIncomplete;
+        return sourcesNeedingRefresh().isEmpty() && coverage.covered() && !projectMetadataIncomplete
+                && orderBooksCovered();
     }
 
     /**
@@ -303,6 +329,13 @@ public final class CalculationInputVersions {
                 .append("tp.newest=").append(coverage.newestFetchedAt()).append(';')
                 .append("tp.quotes=").append(coverage.quoteVersion());
         if (forgeCatalogFingerprint != null) material.append(";forge.catalog=").append(forgeCatalogFingerprint);
+        if (orderBookCoverage != null && orderBookCoverage.requiredItems() > 0) {
+            material.append(";ob.required=").append(orderBookCoverage.requiredItems())
+                    .append(";ob.fresh=").append(orderBookCoverage.freshItems())
+                    .append(";ob.stale=").append(orderBookCoverage.staleItems())
+                    .append(";ob.missing=").append(orderBookCoverage.missingItems())
+                    .append(";ob.books=").append(orderBookCoverage.quoteVersion());
+        }
         return digest(material.toString());
     }
 

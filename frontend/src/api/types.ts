@@ -81,6 +81,21 @@ export interface CraftingRow {
   currencyCosts?: CurrencyCosts | null
   /** Mystic Forge source / estimated-economics metadata; absent for ordinary rows. Backend values only. */
   expectedYield?: ExpectedYield | null
+  /** Order-book depth outcome (DOMAIN_SPEC.md 20.1); display is a later story. Backend values only. */
+  orderBook?: OrderBookInfo | null
+}
+
+export interface OrderBookInfo {
+  state: 'APPLIED' | 'LOADING' | 'UNAVAILABLE' | 'NOT_NEEDED'
+  /** The following are present only when `APPLIED`; the row's craft count is then `plannedCount`. */
+  plannedCount?: number | null
+  possibleCount?: number | null
+  totalBuyCostCopper?: number | null
+  totalSellValueCopper?: number | null
+  totalProfitCopper?: number | null
+  stopReason?: 'PLAN' | 'MARKET' | 'BUDGET' | 'LOSS' | 'NO_GAIN' | null
+  lossPoint?: number | null
+  limitingItemId?: number | null
 }
 
 /**

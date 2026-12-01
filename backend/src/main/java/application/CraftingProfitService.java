@@ -62,6 +62,21 @@ public class CraftingProfitService {
      */
     private final ProfitInputSession session;
 
+    /** Reads the stored order books of a set of items on the snapshot connection. */
+    @FunctionalInterface
+    public interface OrderBookSource {
+        Map<Integer, domain.tp.OrderBook.Stored> load(Connection con, Set<Integer> itemIds) throws SQLException;
+    }
+
+    /** Null = no order-book depth (every row keeps its unit-quote result and reports NOT_NEEDED). */
+    private OrderBookSource orderBooks;
+
+    /** Prices eligible rows at order-book depth (DOMAIN_SPEC.md 20.1) with books read from this snapshot. */
+    public CraftingProfitService withOrderBooks(OrderBookSource source) {
+        this.orderBooks = source;
+        return this;
+    }
+
     // Scoped to the most recent reload(); backs the lazy per-recipe tree lookup below so a stale
     // cache from an earlier reload() is never consulted (STORY-APP-001 acceptance criterion 3).
     private List<Recipe> lastAllRecipes = List.of();
@@ -117,6 +132,8 @@ public class CraftingProfitService {
                 candidates.allRecipes(), inputs.sellableInventory(), inputs.accountBoundInventory(),
                 inputs.characterBoundInventory(), inputs.roster(), inputs.tp(), settings,
                 candidates.allowedRecipeIds());
+        resultsByRecipeId = applyDepth(candidates, inputs, settings, resultsByRecipeId,
+                candidates.visibleRecipes().stream().map(r -> r.recipeId).collect(Collectors.toSet()));
 
         this.lastAllRecipes = candidates.allRecipes();
         this.lastSettings = settings;
@@ -157,6 +174,9 @@ public class CraftingProfitService {
                 selected, candidates.allRecipes(), inputs.sellableInventory(),
                 inputs.accountBoundInventory(), inputs.characterBoundInventory(), inputs.roster(),
                 inputs.tp(), settings, candidates.allowedRecipeIds());
+        Map<Integer, CraftResult> priced = applyDepth(candidates, inputs, settings,
+                Map.of(recipeId, row), Set.of(recipeId));
+        row = priced.get(recipeId);
 
         SingleCraftExplanation explanation = new SingleCraftExplainer(ItemRepository.vendorValues(inputs.items())).withWallet(inputs.wallet()).explainCoordinatedResult(
                 selected, candidates.allRecipes(), inputs.sellableInventory(),
@@ -165,6 +185,100 @@ public class CraftingProfitService {
 
         return CraftingResolutionDetail.of(
                 recipeId, selected, row, explanation, inputs.items(), inputs.tp());
+    }
+
+    /**
+     * AC-OB-1 to AC-OB-10: re-simulates the eligible rows among {@code rowIds} with captured accepted crafts and
+     * prices them at the depth of the order books read from this snapshot. Rows outside AC-OB-1 keep their result
+     * (NOT_NEEDED); a row whose book is missing keeps the unit quotes (LOADING), as does one that cannot be priced
+     * (UNAVAILABLE). The explanation of a row later uses the reported (planned) count.
+     */
+    private Map<Integer, CraftResult> applyDepth(Candidates candidates, CalculationInputs inputs,
+                                                 CraftingSettings settings, Map<Integer, CraftResult> results,
+                                                 Set<Integer> rowIds) throws SQLException {
+        Connection con = session.connection();
+        if (orderBooks == null || con == null || (settings.listingBuy && settings.listingSell)) return results;
+        Set<Integer> eligible = new HashSet<>();
+        for (Integer id : rowIds) {
+            CraftResult r = results.get(id);
+            if (r != null && r.craftableCount > 0 && !r.profitUnknown && (r.totalProfitCopper > 0 || r.profitCopper > 0)) {
+                eligible.add(id);
+            }
+        }
+        if (eligible.isEmpty()) return results;
+
+        CraftingPlanner depthPlanner = planner.withVendorValues(ItemRepository.vendorValues(inputs.items()))
+                .withWallet(inputs.wallet());
+        Map<Integer, CraftingPlanner.AcceptedCrafts> captured = depthPlanner.captureAcceptedCoordinated(
+                candidates.allRecipes(), inputs.sellableInventory(), inputs.accountBoundInventory(),
+                inputs.characterBoundInventory(), inputs.roster(), inputs.tp(), settings,
+                candidates.allowedRecipeIds(), eligible);
+        Map<Integer, Recipe> recipes = new HashMap<>();
+        for (Recipe r : candidates.allRecipes()) if (eligible.contains(r.recipeId)) recipes.put(r.recipeId, r);
+
+        Map<Integer, Set<Integer>> needed = new HashMap<>();
+        Set<Integer> allNeeded = new HashSet<>();
+        for (Integer id : eligible) {
+            CraftingPlanner.AcceptedCrafts crafts = captured.get(id);
+            Recipe recipe = recipes.get(id);
+            if (crafts == null || recipe == null) continue;
+            Set<Integer> ids = craft.OrderBookDepthPlanner.neededItemIds(recipe, crafts.crafts(), settings);
+            needed.put(id, ids);
+            allNeeded.addAll(ids);
+        }
+        Map<Integer, domain.tp.OrderBook.Stored> stored = orderBooks.load(con, allNeeded);
+
+        Map<Integer, CraftResult> out = new HashMap<>(results);
+        for (Integer id : eligible) {
+            CraftResult unit = results.get(id);
+            Set<Integer> ids = needed.get(id);
+            CraftingPlanner.AcceptedCrafts crafts = captured.get(id);
+            if (ids == null || crafts.crafts().size() != unit.craftableCount) {
+                out.put(id, unit.withOrderBook(craft.OrderBookResult.unavailable(Set.of())));
+                continue;
+            }
+            Map<Integer, craft.OrderBook> books = new HashMap<>();
+            boolean loading = false;
+            boolean unavailable = false;
+            for (Integer item : ids) {
+                domain.tp.OrderBook.Stored s = stored.get(item);
+                if (s == null) { loading = true; continue; }
+                if (s.book().noListings()) unavailable = true;
+                books.put(item, toDomainBook(s.book()));
+            }
+            if (loading) {
+                out.put(id, unit.withOrderBook(craft.OrderBookResult.loading(ids)));
+                continue;
+            }
+            if (unavailable) {
+                out.put(id, unit.withOrderBook(craft.OrderBookResult.unavailable(ids)));
+                continue;
+            }
+            try {
+                craft.DepthPlan plan = craft.OrderBookDepthPlanner.plan(recipes.get(id), crafts.crafts(),
+                        crafts.reusedSeedAfterCraft(), books, inputs.tp(), settings, unit);
+                CraftResult base = plan.plannedCount() == 0 ? unit : depthPlanner.evaluateLimitedCoordinated(
+                        recipes.get(id), candidates.allRecipes(), inputs.sellableInventory(),
+                        inputs.accountBoundInventory(), inputs.characterBoundInventory(), inputs.roster(),
+                        inputs.tp(), settings, candidates.allowedRecipeIds(), plan.plannedCount());
+                out.put(id, CraftResult.atDepth(base, plan, ids));
+            } catch (ArithmeticException outOfRange) {
+                out.put(id, unit.withOrderBook(craft.OrderBookResult.unavailable(ids)));
+            }
+        }
+        return out;
+    }
+
+    private static craft.OrderBook toDomainBook(domain.tp.OrderBook book) {
+        List<craft.OrderBook.Level> sell = new ArrayList<>();
+        for (int i = 0; i < book.sellPrices().size(); i++) {
+            sell.add(new craft.OrderBook.Level(book.sellPrices().get(i), book.sellCumulative().get(i)));
+        }
+        List<craft.OrderBook.Level> buy = new ArrayList<>();
+        for (int i = 0; i < book.buyPrices().size(); i++) {
+            buy.add(new craft.OrderBook.Level(book.buyPrices().get(i), book.buyCumulative().get(i)));
+        }
+        return new craft.OrderBook(sell, buy);
     }
 
     /**
@@ -549,6 +663,7 @@ public class CraftingProfitService {
         enriched.expectedSellableUnitsTotal = cr.expectedSellableUnitsTotal;
         enriched.guaranteedSellableUnitsTotal = cr.guaranteedSellableUnitsTotal;
         enriched.reusedSeedUnits = cr.reusedSeedUnits;
+        enriched.orderBook = cr.orderBook;
 
         Map<Integer, CraftResult> copy = new HashMap<>(lastResultsByRecipeId);
         copy.put(recipeId, enriched);
