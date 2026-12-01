@@ -612,7 +612,10 @@ describe('Crafting Profit provisional refresh workflow', () => {
       // The panel reads the answer's own row, says why, and the table keeps its own result.
       expect(text(wrapper, 'detail-total-profit')).toBe(RECALCULATED_DETAIL_PROFIT)
       expect(text(wrapper, 'detail-total-profit')).not.toBe(CACHED_PROFIT)
-      expect(text(wrapper, 'detail-recalculated')).toContain('newer calculation')
+      // Reason: the explanatory paragraph was removed (UI_SPEC "Newer detail, older list"); the
+      // list is already recovering here, so the detail starts no second refresh.
+      expect(exists(wrapper, 'detail-recalculated')).toBe(false)
+      expect(api.profitRequests).toHaveLength(1)
       expect(tableProfits(wrapper)).toEqual([CACHED_PROFIT])
       expect(exists(wrapper, 'resolution-tree')).toBe(true)
     })
@@ -1214,6 +1217,69 @@ describe('Crafting Profit provisional refresh workflow', () => {
       expect(exists(wrapper, 'stale-data-indicator')).toBe(false)
       expect(exists(wrapper, 'refresh-failed')).toBe(false)
       expect(tableProfits(wrapper)).toEqual([CACHED_PROFIT])
+    })
+  })
+  describe('a detail recalculated for newer inputs refreshes the list (STORY-WEB-406)', () => {
+    function recalculatedApi(): FakeCraftingApi {
+      const api = new FakeCraftingApi()
+      api.resolutionHandler = (request) =>
+        Promise.resolve(
+          resolutionResponse(request, {
+            consistency: 'RECALCULATED_FOR_CHANGED_INPUTS',
+            row: recalculatedDetailRow
+          })
+        )
+      return api
+    }
+
+    it('startsOneListRefreshKeepsTheSelectionAndShowsNoParagraph', async () => {
+      const api = recalculatedApi()
+      const gate = deferred<CraftingProfitResponse>()
+      api.profitHandler = (_request, callIndex) =>
+        callIndex === 0
+          ? Promise.resolve(profitResponse([cachedRow], 'ALL', DEFAULT_SETTINGS, finalFreshness()))
+          : gate.promise
+      const { wrapper } = await openScreen(api, recordingSyncApi(statesByTask({})))
+      await selectRecipe(wrapper, cachedRow.outputName as string)
+
+      // One refresh request, the same one the Refresh button sends, still running.
+      expect(api.profitRequests).toHaveLength(2)
+      expect(exists(wrapper, 'detail-recalculated')).toBe(false)
+
+      // The new list arrives; the selected row stays selected and shown.
+      gate.resolve(profitResponse([refreshedRow], 'ALL', DEFAULT_SETTINGS, finalFreshness()))
+      await flushPromises()
+      expect(tableProfits(wrapper)).toEqual([REFRESHED_PROFIT])
+      expect(wrapper.findAll('[data-test="profit-row"]')).toHaveLength(1)
+      expect(exists(wrapper, 'detail-total-profit')).toBe(true)
+      expect(exists(wrapper, 'detail-recalculated')).toBe(false)
+    })
+
+    it('showsTheRefreshingLabelWhileTheStartedRefreshRecovers', async () => {
+      const api = recalculatedApi()
+      scriptedProfit(api, [
+        profitResponse([cachedRow], 'ALL', DEFAULT_SETTINGS, finalFreshness()),
+        profitResponse([cachedRow], 'ALL', DEFAULT_SETTINGS, provisionalFreshness())
+      ])
+      const { wrapper } = await openScreen(api, recordingSyncApi(statesByTask({})))
+      await selectRecipe(wrapper, cachedRow.outputName as string)
+
+      expect(api.profitRequests).toHaveLength(2)
+      expect(exists(wrapper, 'stale-data-indicator')).toBe(true)
+    })
+
+    it('keepsTheSavedViewAndShowsTheFailureWhenTheRefreshFails', async () => {
+      const api = recalculatedApi()
+      api.profitHandler = (_request, callIndex) =>
+        callIndex === 0
+          ? Promise.resolve(profitResponse([cachedRow], 'ALL', DEFAULT_SETTINGS, finalFreshness()))
+          : Promise.reject(new Error('refresh failed'))
+      const { wrapper } = await openScreen(api, recordingSyncApi(statesByTask({})))
+      await selectRecipe(wrapper, cachedRow.outputName as string)
+
+      // Same outcome as a failed Refresh button press: one attempt, and the failure is shown.
+      expect(api.profitRequests).toHaveLength(2)
+      expect(text(wrapper, 'request-error')).toContain('could not be loaded')
     })
   })
 })

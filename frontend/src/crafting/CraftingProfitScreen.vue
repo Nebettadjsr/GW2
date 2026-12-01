@@ -178,6 +178,28 @@ const isDetailRecalculated = computed(
     resolution.detail.value?.consistency === CONSISTENCY_RECALCULATED_FOR_CHANGED_INPUTS
 )
 
+/**
+ * A detail recalculated for newer inputs than the list means the list is older than the data
+ * (`docs/UI_SPEC.md` section 4, "Newer detail, older list"). The page then starts the same list
+ * refresh as the Refresh button, once per list generation and never while a load or recovery runs.
+ * Selection, search, filters and sort live outside the profit state and are not touched.
+ */
+let refreshStartedForList: string | null | undefined
+watch(
+  [
+    isDetailRecalculated,
+    () => profit.freshness.value?.calculationId ?? null,
+    profit.isLoading,
+    profit.isRecovering
+  ],
+  ([recalculated, listId, loading, recovering]) => {
+    if (!recalculated || loading || recovering) return
+    if (refreshStartedForList === listId) return
+    refreshStartedForList = listId
+    void profit.reload()
+  }
+)
+
 const isEmptyResult = computed(() => profit.hasResult.value && profit.rows.value.length === 0)
 const isActiveRefresh = computed(
   () => profit.isProvisional.value && profit.isRecovering.value && profit.recoveryFailure.value === null
@@ -515,7 +537,6 @@ function onMaximumDisplayedChange(event: Event): void {
         class="results-split__aside"
         tabindex="0"
         :row="detailRow"
-        :recalculated-for-changed-inputs="isDetailRecalculated"
         :hidden-reason="table.selectionHiddenReason.value"
         :settings="profit.settings.value"
         :placeholder="detailPlaceholder"
