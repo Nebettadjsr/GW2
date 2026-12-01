@@ -307,6 +307,30 @@ public final class CalculationInputVersions {
      * store one.
      */
     public String calculationId() {
+        String base = inputsId();
+        if (orderBookCoverage == null || orderBookCoverage.requiredItems() <= 0) return base;
+        return base + ORDER_BOOK_SEPARATOR + digest("ob.required=" + orderBookCoverage.requiredItems()
+                + ";ob.fresh=" + orderBookCoverage.freshItems()
+                + ";ob.stale=" + orderBookCoverage.staleItems()
+                + ";ob.missing=" + orderBookCoverage.missingItems()
+                + ";ob.books=" + orderBookCoverage.quoteVersion());
+    }
+
+    /** Separates the account/quote part of a calculation id from its order-book part. */
+    public static final char ORDER_BOOK_SEPARATOR = '.';
+
+    /**
+     * The part of a calculation id that does not depend on which rows needed order books. A table and the detail of
+     * one of its rows need different sets of books, so only this part is comparable between them.
+     */
+    public static String inputsPart(String calculationId) {
+        if (calculationId == null) return null;
+        int at = calculationId.indexOf(ORDER_BOOK_SEPARATOR);
+        return at < 0 ? calculationId : calculationId.substring(0, at);
+    }
+
+    /** The identity of the account sources and quotes alone, without order-book coverage. */
+    public String inputsId() {
         StringBuilder material = new StringBuilder();
         // The account is part of the identity, not metadata beside it: two accounts whose sources
         // happen to have completed at the same instants are different input generations, and a
@@ -329,13 +353,6 @@ public final class CalculationInputVersions {
                 .append("tp.newest=").append(coverage.newestFetchedAt()).append(';')
                 .append("tp.quotes=").append(coverage.quoteVersion());
         if (forgeCatalogFingerprint != null) material.append(";forge.catalog=").append(forgeCatalogFingerprint);
-        if (orderBookCoverage != null && orderBookCoverage.requiredItems() > 0) {
-            material.append(";ob.required=").append(orderBookCoverage.requiredItems())
-                    .append(";ob.fresh=").append(orderBookCoverage.freshItems())
-                    .append(";ob.stale=").append(orderBookCoverage.staleItems())
-                    .append(";ob.missing=").append(orderBookCoverage.missingItems())
-                    .append(";ob.books=").append(orderBookCoverage.quoteVersion());
-        }
         return digest(material.toString());
     }
 

@@ -214,7 +214,7 @@ public class CachedCraftingProfitService {
         try (ProfitInputSession session = sessions.open(scope).authorizeWallet(wallet)) {
             captured = capture(session, scope, wallet, settings);
             if (captured.usable()) {
-                data = profitServices.apply(session).reload(choice, settings);
+                data = profitServices.apply(session).withOrderBookRetrievalFailed(priceRefresh.lastOrderBookFailure().isPresent()).reload(choice, settings);
                 captured = withOrderBooks(session, captured, data.resultsByRecipeId().values().stream()
                         .map(r -> r.orderBook));
             }
@@ -265,7 +265,7 @@ public class CachedCraftingProfitService {
         try (ProfitInputSession session = sessions.open(scope).authorizeWallet(wallet)) {
             captured = capture(session, scope, wallet, settings);
             if (captured.usable()) {
-                detail = profitServices.apply(session).resolveDetail(recipeId, choice, settings);
+                detail = profitServices.apply(session).withOrderBookRetrievalFailed(priceRefresh.lastOrderBookFailure().isPresent()).resolveDetail(recipeId, choice, settings);
                 if (detail.row() != null) {
                     captured = withOrderBooks(session, captured, java.util.stream.Stream.of(detail.row().orderBook));
                 }
@@ -273,7 +273,7 @@ public class CachedCraftingProfitService {
         }
 
         String consistency = basedOnCalculationId == null
-                || basedOnCalculationId.equals(captured.calculationId())
+                || CalculationInputVersions.inputsPart(basedOnCalculationId).equals(captured.inputsId())
                 ? CONSISTENCY_FRESH_CALCULATION
                 : CONSISTENCY_RECALCULATED_FOR_CHANGED_INPUTS;
 
@@ -330,11 +330,18 @@ public class CachedCraftingProfitService {
             throws DataStoreException {
         Set<Integer> ids = new java.util.TreeSet<>();
         results.filter(java.util.Objects::nonNull).forEach(r -> ids.addAll(r.itemIds()));
-        if (ids.isEmpty() || session.connection() == null) return captured;
+        if (ids.isEmpty()) return captured;
+        if (orderBookCoverageReader != null) {
+            return captured.withOrderBooks(orderBookCoverageReader.apply(ids), ids);
+        }
+        if (session.connection() == null) return captured;
         return DataStoreException.translate(() -> captured.withOrderBooks(
                 new CalculationInputVersions.DatabaseOrderBookCoverageReader().read(session.connection(), ids),
                 repo.tp.OrderBookRepository.staleOrMissing(session.connection(), ids)));
     }
+
+    /** Replaces the database read of order-book coverage (package-private, for tests without a connection). */
+    Function<Set<Integer>, CalculationFreshness.PriceCoverage> orderBookCoverageReader;
 
     /** Validated session authority; a presented key must additionally have proved its own wallet scope. */
     private static boolean walletAuthorized(application.access.AccountContext context, KeyedAdmission keyed) {

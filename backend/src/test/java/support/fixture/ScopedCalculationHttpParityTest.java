@@ -185,13 +185,13 @@ class ScopedCalculationHttpParityTest {
 
     private CraftingProfitService.ProfitData profit(Principal p, CraftingSettings s) throws Exception {
         try (ProfitInputSession session = ProfitInputSession.open(p.scope())) {
-            return new CraftingProfitService(graphCache, session).reload(DiscChoice.all(), s);
+            return new CraftingProfitService(graphCache, session).withOrderBooks(repo.tp.OrderBookRepository::load).reload(DiscChoice.all(), s);
         }
     }
 
     private CraftingResolutionDetail profitDetail(Principal p, int recipeId, CraftingSettings s) throws Exception {
         try (ProfitInputSession session = ProfitInputSession.open(p.scope())) {
-            return new CraftingProfitService(graphCache, session).resolveDetail(recipeId, DiscChoice.all(), s);
+            return new CraftingProfitService(graphCache, session).withOrderBooks(repo.tp.OrderBookRepository::load).resolveDetail(recipeId, DiscChoice.all(), s);
         }
     }
 

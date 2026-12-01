@@ -398,6 +398,34 @@ class CachedCraftingProfitServiceTest {
                 "each request calculates over its own captured session");
     }
 
+    // ---------- order books (STORY-APP-016 criterion 3) ----------
+
+    @Test
+    void everyRequestWithLoadingRowsReAdmitsTheMissingBooksAndReportsAnOutstandingRefresh() throws Exception {
+        allSourcesAt(FRESH_AT);
+        CraftResult loading = RESULT.withOrderBook(craft.OrderBookResult.loading(Set.of(206)));
+        profitServices.canned = new CraftingProfitService.ProfitData(
+                List.of(RECIPE), List.of(RECIPE), Map.of(RECIPE.recipeId, loading), Map.of(), Map.of());
+        CachedCraftingProfitService service = service();
+        service.orderBookCoverageReader =
+                ids -> new CalculationFreshness.PriceCoverage(1, 0, 0, 1, null, null, false, "none");
+
+        var first = service.profit(SCOPE, DiscChoice.all(), settings());
+        var second = service.profit(SCOPE, DiscChoice.all(), settings());
+
+        for (var outcome : List.of(first, second)) {
+            assertTrue(outcome.freshness().provisional(), "missing books keep the page polling");
+            assertEquals(1, outcome.freshness().outstandingWork().size());
+            assertEquals(CalculationFreshness.RefreshKind.TRADING_POST,
+                    outcome.freshness().outstandingWork().get(0).kind());
+        }
+        assertEquals(1, tasks.operations().stream().filter(o -> o.equals(TradingPostRefreshCoordinator.ORDER_BOOK_OPERATION)).count(),
+                "the second demand coalesces into the running task");
+        assertTrue(priceRefresh.refreshingOrderBooks());
+        assertEquals(first.freshness().outstandingWork().get(0).taskId(),
+                second.freshness().outstandingWork().get(0).taskId());
+    }
+
     // ---------- fixtures ----------
 
     private CachedCraftingProfitService service() {

@@ -71,6 +71,15 @@ public class CraftingProfitService {
     /** Null = no order-book depth (every row keeps its unit-quote result and reports NOT_NEEDED). */
     private OrderBookSource orderBooks;
 
+    /** True when the last background retrieval of order books failed: a still-missing book is then UNAVAILABLE. */
+    private boolean orderBookRetrievalFailed;
+
+    /** Reports that the order-book retrieval failed, so rows whose book is still missing are UNAVAILABLE, not LOADING. */
+    public CraftingProfitService withOrderBookRetrievalFailed(boolean failed) {
+        this.orderBookRetrievalFailed = failed;
+        return this;
+    }
+
     /** Prices eligible rows at order-book depth (DOMAIN_SPEC.md 20.1) with books read from this snapshot. */
     public CraftingProfitService withOrderBooks(OrderBookSource source) {
         this.orderBooks = source;
@@ -178,7 +187,13 @@ public class CraftingProfitService {
                 Map.of(recipeId, row), Set.of(recipeId));
         row = priced.get(recipeId);
 
-        SingleCraftExplanation explanation = new SingleCraftExplainer(ItemRepository.vendorValues(inputs.items())).withWallet(inputs.wallet()).explainCoordinatedResult(
+        // A depth plan of zero crafts (first craft beyond the market or budget) explains zero crafts: no tree, no
+        // output; the stop reason is in the row's order-book block. Replaying a craft at unit quotes would contradict it.
+        boolean zeroDepthPlan = row.orderBook != null
+                && row.orderBook.state() == craft.OrderBookResult.State.APPLIED && row.craftableCount == 0;
+        SingleCraftExplanation explanation = zeroDepthPlan
+                ? new SingleCraftExplanation(recipeId, selected.outputItemId, 0, true, null)
+                : new SingleCraftExplainer(ItemRepository.vendorValues(inputs.items())).withWallet(inputs.wallet()).explainCoordinatedResult(
                 selected, candidates.allRecipes(), inputs.sellableInventory(),
                 inputs.accountBoundInventory(), inputs.characterBoundInventory(), inputs.roster(),
                 inputs.tp(), settings, candidates.allowedRecipeIds(), row.craftableCount);
@@ -245,6 +260,10 @@ public class CraftingProfitService {
                 if (s == null) { loading = true; continue; }
                 if (s.book().noListings()) unavailable = true;
                 books.put(item, toDomainBook(s.book()));
+            }
+            if (loading && orderBookRetrievalFailed) {
+                out.put(id, unit.withOrderBook(craft.OrderBookResult.unavailable(ids)));
+                continue;
             }
             if (loading) {
                 out.put(id, unit.withOrderBook(craft.OrderBookResult.loading(ids)));

@@ -182,6 +182,62 @@ class CraftingProfitServiceOrderBookTest {
     }
 
     @Test
+    void zeroCountDepthPlanExplainsZeroCraftsWithoutReplayingAUnitQuoteCraft() throws Exception {
+        Map<Integer, OrderBook.Stored> none = books();
+        none.put(202, ingredient(202, new long[0], new int[0])); // listed book with no units: market ends before craft 1
+        CraftingProfitService svc = service((con, ids) -> none);
+        CraftResult row = svc.reload(DiscChoice.all(), SETTINGS).resultsByRecipeId().get(2);
+        assertEquals(OrderBookResult.State.APPLIED, row.orderBook.state());
+        assertEquals(0, row.craftableCount);
+        assertEquals(DepthPlan.StopReason.MARKET, row.orderBook.plan().stopReason());
+
+        CraftingResolutionDetail detail = svc.resolveDetail(2, DiscChoice.all(), SETTINGS);
+        assertEquals(0, detail.row().craftableCount);
+        assertEquals(0, detail.explanation().outputQuantity());
+        assertNull(detail.explanation().root(), "no successful tree for zero crafts");
+        assertEquals(DepthPlan.StopReason.MARKET, detail.row().orderBook.plan().stopReason());
+    }
+
+    @Test
+    void failedRetrievalMakesAStillMissingBookUnavailableAtTheUnitQuotes() throws Exception {
+        CraftingProfitService.OrderBookSource source = (con, ids) -> books();
+        CraftResult unit = reload(null).get(6);
+        CraftResult row = service(source).withOrderBookRetrievalFailed(true)
+                .reload(DiscChoice.all(), SETTINGS).resultsByRecipeId().get(6);
+        assertEquals(OrderBookResult.State.UNAVAILABLE, row.orderBook.state());
+        assertEquals(unit.craftableCount, row.craftableCount);
+        assertEquals(unit.totalProfitCopper, row.totalProfitCopper);
+        // the next successful refresh stores the book and the row is priced again
+        Map<Integer, OrderBook.Stored> arrived = books();
+        arrived.put(106, output(106));
+        arrived.put(206, ingredient(206, new long[]{100}, new int[]{10}));
+        CraftResult after = service((con, ids) -> arrived).reload(DiscChoice.all(), SETTINGS).resultsByRecipeId().get(6);
+        assertEquals(OrderBookResult.State.APPLIED, after.orderBook.state());
+    }
+
+    @Test
+    void tableAndDetailIdentitiesCompareOnTheInputsNotOnWhichBooksTheRowsNeeded() {
+        var tableBooks = new CalculationFreshness.PriceCoverage(4, 4, 0, 0, null, null, true, "t");
+        var detailBooks = new CalculationFreshness.PriceCoverage(2, 2, 0, 0, null, null, true, "d");
+        CalculationInputVersions table = versions().withOrderBooks(tableBooks, Set.of());
+        CalculationInputVersions detail = versions().withOrderBooks(detailBooks, Set.of());
+
+        assertNotEquals(table.calculationId(), detail.calculationId());
+        assertEquals(detail.inputsId(), CalculationInputVersions.inputsPart(table.calculationId()));
+        assertEquals(versions().calculationId(), versions().inputsId(), "no books needed: id has no book part");
+        assertNotEquals(versions().inputsId(), CalculationInputVersions.inputsPart(
+                versionsAt("2026-12-01T12:05:00Z").calculationId()), "a changed account input still differs");
+    }
+
+    private static CalculationInputVersions versionsAt(String instant) {
+        Instant now = Instant.parse(instant);
+        Map<String, Instant> v = new HashMap<>();
+        for (String s : CalculationInputVersions.REQUIRED_ACCOUNT_SOURCES) v.put(s, now);
+        return new CalculationInputVersions("acc", v, Map.of(), CalculationFreshness.PriceCoverage.none(),
+                java.time.Duration.ofMinutes(15), now);
+    }
+
+    @Test
     void timingBeforeAndAfter() throws Exception {
         reload(null);
         reload((con, ids) -> books());
