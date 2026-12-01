@@ -305,7 +305,7 @@ try {
 
   await locator('discovery-search').fill(candidate.outputName)
   const detail = nextResponse(detailPath)
-  await page.getByRole('button', { name: candidate.outputName, exact: true }).click()
+  await page.locator(`[data-test="discovery-row"][data-recipe-id="${candidate.recipeId}"] [data-test="discovery-select-row"]`).click()
   await checkDetail(detail, table, candidate)
 
   // A reload keeps the scope and the settings, and asks for the detail again. `checkContract` is what
