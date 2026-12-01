@@ -170,6 +170,19 @@ class CraftingPlannerCurrencyRequirementTest {
     }
 
     @Test
+    void ownedFirstPlanSpendingUnpricedNotesDoesNotDisplaceFullyValuedPurchase() {
+        // MID is bought for 100c or crafted from one owned RAW plus 30 unpriced Notes; owned RAW is free of cash,
+        // so the owned-first plan has the higher gold margin but spends Notes: the fully valued plan must win.
+        Recipe viaNotes = new Recipe(2, 200, 1, 0, "Artificer", List.of(ingredient(300, 1)),
+                List.of(new CurrencyRequirement(NOTE, 30)));
+        Map<Integer, PriceQuote> tp = Map.of(100, quote(900, 1000), 200, quote(100, 100), 300, quote(50, 50));
+        CraftResult r = run(List.of(PARENT, viaNotes), Map.of(300, 10), tp, BUYING, Map.of(NOTE, 300));
+        assertTrue(r.craftableCount >= 1);
+        assertTrue(r.currencyTotal.isEmpty(), "no Research Notes spent: " + r.currencyTotal);
+        assertEquals(Map.of(200, 1), r.missingToBuyOne);
+    }
+
+    @Test
     void fullyPricedCraftRouteBeatsCheaperLookingCurrencyRouteWhenBuyingIsOff() {
         Recipe viaNotes = new Recipe(2, 200, 1, 0, "Artificer", List.of(ingredient(300, 1)),
                 List.of(new CurrencyRequirement(NOTE, 30)));

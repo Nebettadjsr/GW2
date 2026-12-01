@@ -68,7 +68,12 @@ public class RecipeSimulator {
             fullPlanStart.resetWork(state.workLimit());
             RecipeSimulationResult selected = new RecipeSimulator(resolver, 0, false)
                     .simulateOnState(recipe, ctx, fullPlanStart);
-            return runRoute(recipe, ctx, state, selected.getRoute());
+            RecipeSimulationResult replayed = runRoute(recipe, ctx, state, selected.getRoute());
+            // The selection's exploration was incomplete (DOMAIN_SPEC.md section 30): the replayed prefix keeps that.
+            if (selected.getBlockedReason() == BlockedReason.WORK_LIMIT) {
+                replayed.setBlockedReason(BlockedReason.WORK_LIMIT);
+            }
+            return replayed;
         }
         // The owned-first candidate starts from the same state; it runs on a copy so the live state is
         // used exactly once, by the per-craft cheapest-route plan.
@@ -103,6 +108,10 @@ public class RecipeSimulator {
         boolean ownedHas = ownedFirst.getCraftCount() > 0;
         boolean perCraftHas = perCraft.getCraftCount() > 0;
         if (ownedHas != perCraftHas) return ownedHas;
+        // DOMAIN_SPEC.md section 2.1.0: an unpriced-currency plan never wins against a fully valued one.
+        if (ownedFirst.spendsUnpricedCurrency() != perCraft.spendsUnpricedCurrency()) {
+            return !ownedFirst.spendsUnpricedCurrency();
+        }
         return planProfit(recipe, ctx, ownedFirst) > planProfit(recipe, ctx, perCraft);
     }
 
