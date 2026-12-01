@@ -45,6 +45,26 @@ class RouteReplayConsistencyTest {
     }
 
     @Test
+    void discoveryRowAndExplanationBothSelectOverOneCraft() {
+        // One root needs one MID; MID yields five from five owned RAW (212c opportunity) but is sold at 60c.
+        Recipe root = new Recipe(1, OUT, 1, 0, "Chef", List.of(new Ingredient(MID, 1)));
+        Recipe mid = new Recipe(2, MID, 5, 0, "Chef", List.of(new Ingredient(RAW, 5)));
+        List<Recipe> recipes = List.of(root, mid);
+        Set<Integer> allowed = Set.of(1, 2);
+        Map<Integer, PriceQuote> tp = Map.of(OUT, new PriceQuote(1000, 1000), MID, new PriceQuote(60, 60),
+                RAW, new PriceQuote(50, 50));
+        CraftingSettings settings = new CraftingSettings(true, true, 600, false, false, false);
+        Map<Integer, Integer> owned = Map.of(RAW, 5);
+
+        CraftResult row = new CraftingPlanner().evaluateSingleCraft(root, recipes, owned, Map.of(), tp, settings, allowed);
+        SingleCraftExplanation explanation = new SingleCraftExplainer().explainIndividual(root, recipes, owned,
+                Map.of(), tp, settings, allowed);
+
+        assertEquals(1, row.missingToBuy.getOrDefault(MID, 0), "the Discovery row buys MID");
+        assertEquals(1, boughtUnits(explanation.root()), "the Discovery explanation buys MID as well");
+    }
+
+    @Test
     void ownedFirstWinnerExhaustingTheSharedBudgetIsReportedAsWorkLimit() {
         // One owned, unpriced material; the root consumes it. A tiny work limit is refused during the second
         // candidate, which must still mark the returned result limited.
