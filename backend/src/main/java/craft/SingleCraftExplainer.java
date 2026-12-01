@@ -77,7 +77,7 @@ public final class SingleCraftExplainer {
         PlannerContext ctx = new PlannerContext(
                 CraftingPlanner.buildRecipesByOutput(recipes), tp, settings, allowedRecipeIds).withVendorValues(vendorValues).withWallet(wallet);
 
-        return explain(recipe, ctx, new PlanState(sellableInventory, boundInventory), 1, workLimit);
+        return explain(recipe, ctx, new PlanState(sellableInventory, boundInventory), 1, workLimit, false);
     }
 
     /**
@@ -103,7 +103,7 @@ public final class SingleCraftExplainer {
                 CraftingPlanner.buildRecipesByOutput(recipes), tp, settings, allowedRecipeIds, roster).withVendorValues(vendorValues).withWallet(wallet);
 
         return explain(recipe, ctx,
-                new PlanState(sellableInventory, accountBoundInventory, characterBoundInventory), 1, workLimit);
+                new PlanState(sellableInventory, accountBoundInventory, characterBoundInventory), 1, workLimit, false);
     }
 
     /**
@@ -129,14 +129,18 @@ public final class SingleCraftExplainer {
         // Same deterministic per-root work policy as the table row being explained (no budget bypass when tracing).
         return explain(recipe, ctx,
                 new PlanState(sellableInventory, accountBoundInventory, characterBoundInventory),
-                Math.max(1, countedCrafts), workLimit);
+                Math.max(1, countedCrafts), workLimit, true);
     }
 
     private SingleCraftExplanation explain(Recipe recipe, PlannerContext ctx, PlanState initialState,
-                                           int acceptedCraftLimit, int limit) {
+                                           int acceptedCraftLimit, int limit,
+                                           boolean replayFullPlan) {
         initialState.resetWork(limit);
-        RecipeSimulator simulator = new RecipeSimulator(
-                new CraftingResolver(true), acceptedCraftLimit, true);
+        // A Discovery explanation selects over its one craft exactly like the Discovery row (DOMAIN_SPEC.md
+        // section 2.2.2); only a full-plan result's explanation replays the route the full plan selected.
+        RecipeSimulator simulator = replayFullPlan
+                ? RecipeSimulator.replay(new CraftingResolver(true), acceptedCraftLimit)
+                : new RecipeSimulator(new CraftingResolver(true), acceptedCraftLimit, true);
         RecipeSimulationResult simulation = simulator.simulateRecipe(recipe, ctx, initialState);
 
         Map<Integer, Recipe> recipesById = new java.util.HashMap<>();

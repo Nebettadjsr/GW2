@@ -18,6 +18,8 @@ public class RecipeSimulator {
      */
     private final int acceptedCraftLimit;
     private final boolean captureAcceptedCrafts;
+    /** True for a replay of an already selected result: the full plan's candidate is run without comparing again. */
+    private final boolean replaySelectedRoute;
 
     public RecipeSimulator() {
         this(new CraftingResolver(), 0, false);
@@ -28,6 +30,17 @@ public class RecipeSimulator {
     }
 
     RecipeSimulator(CraftingResolver resolver, int acceptedCraftLimit, boolean captureAcceptedCrafts) {
+        this(resolver, acceptedCraftLimit, captureAcceptedCrafts, false);
+    }
+
+    /** A simulator replaying a selected result limited to {@code acceptedCraftLimit} crafts on its selected route. */
+    static RecipeSimulator replay(CraftingResolver resolver, int acceptedCraftLimit) {
+        return new RecipeSimulator(resolver, acceptedCraftLimit, true, true);
+    }
+
+    private RecipeSimulator(CraftingResolver resolver, int acceptedCraftLimit, boolean captureAcceptedCrafts,
+                            boolean replaySelectedRoute) {
+        this.replaySelectedRoute = replaySelectedRoute;
         this.resolver = resolver;
         this.acceptedCraftLimit = acceptedCraftLimit;
         this.captureAcceptedCrafts = captureAcceptedCrafts;
@@ -43,15 +56,97 @@ public class RecipeSimulator {
 
     /** Caller owns this state exclusively and restores it after the recipe, including on failure. */
     RecipeSimulationResult simulateOnState(Recipe recipe, PlannerContext ctx, PlanState state) {
+        boolean both = ctx.settings.useOwnMats && ctx.settings.allowBuying;
+        if (!both) {
+            return runRoute(recipe, ctx, state, SimulationRoute.PER_CRAFT);
+        }
+        if (replaySelectedRoute && acceptedCraftLimit > 0) {
+            // A replay of a selected result (explanation, depth replay) runs the candidate the full plan selected;
+            // it never compares again on its own, shorter horizon. The full plan gets a fresh budget identical to
+            // the row's, so the selection matches the row and the replay's own budget is untouched.
+            PlanState fullPlanStart = new PlanState(state);
+            fullPlanStart.resetWork(state.workLimit());
+            RecipeSimulationResult selected = new RecipeSimulator(resolver, 0, false)
+                    .simulateOnState(recipe, ctx, fullPlanStart);
+            RecipeSimulationResult replayed = runRoute(recipe, ctx, state, selected.getRoute());
+            // The selection's exploration was incomplete (DOMAIN_SPEC.md section 30): the replayed prefix keeps that.
+            if (selected.getBlockedReason() == BlockedReason.WORK_LIMIT) {
+                replayed.setBlockedReason(BlockedReason.WORK_LIMIT);
+            }
+            return replayed;
+        }
+        // The owned-first candidate starts from the same state; it runs on a copy so the live state is
+        // used exactly once, by the per-craft cheapest-route plan.
+        PlanState ownedFirstStart = new PlanState(state);
+
+        // DOMAIN_SPEC.md section 22 plan (a): each craft takes the route with the lowest effective cost.
+        RecipeSimulationResult result = runRoute(recipe, ctx, state, SimulationRoute.PER_CRAFT);
+        // Plan (b): owned materials first (a no-buy pass, then the requested policy). The plan with the higher
+        // total profit for its reported count wins; a tie keeps (a).
+        RecipeSimulationResult ownedFirst = runRoute(recipe, ctx, ownedFirstStart, SimulationRoute.OWNED_FIRST);
+        RecipeSimulationResult selected = result;
+        try {
+            if (ownedFirstWins(recipe, ctx, ownedFirst, result)) selected = ownedFirst;
+        } catch (ArithmeticException outOfRange) {
+            // an unrepresentable candidate never displaces the per-craft plan
+        }
+        // The work counter is shared by both candidates: a refusal in either leaves the root's exploration
+        // incomplete (DOMAIN_SPEC.md section 30), whichever candidate won. The accepted prefix is kept.
+        if (state.isWorkExhausted() && selected.getBlockedReason() != BlockedReason.WORK_LIMIT) {
+            selected.setBlockedReason(BlockedReason.WORK_LIMIT);
+        }
+        return selected;
+    }
+
+    /**
+     * A candidate without accepted crafts never displaces one with crafts, whatever the reason (work limit, budget,
+     * missing price): a loss row keeps showing what can be made. With crafts on both sides the higher total profit
+     * wins; a tie keeps the per-craft plan.
+     */
+    private static boolean ownedFirstWins(Recipe recipe, PlannerContext ctx, RecipeSimulationResult ownedFirst,
+                                          RecipeSimulationResult perCraft) {
+        boolean ownedHas = ownedFirst.getCraftCount() > 0;
+        boolean perCraftHas = perCraft.getCraftCount() > 0;
+        if (ownedHas != perCraftHas) return ownedHas;
+        // DOMAIN_SPEC.md section 2.1.0: an unpriced-currency plan never wins against a fully valued one.
+        if (ownedFirst.spendsUnpricedCurrency() != perCraft.spendsUnpricedCurrency()) {
+            return !ownedFirst.spendsUnpricedCurrency();
+        }
+        return planProfit(recipe, ctx, ownedFirst) > planProfit(recipe, ctx, perCraft);
+    }
+
+    private RecipeSimulationResult runRoute(Recipe recipe, PlannerContext ctx, PlanState state,
+                                            SimulationRoute route) {
         RecipeSimulationResult result = new RecipeSimulationResult(recipe.recipeId, recipe.outputItemId);
-
-        // DOMAIN_SPEC.md section 22: no owned-first pass; each craft takes the cheapest route.
-        // Continue with the requested buying policy. With buying disabled, every recursive
-        // resolver call sees buying disabled too; daily crafting remains independently controlled.
+        result.setRoute(route);
+        if (route == SimulationRoute.OWNED_FIRST) {
+            simulatePhase(recipe, ctx.withBuyingDisabled(), state, result);
+        }
         simulatePhase(recipe, ctx, state, result);
-
         result.setCurrencyTotal(state.currencySpentSnapshot());
         return result;
+    }
+
+    /** The plan total the planner reports for {@code sim}: sell value less fee, purchases, opportunity cost and Notes. */
+    private static long planProfit(Recipe recipe, PlannerContext ctx, RecipeSimulationResult sim) {
+        int crafts = sim.getCraftCount();
+        if (crafts == 0) return 0;
+        long sellTotal;
+        long feeTotal;
+        if (recipe.hasExpectedYield()) {
+            sellTotal = expectedSellTotal(recipe, ctx, crafts, sim.getReusedSeedUnits());
+            feeTotal = sellTotal > 0 ? TradingPostFeePolicy.feeOn(sellTotal) : 0;
+        } else {
+            int revenueOne = CostEvaluator.computeRevenue(recipe, ctx.tp, ctx.settings);
+            sellTotal = (long) revenueOne * crafts;
+            feeTotal = revenueOne > 0 ? TradingPostFeePolicy.feeOn(revenueOne) * crafts : 0;
+        }
+        long notes = 0;
+        ResearchNoteEstimate estimate = ctx.researchNoteEstimate();
+        if (sim.getWalletNoteUnitsTotal() > 0 && estimate.available()) {
+            notes = estimate.costCopper(sim.getWalletNoteUnitsTotal());
+        }
+        return sellTotal - feeTotal - sim.getBuyCostTotal() - sim.getOpportunityCostTotal() - notes;
     }
 
     private void simulatePhase(

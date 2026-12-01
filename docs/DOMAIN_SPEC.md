@@ -1088,11 +1088,15 @@ Profit calculations requiring that purchase are therefore incomplete or invalid.
 
 # 22. Choosing Between Craft and Buy
 
-**No owned-first pass (owner decision, 2026-12-01).** With Use own materials and Allow buying both on,
-the planner applies this section to every craft: there is no earlier pass that first accepts all crafts
-possible without purchases. Each craft takes the route with the lowest effective cost, so an
-intermediate crafted from owned materials (effective 80) loses to buying it (60). Owned stock of the very
-item a requirement asks for is still used before buying that item, as today.
+**Plan-level choice (owner decision, 2026-12-01).** With Use own materials and Allow buying both on,
+the planner builds two candidate plans for the recipe from the same starting state: (a) every craft
+takes the route with the lowest effective cost, so an intermediate crafted from owned materials
+(effective 80) loses to buying it (60); (b) owned materials first, the crafts possible without
+purchases before any purchase. The plan with the higher total profit for its reported craft count is
+kept; a tie keeps (a). The reported total is therefore never worse than either plan. Per-craft
+greedy choice cannot know future consumption of a batch's surplus, which §17 gives no credit after
+the plan ends, so the comparison is made on whole plans. Owned stock of the very item a requirement
+asks for is still used before buying that item, as today.
 
 If an ingredient may either be crafted or purchased, the planner must select the valid acquisition path with the lowest total effective economic cost.
 

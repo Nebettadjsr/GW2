@@ -270,7 +270,7 @@ public class CraftingPlanner {
                 buildRecipesByOutput(recipes), tp, settings, allowedRecipeIds, roster).withVendorValues(vendorValues).withWallet(wallet);
         return evaluateOneRecipeNew(recipe,
                 new PlanState(sellableInventory, accountBoundInventory, characterBoundInventory), ctx,
-                new RecipeSimulator(new CraftingResolver(), Math.max(1, craftLimit), true));
+                RecipeSimulator.replay(new CraftingResolver(), Math.max(1, craftLimit)));
     }
 
     static Map<Integer, List<Recipe>> buildRecipesByOutput(List<Recipe> recipes) {
