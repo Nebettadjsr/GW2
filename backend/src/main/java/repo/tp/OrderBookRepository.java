@@ -101,6 +101,15 @@ public final class OrderBookRepository {
         }
     }
 
+    /** Deletes the stored books of {@code itemIds}, so they read as missing and are fetched again. */
+    public static void delete(Connection con, Collection<Integer> itemIds) throws SQLException {
+        if (itemIds.isEmpty()) return;
+        try (PreparedStatement ps = con.prepareStatement("DELETE FROM tp_order_books WHERE item_id = ANY(?)")) {
+            ps.setArray(1, con.createArrayOf("integer", itemIds.toArray()));
+            ps.executeUpdate();
+        }
+    }
+
     /** Counts and a content digest ({@code version}) over the books of the positive ids; see the coverage reader. */
     public record Coverage(int requiredItems, int freshItems, int staleItems, int missingItems,
                            Instant oldestFetchedAt, Instant newestFetchedAt, String version) { }

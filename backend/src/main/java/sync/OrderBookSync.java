@@ -13,6 +13,7 @@ import java.sql.Connection;
 import java.sql.Timestamp;
 import java.util.ArrayList;
 import java.util.Collection;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
@@ -24,6 +25,9 @@ import java.util.TreeSet;
  * untouched (earlier committed batches stay) and the failure propagates like a quote refresh failure.
  */
 public final class OrderBookSync {
+
+    /** Size of the follow-up calls for ids a 206 answer left out. */
+    static final int RETRY_CHUNK = 20;
 
     private OrderBookSync() {}
 
@@ -67,9 +71,13 @@ public final class OrderBookSync {
                 deadline.check();
                 Timestamp observed = new Timestamp(System.currentTimeMillis());
                 TpListingsApi.Answer answer = upstream.fetchAnswer(batch, deadline);
-                Map<Integer, OrderBook> books = OrderBookParser.parseBatch(answer.array(), batch, answer.partial());
+                Map<Integer, OrderBook> books = new HashMap<>(
+                        OrderBookParser.parseBatch(answer.array(), batch, answer.partial()));
+                List<Integer> gone = new ArrayList<>();
+                if (answer.partial()) resolveAbsent(batch, books, gone, deadline);
                 try {
                     OrderBookRepository.upsert(con, books.values(), observed);
+                    OrderBookRepository.delete(con, gone);
                     con.commit();
                 } catch (Exception ex) {
                     con.rollback();
@@ -78,5 +86,23 @@ public final class OrderBookSync {
             }
         }
         return ids.size();
+    }
+
+    /**
+     * After a 206 the ids missing from {@code books} are fetched again in their own calls of at most
+     * {@link #RETRY_CHUNK} ids (same deadline and 429 retry). Present or confirmed absent by a complete answer
+     * goes into {@code books}; absent again from a 206 goes into {@code gone}: its stored row must not stay.
+     */
+    private static void resolveAbsent(List<Integer> batch, Map<Integer, OrderBook> books, List<Integer> gone,
+                                      TaskDeadline deadline) throws Exception {
+        List<Integer> absent = new ArrayList<>();
+        for (Integer id : batch) if (!books.containsKey(id)) absent.add(id);
+        for (List<Integer> chunk : BatchUtils.chunk(absent, RETRY_CHUNK)) {
+            deadline.check();
+            TpListingsApi.Answer retry = upstream.fetchAnswer(chunk, deadline);
+            Map<Integer, OrderBook> parsed = OrderBookParser.parseBatch(retry.array(), chunk, retry.partial());
+            books.putAll(parsed);
+            for (Integer id : chunk) if (!parsed.containsKey(id)) gone.add(id);
+        }
     }
 }
