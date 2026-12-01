@@ -71,7 +71,7 @@ The application synchronizes account data from the official Guild Wars 2 API, in
 
 A dedicated System Status page provides account connection, saved-data/source status, full account refresh and a generic shared-health summary. The configured owner additionally receives detailed catalog diagnostics, global refresh controls and sparse activity history with day/week CSV downloads.
 
-Crafting Profit's **Refresh data & results** asks the backend to calculate from cached inputs and admit any needed account/Trading Post refresh. Stale usable results stay visible while refresh runs; the browser recalculates afterwards. Global game data is also checked automatically in the background.
+Crafting Profit's **Refresh** button (the shared stale-data refresh in the page header) asks the backend to calculate from cached inputs and admit any needed account/Trading Post refresh. Stale usable results stay visible while refresh runs; the browser recalculates afterwards. Global game data is also checked automatically in the background.
 
 ## How the calculations work
 
