@@ -89,4 +89,34 @@ class OrderBookRefreshCoordinatorTest {
         tasks.run(coordinator.requireOrderBooks(Set.of(1)).taskId());
         assertTrue(coordinator.lastOrderBookFailure().isEmpty());
     }
+
+    @Test
+    void demandArrivingWhileTheWorkerWaitsToLeaveIsProcessedByThatRun() throws Exception {
+        var first = coordinator.requireOrderBooks(Set.of(1));
+        block = true;
+        Thread run = new Thread(() -> tasks.run(first.taskId()));
+        run.start();
+        assertTrue(entered.await(10, TimeUnit.SECONDS));
+
+        TradingPostRefreshCoordinator.Admission coalesced;
+        synchronized (coordinator) {
+            // The worker finishes its pass and must queue for the monitor; we demand while holding it.
+            release.countDown();
+            while (run.getState() != Thread.State.BLOCKED && run.isAlive()) Thread.onSpinWait();
+            coalesced = coordinator.requireOrderBooks(Set.of(2));
+        }
+        run.join(10_000);
+        assertEquals(TradingPostRefreshCoordinator.REUSE_COALESCED_INTO_ACTIVE_RUN, coalesced.reuse());
+        assertEquals(List.of(Set.of(1), Set.of(2)), passes);
+        assertFalse(coordinator.refreshingOrderBooks());
+    }
+
+    @Test
+    void demandAfterTheWorkerReleasedStartsANewRunInsteadOfCoalescingIntoAFinishedOne() {
+        tasks.run(coordinator.requireOrderBooks(Set.of(1)).taskId());
+        var next = coordinator.requireOrderBooks(Set.of(2));
+        assertEquals(TradingPostRefreshCoordinator.REUSE_ADMITTED, next.reuse());
+        tasks.run(next.taskId());
+        assertEquals(List.of(Set.of(1), Set.of(2)), passes);
+    }
 }

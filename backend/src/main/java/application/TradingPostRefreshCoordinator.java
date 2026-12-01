@@ -168,11 +168,19 @@ public class TradingPostRefreshCoordinator {
     }
 
     private void drainOrderBooks() throws Exception {
+        boolean released = false;
         try {
             while (true) {
                 java.util.Set<Integer> pass;
                 synchronized (this) {
-                    if (orderBookIds.isEmpty()) return;
+                    if (orderBookIds.isEmpty()) {
+                        // Empty check and release are one step under the monitor: a demand admitted as
+                        // coalesced is either seen here or finds no active run and starts a new one.
+                        orderBookDraining = false;
+                        orderBookTaskId = null;
+                        released = true;
+                        return;
+                    }
                     pass = new java.util.TreeSet<>(orderBookIds);
                     orderBookIds.clear();
                 }
@@ -194,9 +202,11 @@ public class TradingPostRefreshCoordinator {
                 }
             }
         } finally {
-            synchronized (this) {
-                orderBookDraining = false;
-                orderBookTaskId = null;
+            if (!released) {
+                synchronized (this) {
+                    orderBookDraining = false;
+                    orderBookTaskId = null;
+                }
             }
         }
     }
