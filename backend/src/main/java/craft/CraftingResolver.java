@@ -1,5 +1,6 @@
 package craft;
 
+import tradingpost.TradingPostFeePolicy;
 import java.math.BigInteger;
 import java.util.HashMap;
 import java.util.HashSet;
@@ -210,7 +211,17 @@ public class CraftingResolver {
             int sellUnit = (consumption.usedSellable() > 0 || state.consumedSellableQuantity(itemId) > 0)
                     ? resolveDirectSellUnit(itemId, ctx.tp, ctx.settings) : 0;
             boolean directlyQuoted = sellUnit > 0;
-            int oppCost = directlyQuoted ? Math.multiplyExact(consumption.usedSellable(), sellUnit) : 0;
+            // DOMAIN_SPEC.md section 11 / 25: an owned item valued by its own TP sell quote costs the
+            // quote less the 15% fee. Cumulative rounding: difference of the net totals, so a
+            // fractional per-unit net never rounds up independently.
+            int oppCost = 0;
+            if (directlyQuoted) {
+                int sellableAfter = state.consumedSellableQuantity(itemId);
+                long grossAfter = Math.multiplyExact((long) sellableAfter, sellUnit);
+                long grossBefore = Math.multiplyExact((long) (sellableAfter - consumption.usedSellable()), sellUnit);
+                oppCost = Math.toIntExact(TradingPostFeePolicy.netOfFee(grossAfter)
+                        - TradingPostFeePolicy.netOfFee(grossBefore));
+            }
             boolean unvalued = false;
             // DOMAIN_SPEC.md section 11.2: usable bound stock is not free, and sellable stock
             // without a direct quote uses the same fallback. Both pools share one cumulative

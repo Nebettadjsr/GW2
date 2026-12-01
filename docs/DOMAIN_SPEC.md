@@ -658,7 +658,7 @@ Cash required:
 0
 
 Opportunity cost:
-10 silver
+8.5 silver (10 silver less the 15% selling fee)
 ```
 
 This distinction is central to meaningful profit calculations.
@@ -1195,7 +1195,7 @@ transaction grouping model or rounding investigation is required.
 
 Displayed Trading Post prices, Output Revenue, Total Sell Value and Instant Buy /
 Instant Sell prices remain gross. Fees affect profit, not those displayed prices.
-The 300c gross / 204c material example gives 51c profit. Recipe eligibility,
+The 300c gross output with materials quoted at 204c gross (173c after the fee) gives 82c profit (300 - 45 fee - 173). Recipe eligibility,
 missing-material resolution, craft quantities, buying
 costs, budgets and expected salvage yields remain unchanged.
 

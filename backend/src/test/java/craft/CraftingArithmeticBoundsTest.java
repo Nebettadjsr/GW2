@@ -21,6 +21,9 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 /** Issue #223: exact copper arithmetic must reject only the affected attempt (DOMAIN_SPEC 42). */
 class CraftingArithmeticBoundsTest {
 
+    /** Largest owned unit quote whose net-of-fee two-unit value still fits int copper. */
+    private static final int OWNED_FITS = 1_263_225_675;
+
     private final CraftingPlanner planner = new CraftingPlanner();
 
     @ParameterizedTest
@@ -35,7 +38,9 @@ class CraftingArithmeticBoundsTest {
     }
 
     @ParameterizedTest
-    @ValueSource(ints = {1_073_741_823, 1_073_741_824})
+    @ValueSource(ints = {OWNED_FITS, OWNED_FITS + 1})
+    // Owned value is the quote after the 15% fee (STORY-DOM-025), so the boundary of the owned
+    // product moved from 2^30 to the first quote whose net two-unit value exceeds int range.
     void anOwnedOpportunityCostProductMustFitWithoutWrapping(int unitPrice) {
         Recipe root = recipe(1, 100, List.of(ingredient(200, 2)));
         CraftResult result = planner.evaluateSingleCraft(root, List.of(root), Map.of(200, 2), Map.of(),
@@ -46,14 +51,16 @@ class CraftingArithmeticBoundsTest {
     }
 
     private static void assertProductBoundary(CraftResult result, int unitPrice, boolean owned) {
-        if (unitPrice == 1_073_741_823) {
+        int fits = owned ? OWNED_FITS : 1_073_741_823;
+        int cost = owned ? (int) tradingpost.TradingPostFeePolicy.netOfFee(2L * unitPrice) : 2_147_483_646;
+        if (unitPrice == fits) {
             assertAll(
                     () -> assertEquals(1, result.craftableCount),
                     () -> assertEquals(BlockedReason.NONE, result.blockedReason),
                     () -> assertEquals(owned ? 0 : 2_147_483_646, result.buyCostCopper),
-                    () -> assertEquals(owned ? 2_147_483_646 : 0, result.totalMatsSellValueCopper),
-                    () -> assertEquals(-2_147_483_646, result.profitCopper),
-                    () -> assertEquals(-2_147_483_646, result.totalProfitCopper));
+                    () -> assertEquals(owned ? cost : 0, result.totalMatsSellValueCopper),
+                    () -> assertEquals(-cost, result.profitCopper),
+                    () -> assertEquals(-cost, result.totalProfitCopper));
         } else {
             assertAll(
                     () -> assertEquals(0, result.craftableCount),
@@ -67,10 +74,12 @@ class CraftingArithmeticBoundsTest {
     @ValueSource(booleans = {false, true})
     void individuallyValidSiblingCostsCannotOverflowTheirSum(boolean owned) {
         Recipe root = recipe(1, 100, List.of(ingredient(200, 1), ingredient(201, 1)));
+        // Owned values are net of the 15% fee, so the owned pair needs larger quotes to overflow.
+        int siblingQuote = owned ? 1_400_000_000 : 1_100_000_000;
         CraftResult result = planner.evaluateSingleCraft(root, List.of(root),
                 owned ? Map.of(200, 1, 201, 1) : Map.of(), Map.of(),
-                Map.of(200, quote(1_100_000_000, 1_100_000_000),
-                        201, quote(1_100_000_000, 1_100_000_000)),
+                Map.of(200, quote(siblingQuote, siblingQuote),
+                        201, quote(siblingQuote, siblingQuote)),
                 new CraftingSettings(owned, !owned, 0, false, false, false), Set.of(1));
 
         assertEquals(0, result.craftableCount);
@@ -92,9 +101,10 @@ class CraftingArithmeticBoundsTest {
                 () -> assertEquals(2, result.craftableCount),
                 () -> assertEquals(BlockedReason.VALUE_RANGE, result.blockedReason),
                 () -> assertEquals(owned ? 0 : 2_000_000_000, result.buyCostCopper),
-                () -> assertEquals(owned ? 2_000_000_000 : 0, result.totalMatsSellValueCopper),
-                () -> assertEquals(-1_000_000_000, result.profitCopper),
-                () -> assertEquals(-2_000_000_000, result.totalProfitCopper));
+                // Owned crafts cost 850_000_000 each after the 15% fee; bought ones the full 1_000_000_000.
+                () -> assertEquals(owned ? 1_700_000_000 : 0, result.totalMatsSellValueCopper),
+                () -> assertEquals(owned ? -850_000_000 : -1_000_000_000, result.profitCopper),
+                () -> assertEquals(owned ? -1_700_000_000 : -2_000_000_000, result.totalProfitCopper));
     }
 
     @Test

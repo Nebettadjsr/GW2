@@ -35,7 +35,7 @@ class CraftingCorrectnessTest {
             total += result.getEffectiveCostCopper();
             state.commitTo(0);
         }
-        assertEquals(50, total, "Charge only the five consumed raw materials, not reused surplus");
+        assertEquals(42, total, "Charge only the five consumed raw materials, not reused surplus");
         assertTrue(new CraftingResolver().resolveOneCraft(root, ctx, state).getQtyBlocked() > 0);
     }
 

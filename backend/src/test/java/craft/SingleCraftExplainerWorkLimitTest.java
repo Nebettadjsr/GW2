@@ -75,7 +75,8 @@ class SingleCraftExplainerWorkLimitTest {
         assertFalse(root.states().contains(ResolutionState.BLOCKED));
         assertEquals(List.of(), root.blockedReasons());
         // Per-craft cost partition: every accepted execution consumed exactly one unit of the next level.
-        assertEquals(t.craftableCount * (long) t.matsSellValueCopper, root.opportunityCostCopper().longValue());
+        // Owned value is rounded cumulatively after the 15% fee, so the total is the table's total, not count x per-craft.
+        assertEquals(t.totalMatsSellValueCopper, root.opportunityCostCopper().longValue());
     }
 
     @Test

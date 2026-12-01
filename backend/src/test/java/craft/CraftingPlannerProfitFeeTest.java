@@ -54,10 +54,11 @@ class CraftingPlannerProfitFeeTest {
 
         assertEquals(1, result.craftableCount);
         assertEquals(300, result.revenueCopper, "section 24's output revenue stays gross");
-        assertEquals(204, result.matsSellValueCopper);
+        // Owned value is the sell quote after the 15% fee (STORY-DOM-025): 204 - 31 = 173.
+        assertEquals(173, result.matsSellValueCopper);
         assertEquals(0, result.buyCostCopper);
-        assertEquals(51, result.profitCopper, "300 - 45 fee - 204 own materials");
-        assertEquals(51, result.totalProfitCopper);
+        assertEquals(82, result.profitCopper, "300 - 45 fee - 173 own materials after fee");
+        assertEquals(82, result.totalProfitCopper);
         assertEquals(300, result.totalSellValueCopper, "total sell value stays gross too");
     }
 
@@ -75,9 +76,9 @@ class CraftingPlannerProfitFeeTest {
         CraftResult result = evaluate(recipes, Map.of(200, 2), tp, ownMaterials(true), 1);
 
         assertEquals(500, result.revenueCopper, "the listing-sell price, gross");
-        assertEquals(300, result.matsSellValueCopper, "the same mode values the owned materials");
-        assertEquals(125, result.profitCopper, "500 - 75 fee - 300 own materials");
-        assertEquals(125, result.totalProfitCopper);
+        assertEquals(255, result.matsSellValueCopper, "the same mode values the owned materials, after the fee");
+        assertEquals(170, result.profitCopper, "500 - 75 fee - 255 own materials");
+        assertEquals(170, result.totalProfitCopper);
         assertEquals(500, result.totalSellValueCopper);
     }
 
@@ -97,9 +98,9 @@ class CraftingPlannerProfitFeeTest {
 
         assertEquals(4, result.craftableCount);
         assertEquals(300, result.revenueCopper, "3 outputs at 100c, gross");
-        assertEquals(20, result.matsSellValueCopper);
-        assertEquals(235, result.profitCopper, "300 - 45 fee - 20 own materials");
-        assertEquals(940, result.totalProfitCopper, "4 crafts of the same 235c");
+        assertEquals(17, result.matsSellValueCopper);
+        assertEquals(238, result.profitCopper, "300 - 45 fee - 17 own materials after fee");
+        assertEquals(952, result.totalProfitCopper, "4 crafts of the same 238c");
         assertEquals(1_200, result.totalSellValueCopper, "4 x 300c gross, no fee deducted");
     }
 
@@ -134,7 +135,7 @@ class CraftingPlannerProfitFeeTest {
         List<Recipe> recipes = List.of(recipe(4, 700, List.of(ingredient(800, 1))));
         Map<Integer, PriceQuote> tp = Map.of(
                 700, quote(100, 130),
-                800, quote(85, 90));
+                800, quote(100, 105));
 
         CraftResult result = evaluate(recipes, Map.of(800, 1), tp, ownMaterials(false), 4);
 
@@ -158,9 +159,9 @@ class CraftingPlannerProfitFeeTest {
         CraftResult result = evaluate(recipes, Map.of(1000, 2), tp, ownMaterials(false), 5);
 
         assertEquals(0, result.revenueCopper);
-        assertEquals(80, result.matsSellValueCopper);
-        assertEquals(-80, result.profitCopper, "no revenue, no fee, only the materials given up");
-        assertEquals(-80, result.totalProfitCopper);
+        assertEquals(68, result.matsSellValueCopper);
+        assertEquals(-68, result.profitCopper, "no revenue, no fee, only the materials given up");
+        assertEquals(-68, result.totalProfitCopper);
         assertEquals(0, result.totalSellValueCopper);
     }
 
@@ -179,8 +180,8 @@ class CraftingPlannerProfitFeeTest {
         CraftResult result = evaluate(recipes, Map.of(1400, 1), tp, ownMaterials(false), 7);
 
         assertEquals(-5, result.revenueCopper, "the stored quote is reported, not reinterpreted");
-        assertEquals(30, result.matsSellValueCopper);
-        assertEquals(-35, result.profitCopper, "-5 revenue less the 30c given up, and no fee");
+        assertEquals(25, result.matsSellValueCopper);
+        assertEquals(-30, result.profitCopper, "-5 revenue less the 25c given up, and no fee");
     }
 
     /**

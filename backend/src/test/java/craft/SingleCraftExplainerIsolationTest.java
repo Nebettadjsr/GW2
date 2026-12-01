@@ -60,7 +60,7 @@ class SingleCraftExplainerIsolationTest {
         SingleCraftExplanation second = explainOwnMats(Map.of(RAW_ITEM, 5));
 
         assertEquals(first, second);
-        assertEquals(Integer.valueOf(12), first.root().effectiveCostCopper());
+        assertEquals(Integer.valueOf(10), first.root().effectiveCostCopper());
     }
 
     @Test
@@ -88,7 +88,7 @@ class SingleCraftExplainerIsolationTest {
         SingleCraftExplanation succeeded = explainOwnMats(Map.of(RAW_ITEM, 5));
         assertEquals(List.of(), succeeded.root().blockedReasons());
         assertEquals(2, succeeded.root().children().get(0).inventoryQuantity());
-        assertEquals(Integer.valueOf(12), succeeded.root().effectiveCostCopper());
+        assertEquals(Integer.valueOf(10), succeeded.root().effectiveCostCopper());
     }
 
     @Test

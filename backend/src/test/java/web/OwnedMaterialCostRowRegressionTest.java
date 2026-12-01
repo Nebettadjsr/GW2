@@ -52,30 +52,30 @@ class OwnedMaterialCostRowRegressionTest {
     void fullyOwnedSellableMaterialsCostTheirTradingPostValueNotZero() throws Exception {
         CraftingRowDto row = row(Map.of(MATERIAL, 3), Map.of(), SETTINGS);
 
-        // One craft: 3 owned x 40c = 120c opportunity cost, nothing purchased.
+        // One craft: 3 owned x 40c = 120c, 102c after the 15% fee; nothing purchased.
         assertEquals(1, row.craftableCount());
         assertEquals(0, row.buyCostCopper());
-        assertEquals(120, row.matsSellValueCopper());
-        assertEquals(120, row.totalMatsSellValueCopper());
+        assertEquals(102, row.matsSellValueCopper());
+        assertEquals(102, row.totalMatsSellValueCopper());
         assertEquals(1000, row.revenueCopper());
-        // 1000 - 150 fee - 0 bought - 120 owned
-        assertEquals(730, row.profitCopper());
-        assertEquals(730, row.totalProfitCopper());
+        // 1000 - 150 fee - 0 bought - 102 owned after fee
+        assertEquals(748, row.profitCopper());
+        assertEquals(748, row.totalProfitCopper());
     }
 
     @Test
     void mixedOwnedAndPurchasedMaterialsChargeBothCosts() throws Exception {
         CraftingRowDto row = row(Map.of(MATERIAL, 2), Map.of(), SETTINGS);
 
-        // 2 owned x 40c = 80c opportunity cost, 1 bought x 50c = 50c cash; the next craft would need
+        // 2 owned x 40c = 80c, 68c after the 15% fee, 1 bought x 50c = 50c cash; the next craft would need
         // 150c more and exceeds the 50c budget, so exactly one craft.
         assertEquals(1, row.craftableCount());
         assertEquals(50, row.buyCostCopper());
-        assertEquals(80, row.matsSellValueCopper());
-        assertEquals(80, row.totalMatsSellValueCopper());
-        // 1000 - 150 - 50 - 80
-        assertEquals(720, row.profitCopper());
-        assertEquals(720, row.totalProfitCopper());
+        assertEquals(68, row.matsSellValueCopper());
+        assertEquals(68, row.totalMatsSellValueCopper());
+        // 1000 - 150 - 50 - 68
+        assertEquals(732, row.profitCopper());
+        assertEquals(732, row.totalProfitCopper());
     }
 
     @Test
@@ -97,9 +97,9 @@ class OwnedMaterialCostRowRegressionTest {
 
         // 2 bound (free) + 1 sellable x 40c.
         assertEquals(1, row.craftableCount());
-        assertEquals(40, row.matsSellValueCopper());
-        // 1000 - 150 - 40
-        assertEquals(810, row.profitCopper());
+        assertEquals(34, row.matsSellValueCopper());
+        // 1000 - 150 - 34 (40c after the 15% fee)
+        assertEquals(816, row.profitCopper());
     }
 
     @Test
@@ -107,12 +107,12 @@ class OwnedMaterialCostRowRegressionTest {
         CraftingSettings noBuying = new CraftingSettings(true, false, 0, false, false, false);
         CraftingRowDto row = row(Map.of(MATERIAL, 6), Map.of(), noBuying);
 
-        // Two crafts, each 3 x 40c = 120c; per-craft profit 730, total 2 x 730.
+        // Two crafts, each 3 x 40c = 120c, 102c after the 15% fee; per-craft profit 748, total 2 x 748.
         assertEquals(2, row.craftableCount());
-        assertEquals(120, row.matsSellValueCopper());
-        assertEquals(240, row.totalMatsSellValueCopper());
-        assertEquals(730, row.profitCopper());
-        assertEquals(1460, row.totalProfitCopper());
+        assertEquals(102, row.matsSellValueCopper());
+        assertEquals(204, row.totalMatsSellValueCopper());
+        assertEquals(748, row.profitCopper());
+        assertEquals(1496, row.totalProfitCopper());
         assertEquals(2000, row.totalSellValueCopper());
     }
 

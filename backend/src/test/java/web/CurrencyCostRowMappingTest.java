@@ -99,7 +99,7 @@ class CurrencyCostRowMappingTest {
         assertEquals(List.of(50), row.currencyCosts().unpricedCurrencyIds());
         assertTrue(row.currencyCosts().goldMarginIsConditional());
         assertEquals(80, row.currencyCosts().estimate().totalCopper());
-        assertEquals(84_916, row.profitCopper(), "only the 4c material and 80c Note estimate are deducted from 85,000c");
+        assertEquals(84_917, row.profitCopper(), "only the 4c material and 80c Note estimate are deducted from 85,000c");
     }
 
     @Test
@@ -109,7 +109,7 @@ class CurrencyCostRowMappingTest {
         assertEquals(List.of(50), row.currencyCosts().unpricedCurrencyIds());
         assertTrue(row.currencyCosts().goldMarginIsConditional());
         assertNull(row.currencyCosts().estimate(), "newly produced Notes get no second wallet estimate");
-        assertEquals(84_596, row.profitCopper(), "the full 400c production batch is charged once, plus 4c ordinary material");
+        assertEquals(84_657, row.profitCopper(), "the full 400c production batch is charged once, plus 4c ordinary material");
     }
 
     @Test
@@ -121,7 +121,7 @@ class CurrencyCostRowMappingTest {
         assertTrue(row.currencyCosts().goldMarginIsConditional());
         assertEquals(10, row.currencyCosts().estimate().perCraftNotes());
         assertEquals(27, row.currencyCosts().estimate().perCraftCopper());
-        assertEquals(84_969, row.profitCopper());
+        assertEquals(84_970, row.profitCopper());
         assertEquals(0, row.totalProfitCopper(), "no hypothetical cost or profit becomes a real total");
     }
 
