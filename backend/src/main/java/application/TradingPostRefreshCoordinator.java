@@ -128,6 +128,91 @@ public class TradingPostRefreshCoordinator {
         return require(Variant.PROFIT, null, true);
     }
 
+    /** Task key of the order-book refresh (REQ-OB-7); distinct from both quote variants. */
+    public static final String ORDER_BOOK_OPERATION = "ORDER_BOOK_REFRESH";
+
+    private final java.util.Set<Integer> orderBookIds = new java.util.TreeSet<>();
+    private boolean orderBookDraining;
+    private String orderBookTaskId;
+    private int orderBookPasses;
+    private CalculationFreshness.RefreshFailure orderBookFailure;
+
+    /**
+     * Demands order books for exactly {@code itemIds} (positive ids only) and returns without waiting for the
+     * GW2 API. Concurrent demands accumulate into the one in-flight run, which takes a further pass for ids
+     * added meanwhile; each pass fetches only ids still missing or older than ten minutes, so an id demanded
+     * twice is not fetched twice. An empty set admits nothing.
+     */
+    public synchronized Admission requireOrderBooks(java.util.Collection<Integer> itemIds) {
+        boolean any = false;
+        for (Integer id : itemIds) {
+            if (id != null && id > 0) {
+                orderBookIds.add(id);
+                any = true;
+            }
+        }
+        if (!any) return new Admission(null, REUSE_ADMITTED);
+        if (orderBookDraining) return new Admission(orderBookTaskId, REUSE_COALESCED_INTO_ACTIVE_RUN);
+        orderBookDraining = true;
+        try {
+            orderBookTaskId = tasks.submit(ORDER_BOOK_OPERATION, this::drainOrderBooks);
+            return new Admission(orderBookTaskId, REUSE_ADMITTED);
+        } catch (BackgroundTasks.OperationAlreadyRunning foreign) {
+            orderBookDraining = false;
+            orderBookTaskId = foreign.existingTaskId();
+            return new Admission(foreign.existingTaskId(), REUSE_WAITING_FOR_UNRELATED_TASK);
+        } catch (RuntimeException admissionFailure) {
+            orderBookDraining = false;
+            throw admissionFailure;
+        }
+    }
+
+    private void drainOrderBooks() throws Exception {
+        try {
+            while (true) {
+                java.util.Set<Integer> pass;
+                synchronized (this) {
+                    if (orderBookIds.isEmpty()) return;
+                    pass = new java.util.TreeSet<>(orderBookIds);
+                    orderBookIds.clear();
+                }
+                try {
+                    refresh.refreshOrderBooks(pass);
+                    synchronized (this) {
+                        orderBookPasses++;
+                        orderBookFailure = null;
+                    }
+                } catch (Exception failure) {
+                    synchronized (this) {
+                        orderBookFailure = new CalculationFreshness.RefreshFailure(
+                                CalculationFreshness.RefreshKind.TRADING_POST, orderBookTaskId,
+                                "ORDER_BOOK_REFRESH_FAILED",
+                                "Order book refresh failed; the previously fetched order books are unchanged",
+                                true);
+                    }
+                    throw failure;
+                }
+            }
+        } finally {
+            synchronized (this) {
+                orderBookDraining = false;
+                orderBookTaskId = null;
+            }
+        }
+    }
+
+    public synchronized int completedOrderBookPasses() {
+        return orderBookPasses;
+    }
+
+    public synchronized boolean refreshingOrderBooks() {
+        return orderBookDraining;
+    }
+
+    public synchronized Optional<CalculationFreshness.RefreshFailure> lastOrderBookFailure() {
+        return Optional.ofNullable(orderBookFailure);
+    }
+
     private Admission require(Variant variant, model.AccountScope scope, boolean explicitOnly) {
         State state = states.get(variant);
         state.demanded = true;

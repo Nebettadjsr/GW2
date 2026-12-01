@@ -1,0 +1,8 @@
+[
+  {"id": 19721,
+   "buys":  [{"listings": 3, "unit_price": 90, "quantity": 120}, {"listings": 1, "unit_price": 80, "quantity": 30}, {"listings": 2, "unit_price": 70, "quantity": 5}],
+   "sells": [{"listings": 1, "unit_price": 100, "quantity": 10}, {"listings": 4, "unit_price": 110, "quantity": 250}]},
+  {"id": 19700,
+   "buys":  [],
+   "sells": [{"listings": 2, "unit_price": 5000, "quantity": 7}]}
+]

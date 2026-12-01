@@ -48,4 +48,9 @@ public class TradingPostPriceRefreshService {
         if (allowForge) gateway.syncTpPricesForProfit(scope, true);
         else gateway.syncTpPricesForProfit(scope);
     }
+
+    /** Order-book refresh for the given ids (only missing or older than ten minutes are fetched); same shared exclusion. */
+    public synchronized void refreshOrderBooks(java.util.Collection<Integer> itemIds) throws Exception {
+        gateway.syncOrderBooks(itemIds);
+    }
 }
