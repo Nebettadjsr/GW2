@@ -1004,9 +1004,10 @@ Theme [Order Book](ideas/ORDER_BOOK.md), REQ-OB-1 to REQ-OB-9. The order book of
   units are k times the output quantity (for an expected yield, the expected units of section 16
   rounded down to whole units). Buy-versus-craft choices stay those of the unit-quote plan (no mixed
   optimization at depth).
-- **AC-OB-4 Real total.** The real total profit for k crafts is the depth sale proceeds less fee, less
-  the depth purchase cost, less the vendor, opportunity and Research Note costs of the first k accepted
-  crafts.
+- **AC-OB-4 Real total.** The real total profit for k crafts is the sale proceeds (at depth for instant
+  sell, at the unit quote for listing sell) less the 15% fee, less every purchase of the first k
+  accepted crafts (instant purchases at depth, listing-buy purchases at the unit quote, vendor cash),
+  less their owned-material opportunity cost and Research Note cost.
 - **AC-OB-5 Planned count.** The planned count is the k with the highest real total profit among the
   eligible counts (AC-OB-6, AC-OB-7) and k = 0, which has a real total of zero; the smallest such k on a
   tie. It never exceeds n. A planned count of 0 means no craft is worth making at depth (for example,
