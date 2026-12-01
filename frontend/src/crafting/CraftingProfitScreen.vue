@@ -7,6 +7,7 @@ import {
   type EffectiveSettings
 } from '@/api/types'
 import PageHeader from '@/shell/PageHeader.vue'
+import HiddenByFilters from '@/shell/HiddenByFilters.vue'
 import { pendingProfitSearch, takeProfitSearch } from '@/materials/profitSearchIntent'
 import { useMaterialProtection } from '@/materials/materialProtectionState'
 import AboutTradingPostPrices from '@/items/AboutTradingPostPrices.vue'
@@ -142,10 +143,17 @@ onDeactivated(() => {
   }
 })
 
-/** Search handed over by Bank/Materials "Open Crafting Profit": fills the existing search, nothing else changes. */
+/**
+ * Search handed over by Bank/Materials "Open Crafting Profit": the calculation settings and display
+ * filters return to their defaults and the item is put in the search (`docs/UI_SPEC.md` section 1).
+ * Kept items (material protection) are not part of this and stay as they are.
+ */
 function takeSearchIntent(): void {
   const text = takeProfitSearch(protection.state.accountId)
-  if (text !== null) table.searchText.value = text
+  if (text === null) return
+  table.resetDisplayFilters()
+  table.searchText.value = text
+  void profit.resetToDefaults()
 }
 watch(pendingProfitSearch, takeSearchIntent, { immediate: true })
 onActivated(() => {
@@ -212,8 +220,10 @@ const isActiveRefresh = computed(
   () => profit.isProvisional.value && profit.isRecovering.value && profit.recoveryFailure.value === null
 )
 
+/** Nothing is listed and no display filter is why: the search itself finds nothing. */
 const isFilteredEmpty = computed(
   () => profit.rows.value.length > 0 && table.matchingRows.value.length === 0
+    && table.hiddenByFiltersCount.value === 0
 )
 
 const displayedCount = computed(() => table.visibleRows.value.length)
@@ -522,6 +532,7 @@ function onMaximumDisplayedChange(event: Event): void {
 
           <template v-else>
             <div
+              v-if="table.matchingRows.value.length > 0"
               class="table-region"
               role="region"
               aria-label="Crafting opportunities, scrollable"
@@ -536,6 +547,10 @@ function onMaximumDisplayedChange(event: Event): void {
                 @select="onSelect"
               />
             </div>
+            <HiddenByFilters
+              :count="table.hiddenByFiltersCount.value"
+              @show="table.showHiddenByFilters()"
+            />
           </template>
         </template>
       </section>

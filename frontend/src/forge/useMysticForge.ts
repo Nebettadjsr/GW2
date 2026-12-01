@@ -3,7 +3,7 @@ import { connection } from '@/api/accountSession'
 import { ACCOUNT_CHANGED_CODE, ApiRequestError } from '@/api/http'
 import type { MysticForgeApi } from '@/api/mysticForgeApi'
 import type { ForgeCatalogue, ForgeProject, ForgeRecipeRow, ForgeSettings } from '@/api/types'
-import { readForgePreferences, saveForgePreferences } from './forgePreferences'
+import { DEFAULT_FORGE_SETTINGS, readForgePreferences, saveForgePreferences } from './forgePreferences'
 
 export { DEFAULT_FORGE_SETTINGS } from './forgePreferences'
 
@@ -141,21 +141,51 @@ export function useMysticForge(api: MysticForgeApi, sleep: (ms: number) => Promi
     rarities.sort((a, b) => rank(a) - rank(b) || a.localeCompare(b))
     return [{ id: 'ALL', label: 'All rarities' }, ...rarities.map(id => ({ id, label: id }))]
   })
-  const filtered = computed(() => {
+  const tabMatches = (row: ForgeRecipeRow) => tab.value === 'ALL' || row.category === tab.value
+  const subtypeMatches = (row: ForgeRecipeRow) => subtype.value === 'ALL' || (tab.value === 'ARMOR' ? row.weightClass
+    : tab.value === 'MATERIALS' ? `T${row.materialTier}` : tab.value === 'OTHER' ? otherType(row) : row.itemSubtype) === subtype.value
+  const rarityMatches = (row: ForgeRecipeRow) => rarity.value === 'ALL' || row.rarity === rarity.value
+  /** Rows the search alone lists, before category, type and rarity are applied. */
+  const searchMatching = computed(() => {
     const needle = query.value.trim().toLowerCase()
     const words = needle === '' ? [] : needle.split(/\s+/)
-    const matching = rows.value
-      .filter((row) => tab.value === 'ALL' || row.category === tab.value)
-      .filter((row) => subtype.value === 'ALL' || (tab.value === 'ARMOR' ? row.weightClass
-        : tab.value === 'MATERIALS' ? `T${row.materialTier}` : tab.value === 'OTHER' ? otherType(row) : row.itemSubtype) === subtype.value)
-      .filter((row) => rarity.value === 'ALL' || row.rarity === rarity.value)
-      .filter((row) => matchesQuery(row, words))
+    return rows.value.filter((row) => matchesQuery(row, words))
+  })
+  function groupSorted(matching: readonly ForgeRecipeRow[]): ForgeRecipeRow[] {
     // Filter before grouping so a rarity or exact item/recipe-id search can open that variant directly.
     const unique = new Map<string, ForgeRecipeRow>()
     for (const row of matching) if (!unique.has(itemGroup(row))) unique.set(itemGroup(row), row)
     return [...unique.values()]
       .sort((a, b) => (a.name ?? `~${a.outputItemId}`).localeCompare(b.name ?? `~${b.outputItemId}`) || a.recipeId - b.recipeId)
+  }
+  const filtered = computed(() => groupSorted(searchMatching.value
+    .filter((row) => tabMatches(row) && subtypeMatches(row) && rarityMatches(row))))
+  /** The browse filters that exclude at least one result the search would list. */
+  const hidingFilters = computed(() => ({
+    tab: searchMatching.value.some((row) => !tabMatches(row)),
+    subtype: searchMatching.value.some((row) => !subtypeMatches(row)),
+    rarity: searchMatching.value.some((row) => !rarityMatches(row))
+  }))
+  /** How many listed items the category, type and rarity filters hide (the search itself is not counted). */
+  const hiddenByFilters = computed(() => {
+    const h = hidingFilters.value
+    if (!h.tab && !h.subtype && !h.rarity) return 0
+    return Math.max(0, groupSorted(searchMatching.value).length - filtered.value.length)
   })
+  /** Switches off exactly the filters that hide something; search and settings stay. */
+  function showHiddenByFilters(): void {
+    const h = hidingFilters.value
+    if (h.tab) setTab('ALL')
+    if (h.subtype) setSubtype('ALL')
+    if (h.rarity) setRarity('ALL')
+  }
+  /** A right-click arrival: category All, no type or rarity filter, default calculation settings. */
+  function resetToDefaults(): void {
+    setTab('ALL')
+    subtype.value = 'ALL'
+    rarity.value = 'ALL'
+    setSettings({ ...DEFAULT_FORGE_SETTINGS })
+  }
   const visible = computed(() => filtered.value.slice(0, visibleLimit.value))
   const selectedRow = computed(() => rows.value.find((row) => row.recipeId === selectedRecipeId.value) ?? null)
   // Material pages expose only their applicable controls; hidden equipment options must not affect their plan.
@@ -509,7 +539,7 @@ export function useMysticForge(api: MysticForgeApi, sleep: (ms: number) => Promi
   onScopeDispose(() => { disposed = true; active = false; clearTimers(); ++token; ++catalogueToken })
 
   return {
-    catalogue, catalogueLoading, catalogueError, catalogueStalled, retryCatalogue, tab, subtype, subtypeOptions, rarity, rarityOptions, query, visibleLimit, filtered, visible, selectedRecipeId,
+    catalogue, catalogueLoading, catalogueError, catalogueStalled, retryCatalogue, tab, subtype, subtypeOptions, rarity, rarityOptions, query, visibleLimit, filtered, hiddenByFilters, showHiddenByFilters, resetToDefaults, visible, selectedRecipeId,
     selectedRow, selectedPaths, selectPath, targetText, settings: effectiveSettings, setSettings, preferencesUnavailable, project, currentProject, projectLoading, projectError, pending, sourceRefreshing, sourceError, stalled, retry, loadCatalogue, open, back, setTarget,
     activate, deactivate, setTab, setSubtype, setRarity, setQuery, showMore
   }

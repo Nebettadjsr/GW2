@@ -64,6 +64,12 @@ export interface ProfitTableView {
   visibleRows: ComputedRef<CraftingRow[]>
   /** How many matching rows the display limit is currently holding back. */
   hiddenByLimitCount: ComputedRef<number>
+  /** How many rows the search lists but the display filters hide (0 while no filter hides anything). */
+  hiddenByFiltersCount: ComputedRef<number>
+  /** Switches off exactly the display filters that hide a searched row; search and the rest stay. */
+  showHiddenByFilters(): void
+  /** The three display filters back to their initial (enabled) state; search, sort and limit stay. */
+  resetDisplayFilters(): void
 
   /** The selected recipe's identity — never a row number, which sorting and filtering would move. */
   selectedRecipeId: Ref<number | null>
@@ -97,10 +103,12 @@ export function useProfitTableView(
    * Search and filters run before the sort, and the sort before the cut-off, so Show all reveals the
    * rest of *this* matching set rather than an unrelated unfiltered one.
    */
+  const searchedRows = computed<CraftingRow[]>(() =>
+    rows.value.filter((row) => matchesSearch(row, searchText.value) || recursiveMatchIds.value.has(row.recipeId))
+  )
+
   const matchingRows = computed<CraftingRow[]>(() => {
-    const matching = rows.value.filter(
-      (row) => (matchesSearch(row, searchText.value) || recursiveMatchIds.value.has(row.recipeId)) && matchesDisplayFilters(row)
-    )
+    const matching = searchedRows.value.filter(matchesDisplayFilters)
     return matching.sort((left, right) => compareRows(left, right, sortKey.value, sortDirection.value))
   })
 
@@ -109,6 +117,28 @@ export function useProfitTableView(
   )
 
   const hiddenByLimitCount = computed<number>(() => matchingRows.value.length - visibleRows.value.length)
+
+  /** A filter hides something when it, alone, excludes at least one row the search lists. */
+  const hidingFilters = computed(() => ({
+    zero: hideZeroCraftable.value && searchedRows.value.some(isZeroCraftable),
+    notAllowed: hideNotAllowed.value && searchedRows.value.some(isNotAllowed),
+    nonPositive: hideNonPositiveProfit.value && searchedRows.value.some(isNonPositiveProfit)
+  }))
+
+  const hiddenByFiltersCount = computed<number>(() => searchedRows.value.length - matchingRows.value.length)
+
+  function showHiddenByFilters(): void {
+    const hiding = hidingFilters.value
+    if (hiding.zero) hideZeroCraftable.value = false
+    if (hiding.notAllowed) hideNotAllowed.value = false
+    if (hiding.nonPositive) hideNonPositiveProfit.value = false
+  }
+
+  function resetDisplayFilters(): void {
+    hideZeroCraftable.value = true
+    hideNotAllowed.value = true
+    hideNonPositiveProfit.value = true
+  }
 
   /**
    * Each test reads one supplied field and treats "not supplied" as its own answer. A count the
@@ -120,10 +150,22 @@ export function useProfitTableView(
     return value !== null && value <= 0
   }
 
+  function isZeroCraftable(row: CraftingRow): boolean {
+    return row.craftableCount === 0
+  }
+
+  function isNotAllowed(row: CraftingRow): boolean {
+    return row.resultAvailable && row.blockedReason === RECIPE_NOT_ALLOWED
+  }
+
+  function isNonPositiveProfit(row: CraftingRow): boolean {
+    return isNonPositive(row.profitCopper) || isNonPositive(row.totalProfitCopper)
+  }
+
   function matchesDisplayFilters(row: CraftingRow): boolean {
-    if (hideZeroCraftable.value && row.craftableCount === 0) return false
-    if (hideNotAllowed.value && row.resultAvailable && row.blockedReason === RECIPE_NOT_ALLOWED) return false
-    if (hideNonPositiveProfit.value && (isNonPositive(row.profitCopper) || isNonPositive(row.totalProfitCopper))) return false
+    if (hideZeroCraftable.value && isZeroCraftable(row)) return false
+    if (hideNotAllowed.value && isNotAllowed(row)) return false
+    if (hideNonPositiveProfit.value && isNonPositiveProfit(row)) return false
     return true
   }
 
@@ -190,6 +232,9 @@ export function useProfitTableView(
     matchingRows,
     visibleRows,
     hiddenByLimitCount,
+    hiddenByFiltersCount,
+    showHiddenByFilters,
+    resetDisplayFilters,
     selectedRecipeId,
     selectedRow,
     selectionHiddenReason,

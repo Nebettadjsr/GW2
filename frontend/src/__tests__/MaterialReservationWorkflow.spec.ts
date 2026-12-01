@@ -314,7 +314,7 @@ describe('reservation edits through the real kept-alive workspace', () => {
     expect(calls(TABLE)).toHaveLength(2)
   })
 
-  it('prefills cached ingredient search without a calculation and preserves settings and browser history', async () => {
+  it('prefills cached ingredient search with one default calculation and keeps the display limit and browser history', async () => {
     const app = await open()
     await app.get('[data-test="scope-selector"]').setValue('DISCIPLINE|Chef')
     await flushPromises()
@@ -332,16 +332,18 @@ describe('reservation edits through the real kept-alive workspace', () => {
     expect(lookup.method).toBe('GET')
     expect(new URL(lookup.path, window.location.origin).searchParams.get('query')).toBe('Copper Ore')
     expect(app.findAll('[data-test="profit-row"]').map(row => row.text())).toEqual([expect.stringContaining('Iron Ingot')])
-    expect(calls(TABLE)).toHaveLength(before)
+    // The right-click entry resets the calculation settings (scope included) with exactly one default calculation.
+    expect(calls(TABLE)).toHaveLength(before + 1)
+    expect(lastRequest().settings).toBeUndefined()
     expect(calls(DETAIL)).toHaveLength(0)
-    expect((app.get('[data-test="scope-selector"]').element as HTMLSelectElement).value).toBe('DISCIPLINE|Chef')
+    expect((app.get('[data-test="scope-selector"]').element as HTMLSelectElement).value).toBe('ALL')
     expect((app.get('[data-test="max-displayed"]').element as HTMLInputElement).value).toBe('7')
     window.history.back()
     await vi.waitFor(() => expect(app.find('[data-test="bank-screen"]').exists()).toBe(true))
     window.history.forward()
     await vi.waitFor(() => expect(app.find('[data-test="profit-table"]').exists()).toBe(true))
     expect((app.get('[data-test="search"]').element as HTMLInputElement).value).toBe('Copper Ore')
-    expect(calls(TABLE)).toHaveLength(before)
+    expect(calls(TABLE)).toHaveLength(before + 1)
     expect(window.location.href).not.toContain('SYNTHETIC-235-KEY')
     expect(pendingProfitSearch.value).toBeNull()
   })
@@ -365,7 +367,7 @@ describe('reservation edits through the real kept-alive workspace', () => {
     // Iron Ingot has neither 19698 in its output identity nor a supplied ingredient name. Its
     // presence therefore depends on the fixture's explicit cached consumer recipe ID (11).
     expect(app.findAll('[data-test="profit-row"]').map(row => row.text())).toEqual([expect.stringContaining('Iron Ingot')])
-    expect(calls(TABLE)).toHaveLength(before)
+    expect(calls(TABLE)).toHaveLength(before + 1) // the arrival's one default calculation
     expect(calls(DETAIL)).toHaveLength(0)
     expect(window.location.hash).toBe('#/crafting')
   })

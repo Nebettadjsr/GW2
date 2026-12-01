@@ -9,6 +9,7 @@ import CoinAmount from '@/items/CoinAmount.vue'
 import { itemRarityColor } from '@/items/itemRarity'
 import TradingPostPriceDisclaimer from '@/items/TradingPostPriceDisclaimer.vue'
 import PageHeader from '@/shell/PageHeader.vue'
+import HiddenByFilters from '@/shell/HiddenByFilters.vue'
 import ResearchNoteEstimatePopup from '@/crafting/ResearchNoteEstimatePopup.vue'
 import MysticForgeNode from './MysticForgeNode.vue'
 import ForgeEquipmentDetail from './ForgeEquipmentDetail.vue'
@@ -38,6 +39,8 @@ function takeSearchIntent(): void {
   if (itemId === null) return
   // KeepAlive may preserve an open project: close it so the requested overview is visible at once.
   if (f.selectedRecipeId.value !== null) f.back()
+  // Only this entry resets: category, type, rarity and the calculation settings return to their defaults.
+  f.resetToDefaults()
   f.setQuery(String(itemId))
 }
 watch(pendingForgeSearch, takeSearchIntent, { immediate: true })
@@ -108,7 +111,7 @@ async function back(): Promise<void> {
         <button type="button" data-test="forge-catalogue-retry" @click="f.retryCatalogue()">Retry</button></p>
       <div v-if="f.catalogue.value" id="forge-results" class="forge-results">
         <p class="forge-count" data-test="forge-count" aria-live="polite">{{ f.filtered.value.length }} items</p>
-        <p v-if="!f.filtered.value.length" class="forge-note">No matching recipes.</p>
+        <p v-if="!f.filtered.value.length && f.hiddenByFilters.value === 0" class="forge-note">No matching recipes.</p>
         <ul class="forge-list">
           <li v-for="r in f.visible.value" :key="r.recipeId">
             <button type="button" class="forge-row" :data-recipe-id="r.recipeId" data-test="forge-row" @click="open(r)">
@@ -129,6 +132,7 @@ async function back(): Promise<void> {
         <button v-if="f.filtered.value.length > f.visible.value.length" type="button" data-test="forge-more" @click="f.showMore()">
           Show more ({{ f.filtered.value.length - f.visible.value.length }} more)
         </button>
+        <HiddenByFilters :count="f.hiddenByFilters.value" @show="f.showHiddenByFilters()" />
         <TradingPostPriceDisclaimer />
       </div>
     </div>

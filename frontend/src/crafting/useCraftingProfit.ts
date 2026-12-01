@@ -134,6 +134,11 @@ export interface CraftingProfitState {
   reload(): Promise<void>
   selectScope(scopeOptionId: string): Promise<void>
   applySettings(settings: EffectiveSettings): Promise<void>
+  /**
+   * The right-click entry: scope and calculation settings return to the backend's defaults with one
+   * request (none when the page has not opened yet — its opening request already uses them).
+   */
+  resetToDefaults(): Promise<void>
   /** Starts one new bounded recovery cycle for the current selection. */
   retryRefresh(): Promise<void>
 }
@@ -701,6 +706,15 @@ export function useCraftingProfit(
 
     async selectScope(scopeOptionId: string): Promise<void> {
       selectedScopeId.value = scopeOptionId
+      await requestProfit(currentRequest())
+    },
+
+    async resetToDefaults(): Promise<void> {
+      settings.value = null
+      selectedScopeId.value = null
+      if (!opened) return
+      // Re-read the selector so the default scope entry is selected again; the request omits scope and settings.
+      await loadSelectorOptions()
       await requestProfit(currentRequest())
     },
 
