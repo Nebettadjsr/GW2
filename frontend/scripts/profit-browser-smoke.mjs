@@ -1543,7 +1543,7 @@ async function run() {
       `The empty list did not say the result set was intact: "${emptyText}"`
     )
     const restrictions = await textOf(page, '[data-test="active-restrictions"]')
-    for (const part of ['search', 'not allowed', 'profit per craft']) {
+    for (const part of ['search', 'not allowed', 'profit of 0 or less']) {
       check(restrictions.includes(part), `The empty list did not name "${part}": "${restrictions}"`)
     }
     check(

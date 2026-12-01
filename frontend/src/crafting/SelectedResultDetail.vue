@@ -20,9 +20,8 @@ import {
 import { keepTargetNote, RESOLUTION_SETTINGS_KEY } from './resolutionPresentation'
 import { incompleteNote, isForgeRow, materialLabel, recipeLabel, wikiUrl, yieldSummary } from './recipeLabel'
 import {
-  isDepthPriced,
+  itemCountText,
   isOrderBookUnavailable,
-  ORDER_BOOK_TOTAL_LABEL,
   ORDER_BOOK_UNAVAILABLE_NOTE,
   stopReasonText
 } from './orderBookPresentation'
@@ -54,10 +53,13 @@ const wikiHref = computed(() =>
   props.row === null ? null : wikiUrl(props.row.outputName)
 )
 
-const depthPriced = computed(() => props.row !== null && isDepthPriced(props.row))
 const bookUnavailable = computed(() => props.row !== null && isOrderBookUnavailable(props.row))
 const stopReason = computed(() =>
   props.row === null ? null : stopReasonText(props.row, props.resolutionDetail?.tree ?? null)
+)
+
+const countText = computed(() =>
+  props.row === null ? formatCount(outputItemCount.value) : itemCountText(props.row, outputItemCount.value)
 )
 
 const totalsLabel = computed(() => {
@@ -283,14 +285,14 @@ function materialQuoteText(item: MissingItem): string {
             No. craftable Items
           </dt>
           <dd class="numeric calculation__info">
-            {{ formatCount(outputItemCount) }}
+            {{ countText }}
             <span v-if="expectedSellableNote !== null" class="meta expected-note" data-test="expected-sellable">{{ expectedSellableNote }}</span>
           </dd>
+          <dd v-if="stopReason !== null" class="calculation__reason" data-test="order-book-stop-reason">{{ stopReason }}</dd>
 
           <!-- Revenue -->
           <dt class="calculation__subtotal">
             Total sell value
-            <span v-if="depthPriced" class="value-note" data-test="detail-order-book-label">{{ ORDER_BOOK_TOTAL_LABEL }}</span>
           </dt>
           <dd class="numeric calculation__subtotal">
             <span
@@ -342,7 +344,6 @@ function materialQuoteText(item: MissingItem): string {
 
           <dt>
             Bought materials
-            <span v-if="depthPriced" class="value-note" data-test="detail-order-book-label">{{ ORDER_BOOK_TOTAL_LABEL }}</span>
           </dt>
           <dd class="numeric">
             <span
@@ -356,7 +357,6 @@ function materialQuoteText(item: MissingItem): string {
           <!-- Result -->
           <dt class="calculation__result">
             Profit
-            <span v-if="depthPriced" class="value-note" data-test="detail-order-book-label">{{ ORDER_BOOK_TOTAL_LABEL }}</span>
             <span
               class="value-note"
               data-test="detail-total-profit-fee-note"
@@ -382,7 +382,6 @@ function materialQuoteText(item: MissingItem): string {
           </dd>
         </dl>
 
-        <p v-if="stopReason !== null" class="meta" data-test="order-book-stop-reason">{{ stopReason }}</p>
         <p v-if="bookUnavailable" class="meta" data-test="order-book-unavailable">{{ ORDER_BOOK_UNAVAILABLE_NOTE }}</p>
 
         <p
@@ -583,6 +582,12 @@ function materialQuoteText(item: MissingItem): string {
 
 .calculation dd {
   white-space: nowrap;
+}
+
+/* The stop reason sits directly under the count, across the full calculation width, in body text. */
+.calculation dd.calculation__reason {
+  grid-column: 1 / -1;
+  white-space: normal;
 }
 
 /* Second row of a currency: small, slightly indented beneath its label. */

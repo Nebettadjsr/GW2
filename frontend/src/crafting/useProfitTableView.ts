@@ -116,10 +116,14 @@ export function useProfitTableView(
    * recipe reported as not allowed, and an absent profit is not a profit of zero or less — so a
    * filter only ever hides a row the backend positively described that way (DOMAIN_SPEC 2.1.1).
    */
+  function isNonPositive(value: number | null): boolean {
+    return value !== null && value <= 0
+  }
+
   function matchesDisplayFilters(row: CraftingRow): boolean {
     if (hideZeroCraftable.value && row.craftableCount === 0) return false
     if (hideNotAllowed.value && row.resultAvailable && row.blockedReason === RECIPE_NOT_ALLOWED) return false
-    if (hideNonPositiveProfit.value && row.profitCopper !== null && row.profitCopper <= 0) return false
+    if (hideNonPositiveProfit.value && (isNonPositive(row.profitCopper) || isNonPositive(row.totalProfitCopper))) return false
     return true
   }
 

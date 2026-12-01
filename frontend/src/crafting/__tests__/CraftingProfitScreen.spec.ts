@@ -97,14 +97,27 @@ function isChecked(wrapper: VueWrapper, test: string): boolean {
 }
 
 describe('CraftingProfitScreen', () => {
-  // Changed: the red TP price warning was replaced by the order-book note (UI_SPEC AC-OB-UI-2, AC-OB-UI-5).
-  it('shows the order-book note instead of the TP price warning beside calculated opportunities', async () => {
+  // Changed: the list note was replaced by the gold "About TP prices" button (UI_SPEC AC-OB-UI-2, AC-OB-UI-5).
+  it('shows the About TP prices button instead of the red warning or a note', async () => {
     const wrapper = await openScreen(new FakeCraftingApi())
 
     expect(wrapper.find('[data-test="tp-price-disclaimer-trigger"]').exists()).toBe(false)
     expect(wrapper.find('[data-test="tp-price-disclaimer-dialog"]').exists()).toBe(false)
-    expect(wrapper.find('[data-test="order-book-note"]').text())
-      .toBe('Totals use the order book for instant buy and sell.')
+    expect(wrapper.find('[data-test="order-book-note"]').exists()).toBe(false)
+    expect(wrapper.find('[data-test="tp-about-trigger"]').text()).toContain('About TP prices')
+    const dialog = wrapper.find('[data-test="tp-about-dialog"]')
+    expect(dialog.find('h2').text()).toBe('About TP prices')
+    const text = dialog.text().replace(/\s+/g, '')
+    const squash = (value: string): string => value.replace(/\s+/g, '')
+    expect(text).toContain(squash('Our calculations use the Trading Post order book: every price and how many items are offered at it.'))
+    expect(text).toContain(squash('Example: you need 10 Silk Scraps'))
+    expect(text).toContain(squash('Best price 10 × 1s 0c = 10s 0c'))
+    expect(text).toContain(squash('But only 3 are offered at 1s 0c, the rest costs 2s 0c:'))
+    expect(text).toContain(squash('Real cost 3 × 1s 0c + 7 × 2s 0c = 17s 0c'))
+    expect(text).toContain(squash('So Crafting Profit only plans as many crafts as stay profitable at real prices.'))
+    expect(dialog.find('.tp-about__bridge').exists()).toBe(true)
+    expect(dialog.find('.tp-about__gold').text()).toBe('17s 0c')
+    expect(dialog.find('[data-test="tp-about-close"]').exists()).toBe(true)
   })
 
   it('asksTheBackendForItsOwnDefaultsWhenOpened', async () => {
@@ -842,11 +855,11 @@ describe('CraftingProfitScreen', () => {
     const restrictions = wrapper.find('[data-test="active-restrictions"]').text()
     expect(restrictions).toContain('craftable count of 0')
     expect(restrictions).toContain('not allowed')
-    expect(restrictions).toContain('profit per craft')
+    expect(restrictions).toContain('hiding a profit of 0 or less')
 
     // Only what is actually applied is named: a filter switched off leaves the list.
     await wrapper.find('[data-test="filter-non-positive-profit"]').setValue(false)
-    expect(wrapper.find('[data-test="active-restrictions"]').text()).not.toContain('profit per craft')
+    expect(wrapper.find('[data-test="active-restrictions"]').text()).not.toContain('profit of 0 or less')
 
     // The controls stay reachable so the user can undo what emptied the list.
     expect(wrapper.find('[data-test="display-controls"]').exists()).toBe(true)

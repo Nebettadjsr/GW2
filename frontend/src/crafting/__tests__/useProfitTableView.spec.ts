@@ -303,4 +303,15 @@ describe('useProfitTableView', () => {
     expect(view.selectionHiddenReason.value).toBe('filtered')
     expect(view.selectedRow.value?.recipeId).toBe(notAllowedRow.recipeId)
   })
+
+  it('hidesARowWithPositivePerCraftProfitButNonPositiveTotalProfitOnlyWhileTheFilterIsOn', () => {
+    // Per craft +38s at the best price, but the depth total is a loss: the filter must not be bypassed.
+    const depthLoss: CraftingRow = { ...profitableRow, recipeId: 999, profitCopper: 3800, totalProfitCopper: -15000 }
+    const view = viewOf([depthLoss, profitableRow])
+
+    expect(idsOf(view)).toContain(depthLoss.recipeId)
+    view.hideNonPositiveProfit.value = true
+    expect(idsOf(view)).not.toContain(depthLoss.recipeId)
+    expect(idsOf(view)).toEqual([profitableRow.recipeId])
+  })
 })

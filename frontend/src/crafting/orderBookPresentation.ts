@@ -1,11 +1,9 @@
 import type { CraftingRow, ResolutionNode } from '@/api/types'
 import { formatCount } from './formatCopper'
 
-/** Wording of the order-book display (UI_SPEC section 9). The backend's values are shown, never recomputed. */
-export const ORDER_BOOK_LIST_NOTE = 'Totals use the order book for instant buy and sell.'
-export const ORDER_BOOK_LOADING_MARKER = 'checking order book'
-export const ORDER_BOOK_UNAVAILABLE_NOTE = 'order book unavailable, best price only'
-export const ORDER_BOOK_TOTAL_LABEL = 'order book'
+/** Wording of the price display (UI_SPEC section 9). The backend's values are shown, never recomputed. */
+export const ORDER_BOOK_LOADING_MARKER = 'checking prices'
+export const ORDER_BOOK_UNAVAILABLE_NOTE = 'best offer only'
 
 /** True when the row's totals were priced at order-book depth. */
 export function isDepthPriced(row: CraftingRow): boolean {
@@ -33,6 +31,19 @@ export function craftCountText(row: CraftingRow): string {
   return formatCount(row.craftableCount)
 }
 
+/** "70 of 250" items when fewer crafts are planned than possible; the item count alone otherwise (never "0 of …"). */
+export function itemCountText(row: CraftingRow, itemCount: number | null): string {
+  const book = row.orderBook
+  if (book?.state === 'APPLIED' && itemCount !== null) {
+    const planned = book.plannedCount ?? null
+    const possible = book.possibleCount ?? null
+    if (planned !== null && possible !== null && planned > 0 && planned < possible) {
+      return `${formatCount(itemCount)} of ${formatCount(possible * row.outputCount)}`
+    }
+  }
+  return formatCount(itemCount)
+}
+
 function findItemName(node: ResolutionNode | null, itemId: number): string | null {
   if (node === null) return null
   if (node.itemId === itemId && node.itemName !== null) return node.itemName
@@ -56,20 +67,18 @@ export function stopReasonText(row: CraftingRow, tree: ResolutionNode | null = n
   if (book?.state !== 'APPLIED') return null
   const planned = book.plannedCount ?? 0
   const possible = book.possibleCount ?? 0
-  const lossRow = (book.totalProfitCopper ?? 0) <= 0 && planned > 0
-  if (!lossRow && planned >= possible) return null
+  // A loss row shows no line: the red total already says it. Nothing to explain when every craft is planned.
+  if ((book.totalProfitCopper ?? 0) <= 0 || planned >= possible) return null
 
   switch (book.stopReason) {
     case 'LOSS':
-      return (book.lossPoint ?? 1) <= 1
-        ? 'Craft 1 already loses money at order-book prices.'
-        : `Craft ${book.lossPoint} would lower the total profit.`
+      return `Craft ${book.lossPoint ?? planned + 1} would lower the total profit`
     case 'NO_GAIN':
-      return 'More crafts add no profit.'
+      return 'More crafts add no profit'
     case 'MARKET':
-      return `The market covers only ${formatCount(planned)}: ${limitingItemName(row, tree)}.`
+      return `Trading Post runs out of ${limitingItemName(row, tree)}`
     case 'BUDGET':
-      return 'Max buy reached at order-book prices.'
+      return 'Max buy reached'
     default:
       return null
   }
