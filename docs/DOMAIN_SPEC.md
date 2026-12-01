@@ -1011,8 +1011,14 @@ Theme [Order Book](ideas/ORDER_BOOK.md), REQ-OB-1 to REQ-OB-9. The order book of
 - **AC-OB-5 Planned count.** The planned count is the k with the highest real total profit among the
   eligible counts (AC-OB-6, AC-OB-7) and k = 0, which has a real total of zero; the smallest such k on a
   tie. It never exceeds n. A planned count of 0 means no craft is worth making at depth (for example,
-  the first craft already exhausts the cheapest listings): the row reports zero crafts and zero totals,
-  is not profitable, and never recommends a losing trade.
+  the first craft already exhausts the cheapest listings). When at least one count k ≥ 1 is eligible, such
+  a row is a **loss row**, like every row that is unprofitable at the unit quotes: it still reports what
+  the player can make, namely the largest eligible count (n, or fewer when the market or the budget
+  limits it, AC-OB-6 and AC-OB-7), with the real totals for that count, which are not positive; its stop
+  reason is `LOSS` when craft 1 loses money and `NO_GAIN` when it only breaks even. When no
+  count k ≥ 1 is eligible (the market or the budget at depth does not allow even one craft), the row
+  reports zero crafts with stop reason `MARKET` or `BUDGET`, as for any craft that cannot be made. It is never shown as zero crafts merely for being
+  unprofitable, and never with a profit it would not make (owner, 2026-12-01).
 - **AC-OB-6 Market cap.** k is only considered when the sell listings cover every instant-bought
   quantity and the buy orders absorb the instant-sold quantity. When the market is the limit, the
   limiting item is recorded.
@@ -1024,9 +1030,9 @@ Theme [Order Book](ideas/ORDER_BOOK.md), REQ-OB-1 to REQ-OB-9. The order book of
   limiting item) when craft k+1 exceeds the market, `BUDGET` when it exceeds the budget, `LOSS` when it
   would lower the real total (its number is the loss point; craft 1 when k is 0), and `NO_GAIN` when it
   would leave the real total unchanged.
-- **AC-OB-9 Result values.** For a depth-priced row the reported craft count is the planned count, and
-  n is reported as the possible count. Total buy cost, total sell value and total profit are the depth
-  values for the planned count; the shopping list and the resolution explain the planned count. Unit
+- **AC-OB-9 Result values.** For a depth-priced row the reported craft count is the planned count (for a
+  loss row the count of AC-OB-5), and n is reported as the possible count. Total buy cost, total sell value and total profit are the depth
+  values for the reported count; the shopping list and the resolution explain the reported count. Unit
   quotes, per-craft revenue and per-craft profit stay at the unit quotes (REQ-OB-5).
 - **AC-OB-10 Freshness.** Order books are shared by all accounts and reused for ten minutes per item;
   missing or older ones are refreshed in the background like quotes (section 40) and never delay a
