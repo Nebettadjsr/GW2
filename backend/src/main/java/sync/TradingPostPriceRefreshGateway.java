@@ -34,4 +34,8 @@ public class TradingPostPriceRefreshGateway {
         if (allowForge) TpSync.syncTpPricesForProfit(scope, parser.MysticForgeCatalogLoader.bundled().itemIds());
         else TpSync.syncTpPricesForProfit(scope);
     }
+
+    public void syncOrderBooks(java.util.Collection<Integer> itemIds) throws Exception {
+        OrderBookSync.syncOrderBooks(itemIds);
+    }
 }

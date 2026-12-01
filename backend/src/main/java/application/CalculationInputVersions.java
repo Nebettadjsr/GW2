@@ -75,6 +75,23 @@ public final class CalculationInputVersions {
     }
 
     /**
+     * Coverage of the shared order books of a set of item ids, in the same {@link CalculationFreshness.PriceCoverage}
+     * form as quote coverage (fresh = younger than ten minutes, stale = older, missing = never stored). The
+     * {@code quoteVersion} digests every stored book of the set, so a changed book is a changed identity.
+     */
+    public static final class DatabaseOrderBookCoverageReader {
+
+        public CalculationFreshness.PriceCoverage read(Connection con, java.util.Set<Integer> itemIds) throws SQLException {
+            if (con == null) return CalculationFreshness.PriceCoverage.none();
+            repo.tp.OrderBookRepository.Coverage c = repo.tp.OrderBookRepository.coverage(con, itemIds);
+            if (c.requiredItems() == 0) return CalculationFreshness.PriceCoverage.none();
+            return new CalculationFreshness.PriceCoverage(c.requiredItems(), c.freshItems(), c.staleItems(),
+                    c.missingItems(), c.oldestFetchedAt(), c.newestFetchedAt(),
+                    c.staleItems() == 0 && c.missingItems() == 0, c.version());
+        }
+    }
+
+    /**
      * Reads one account's source markers, completion instant <em>and</em> generation.
      * Freshness identifies the captured account and source generations, never later live markers.
      *
