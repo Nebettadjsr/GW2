@@ -146,6 +146,37 @@ describe('Crafting Profit right-click arrival after leaving the page', () => {
     expect(api.profitRequests).toHaveLength(before + 1)
     expect(api.profitRequests.at(-1)?.settings).toBeUndefined()
   })
+
+  it('doesNotCalculateWhenTheSettingsAlreadyAreTheDefaults', async () => {
+    const api = new FakeCraftingApi()
+    const w = await openScreen(api)
+    const before = api.profitRequests.length
+    requestProfitSearch(ACCOUNT, 'Iron Ore')
+    await flushPromises()
+    expect(api.profitRequests).toHaveLength(before)
+    expect((w.find('[data-test="search"]').element as HTMLInputElement).value).toBe('Iron Ore')
+  })
+
+  it('doesNotCalculateOffscreenWhenTheSelectorResolvesAfterLeavingAndCalculatesOnceOnReturn', async () => {
+    const api = new FakeCraftingApi()
+    const w = await mountShell(api)
+    await w.find('[data-test="setting-allowBuying"]').setValue(true)
+    await flushPromises()
+    const before = api.profitRequests.length
+    const selector = deferred<typeof selectorOptions>()
+    api.selectorHandler = () => selector.promise
+    requestProfitSearch(ACCOUNT, 'Iron Ore')
+    await w.find('[data-test="toggle"]').trigger('click') // leave while the selector read is pending
+    await flushPromises()
+    selector.resolve(selectorOptions)
+    await flushPromises()
+    expect(api.profitRequests).toHaveLength(before)
+    api.selectorHandler = () => Promise.resolve(selectorOptions)
+    await w.find('[data-test="toggle"]').trigger('click')
+    await flushPromises()
+    expect(api.profitRequests).toHaveLength(before + 1)
+    expect(api.profitRequests.at(-1)?.settings).toBeUndefined()
+  })
 })
 
 describe('Crafting Profit "hidden by filters"', () => {

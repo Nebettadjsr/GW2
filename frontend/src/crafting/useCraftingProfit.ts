@@ -203,6 +203,17 @@ export function useCraftingProfit(
   })
 
   let opened = false
+  /** The calculation settings of a default (settings-less) request's answer: what "defaults" means here. */
+  let defaultCalculation: string | null = null
+  let captureDefaults = false
+  let lastAppliedSettings: EffectiveSettings | null = null
+  let defaultScopeId: string | null = null
+  let resetGeneration = 0
+  function calculationPart(value: EffectiveSettings | null): string | null {
+    if (value === null) return null
+    const { useOwnMats, allowBuying, maxBuyCopper, listingSell, listingBuy, allowDailyCrafts } = value
+    return JSON.stringify([useOwnMats, allowBuying, maxBuyCopper, listingSell, listingBuy, allowDailyCrafts])
+  }
   /** False while a kept-alive host is deactivated: edits made offscreen must not calculate. */
   let active = true
   /** A context change happened while inactive; the latest context is calculated once on return. */
@@ -292,6 +303,7 @@ export function useCraftingProfit(
       if (!options.some((option) => option.id === selectedScopeId.value)) {
         selectedScopeId.value = defaultScopeOptionId(loaded, options)
       }
+      defaultScopeId = defaultScopeOptionId(loaded, options)
     } catch (cause) {
       selectorError.value = describeFailure(cause)
     }
@@ -414,6 +426,11 @@ export function useCraftingProfit(
     freshness.value = response.freshness ?? null
     effectiveScope.value = response.scope
     settings.value = response.settings
+    lastAppliedSettings = response.settings
+    if (captureDefaults) {
+      defaultCalculation = calculationPart(response.settings)
+      captureDefaults = false
+    }
 
     // A pending answer has no usable inputs behind it. Nothing is invented from it: no row, no
     // count and no empty result that would read as "nothing is craftable".
@@ -694,6 +711,7 @@ export function useCraftingProfit(
      */
     async open(): Promise<void> {
       opened = true
+      captureDefaults = settings.value === null
       boundAccountId = protection.state.accountId
       await Promise.all([loadSelectorOptions(), requestProfit(currentRequest())])
     },
@@ -710,14 +728,32 @@ export function useCraftingProfit(
     },
 
     async resetToDefaults(): Promise<void> {
+      const alreadyDefault = opened && hasResult.value && defaultCalculation !== null
+        && calculationPart(settings.value) === defaultCalculation
+        && calculationPart(lastAppliedSettings) === defaultCalculation
+        && !isLoading.value && !interruptedWhileInactive && !dirtyWhileInactive
+        && selectedScopeId.value === defaultScopeId
       settings.value = null
       selectedScopeId.value = null
       // The arrival's single default calculation replaces any pending reactivation recalculation.
       dirtyWhileInactive = false
       interruptedWhileInactive = false
       if (!opened) return
+      const generation = ++resetGeneration
       // Re-read the selector so the default scope entry is selected again; the request omits scope and settings.
       await loadSelectorOptions()
+      if (disposed || generation !== resetGeneration) return
+      if (alreadyDefault) {
+        // The shown result already is the default calculation: reuse it, only the search changes.
+        settings.value = lastAppliedSettings
+        return
+      }
+      if (!active) {
+        // Left the page meanwhile: calculate once on the next activation, never offscreen.
+        dirtyWhileInactive = true
+        return
+      }
+      captureDefaults = defaultCalculation === null
       await requestProfit(currentRequest())
     },
 
