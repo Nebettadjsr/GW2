@@ -77,6 +77,8 @@ const calculationInputs = computed<CalculationInputs | null>(() => {
 })
 
 let isViewActive = true
+/** Reactive mirror of `isViewActive`, so watchers reconsider work on (de)activation. */
+const viewActive = ref(true)
 /** Identity of the detail held across a deactivation, so an unchanged return does not ask again. */
 let heldDetailKey: string | null = null
 
@@ -127,6 +129,7 @@ function isSettled(phase: string): boolean {
 
 onDeactivated(() => {
   isViewActive = false
+  viewActive.value = false
   const recipeId = table.selectedRecipeId.value
   const inputs = calculationInputs.value
   if (recipeId !== null && inputs !== null && isSettled(resolution.phase.value)
@@ -148,6 +151,7 @@ watch(pendingProfitSearch, takeSearchIntent, { immediate: true })
 onActivated(() => {
   takeSearchIntent()
   isViewActive = true
+  viewActive.value = true
   syncResolution()
 })
 
@@ -190,10 +194,12 @@ watch(
     isDetailRecalculated,
     () => profit.freshness.value?.calculationId ?? null,
     profit.isLoading,
-    profit.isRecovering
+    profit.isRecovering,
+    viewActive
   ],
-  ([recalculated, listId, loading, recovering]) => {
-    if (!recalculated || loading || recovering) return
+  ([recalculated, listId, loading, recovering, active]) => {
+    // Never offscreen (deactivation stops recovery); reconsidered on activation.
+    if (!active || !recalculated || loading || recovering) return
     if (refreshStartedForList === listId) return
     refreshStartedForList = listId
     // Background refresh (isRecovering, never isLoading): the list stays on screen.

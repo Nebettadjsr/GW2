@@ -1,6 +1,7 @@
 import StaleDataStatus from '@/shell/StaleDataStatus.vue'
 import { flushPromises, mount, type VueWrapper } from '@vue/test-utils'
 import { describe, expect, it, vi } from 'vitest'
+import { defineComponent, h, KeepAlive, ref } from 'vue'
 import { ApiRequestError } from '@/api/http'
 import type { SyncApi } from '@/api/syncApi'
 import type {
@@ -1286,6 +1287,46 @@ describe('Crafting Profit provisional refresh workflow', () => {
       // Reason: the refresh is a background recovery, so its failure is the Refresh button's.
       expect(exists(wrapper, 'refresh-failed')).toBe(true)
       expect(tableProfits(wrapper)).toEqual([CACHED_PROFIT])
+    })
+    it('startsNoRefreshOffscreenAndAtMostOneOnReturn', async () => {
+      const api = recalculatedApi()
+      // Only the first detail is recalculated; once the newer list arrives the next one matches it.
+      api.resolutionHandler = (request, callIndex) =>
+        Promise.resolve(
+          callIndex === 0
+            ? resolutionResponse(request, { consistency: 'RECALCULATED_FOR_CHANGED_INPUTS', row: recalculatedDetailRow })
+            : resolutionResponse(request)
+        )
+      scriptedProfit(api, [
+        profitResponse([cachedRow], 'ALL', DEFAULT_SETTINGS, provisionalFreshness()),
+        profitResponse([cachedRow], 'ALL', DEFAULT_SETTINGS, finalFreshness())
+      ])
+      const sync = recordingSyncApi(statesByTask({}))
+      const Shell = defineComponent({
+        setup() {
+          const open = ref(true)
+          return () => [
+            h('button', { 'data-test': 'toggle', onClick: () => (open.value = !open.value) }, 'toggle'),
+            h(KeepAlive, null, {
+              default: () => (open.value ? h(CraftingProfitScreen, { api, refreshApi: sync, refreshClock: controlledClock() }) : null)
+            })
+          ]
+        }
+      })
+      const wrapper = mount(Shell)
+      await flushPromises()
+      await selectRecipe(wrapper, cachedRow.outputName as string)
+      // The list is already recovering, so the recalculated detail starts nothing.
+      expect(api.profitRequests).toHaveLength(1)
+
+      await wrapper.find('[data-test="toggle"]').trigger('click')
+      await flushPromises()
+      // Reason: leaving abandons the recovery; the held detail must not restart it offscreen.
+      expect(api.profitRequests).toHaveLength(1)
+
+      await wrapper.find('[data-test="toggle"]').trigger('click')
+      await flushPromises()
+      expect(api.profitRequests).toHaveLength(2)
     })
   })
 })
