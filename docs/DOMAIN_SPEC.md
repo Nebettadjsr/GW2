@@ -575,7 +575,7 @@ rules above, with the character name as part of each hint and of the target's ke
 one character never touches another character, Bank or Materials. Equipped items are not
 inventory stacks and are not reservable. Crafting Profit subtracts reserved character stacks only
 where it already counts character inventory (owned materials with character inventories in
-scope), before the reservation order of MAT-007, and the result identity includes them.
+scope), before the Materials/Bank reservation rules above, and the result identity includes them.
 
 Protection restricts owned-stock availability; it does not ban the item from the recipe graph. Only when the "Allow buying" checkbox is enabled may the calculation buy replacements, under the existing prices, budget and acquisition rules. Existing intermediate-crafting rules still apply without consuming protected owned copies, including indirectly through subrecipes. Do not remove or overwrite actual cached inventory to apply protection.
 
