@@ -6,10 +6,10 @@ import {
   type CraftingRow,
   type EffectiveSettings
 } from '@/api/types'
-import TradingPostPriceDisclaimer from '@/items/TradingPostPriceDisclaimer.vue'
 import PageHeader from '@/shell/PageHeader.vue'
 import { pendingProfitSearch, takeProfitSearch } from '@/materials/profitSearchIntent'
 import { useMaterialProtection } from '@/materials/materialProtectionState'
+import { ORDER_BOOK_LIST_NOTE } from './orderBookPresentation'
 import CraftingProfitTable from './CraftingProfitTable.vue'
 import MaterialProtectionControl from './MaterialProtectionControl.vue'
 import ProfitRefreshStatus from './ProfitRefreshStatus.vue'
@@ -417,7 +417,7 @@ function onMaximumDisplayedChange(event: Event): void {
           </div>
 
           <div class="opportunities-toolbar__warning">
-            <TradingPostPriceDisclaimer v-if="profit.hasResult.value" />
+            <p v-if="profit.hasResult.value" class="meta" data-test="order-book-note">{{ ORDER_BOOK_LIST_NOTE }}</p>
           </div>
         </div>
 
