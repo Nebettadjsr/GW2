@@ -166,6 +166,31 @@ public final class CalculationInputVersions {
      * Includes the optional wallet source in this capture's identity and freshness (only when the request is
      * authorized to read it). It never makes a calculation unusable: item-only access keeps working without it.
      */
+    /**
+     * Joins the coverage of the order books the calculation needed (DOMAIN_SPEC.md 20.1, AC-OB-10) to the identity
+     * and the freshness verdict: a book arriving or changing is a different generation, and a missing or
+     * older-than-ten-minutes book keeps the result provisional. {@code pendingItemIds} are the items to refresh.
+     */
+    public CalculationInputVersions withOrderBooks(CalculationFreshness.PriceCoverage coverage,
+                                                   java.util.Set<Integer> pendingItemIds) {
+        this.orderBookCoverage = coverage;
+        this.orderBookPendingIds = java.util.Set.copyOf(pendingItemIds);
+        return this;
+    }
+
+    private CalculationFreshness.PriceCoverage orderBookCoverage;
+    private java.util.Set<Integer> orderBookPendingIds = java.util.Set.of();
+
+    /** True when no order book was needed or every needed one is fresh. */
+    public boolean orderBooksCovered() {
+        return orderBookCoverage == null || orderBookCoverage.covered();
+    }
+
+    /** The needed order books that are missing or older than ten minutes. */
+    public java.util.Set<Integer> orderBookPendingIds() {
+        return orderBookPendingIds;
+    }
+
     public CalculationInputVersions withWalletTracked(boolean tracked) {
         this.walletTracked = tracked;
         return this;
@@ -259,7 +284,8 @@ public final class CalculationInputVersions {
 
     /** Every required account source is fresh and every required quote is inside the TP policy. */
     public boolean confirmedCurrent() {
-        return sourcesNeedingRefresh().isEmpty() && coverage.covered() && !projectMetadataIncomplete;
+        return sourcesNeedingRefresh().isEmpty() && coverage.covered() && !projectMetadataIncomplete
+                && orderBooksCovered();
     }
 
     /**
@@ -281,6 +307,30 @@ public final class CalculationInputVersions {
      * store one.
      */
     public String calculationId() {
+        String base = inputsId();
+        if (orderBookCoverage == null || orderBookCoverage.requiredItems() <= 0) return base;
+        return base + ORDER_BOOK_SEPARATOR + digest("ob.required=" + orderBookCoverage.requiredItems()
+                + ";ob.fresh=" + orderBookCoverage.freshItems()
+                + ";ob.stale=" + orderBookCoverage.staleItems()
+                + ";ob.missing=" + orderBookCoverage.missingItems()
+                + ";ob.books=" + orderBookCoverage.quoteVersion());
+    }
+
+    /** Separates the account/quote part of a calculation id from its order-book part. */
+    public static final char ORDER_BOOK_SEPARATOR = '.';
+
+    /**
+     * The part of a calculation id that does not depend on which rows needed order books. A table and the detail of
+     * one of its rows need different sets of books, so only this part is comparable between them.
+     */
+    public static String inputsPart(String calculationId) {
+        if (calculationId == null) return null;
+        int at = calculationId.indexOf(ORDER_BOOK_SEPARATOR);
+        return at < 0 ? calculationId : calculationId.substring(0, at);
+    }
+
+    /** The identity of the account sources and quotes alone, without order-book coverage. */
+    public String inputsId() {
         StringBuilder material = new StringBuilder();
         // The account is part of the identity, not metadata beside it: two accounts whose sources
         // happen to have completed at the same instants are different input generations, and a

@@ -214,7 +214,9 @@ public class CachedCraftingProfitService {
         try (ProfitInputSession session = sessions.open(scope).authorizeWallet(wallet)) {
             captured = capture(session, scope, wallet, settings);
             if (captured.usable()) {
-                data = profitServices.apply(session).reload(choice, settings);
+                data = profitServices.apply(session).withOrderBookRetrievalFailed(priceRefresh.lastOrderBookFailure().isPresent()).reload(choice, settings);
+                captured = withOrderBooks(session, captured, data.resultsByRecipeId().values().stream()
+                        .map(r -> r.orderBook));
             }
         }
 
@@ -232,7 +234,7 @@ public class CachedCraftingProfitService {
                                         DiscChoice choice,
                                         CraftingSettings settings,
                                         String basedOnCalculationId) throws Exception {
-        return resolution(scope, recipeId, choice, settings, basedOnCalculationId, null);
+        return resolution(scope, recipeId, choice, settings, basedOnCalculationId, null, null, null);
     }
 
     public ResolutionOutcome resolution(AccountScope scope,
@@ -241,7 +243,7 @@ public class CachedCraftingProfitService {
                                         CraftingSettings settings,
                                         String basedOnCalculationId,
                                         KeyedAdmission keyed) throws Exception {
-        return resolution(scope, recipeId, choice, settings, basedOnCalculationId, keyed,
+        return resolution(scope, recipeId, choice, settings, basedOnCalculationId, null, keyed,
                 keyed == null ? null : keyed.context());
     }
 
@@ -250,6 +252,23 @@ public class CachedCraftingProfitService {
                                         DiscChoice choice,
                                         CraftingSettings settings,
                                         String basedOnCalculationId,
+                                        KeyedAdmission keyed,
+                                        application.access.AccountContext readContext) throws Exception {
+        return resolution(scope, recipeId, choice, settings, basedOnCalculationId, null, keyed, readContext);
+    }
+
+    /**
+     * As above, with the selected row's order-book version ({@code basedOnOrderBookVersion}, the
+     * {@code orderBook.booksVersion} of the table row): the detail then reads {@code FRESH_CALCULATION} only when the
+     * inputs match <em>and</em> the books this row needed are the ones the table row was priced from. Absent (an
+     * older client), only the inputs are compared.
+     */
+    public ResolutionOutcome resolution(AccountScope scope,
+                                        int recipeId,
+                                        DiscChoice choice,
+                                        CraftingSettings settings,
+                                        String basedOnCalculationId,
+                                        String basedOnOrderBookVersion,
                                         KeyedAdmission keyed,
                                         application.access.AccountContext readContext) throws Exception {
         settings = CraftingSettings.ordinaryOnly(settings);
@@ -263,12 +282,18 @@ public class CachedCraftingProfitService {
         try (ProfitInputSession session = sessions.open(scope).authorizeWallet(wallet)) {
             captured = capture(session, scope, wallet, settings);
             if (captured.usable()) {
-                detail = profitServices.apply(session).resolveDetail(recipeId, choice, settings);
+                detail = profitServices.apply(session).withOrderBookRetrievalFailed(priceRefresh.lastOrderBookFailure().isPresent()).resolveDetail(recipeId, choice, settings);
+                if (detail.row() != null) {
+                    captured = withOrderBooks(session, captured, java.util.stream.Stream.of(detail.row().orderBook));
+                }
             }
         }
 
+        boolean booksMatch = basedOnOrderBookVersion == null || detail == null || detail.row() == null
+                || detail.row().orderBook == null
+                || basedOnOrderBookVersion.equals(detail.row().orderBook.booksVersion());
         String consistency = basedOnCalculationId == null
-                || basedOnCalculationId.equals(captured.calculationId())
+                || (CalculationInputVersions.inputsPart(basedOnCalculationId).equals(captured.inputsId()) && booksMatch)
                 ? CONSISTENCY_FRESH_CALCULATION
                 : CONSISTENCY_RECALCULATED_FOR_CHANGED_INPUTS;
 
@@ -315,6 +340,28 @@ public class CachedCraftingProfitService {
         }
         return new ForgeProjectOutcome(data, false, describe(requestId, captured, data != null, scope, keyed));
     }
+
+    /**
+     * Joins the coverage of the order books the calculation needed to the captured identity (AC-OB-10), read from
+     * the same snapshot. Nothing needed (or no database connection) leaves the identity unchanged.
+     */
+    private CalculationInputVersions withOrderBooks(ProfitInputSession session, CalculationInputVersions captured,
+                                                    java.util.stream.Stream<craft.OrderBookResult> results)
+            throws DataStoreException {
+        Set<Integer> ids = new java.util.TreeSet<>();
+        results.filter(java.util.Objects::nonNull).forEach(r -> ids.addAll(r.itemIds()));
+        if (ids.isEmpty()) return captured;
+        if (orderBookCoverageReader != null) {
+            return captured.withOrderBooks(orderBookCoverageReader.apply(ids), ids);
+        }
+        if (session.connection() == null) return captured;
+        return DataStoreException.translate(() -> captured.withOrderBooks(
+                new CalculationInputVersions.DatabaseOrderBookCoverageReader().read(session.connection(), ids),
+                repo.tp.OrderBookRepository.staleOrMissing(session.connection(), ids)));
+    }
+
+    /** Replaces the database read of order-book coverage (package-private, for tests without a connection). */
+    Function<Set<Integer>, CalculationFreshness.PriceCoverage> orderBookCoverageReader;
 
     /** Validated session authority; a presented key must additionally have proved its own wallet scope. */
     private static boolean walletAuthorized(application.access.AccountContext context, KeyedAdmission keyed) {
@@ -430,6 +477,15 @@ public class CachedCraftingProfitService {
             priceRefresh.lastFailure().ifPresent(failures::add);
             unknownTask(CalculationFreshness.RefreshKind.TRADING_POST, admission.taskId())
                     .ifPresent(failures::add);
+        }
+        if (!captured.orderBooksCovered()) {
+            // Every request re-admits the still-missing books, whether or not a refresh task is running: a demand
+            // rejected while the previous task completes is retried on the next poll. Never awaited.
+            TradingPostRefreshCoordinator.Admission admission = priceRefresh.requireOrderBooks(captured.orderBookPendingIds());
+            outstanding.add(new CalculationFreshness.OutstandingRefresh(
+                    CalculationFreshness.RefreshKind.TRADING_POST, Set.of(), admission.taskId(),
+                    stateOf(admission.taskId()), admission.reuse()));
+            priceRefresh.lastOrderBookFailure().ifPresent(failures::add);
         }
         return new CalculationFreshness(
                 requestId,

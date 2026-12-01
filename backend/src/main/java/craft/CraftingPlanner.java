@@ -220,6 +220,59 @@ public class CraftingPlanner {
                 new RecipeSimulator());
     }
 
+    /** The accepted crafts of one capturing simulation and the root's cumulative seed reuse after each (AC-OB-3). */
+    public record AcceptedCrafts(List<ResolvedNeed> crafts, List<Integer> reusedSeedAfterCraft) { }
+
+    /**
+     * Re-simulates exactly the recipes {@code recipeIds} like {@link #evaluateAllCoordinated}, capturing every
+     * accepted craft for order-book pricing. A recipe whose simulation leaves the supported number range is absent.
+     */
+    public Map<Integer, AcceptedCrafts> captureAcceptedCoordinated(
+            List<Recipe> recipes,
+            Map<Integer, Integer> sellableInventory,
+            Map<Integer, Integer> accountBoundInventory,
+            Map<String, Map<Integer, Integer>> characterBoundInventory,
+            List<CharacterCraftingProfile> roster,
+            Map<Integer, PriceQuote> tp,
+            CraftingSettings settings,
+            Set<Integer> allowedRecipeIds,
+            Set<Integer> recipeIds) {
+        PlannerContext ctx = new PlannerContext(buildRecipesByOutput(recipes), tp, settings, allowedRecipeIds,
+                roster).withVendorValues(vendorValues).withWallet(wallet);
+        Map<Integer, AcceptedCrafts> out = new java.util.concurrent.ConcurrentHashMap<>();
+        recipes.parallelStream().filter(r -> recipeIds.contains(r.recipeId)).forEach(r -> {
+            try {
+                PlanState state = new PlanState(sellableInventory, accountBoundInventory, characterBoundInventory);
+                state.resetWork(workLimit);
+                RecipeSimulationResult sim = new RecipeSimulator(new CraftingResolver(), 0, true)
+                        .simulateRecipe(r, ctx, state);
+                out.put(r.recipeId, new AcceptedCrafts(sim.getAcceptedCrafts(), sim.getReusedSeedAfterEachCraft()));
+            } catch (ArithmeticException outOfRange) {
+                // no capture: the row keeps its unit-quote result
+            }
+        });
+        return out;
+    }
+
+    /** The ordinary result of one recipe limited to at most {@code craftLimit} accepted crafts (the depth-planned count). */
+    public CraftResult evaluateLimitedCoordinated(
+            Recipe recipe,
+            List<Recipe> recipes,
+            Map<Integer, Integer> sellableInventory,
+            Map<Integer, Integer> accountBoundInventory,
+            Map<String, Map<Integer, Integer>> characterBoundInventory,
+            List<CharacterCraftingProfile> roster,
+            Map<Integer, PriceQuote> tp,
+            CraftingSettings settings,
+            Set<Integer> allowedRecipeIds,
+            int craftLimit) {
+        PlannerContext ctx = new PlannerContext(
+                buildRecipesByOutput(recipes), tp, settings, allowedRecipeIds, roster).withVendorValues(vendorValues).withWallet(wallet);
+        return evaluateOneRecipeNew(recipe,
+                new PlanState(sellableInventory, accountBoundInventory, characterBoundInventory), ctx,
+                new RecipeSimulator(new CraftingResolver(), Math.max(1, craftLimit), true));
+    }
+
     static Map<Integer, List<Recipe>> buildRecipesByOutput(List<Recipe> recipes) {
         Map<Integer, List<Recipe>> recipesByOutput = new HashMap<>();
         for (Recipe r : recipes) {

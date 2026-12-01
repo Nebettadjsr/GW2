@@ -144,7 +144,7 @@ public class Gw2ApiApplication {
             @Value("${gw2.account-data.max-age-ms:900000}") long accountMaxAgeMs) {
         return new CachedCraftingProfitService(
                 ProfitInputSession::open,
-                session -> new CraftingProfitService(graphCache, session),
+                session -> new CraftingProfitService(graphCache, session).withOrderBooks(repo.tp.OrderBookRepository::load),
                 new CalculationInputVersions.DatabaseAccountSourceStateReader(),
                 new CalculationInputVersions.DatabasePriceCoverageReader(),
                 tradingPostRefreshCoordinator,

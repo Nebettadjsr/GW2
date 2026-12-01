@@ -33,6 +33,11 @@ export interface CalculationInputs {
    * what makes an answer *this request's* answer is the echoed scope and settings.
    */
   calculationId?: string | null
+  /**
+   * The selected row's `orderBook.booksVersion` (null/absent when it carried none). Sent as
+   * `basedOnOrderBookVersion`; like `calculationId` it is not part of {@link calculationKey}.
+   */
+  orderBookVersion?: string | null
 }
 
 export type ProfitResolutionState = ResolutionDetailState<
@@ -51,6 +56,8 @@ export function useProfitResolution(api: CraftingApi): ProfitResolutionState {
       // how this request contract carries "not supplied".
       const basedOn = inputs.calculationId ?? null
       if (basedOn !== null) request.basedOnCalculationId = basedOn
+      const booksVersion = inputs.orderBookVersion ?? ''
+      if (booksVersion !== '') request.basedOnOrderBookVersion = booksVersion
       return api.resolveProfitDetail(request)
     },
     (response, recipeId, inputs) =>

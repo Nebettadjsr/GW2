@@ -27,8 +27,19 @@ package web.dto;
  *                    so a detail computed from newer inputs is never presented as the explanation of
  *                    an older provisional row. When absent, no comparison is made and nothing about
  *                    the calculation changes
+ * @param basedOnOrderBookVersion optional: the {@code orderBook.booksVersion} of the table row being asked about.
+ *                    The detail is {@code FRESH_CALCULATION} only when the inputs match and the books that row
+ *                    needed are unchanged (a changed book can change the planned count the detail explains); a
+ *                    book of another row never matters. When absent, only the inputs are compared
  */
 public record CraftingProfitResolutionRequest(Integer recipeId,
                                               CraftingProfitRequest calculation,
-                                              String basedOnCalculationId) {
+                                              String basedOnCalculationId,
+                                              String basedOnOrderBookVersion) {
+
+    /** The request without an order-book version: only the inputs are compared. */
+    public CraftingProfitResolutionRequest(Integer recipeId, CraftingProfitRequest calculation,
+                                           String basedOnCalculationId) {
+        this(recipeId, calculation, basedOnCalculationId, null);
+    }
 }

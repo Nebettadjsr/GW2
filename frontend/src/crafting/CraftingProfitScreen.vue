@@ -100,7 +100,10 @@ function syncResolution(): void {
     return // unchanged return: the completed matching detail is still the right one
   }
   heldDetailKey = null
-  void resolution.request(recipeId, inputs)
+  void resolution.request(recipeId, {
+    ...inputs,
+    orderBookVersion: table.selectedRow.value?.orderBook?.booksVersion ?? null
+  })
 }
 
 /*

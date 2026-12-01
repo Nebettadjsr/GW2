@@ -648,6 +648,17 @@ class CraftingProfitResolutionApiControllerTest {
     }
 
     @Test
+    void theSelectedRowsOrderBookVersionIsPassedToTheUseCaseUnchanged() throws Exception {
+        factory.next(service -> service.canned = available(rootCraftedByRequestedRecipe()));
+
+        mockMvc.perform(resolution("""
+                        {"recipeId": 7, "calculation": {}, "basedOnCalculationId": "gen", "basedOnOrderBookVersion": "books-of-row"}"""))
+                .andExpect(status().isOk());
+
+        assertEquals("books-of-row", factory.lastBooksVersion);
+    }
+
+    @Test
     void anAbsentInputGenerationIsPassedThroughAsAbsent() throws Exception {
         factory.next(service -> service.canned = available(rootCraftedByRequestedRecipe()));
 
@@ -1027,6 +1038,17 @@ class CraftingProfitResolutionApiControllerTest {
                 throws Exception {
             assertEquals(ACCOUNT_CONTEXT.accountId(), scope.id().toString());
             return profit(choice, settings);
+        }
+
+        String lastBooksVersion;
+
+        @Override
+        public ResolutionOutcome resolution(model.AccountScope scope, int recipeId, DiscChoice choice,
+                                            CraftingSettings settings, String basedOnCalculationId,
+                                            String basedOnOrderBookVersion, KeyedAdmission keyed,
+                                            application.access.AccountContext readContext) throws Exception {
+            lastBooksVersion = basedOnOrderBookVersion;
+            return resolution(scope, recipeId, choice, settings, basedOnCalculationId, keyed, readContext);
         }
 
         @Override

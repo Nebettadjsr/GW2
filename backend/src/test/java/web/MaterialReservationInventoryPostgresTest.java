@@ -517,6 +517,14 @@ class MaterialReservationInventoryPostgresTest {
 
         @Override
         public ResolutionOutcome resolution(AccountScope scope, int recipeId, DiscChoice choice,
+                                            CraftingSettings settings, String basedOnCalculationId,
+                                            String basedOnOrderBookVersion, KeyedAdmission keyed,
+                                            application.access.AccountContext readContext) throws Exception {
+            return resolution(scope, recipeId, choice, settings, basedOnCalculationId, keyed, readContext);
+        }
+
+        @Override
+        public ResolutionOutcome resolution(AccountScope scope, int recipeId, DiscChoice choice,
                                              CraftingSettings settings, String basedOnCalculationId,
                 KeyedAdmission keyed, application.access.AccountContext readContext) throws Exception {
             try (ProfitInputSession session = ProfitInputSession.open(scope)) {

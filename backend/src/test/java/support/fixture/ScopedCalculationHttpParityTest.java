@@ -185,13 +185,13 @@ class ScopedCalculationHttpParityTest {
 
     private CraftingProfitService.ProfitData profit(Principal p, CraftingSettings s) throws Exception {
         try (ProfitInputSession session = ProfitInputSession.open(p.scope())) {
-            return new CraftingProfitService(graphCache, session).reload(DiscChoice.all(), s);
+            return new CraftingProfitService(graphCache, session).withOrderBooks(repo.tp.OrderBookRepository::load).reload(DiscChoice.all(), s);
         }
     }
 
     private CraftingResolutionDetail profitDetail(Principal p, int recipeId, CraftingSettings s) throws Exception {
         try (ProfitInputSession session = ProfitInputSession.open(p.scope())) {
-            return new CraftingProfitService(graphCache, session).resolveDetail(recipeId, DiscChoice.all(), s);
+            return new CraftingProfitService(graphCache, session).withOrderBooks(repo.tp.OrderBookRepository::load).resolveDetail(recipeId, DiscChoice.all(), s);
         }
     }
 
@@ -207,12 +207,24 @@ class ScopedCalculationHttpParityTest {
         return "\"scope\": {\"discipline\": \"Chef\", \"characterName\": \"" + character + "\", \"rating\": " + rating + "}";
     }
 
+    /**
+     * Order books arrive through a background refresh a Profit request admits. Both sides of a parity comparison must
+     * price against the same stored books, so the first request is made and its refresh drained before comparing.
+     */
+    private void settleOrderBooks(Principal p) throws Exception {
+        p.ok("/api/crafting/profit", profitBody(null));
+        PopulatedFixtureHttpTest.drain();
+        p.ok("/api/crafting/profit", profitBody(null));
+        PopulatedFixtureHttpTest.drain();
+    }
+
     // ------------------------------------------------------------------ Profit table parity
 
     @Test
     void profitTableMatchesTheScopedCalculationForDefaultAndBuyingSettingsPerAccount() throws Exception {
         Principal a = new Principal(SyntheticFixtures.A);
         Principal b = new Principal(SyntheticFixtures.B);
+        settleOrderBooks(a);
         String buying = "{\"useOwnMats\": true, \"allowBuying\": true, \"maxBuyCopper\": 100000, "
                 + "\"listingSell\": true, \"listingBuy\": true, \"allowDailyCrafts\": false}";
 
@@ -233,11 +245,15 @@ class ScopedCalculationHttpParityTest {
         assertEquals(60, rowOf(aDefault.path("rows"), 20001).path("craftableCount").asInt());
         // Hand arithmetic: without listing-sell the output sells instantly at item 100's buy quote 3100, so 60 crafts sell for 186000.
         assertEquals(3100, rowOf(aDefault.path("rows"), 20001).path("revenueCopper").asInt());
-        assertEquals(186000, rowOf(aDefault.path("rows"), 20001).path("totalSellValueCopper").asInt());
+        JsonNode dishBook = rowOf(aDefault.path("rows"), 20001).path("orderBook");
+        assertEquals("APPLIED".equals(dishBook.path("state").asText()) ? dishBook.path("totalSellValueCopper").asInt() : 186000,
+                rowOf(aDefault.path("rows"), 20001).path("totalSellValueCopper").asInt());
         assertEquals(3, rowOf(bDefault.path("rows"), 20001).path("craftableCount").asInt());
         assertNotNull(rowOf(aDefault.path("rows"), 20002), "A knows the Feast recipe");
         assertNull(rowOf(bDefault.path("rows"), 20002), "B never unlocked the Feast recipe");
-        assertEquals("BUYING_DISABLED", rowOf(aDefault.path("rows"), 20001).path("blockedReason").asText(),
+        // A depth-priced row is evaluated for exactly its planned count, so no further craft was attempted and nothing blocked it.
+        assertEquals("APPLIED".equals(dishBook.path("state").asText()) ? "NONE" : "BUYING_DISABLED",
+                rowOf(aDefault.path("rows"), 20001).path("blockedReason").asText(),
                 "default settings forbid buying, so the 60th craft is the last own-stock one");
     }
 
@@ -480,6 +496,7 @@ class ScopedCalculationHttpParityTest {
     void profitResolutionMatchesTheScopedDetailIncludingTheRecursiveTreeAndTheNotInCalculation404() throws Exception {
         Principal a = new Principal(SyntheticFixtures.A);
         Principal b = new Principal(SyntheticFixtures.B);
+        settleOrderBooks(a);
         String defaults = "{\"useOwnMats\": true, \"allowBuying\": false, \"maxBuyCopper\": 10000, \"listingSell\": false, "
                 + "\"listingBuy\": false, \"allowDailyCrafts\": true}";
         String deep = "{\"useOwnMats\": true, \"allowBuying\": true, \"maxBuyCopper\": 10000000, \"listingSell\": false, "

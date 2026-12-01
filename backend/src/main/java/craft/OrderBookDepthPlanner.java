@@ -19,6 +19,29 @@ public final class OrderBookDepthPlanner {
     private OrderBookDepthPlanner() { }
 
     /**
+     * The items whose order books {@link #plan} reads: the instant-bought, non-vendor items of the accepted crafts
+     * (when buying instantly) and the output (when selling instantly).
+     */
+    public static java.util.Set<Integer> neededItemIds(Recipe recipe, List<ResolvedNeed> acceptedCrafts,
+                                                       CraftingSettings settings) {
+        java.util.Set<Integer> ids = new java.util.TreeSet<>();
+        if (!settings.listingBuy) {
+            for (ResolvedNeed craft : acceptedCrafts) {
+                Map<Integer, Integer> bought = new HashMap<>();
+                craft.accumulateBoughtItems(bought);
+                Map<Integer, int[]> vendor = new HashMap<>();
+                craft.accumulateVendorPurchases(vendor);
+                for (Map.Entry<Integer, Integer> e : bought.entrySet()) {
+                    int[] v = vendor.get(e.getKey());
+                    if (e.getValue() - (v == null ? 0 : v[0]) > 0) ids.add(e.getKey());
+                }
+            }
+        }
+        if (!settings.listingSell) ids.add(recipe.outputItemId);
+        return ids;
+    }
+
+    /**
      * @param acceptedCrafts the accepted crafts of a capturing simulation, in craft order
      * @param reusedSeedAfterCraft the root's cumulative between-craft seed reuse after each accepted craft
      *                             ({@link RecipeSimulationResult#getReusedSeedAfterEachCraft()}); may be empty
