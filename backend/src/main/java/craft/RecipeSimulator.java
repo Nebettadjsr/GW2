@@ -43,15 +43,51 @@ public class RecipeSimulator {
 
     /** Caller owns this state exclusively and restores it after the recipe, including on failure. */
     RecipeSimulationResult simulateOnState(Recipe recipe, PlannerContext ctx, PlanState state) {
+        boolean both = ctx.settings.useOwnMats && ctx.settings.allowBuying;
+        // The owned-first candidate starts from the same state; it runs on a copy so the live state is
+        // used exactly once, by the per-craft cheapest-route plan.
+        PlanState ownedFirstStart = both ? new PlanState(state) : null;
+
+        // DOMAIN_SPEC.md section 22 plan (a): each craft takes the route with the lowest effective cost.
         RecipeSimulationResult result = new RecipeSimulationResult(recipe.recipeId, recipe.outputItemId);
-
-        // DOMAIN_SPEC.md section 22: no owned-first pass; each craft takes the cheapest route.
-        // Continue with the requested buying policy. With buying disabled, every recursive
-        // resolver call sees buying disabled too; daily crafting remains independently controlled.
         simulatePhase(recipe, ctx, state, result);
-
         result.setCurrencyTotal(state.currencySpentSnapshot());
+        if (!both) return result;
+
+        // Plan (b): owned materials first (a no-buy pass, then the requested policy). The plan with the higher
+        // total profit for its reported count wins; a tie keeps (a).
+        RecipeSimulationResult ownedFirst = new RecipeSimulationResult(recipe.recipeId, recipe.outputItemId);
+        simulatePhase(recipe, ctx.withBuyingDisabled(), ownedFirstStart, ownedFirst);
+        simulatePhase(recipe, ctx, ownedFirstStart, ownedFirst);
+        ownedFirst.setCurrencyTotal(ownedFirstStart.currencySpentSnapshot());
+        try {
+            if (planProfit(recipe, ctx, ownedFirst) > planProfit(recipe, ctx, result)) return ownedFirst;
+        } catch (ArithmeticException outOfRange) {
+            // an unrepresentable candidate never displaces the per-craft plan
+        }
         return result;
+    }
+
+    /** The plan total the planner reports for {@code sim}: sell value less fee, purchases, opportunity cost and Notes. */
+    private static long planProfit(Recipe recipe, PlannerContext ctx, RecipeSimulationResult sim) {
+        int crafts = sim.getCraftCount();
+        if (crafts == 0) return 0;
+        long sellTotal;
+        long feeTotal;
+        if (recipe.hasExpectedYield()) {
+            sellTotal = expectedSellTotal(recipe, ctx, crafts, sim.getReusedSeedUnits());
+            feeTotal = sellTotal > 0 ? TradingPostFeePolicy.feeOn(sellTotal) : 0;
+        } else {
+            int revenueOne = CostEvaluator.computeRevenue(recipe, ctx.tp, ctx.settings);
+            sellTotal = (long) revenueOne * crafts;
+            feeTotal = revenueOne > 0 ? TradingPostFeePolicy.feeOn(revenueOne) * crafts : 0;
+        }
+        long notes = 0;
+        ResearchNoteEstimate estimate = ctx.researchNoteEstimate();
+        if (sim.getWalletNoteUnitsTotal() > 0 && estimate.available()) {
+            notes = estimate.costCopper(sim.getWalletNoteUnitsTotal());
+        }
+        return sellTotal - feeTotal - sim.getBuyCostTotal() - sim.getOpportunityCostTotal() - notes;
     }
 
     private void simulatePhase(
