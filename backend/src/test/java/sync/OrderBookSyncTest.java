@@ -119,6 +119,67 @@ class OrderBookSyncTest {
         assertEquals(List.of(List.of(1, 2), List.of(3), List.of(1)), calls);
     }
 
+    private static OrderBookSync.ListingsUpstream answering(String body, boolean partial) {
+        return new OrderBookSync.ListingsUpstream() {
+            @Override public JsonNode fetchBatch(List<Integer> batch, api.TaskDeadline d) throws Exception {
+                return json(body);
+            }
+
+            @Override public api.tp.TpListingsApi.Answer fetchAnswer(List<Integer> batch, api.TaskDeadline d)
+                    throws Exception {
+                return new api.tp.TpListingsApi.Answer(json(body), partial);
+            }
+        };
+    }
+
+    @Test
+    void partialAnswerMissingAnIdKeepsItsStoredBookAndLeavesItDueAgain() throws Exception {
+        OrderBookSync.upstream = answering("[" + listing(1, 10) + "," + listing(2, 10) + "]", false);
+        OrderBookSync.syncOrderBooks(Set.of(1, 2));
+        age(1, "30 minutes");
+        age(2, "30 minutes");
+
+        OrderBookSync.upstream = answering("[" + listing(1, 10) + "]", true); // 206 without id 2
+        OrderBookSync.syncOrderBooks(Set.of(1, 2));
+
+        Map<Integer, OrderBook.Stored> stored = OrderBookRepository.load(con, Set.of(1, 2));
+        assertTrue(stored.get(1).fresh());
+        assertFalse(stored.get(2).book().noListings());
+        assertFalse(stored.get(2).fresh());
+        assertEquals(Set.of(2), OrderBookRepository.staleOrMissing(con, Set.of(1, 2)));
+    }
+
+    @Test
+    void partialAnswerMissingAnUnstoredIdStoresNothingSoItStaysMissing() throws Exception {
+        OrderBookSync.upstream = answering("[" + listing(1, 10) + "]", true);
+        OrderBookSync.syncOrderBooks(Set.of(1, 2));
+
+        assertEquals(Set.of(1), OrderBookRepository.load(con, Set.of(1, 2)).keySet());
+        assertEquals(Set.of(2), OrderBookRepository.staleOrMissing(con, Set.of(1, 2)));
+    }
+
+    @Test
+    void staleNoListingsBookIsRequestedAgainAndHealed() throws Exception {
+        OrderBookSync.upstream = answering("[]", false);
+        OrderBookSync.syncOrderBooks(Set.of(7));
+        assertTrue(OrderBookRepository.load(con, Set.of(7)).get(7).book().noListings());
+        age(7, "11 minutes");
+
+        List<List<Integer>> calls = new ArrayList<>();
+        OrderBookSync.upstream = (batch, d) -> { calls.add(List.copyOf(batch)); return json("[" + listing(7, 10) + "]"); };
+        OrderBookSync.syncOrderBooks(Set.of(7));
+
+        assertEquals(List.of(List.of(7)), calls);
+        assertFalse(OrderBookRepository.load(con, Set.of(7)).get(7).book().noListings());
+    }
+
+    @Test
+    void completeAnswerMissingAnIdStillStoresNoListings() throws Exception {
+        OrderBookSync.upstream = answering("[" + listing(1, 10) + "]", false);
+        OrderBookSync.syncOrderBooks(Set.of(1, 2));
+        assertTrue(OrderBookRepository.load(con, Set.of(2)).get(2).book().noListings());
+    }
+
     @Test
     void fetchesInBatchesOfAtMostTwoHundred() throws Exception {
         List<Integer> sizes = new ArrayList<>();

@@ -31,9 +31,22 @@ public final class OrderBookSync {
     @FunctionalInterface
     interface ListingsUpstream {
         JsonNode fetchBatch(List<Integer> batch, TaskDeadline deadline) throws Exception;
+
+        /** The answer with its partial (206) flag; seams that only supply an array are never partial. */
+        default TpListingsApi.Answer fetchAnswer(List<Integer> batch, TaskDeadline deadline) throws Exception {
+            return new TpListingsApi.Answer(fetchBatch(batch, deadline), false);
+        }
     }
 
-    static volatile ListingsUpstream upstream = TpListingsApi::fetchBatch;
+    static volatile ListingsUpstream upstream = new ListingsUpstream() {
+        @Override public JsonNode fetchBatch(List<Integer> batch, TaskDeadline deadline) throws Exception {
+            return TpListingsApi.fetchBatch(batch, deadline);
+        }
+
+        @Override public TpListingsApi.Answer fetchAnswer(List<Integer> batch, TaskDeadline deadline) throws Exception {
+            return TpListingsApi.fetchAnswer(batch, deadline);
+        }
+    };
 
     /** @return the number of items fetched (those that were missing or stale when the pass started) */
     public static int syncOrderBooks(Collection<Integer> requested) throws Exception {
@@ -53,8 +66,8 @@ public final class OrderBookSync {
             for (List<Integer> batch : BatchUtils.chunk(ids, TpListingsApi.MAX_IDS_PER_CALL)) {
                 deadline.check();
                 Timestamp observed = new Timestamp(System.currentTimeMillis());
-                JsonNode array = upstream.fetchBatch(batch, deadline);
-                Map<Integer, OrderBook> books = OrderBookParser.parseBatch(array, batch);
+                TpListingsApi.Answer answer = upstream.fetchAnswer(batch, deadline);
+                Map<Integer, OrderBook> books = OrderBookParser.parseBatch(answer.array(), batch, answer.partial());
                 try {
                     OrderBookRepository.upsert(con, books.values(), observed);
                     con.commit();

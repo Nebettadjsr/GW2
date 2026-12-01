@@ -31,6 +31,14 @@ public final class OrderBookParser {
      * Ids in the array that were not requested are ignored.
      */
     public static Map<Integer, OrderBook> parseBatch(JsonNode array, Iterable<Integer> requested) {
+        return parseBatch(array, requested, false);
+    }
+
+    /**
+     * As {@link #parseBatch(JsonNode, Iterable)}; with {@code partial} (an HTTP 206 answer) an absent id is
+     * not proof of "no listings", so it is left out of the result and its stored book stays untouched.
+     */
+    public static Map<Integer, OrderBook> parseBatch(JsonNode array, Iterable<Integer> requested, boolean partial) {
         Map<Integer, OrderBook> parsed = new HashMap<>();
         if (array != null) {
             for (JsonNode n : array) {
@@ -39,7 +47,11 @@ public final class OrderBookParser {
             }
         }
         Map<Integer, OrderBook> out = new HashMap<>();
-        for (Integer id : requested) out.put(id, parsed.getOrDefault(id, OrderBook.none(id)));
+        for (Integer id : requested) {
+            OrderBook book = parsed.get(id);
+            if (book != null) out.put(id, book);
+            else if (!partial) out.put(id, OrderBook.none(id));
+        }
         return out;
     }
 
