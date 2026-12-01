@@ -112,13 +112,13 @@ class ResolutionTracePreservesCalculationTest {
         // intermediate), so two crafts complete and the third is blocked with buying disabled.
         assertEquals(2, simulation.getCraftCount());
         assertEquals(BlockedReason.BUYING_DISABLED, simulation.getBlockedReason());
-        assertEquals(36, simulation.getOpportunityCostTotal());
+        assertEquals(31, simulation.getOpportunityCostTotal());
 
         RecipeSimulationResult firstCraftOnly = new RecipeSimulator(new CraftingResolver(true), true)
                 .simulateRecipe(ROOT, ctx, new PlanState(INVENTORY));
 
         assertEquals(1, firstCraftOnly.getCraftCount(), "an explanation covers one craft only");
-        assertEquals(18, firstCraftOnly.getOpportunityCostTotal());
+        assertEquals(15, firstCraftOnly.getOpportunityCostTotal());
     }
 
     @Test
@@ -130,7 +130,7 @@ class ResolutionTracePreservesCalculationTest {
         assertEquals(2, root.craftableCount);
         assertEquals(BlockedReason.BUYING_DISABLED, root.blockedReason);
         assertEquals(0, root.buyCostCopper);
-        assertEquals(18, root.matsSellValueCopper);
+        assertEquals(15, root.matsSellValueCopper);
         assertNull(root.tree, "table rows must not eagerly carry a resolution tree");
     }
 

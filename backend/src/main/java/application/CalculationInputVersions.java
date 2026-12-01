@@ -317,6 +317,9 @@ public final class CalculationInputVersions {
     }
 
     /** Separates the account/quote part of a calculation id from its order-book part. */
+    /** Generation of the valuation rules folded into every inputs identity. */
+    public static final int CALCULATION_RULES_VERSION = 2;
+
     public static final char ORDER_BOOK_SEPARATOR = '.';
 
     /**
@@ -331,7 +334,10 @@ public final class CalculationInputVersions {
 
     /** The identity of the account sources and quotes alone, without order-book coverage. */
     public String inputsId() {
-        StringBuilder material = new StringBuilder();
+        // Valuation rules generation (STORY-DOM-025): owned value after the 15% fee and no
+        // owned-first pass. Bump when a rule change alters results for unchanged inputs, so
+        // results cached under the old rule are never served.
+        StringBuilder material = new StringBuilder("rules=" + CALCULATION_RULES_VERSION + ";");
         // The account is part of the identity, not metadata beside it: two accounts whose sources
         // happen to have completed at the same instants are different input generations, and a
         // detail computed for one must never be reported as explaining the other's row.

@@ -35,7 +35,7 @@ class CraftingMaterialDemandBoundsTest {
                     () -> assertEquals(BlockedReason.NONE, result.blockedReason),
                     () -> assertEquals(Map.of(200, 1_500), result.missingToBuy),
                     () -> assertEquals(4_500, result.buyCostCopper),
-                    () -> assertEquals(2_000, result.totalMatsSellValueCopper));
+                    () -> assertEquals(1_700, result.totalMatsSellValueCopper));
         } else {
             assertRejectedWholeAttempt(result);
         }
@@ -59,7 +59,7 @@ class CraftingMaterialDemandBoundsTest {
                     () -> assertEquals(BlockedReason.NONE, result.blockedReason),
                     () -> assertEquals(Map.of(300, 1_500), result.missingToBuy),
                     () -> assertEquals(4_500, result.buyCostCopper),
-                    () -> assertEquals(2_000, result.totalMatsSellValueCopper));
+                    () -> assertEquals(1_700, result.totalMatsSellValueCopper));
         } else {
             assertRejectedWholeAttempt(result);
         }
@@ -78,9 +78,9 @@ class CraftingMaterialDemandBoundsTest {
                 () -> assertEquals(BlockedReason.MATERIAL_LIMIT, result.blockedReason),
                 () -> assertEquals(Map.of(200, 1_000), result.missingToBuy),
                 () -> assertEquals(2_000, result.buyCostCopper),
-                () -> assertEquals(1_500, result.totalMatsSellValueCopper),
+                () -> assertEquals(1_275, result.totalMatsSellValueCopper),
                 () -> assertEquals(20_000, result.totalSellValueCopper),
-                () -> assertEquals(13_500, result.totalProfitCopper));
+                () -> assertEquals(13_725, result.totalProfitCopper));
     }
 
     @ParameterizedTest

@@ -81,15 +81,15 @@ class SingleCraftExplainerSemanticsTest {
         assertNull(ingredientNode.recipeId());
         assertEquals(List.of(), ingredientNode.children());
 
-        // 3 bought x 10 cash, 2 owned x 7 opportunity cost.
+        // 3 bought x 10 cash, 2 owned x 7 = 14 opportunity cost, 12 after the 15% fee.
         assertEquals(Integer.valueOf(30), ingredientNode.cashCostCopper());
-        assertEquals(Integer.valueOf(14), ingredientNode.opportunityCostCopper());
-        assertEquals(Integer.valueOf(44), ingredientNode.effectiveCostCopper());
+        assertEquals(Integer.valueOf(12), ingredientNode.opportunityCostCopper());
+        assertEquals(Integer.valueOf(42), ingredientNode.effectiveCostCopper());
 
         // The ancestor already includes the descendant; adding them again would double-count.
         assertEquals(Integer.valueOf(30), rootNode.cashCostCopper());
-        assertEquals(Integer.valueOf(14), rootNode.opportunityCostCopper());
-        assertEquals(Integer.valueOf(44), rootNode.effectiveCostCopper());
+        assertEquals(Integer.valueOf(12), rootNode.opportunityCostCopper());
+        assertEquals(Integer.valueOf(42), rootNode.effectiveCostCopper());
 
         assertConserved(rootNode);
     }
@@ -120,7 +120,7 @@ class SingleCraftExplainerSemanticsTest {
         CraftTraceNode raw = single(intermediate);
         assertEquals(2, raw.requestedQuantity());
         assertEquals(2, raw.inventoryQuantity());
-        assertEquals(Integer.valueOf(12), raw.opportunityCostCopper());
+        assertEquals(Integer.valueOf(10), raw.opportunityCostCopper());
 
         assertConserved(explanation.root());
     }
@@ -155,7 +155,7 @@ class SingleCraftExplainerSemanticsTest {
         // The same owned quantity is not counted twice: 1 + 2 of the three owned units.
         assertEquals(1, rawUnderFirst.inventoryQuantity());
         assertEquals(2, rawUnderSecond.inventoryQuantity());
-        assertEquals(Integer.valueOf(12), explanation.root().opportunityCostCopper());
+        assertEquals(Integer.valueOf(10), explanation.root().opportunityCostCopper());
 
         assertConserved(explanation.root());
     }
@@ -197,10 +197,10 @@ class SingleCraftExplainerSemanticsTest {
         assertEquals(RAW_ITEM, ownRaw.itemId());
         assertEquals(1, ownRaw.inventoryQuantity(),
                 "the speculative craft's inventory consumption must have been rolled back");
-        assertEquals(Integer.valueOf(80), ownRaw.opportunityCostCopper());
+        assertEquals(Integer.valueOf(68), ownRaw.opportunityCostCopper());
 
         assertEquals(Integer.valueOf(60), explanation.root().cashCostCopper());
-        assertEquals(Integer.valueOf(80), explanation.root().opportunityCostCopper());
+        assertEquals(Integer.valueOf(68), explanation.root().opportunityCostCopper());
         assertConserved(explanation.root());
     }
 
@@ -252,7 +252,7 @@ class SingleCraftExplainerSemanticsTest {
                 Set.of(1));
 
         assertEquals("Ann", explanation.root().characterName());
-        assertEquals(Integer.valueOf(11), explanation.root().opportunityCostCopper());
+        assertEquals(Integer.valueOf(9), explanation.root().opportunityCostCopper());
     }
 
     @Test

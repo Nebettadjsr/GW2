@@ -60,7 +60,7 @@ class ForgeSettingsPlannerTest {
         var inv = sellable(Map.of(ORE, 4, UNPRICED, 1));
         var useYes = run(root, List.of(), inv, prices, LegacyForge.SETTINGS);
         assertEquals(4, line(useYes, ORE).fromOwned());
-        assertEquals(12, useYes.ownValue().knownCopper(), "4 owned sellable Ore at the instant-sell bid 3, not the ask 5");
+        assertEquals(10, useYes.ownValue().knownCopper(), "4 owned sellable Ore at the instant-sell bid 3 (12 gross, 10 after the 15% fee), not the ask 5");
         assertEquals(List.of(UNPRICED), useYes.ownValue().unpricedItemIds(), "unpriced owned stays unknown, never free");
         var valueNo = run(root, List.of(), inv, prices,
                 with(ForgeSettings.PriceMode.INSTANT_BUY, true, false, ForgeSettings.DailyMode.CRAFT, true, ForgeSettings.ReduceMode.YES));
@@ -271,7 +271,7 @@ class ForgeSettingsPlannerTest {
         // 1 sellable (bid 40) + 2 bound (crafting 2 parts x ask 7 = 14 each); the bound ones are NOT valued at the 40 quote.
         var p = ownRun(r, List.of(producer), pools(Map.of(BOUND, 1), Map.of(BOUND, 2)), prices,
                 ForgeProjectPlanner.Context.NONE, LegacyForge.SETTINGS);
-        assertEquals(40 + 2 * 14, p.ownValue().knownCopper());
+        assertEquals(34 + 2 * 14, p.ownValue().knownCopper(), "bid 40 less the 15% fee, plus crafted bound copies (no fee)");
         assertTrue(p.ownValue().unpricedItemIds().isEmpty());
         assertEquals(3, line(p, BOUND).fromOwned());
         assertEquals(0, p.knownCopper(), "valuing owned stock never buys anything");
@@ -289,8 +289,16 @@ class ForgeSettingsPlannerTest {
         var ask = ownRun(r, List.of(), sellable(Map.of(ORE, 2)), prices, ForgeProjectPlanner.Context.NONE, LegacyForge.SETTINGS);
         var bid = ownRun(r, List.of(), sellable(Map.of(ORE, 2)), prices, ForgeProjectPlanner.Context.NONE,
                 with(ForgeSettings.PriceMode.BUY_ORDER, true, true, ForgeSettings.DailyMode.CRAFT, true, ForgeSettings.ReduceMode.YES));
-        assertEquals(60, ask.ownValue().knownCopper());
-        assertEquals(60, bid.ownValue().knownCopper());
+        assertEquals(51, ask.ownValue().knownCopper());
+        assertEquals(51, bid.ownValue().knownCopper());
+    }
+
+    @Test
+    void tenOwnedSellableUnitsQuotedAt80ValueAs680AfterTheFee() {
+        Recipe r = forge(17, WEAPON, List.of(new Ingredient(ORE, 10)));
+        var p = ownRun(r, List.of(), sellable(Map.of(ORE, 10)), Map.of(ORE, new PriceQuote(80, 90)),
+                ForgeProjectPlanner.Context.NONE, LegacyForge.SETTINGS);
+        assertEquals(680, p.ownValue().knownCopper(), "DOMAIN_SPEC section 11: 800 gross less the 15% fee");
     }
 
     @Test
@@ -323,7 +331,7 @@ class ForgeSettingsPlannerTest {
         var p = ownRun(r, List.of(), sellable(Map.of(ORE, 2_000_000_000)), Map.of(ORE, new PriceQuote(2_000_000, 3_000_000)),
                 ForgeProjectPlanner.Context.NONE, LegacyForge.SETTINGS);
         assertTrue(p.complete());
-        assertEquals(4_000_000_000_000_000L, p.ownValue().knownCopper());
+        assertEquals(3_400_000_000_000_000L, p.ownValue().knownCopper(), "4e15 gross less the 15% fee");
     }
 
     @Test
@@ -349,7 +357,7 @@ class ForgeSettingsPlannerTest {
         assertFalse(p.complete());
         assertEquals("own-material value exceeds the supported range", p.incompleteReason());
         assertFalse(p.ownValue().itemCopper().containsKey(ORE), "4_000_000_004_000_000_001 is outside the exact JSON range");
-        assertEquals(15L, p.ownValue().itemCopper().get(PLATE));
+        assertEquals(13L, p.ownValue().itemCopper().get(PLATE), "15 gross less the 15% fee");
         assertTrue(p.ownValue().itemCopper().values().stream().allMatch(v -> Math.abs(v) <= ForgeProjectPlanner.MAX_SAFE));
     }
 
@@ -401,6 +409,6 @@ class ForgeSettingsPlannerTest {
         var plan = LegacyForge.planner(List.of(promotion)).plan(promotion, 5, false, inv, ForgeProjectPlanner.Context.NONE, Map.of(), prices,
                 with(ForgeSettings.PriceMode.INSTANT_BUY, true, true, ForgeSettings.DailyMode.CRAFT, true, ForgeSettings.ReduceMode.UNTRADABLE));
         assertEquals(2, plan.rootOwned(), "fixed root reduction uses only the bound copies");
-        assertEquals(40L, plan.ownValue().knownCopper(), "the sellable seed copy is a consumed input valued at the bid, once");
+        assertEquals(34L, plan.ownValue().knownCopper(), "the sellable seed copy is a consumed input valued at the bid less the 15% fee, once");
     }
 }

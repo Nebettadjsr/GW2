@@ -30,9 +30,9 @@ class SelectedResultEconomicValueTest {
                 settings(true, true, false, 40));
 
         assertEquals(2, outcome.row().craftableCount);
-        assertEquals(160, outcome.explanation().root().effectiveCostCopper(),
+        assertEquals(142, outcome.explanation().root().effectiveCostCopper(),
                 "root cost includes three owned units and one purchased unit");
-        assertEquals(160, calculationMaterialCost(outcome.row()),
+        assertEquals(142, calculationMaterialCost(outcome.row()),
                 "the root must equal displayed own-material value plus purchase cost");
         assertEquals(calculationMaterialCost(outcome.row()), outcome.explanation().root().effectiveCostCopper());
     }
@@ -43,8 +43,8 @@ class SelectedResultEconomicValueTest {
         Outcome outcome = evaluate(target, List.of(target), Map.of(RAW, 2),
                 Map.of(OUTPUT, quote(100, 120), RAW, quote(12, 12)), settings(true, false, false));
 
-        assertEquals(24, outcome.explanation().root().effectiveCostCopper());
-        assertEquals(24, calculationMaterialCost(outcome.row()));
+        assertEquals(20, outcome.explanation().root().effectiveCostCopper());
+        assertEquals(20, calculationMaterialCost(outcome.row()));
     }
 
     @Test
@@ -69,8 +69,8 @@ class SelectedResultEconomicValueTest {
                 settings(true, false, false));
 
         CraftTraceNode child = outcome.explanation().root().children().get(0);
-        assertEquals(24, child.effectiveCostCopper());
-        assertEquals(24, outcome.explanation().root().effectiveCostCopper());
+        assertEquals(20, child.effectiveCostCopper());
+        assertEquals(20, outcome.explanation().root().effectiveCostCopper());
         assertEquals(child.effectiveCostCopper(), outcome.explanation().root().effectiveCostCopper(),
                 "the ancestor includes descendants already and must not add them a second time");
     }
@@ -159,9 +159,9 @@ class SelectedResultEconomicValueTest {
         assertEquals(2, outcome.explanation().root().requestedQuantity());
         assertEquals(3, outcome.explanation().root().children().get(0).inventoryQuantity());
         assertEquals(1, outcome.explanation().root().children().get(0).boughtQuantity());
-        assertEquals(160, outcome.explanation().root().effectiveCostCopper());
-        assertEquals(outcome.row().buyCostCopper + 120, outcome.explanation().root().effectiveCostCopper(),
-                "three owned units at 40c plus one purchase at 40c");
+        assertEquals(142, outcome.explanation().root().effectiveCostCopper());
+        assertEquals(outcome.row().buyCostCopper + 102, outcome.explanation().root().effectiveCostCopper(),
+                "three owned units at 40c (102c after the 15% fee) plus one purchase at 40c");
     }
 
     @Test
@@ -229,10 +229,10 @@ class SelectedResultEconomicValueTest {
         assertEquals(6, outcome.explanation().root().requestedQuantity());
         assertEquals(2, outcome.explanation().root().children().get(0).inventoryQuantity());
         assertEquals(1, outcome.explanation().root().children().get(0).boughtQuantity());
-        assertEquals(120, outcome.explanation().root().effectiveCostCopper());
-        assertEquals(120, outcome.row().buyCostCopper + 80,
-                "two owned inputs at 40c and one purchase at 40c");
-        assertEquals(outcome.row().buyCostCopper + 80, outcome.explanation().root().effectiveCostCopper());
+        assertEquals(108, outcome.explanation().root().effectiveCostCopper());
+        assertEquals(108, outcome.row().buyCostCopper + 68,
+                "two owned inputs at 40c (68c after the 15% fee) and one purchase at 40c");
+        assertEquals(outcome.row().buyCostCopper + 68, outcome.explanation().root().effectiveCostCopper());
         assertEquals(calculationMaterialCost(outcome.row()), outcome.explanation().root().effectiveCostCopper());
     }
 

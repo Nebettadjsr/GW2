@@ -45,13 +45,7 @@ public class RecipeSimulator {
     RecipeSimulationResult simulateOnState(Recipe recipe, PlannerContext ctx, PlanState state) {
         RecipeSimulationResult result = new RecipeSimulationResult(recipe.recipeId, recipe.outputItemId);
 
-        // Phase 1: when inventory use and buying are both enabled, prefer fully-owned paths first.
-        if (ctx.settings.useOwnMats && ctx.settings.allowBuying) {
-            // Same no-buy settings this phase has always used; withBuyingDisabled() additionally
-            // shares ctx's memo tables instead of giving every recipe's phase 1 an empty one.
-            simulatePhase(recipe, ctx.withBuyingDisabled(), state, result);
-        }
-
+        // DOMAIN_SPEC.md section 22: no owned-first pass; each craft takes the cheapest route.
         // Continue with the requested buying policy. With buying disabled, every recursive
         // resolver call sees buying disabled too; daily crafting remains independently controlled.
         simulatePhase(recipe, ctx, state, result);

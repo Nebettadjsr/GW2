@@ -336,8 +336,8 @@ class CraftingResolverBoundMaterialTest {
                 CRYSTAL, CraftTestFixtures.quote(5, 5));
         ResolvedNeed need = resolveBound(lumpRecipes(), tp, Map.of(), CraftTestFixtures.defaultSettings(),
                 Map.of(LUMP, 2), Map.of(LUMP, 3), LUMP, 5, st);
-        // 3 bound * 30 + 2 sellable * instant-sell unit 50
-        assertEquals(90 + 100, need.getOpportunityCostCopper());
+        // 3 bound * 30 + 2 sellable * instant-sell unit 50 less the 15% fee (100 -> 85)
+        assertEquals(90 + 85, need.getOpportunityCostCopper());
         assertEquals(5, need.getQtyFromInventory());
         assertEquals(0, need.getQtyBought());
     }

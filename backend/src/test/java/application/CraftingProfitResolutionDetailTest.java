@@ -128,9 +128,10 @@ class CraftingProfitResolutionDetailTest {
         CraftTraceNode raw = onlyChild(craftedIntermediate);
         assertEquals(10, raw.requestedQuantity());
         assertEquals(10, raw.inventoryQuantity());
-        assertEquals(100, raw.effectiveCostCopper());
-        assertEquals(100, craftedIntermediate.effectiveCostCopper());
-        assertEquals(100, root.effectiveCostCopper());
+        // Ten owned units at a 10c sell quote: 100c gross, 85c after the 15% fee (STORY-DOM-025).
+        assertEquals(85, raw.effectiveCostCopper());
+        assertEquals(85, craftedIntermediate.effectiveCostCopper());
+        assertEquals(85, root.effectiveCostCopper());
     }
 
     @Test

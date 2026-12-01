@@ -82,9 +82,9 @@ class CraftingPlannerTotalSellValueTest {
         // 15% fee on the 3_000c gross revenue and the opportunity cost of the two owned units of
         // item 200 (DOMAIN_SPEC.md section 11.2).
         assertEquals(0, result.buyCostCopper);
-        assertEquals(20, result.matsSellValueCopper);
-        assertEquals(2_530, result.profitCopper);
-        assertEquals(12_650, result.totalProfitCopper);
+        assertEquals(17, result.matsSellValueCopper);
+        assertEquals(2_533, result.profitCopper);
+        assertEquals(12_665, result.totalProfitCopper);
         assertEquals(result.profitCopper * result.craftableCount, result.totalProfitCopper,
                 "section 27 is untouched by section 2.1.1's separate sell-value total");
     }
