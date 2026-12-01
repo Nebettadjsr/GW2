@@ -986,9 +986,11 @@ Theme [Order Book](ideas/ORDER_BOOK.md), REQ-OB-1 to REQ-OB-9. The order book of
 `/v2/commerce/listings` price levels: the buy orders (highest price first) and the sell listings
 (lowest price first), each with a unit price and a quantity.
 
-- **AC-OB-1 Scope.** Depth applies to Crafting Profit rows whose total profit at the unit quotes
-  (sections 26-28) is positive. Rows that are not profitable at the unit quotes are never priced at
-  depth, because depth can only lower a profit. Only instant buy (crossing sell listings) and instant
+- **AC-OB-1 Scope.** Depth applies to Crafting Profit rows whose total profit or profit per craft at
+  the unit quotes (sections 26-28) is positive. The profit per craft covers a plan whose first crafts
+  use owned materials and are profitable while later, bought crafts make the total negative. Rows with
+  neither are never priced at depth: crafts are taken owned materials first, so later crafts cost at
+  least as much at the unit quotes, and depth can only lower a profit. Only instant buy (crossing sell listings) and instant
   sell (crossing buy orders) are priced at depth; listing buy and listing sell are the player's own
   order at one price and keep the unit quote. Owned materials keep their opportunity cost (section 11)
   and are never priced at depth; vendor purchases keep their vendor price.
@@ -1016,9 +1018,11 @@ Theme [Order Book](ideas/ORDER_BOOK.md), REQ-OB-1 to REQ-OB-9. The order book of
 - **AC-OB-7 Budget at depth.** With a buying budget (section 19), k is only considered when its total
   cash purchase cost stays within the budget: the depth cost of instant purchases plus the unchanged
   listing-buy and vendor cash costs of the first k accepted crafts.
-- **AC-OB-8 Stop reason.** Each depth-priced row records why the planned count stops: `LOSS` (craft k+1
-  would lower the real total; its number is the loss point, craft 1 when the planned count is 0), `MARKET` (with the limiting item),
-  `BUDGET`, or `PLAN` (the planned count equals n; section 28's own limits apply).
+- **AC-OB-8 Stop reason.** Each depth-priced row records why the planned count k stops, judged by
+  craft k+1: `PLAN` when k equals n (section 28's own limits apply); otherwise `MARKET` (with the
+  limiting item) when craft k+1 exceeds the market, `BUDGET` when it exceeds the budget, `LOSS` when it
+  would lower the real total (its number is the loss point; craft 1 when k is 0), and `NO_GAIN` when it
+  would leave the real total unchanged.
 - **AC-OB-9 Result values.** For a depth-priced row the reported craft count is the planned count, and
   n is reported as the possible count. Total buy cost, total sell value and total profit are the depth
   values for the planned count; the shopping list and the resolution explain the planned count. Unit

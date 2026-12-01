@@ -215,8 +215,9 @@ Theme [Order Book](ideas/ORDER_BOOK.md); domain rules in DOMAIN_SPEC section 20.
   sell value and total profit are labelled "order book" when the row is depth-priced; unit prices keep
   their current labels.
 - **AC-OB-UI-3 Stop reason.** The selected result shows one line for a depth-priced row whose planned
-  count is below the possible count: "From craft 9 on, each craft loses money." (`LOSS`), "The market
-  covers only 85: <item>." (`MARKET`), "Max buy reached at order-book prices." (`BUDGET`).
+  count is below the possible count: "Craft 9 would lower the total profit." (`LOSS`), "More crafts add
+  no profit." (`NO_GAIN`), "The market covers only 85: <item>." (`MARKET`), "Max buy reached at
+  order-book prices." (`BUDGET`).
 - **AC-OB-UI-4 Loading.** A `LOADING` row shows a small "checking order book" marker in a space reserved
   in every row; the list updates by itself when the order book arrives (the sort order may change once).
   An `UNAVAILABLE` row shows "order book unavailable, best price only" in the selected result.
