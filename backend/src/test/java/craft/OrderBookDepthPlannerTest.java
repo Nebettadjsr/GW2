@@ -7,6 +7,7 @@ import static org.junit.jupiter.api.Assertions.assertNull;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 import org.junit.jupiter.api.Test;
 
 class OrderBookDepthPlannerTest {
@@ -55,7 +56,7 @@ class OrderBookDepthPlannerTest {
 
     private static DepthPlan plan(Recipe r, List<ResolvedNeed> c, Map<Integer, OrderBook> books,
                                   CraftingSettings s) {
-        return OrderBookDepthPlanner.plan(r, c, books, TP, s, unit());
+        return OrderBookDepthPlanner.plan(r, c, List.of(), books, TP, s, unit());
     }
 
     @Test
@@ -176,5 +177,65 @@ class OrderBookDepthPlannerTest {
         assertEquals(1, p.plannedCount());
         assertEquals(DepthPlan.StopReason.NO_GAIN, p.stopReason());
         assertEquals(75, p.totalProfit());
+    }
+
+    @Test
+    void firstCraftBreakEvenReportsLargestEligibleCountWithNoGain() {
+        // Net of fee 85 per craft (listing sell 100) against a cost of exactly 85: every count breaks even.
+        List<ResolvedNeed> c = List.of(craft(1, 85, 0), craft(1, 85, 0), craft(1, 85, 0));
+        DepthPlan p = plan(recipe(), c, Map.of(), LISTING);
+        assertEquals(3, p.plannedCount());
+        assertEquals(DepthPlan.StopReason.NO_GAIN, p.stopReason());
+        assertEquals(0, p.lossPoint());
+        assertEquals(0, p.totalProfit());
+        assertEquals(255, p.totalBuyCost());
+    }
+
+    @Test
+    void vendorPurchasesAreNeverPricedAtDepth() {
+        List<ResolvedNeed> c = new ArrayList<>();
+        for (int i = 0; i < 3; i++) {
+            ResolvedNeed root = new ResolvedNeed(OUT, 1);
+            root.setBuyCostCopper(30);
+            ResolvedNeed vendor = new ResolvedNeed(MAT, 1);
+            vendor.setQtyBought(1);
+            vendor.setBuyCostCopper(30);
+            vendor.markVendorAcquisition(1, 1);
+            root.addChild(vendor);
+            c.add(root);
+        }
+        // The material's book is empty and would block at depth; the vendor cash of 30 per craft stays.
+        Map<Integer, OrderBook> books = Map.of(MAT, sells(), OUT, buys(lv(100, 100)));
+        DepthPlan p = plan(recipe(), c, books, INSTANT);
+        assertEquals(3, p.plannedCount());
+        assertEquals(DepthPlan.StopReason.PLAN, p.stopReason());
+        assertEquals(90, p.totalBuyCost());
+        assertEquals(300 - 45 - 90, p.totalProfit());
+    }
+
+    @Test
+    void rootSeedReuseFromTheSimulationKeepsReusedUnitsOutOfTheSoldOutput() {
+        int gossamer = 800_001, lower = 800_002, dust = 800_003, stone = 800_004;
+        Recipe r = Recipe.forgeWithExpectedYield(-1_974_501, gossamer, ExpectedYield.of("18.92", 10, 40), List.of(
+                new Ingredient(lower, 250), new Ingredient(gossamer, 1),
+                new Ingredient(dust, 5), new Ingredient(stone, 5)));
+        Map<Integer, PriceQuote> prices = Map.of(gossamer, new PriceQuote(100, 100),
+                lower, new PriceQuote(null, 2), dust, new PriceQuote(null, 20));
+        CraftingSettings settings = new CraftingSettings(true, true, 1350, false, false, false).withMysticForge(true);
+        PlannerContext context = new PlannerContext(CraftingPlanner.buildRecipesByOutput(List.of(r)),
+                prices, settings, Set.of());
+        RecipeSimulationResult sim = new RecipeSimulator(new CraftingResolver(true), 250, true)
+                .simulateRecipe(r, context, new PlanState(Map.of(stone, 10)));
+        assertEquals(2, sim.getAcceptedCrafts().size());
+        assertEquals(List.of(0, 1), sim.getReusedSeedAfterEachCraft());
+
+        Map<Integer, OrderBook> books = Map.of(
+                gossamer, new OrderBook(List.of(lv(100, 1000)), List.of(lv(100, 1000))),
+                lower, sells(lv(2, 10_000)), dust, sells(lv(20, 1000)));
+        DepthPlan p = OrderBookDepthPlanner.plan(r, sim.getAcceptedCrafts(), sim.getReusedSeedAfterEachCraft(),
+                books, prices, settings, unit());
+        assertEquals(2, p.plannedCount());
+        // floor(2 * 18.92 - 1 reused seed) = 36 units, not 37
+        assertEquals(3600, p.totalSellValue());
     }
 }

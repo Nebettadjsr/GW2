@@ -4,7 +4,6 @@ import tradingpost.TradingPostFeePolicy;
 
 import java.math.BigDecimal;
 import java.math.RoundingMode;
-import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -21,11 +20,14 @@ public final class OrderBookDepthPlanner {
 
     /**
      * @param acceptedCrafts the accepted crafts of a capturing simulation, in craft order
+     * @param reusedSeedAfterCraft the root's cumulative between-craft seed reuse after each accepted craft
+     *                             ({@link RecipeSimulationResult#getReusedSeedAfterEachCraft()}); may be empty
      * @param books          order books by item id (instant-bought items and the output)
      * @param tp             unit quotes, used for listing-buy / listing-sell sides
      * @param unitResult     the unit-quote result of the same simulation (Research Note estimate)
      */
-    public static DepthPlan plan(Recipe recipe, List<ResolvedNeed> acceptedCrafts, Map<Integer, OrderBook> books,
+    public static DepthPlan plan(Recipe recipe, List<ResolvedNeed> acceptedCrafts, List<Integer> reusedSeedAfterCraft,
+                                 Map<Integer, OrderBook> books,
                                  Map<Integer, PriceQuote> tp, CraftingSettings settings, CraftResult unitResult) {
         int n = acceptedCrafts.size();
         boolean instantBuy = !settings.listingBuy;
@@ -40,7 +42,6 @@ public final class OrderBookDepthPlanner {
         long nonDepthCash = 0;
         long opportunity = 0;
         long noteUnits = 0;
-        long reusedSeed = 0;
 
         long[] profit = new long[n + 1];
         long[] cash = new long[n + 1];
@@ -72,7 +73,7 @@ public final class OrderBookDepthPlanner {
             nonDepthCash = Math.addExact(nonDepthCash, craftCash);
             opportunity = Math.addExact(opportunity, craft.getOpportunityCostCopper());
             noteUnits = Math.addExact(noteUnits, craft.getWalletNoteUnits());
-            reusedSeed = Math.addExact(reusedSeed, reusedSeed(craft));
+            long reusedSeed = k <= reusedSeedAfterCraft.size() ? reusedSeedAfterCraft.get(k - 1) : 0;
 
             long depthCost = 0;
             boolean ok = true;
@@ -131,15 +132,20 @@ public final class OrderBookDepthPlanner {
             return result(best, n, cash, gross, profit, DepthPlan.StopReason.BUDGET, 0, null);
         }
         if (profit[next] < profit[best]) {
-            if (best == 0) {
-                // The first craft already loses: report the largest eligible count with its negative totals.
-                int largest = 0;
-                for (int k = 1; k <= n; k++) if (eligible[k]) largest = k;
-                return result(largest, n, cash, gross, profit, DepthPlan.StopReason.LOSS, 1, null);
-            }
+            if (best == 0) return lossRow(n, eligible, cash, gross, profit);
             return result(best, n, cash, gross, profit, DepthPlan.StopReason.LOSS, next, null);
         }
+        if (best == 0) return lossRow(n, eligible, cash, gross, profit);
         return result(best, n, cash, gross, profit, DepthPlan.StopReason.NO_GAIN, 0, null);
+    }
+
+    /** Nothing is profitable but some count is eligible: the largest eligible count with its real totals. */
+    private static DepthPlan lossRow(int n, boolean[] eligible, long[] cash, long[] gross, long[] profit) {
+        int largest = 0;
+        for (int k = 1; k <= n; k++) if (eligible[k]) largest = k;
+        boolean breakEven = profit[1] == 0;
+        return result(largest, n, cash, gross, profit, breakEven ? DepthPlan.StopReason.NO_GAIN : DepthPlan.StopReason.LOSS,
+                breakEven ? 0 : 1, null);
     }
 
     private static DepthPlan result(int count, int n, long[] cash, long[] gross, long[] profit,
@@ -155,16 +161,5 @@ public final class OrderBookDepthPlanner {
             return Math.max(0, units.setScale(0, RoundingMode.FLOOR).longValueExact());
         }
         return Math.multiplyExact((long) recipe.outputCount, k);
-    }
-
-    private static long reusedSeed(ResolvedNeed need) {
-        long total = need.getYieldReusedSeed();
-        List<ResolvedNeed> stack = new ArrayList<>(need.getChildren());
-        while (!stack.isEmpty()) {
-            ResolvedNeed c = stack.remove(stack.size() - 1);
-            total = Math.addExact(total, c.getYieldReusedSeed());
-            stack.addAll(c.getChildren());
-        }
-        return total;
     }
 }
