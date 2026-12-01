@@ -129,15 +129,15 @@ availability, exhaustive multi-account validation or production capacity.
 | Profit | Backend cached-input calculation, provisional results, bounded recovery, selected-row tree and shopping list. |
 | Discovery | One character/discipline and one attempt per candidate; backend eligibility/resolution. |
 | Ectoplasm Salvage | Browser expected-yield/Luck calculation from backend quotes and account facts. |
-| Bank / Materials | Whole-tile toggle, autosave, finite reservations, right-click actions and cached item names. |
-| Characters | Lazy selected-character reads, roster sorts, bag layouts, equipment and read-only saved Builds tabs. |
+| Bank / Materials | Whole-tile toggle, autosave, finite reservations, right-click actions and cached item names; character stacks are reserved the same way from Characters. |
+| Characters | Lazy selected-character reads, roster sorts, bag layouts with per-character stack reservations, equipment and read-only saved Builds tabs. |
 | System Status | Connection, own-account sources/full refresh and generic health; owner catalogs/activity/downloads and a compact automatic GW2 API status card (Good/Needs update/Last checked; backend checks after startup and every six hours, cached latest result only, fixed public sample; account endpoints not live-verified). |
 
-Bank and Materials preferences are separate. Bank stack selection is independent; numeric targets
+Bank, Materials and character-inventory preferences are separate. Bank stack selection is independent; numeric targets
 distribute in ascending slot order and preserve the saved item amount after rearrangement.
 Finite targets have solid yellow borders and readable notes beside their tab/category grid,
-below on narrow layouts. Backend protection applies before aggregation and preserves character
-stock. There is no Save/Discard/pending-change workflow. Exact rules are in DOMAIN_SPEC section
+below on narrow layouts. Backend protection applies before aggregation; character inventory stacks are a third
+reservable store with the Bank stack rules, per character. There is no Save/Discard/pending-change workflow. Exact rules are in DOMAIN_SPEC section
 9.1 and UI_SPEC section 1. Crafting Profit is ordinary crafting only: Mystic Forge recipes are not part of it, and the service ignores a stale Forge opt-in. The bundled verified catalog is read at runtime without any Wiki requests and is used by the dedicated Mystic Forge destination (`#/mystic-forge`), where `craft.ForgeProjectPlanner` expands one selected exact target and is exposed over HTTP through `/api/mystic-forge/recipes` and `/api/mystic-forge/project`. Forge planning counts owned materials only with Use own = Yes (then including quantities reserved for ordinary Profit), returns server-aggregated crafting instructions, material readiness (Use own = Yes only), the one-batch base recipe and estimated batches, accepts the six account-scoped calculation settings, and plans Research Note shortfalls through Peer Reviewed Research inside the selected project (known wallet only; wallet-used Notes carry the approved estimate). Offline regeneration and the coverage resource are described in DOMAIN_SPEC "Mystic Forge recipes".
 
 Bank/Materials/Characters retain last-good content while their own sources refresh.
@@ -146,7 +146,7 @@ after failure. Optional equipment/build tabs cover a published roster generation
 reads do not fetch every character detail or repair metadata upstream. Character attributes are
 the documented level-80 land-equipment/supported-passive projection, not a full combat simulator.
 
-Profit's **Refresh data & results** resubmits the calculation; the backend alone admits needed
+Profit's **Refresh** resubmits the calculation; the backend alone admits needed
 account/TP work. Inputs are Bank, Materials, account recipes and Characters, excluding Luck.
 Last-good stale inputs yield provisional 200; absent required publications yield pending 202
 without rows. The browser follows advertised tasks and recalculates within one five-minute
