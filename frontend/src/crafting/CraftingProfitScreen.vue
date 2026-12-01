@@ -77,6 +77,8 @@ const calculationInputs = computed<CalculationInputs | null>(() => {
 })
 
 let isViewActive = true
+/** Reactive mirror of `isViewActive`, so watchers reconsider work on (de)activation. */
+const viewActive = ref(true)
 /** Identity of the detail held across a deactivation, so an unchanged return does not ask again. */
 let heldDetailKey: string | null = null
 
@@ -127,6 +129,7 @@ function isSettled(phase: string): boolean {
 
 onDeactivated(() => {
   isViewActive = false
+  viewActive.value = false
   const recipeId = table.selectedRecipeId.value
   const inputs = calculationInputs.value
   if (recipeId !== null && inputs !== null && isSettled(resolution.phase.value)
@@ -148,6 +151,7 @@ watch(pendingProfitSearch, takeSearchIntent, { immediate: true })
 onActivated(() => {
   takeSearchIntent()
   isViewActive = true
+  viewActive.value = true
   syncResolution()
 })
 
@@ -176,6 +180,31 @@ const isDetailRecalculated = computed(
   () =>
     table.selectedRow.value !== null &&
     resolution.detail.value?.consistency === CONSISTENCY_RECALCULATED_FOR_CHANGED_INPUTS
+)
+
+/**
+ * A detail recalculated for newer inputs than the list means the list is older than the data
+ * (`docs/UI_SPEC.md` section 4, "Newer detail, older list"). The page then starts the same list
+ * refresh as the Refresh button, once per list generation and never while a load or recovery runs.
+ * Selection, search, filters and sort live outside the profit state and are not touched.
+ */
+let refreshStartedForList: string | null | undefined
+watch(
+  [
+    isDetailRecalculated,
+    () => profit.freshness.value?.calculationId ?? null,
+    profit.isLoading,
+    profit.isRecovering,
+    viewActive
+  ],
+  ([recalculated, listId, loading, recovering, active]) => {
+    // Never offscreen (deactivation stops recovery); reconsidered on activation.
+    if (!active || !recalculated || loading || recovering) return
+    if (refreshStartedForList === listId) return
+    refreshStartedForList = listId
+    // Background refresh (isRecovering, never isLoading): the list stays on screen.
+    void profit.retryRefresh()
+  }
 )
 
 const isEmptyResult = computed(() => profit.hasResult.value && profit.rows.value.length === 0)
@@ -515,7 +544,6 @@ function onMaximumDisplayedChange(event: Event): void {
         class="results-split__aside"
         tabindex="0"
         :row="detailRow"
-        :recalculated-for-changed-inputs="isDetailRecalculated"
         :hidden-reason="table.selectionHiddenReason.value"
         :settings="profit.settings.value"
         :placeholder="detailPlaceholder"
