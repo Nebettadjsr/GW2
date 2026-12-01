@@ -81,7 +81,7 @@ public class RecipeSimulator {
         RecipeSimulationResult ownedFirst = runRoute(recipe, ctx, ownedFirstStart, SimulationRoute.OWNED_FIRST);
         RecipeSimulationResult selected = result;
         try {
-            if (planProfit(recipe, ctx, ownedFirst) > planProfit(recipe, ctx, result)) selected = ownedFirst;
+            if (ownedFirstWins(recipe, ctx, ownedFirst, result)) selected = ownedFirst;
         } catch (ArithmeticException outOfRange) {
             // an unrepresentable candidate never displaces the per-craft plan
         }
@@ -91,6 +91,19 @@ public class RecipeSimulator {
             selected.setBlockedReason(BlockedReason.WORK_LIMIT);
         }
         return selected;
+    }
+
+    /**
+     * A candidate without accepted crafts never displaces one with crafts, whatever the reason (work limit, budget,
+     * missing price): a loss row keeps showing what can be made. With crafts on both sides the higher total profit
+     * wins; a tie keeps the per-craft plan.
+     */
+    private static boolean ownedFirstWins(Recipe recipe, PlannerContext ctx, RecipeSimulationResult ownedFirst,
+                                          RecipeSimulationResult perCraft) {
+        boolean ownedHas = ownedFirst.getCraftCount() > 0;
+        boolean perCraftHas = perCraft.getCraftCount() > 0;
+        if (ownedHas != perCraftHas) return ownedHas;
+        return planProfit(recipe, ctx, ownedFirst) > planProfit(recipe, ctx, perCraft);
     }
 
     private RecipeSimulationResult runRoute(Recipe recipe, PlannerContext ctx, PlanState state,

@@ -76,4 +76,27 @@ class RouteReplayConsistencyTest {
         assertEquals(BlockedReason.WORK_LIMIT, row.blockedReason);
         assertTrue(row.craftableCount >= 1, "the accepted prefix is kept");
     }
+
+    @Test
+    void lossRowWithZeroCraftOwnedFirstKeepsThePerCraftPrefix() {
+        // Output sells for 10c, the input is quoted 50c and five are owned: a loss row. With a work limit of 2 the
+        // owned-first candidate accepts nothing; its zero profit must not displace the accepted per-craft crafts.
+        Recipe root = new Recipe(1, OUT, 1, 0, "Chef", List.of(new Ingredient(RAW, 1)));
+        Map<Integer, PriceQuote> tp = Map.of(OUT, new PriceQuote(10, 10), RAW, new PriceQuote(50, 50));
+        CraftingSettings settings = new CraftingSettings(true, true, 100_000, false, false, false);
+        CraftResult row = new CraftingPlanner().withWorkLimit(2).evaluateOneCoordinated(root, List.of(root),
+                Map.of(RAW, 5), Map.of(), Map.of(), ROSTER, tp, settings, Set.of(1));
+        assertTrue(row.craftableCount >= 1, "accepted crafts are not discarded for a zero-craft candidate");
+        assertEquals(BlockedReason.WORK_LIMIT, row.blockedReason);
+    }
+
+    @Test
+    void lossRowKeepsItsNegativeTotalInsteadOfZeroCrafts() {
+        Recipe root = new Recipe(1, OUT, 1, 0, "Chef", List.of(new Ingredient(RAW, 1)));
+        Map<Integer, PriceQuote> tp = Map.of(OUT, new PriceQuote(10, 10), RAW, new PriceQuote(50, 50));
+        CraftingSettings settings = new CraftingSettings(true, true, 100_000, false, false, false);
+        CraftResult row = new CraftingPlanner().evaluateOneCoordinated(root, List.of(root), Map.of(RAW, 5),
+                Map.of(), Map.of(), ROSTER, tp, settings, Set.of(1));
+        assertTrue(row.craftableCount > 0, "a loss row still shows what can be made");
+    }
 }
