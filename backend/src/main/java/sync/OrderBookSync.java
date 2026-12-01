@@ -1,0 +1,69 @@
+package sync;
+
+import api.BatchUtils;
+import api.TaskDeadline;
+import api.tp.TpListingsApi;
+import com.fasterxml.jackson.databind.JsonNode;
+import domain.tp.OrderBook;
+import parser.OrderBookParser;
+import repo.Db;
+import repo.tp.OrderBookRepository;
+
+import java.sql.Connection;
+import java.sql.Timestamp;
+import java.util.ArrayList;
+import java.util.Collection;
+import java.util.List;
+import java.util.Map;
+import java.util.Set;
+import java.util.TreeSet;
+
+/**
+ * Order-book refresh: fetches {@code /v2/commerce/listings} for the requested ids that are missing or older than
+ * ten minutes, in batches of at most 200, one committed batch at a time. A failed batch leaves every stored row
+ * untouched (earlier committed batches stay) and the failure propagates like a quote refresh failure.
+ */
+public final class OrderBookSync {
+
+    private OrderBookSync() {}
+
+    /** Test seam: the listings upstream. */
+    @FunctionalInterface
+    interface ListingsUpstream {
+        JsonNode fetchBatch(List<Integer> batch, TaskDeadline deadline) throws Exception;
+    }
+
+    static volatile ListingsUpstream upstream = TpListingsApi::fetchBatch;
+
+    /** @return the number of items fetched (those that were missing or stale when the pass started) */
+    public static int syncOrderBooks(Collection<Integer> requested) throws Exception {
+        return syncOrderBooks(requested, TaskDeadline.NONE);
+    }
+
+    static int syncOrderBooks(Collection<Integer> requested, TaskDeadline deadline) throws Exception {
+        Set<Integer> due;
+        try (Connection con = Db.open()) {
+            due = OrderBookRepository.staleOrMissing(con, requested);
+        }
+        List<Integer> ids = new ArrayList<>(new TreeSet<>(due));
+        if (ids.isEmpty()) return 0;
+
+        try (Connection con = Db.open()) {
+            con.setAutoCommit(false);
+            for (List<Integer> batch : BatchUtils.chunk(ids, TpListingsApi.MAX_IDS_PER_CALL)) {
+                deadline.check();
+                Timestamp observed = new Timestamp(System.currentTimeMillis());
+                JsonNode array = upstream.fetchBatch(batch, deadline);
+                Map<Integer, OrderBook> books = OrderBookParser.parseBatch(array, batch);
+                try {
+                    OrderBookRepository.upsert(con, books.values(), observed);
+                    con.commit();
+                } catch (Exception ex) {
+                    con.rollback();
+                    throw ex;
+                }
+            }
+        }
+        return ids.size();
+    }
+}

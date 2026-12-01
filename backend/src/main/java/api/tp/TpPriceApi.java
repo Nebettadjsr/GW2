@@ -108,7 +108,7 @@ public final class TpPriceApi {
      * terminal request. A bounded deadline is checked around every request and sleep, and each sleep
      * is capped by the remaining budget; {@link TaskDeadline#NONE} leaves the behavior unchanged.
      */
-    private static HttpResponse<String> getWithRetry429(String url, TaskDeadline deadline)
+    static HttpResponse<String> getWithRetry429(String url, TaskDeadline deadline)
             throws IOException, InterruptedException {
         final int maxRetries = 3;
 
