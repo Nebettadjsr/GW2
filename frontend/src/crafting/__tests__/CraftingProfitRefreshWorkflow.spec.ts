@@ -356,7 +356,7 @@ describe('Crafting Profit provisional refresh workflow', () => {
 
       // A successful CALCULATED result with no rows is honest about being empty, and its refresh
       // indicator is the compact chip alone: no diagnostic prose is brought back for it.
-      expect(text(wrapper, 'empty')).toContain('The backend returned no recipes for this scope.')
+      expect(text(wrapper, 'empty')).toContain('No recipe fits these settings.')
       expect(exists(wrapper, 'pending')).toBe(false)
       expectQuietActiveRefresh(wrapper)
 
@@ -386,7 +386,7 @@ describe('Crafting Profit provisional refresh workflow', () => {
       expect(exists(wrapper, 'empty')).toBe(false)
       expect(exists(wrapper, 'stale-data-indicator')).toBe(true)
       expect(text(wrapper, 'stale-data-explanation')).toContain('no results are shown')
-      expect(text(wrapper, 'detail-placeholder')).toContain('nothing to select')
+      expect(text(wrapper, 'detail-placeholder')).toContain('Nothing to show yet')
 
       // The same cycle then renders the usable result the completed work produced.
       states['task-account-1'] = 'SUCCEEDED'

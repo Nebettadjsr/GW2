@@ -1,8 +1,9 @@
 <script setup lang="ts">
 import { nextTick, ref } from 'vue'
 import PageHeader from '../shell/PageHeader.vue'
-import { destinationOf, type DestinationId } from '../shell/destinations'
+import type { DestinationId } from '../shell/destinations'
 import BeginnerTips from './BeginnerTips.vue'
+import HowToUse from './HowToUse.vue'
 import goldCrafting from './images/gold-crafting.webp?no-inline'
 import goldCraftingSmall from './images/gold-crafting-640.webp?no-inline'
 import goldCraftingMedium from './images/gold-crafting-960.webp?no-inline'
@@ -10,7 +11,7 @@ import goldCraftingMedium from './images/gold-crafting-960.webp?no-inline'
 const emit = defineEmits<{ navigate: [id: DestinationId] }>()
 const TABS = [
   { id: 'welcome', label: 'About this tool' },
-  { id: 'features', label: 'What you can do' },
+  { id: 'howto', label: 'How to use this app' },
   { id: 'tips', label: 'GW2 beginner tips' }
 ] as const
 type TabId = typeof TABS[number]['id']
@@ -39,25 +40,6 @@ function onTabKey(event: KeyboardEvent): void {
   event.preventDefault()
   void selectTab(TABS[target]!.id)
 }
-
-function hrefOf(id: DestinationId): string {
-  return `/${destinationOf(id).path}`
-}
-
-function open(event: MouseEvent, id: DestinationId): void {
-  if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
-  event.preventDefault()
-  emit('navigate', id)
-}
-
-const tools: { id: DestinationId; description: string }[] = [
-  { id: 'crafting', description: 'Compare crafting opportunities using your materials, recipes and characters. Open a result to see the ingredients and steps.' },
-  { id: 'discovery', description: 'Find recipes a selected character can discover, with the materials and costs for one discovery attempt.' },
-  { id: 'ecto', description: 'Compare the cost of salvaging Globs of Ectoplasm for Crystalline Dust and account luck.' },
-  { id: 'materials', description: 'Browse material storage and choose which materials to exclude from Crafting Profit calculations.' },
-  { id: 'bank', description: 'Find items in your account bank and save exclusions for materials you want to keep.' },
-  { id: 'characters', description: 'Review your characters, crafting disciplines, equipment, inventory and builds in one place.' }
-]
 </script>
 
 <template>
@@ -102,14 +84,8 @@ const tools: { id: DestinationId; description: string }[] = [
       </article>
     </div>
 
-    <div v-show="selected === 'features'" id="home-panel-features" class="home__panel" role="tabpanel" aria-labelledby="home-tab-features" tabindex="0">
-      <div class="home__section-intro"><h2>Choose the question you want to answer</h2><p>Each tool has its own page. Your account connects once through System Status.</p></div>
-      <div class="home__tools">
-        <article v-for="tool in tools" :key="tool.id" class="home__tool">
-          <h3><a :href="hrefOf(tool.id)" @click="open($event, tool.id)">{{ destinationOf(tool.id).label }} <span aria-hidden="true">↗</span></a></h3>
-          <p>{{ tool.description }}</p>
-        </article>
-      </div>
+    <div v-show="selected === 'howto'" id="home-panel-howto" class="home__panel" role="tabpanel" aria-labelledby="home-tab-howto" tabindex="0">
+      <HowToUse @navigate="id => emit('navigate', id)" />
     </div>
 
     <div v-show="selected === 'tips'" id="home-panel-tips" class="home__panel" role="tabpanel" aria-labelledby="home-tab-tips" tabindex="0">
@@ -154,19 +130,10 @@ const tools: { id: DestinationId; description: string }[] = [
 .home__letter-heading h2 { color: var(--color-highlight); font-family: 'Cinzel', Georgia, serif; font-size: var(--text-xl); font-weight: 600; }
 .home__letter blockquote { margin: var(--space-2) 0; padding: var(--space-2) var(--space-5); border-left: 2px solid var(--color-highlight); color: var(--color-highlight); font-size: 1.05em; line-height: 1.6; }
 .home__letter-signature { margin-top: var(--space-2); color: var(--color-highlight); font-size: 1.5em; }
-.home__section-intro p { color: var(--color-muted); line-height: 1.65; }
-.home__section-intro { display: grid; gap: var(--space-2); margin-bottom: var(--space-5); }
-.home__tools { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 var(--space-6); }
-.home__tool { padding-block: var(--space-5); border-top: 1px solid var(--color-border); }
-.home__tool h3 { margin-bottom: var(--space-3); }
-.home__tool a { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); text-decoration: none; }
-.home__tool a:hover { text-decoration: underline; }
-.home__tool p { max-width: 58ch; color: var(--color-muted); line-height: 1.65; }
 @media (max-width: 48rem) {
   .home__hero { min-height: 17rem; }
   .home__hero::before { background: linear-gradient(90deg, rgb(0 0 0 / 90%), rgb(0 0 0 / 65%)); }
   .home__hero-promises { font-size: var(--text-base); }
-  .home__tools { grid-template-columns: minmax(0, 1fr); }
   .home__tabs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-1); border-bottom: 0; }
   .home__tabs button { padding-inline: var(--space-3); border-bottom: 1px solid var(--color-border); border-radius: var(--radius-control); }
 }

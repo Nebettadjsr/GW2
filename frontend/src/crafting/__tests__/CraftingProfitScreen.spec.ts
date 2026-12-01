@@ -592,13 +592,13 @@ describe('CraftingProfitScreen', () => {
     failing.profitHandler = () =>
       Promise.reject(new ApiRequestError('The data store is unavailable.', 'DATA_STORE_UNAVAILABLE', 503))
     expect((await openScreen(failing)).find('[data-test="detail-placeholder"]').text()).toContain(
-      'No result was loaded'
+      'could not be loaded'
     )
 
     const empty = new FakeCraftingApi()
     empty.profitHandler = () => Promise.resolve(profitResponse([]))
     expect((await openScreen(empty)).find('[data-test="detail-placeholder"]').text()).toContain(
-      'returned no recipes'
+      'no recipe fits these settings'
     )
 
     const slow = new FakeCraftingApi()
