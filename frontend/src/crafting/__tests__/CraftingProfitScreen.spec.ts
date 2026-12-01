@@ -851,6 +851,12 @@ describe('CraftingProfitScreen', () => {
     api.profitHandler = () => Promise.resolve(profitResponse([priceUnavailableRow, notAllowedRow]))
     const wrapper = await openScreen(api)
 
+    // Every row is hidden by the display filters alone: the "hidden by filters" line replaces the empty list
+    // (UI_SPEC section 10); the restrictions notice remains for a search that itself finds nothing.
+    expect(wrapper.find('[data-test="no-matches"]').exists()).toBe(false)
+    expect(wrapper.find('[data-test="hidden-by-filters-count"]').text()).toBe('2 hidden by filters')
+    await wrapper.find('[data-test="search"]').setValue('no such recipe')
+
     expect(wrapper.find('[data-test="no-matches"]').text()).toContain('The calculation returned 2 recipes')
     const restrictions = wrapper.find('[data-test="active-restrictions"]').text()
     expect(restrictions).toContain('craftable count of 0')
