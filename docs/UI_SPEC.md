@@ -207,22 +207,35 @@ Top navigation **Mystic Forge** sits between Crafting Discovery and Ecto Salvage
 
 Theme [Order Book](ideas/ORDER_BOOK.md); domain rules in DOMAIN_SPEC section 20.1.
 
+Owner review 2026-12-01: players do not know the word "order book". Visible text says "Trading Post
+prices" instead; the word "order book" appears nowhere on the page.
+
 - **AC-OB-UI-1 Craft count.** When the planned count is lower than the possible count, the count cell
-  reads "8 of 250"; otherwise the count alone, as today. A loss row (DOMAIN_SPEC AC-OB-5) shows the count it can make, never "0 of …"; its stop reason is "Craft 1 already loses money at order-book prices." (`LOSS`) or "More crafts add no profit." (`NO_GAIN`, break-even). The column width is reserved for the longer
-  form, so rows do not shift.
-- **AC-OB-UI-2 Order-book totals.** The list carries one short note next to the result count:
-  "Totals use the order book for instant buy and sell." In the selected result, total buy cost, total
-  sell value and total profit are labelled "order book" when the row is depth-priced; unit prices keep
-  their current labels.
-- **AC-OB-UI-3 Stop reason.** The selected result shows one line for a depth-priced row whose planned
-  count is below the possible count: "Craft 9 would lower the total profit." (`LOSS`), "More crafts add
-  no profit." (`NO_GAIN`), "The market covers only 85: <item>." (`MARKET`), "Max buy reached at
-  order-book prices." (`BUDGET`).
-- **AC-OB-UI-4 Loading.** A `LOADING` row shows a small "checking order book" marker in a space reserved
-  in every row; the list updates by itself when the order book arrives (the sort order may change once).
-  An `UNAVAILABLE` row shows "order book unavailable, best price only" in the selected result.
+  reads "8 of 250"; otherwise the count alone, as today. A loss row (DOMAIN_SPEC AC-OB-5) shows the count
+  it can make, never "0 of …". The column width is reserved for the longer form, so rows do not shift.
+- **AC-OB-UI-2 Totals note.** The list carries one short note next to the result count: "Totals use real
+  Trading Post prices: buying or selling many items costs more than the best offer." In the selected
+  result, total sell value, bought materials and profit carry **no** extra label; unit prices keep their
+  current labels.
+- **AC-OB-UI-3 Count and reason in the selected result.** The "No. craftable Items" value reads like the
+  list: "70 of 250" when fewer are planned than possible (in items: planned and possible crafts times the
+  output count). Directly below it, across the full width of the calculation and in normal body text (not
+  the grey meta style, not a link, not clickable), one sentence explains the number:
+  - `LOSS`: "Craft 71 would lower the total profit: the next items on the Trading Post cost more or sell
+    for less."
+  - Loss row: "Even craft 1 loses money at real Trading Post prices."
+  - `NO_GAIN`: "More crafts add no profit."
+  - `MARKET`: "The Trading Post has only enough <item> for 85 crafts."
+  - `BUDGET`: "Your Max buy is used up at real Trading Post prices."
+  The space for this sentence exists only for a row that has one; selecting another row may change the
+  detail height, as other detail notes already do. The old line under the calculation is removed.
+- **AC-OB-UI-4 Loading.** A `LOADING` row shows a small "checking prices" marker in a space reserved in
+  every row; the list updates by itself when the prices arrive (the sort order may change once). An
+  `UNAVAILABLE` row shows "Real Trading Post prices unavailable: best offer only" in the selected result.
 - **AC-OB-UI-5 Trading Post warning.** Crafting Profit no longer shows the red "TP price warning"; the
   note of AC-OB-UI-2 replaces it. Discovery, Mystic Forge and Ecto Salvage keep the warning.
-- **AC-OB-UI-6 How-to.** The Crafting Profit card replaces the side note "Prices are the best offer only…"
-  with: "Totals use the real order book: Crafting Profit plans only as many crafts as stay profitable
-  and the market can take."
+- **AC-OB-UI-6 How-to.** The Crafting Profit card side note reads: "Totals use real Trading Post prices:
+  Crafting Profit plans only as many crafts as stay profitable and the Trading Post can supply."
+- **AC-OB-UI-7 Profit filter.** The display filter is labelled "Hide profit ≤ 0" and hides a row whose
+  profit per craft **or** total profit is 0 or less (the active-filter text reads "hiding a profit of 0 or
+  less"). So a loss row is listed only when the player turns the filter off; the filter is never bypassed.
