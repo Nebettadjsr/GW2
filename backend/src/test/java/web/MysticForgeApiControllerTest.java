@@ -434,7 +434,7 @@ class MysticForgeApiControllerTest {
                 List.of(new Ingredient(600, 1), new Ingredient(5001, 2)));
         Map<Integer, PriceQuote> tp = Map.of(600, new PriceQuote(100, 120), 5001, new PriceQuote(6, 10));
         record Case(boolean useOwn, boolean valueOwn, long cost, long margin) { }
-        for (Case c : List.of(new Case(false, false, 140, 115), new Case(true, true, 116, 139), new Case(true, false, 10, 245))) {
+        for (Case c : List.of(new Case(false, false, 140, 115), new Case(true, true, 100, 155), new Case(true, false, 10, 245))) {
             var settings = new craft.ForgeSettings(craft.ForgeSettings.PriceMode.INSTANT_BUY, c.useOwn(), c.valueOwn(),
                     craft.ForgeSettings.DailyMode.CRAFT, false, craft.ForgeSettings.ReduceMode.NO);
             var project = new craft.ForgeProjectPlanner(List.of(promo)).plan(promo, 1, true,
@@ -611,7 +611,7 @@ class MysticForgeApiControllerTest {
                 craft.ForgeProjectPlanner.Context.NONE, Map.of(), tp, VALUE_OWN);
         assertTrue(project.complete(), "the planner alone sees only safe subtotals");
         assertEquals(9_000_000_000_000_000L, project.knownCopper());
-        assertEquals(9_000_000_000_000_000L, project.ownValue().knownCopper());
+        assertEquals(7_650_000_000_000_000L, project.ownValue().knownCopper(), "9e15 gross owned value less the 15% fee");
         var dto = MysticForgeApiController.toProject(new CraftingProfitService.ForgeProjectData(
                 project, false, false, 1_000_000_000L, new HashMap<>(), tp, true), null);
         assertFalse(dto.complete());
@@ -655,7 +655,7 @@ class MysticForgeApiControllerTest {
         var safe = dto.ownedItems().stream().filter(o -> o.item().itemId() == 5003).findFirst().orElseThrow();
         assertEquals(2_000_000_001L, unsafe.count(), "safe unit fact stays");
         assertNull(unsafe.valueCopper(), "unavailable, not 0 and not a rounded 4e18");
-        assertEquals(15L, safe.valueCopper());
+        assertEquals(13L, safe.valueCopper(), "15 gross less the 15% fee");
         assertTrue(dto.ownedItems().stream().allMatch(o -> o.valueCopper() == null || o.valueCopper() <= 9_007_199_254_740_991L));
     }
 
