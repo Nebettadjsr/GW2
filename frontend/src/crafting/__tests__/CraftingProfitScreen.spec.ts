@@ -97,12 +97,14 @@ function isChecked(wrapper: VueWrapper, test: string): boolean {
 }
 
 describe('CraftingProfitScreen', () => {
-  it('offers the shared TP quantity warning beside calculated opportunities', async () => {
+  // Changed: the red TP price warning was replaced by the order-book note (UI_SPEC AC-OB-UI-2, AC-OB-UI-5).
+  it('shows the order-book note instead of the TP price warning beside calculated opportunities', async () => {
     const wrapper = await openScreen(new FakeCraftingApi())
 
-    const trigger = wrapper.find('[data-test="tp-price-disclaimer-trigger"]')
-    expect(trigger.attributes('aria-label')).toBe('Trading Post price warning')
-    expect(wrapper.find('[data-test="tp-price-disclaimer-dialog"]').exists()).toBe(true)
+    expect(wrapper.find('[data-test="tp-price-disclaimer-trigger"]').exists()).toBe(false)
+    expect(wrapper.find('[data-test="tp-price-disclaimer-dialog"]').exists()).toBe(false)
+    expect(wrapper.find('[data-test="order-book-note"]').text())
+      .toBe('Totals use the order book for instant buy and sell.')
   })
 
   it('asksTheBackendForItsOwnDefaultsWhenOpened', async () => {
@@ -695,7 +697,7 @@ describe('CraftingProfitScreen', () => {
     expect(wrapper.find('[data-test="calculation-controls"]').find('.control-column__title').text())
       .toBe('Calculation')
     // Search and filters remain in Displayed results. The maximum and checkbox sit in the
-    // center toolbar cell between the Opportunities heading and TP price warning.
+    // center toolbar cell between the Opportunities heading and the order-book note.
     expect(controls.element.contains(wrapper.find('[data-test="search"]').element)).toBe(true)
     expect(controls.element.contains(wrapper.find('[data-test="max-displayed"]').element)).toBe(false)
     expect(controls.element.contains(wrapper.find('[data-test="show-all"]').element)).toBe(false)

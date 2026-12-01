@@ -92,8 +92,8 @@ function open(event: MouseEvent, id: DestinationId): void {
         </div>
         <HowToShot name="profit-quick-gold" />
         <HowToShot name="profit-detail" />
-        <p class="howto__side-note"><strong>Prices are the best offer only.</strong> For 50 or more crafts, check the
-          Trading Post in game before you buy: the cheapest listing may cover only a few units.</p>
+        <p class="howto__side-note"><strong>Totals use the real order book:</strong> Crafting Profit plans only as many crafts as stay profitable
+          and the market can take.</p>
       </article>
 
       <article v-show="selected === 'storage'" id="howto-storage" class="howto__article" aria-labelledby="howto-storage-title">

@@ -2,8 +2,9 @@
 import { computed } from 'vue'
 import type { CraftingRow } from '@/api/types'
 import ItemIcon from '@/items/ItemIcon.vue'
-import { formatCopper, formatCount, formatSignedCopper, moneyTone } from './formatCopper'
+import { formatCopper, formatSignedCopper, moneyTone } from './formatCopper'
 import { estimatedHint, incompleteNote, isForgeRow, isWorkLimited, recipeLabel, sourceLabel } from './recipeLabel'
+import { craftCountText, isOrderBookLoading, ORDER_BOOK_LOADING_MARKER } from './orderBookPresentation'
 import type { SortDirection, SortKey } from './useProfitTableView'
 
 /**
@@ -48,7 +49,8 @@ const displayRows = computed(() =>
     estimatedTitle: estimatedHint(row),
     incomplete: isWorkLimited(row),
     incompleteTitle: incompleteNote(row) ?? '',
-    craftable: formatCount(row.craftableCount),
+    craftable: craftCountText(row),
+    checkingBook: isOrderBookLoading(row),
     ownMaterials: formatCopper(row.matsSellValueCopper),
     unvalued: row.unvaluedOwnedInput === true,
     profit: formatSignedCopper(row.profitCopper),
@@ -191,7 +193,11 @@ function onRowClick(event: MouseEvent, recipeId: number): void {
           </button>
         </th>
         <td>{{ row.disciplines }}</td>
-        <td class="numeric" data-test="craftable-count">{{ row.craftable }}</td>
+        <td class="numeric" data-test="craftable-count">
+          <span class="craft-count">{{ row.craftable }}</span>
+          <!-- The space is reserved in every row, so the marker appearing or going never shifts the list. -->
+          <span class="book-marker" data-test="order-book-loading">{{ row.checkingBook ? ORDER_BOOK_LOADING_MARKER : '' }}</span>
+        </td>
         <td class="numeric" data-test="own-materials">
           <span class="money money--cost">{{ row.ownMaterials }}</span>
           <span
@@ -344,6 +350,21 @@ function onRowClick(event: MouseEvent, recipeId: number): void {
 .recipe-ids {
   color: var(--color-muted);
   font-size: var(--text-sm);
+}
+
+.numeric .craft-count {
+  display: inline-block;
+  /* Reserved for the longer "8 of 250" form so rows do not shift. */
+  min-width: 9ch;
+}
+
+.book-marker {
+  display: block;
+  /* One line of height reserved whether or not the marker shows. */
+  min-height: 1.4em;
+  color: var(--color-muted);
+  font-size: var(--text-sm);
+  white-space: nowrap;
 }
 
 tr.selected {

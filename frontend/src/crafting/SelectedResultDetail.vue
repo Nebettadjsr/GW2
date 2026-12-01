@@ -19,6 +19,13 @@ import {
 } from './formatCopper'
 import { keepTargetNote, RESOLUTION_SETTINGS_KEY } from './resolutionPresentation'
 import { incompleteNote, isForgeRow, materialLabel, recipeLabel, wikiUrl, yieldSummary } from './recipeLabel'
+import {
+  isDepthPriced,
+  isOrderBookUnavailable,
+  ORDER_BOOK_TOTAL_LABEL,
+  ORDER_BOOK_UNAVAILABLE_NOTE,
+  stopReasonText
+} from './orderBookPresentation'
 import { formatStackQuantity } from './formatStackQuantity'
 import type { SelectionHiddenReason } from './useProfitTableView'
 import type { ResolutionPhase } from './useResolutionDetail'
@@ -45,6 +52,12 @@ const props = withDefaults(
 
 const wikiHref = computed(() =>
   props.row === null ? null : wikiUrl(props.row.outputName)
+)
+
+const depthPriced = computed(() => props.row !== null && isDepthPriced(props.row))
+const bookUnavailable = computed(() => props.row !== null && isOrderBookUnavailable(props.row))
+const stopReason = computed(() =>
+  props.row === null ? null : stopReasonText(props.row, props.resolutionDetail?.tree ?? null)
 )
 
 const totalsLabel = computed(() => {
@@ -277,6 +290,7 @@ function materialQuoteText(item: MissingItem): string {
           <!-- Revenue -->
           <dt class="calculation__subtotal">
             Total sell value
+            <span v-if="depthPriced" class="value-note" data-test="detail-order-book-label">{{ ORDER_BOOK_TOTAL_LABEL }}</span>
           </dt>
           <dd class="numeric calculation__subtotal">
             <span
@@ -328,6 +342,7 @@ function materialQuoteText(item: MissingItem): string {
 
           <dt>
             Bought materials
+            <span v-if="depthPriced" class="value-note" data-test="detail-order-book-label">{{ ORDER_BOOK_TOTAL_LABEL }}</span>
           </dt>
           <dd class="numeric">
             <span
@@ -341,6 +356,7 @@ function materialQuoteText(item: MissingItem): string {
           <!-- Result -->
           <dt class="calculation__result">
             Profit
+            <span v-if="depthPriced" class="value-note" data-test="detail-order-book-label">{{ ORDER_BOOK_TOTAL_LABEL }}</span>
             <span
               class="value-note"
               data-test="detail-total-profit-fee-note"
@@ -365,6 +381,9 @@ function materialQuoteText(item: MissingItem): string {
             </span>
           </dd>
         </dl>
+
+        <p v-if="stopReason !== null" class="meta" data-test="order-book-stop-reason">{{ stopReason }}</p>
+        <p v-if="bookUnavailable" class="meta" data-test="order-book-unavailable">{{ ORDER_BOOK_UNAVAILABLE_NOTE }}</p>
 
         <p
           v-if="row.unvaluedOwnedInput"
