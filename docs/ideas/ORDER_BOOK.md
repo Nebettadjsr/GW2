@@ -1,6 +1,6 @@
 # Order Book depth
 
-Status: requirements revised and technical analysis written 2026-12-01 (step 3 of the [idea-to-theme process](../../agent/DEVELOPMENT_WORKFLOW.md#0-from-idea-to-theme-the-owners-part)); decisions D1-D4 wait for the owner's veto.
+Status: specified (PR #550): [DOMAIN_SPEC section 20.1](../DOMAIN_SPEC.md#201-order-book-depth-crafting-profit) and [UI_SPEC section 9](../UI_SPEC.md#9-crafting-profit-order-book); the owner's merge approves the theme.
 
 ## Player question
 
@@ -69,28 +69,28 @@ Asked 2026-11-30, answered by the owner on 2026-12-01.
 
 Revised 2026-12-01 after the measurement below; the owner chose "the list calculates for real, for the
 profitable rows only" over the earlier two-checkbox approach ("no use crafting 50 if I lose money from
-the 13th"). The earlier R1-R9 (coverage "12 / 50", list and detail checkboxes) are dropped.
+the 13th"). The earlier R1-R9 of the same day (coverage "12 / 50", list and detail checkboxes) are dropped.
 
-R1. **Real totals in the list.** Every Crafting Profit row that is profitable at the best price is
+REQ-OB-1. **Real totals in the list.** Every Crafting Profit row that is profitable at the best price is
     recalculated at order-book depth: ingredients bought instantly are priced across the sell listings,
     the output sold instantly across the buy orders (15% fee as today).
-R2. **Best quantity.** The row plans the craft count with the highest real total profit (the smallest
+REQ-OB-2. **Best quantity.** The row plans the craft count with the highest real total profit (the smallest
     such count on a tie) and shows it against the possible count, e.g. "8 of 250". Its totals, the
     shopping list and the sort by total profit use that count. More crafts are never planned when they
     would lower the total.
-R3. **Cap to the market** (answer 4): the planned count never exceeds what the listings can supply or
+REQ-OB-3. **Cap to the market** (answer 4): the planned count never exceeds what the listings can supply or
     the buy orders absorb; the detail names the limiting item.
-R4. **Loss point in the detail:** "from craft 9 on each craft loses money" when that is why the count
+REQ-OB-4. **Loss point in the detail:** "from craft 9 on each craft loses money" when that is why the count
     stops; the reason (loss, market, budget, materials) is shown.
-R5. **Unit prices stay best prices** (answer 5); totals at depth are labelled as order-book totals.
-R6. **Only where it can matter:** rows not profitable at the best price are never priced at depth
+REQ-OB-5. **Unit prices stay best prices** (answer 5); totals at depth are labelled as order-book totals.
+REQ-OB-6. **Only where it can matter:** rows not profitable at the best price are never priced at depth
     (depth only lowers profit), and owned materials are never priced from the order book.
-R7. **Freshness and load:** the order book is reused for ten minutes per item (answer 3), shared by all
+REQ-OB-7. **Freshness and load:** the order book is reused for ten minutes per item (answer 3), shared by all
     accounts; rough performance check before and after (answer 6).
-R8. **Trading Post warning:** pages that calculate with the order book replace the red "TP price
+REQ-OB-8. **Trading Post warning:** pages that calculate with the order book replace the red "TP price
     warning" with a short note that totals use the order book; pages that still use only the best price
     keep the warning. The How-to says it too.
-R9. Mystic Forge, Ecto Salvage and Discovery stay on the best price in this theme (see Technical
+REQ-OB-9. Mystic Forge, Ecto Salvage and Discovery stay on the best price in this theme (see Technical
     analysis, decision D3).
 
 ## Affected recipes (measured 2026-12-01, owner's account, production list + public order book)
@@ -100,7 +100,7 @@ row profitable at the best price, the bought items (`missingToBuy`) and the sold
 order-book depth (`/v2/commerce/listings`, instant buy/sell, 15% fee on sales), capped to what the
 market can take. Approximation: bought quantities scale linearly with crafts.
 
-**Correction to R1's premise:** the quantity in `/v2/commerce/prices` (stored as `buy_quantity` /
+**Correction to the earlier R1's premise:** the quantity in `/v2/commerce/prices` (stored as `buy_quantity` /
 `sell_quantity`) is the **total** quantity over all price levels, not the quantity at the best price
 (Glob of Ectoplasm: 606,830 units in demand across all levels). It tells how many crafts the market can
 take at all (useful for the cap, answer 4), but not how many the best price covers. Coverage at the best
@@ -183,7 +183,7 @@ Step 3, 2026-12-01. Facts from the code, then the decisions I propose (owner may
   settings). The time after implementation is reported to the owner, who decides from it; it is not a
   fixed limit (owner, 2026-12-01). Capturing the accepted crafts in the first run is the known fallback.
 
-Owner 2026-12-01: D2 accepted, D3 accepted (Ecto Salvage later), D4 as written above; D1 asked back.
+Owner 2026-12-01: D1 accepted (depth for instant buy and instant sell only), D2 accepted, D3 accepted (Ecto Salvage later), D4 as written above.
 
 ### Stories (draft, in order)
 
