@@ -216,10 +216,17 @@ prices" instead; the word "order book" appears nowhere on the page.
 - **AC-OB-UI-2 About TP prices.** Where the red "TP price warning" button was, Crafting Profit shows a
   button "About TP prices" with the same shape, size and placement, coloured gold (the app's gold/accent
   token), not red. It opens a dialog like the old one (same dialog pattern, focus return, Close button):
-  heading "About TP prices", then exactly:
-  "The Trading Post sells the cheapest offers first, so buying or selling many items moves the price."
-  "Crafting Profit counts this: totals use the real prices, and it plans only as many crafts as stay
-  profitable."
+  owner-approved content (2026-12-01), in this order:
+  - Heading "About TP prices" in gold.
+  - "Our calculations use the Trading Post order book: every price and how many items are offered at it."
+  - An example block, set off (slightly darker background, gold left border), lines stacked, results
+    right-aligned, amounts in the page's usual coin format:
+    - "Example: you need 10 Silk Scraps"
+    - "Best price  10 × 1s  = 10s" (normal text, the 10s muted)
+    - "But only 3 are offered at 1s, the rest costs 2s:" (italic)
+    - "Real cost  3 × 1s + 7 × 2s  = 17s" (bold, the 17s in gold)
+  - "So Crafting Profit only plans as many crafts as stay profitable at real prices."
+  - Close button. Normal text colour throughout, no red.
   No other note in the list. In the selected result, total sell value, bought materials and profit carry
   **no** extra label; unit prices keep their current labels.
 - **AC-OB-UI-3 Count and reason in the selected result.** The "No. craftable Items" value reads like the
