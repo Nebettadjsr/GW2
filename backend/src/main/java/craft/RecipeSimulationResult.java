@@ -23,6 +23,7 @@ public class RecipeSimulationResult {
     private ResolvedNeed firstCraft;
     private ResolvedNeed lastCraft;
     private List<ResolvedNeed> acceptedCrafts;
+    private List<Integer> reusedSeedAfterEachCraft;
 
     private int buyCostTotal;
     private int opportunityCostTotal;
@@ -93,9 +94,18 @@ public class RecipeSimulationResult {
         return acceptedCrafts == null ? List.of() : List.copyOf(acceptedCrafts);
     }
 
+    /** Cumulative root seed units reused between crafts after each accepted craft (parallel to the accepted crafts). */
+    public List<Integer> getReusedSeedAfterEachCraft() {
+        return reusedSeedAfterEachCraft == null ? List.of() : List.copyOf(reusedSeedAfterEachCraft);
+    }
+
     void addAcceptedCraft(ResolvedNeed craft) {
-        if (acceptedCrafts == null) acceptedCrafts = new ArrayList<>();
+        if (acceptedCrafts == null) {
+            acceptedCrafts = new ArrayList<>();
+            reusedSeedAfterEachCraft = new ArrayList<>();
+        }
         acceptedCrafts.add(craft);
+        reusedSeedAfterEachCraft.add(reusedSeedUnits);
     }
 
     public int getBuyCostTotal() {
