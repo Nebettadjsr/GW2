@@ -10,6 +10,12 @@ public class RecipeSimulationResult {
     private final int recipeId;
     private final int outputItemId;
 
+    private SimulationRoute route = SimulationRoute.PER_CRAFT;
+
+    /** The candidate plan this result came from; a replay of the result runs the same one. */
+    public SimulationRoute getRoute() { return route; }
+    void setRoute(SimulationRoute route) { this.route = route; }
+
     private int craftCount;
     /** Guaranteed-minimum output units credited as reusable self-seed stock and not yet consumed. */
     private int seedCreditOutstanding;

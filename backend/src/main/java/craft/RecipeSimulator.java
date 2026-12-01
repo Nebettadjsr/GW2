@@ -18,6 +18,8 @@ public class RecipeSimulator {
      */
     private final int acceptedCraftLimit;
     private final boolean captureAcceptedCrafts;
+    /** True for a replay of an already selected result: the full plan's candidate is run without comparing again. */
+    private final boolean replaySelectedRoute;
 
     public RecipeSimulator() {
         this(new CraftingResolver(), 0, false);
@@ -28,6 +30,17 @@ public class RecipeSimulator {
     }
 
     RecipeSimulator(CraftingResolver resolver, int acceptedCraftLimit, boolean captureAcceptedCrafts) {
+        this(resolver, acceptedCraftLimit, captureAcceptedCrafts, false);
+    }
+
+    /** A simulator replaying a selected result limited to {@code acceptedCraftLimit} crafts on its selected route. */
+    static RecipeSimulator replay(CraftingResolver resolver, int acceptedCraftLimit) {
+        return new RecipeSimulator(resolver, acceptedCraftLimit, true, true);
+    }
+
+    private RecipeSimulator(CraftingResolver resolver, int acceptedCraftLimit, boolean captureAcceptedCrafts,
+                            boolean replaySelectedRoute) {
+        this.replaySelectedRoute = replaySelectedRoute;
         this.resolver = resolver;
         this.acceptedCraftLimit = acceptedCraftLimit;
         this.captureAcceptedCrafts = captureAcceptedCrafts;
@@ -44,27 +57,51 @@ public class RecipeSimulator {
     /** Caller owns this state exclusively and restores it after the recipe, including on failure. */
     RecipeSimulationResult simulateOnState(Recipe recipe, PlannerContext ctx, PlanState state) {
         boolean both = ctx.settings.useOwnMats && ctx.settings.allowBuying;
+        if (!both) {
+            return runRoute(recipe, ctx, state, SimulationRoute.PER_CRAFT);
+        }
+        if (replaySelectedRoute && acceptedCraftLimit > 0) {
+            // A replay of a selected result (explanation, depth replay) runs the candidate the full plan selected;
+            // it never compares again on its own, shorter horizon. The full plan gets a fresh budget identical to
+            // the row's, so the selection matches the row and the replay's own budget is untouched.
+            PlanState fullPlanStart = new PlanState(state);
+            fullPlanStart.resetWork(state.workLimit());
+            RecipeSimulationResult selected = new RecipeSimulator(resolver, 0, false)
+                    .simulateOnState(recipe, ctx, fullPlanStart);
+            return runRoute(recipe, ctx, state, selected.getRoute());
+        }
         // The owned-first candidate starts from the same state; it runs on a copy so the live state is
         // used exactly once, by the per-craft cheapest-route plan.
-        PlanState ownedFirstStart = both ? new PlanState(state) : null;
+        PlanState ownedFirstStart = new PlanState(state);
 
         // DOMAIN_SPEC.md section 22 plan (a): each craft takes the route with the lowest effective cost.
-        RecipeSimulationResult result = new RecipeSimulationResult(recipe.recipeId, recipe.outputItemId);
-        simulatePhase(recipe, ctx, state, result);
-        result.setCurrencyTotal(state.currencySpentSnapshot());
-        if (!both) return result;
-
+        RecipeSimulationResult result = runRoute(recipe, ctx, state, SimulationRoute.PER_CRAFT);
         // Plan (b): owned materials first (a no-buy pass, then the requested policy). The plan with the higher
         // total profit for its reported count wins; a tie keeps (a).
-        RecipeSimulationResult ownedFirst = new RecipeSimulationResult(recipe.recipeId, recipe.outputItemId);
-        simulatePhase(recipe, ctx.withBuyingDisabled(), ownedFirstStart, ownedFirst);
-        simulatePhase(recipe, ctx, ownedFirstStart, ownedFirst);
-        ownedFirst.setCurrencyTotal(ownedFirstStart.currencySpentSnapshot());
+        RecipeSimulationResult ownedFirst = runRoute(recipe, ctx, ownedFirstStart, SimulationRoute.OWNED_FIRST);
+        RecipeSimulationResult selected = result;
         try {
-            if (planProfit(recipe, ctx, ownedFirst) > planProfit(recipe, ctx, result)) return ownedFirst;
+            if (planProfit(recipe, ctx, ownedFirst) > planProfit(recipe, ctx, result)) selected = ownedFirst;
         } catch (ArithmeticException outOfRange) {
             // an unrepresentable candidate never displaces the per-craft plan
         }
+        // The work counter is shared by both candidates: a refusal in either leaves the root's exploration
+        // incomplete (DOMAIN_SPEC.md section 30), whichever candidate won. The accepted prefix is kept.
+        if (state.isWorkExhausted() && selected.getBlockedReason() != BlockedReason.WORK_LIMIT) {
+            selected.setBlockedReason(BlockedReason.WORK_LIMIT);
+        }
+        return selected;
+    }
+
+    private RecipeSimulationResult runRoute(Recipe recipe, PlannerContext ctx, PlanState state,
+                                            SimulationRoute route) {
+        RecipeSimulationResult result = new RecipeSimulationResult(recipe.recipeId, recipe.outputItemId);
+        result.setRoute(route);
+        if (route == SimulationRoute.OWNED_FIRST) {
+            simulatePhase(recipe, ctx.withBuyingDisabled(), state, result);
+        }
+        simulatePhase(recipe, ctx, state, result);
+        result.setCurrencyTotal(state.currencySpentSnapshot());
         return result;
     }
 

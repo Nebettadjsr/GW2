@@ -135,8 +135,8 @@ public final class SingleCraftExplainer {
     private SingleCraftExplanation explain(Recipe recipe, PlannerContext ctx, PlanState initialState,
                                            int acceptedCraftLimit, int limit) {
         initialState.resetWork(limit);
-        RecipeSimulator simulator = new RecipeSimulator(
-                new CraftingResolver(true), acceptedCraftLimit, true);
+        RecipeSimulator simulator = RecipeSimulator.replay(
+                new CraftingResolver(true), acceptedCraftLimit);
         RecipeSimulationResult simulation = simulator.simulateRecipe(recipe, ctx, initialState);
 
         Map<Integer, Recipe> recipesById = new java.util.HashMap<>();

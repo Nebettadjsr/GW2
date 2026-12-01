@@ -128,6 +128,8 @@ public class PlanState {
 
     int workUsed() { return work.used; }
 
+    int workLimit() { return work.limit; }
+
     /** Starts a fresh authority for the next root evaluated on a reused worker state (copies made earlier keep the old one). */
     void resetWork(int limit) {
         work = new WorkCounter();
