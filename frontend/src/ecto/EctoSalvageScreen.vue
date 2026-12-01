@@ -1367,7 +1367,7 @@ onBeforeUnmount(() => {
 
 .magic-find-note {
   margin: 0;
-  color: var(--color-danger);
+  color: var(--color-muted);
   font-size: var(--text-sm);
   line-height: 1.4;
 }

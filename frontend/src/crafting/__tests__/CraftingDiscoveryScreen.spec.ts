@@ -431,7 +431,7 @@ describe('CraftingDiscoveryScreen', () => {
 
     expect(recipeNames(wrapper)).toEqual([lessProfitableRow.outputName])
     expect(normalized(wrapper, '[data-test="discovery-summary"]')).toContain('Showing 1 of 1 matching recipe')
-    expect(normalized(wrapper, '[data-test="discovery-summary"]')).toContain('5 returned by the backend')
+    expect(normalized(wrapper, '[data-test="discovery-summary"]')).toContain('5 discoverable')
 
     // A recipe level is searchable; the words a state is called, and its raw code, are shown
     // nowhere, so they find nothing.
@@ -635,12 +635,12 @@ describe('CraftingDiscoveryScreen', () => {
     const emptyWrapper = await openScreen(empty)
     // An empty success is the backend's own answer, not a failure and not "nothing was asked".
     expect(emptyWrapper.find('[data-test="discovery-empty"]').text()).toContain(
-      'no discoverable recipes for this character and discipline'
+      'Nothing left to discover here'
     )
     expect(emptyWrapper.find('[data-test="discovery-table"]').exists()).toBe(false)
     expect(emptyWrapper.find('[data-test="discovery-request-error"]').exists()).toBe(false)
     expect(emptyWrapper.find('[data-test="discovery-detail-placeholder"]').text()).toContain(
-      'nothing left to discover'
+      'Nothing left to discover'
     )
 
     const failing = new FakeCraftingApi()
@@ -653,7 +653,7 @@ describe('CraftingDiscoveryScreen', () => {
     expect(failed.find('[data-test="discovery-table"]').exists()).toBe(false)
     expect(failed.find('[data-test="discovery-empty"]').exists()).toBe(false)
     expect(failed.find('[data-test="discovery-detail-placeholder"]').text()).toContain(
-      'No result was loaded'
+      'could not be loaded'
     )
 
     // Retry is its own control, and a successful retry replaces the failure with the result.

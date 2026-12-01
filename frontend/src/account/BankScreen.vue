@@ -121,8 +121,7 @@ const tabs = computed(() => {
         <details><summary>Error details</summary>{{ bank.failure.value.code }} — {{ bank.failure.value.message }}</details>
       </div>
       <p v-if="hasNoSlots" class="notice" data-test="bank-no-slots">
-        The backend returned a bank with no slots at all
-        (<code>slotCount {{ bank.data.value?.slotCount }}</code>).
+        Your bank has no slots yet.
       </p>
       <template v-else-if="bank.data.value !== null">
         <section v-for="tab in tabs" :key="tab.index" class="bank-tab" :aria-label="`Bank tab ${tab.index + 1}`">

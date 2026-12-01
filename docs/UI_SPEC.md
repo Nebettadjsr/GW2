@@ -131,14 +131,21 @@ Refresh only sources needed by the page: Bank only Bank, Materials only material
 ## 5. Public Home and beginner guide
 
 Home is the first main-navigation destination and the default landing at `/home`. Its three
-tabs are **About this tool**, **What you can do** and **GW2 beginner tips**. About this tool
+tabs are **About this tool**, **How to use this app** and **GW2 beginner tips**. About this tool
 tells the owner's origin story in short paragraphs inside a restrained dark letter panel,
 using a readable, locally hosted Handlee face and a personal signature. Use the shared
 charcoal surfaces, a thin frame and gold accents; keep the letter narrower than the tab
 region and avoid bright parchment or ornamental inset borders. It replaces the
 former promotional welcome cards and prominent connect button. There is no separate
 Getting started page; System Status remains the destination for connecting a GW2 API key.
-Keep the introductory story and tool links easy to scan.
+Keep the introductory story easy to scan.
+**How to use this app** answers one player problem per chapter, in the problem order of
+`PLAYER_AND_PAGE_PURPOSE.md` (gold now, full storage, first legendary, keeping saved items, Luck
+from Ectos, new recipes). It uses the beginner guide's chapter pattern: numbered chapter buttons,
+three bold steps with the gold bar, short notes, a side note, one "Open <page> →" link and a Next
+button. Each chapter shows app screenshots (compressed WebP, reserved width and height so nothing
+moves); a missing picture shows a labelled frame of its final size. Step texts name the controls
+exactly as the app labels them and change together with those labels.
 Above all three tabs, a page-width gold-crafting artwork header carries **Nebet’s GW2
 Crafting Tool** in a locally hosted Cinzel display face. Crop the decorative artwork to
 a shallow banner and darken it behind the readable title and introduction; keep the

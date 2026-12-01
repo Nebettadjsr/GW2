@@ -117,12 +117,12 @@ const detailPlaceholder = computed(() => {
   // selector is still being read, "no character is available" is not yet known to be true.
   if (discovery.isLoading.value) return 'Details appear once the calculation has answered.'
   if (!discovery.canCalculate.value)
-    return 'No character and discipline is available to calculate, so there is nothing to select.'
+    return 'Nothing to show: no character has a crafting discipline yet.'
   if (discovery.requestError.value !== null)
-    return 'No result was loaded for this character, so there is nothing to select.'
+    return 'Nothing to show yet: the recipes could not be loaded.'
   if (isEmptyResult.value)
-    return 'This character has nothing left to discover in this discipline, so there is nothing to select.'
-  return 'Choose a recipe in the comparison list to see everything the backend supplied for it.'
+    return 'Nothing left to discover for this character and discipline.'
+  return 'Choose a recipe to see what one discovery costs.'
 })
 
 function onSearchInput(event: Event): void {
@@ -173,7 +173,7 @@ const refreshState = computed<'idle' | 'refreshing' | 'loading' | 'failed'>(() =
   <div class="screen">
     <PageHeader
       heading="Crafting Discovery"
-      intro="Discover a recipe by crafting it once. Level fast or find profitable Recipes."
+      intro="Discover a recipe by crafting it once. Level fast or find profitable recipes."
     >
       <template #actions>
         <StaleDataStatus
@@ -318,15 +318,14 @@ const refreshState = computed<'idle' | 'refreshing' | 'loading' | 'failed'>(() =
         </p>
 
         <p v-else-if="isEmptyResult" class="notice" data-test="discovery-empty">
-          The backend returned no discoverable recipes for this character and discipline. Every recipe
-          it offers here is already unlocked on the account, above the character's rating, or not
-          learnable through normal discovery.
+          Nothing left to discover here: every recipe is already known, above this character's level,
+          or not learnable by discovery.
         </p>
 
         <template v-else-if="discovery.hasResult.value">
           <p class="meta" data-test="discovery-summary">
             Showing {{ displayedCount }} of {{ matchingCount }} matching
-            {{ matchingCount === 1 ? 'recipe' : 'recipes' }} · {{ calculatedCount }} returned by the backend
+            {{ matchingCount === 1 ? 'recipe' : 'recipes' }} · {{ calculatedCount }} discoverable
             <span v-if="discovery.effectiveScope.value !== null" data-test="discovery-effective-scope">
               · {{ discovery.effectiveScope.value.discipline }} lvl
               {{ discovery.effectiveScope.value.rating }} —
