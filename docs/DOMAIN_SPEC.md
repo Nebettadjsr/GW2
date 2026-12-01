@@ -663,6 +663,12 @@ Opportunity cost:
 
 This distinction is central to meaningful profit calculations.
 
+**Value after the selling fee (owner decision, 2026-12-01).** An owned material valued by its own
+Trading Post sell quote is worth what selling it would bring: the selected sell quote less section 25's
+15% fee. So 10 owned units with a sell quote of 80 copper cost 680 copper, not 800. The fallback values
+of section 11.2 (calculated crafting cost, vendor value) carry no TP fee and stay unchanged. Rounding
+follows the existing cumulative rounding of owned values (never rounded up per unit).
+
 ## 11.1 Bound Materials
 
 Binding affects whether an owned material can be used by the selected character.
@@ -1082,6 +1088,12 @@ Profit calculations requiring that purchase are therefore incomplete or invalid.
 
 # 22. Choosing Between Craft and Buy
 
+**No owned-first pass (owner decision, 2026-12-01).** With Use own materials and Allow buying both on,
+the planner applies this section to every craft: there is no earlier pass that first accepts all crafts
+possible without purchases. Each craft takes the route with the lowest effective cost, so an
+intermediate crafted from owned materials (effective 80) loses to buying it (60). Owned stock of the very
+item a requirement asks for is still used before buying that item, as today.
+
 If an ingredient may either be crafted or purchased, the planner must select the valid acquisition path with the lowest total effective economic cost.
 
 The optimization objective is:
@@ -1184,7 +1196,7 @@ transaction grouping model or rounding investigation is required.
 Displayed Trading Post prices, Output Revenue, Total Sell Value and Instant Buy /
 Instant Sell prices remain gross. Fees affect profit, not those displayed prices.
 The 300c gross / 204c material example gives 51c profit. Recipe eligibility,
-owned-material valuation, missing-material resolution, craft quantities, buying
+missing-material resolution, craft quantities, buying
 costs, budgets and expected salvage yields remain unchanged.
 
 ## 25.1 Verified fee semantics
