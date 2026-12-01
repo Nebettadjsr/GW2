@@ -262,16 +262,11 @@ public class CraftingProfitService {
                 if (s.book().noListings()) unavailable = true;
                 books.put(item, toDomainBook(s.book()));
             }
-            if (loading && orderBookRetrievalFailed) {
-                out.put(id, unit.withOrderBook(craft.OrderBookResult.unavailable(ids).withBooksVersion(version)));
-                continue;
-            }
-            if (loading) {
-                out.put(id, unit.withOrderBook(craft.OrderBookResult.loading(ids).withBooksVersion(version)));
-                continue;
-            }
-            if (unavailable) {
-                out.put(id, unit.withOrderBook(craft.OrderBookResult.unavailable(ids).withBooksVersion(version)));
+            if (loading || unavailable) {
+                // A missing book keeps the row loading until retrieval has failed; otherwise it is unavailable.
+                craft.OrderBookResult.State state = loading && !orderBookRetrievalFailed
+                        ? craft.OrderBookResult.State.LOADING : craft.OrderBookResult.State.UNAVAILABLE;
+                out.put(id, unit.withOrderBook(new craft.OrderBookResult(state, null, ids, version)));
                 continue;
             }
             try {
