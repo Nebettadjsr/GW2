@@ -1245,6 +1245,10 @@ describe('Crafting Profit provisional refresh workflow', () => {
       // One refresh request, the same one the Refresh button sends, still running.
       expect(api.profitRequests).toHaveLength(2)
       expect(exists(wrapper, 'detail-recalculated')).toBe(false)
+      // Background refresh: the pulsing label shows, the old table and the selection stay.
+      expect(exists(wrapper, 'stale-data-indicator')).toBe(true)
+      expect(tableProfits(wrapper)).toEqual([CACHED_PROFIT])
+      expect(exists(wrapper, 'detail-total-profit')).toBe(true)
 
       // The new list arrives; the selected row stays selected and shown.
       gate.resolve(profitResponse([refreshedRow], 'ALL', DEFAULT_SETTINGS, finalFreshness()))
@@ -1279,7 +1283,9 @@ describe('Crafting Profit provisional refresh workflow', () => {
 
       // Same outcome as a failed Refresh button press: one attempt, and the failure is shown.
       expect(api.profitRequests).toHaveLength(2)
-      expect(text(wrapper, 'request-error')).toContain('could not be loaded')
+      // Reason: the refresh is a background recovery, so its failure is the Refresh button's.
+      expect(exists(wrapper, 'refresh-failed')).toBe(true)
+      expect(tableProfits(wrapper)).toEqual([CACHED_PROFIT])
     })
   })
 })

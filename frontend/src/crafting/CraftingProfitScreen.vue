@@ -196,7 +196,8 @@ watch(
     if (!recalculated || loading || recovering) return
     if (refreshStartedForList === listId) return
     refreshStartedForList = listId
-    void profit.reload()
+    // Background refresh (isRecovering, never isLoading): the list stays on screen.
+    void profit.retryRefresh()
   }
 )
 
