@@ -1,6 +1,6 @@
 # Order Book depth
 
-Status: idea (step 1 of the [idea-to-theme process](../../agent/DEVELOPMENT_WORKFLOW.md#0-from-idea-to-theme-the-owners-part)); questions below wait for the owner.
+Status: requirements agreed 2026-12-01 (step 2 of the [idea-to-theme process](../../agent/DEVELOPMENT_WORKFLOW.md#0-from-idea-to-theme-the-owners-part)); questions below wait for the owner.
 
 ## Player question
 
@@ -49,28 +49,85 @@ tradeable ingredients is about 10 calls and 46 MB; including outputs about 47 ca
 
 ## Questions and answers
 
-Each question has the supervisor's recommendation; the owner answers or overrides.
+Asked 2026-11-30, answered by the owner on 2026-12-01.
 
-1. **Where does depth apply?** (a) every row of the Crafting Profit list, or (b) only the selected recipe
-   (detail, shopping list, quantities) and Discovery's selected target. *Recommendation: (b).* The list
-   keeps best-price ranking; the selected recipe is fetched on demand for its own tree (tens of items,
-   one call), which avoids the 46-220 MB refreshes entirely. The list could later show a hint when the
-   best price covers only part of the quantity.
-2. **Which sides?** Buy cost of ingredients, instant-sell proceeds of the output, or both.
-   *Recommendation: both, for the selected recipe only* (cheap under answer 1b).
-3. **Freshness of depth.** Same ten minutes as quotes, or fetched fresh each time a recipe is opened.
-   *Recommendation: reuse for ten minutes, like quotes.*
-4. **When the market cannot fill the quantity** (fewer than the needed units listed). Show the shortfall
-   and price the rest as unknown, or cap the planned crafts to what the market can supply.
-   *Recommendation: show the shortfall, never invent a price; no automatic cap.*
-5. **What the player sees.** Average unit price at the planned quantity next to the best price, plus the
-   highest price level reached ("up to 1g 12s"). *Recommendation: yes, both, in the detail and shopping list.*
-6. **Order versus the performance baseline.** Under answer 1b the extra load is one small call per opened
-   recipe. *Recommendation: the baseline is no longer a precondition; run it when convenient.*
+1. **Where does depth apply?** (a) every list row or (b) only the selected recipe.
+   **Answer: (b), with an honest list.** The owner's view: depth matters only when it changes the
+   picture ("+10s is different from +3g; +9g or +10g is not decisive"). The list therefore stays on the
+   best price, but makes visible how many crafts the best price really covers, and can optionally be
+   limited to them; the full order book is calculated on request in the detail.
+2. **Which sides?** **Answer: both** (ingredient buy cost and instant-sell proceeds).
+3. **Freshness.** **Answer: reuse for ten minutes**, like quotes.
+4. **Market cannot fill the quantity.** **Answer: cap the planned crafts** to what the market can supply.
+5. **What the player sees.** **Answer: unit prices stay the best price as today.** Whether totals at
+   depth next to best unit prices confuse is decided by the owner after working with it.
+6. **Performance baseline.** **Answer: a rough one only.** With the owner's key and fresh data (inside
+   the ten-minute window), open Crafting Profit and measure the time until the list is shown; repeat
+   after implementation. +1 s is fine, +10 s means improve or drop.
 
 ## Requirements
 
-Written after the answers (step 2).
+R1. **Best-price coverage in the list.** *(Premise corrected by the measurement below; owner to re-decide R1/R2.)* Every Crafting Profit row shows how many of its possible crafts
+    the best price covers, e.g. "12 / 50", when that is fewer than all; otherwise the craft count as
+    today. Coverage uses the quantities offered at the best price that are already stored with each
+    quote (`tp_prices.buy_quantity` / `sell_quantity`) for every item the plan buys and for the sold
+    output. No order-book download for the list.
+R2. **List option "Only crafts the best price covers"** in Displayed results (checkbox, saved like the
+    other settings, default off). On: each row's crafts, totals and sort use only the covered crafts. Off:
+    as today, all crafts at the best price. The coverage of R1 is shown in both states.
+R3. **Detail option "Calculate with full order book"** in the selected result (checkbox, saved like the
+    other settings). When on and the best price does not cover all crafts, the detail fetches
+    `/v2/commerce/listings` for exactly the items the plan buys or sells (bought ingredients, bought
+    intermediates, the output; owned materials are not priced from the order book) and recalculates
+    totals at depth. When the best price covers everything it says so and fetches nothing.
+R4. **Cap to the market (answer 4).** At depth, the planned crafts are capped to what the listed
+    quantities can supply or absorb; the detail states the cap and its reason (which item limits it).
+R5. **Loss point.** If at depth further crafts lose money, the detail shows where it turns
+    ("from craft 41 each craft loses; best total at 40"); it does not cap automatically to that point.
+    *(Recommendation accepted with the approach on 2026-12-01; revisit after use.)*
+R6. **Unit prices stay best prices** (answer 5); totals at depth are labelled as order-book totals.
+R7. **List rows are not overwritten** by a detail calculated at depth; the list keeps one basis for sorting.
+R8. **Freshness and load:** depth is reused for ten minutes per item (answer 3); fetched only on request
+    for the opened recipe. Rough performance check before and after (answer 6).
+R9. Discovery's selected target follows R3-R6 for its one discovery craft quantity; Mystic Forge is
+    out of scope (see Non-goals).
+
+## Affected recipes (measured 2026-12-01, owner's account, production list + public order book)
+
+Method: the production Crafting Profit list (3,616 recipes, all disciplines) in three settings; for every
+row profitable at the best price, the bought items (`missingToBuy`) and the sold output were priced at
+order-book depth (`/v2/commerce/listings`, instant buy/sell, 15% fee on sales), capped to what the
+market can take. Approximation: bought quantities scale linearly with crafts.
+
+**Correction to R1's premise:** the quantity in `/v2/commerce/prices` (stored as `buy_quantity` /
+`sell_quantity`) is the **total** quantity over all price levels, not the quantity at the best price
+(Glob of Ectoplasm: 606,830 units in demand across all levels). It tells how many crafts the market can
+take at all (useful for the cap, answer 4), but not how many the best price covers. Coverage at the best
+price needs the order book.
+
+| Setting | Profitable at best price | Best price covers fewer than all crafts | Real total < 0 when crafting all | Difference best-price total vs real total |
+|---|---|---|---|---|
+| Own materials, no buying, max 1 g (default) | 205 | 80 | 12 | 57 under 10 s, 20 10 s–1 g, 3 1–5 g, 0 over 5 g |
+| No own materials, buying, max 50 g | 109 | 108 | 80 | 7 under 10 s, 19 10 s–1 g, 47 1–5 g, 35 over 5 g |
+| Own materials and buying, max 50 g | 181 | 160 | 92 | 35 under 10 s, 34 10 s–1 g, 49 1–5 g, 42 over 5 g |
+
+Examples (buying, max 50 g): Major Sigil of Bursting +62 g at the best price, +2.7 g for all 50 crafts,
+best +6.2 g at 5 crafts; Strong Noble Boots +37 g → -11 g for 250 crafts, best +1.2 g at 8; Slice of
+Allspice Cake +12 g → -219 g (market takes 85 of 136), best +0.66 g at 12.
+
+Findings:
+
+- With own materials only, the best price is mostly good enough (owner's "+9 or +10 g" view holds):
+  57 of 80 affected rows differ by less than 10 s.
+- With buying, almost every profitable row is affected and three in four turn into a loss when all
+  crafts are made; the list's total profit and its sort order are mostly not real there. The profitable
+  quantity is usually small (the "best k").
+- Depth can only lower a profit, so rows unprofitable at the best price never need the order book. The
+  order book for the profitable rows only is 205-363 items per setting (all three: 453 items, 17.8 MB,
+  3.9 s download from the GW2 API), shared by all accounts and reusable for ten minutes.
+
+**Performance baseline (answer 6):** production, owner's key, fresh data, Crafting Profit reload until
+the first row is shown: 4.0 s, 1.9 s, 2.6 s.
 
 ## Technical analysis
 
