@@ -284,8 +284,11 @@ public class CraftingResolver {
         //    craft is not the candidate finally chosen (this used to run on a full copy of state).
         CandidateEval craftEval = null;
         int craftMark = state.mark();
+        int surplusBeforeCraft = state.surplusOf(itemId);
         ResolvedNeed craftNeed = tryCraft(itemId, remaining, ctx, state, parentDiscipline);
+        long craftSurplus = 0;
         if (craftNeed != null) {
+            craftSurplus = Math.max(0, state.surplusOf(itemId) - surplusBeforeCraft);
             craftEval = new CandidateEval(craftNeed);
         } else {
             state.rollbackTo(craftMark);
@@ -293,7 +296,7 @@ public class CraftingResolver {
         }
 
         // 4) Choose better candidate
-        CandidateEval chosen = chooseBetterCandidate(buyEval, craftEval, ctx);
+        CandidateEval chosen = chooseBetterCandidate(buyEval, craftEval, ctx, remaining, craftSurplus);
 
         if (chosen != null) {
             if (chosen.isStateCandidate()) {
@@ -920,7 +923,21 @@ public class CraftingResolver {
         return candidate.getQtySatisfied() > currentBest.getQtySatisfied();
     }
 
-    private CandidateEval chooseBetterCandidate(CandidateEval buyEval, CandidateEval craftEval, PlannerContext ctx) {
+    /**
+     * The effective cost of the requested units of a craft. A batch that yields more than was requested leaves
+     * surplus the plan's later crafts reuse for free (the plan total charges the batch once), so judging it by
+     * the whole batch against one purchased unit would buy every unit forever. The batch cost is therefore
+     * shared over everything the batch yields (rounded up), the same one-time charge the total makes.
+     */
+    private static long craftComparableCost(ResolvedNeed craft, int requested, long surplus) {
+        long effective = craft.effectiveCostCopper();
+        if (surplus <= 0 || requested <= 0 || effective <= 0) return effective;
+        long yielded = requested + surplus;
+        return (effective * requested + yielded - 1) / yielded;
+    }
+
+    private CandidateEval chooseBetterCandidate(CandidateEval buyEval, CandidateEval craftEval, PlannerContext ctx,
+                                                int requested, long craftSurplus) {
         boolean buyValid = buyEval != null
                 && buyEval.need != null
                 && buyEval.need.getQtyBlocked() == 0;
@@ -937,7 +954,7 @@ public class CraftingResolver {
             if (craftEval.need.spendsUnpricedCurrency()) return buyEval;
             // DOMAIN_SPEC.md section 22: choose the lowest total effective economic cost
             // (cash + opportunity cost), not the lowest immediate cash cost.
-            return craftEval.need.effectiveCostCopper() <= buyEval.need.effectiveCostCopper()
+            return craftComparableCost(craftEval.need, requested, craftSurplus) <= buyEval.need.effectiveCostCopper()
                    ? craftEval
                    : buyEval;
         }
