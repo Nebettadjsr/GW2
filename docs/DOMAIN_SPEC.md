@@ -1011,10 +1011,12 @@ Theme [Order Book](ideas/ORDER_BOOK.md), REQ-OB-1 to REQ-OB-9. The order book of
 - **AC-OB-5 Planned count.** The planned count is the k with the highest real total profit among the
   eligible counts (AC-OB-6, AC-OB-7) and k = 0, which has a real total of zero; the smallest such k on a
   tie. It never exceeds n. A planned count of 0 means no craft is worth making at depth (for example,
-  the first craft already exhausts the cheapest listings). Such a row is a **loss row**, like every row
-  that is unprofitable at the unit quotes: it still reports what the player can make, namely the largest
-  eligible count (n, or fewer when the market or the budget limits it, AC-OB-6 and AC-OB-7), with the
-  real totals for that count, which are negative. It is never shown as zero crafts merely for being
+  the first craft already exhausts the cheapest listings). When at least one count k ≥ 1 is eligible, such
+  a row is a **loss row**, like every row that is unprofitable at the unit quotes: it still reports what
+  the player can make, namely the largest eligible count (n, or fewer when the market or the budget
+  limits it, AC-OB-6 and AC-OB-7), with the real totals for that count, which are negative. When no
+  count k ≥ 1 is eligible (the market or the budget at depth does not allow even one craft), the row
+  reports zero crafts with stop reason `MARKET` or `BUDGET`, as for any craft that cannot be made. It is never shown as zero crafts merely for being
   unprofitable, and never with a profit it would not make (owner, 2026-12-01).
 - **AC-OB-6 Market cap.** k is only considered when the sell listings cover every instant-bought
   quantity and the buy orders absorb the instant-sold quantity. When the market is the limit, the
