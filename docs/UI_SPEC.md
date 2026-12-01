@@ -208,7 +208,7 @@ Top navigation **Mystic Forge** sits between Crafting Discovery and Ecto Salvage
 Theme [Order Book](ideas/ORDER_BOOK.md); domain rules in DOMAIN_SPEC section 20.1.
 
 - **AC-OB-UI-1 Craft count.** When the planned count is lower than the possible count, the count cell
-  reads "8 of 250" ("0 of 250" when no craft is worth making at depth); otherwise the count alone, as today. The column width is reserved for the longer
+  reads "8 of 250"; otherwise the count alone, as today. A loss row (DOMAIN_SPEC AC-OB-5) shows the count it can make, never "0 of …"; its stop reason is "Craft 1 already loses money at order-book prices." The column width is reserved for the longer
   form, so rows do not shift.
 - **AC-OB-UI-2 Order-book totals.** The list carries one short note next to the result count:
   "Totals use the order book for instant buy and sell." In the selected result, total buy cost, total
