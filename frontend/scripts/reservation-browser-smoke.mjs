@@ -329,6 +329,18 @@ async function runViewport(browser, stub, viewport) {
     assert.equal(new URL(page.url()).hash, '#/crafting')
     record(`${label} cached search prefill and Back/Forward preserve settings without recalculation`)
 
+    await page.locator('[data-test="setting-allowBuying"]').click()
+    await settled(page)
+    const beforeNonDefault = requestCount(stub, TABLE)
+    await navigate(page, 'bank')
+    await tile(page).click({ button: 'right' })
+    await page.locator('[data-test="menu-open-profit"]').click()
+    await page.locator('[data-test="search"]').waitFor()
+    await waitForCount(stub, TABLE, beforeNonDefault + 1)
+    await settled(page)
+    assert.equal(requestCount(stub, TABLE), beforeNonDefault + 1, 'Non-default search navigation must calculate exactly once with the defaults')
+    record(`${label} search navigation with non-default settings calculates exactly once`)
+
     await navigate(page, 'materials')
     const unknown = page.locator('.inventory-tile').nth(2)
     assert.equal(await unknown.getAttribute('title'), 'Item #19698')
@@ -343,7 +355,7 @@ async function runViewport(browser, stub, viewport) {
     assert.equal(await page.locator('[data-test="search"]').inputValue(), '19698')
     await page.locator('[data-test="profit-row"]').waitFor()
     assert.deepEqual(await page.locator('[data-test="profit-row"] .recipe-name').allTextContents(), ['Iron Ingot'])
-    assert.equal(requestCount(stub, TABLE), beforeSearch, 'ID search navigation calculated unnecessarily')
+    assert.equal(requestCount(stub, TABLE), beforeNonDefault + 1, 'ID search navigation calculated unnecessarily')
     assert.equal(await page.locator('[data-test="max-displayed"]').inputValue(), '7')
     record(`${label} unnamed material keeps ID label and resolves its cached consuming recipe by bare ID`)
 
