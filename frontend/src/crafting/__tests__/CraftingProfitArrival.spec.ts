@@ -1,10 +1,11 @@
+import { defineComponent, h, KeepAlive, ref } from 'vue'
 import { flushPromises, mount, type VueWrapper } from '@vue/test-utils'
 import { afterEach, beforeEach, describe, expect, it } from 'vitest'
 import type { SyncApi } from '@/api/syncApi'
 import { requestProfitSearch, pendingProfitSearch } from '@/materials/profitSearchIntent'
 import { resetMaterialProtection, useMaterialProtection } from '@/materials/materialProtectionState'
 import CraftingProfitScreen from '../CraftingProfitScreen.vue'
-import { FakeCraftingApi, allRows, notAllowedRow, priceUnavailableRow, profitResponse, profitableRow } from './fixtures'
+import { FakeCraftingApi, deferred, selectorOptions, allRows, notAllowedRow, priceUnavailableRow, profitResponse, profitableRow } from './fixtures'
 
 const syncApi = {} as SyncApi
 const ACCOUNT = 'acc-1'
@@ -81,6 +82,69 @@ describe('Crafting Profit arriving from a right-click', () => {
     expect(api.profitRequests).toHaveLength(before)
     expect(checked(w, 'filter-zero-craftable')).toBe(false)
     expect(checked(w, 'setting-allowBuying')).toBe(true)
+  })
+})
+
+describe('Crafting Profit right-click arrival after leaving the page', () => {
+  async function mountShell(api: FakeCraftingApi) {
+    useMaterialProtection().state.status = 'ready' // verified account, so kept-item edits change the request context
+    useMaterialProtection().setActivation(true)
+    const Shell = defineComponent({
+      setup() {
+        const open = ref(true)
+        return () => [
+          h('button', { 'data-test': 'toggle', onClick: () => (open.value = !open.value) }, 'toggle'),
+          h(KeepAlive, null, { default: () => (open.value ? h(CraftingProfitScreen, { api, refreshApi: syncApi }) : null) })
+        ]
+      }
+    })
+    wrapper = mount(Shell)
+    await flushPromises()
+    return wrapper
+  }
+
+  it('runsOneDefaultCalculationWhenKeptItemsChangedWhileAway', async () => {
+    const api = new FakeCraftingApi()
+    const w = await mountShell(api)
+    await w.find('[data-test="setting-allowBuying"]').setValue(true)
+    await flushPromises()
+    await w.find('[data-test="toggle"]').trigger('click')
+    await flushPromises()
+    useMaterialProtection().togglePending(19721, 'bank') // kept-item change while the page is inactive
+    await flushPromises()
+    const before = api.profitRequests.length
+    const selector = deferred<typeof selectorOptions>()
+    api.selectorHandler = () => selector.promise
+    requestProfitSearch(ACCOUNT, 'Iron Ore')
+    await w.find('[data-test="toggle"]').trigger('click')
+    await flushPromises()
+    selector.resolve(selectorOptions)
+    await flushPromises()
+    expect(api.profitRequests).toHaveLength(before + 1)
+    expect(api.profitRequests.at(-1)?.settings?.allowBuying).not.toBe(true)
+  })
+
+  it('runsOneDefaultCalculationWhenACalculationWasInterruptedWhileAway', async () => {
+    const api = new FakeCraftingApi()
+    const w = await mountShell(api)
+    await w.find('[data-test="setting-allowBuying"]').setValue(true)
+    const pending = deferred<ReturnType<typeof profitResponse>>()
+    api.profitHandler = () => pending.promise
+    await w.find('[data-test="setting-allowBuying"]').setValue(false)
+    await flushPromises()
+    await w.find('[data-test="toggle"]').trigger('click')
+    await flushPromises()
+    api.profitHandler = () => Promise.resolve(profitResponse([profitableRow]))
+    const before = api.profitRequests.length
+    const selector = deferred<typeof selectorOptions>()
+    api.selectorHandler = () => selector.promise
+    requestProfitSearch(ACCOUNT, 'Iron Ore')
+    await w.find('[data-test="toggle"]').trigger('click')
+    await flushPromises()
+    selector.resolve(selectorOptions)
+    await flushPromises()
+    expect(api.profitRequests).toHaveLength(before + 1)
+    expect(api.profitRequests.at(-1)?.settings).toBeUndefined()
   })
 })
 

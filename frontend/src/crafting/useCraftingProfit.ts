@@ -712,6 +712,9 @@ export function useCraftingProfit(
     async resetToDefaults(): Promise<void> {
       settings.value = null
       selectedScopeId.value = null
+      // The arrival's single default calculation replaces any pending reactivation recalculation.
+      dirtyWhileInactive = false
+      interruptedWhileInactive = false
       if (!opened) return
       // Re-read the selector so the default scope entry is selected again; the request omits scope and settings.
       await loadSelectorOptions()
