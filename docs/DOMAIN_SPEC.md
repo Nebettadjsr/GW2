@@ -1005,15 +1005,19 @@ Theme [Order Book](ideas/ORDER_BOOK.md), REQ-OB-1 to REQ-OB-9. The order book of
 - **AC-OB-4 Real total.** The real total profit for k crafts is the depth sale proceeds less fee, less
   the depth purchase cost, less the vendor, opportunity and Research Note costs of the first k accepted
   crafts.
-- **AC-OB-5 Planned count.** The planned count is the k with the highest real total profit, the smallest
-  such k on a tie. It never exceeds n.
+- **AC-OB-5 Planned count.** The planned count is the k with the highest real total profit among the
+  eligible counts (AC-OB-6, AC-OB-7) and k = 0, which has a real total of zero; the smallest such k on a
+  tie. It never exceeds n. A planned count of 0 means no craft is worth making at depth (for example,
+  the first craft already exhausts the cheapest listings): the row reports zero crafts and zero totals,
+  is not profitable, and never recommends a losing trade.
 - **AC-OB-6 Market cap.** k is only considered when the sell listings cover every instant-bought
   quantity and the buy orders absorb the instant-sold quantity. When the market is the limit, the
   limiting item is recorded.
-- **AC-OB-7 Budget at depth.** With a buying budget (section 19), k is only considered when its depth
-  purchase cost stays within the budget.
+- **AC-OB-7 Budget at depth.** With a buying budget (section 19), k is only considered when its total
+  cash purchase cost stays within the budget: the depth cost of instant purchases plus the unchanged
+  listing-buy and vendor cash costs of the first k accepted crafts.
 - **AC-OB-8 Stop reason.** Each depth-priced row records why the planned count stops: `LOSS` (craft k+1
-  would lower the real total; its number is the loss point), `MARKET` (with the limiting item),
+  would lower the real total; its number is the loss point, craft 1 when the planned count is 0), `MARKET` (with the limiting item),
   `BUDGET`, or `PLAN` (the planned count equals n; section 28's own limits apply).
 - **AC-OB-9 Result values.** For a depth-priced row the reported craft count is the planned count, and
   n is reported as the possible count. Total buy cost, total sell value and total profit are the depth
