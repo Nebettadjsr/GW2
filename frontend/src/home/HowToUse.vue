@@ -148,17 +148,17 @@ function open(event: MouseEvent, id: DestinationId): void {
       <article v-show="selected === 'protect'" id="howto-protect" class="howto__article" aria-labelledby="howto-protect-title">
         <header class="howto__article-heading">
           <h3 id="howto-protect-title">Don’t craft away what you’re saving</h3>
-          <p>Your legendary needs 250 Globs of Ectoplasm? Protect them, and Crafting Profit leaves them alone.</p>
+          <p>Your legendary needs 250 Globs of Ectoplasm? Keep them, and Crafting Profit leaves them alone.</p>
         </header>
         <div class="howto__overview">
           <div>
             <ol class="howto__steps">
               <li><strong>Click an item in Bank, Materials or a character’s inventory.</strong></li>
-              <li><strong>Right-click → “Reserve quantity…” to keep only part, e.g. 250.</strong></li>
-              <li><strong>In Crafting Profit, tick “Respect excluded items/ mats”.</strong></li>
+              <li><strong>Right-click → “Keep a quantity…” to keep only part, e.g. 250.</strong></li>
+              <li><strong>In Crafting Profit, tick “Leave kept items alone”.</strong></li>
             </ol>
             <ul class="howto__notes">
-              <li>A yellow frame marks protected stacks. Changes save at once.</li>
+              <li>A yellow frame marks kept stacks. Changes save at once.</li>
               <li>Everything above the kept quantity can still be used.</li>
               <li>With “Allow buying” on, the calculation buys a replacement instead.</li>
             </ul>

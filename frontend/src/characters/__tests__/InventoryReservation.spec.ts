@@ -64,16 +64,17 @@ describe('character inventory reservations (like Bank)', () => {
     expect(p.characterQuantityFor('Aria', 11)).toBe(300)
     expect(boxes(w)[0]!.element.checked).toBe(true)
     expect(boxes(w)[1]!.element.indeterminate).toBe(true)
-    expect(boxes(w)[1]!.attributes('aria-label')).toBe('Protect Iron Ore (keeping 50)')
+    expect(boxes(w)[1]!.attributes('aria-label')).toBe('Keep Iron Ore for later (keeping 50)')
     expect(w.findAll('.inventory-tile--reserved')).toHaveLength(2)
     expect(w.get('[data-test="reservation-note"]').text()).toContain('Iron Ore')
     expect(w.get('[data-test="reservation-note"]').text()).toContain('300')
   })
 
-  it('opens the menu for an item in no recipe with Reserve quantity… (navigation entries are gated as today)', async () => {
+  it('opens the menu for an item in no recipe with Keep a quantity… (navigation entries are gated as today)', async () => {
     const w = open()
     await w.findAll('.inventory-tile')[2]!.trigger('contextmenu', { button: 2, clientX: 5, clientY: 5 })
     expect(w.find('[data-test="menu-reserve"]').exists()).toBe(true)
+    expect(w.get('[data-test="menu-reserve"]').text()).toBe('Keep a quantity…')
   })
 
   it('persists per account and character across reloads, and builds the request fields', async () => {

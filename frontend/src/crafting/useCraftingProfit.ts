@@ -53,7 +53,7 @@ export const RECOVERY_REFRESH_UNAVAILABLE =
 
 /** Wording for a refresh that only joined an unrelated narrower task. */
 export const PROTECTION_UNCONFIRMED =
-  'Material protection was requested, but the backend did not confirm it for this calculation, so no result is shown as protected.'
+  'Leaving kept items alone was requested, but the backend did not confirm it for this calculation, so no result is shown as respecting them.'
 
 export const RECOVERY_REFRESH_NOT_COVERED =
   'The account refresh is waiting behind another task and has not started. Retry shortly.'

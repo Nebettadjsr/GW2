@@ -202,7 +202,7 @@ describe('Crafting Profit material protection', () => {
     const labels = column.findAll('label').map((l) => l.text())
     expect(labels).toEqual([
       'Use own materials',
-      expect.stringContaining('Respect excluded items/ mats'),
+      expect.stringContaining('Leave kept items alone'),
       'Allow buying',
       'Allow daily craft'
     ])
