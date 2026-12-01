@@ -33,6 +33,8 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import java.util.stream.Collectors;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * Application-layer use case for the Crafting Profit flow: loads the
@@ -73,6 +75,28 @@ public class CraftingProfitService {
 
     /** True when the last background retrieval of order books failed: a still-missing book is then UNAVAILABLE. */
     private boolean orderBookRetrievalFailed;
+
+    private static final Logger LOG = LoggerFactory.getLogger(CraftingProfitService.class);
+    private static final int LOG_EXAMPLES = 10;
+
+    /** Rows made UNAVAILABLE by one depth pass, per reason, for the single diagnostic WARN line. */
+    private static final class UnavailableTally {
+        final List<String> captureMismatch = new ArrayList<>();
+        final java.util.TreeSet<Integer> retrievalFailed = new java.util.TreeSet<>();
+        final java.util.TreeSet<Integer> noListings = new java.util.TreeSet<>();
+        final java.util.TreeSet<Integer> arithmetic = new java.util.TreeSet<>();
+        int captureMismatchRows, retrievalFailedRows, noListingsRows, arithmeticRows;
+
+        void log() {
+            if (captureMismatchRows + retrievalFailedRows + noListingsRows + arithmeticRows == 0) return;
+            LOG.warn("Order-book depth: rows UNAVAILABLE captureMismatch={} {} retrievalFailed={} missingItems={} "
+                            + "noListings={} items={} arithmetic={} items={}",
+                    captureMismatchRows, captureMismatch.stream().limit(LOG_EXAMPLES).toList(),
+                    retrievalFailedRows, retrievalFailed.stream().limit(LOG_EXAMPLES).toList(),
+                    noListingsRows, noListings.stream().limit(LOG_EXAMPLES).toList(),
+                    arithmeticRows, arithmetic.stream().limit(LOG_EXAMPLES).toList());
+        }
+    }
 
     /** Reports that the order-book retrieval failed, so rows whose book is still missing are UNAVAILABLE, not LOADING. */
     public CraftingProfitService withOrderBookRetrievalFailed(boolean failed) {
@@ -244,11 +268,16 @@ public class CraftingProfitService {
         Map<Integer, domain.tp.OrderBook.Stored> stored = orderBooks.load(con, allNeeded);
 
         Map<Integer, CraftResult> out = new HashMap<>(results);
+        UnavailableTally tally = new UnavailableTally();
         for (Integer id : eligible) {
             CraftResult unit = results.get(id);
             Set<Integer> ids = needed.get(id);
             CraftingPlanner.AcceptedCrafts crafts = captured.get(id);
             if (ids == null || crafts.crafts().size() != unit.craftableCount) {
+                tally.captureMismatchRows++;
+                tally.captureMismatch.add("recipe " + id + " captured "
+                        + (crafts == null ? "none" : String.valueOf(crafts.crafts().size()))
+                        + " vs craftable " + unit.craftableCount);
                 out.put(id, unit.withOrderBook(craft.OrderBookResult.unavailable(Set.of())));
                 continue;
             }
@@ -256,10 +285,12 @@ public class CraftingProfitService {
             Map<Integer, craft.OrderBook> books = new HashMap<>();
             boolean loading = false;
             boolean unavailable = false;
+            java.util.TreeSet<Integer> missingItems = new java.util.TreeSet<>();
+            java.util.TreeSet<Integer> emptyItems = new java.util.TreeSet<>();
             for (Integer item : ids) {
                 domain.tp.OrderBook.Stored s = stored.get(item);
-                if (s == null) { loading = true; continue; }
-                if (s.book().noListings()) unavailable = true;
+                if (s == null) { loading = true; missingItems.add(item); continue; }
+                if (s.book().noListings()) { unavailable = true; emptyItems.add(item); }
                 books.put(item, toDomainBook(s.book()));
             }
             if (loading || unavailable) {
@@ -267,6 +298,16 @@ public class CraftingProfitService {
                 craft.OrderBookResult.State state = loading && !orderBookRetrievalFailed
                         ? craft.OrderBookResult.State.LOADING : craft.OrderBookResult.State.UNAVAILABLE;
                 out.put(id, unit.withOrderBook(new craft.OrderBookResult(state, null, ids, version)));
+                if (state == craft.OrderBookResult.State.UNAVAILABLE) {
+                    if (!emptyItems.isEmpty()) {
+                        tally.noListingsRows++;
+                        tally.noListings.addAll(emptyItems);
+                    }
+                    if (!missingItems.isEmpty()) {
+                        tally.retrievalFailedRows++;
+                        tally.retrievalFailed.addAll(missingItems);
+                    }
+                }
                 continue;
             }
             try {
@@ -280,9 +321,12 @@ public class CraftingProfitService {
                 depth.orderBook = depth.orderBook.withBooksVersion(version);
                 out.put(id, depth);
             } catch (ArithmeticException outOfRange) {
+                tally.arithmeticRows++;
+                tally.arithmetic.addAll(ids);
                 out.put(id, unit.withOrderBook(craft.OrderBookResult.unavailable(ids).withBooksVersion(version)));
             }
         }
+        tally.log();
         return out;
     }
 

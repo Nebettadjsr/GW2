@@ -367,4 +367,52 @@ class CraftingProfitServiceOrderBookTest {
         return new CalculationInputVersions("acc", v, Map.of(), CalculationFreshness.PriceCoverage.none(),
                 java.time.Duration.ofMinutes(15), now);
     }
+
+    private static List<String> warnsWhile(Runnable body) {
+        ch.qos.logback.classic.Logger logger = (ch.qos.logback.classic.Logger)
+                org.slf4j.LoggerFactory.getLogger(CraftingProfitService.class);
+        ch.qos.logback.core.read.ListAppender<ch.qos.logback.classic.spi.ILoggingEvent> appender =
+                new ch.qos.logback.core.read.ListAppender<>();
+        appender.start();
+        logger.addAppender(appender);
+        try {
+            body.run();
+        } finally {
+            logger.detachAppender(appender);
+        }
+        return appender.list.stream().filter(e -> e.getLevel() == ch.qos.logback.classic.Level.WARN)
+                .map(ch.qos.logback.classic.spi.ILoggingEvent::getFormattedMessage).toList();
+    }
+
+    @Test
+    void noListingsRowLogsOneWarnNamingTheItem() {
+        Map<Integer, OrderBook.Stored> stored = books();
+        stored.put(202, book(202, new long[0], new int[0], new long[0], new int[0], true));
+        List<String> warns = warnsWhile(() -> {
+            try { reload((con, ids) -> stored); } catch (Exception e) { throw new AssertionError(e); }
+        });
+        assertEquals(1, warns.size());
+        assertTrue(warns.get(0).contains("noListings=1 items=[202]"), warns.get(0));
+    }
+
+    @Test
+    void failedRetrievalRowLogsOneWarnNamingTheMissingItems() {
+        List<String> warns = warnsWhile(() -> {
+            try {
+                service((con, ids) -> books()).withOrderBookRetrievalFailed(true)
+                        .reload(DiscChoice.all(), SETTINGS);
+            } catch (Exception e) { throw new AssertionError(e); }
+        });
+        assertEquals(1, warns.size());
+        assertTrue(warns.get(0).contains("retrievalFailed=1 missingItems=[106, 206]"), warns.get(0));
+    }
+
+    @Test
+    void healthyPassLogsNoWarn() {
+        List<String> warns = warnsWhile(() -> {
+            try { service((con, ids) -> books()).reload(DiscChoice.all(), SETTINGS); } catch (Exception e) { throw new AssertionError(e); }
+        });
+        // recipe 6 is loading (not failed): no UNAVAILABLE row, so no line
+        assertEquals(List.of(), warns);
+    }
 }

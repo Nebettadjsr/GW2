@@ -193,8 +193,34 @@ class TradingPostRefreshCoordinatorTest {
         }
 
         @Override
+        public void syncOrderBooks(java.util.Collection<Integer> itemIds) throws Exception {
+            throw new IllegalStateException("book fetch refused");
+        }
+
+        @Override
         public void syncTpPricesForDiscovery() {
             discoveryRefreshes.incrementAndGet();
         }
+    }
+
+    @Test
+    void failedOrderBookPassLogsOneWarnWithTheExceptionClassAndMessage() {
+        ch.qos.logback.classic.Logger logger = (ch.qos.logback.classic.Logger)
+                org.slf4j.LoggerFactory.getLogger(TradingPostRefreshCoordinator.class);
+        ch.qos.logback.core.read.ListAppender<ch.qos.logback.classic.spi.ILoggingEvent> appender =
+                new ch.qos.logback.core.read.ListAppender<>();
+        appender.start();
+        logger.addAppender(appender);
+        try {
+            TradingPostRefreshCoordinator.Admission admission = coordinator.requireOrderBooks(List.of(5));
+            tasks.run(admission.taskId());
+        } finally {
+            logger.detachAppender(appender);
+        }
+        List<ch.qos.logback.classic.spi.ILoggingEvent> warns = appender.list.stream()
+                .filter(e -> e.getLevel() == ch.qos.logback.classic.Level.WARN).toList();
+        assertEquals(1, warns.size());
+        assertTrue(warns.get(0).getFormattedMessage().contains("java.lang.IllegalStateException"));
+        assertTrue(warns.get(0).getFormattedMessage().contains("book fetch refused"));
     }
 }

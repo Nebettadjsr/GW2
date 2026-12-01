@@ -136,6 +136,7 @@ public class TradingPostRefreshCoordinator {
     private String orderBookTaskId;
     private int orderBookPasses;
     private CalculationFreshness.RefreshFailure orderBookFailure;
+    private static final org.slf4j.Logger LOG = org.slf4j.LoggerFactory.getLogger(TradingPostRefreshCoordinator.class);
 
     /**
      * Demands order books for exactly {@code itemIds} (positive ids only) and returns without waiting for the
@@ -191,6 +192,7 @@ public class TradingPostRefreshCoordinator {
                         orderBookFailure = null;
                     }
                 } catch (Exception failure) {
+                    LOG.warn("Order-book refresh pass failed: {}: {}", failure.getClass().getName(), failure.getMessage());
                     synchronized (this) {
                         orderBookFailure = new CalculationFreshness.RefreshFailure(
                                 CalculationFreshness.RefreshKind.TRADING_POST, orderBookTaskId,
