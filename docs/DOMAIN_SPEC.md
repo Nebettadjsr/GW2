@@ -1014,7 +1014,8 @@ Theme [Order Book](ideas/ORDER_BOOK.md), REQ-OB-1 to REQ-OB-9. The order book of
   the first craft already exhausts the cheapest listings). When at least one count k ≥ 1 is eligible, such
   a row is a **loss row**, like every row that is unprofitable at the unit quotes: it still reports what
   the player can make, namely the largest eligible count (n, or fewer when the market or the budget
-  limits it, AC-OB-6 and AC-OB-7), with the real totals for that count, which are negative. When no
+  limits it, AC-OB-6 and AC-OB-7), with the real totals for that count, which are not positive; its stop
+  reason is `LOSS` when craft 1 loses money and `NO_GAIN` when it only breaks even. When no
   count k ≥ 1 is eligible (the market or the budget at depth does not allow even one craft), the row
   reports zero crafts with stop reason `MARKET` or `BUDGET`, as for any craft that cannot be made. It is never shown as zero crafts merely for being
   unprofitable, and never with a profit it would not make (owner, 2026-12-01).
