@@ -367,7 +367,7 @@ describe('reservation edits through the real kept-alive workspace', () => {
     // Iron Ingot has neither 19698 in its output identity nor a supplied ingredient name. Its
     // presence therefore depends on the fixture's explicit cached consumer recipe ID (11).
     expect(app.findAll('[data-test="profit-row"]').map(row => row.text())).toEqual([expect.stringContaining('Iron Ingot')])
-    expect(calls(TABLE)).toHaveLength(before + 1) // the arrival's one default calculation
+    expect(calls(TABLE)).toHaveLength(before) // already at defaults: the shown result is reused, no new calculation
     expect(calls(DETAIL)).toHaveLength(0)
     expect(window.location.hash).toBe('#/crafting')
   })
