@@ -220,7 +220,7 @@ describe('Crafting Profit material protection', () => {
       return Promise.resolve(response)
     }
     const w = await open(fake)
-    expect(w.find('[data-test="request-error"]').text()).toContain('did not confirm')
+    expect(w.find('[data-test="request-error"]').text()).toContain('The calculation could not be loaded')
     expect(w.findAll('tbody tr')).toHaveLength(0)
   })
 })

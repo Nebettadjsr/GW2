@@ -369,7 +369,6 @@ function onMaximumDisplayedChange(event: Event): void {
         data-test="selector-error"
       >
         The scope options could not be loaded, so only the backend's default scope is offered.
-        <span class="meta detail-line">Backend answer: {{ profit.selectorError.value }}</span>
       </p>
     </section>
 
@@ -437,9 +436,6 @@ function onMaximumDisplayedChange(event: Event): void {
         >
           The calculation could not be loaded, so no result is shown for this scope.
 
-          <span class="meta detail-line">
-            Backend answer: {{ profit.requestError.value }}
-          </span>
 
           <span class="notice__actions">
             <button type="button" data-test="request-retry" @click="onReload">

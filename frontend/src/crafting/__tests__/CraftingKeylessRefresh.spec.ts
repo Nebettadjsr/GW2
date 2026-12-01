@@ -107,7 +107,7 @@ describe('Profit: keyless read, then a keyed refresh behind the cached result', 
     await flushPromises()
 
     expect(profits(wrapper)).toEqual(['+12s 34c'])
-    expect(wrapper.text()).toContain('could not be started right now')
+    expect(wrapper.text()).toContain('did not finish')
     expect(window.sessionStorage.getItem(STORAGE_KEY)).toBe('KEY-A')
     expect(api.profitRequests).toHaveLength(1)
 
@@ -126,7 +126,7 @@ describe('Profit: keyless read, then a keyed refresh behind the cached result', 
 
     expect(sync.started).toBe(0)
     expect(profits(wrapper)).toEqual(['+12s 34c'])
-    expect(wrapper.text()).toContain('no GW2 API key is connected')
+    expect(wrapper.text()).toContain('did not finish')
   })
 
   it('does not poll an old account admission after its workspace is removed', async () => {

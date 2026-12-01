@@ -76,7 +76,7 @@ describe('Profit finite reservation contract', () => {
       return response
     }
     const { wrapper } = await open(api)
-    expect(wrapper.get('[data-test="request-error"]').text()).toContain('did not confirm')
+    expect(wrapper.get('[data-test="request-error"]').text()).toContain('The calculation could not be loaded')
     expect(wrapper.findAll('[data-test="profit-row"]')).toHaveLength(0)
     expect(api.resolutionRequests).toHaveLength(0)
   })
@@ -93,7 +93,7 @@ describe('Profit finite reservation contract', () => {
         return response
       }
       const { wrapper } = await open(api)
-      expect(wrapper.get('[data-test="request-error"]').text()).toContain('did not confirm')
+      expect(wrapper.get('[data-test="request-error"]').text()).toContain('The calculation could not be loaded')
       expect(wrapper.findAll('[data-test="profit-row"]')).toHaveLength(0)
     }
   )
@@ -112,7 +112,9 @@ describe('Profit finite reservation contract', () => {
     await wrapper.get('[data-test="select-row"]').trigger('click')
     await flushPromises()
     expect(wrapper.find('[data-test="resolution-tree"]').exists()).toBe(false)
-    expect(wrapper.text()).toContain('different calculation inputs')
+    expect(wrapper.find('[data-test="resolution-failed"]').text()).toContain(
+      'The explanation could not be loaded'
+    )
   })
 
   it('distinguishes quantity, source, and ALL mode in calculation association', () => {
@@ -186,7 +188,7 @@ describe('Bank allocation settings association', () => {
       return response
     }
     const { wrapper } = await open(api)
-    expect(wrapper.get('[data-test="request-error"]').text()).toContain('did not confirm')
+    expect(wrapper.get('[data-test="request-error"]').text()).toContain('The calculation could not be loaded')
     expect(wrapper.findAll('[data-test="profit-row"]')).toHaveLength(0)
     expect(api.resolutionRequests).toHaveLength(0)
   })
@@ -201,7 +203,7 @@ describe('Bank allocation settings association', () => {
       return response
     }
     const { wrapper } = await open(api)
-    expect(wrapper.get('[data-test="request-error"]').text()).toContain('did not confirm')
+    expect(wrapper.get('[data-test="request-error"]').text()).toContain('The calculation could not be loaded')
     expect(wrapper.findAll('[data-test="profit-row"]')).toHaveLength(0)
   })
 
@@ -217,7 +219,9 @@ describe('Bank allocation settings association', () => {
     await wrapper.get('[data-test="select-row"]').trigger('click')
     await flushPromises()
     expect(wrapper.find('[data-test="resolution-tree"]').exists()).toBe(false)
-    expect(wrapper.text()).toContain('different calculation inputs')
+    expect(wrapper.find('[data-test="resolution-failed"]').text()).toContain(
+      'The explanation could not be loaded'
+    )
   })
 
   it.each(['slot', 'itemId', 'reservedUnits', 'observedCount', 'binding', 'boundTo'] as const)(

@@ -223,7 +223,6 @@ const refreshState = computed<'idle' | 'refreshing' | 'loading' | 'failed'>(() =
           >
             The character and discipline options could not be loaded, so no discovery calculation was
             requested — this page has no default character to fall back on.
-            <span class="meta detail-line">Backend answer: {{ discovery.selectorError.value }}</span>
             <span class="notice__actions">
               <button type="button" data-test="discovery-selector-retry" @click="onReload">Try again</button>
             </span>
@@ -309,7 +308,6 @@ const refreshState = computed<'idle' | 'refreshing' | 'loading' | 'failed'>(() =
           data-test="discovery-request-error"
         >
           The calculation could not be loaded, so no result is shown for this character.
-          <span class="meta detail-line">Backend answer: {{ discovery.requestError.value }}</span>
           <span class="notice__actions">
             <button type="button" data-test="discovery-request-retry" @click="onReload">
               Try again

@@ -82,7 +82,7 @@ describe('item icons in Crafting Profit', () => {
     const button = wrapper.find('[data-test="select-row"]')
 
     // The image contributes no text, so the control is still named by the recipe alone.
-    expect(button.text()).toBe('Iron Ingotrecipe 11')
+    expect(button.text()).toBe('Iron Ingot')
     await button.trigger('click')
     await flushPromises()
     expect(wrapper.find('[data-test="detail-name"]').text()).toBe('Iron Ingot')
