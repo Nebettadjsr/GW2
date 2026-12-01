@@ -13,6 +13,7 @@ import java.util.stream.IntStream;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 class TpListingsApiTest {
@@ -52,6 +53,14 @@ class TpListingsApiTest {
     void notFoundMeansNoItemHasListings() throws Exception {
         server.reply(404, "{\"text\":\"all ids provided are invalid\"}");
         assertTrue(TpListingsApi.fetchBatch(List.of(1), TaskDeadline.NONE).isEmpty());
+    }
+
+    @Test
+    void answer206IsFlaggedPartialAnd200IsNot() throws Exception {
+        server.reply(206, "[{\"id\":1,\"buys\":[],\"sells\":[]}]").reply(200, "[]").reply(404, "x");
+        assertTrue(TpListingsApi.fetchAnswer(List.of(1, 2), TaskDeadline.NONE).partial());
+        assertFalse(TpListingsApi.fetchAnswer(List.of(1), TaskDeadline.NONE).partial());
+        assertFalse(TpListingsApi.fetchAnswer(List.of(1), TaskDeadline.NONE).partial());
     }
 
     @Test
