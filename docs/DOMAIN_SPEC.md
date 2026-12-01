@@ -973,11 +973,68 @@ sell_unit_price
 These terms must remain explicit because `buy price` and `sell price` are ambiguous without specifying whose perspective is meant.
 
 The GW2 API price response supplies current buy/sell unit quotes but not enough market depth across
-price levels to establish the execution price for a requested quantity. Calculated Trading Post
-purchase costs and sale proceeds therefore extrapolate a unit quote across that quantity. The
-available quantity at the quoted price may be insufficient, and a large transaction may cross
-multiple price levels. Calculation pages must disclose this limitation and advise users to check
-current prices and available quantities in-game before committing significant gold.
+price levels to establish the execution price for a requested quantity. Where a calculation uses only
+those quotes, its Trading Post purchase costs and sale proceeds extrapolate a unit quote across the
+quantity; the available quantity at the quoted price may be insufficient, and a large transaction may
+cross multiple price levels. Such calculation pages must disclose this limitation and advise users to
+check current prices and available quantities in-game before committing significant gold. Crafting
+Profit prices instant purchases and instant sales at order-book depth instead (section 20.1).
+
+## 20.1 Order-book depth (Crafting Profit)
+
+Theme [Order Book](ideas/ORDER_BOOK.md), REQ-OB-1 to REQ-OB-9. The order book of an item is its
+`/v2/commerce/listings` price levels: the buy orders (highest price first) and the sell listings
+(lowest price first), each with a unit price and a quantity.
+
+- **AC-OB-1 Scope.** Depth applies to Crafting Profit rows whose total profit or profit per craft at
+  the unit quotes (sections 26-28) is positive. The profit per craft covers a plan whose first crafts
+  use owned materials and are profitable while later, bought crafts make the total negative. Rows with
+  neither are never priced at depth: crafts are taken owned materials first, so later crafts cost at
+  least as much at the unit quotes, and depth can only lower a profit. Only instant buy (crossing sell listings) and instant
+  sell (crossing buy orders) are priced at depth; listing buy and listing sell are the player's own
+  order at one price and keep the unit quote. Owned materials keep their opportunity cost (section 11)
+  and are never priced at depth; vendor purchases keep their vendor price.
+- **AC-OB-2 Depth price.** Buying q units instantly costs the sum, from the lowest sell listing upwards,
+  of unit price times the units taken at each level until q units are covered. Selling q units instantly
+  receives the corresponding sum from the highest buy order downwards; the 15% fee (section 25) is
+  charged on that depth sum.
+- **AC-OB-3 Quantities per craft count.** For every k from 1 to the craftable count n (section 28), the
+  instant-bought units are the cumulative purchases of the first k accepted crafts of the ordinary
+  simulation, item by item, so owned materials are used first exactly as the plan uses them. The sold
+  units are k times the output quantity (for an expected yield, the expected units of section 16
+  rounded down to whole units). Buy-versus-craft choices stay those of the unit-quote plan (no mixed
+  optimization at depth).
+- **AC-OB-4 Real total.** The real total profit for k crafts is the sale proceeds (at depth for instant
+  sell, at the unit quote for listing sell) less the 15% fee, less every purchase of the first k
+  accepted crafts (instant purchases at depth, listing-buy purchases at the unit quote, vendor cash),
+  less their owned-material opportunity cost and Research Note cost.
+- **AC-OB-5 Planned count.** The planned count is the k with the highest real total profit among the
+  eligible counts (AC-OB-6, AC-OB-7) and k = 0, which has a real total of zero; the smallest such k on a
+  tie. It never exceeds n. A planned count of 0 means no craft is worth making at depth (for example,
+  the first craft already exhausts the cheapest listings): the row reports zero crafts and zero totals,
+  is not profitable, and never recommends a losing trade.
+- **AC-OB-6 Market cap.** k is only considered when the sell listings cover every instant-bought
+  quantity and the buy orders absorb the instant-sold quantity. When the market is the limit, the
+  limiting item is recorded.
+- **AC-OB-7 Budget at depth.** With a buying budget (section 19), k is only considered when its total
+  cash purchase cost stays within the budget: the depth cost of instant purchases plus the unchanged
+  listing-buy and vendor cash costs of the first k accepted crafts.
+- **AC-OB-8 Stop reason.** Each depth-priced row records why the planned count k stops, judged by
+  craft k+1: `PLAN` when k equals n (section 28's own limits apply); otherwise `MARKET` (with the
+  limiting item) when craft k+1 exceeds the market, `BUDGET` when it exceeds the budget, `LOSS` when it
+  would lower the real total (its number is the loss point; craft 1 when k is 0), and `NO_GAIN` when it
+  would leave the real total unchanged.
+- **AC-OB-9 Result values.** For a depth-priced row the reported craft count is the planned count, and
+  n is reported as the possible count. Total buy cost, total sell value and total profit are the depth
+  values for the planned count; the shopping list and the resolution explain the planned count. Unit
+  quotes, per-craft revenue and per-craft profit stay at the unit quotes (REQ-OB-5).
+- **AC-OB-10 Freshness.** Order books are shared by all accounts and reused for ten minutes per item;
+  missing or older ones are refreshed in the background like quotes (section 40) and never delay a
+  result. While an item's order book is missing the row is calculated at the unit quotes and marked
+  `LOADING`; when an order book cannot be obtained the row keeps the unit quotes and is marked
+  `UNAVAILABLE`. Depth-priced rows are marked `APPLIED`, rows outside AC-OB-1 `NOT_NEEDED`.
+- **AC-OB-11 Sorting.** Sorting by total profit, total sell value or craft count uses the reported values
+  of AC-OB-9.
 
 ---
 
