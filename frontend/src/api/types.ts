@@ -96,6 +96,11 @@ export interface OrderBookInfo {
   stopReason?: 'PLAN' | 'MARKET' | 'BUDGET' | 'LOSS' | 'NO_GAIN' | null
   lossPoint?: number | null
   limitingItemId?: number | null
+  /**
+   * A digest of the versions of exactly the books this row needed (empty when none). Sent back with the detail
+   * request as `basedOnOrderBookVersion`; never displayed or interpreted.
+   */
+  booksVersion?: string
 }
 
 /**
@@ -493,6 +498,12 @@ export interface CraftingProfitResolutionRequest {
   recipeId: number
   calculation: CraftingProfitRequest
   basedOnCalculationId?: string
+  /**
+   * The selected row's `orderBook.booksVersion`. With it the backend reports `FRESH_CALCULATION` only when the
+   * books that row needed are unchanged, so a changed planned count replaces the row instead of being explained
+   * beside the older count. Omitted when the row carried none (older backend).
+   */
+  basedOnOrderBookVersion?: string
 }
 
 /* ------------------------------------------------------------------ Crafting Discovery ----------- */

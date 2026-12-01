@@ -10,6 +10,8 @@ package web.dto;
  * @param stopReason {@code PLAN}, {@code MARKET}, {@code BUDGET}, {@code LOSS} or {@code NO_GAIN} (AC-OB-8)
  * @param lossPoint  the craft number whose cost lowers the real total, for {@code LOSS}; else 0
  * @param limitingItemId the item whose order book limits the count, for {@code MARKET}; else null
+ * @param booksVersion a digest of the versions of exactly the books this row needed (empty when none); the page
+ *                 sends it back with the detail request so a changed book of the selected row is noticed
  */
 public record OrderBookDto(String state,
                            Integer plannedCount,
@@ -19,8 +21,9 @@ public record OrderBookDto(String state,
                            Long totalProfitCopper,
                            String stopReason,
                            Integer lossPoint,
-                           Integer limitingItemId) {
+                           Integer limitingItemId,
+                           String booksVersion) {
 
     public static final OrderBookDto NOT_NEEDED = new OrderBookDto("NOT_NEEDED", null, null, null, null, null,
-            null, null, null);
+            null, null, null, "");
 }

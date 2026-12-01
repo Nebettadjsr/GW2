@@ -252,6 +252,7 @@ public class CraftingProfitService {
                 out.put(id, unit.withOrderBook(craft.OrderBookResult.unavailable(Set.of())));
                 continue;
             }
+            String version = booksVersion(ids, stored);
             Map<Integer, craft.OrderBook> books = new HashMap<>();
             boolean loading = false;
             boolean unavailable = false;
@@ -262,15 +263,15 @@ public class CraftingProfitService {
                 books.put(item, toDomainBook(s.book()));
             }
             if (loading && orderBookRetrievalFailed) {
-                out.put(id, unit.withOrderBook(craft.OrderBookResult.unavailable(ids)));
+                out.put(id, unit.withOrderBook(craft.OrderBookResult.unavailable(ids).withBooksVersion(version)));
                 continue;
             }
             if (loading) {
-                out.put(id, unit.withOrderBook(craft.OrderBookResult.loading(ids)));
+                out.put(id, unit.withOrderBook(craft.OrderBookResult.loading(ids).withBooksVersion(version)));
                 continue;
             }
             if (unavailable) {
-                out.put(id, unit.withOrderBook(craft.OrderBookResult.unavailable(ids)));
+                out.put(id, unit.withOrderBook(craft.OrderBookResult.unavailable(ids).withBooksVersion(version)));
                 continue;
             }
             try {
@@ -280,12 +281,39 @@ public class CraftingProfitService {
                         recipes.get(id), candidates.allRecipes(), inputs.sellableInventory(),
                         inputs.accountBoundInventory(), inputs.characterBoundInventory(), inputs.roster(),
                         inputs.tp(), settings, candidates.allowedRecipeIds(), plan.plannedCount());
-                out.put(id, CraftResult.atDepth(base, plan, ids));
+                CraftResult depth = CraftResult.atDepth(base, plan, ids);
+                depth.orderBook = depth.orderBook.withBooksVersion(version);
+                out.put(id, depth);
             } catch (ArithmeticException outOfRange) {
-                out.put(id, unit.withOrderBook(craft.OrderBookResult.unavailable(ids)));
+                out.put(id, unit.withOrderBook(craft.OrderBookResult.unavailable(ids).withBooksVersion(version)));
             }
         }
         return out;
+    }
+
+    /**
+     * Digest of the versions of exactly the books {@code ids} name, as read in this snapshot: a missing book and a
+     * stored one (identified by its observation time and content) differ, so a book arriving or changing changes it.
+     */
+    private static String booksVersion(Set<Integer> ids, Map<Integer, domain.tp.OrderBook.Stored> stored) {
+        if (ids.isEmpty()) return "";
+        StringBuilder material = new StringBuilder();
+        for (Integer item : new java.util.TreeSet<>(ids)) {
+            domain.tp.OrderBook.Stored s = stored.get(item);
+            material.append(item).append('=');
+            if (s == null) material.append("missing");
+            else material.append(s.fetchedAt()).append('#').append(s.book());
+            material.append(';');
+        }
+        try {
+            byte[] hash = java.security.MessageDigest.getInstance("SHA-256")
+                    .digest(material.toString().getBytes(java.nio.charset.StandardCharsets.UTF_8));
+            StringBuilder hex = new StringBuilder(32);
+            for (int i = 0; i < 16; i++) hex.append(String.format("%02x", hash[i]));
+            return hex.toString();
+        } catch (java.security.NoSuchAlgorithmException impossible) {
+            throw new IllegalStateException("SHA-256 is required by the Java platform", impossible);
+        }
     }
 
     private static craft.OrderBook toDomainBook(domain.tp.OrderBook book) {

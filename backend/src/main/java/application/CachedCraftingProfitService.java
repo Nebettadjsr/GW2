@@ -234,7 +234,7 @@ public class CachedCraftingProfitService {
                                         DiscChoice choice,
                                         CraftingSettings settings,
                                         String basedOnCalculationId) throws Exception {
-        return resolution(scope, recipeId, choice, settings, basedOnCalculationId, null);
+        return resolution(scope, recipeId, choice, settings, basedOnCalculationId, null, null, null);
     }
 
     public ResolutionOutcome resolution(AccountScope scope,
@@ -243,7 +243,7 @@ public class CachedCraftingProfitService {
                                         CraftingSettings settings,
                                         String basedOnCalculationId,
                                         KeyedAdmission keyed) throws Exception {
-        return resolution(scope, recipeId, choice, settings, basedOnCalculationId, keyed,
+        return resolution(scope, recipeId, choice, settings, basedOnCalculationId, null, keyed,
                 keyed == null ? null : keyed.context());
     }
 
@@ -252,6 +252,23 @@ public class CachedCraftingProfitService {
                                         DiscChoice choice,
                                         CraftingSettings settings,
                                         String basedOnCalculationId,
+                                        KeyedAdmission keyed,
+                                        application.access.AccountContext readContext) throws Exception {
+        return resolution(scope, recipeId, choice, settings, basedOnCalculationId, null, keyed, readContext);
+    }
+
+    /**
+     * As above, with the selected row's order-book version ({@code basedOnOrderBookVersion}, the
+     * {@code orderBook.booksVersion} of the table row): the detail then reads {@code FRESH_CALCULATION} only when the
+     * inputs match <em>and</em> the books this row needed are the ones the table row was priced from. Absent (an
+     * older client), only the inputs are compared.
+     */
+    public ResolutionOutcome resolution(AccountScope scope,
+                                        int recipeId,
+                                        DiscChoice choice,
+                                        CraftingSettings settings,
+                                        String basedOnCalculationId,
+                                        String basedOnOrderBookVersion,
                                         KeyedAdmission keyed,
                                         application.access.AccountContext readContext) throws Exception {
         settings = CraftingSettings.ordinaryOnly(settings);
@@ -272,8 +289,11 @@ public class CachedCraftingProfitService {
             }
         }
 
+        boolean booksMatch = basedOnOrderBookVersion == null || detail == null || detail.row() == null
+                || detail.row().orderBook == null
+                || basedOnOrderBookVersion.equals(detail.row().orderBook.booksVersion());
         String consistency = basedOnCalculationId == null
-                || CalculationInputVersions.inputsPart(basedOnCalculationId).equals(captured.inputsId())
+                || (CalculationInputVersions.inputsPart(basedOnCalculationId).equals(captured.inputsId()) && booksMatch)
                 ? CONSISTENCY_FRESH_CALCULATION
                 : CONSISTENCY_RECALCULATED_FOR_CHANGED_INPUTS;
 

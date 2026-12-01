@@ -46,6 +46,18 @@ class CraftingRowMapperOrderBookTest {
     }
 
     @Test
+    void everyBlockCarriesTheVersionOfExactlyTheBooksItNeeded() {
+        CraftingRowDto loading = CraftingRowMapper.toRow(RECIPE,
+                unit().withOrderBook(OrderBookResult.loading(Set.of(201)).withBooksVersion("v-loading")), Map.of(), Map.of());
+        assertEquals("v-loading", loading.orderBook().booksVersion());
+        DepthPlan plan = new DepthPlan(4, 100, 40, 400, 300, DepthPlan.StopReason.LOSS, 5, null);
+        CraftResult applied = CraftResult.atDepth(unit(), plan, Set.of(201));
+        applied.orderBook = applied.orderBook.withBooksVersion("v-applied");
+        assertEquals("v-applied", CraftingRowMapper.toRow(RECIPE, applied, Map.of(), Map.of()).orderBook().booksVersion());
+        assertEquals("", CraftingRowMapper.toRow(RECIPE, unit(), Map.of(), Map.of()).orderBook().booksVersion());
+    }
+
+    @Test
     void loadingUnavailableAndUnconsideredRowsCarryOnlyTheirState() {
         CraftingRowDto loading = CraftingRowMapper.toRow(RECIPE,
                 unit().withOrderBook(OrderBookResult.loading(Set.of(201))), Map.of(), Map.of());

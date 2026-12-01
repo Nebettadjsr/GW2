@@ -114,9 +114,11 @@ final class CraftingRowMapper {
         craft.OrderBookResult ob = result.orderBook;
         if (ob == null || ob.state() == craft.OrderBookResult.State.NOT_NEEDED) return OrderBookDto.NOT_NEEDED;
         craft.DepthPlan p = ob.plan();
-        if (p == null) return new OrderBookDto(ob.state().name(), null, null, null, null, null, null, null, null);
+        if (p == null) return new OrderBookDto(ob.state().name(), null, null, null, null, null, null, null, null,
+                ob.booksVersion());
         return new OrderBookDto(ob.state().name(), p.plannedCount(), p.possibleCount(), p.totalBuyCost(),
-                p.totalSellValue(), p.totalProfit(), p.stopReason().name(), p.lossPoint(), p.limitingItemId());
+                p.totalSellValue(), p.totalProfit(), p.stopReason().name(), p.lossPoint(), p.limitingItemId(),
+                ob.booksVersion());
     }
 
     private static ExpectedYieldDto forgeHint(Recipe recipe, CraftResult result) {

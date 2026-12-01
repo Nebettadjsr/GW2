@@ -30,6 +30,7 @@ import java.util.Set;
 import java.util.UUID;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNotEquals;
 import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
@@ -57,7 +58,7 @@ class CraftingProfitServiceOrderBookTest {
         List<Integer> sp = new ArrayList<>(); for (int v : sellPrice) sp.add(v);
         List<Long> bc = new ArrayList<>(); for (long v : buyCum) bc.add(v);
         List<Integer> bp = new ArrayList<>(); for (int v : buyPrice) bp.add(v);
-        return new OrderBook.Stored(new OrderBook(item, bc, bp, sc, sp, none), Instant.now(), true);
+        return new OrderBook.Stored(new OrderBook(item, bc, bp, sc, sp, none), Instant.parse("2026-01-01T00:00:00Z"), true);
     }
 
     /** Deep buy orders at 100 for an output; sell listings of an ingredient as given. */
@@ -170,6 +171,32 @@ class CraftingProfitServiceOrderBookTest {
         assertEquals(OrderBookResult.State.UNAVAILABLE, row.orderBook.state());
         assertEquals(unit.craftableCount, row.craftableCount);
         assertEquals(unit.totalProfitCopper, row.totalProfitCopper);
+    }
+
+    @Test
+    void booksVersionIdentifiesExactlyTheBooksOfOneRow() throws Exception {
+        Map<Integer, CraftResult> before = reload((con, ids) -> books());
+        Map<Integer, OrderBook.Stored> changed = books();
+        changed.put(201, ingredient(201, new long[]{2, 100}, new int[]{10, 200})); // a book of row 1 only
+        Map<Integer, CraftResult> after = reload((con, ids) -> changed);
+
+        assertNotEquals(before.get(1).orderBook.booksVersion(), after.get(1).orderBook.booksVersion(),
+                "row 1 needed book 201, so its version changes and its planned count may differ");
+        assertEquals(before.get(2).orderBook.booksVersion(), after.get(2).orderBook.booksVersion(),
+                "row 2 does not need book 201");
+        assertFalse(before.get(1).orderBook.booksVersion().isEmpty());
+        for (CraftResult notNeeded : before.values()) {
+            if (notNeeded.orderBook != null && notNeeded.orderBook.state() == OrderBookResult.State.NOT_NEEDED) {
+                assertEquals("", notNeeded.orderBook.booksVersion());
+            }
+        }
+    }
+
+    @Test
+    void detailCarriesTheSameBooksVersionAsItsTableRow() throws Exception {
+        CraftingProfitService svc = service((con, ids) -> books());
+        String rowVersion = svc.reload(DiscChoice.all(), SETTINGS).resultsByRecipeId().get(1).orderBook.booksVersion();
+        assertEquals(rowVersion, svc.resolveDetail(1, DiscChoice.all(), SETTINGS).row().orderBook.booksVersion());
     }
 
     @Test

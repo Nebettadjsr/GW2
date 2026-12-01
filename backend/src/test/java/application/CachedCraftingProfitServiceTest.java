@@ -426,6 +426,55 @@ class CachedCraftingProfitServiceTest {
                 second.freshness().outstandingWork().get(0).taskId());
     }
 
+    // ---------- per-row order-book identity of the detail verdict ----------
+
+    private static CraftResult rowWithBooks(String booksVersion) {
+        return RESULT.withOrderBook(craft.OrderBookResult.loading(Set.of(206)).withBooksVersion(booksVersion));
+    }
+
+    private CachedCraftingProfitService.ResolutionOutcome resolveWith(String rowBooks, String sentBooks, String detailBooks)
+            throws Exception {
+        allSourcesAt(FRESH_AT);
+        CachedCraftingProfitService service = service();
+        profitServices.cannedRow = rowWithBooks(rowBooks);
+        String generation = service.profit(SCOPE, DiscChoice.all(), settings()).freshness().calculationId();
+        profitServices.cannedRow = rowWithBooks(detailBooks);
+        return service.resolution(SCOPE, 7, DiscChoice.all(), settings(), generation, sentBooks, null, null);
+    }
+
+    @Test
+    void detailWithUnchangedInputsAndUnchangedBooksOfItsRowIsFresh() throws Exception {
+        assertEquals(CachedCraftingProfitService.CONSISTENCY_FRESH_CALCULATION,
+                resolveWith("books-1", "books-1", "books-1").consistency());
+    }
+
+    @Test
+    void detailWhoseOwnRowsBookChangedIsRecalculatedSoThePageReplacesTheSelectedRow() throws Exception {
+        var outcome = resolveWith("books-1", "books-1", "books-2");
+        assertEquals(CachedCraftingProfitService.CONSISTENCY_RECALCULATED_FOR_CHANGED_INPUTS, outcome.consistency(),
+                "a changed book changes the planned count the detail explains");
+        assertEquals("books-2", outcome.detail().row().orderBook.booksVersion());
+    }
+
+    @Test
+    void aChangedBookOfAnotherRowDoesNotMakeTheDetailRecalculated() throws Exception {
+        allSourcesAt(FRESH_AT);
+        CachedCraftingProfitService service = service();
+        profitServices.cannedRow = rowWithBooks("books-1");
+        String generation = service.profit(SCOPE, DiscChoice.all(), settings()).freshness().calculationId();
+        // Another row's book arrives: the table-wide book coverage the detail reads differs, this row's books do not.
+        service.orderBookCoverageReader =
+                ids -> new CalculationFreshness.PriceCoverage(1, 1, 0, 0, null, null, true, "other-rows-book-changed");
+        var outcome = service.resolution(SCOPE, 7, DiscChoice.all(), settings(), generation, "books-1", null, null);
+        assertEquals(CachedCraftingProfitService.CONSISTENCY_FRESH_CALCULATION, outcome.consistency());
+    }
+
+    @Test
+    void anOlderClientWithoutABooksVersionComparesTheInputsOnly() throws Exception {
+        assertEquals(CachedCraftingProfitService.CONSISTENCY_FRESH_CALCULATION,
+                resolveWith("books-1", null, "books-2").consistency());
+    }
+
     // ---------- fixtures ----------
 
     private CachedCraftingProfitService service() {

@@ -123,7 +123,7 @@ public class CraftingProfitApiController {
         var keyed = keyedAdmission(http);
         CachedCraftingProfitService.ResolutionOutcome outcome = profitService.resolution(
                 RequestAccountContext.scopeOf(http), recipeId, effective.toDiscChoice(),
-                effective.toCraftingSettings(), body.basedOnCalculationId(), keyed,
+                effective.toCraftingSettings(), body.basedOnCalculationId(), body.basedOnOrderBookVersion(), keyed,
                 RequestAccountContext.required(http));
 
         CraftingProfitResolutionResponse.CalculationDto calculation =

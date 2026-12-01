@@ -103,6 +103,28 @@ describe('Crafting Profit resolution detail association', () => {
       ])
     })
 
+    it('sendsTheSelectedRowsOrderBookVersionAndOmitsItWhenTheRowCarriesNone', async () => {
+      const withBook = {
+        ...profitableRow,
+        orderBook: { state: 'APPLIED' as const, plannedCount: 4, possibleCount: 100, booksVersion: 'books-of-row-11' }
+      }
+      const api = new FakeCraftingApi()
+      api.profitHandler = () => Promise.resolve(profitResponse([withBook, lessProfitableRow]))
+      const wrapper = await openScreen(api)
+
+      await selectRecipe(wrapper, 'Iron Ingot')
+      expect(api.resolutionRequests[0]).toEqual({
+        recipeId: 11,
+        calculation: { scope: { kind: 'ALL', rating: 0 }, settings: DEFAULT_SETTINGS },
+        basedOnCalculationId: finalFreshness().calculationId,
+        basedOnOrderBookVersion: 'books-of-row-11'
+      })
+
+      // A row without an order-book block (older backend) sends no version: only the inputs are compared.
+      await selectRecipe(wrapper, 'Bowl of Soup')
+      expect(api.resolutionRequests.at(-1)?.basedOnOrderBookVersion).toBeUndefined()
+    })
+
     it('carriesAChangedScopeAndChangedSettingsIntoTheNextDetailRequest', async () => {
       const api = new FakeCraftingApi()
       const wrapper = await openScreen(api)
