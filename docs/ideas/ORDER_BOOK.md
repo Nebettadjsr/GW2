@@ -180,7 +180,10 @@ Step 3, 2026-12-01. Facts from the code, then the decisions I propose (owner may
   Forge is a non-goal; Ecto Salvage buys Ectos in quantity and is a good second step. They keep the red
   warning until then.
 - **D4 Performance:** the second simulation runs only for profitable rows (205-363 in the measured
-  settings). If the check shows more than +1 s, the accepted crafts are captured in the first run instead.
+  settings). The time after implementation is reported to the owner, who decides from it; it is not a
+  fixed limit (owner, 2026-12-01). Capturing the accepted crafts in the first run is the known fallback.
+
+Owner 2026-12-01: D2 accepted, D3 accepted (Ecto Salvage later), D4 as written above; D1 asked back.
 
 ### Stories (draft, in order)
 
