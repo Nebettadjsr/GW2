@@ -1,6 +1,6 @@
 # Order Book depth
 
-Status: requirements agreed 2026-12-01 (step 2 of the [idea-to-theme process](../../agent/DEVELOPMENT_WORKFLOW.md#0-from-idea-to-theme-the-owners-part)); questions below wait for the owner.
+Status: requirements revised and technical analysis written 2026-12-01 (step 3 of the [idea-to-theme process](../../agent/DEVELOPMENT_WORKFLOW.md#0-from-idea-to-theme-the-owners-part)); decisions D1-D4 wait for the owner's veto.
 
 ## Player question
 
@@ -67,30 +67,31 @@ Asked 2026-11-30, answered by the owner on 2026-12-01.
 
 ## Requirements
 
-R1. **Best-price coverage in the list.** *(Premise corrected by the measurement below; owner to re-decide R1/R2.)* Every Crafting Profit row shows how many of its possible crafts
-    the best price covers, e.g. "12 / 50", when that is fewer than all; otherwise the craft count as
-    today. Coverage uses the quantities offered at the best price that are already stored with each
-    quote (`tp_prices.buy_quantity` / `sell_quantity`) for every item the plan buys and for the sold
-    output. No order-book download for the list.
-R2. **List option "Only crafts the best price covers"** in Displayed results (checkbox, saved like the
-    other settings, default off). On: each row's crafts, totals and sort use only the covered crafts. Off:
-    as today, all crafts at the best price. The coverage of R1 is shown in both states.
-R3. **Detail option "Calculate with full order book"** in the selected result (checkbox, saved like the
-    other settings). When on and the best price does not cover all crafts, the detail fetches
-    `/v2/commerce/listings` for exactly the items the plan buys or sells (bought ingredients, bought
-    intermediates, the output; owned materials are not priced from the order book) and recalculates
-    totals at depth. When the best price covers everything it says so and fetches nothing.
-R4. **Cap to the market (answer 4).** At depth, the planned crafts are capped to what the listed
-    quantities can supply or absorb; the detail states the cap and its reason (which item limits it).
-R5. **Loss point.** If at depth further crafts lose money, the detail shows where it turns
-    ("from craft 41 each craft loses; best total at 40"); it does not cap automatically to that point.
-    *(Recommendation accepted with the approach on 2026-12-01; revisit after use.)*
-R6. **Unit prices stay best prices** (answer 5); totals at depth are labelled as order-book totals.
-R7. **List rows are not overwritten** by a detail calculated at depth; the list keeps one basis for sorting.
-R8. **Freshness and load:** depth is reused for ten minutes per item (answer 3); fetched only on request
-    for the opened recipe. Rough performance check before and after (answer 6).
-R9. Discovery's selected target follows R3-R6 for its one discovery craft quantity; Mystic Forge is
-    out of scope (see Non-goals).
+Revised 2026-12-01 after the measurement below; the owner chose "the list calculates for real, for the
+profitable rows only" over the earlier two-checkbox approach ("no use crafting 50 if I lose money from
+the 13th"). The earlier R1-R9 (coverage "12 / 50", list and detail checkboxes) are dropped.
+
+R1. **Real totals in the list.** Every Crafting Profit row that is profitable at the best price is
+    recalculated at order-book depth: ingredients bought instantly are priced across the sell listings,
+    the output sold instantly across the buy orders (15% fee as today).
+R2. **Best quantity.** The row plans the craft count with the highest real total profit (the smallest
+    such count on a tie) and shows it against the possible count, e.g. "8 of 250". Its totals, the
+    shopping list and the sort by total profit use that count. More crafts are never planned when they
+    would lower the total.
+R3. **Cap to the market** (answer 4): the planned count never exceeds what the listings can supply or
+    the buy orders absorb; the detail names the limiting item.
+R4. **Loss point in the detail:** "from craft 9 on each craft loses money" when that is why the count
+    stops; the reason (loss, market, budget, materials) is shown.
+R5. **Unit prices stay best prices** (answer 5); totals at depth are labelled as order-book totals.
+R6. **Only where it can matter:** rows not profitable at the best price are never priced at depth
+    (depth only lowers profit), and owned materials are never priced from the order book.
+R7. **Freshness and load:** the order book is reused for ten minutes per item (answer 3), shared by all
+    accounts; rough performance check before and after (answer 6).
+R8. **Trading Post warning:** pages that calculate with the order book replace the red "TP price
+    warning" with a short note that totals use the order book; pages that still use only the best price
+    keep the warning. The How-to says it too.
+R9. Mystic Forge, Ecto Salvage and Discovery stay on the best price in this theme (see Technical
+    analysis, decision D3).
 
 ## Affected recipes (measured 2026-12-01, owner's account, production list + public order book)
 
@@ -131,7 +132,65 @@ the first row is shown: 4.0 s, 1.9 s, 2.6 s.
 
 ## Technical analysis
 
-Measurements above; the rest after the answers (step 3).
+Step 3, 2026-12-01. Facts from the code, then the decisions I propose (owner may veto).
+
+### Facts
+
+- The planner simulates a recipe craft by craft (`craft/RecipeSimulator`, up to 250 crafts); each
+  accepted craft knows what it bought (`ResolvedNeed.accumulateBoughtItems`). The simulator can already
+  keep every accepted craft (`captureAcceptedCrafts`, used by the detail explainer). So the real cost
+  of the first k crafts can be summed exactly, with owned materials used first, as the plan does.
+- Price modes: "instant buy" pays the lowest sell listing, "listing buy" places a buy order at the best
+  buy price; "instant sell" sells into the best buy order, "listing sell" lists at the lowest sell price.
+- Crafting Profit is stale-while-revalidate (`application/CachedCraftingProfitService`): it calculates
+  from one database snapshot and only afterwards admits refresh work; it never waits for the GW2 API.
+  Quotes live in `tp_prices` (shared, ten minutes) and their coverage is part of the calculation identity.
+- The red "TP price warning" (`items/TradingPostPriceDisclaimer.vue`) is on Crafting Profit, Discovery,
+  Mystic Forge and Ecto Salvage; the How-to's Crafting Profit card has the side note "Prices are the best
+  offer only".
+
+### Design
+
+1. **Storage:** new shared table `tp_order_book` (item id, buy and sell levels as cumulative
+   price/quantity arrays, fetched at), written by a new transport for `/v2/commerce/listings`
+   (batches of 200). About 120,000 levels for the ~450 items in question, roughly 1 MB; no cut needed.
+2. **Refresh like quotes:** missing or older than ten minutes, read from the same snapshot, admitted
+   after the calculation through the existing Trading Post refresh path; the order-book coverage joins
+   the calculation identity so a cached result is recalculated when it arrives.
+3. **Calculation (domain, no I/O):** after the ordinary run, rows with a positive total are re-simulated
+   with accepted crafts kept. A pure function walks k = 1..n: cumulative bought units per item priced
+   at depth, cumulative output priced at depth, fee, owned-material and note costs as today. It returns
+   the best k, its totals, the market cap with its limiting item, the loss point, and the reason the count
+   stops. The max-buy budget is checked again at depth (real cost is higher).
+4. **API:** each row gets an order-book block (state: not needed / applied / loading / unavailable; best
+   count; totals; cap; loss point; reason). Sorting by total profit uses the applied total.
+5. **UI:** the craft count reads "8 of 250"; total columns show the order-book totals with a small
+   marker; the detail's shopping list and steps are for the planned count; a note explains the stop
+   reason. The red warning on Crafting Profit becomes a neutral one-line note.
+
+### Decisions I propose (owner veto)
+
+- **D1 Listing modes keep the best price.** A buy order or a sell listing is your own order at one price;
+  the order book does not price it. Only instant buy and instant sell are priced at depth. The market cap
+  still applies to instant sides only.
+- **D2 While the order book loads** (first open after ten minutes, ~2-4 s), the list shows best-price
+  values marked "checking order book" and updates when it arrives (same as prices today). The marker
+  reserves its space, so nothing jumps; the sort order can change once.
+- **D3 Discovery, Forge and Ecto Salvage later.** Discovery plans one craft, where depth rarely matters;
+  Forge is a non-goal; Ecto Salvage buys Ectos in quantity and is a good second step. They keep the red
+  warning until then.
+- **D4 Performance:** the second simulation runs only for profitable rows (205-363 in the measured
+  settings). If the check shows more than +1 s, the accepted crafts are captured in the first run instead.
+
+### Stories (draft, in order)
+
+1. Backend: `tp_order_book` table, listings transport, shared ten-minute refresh and coverage in the
+   calculation identity.
+2. Domain: depth pricing and best-count function with unit tests (examples from the measurement).
+3. Backend: Crafting Profit rows and detail carry the order-book block; sort uses it.
+4. Frontend: list and detail display, loading marker, note instead of the red warning on Crafting Profit;
+   How-to text; UI spec.
+5. Performance check against the baseline (4.0 / 1.9 / 2.6 s) and the affected-recipe report.
 
 ## Non-goals
 
