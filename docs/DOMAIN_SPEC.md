@@ -1029,7 +1029,7 @@ Theme [Order Book](ideas/ORDER_BOOK.md), REQ-OB-1 to REQ-OB-9. The order book of
   would leave the real total unchanged.
 - **AC-OB-9 Result values.** For a depth-priced row the reported craft count is the planned count (for a
   loss row the count of AC-OB-5), and n is reported as the possible count. Total buy cost, total sell value and total profit are the depth
-  values for the planned count; the shopping list and the resolution explain the planned count. Unit
+  values for the reported count; the shopping list and the resolution explain the reported count. Unit
   quotes, per-craft revenue and per-craft profit stay at the unit quotes (REQ-OB-5).
 - **AC-OB-10 Freshness.** Order books are shared by all accounts and reused for ten minutes per item;
   missing or older ones are refreshed in the background like quotes (section 40) and never delay a
