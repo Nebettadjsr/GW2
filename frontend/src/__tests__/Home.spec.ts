@@ -64,7 +64,7 @@ describe('public Home landing', () => {
 
     expect(window.location.pathname + window.location.hash).toBe('/home')
 
-    for (const tab of ['features', 'tips', 'welcome']) {
+    for (const tab of ['howto', 'tips', 'welcome']) {
       await app.get(`#home-tab-${tab}`).trigger('click')
       expect(app.get(`#home-tab-${tab}`).attributes('aria-selected')).toBe('true')
       expect(app.get(`#home-panel-${tab}`).isVisible()).toBe(true)
