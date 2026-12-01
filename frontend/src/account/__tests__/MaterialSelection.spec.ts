@@ -38,7 +38,7 @@ describe('InventoryTile selection control', () => {
     expect(plain.find('input').exists()).toBe(false)
     const w = mount(InventoryTile, { props: { itemId: 5, count: 1, iconUrl: null, title: 'Item #5', selected: false } })
     const cb = w.find('input[type="checkbox"]')
-    expect(cb.attributes('aria-label')).toBe('Protect Item #5')
+    expect(cb.attributes('aria-label')).toBe('Keep Item #5 for later')
     await cb.setValue(true)
     expect(w.emitted('toggle')).toEqual([[5]])
   })
@@ -153,7 +153,7 @@ describe('Bank and Materials selection', () => {
       expect.arrayContaining([expect.stringContaining('40')]))
     expect(boxes(w).map((c) => (c.element as HTMLInputElement).checked)).toEqual([false, true, true, true, true, true])
     expect(boxes(w).map((c) => c.attributes('aria-label'))).toEqual(
-      ['Protect Item #555', 'Protect Item #19698', 'Protect Item #12134', 'Protect Item #12134', 'Protect Item #12134', 'Protect Item #19697'])
+      ['Keep Item #555 for later', 'Keep Item #19698 for later', 'Keep Item #12134 for later', 'Keep Item #12134 for later', 'Keep Item #12134 for later', 'Keep Item #19697 for later'])
     expect(state.committed).toEqual([12134, 19697, 19698])
     expect(w.find('[data-test="selection-state"]').exists()).toBe(false)
     expect(JSON.parse(localStorage.getItem(PREFERENCE_KEY_PREFIX + A)!).selections.materials)
@@ -189,7 +189,7 @@ describe('Bank and Materials selection', () => {
   it('showsSavedSelectionWording_andConcisePurposeHint', async () => {
     const w = await open(MaterialsScreen, new FakeAccountApi())
     const text = w.find('[data-test="selection-bar"]').text()
-    expect(text).toContain('Protected: 0 items.')
+    expect(text).toContain('Kept: 0 items.')
     expect(text).toContain('saved automatically')
     expect(text).not.toContain('Committed')
     expect(w.find('[data-test="selection-activation-note"]').text())
@@ -270,7 +270,7 @@ describe('Selection presets', () => {
     const w = await open(MaterialsScreen, api)
     const state = useMaterialProtection().state
     const fetches = vi.spyOn(globalThis, 'fetch')
-    const manual = boxes(w).findIndex((c) => c.attributes('aria-label') === 'Protect Item #19697')
+    const manual = boxes(w).findIndex((c) => c.attributes('aria-label') === 'Keep Item #19697 for later')
     await box(w, manual).setValue(true)
     await w.find('[data-test="preset-extra"]').trigger('click')
     expect(state.committed).toEqual([19675, 19697, 19721, 19925, 19976])

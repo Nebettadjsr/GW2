@@ -24,12 +24,12 @@ function items(n: number): string { return `${n} ${n === 1 ? 'item' : 'items'}` 
 </script>
 
 <template>
-  <section v-if="ready" class="selection-bar" aria-label="Material protection selection" data-test="selection-bar">
+  <section v-if="ready" class="selection-bar" aria-label="Kept items selection" data-test="selection-bar">
     <p class="selection-bar__committed" data-test="selection-committed">
-      Protected: {{ items(committedCount) }}. Changes are saved automatically.
+      Kept: {{ items(committedCount) }}. Changes are saved automatically.
     </p>
     <p class="selection-bar__note meta" data-test="selection-activation-note">
-      Click an item to protect it from Crafting Profit calculations; right-click to keep a quantity or open Crafting Profit.
+      Click an item to keep it for later and out of Crafting Profit calculations; right-click to keep a quantity or open Crafting Profit.
     </p>
     <p v-if="storageNotice" class="notice notice--warning" role="status" data-test="selection-storage-notice">{{ storageNotice }}</p>
     <span class="selection-bar__actions">

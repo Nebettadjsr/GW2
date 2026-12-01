@@ -66,7 +66,7 @@ function onToggle(event: Event): void {
     <div class="protection__row">
       <label class="protection__toggle">
         <input type="checkbox" data-test="protection-toggle" :checked="enabled" @change="onToggle" />
-        <span>Respect excluded items/ mats</span>
+        <span>Leave kept items alone</span>
       </label>
       <span
         class="protection__info"
@@ -80,7 +80,7 @@ function onToggle(event: Event): void {
           type="button"
           class="protection__info-button"
           data-test="protection-info-button"
-          aria-label="About excluded items/ mats"
+          aria-label="About kept items"
           :aria-expanded="infoOpen"
           aria-controls="protection-info-panel"
         >
@@ -91,14 +91,14 @@ function onToggle(event: Event): void {
           id="protection-info-panel"
           class="protection__panel"
           role="group"
-          aria-label="Saved excluded items"
+          aria-label="Saved kept items"
           data-test="protection-panel"
         >
           <span data-test="protection-count">
-            {{ count }} {{ count === 1 ? 'item' : 'items' }} in the saved selection
+            {{ count }} {{ count === 1 ? 'item' : 'items' }} in the saved kept items
           </span>
           <span v-if="count > 0" data-test="protection-links">
-            Change selection in
+            Change kept items in
             <a v-if="showBank" href="#/bank" data-test="protection-bank-link">Bank</a>
             <template v-if="showBank && showMaterials"> or </template>
             <a v-if="showMaterials" href="#/materials" data-test="protection-materials-link">Materials</a>
@@ -114,7 +114,7 @@ function onToggle(event: Event): void {
       role="alert"
       data-test="protection-empty-warning"
     >
-      Select at least one item in Bank or Materials before turning protection on.
+      Select at least one item in Bank or Materials before turning on “Leave kept items alone”.
       <a href="#/bank">Bank</a> · <a href="#/materials">Materials</a>
       <button type="button" data-test="protection-warning-dismiss" @click="dismiss">Dismiss</button>
     </div>
