@@ -495,7 +495,7 @@ async function run() {
     //    border in place of that one's red outline — measured from what the browser rendered.
     const chipStyle = await page.evaluate(() => {
       const chipElement = document.querySelector('[data-test="stale-data-chip"]')
-      const warning = document.querySelector('[data-test="tp-price-disclaimer-trigger"]')
+      const warning = document.querySelector('[data-test="tp-about-trigger"]')
       if (chipElement === null || warning === null) return null
       const chipComputed = getComputedStyle(chipElement)
       const warningComputed = getComputedStyle(warning)

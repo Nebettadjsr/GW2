@@ -9,7 +9,7 @@ import {
 import PageHeader from '@/shell/PageHeader.vue'
 import { pendingProfitSearch, takeProfitSearch } from '@/materials/profitSearchIntent'
 import { useMaterialProtection } from '@/materials/materialProtectionState'
-import { ORDER_BOOK_LIST_NOTE } from './orderBookPresentation'
+import AboutTradingPostPrices from '@/items/AboutTradingPostPrices.vue'
 import CraftingProfitTable from './CraftingProfitTable.vue'
 import MaterialProtectionControl from './MaterialProtectionControl.vue'
 import ProfitRefreshStatus from './ProfitRefreshStatus.vue'
@@ -199,7 +199,7 @@ const activeRestrictions = computed<string[]>(() => {
   if (needle !== '') active.push(`search “${needle}”`)
   if (table.hideZeroCraftable.value) active.push('hiding a craftable count of 0')
   if (table.hideNotAllowed.value) active.push('hiding recipes reported as not allowed')
-  if (table.hideNonPositiveProfit.value) active.push('hiding a profit per craft of 0 or less')
+  if (table.hideNonPositiveProfit.value) active.push('hiding a profit of 0 or less')
 
   return active
 })
@@ -416,7 +416,7 @@ function onMaximumDisplayedChange(event: Event): void {
           </div>
 
           <div class="opportunities-toolbar__warning">
-            <p v-if="profit.hasResult.value" class="meta" data-test="order-book-note">{{ ORDER_BOOK_LIST_NOTE }}</p>
+            <AboutTradingPostPrices v-if="profit.hasResult.value" />
           </div>
         </div>
 

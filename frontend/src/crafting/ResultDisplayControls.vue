@@ -67,7 +67,7 @@ function onNonPositiveProfitChange(event: Event): void {
           :checked="hideNonPositiveProfit"
           @change="onNonPositiveProfitChange"
         />
-        Hide profit per craft ≤ 0
+        Hide profit ≤ 0
       </label>
     </div>
   </fieldset>

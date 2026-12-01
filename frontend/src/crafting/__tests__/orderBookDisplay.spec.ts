@@ -45,35 +45,49 @@ describe('order-book craft count (AC-OB-UI-1)', () => {
     expect(cells).toEqual(['250', '12', '0'])
   })
 
-  it('shows the loss row\'s count and its stop reason', () => {
-    const row = withBook(applied({ plannedCount: 40, possibleCount: 40, totalProfitCopper: -300, lossPoint: 1 }),
+  it('shows the loss row\'s count in the list and in the detail, never "0 of"', () => {
+    const row = withBook(applied({ plannedCount: 40, possibleCount: 100, totalProfitCopper: -300, lossPoint: 1 }),
       { craftableCount: 40 })
-    expect(table([row]).find('[data-test="craftable-count"] .craft-count').text()).toBe('40')
-    expect(detail(row).find('[data-test="order-book-stop-reason"]').text())
-      .toBe('Craft 1 already loses money at order-book prices.')
+    expect(table([row]).find('[data-test="craftable-count"] .craft-count').text()).toBe('40 of 100')
+    const loss = withBook(applied({ plannedCount: 0, possibleCount: 100, totalProfitCopper: -300 }), { craftableCount: 0 })
+    expect(detail(loss).find('[data-test="detail-calculation"]').text()).not.toContain('0 of')
   })
 })
 
-describe('order-book labels (AC-OB-UI-2)', () => {
-  it('labels the three totals "order book" for an APPLIED row only', () => {
-    const labels = detail(withBook(applied({}))).findAll('[data-test="detail-order-book-label"]')
-    expect(labels).toHaveLength(3)
-    expect(labels.every((l) => l.text() === 'order book')).toBe(true)
-    expect(detail(withBook({ state: 'NOT_NEEDED' })).find('[data-test="detail-order-book-label"]').exists()).toBe(false)
+describe('count and reason in the selected result (AC-OB-UI-3)', () => {
+  it('reads "70 of 250" in items with an output count above 1 and puts the reason directly below', () => {
+    const row = withBook(applied({ plannedCount: 14, possibleCount: 50 }), { craftableCount: 14, outputCount: 5 })
+    const w = detail(row)
+    const calc = w.find('[data-test="detail-calculation"]')
+    expect(calc.text()).toContain('No. craftable Items 70 of 250')
+    const reason = w.find('[data-test="order-book-stop-reason"]')
+    expect(reason.element.previousElementSibling?.tagName).toBe('DD')
+    expect(reason.element.previousElementSibling?.textContent).toContain('70 of 250')
+    expect(reason.element.parentElement).toBe(calc.element)
+    expect(reason.element.closest('a,button')).toBeNull()
+    expect(reason.text()).toBe('Craft 9 would lower the total profit')
   })
-})
 
-describe('stop reason (AC-OB-UI-3)', () => {
-  it('words LOSS, NO_GAIN, MARKET with item and quantity, and BUDGET', () => {
+  it('shows no order-book label on the three totals', () => {
+    const w = detail(withBook(applied({})))
+    expect(w.find('[data-test="detail-order-book-label"]').exists()).toBe(false)
+    expect(w.text().toLowerCase()).not.toContain('order book')
+  })
+
+  it('words each stop reason, with the item for MARKET, and nothing for a loss row', () => {
     const market = withBook(applied({ plannedCount: 85, stopReason: 'MARKET', limitingItemId: 19700 }), {
       missingToBuy: [{ itemId: 19700, itemName: 'Mithril Ore', quantity: 1, price: null, iconUrl: null,
         purchaseUnitPriceCopper: null, totalPurchaseCostCopper: null }]
     })
-    expect(stopReasonText(withBook(applied({})))).toBe('Craft 9 would lower the total profit.')
-    expect(stopReasonText(withBook(applied({ stopReason: 'NO_GAIN' })))).toBe('More crafts add no profit.')
-    expect(stopReasonText(market)).toBe('The market covers only 85: Mithril Ore.')
-    expect(stopReasonText(withBook(applied({ stopReason: 'BUDGET' })))).toBe('Max buy reached at order-book prices.')
+    expect(stopReasonText(withBook(applied({})))).toBe('Craft 9 would lower the total profit')
+    expect(stopReasonText(withBook(applied({ stopReason: 'NO_GAIN' })))).toBe('More crafts add no profit')
+    expect(stopReasonText(market)).toBe('Trading Post runs out of Mithril Ore')
+    expect(stopReasonText(withBook(applied({ stopReason: 'BUDGET' })))).toBe('Max buy reached')
     expect(stopReasonText(withBook(applied({ plannedCount: 250, stopReason: 'PLAN' })))).toBeNull()
+    expect(stopReasonText(withBook(applied({ totalProfitCopper: -300 })))).toBeNull()
+    expect(stopReasonText(withBook(applied({ totalProfitCopper: 0 })))).toBeNull()
+    expect(detail(withBook(applied({ totalProfitCopper: -300 }))).find('[data-test="order-book-stop-reason"]').exists())
+      .toBe(false)
   })
 })
 
@@ -82,12 +96,12 @@ describe('loading and unavailable (AC-OB-UI-4)', () => {
     const w = table([withBook({ state: 'LOADING' }), withBook({ state: 'NOT_NEEDED' }, { recipeId: 2 })])
     const markers = w.findAll('[data-test="order-book-loading"]')
     expect(markers).toHaveLength(2)
-    expect(markers[0]?.text()).toBe('checking order book')
+    expect(markers[0]?.text()).toBe('checking prices')
     expect(markers[1]?.text()).toBe('')
   })
 
-  it('says the order book is unavailable in the selected result', () => {
+  it('says only the best offer is used in the selected result', () => {
     expect(detail(withBook({ state: 'UNAVAILABLE' })).find('[data-test="order-book-unavailable"]').text())
-      .toBe('order book unavailable, best price only')
+      .toBe('best offer only')
   })
 })
