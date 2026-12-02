@@ -62,6 +62,9 @@ class AccountAccessContractTest {
         String guidB = com.jayway.jsonpath.JsonPath.read(b.getContentAsString(), "$.accountId");
         org.junit.jupiter.api.Assertions.assertTrue(ACCOUNT_A.equalsIgnoreCase(guidA));
         org.junit.jupiter.api.Assertions.assertTrue(ACCOUNT_B.equalsIgnoreCase(guidB));
+        // The name is the one the proving key's own /v2/account answer carries.
+        org.junit.jupiter.api.Assertions.assertEquals("FixtureAccount.1234",
+                com.jayway.jsonpath.JsonPath.read(a.getContentAsString(), "$.accountName"));
         org.junit.jupiter.api.Assertions.assertFalse(a.getContentAsString().contains("fixture-key-a"));
         org.junit.jupiter.api.Assertions.assertNotEquals(guidA,
                 com.jayway.jsonpath.JsonPath.read(a.getContentAsString(), "$.accessContext"));

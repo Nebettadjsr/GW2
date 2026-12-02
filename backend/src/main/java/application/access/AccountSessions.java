@@ -94,7 +94,7 @@ public final class AccountSessions {
         String sessionId = randomToken(SESSION_ID_BYTES);
         String accessContext = randomToken(ACCESS_CONTEXT_BYTES);
         AccountContext context = new AccountContext(proof.accountId(), proof.grants(),
-                proof.endpointRestrictions(), accessContext, expiresAt);
+                proof.endpointRestrictions(), accessContext, expiresAt, proof.accountName());
         purgeExpired(now);
         byVerifier.put(verifierOf(sessionId), new SessionEntry(context, false));
         return new Issued(sessionId, context);

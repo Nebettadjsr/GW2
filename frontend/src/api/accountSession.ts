@@ -25,6 +25,8 @@ import { onDeletionSignal, publishDeletionSignal } from './accountDeletionSignal
  * starts, and an answer that arrives under a different one is discarded by the transport.
  */
 export const STORAGE_KEY = 'gw2.apiKey'
+/** The account name shown by the account icon; same session-storage lifetime as the key. */
+export const NAME_STORAGE_KEY = 'gw2.accountName'
 
 export type ConnectionPhase = 'disconnected' | 'restoring' | 'connecting' | 'connected' | 'unavailable'
 
@@ -102,8 +104,27 @@ function writeKey(key: string): void {
   }
 }
 
+function readStoredName(): string | null {
+  try {
+    const name = window.sessionStorage.getItem(NAME_STORAGE_KEY)
+    return name !== null && name.trim() !== '' ? name : null
+  } catch {
+    return null
+  }
+}
+
+function writeName(name: string | null): void {
+  try {
+    if (name === null) window.sessionStorage.removeItem(NAME_STORAGE_KEY)
+    else window.sessionStorage.setItem(NAME_STORAGE_KEY, name)
+  } catch {
+    /* storage unavailable: the name lives for this page only */
+  }
+}
+
 function removeKey(): void {
   memoryKey = null
+  writeName(null)
   try {
     window.sessionStorage.removeItem(STORAGE_KEY)
   } catch {
@@ -175,6 +196,7 @@ function adopt(proven: Proven): void {
   }
   connection.accountId = proven.accountId
   connection.accountName = proven.accountName
+  writeName(proven.accountName)
 }
 
 /** The key was refused for good: forget it and ask for a new one. */
@@ -246,6 +268,7 @@ function keyRequired(): ApiRequestError {
 /** Proves a key retained from earlier in this browser session, if there is one. */
 export async function restoreConnection(): Promise<void> {
   if (connection.phase !== 'disconnected' || readKey() === null) return
+  connection.accountName = readStoredName()
   try {
     await establish(true)
   } catch {

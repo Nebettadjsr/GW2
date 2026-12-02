@@ -34,7 +34,15 @@ public final class Gw2ProofResponses {
     public static AccountProof parse(JsonNode account, JsonNode tokenInfo, Clock clock)
             throws MalformedProofException, InvalidCredentialException {
         return new AccountProof(accountId(account), grants(tokenInfo), endpointRestrictions(tokenInfo),
-                expiry(tokenInfo, clock));
+                expiry(tokenInfo, clock), accountName(account));
+    }
+
+    /** The display name is optional and only echoed to the proving browser; absent or blank is null. */
+    private static String accountName(JsonNode account) {
+        JsonNode name = account.path("name");
+        if (!name.isTextual() || name.asText().isBlank()) return null;
+        String trimmed = name.asText().trim();
+        return trimmed.length() > 100 ? null : trimmed;
     }
 
     /** Only the persistent account GUID is identity; a display name or the key's own id never is. */

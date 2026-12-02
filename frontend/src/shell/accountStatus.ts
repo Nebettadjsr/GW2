@@ -33,11 +33,11 @@ export function useAccountStatus(sync: SharedSyncOperations) {
     if (connection.phase === 'unavailable') return 'problem'
     if (connection.phase === 'disconnected') return connection.error !== null && connection.errorIsDefinitive ? 'problem' : 'none'
     if (connection.phase !== 'connected') return 'running'
-    const account = sync.operations.find((operation) => operation.key === 'ACCOUNT_SYNC')
     const refreshes = [...activity.values()]
-    if (account?.isBusy || refreshes.some((refresh) => refresh.updating)) return 'running'
+    // Every task the shell tracks counts, so leaving a page cannot hide its running or failed refresh.
+    if (sync.operations.some((operation) => operation.isBusy) || refreshes.some((refresh) => refresh.updating)) return 'running'
     if (refreshes.some((refresh) => refresh.failed)) return 'problem'
-    if (account && (account.submissionError !== null || account.lookupError !== null || account.status?.state === 'FAILED')) return 'problem'
+    if (sync.operations.some((operation) => operation.submissionError !== null || operation.lookupError !== null || operation.status?.state === 'FAILED')) return 'problem'
     return 'current'
   })
   const name = computed(() => connection.accountName)

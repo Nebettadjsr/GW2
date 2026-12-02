@@ -45,6 +45,13 @@ class Gw2ProofResponsesTest {
     }
 
     @Test
+    void carriesTheAccountNameOnlyWhenTheAccountAnswerHasOne() throws Exception {
+        assertEquals("Someone.1234", parse(ACCOUNT, WIDE_TOKEN).accountName());
+        assertNull(parse("{\"id\":\"" + GUID + "\"}", WIDE_TOKEN).accountName());
+        assertNull(parse("{\"id\":\"" + GUID + "\",\"name\":\"  \"}", WIDE_TOKEN).accountName());
+    }
+
+    @Test
     void replacementKeyKeepsItsOwnGrantsForTheSameAccount() throws Exception {
         AccountProof wide = parse(ACCOUNT, WIDE_TOKEN);
         AccountProof narrow = parse(ACCOUNT, "{\"id\":\"other\",\"permissions\":[\"account\"]}");
