@@ -85,7 +85,7 @@ export function useCraftingDiscovery(
   const isLoading = ref(false)
   const isRefreshing = ref(false)
   const refreshFailed = ref(false)
-  useRefreshActivity(isRefreshing, refreshFailed)
+  const reportSucceeded = useRefreshActivity(isRefreshing, refreshFailed)
   const hasResult = ref(false)
   const resultVersion = ref(0)
   const requestError = ref<string | null>(null)
@@ -241,6 +241,7 @@ export function useCraftingDiscovery(
         refreshNotice.value = notice
       }
       refreshFailed.value = refreshNotice.value !== null
+      if (!refreshFailed.value && requestError.value === null) reportSucceeded()
     } finally {
       if (requestId === newestRequestId) isRefreshing.value = false
     }

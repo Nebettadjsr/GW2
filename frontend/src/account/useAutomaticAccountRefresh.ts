@@ -23,7 +23,7 @@ export function useAutomaticAccountRefresh(options: RefreshOptions, shared?: Sha
   const updating = ref(false)
   const active = ref(true)
   const failed = ref(false)
-  const unregisterActivity = registerRefreshActivity(updating, failed)
+  const { stop: unregisterActivity, succeeded: reportSucceeded } = registerRefreshActivity(updating, failed)
   let disposed = false
   let failures = 0
   let timer: ReturnType<typeof setTimeout> | undefined
@@ -78,6 +78,7 @@ export function useAutomaticAccountRefresh(options: RefreshOptions, shared?: Sha
         if (options.stale() || options.readFailed?.()) throw new Error('Data is still out of date')
       }
       failures = 0; failed.value = false
+      reportSucceeded()
     } catch {
       if (current()) { failures += 1; failed.value = true }
     } finally {

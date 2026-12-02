@@ -177,7 +177,7 @@ export function useCraftingProfit(
   const isPending = ref(false)
   const isRecovering = ref(false)
   const recoveryFailure = ref<string | null>(null)
-  useRefreshActivity(isRecovering, computed(() => recoveryFailure.value !== null))
+  const reportSucceeded = useRefreshActivity(isRecovering, computed(() => recoveryFailure.value !== null))
 
   const now = refresh.now ?? (() => Date.now())
   const sleep =
@@ -487,7 +487,10 @@ export function useCraftingProfit(
     return recover(cycle, deadlineAt, resubmitFirst).finally(() => {
       settled = true
       budget.cancel()
-      if (cycle === activeCycle) isRecovering.value = false
+      if (cycle === activeCycle) {
+        isRecovering.value = false
+        if (recoveryFailure.value === null) reportSucceeded()
+      }
     })
   }
 
