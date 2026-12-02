@@ -1,6 +1,5 @@
 <script setup lang="ts">
 import { ref, useId } from 'vue'
-import { formatCopper } from '@/crafting/formatCopper'
 
 /** Crafting Profit's "About TP prices" button and dialog (UI_SPEC section 9, AC-OB-UI-2). */
 const dialogId = useId()
@@ -9,11 +8,16 @@ const messageId = `${dialogId}-message`
 const trigger = ref<HTMLButtonElement | null>(null)
 const dialog = ref<HTMLDialogElement | null>(null)
 
-const SILVER = 100
-const bestPrice = formatCopper(10 * SILVER)
-const realCost = formatCopper(17 * SILVER)
-const unit1 = formatCopper(SILVER)
-const unit2 = formatCopper(2 * SILVER)
+
+/** Whole-silver amounts for this example only, without a zero copper part ("1s", not "1s 0c"). */
+function silver(amount: number): string {
+  return `${amount}s`
+}
+
+const bestPrice = silver(10)
+const realCost = silver(17)
+const unit1 = silver(1)
+const unit2 = silver(2)
 
 function open(): void {
   dialog.value?.showModal()

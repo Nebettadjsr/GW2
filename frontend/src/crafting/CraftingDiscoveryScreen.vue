@@ -297,9 +297,7 @@ const refreshState = computed<'idle' | 'refreshing' | 'loading' | 'failed'>(() =
           class="notice notice--warning"
           data-test="discovery-no-character"
         >
-          No character with a crafting discipline is available, so there is nothing to calculate.
-          Discovery always applies to one character and one discipline, and this page will not guess
-          either. Refresh account data, then try again.
+          No character has a crafting discipline yet.
         </p>
 
         <p

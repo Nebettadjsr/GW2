@@ -3,6 +3,7 @@ import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { ApiRequestError, getJson } from '@/api/http'
 import { startLuckRefresh, syncApi } from '@/api/syncApi'
 import { formatCopper } from '@/crafting/formatCopper'
+import InfoHint from '@/shell/InfoHint.vue'
 import ItemIcon from '@/items/ItemIcon.vue'
 import TradingPostPriceDisclaimer from '@/items/TradingPostPriceDisclaimer.vue'
 import PageHeader from '@/shell/PageHeader.vue'
@@ -675,10 +676,11 @@ onBeforeUnmount(() => {
 
               </div>
 
-              <p class="meta ecto-value-note">
-                <strong>Already own the Ectos?</strong> They aren't free to salvage—the Ectos themselves have market value.
-                Choose Instant Buy or Buy Order above to decide how that consumed value should be calculated.
-              </p>
+              <InfoHint
+                label="Already own the Ectos?"
+                text="Already own the Ectos? They aren't free to salvage—the Ectos themselves have market value. Choose Instant Buy or Buy Order above to decide how that consumed value should be calculated."
+                data-test="ecto-value-info"
+              />
             </div>
 
             <div class="tp-block">
@@ -961,6 +963,15 @@ onBeforeUnmount(() => {
             </div>
           </div>
 
+          <div class="luck-table-hint">
+            <span class="meta">Target costs</span>
+            <InfoHint
+              label="About target costs"
+              text="Ectos are rounded up. Effective cost includes the selected Ecto market value, salvage-tool cost, recovered Dust value and TP fees. Gem costs are shown separately."
+              data-test="luck-table-info"
+            />
+          </div>
+
           <div class="table-region" tabindex="0" aria-label="Magic Find target costs">
             <div class="target-table">
               <div class="target-header">
@@ -1022,10 +1033,7 @@ onBeforeUnmount(() => {
             </div>
           </div>
 
-          <p class="meta">
-            Ectos are rounded up. Effective cost includes the selected Ecto market value, salvage-tool cost,
-            recovered Dust value and TP fees. Gem costs are shown separately.
-          </p>
+
         </div>
 
         <p v-else-if="loading" class="meta">Loading account Luck…</p>
@@ -1064,6 +1072,12 @@ onBeforeUnmount(() => {
 </template>
 
 <style scoped>
+.luck-table-hint {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
 /* Only page-specific layout lives here. Shared controls, panels, fieldsets,
    typography, colors, spacing and table-region styling come from styles.css. */
 

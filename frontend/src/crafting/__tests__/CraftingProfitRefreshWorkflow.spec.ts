@@ -292,11 +292,12 @@ function expectQuietActiveRefresh(wrapper: VueWrapper): void {
     'stale-data-explanation',
     'stale-data-outstanding',
     'stale-data-account',
-    'stale-data-trading-post',
-    'summary'
+    'stale-data-trading-post'
   ]) {
     expect(exists(wrapper, id)).toBe(false)
   }
+  // The summary keeps its reserved space during a refresh (so the table never moves) but shows no text.
+  expect(text(wrapper, 'summary')).toBe('')
   expect(wrapper.find('[data-test="stale-data-indicator"]').text()).toBe('↻ Stale data – refreshing…')
 }
 
@@ -1138,7 +1139,8 @@ describe('Crafting Profit provisional refresh workflow', () => {
       // A provisional result is still the ordinary authoritative one: the row carries no warning of
       // its own and the states the domain reported are unchanged.
       expect(exists(wrapper, 'row-diagnostic')).toBe(false)
-      expect(exists(wrapper, 'summary')).toBe(false)
+      // The summary's space stays reserved during a refresh, but it shows no text (it must not move the table).
+      expect(text(wrapper, 'summary')).toBe('')
     })
 
     it('needsNoSystemStatusVisitAndNeverCallsASynchronizationTrigger', async () => {

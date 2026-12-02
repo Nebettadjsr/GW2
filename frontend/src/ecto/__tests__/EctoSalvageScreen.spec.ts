@@ -165,8 +165,19 @@ describe('EctoSalvageScreen', () => {
   it('explains owned-Ecto valuation, statistical yields, and TP quantity limits', async () => {
     const open = await openScreen()
 
-    expect(open.find('.ecto-value-note').text()).toContain("They aren't free to salvage")
-    expect(open.find('.ecto-value-note').text()).toContain('Choose Instant Buy or Buy Order')
+    // The paragraph moved behind an (i) beside the price choice (same text, no longer shown on the page).
+    expect(open.find('.ecto-value-note').exists()).toBe(false)
+    expect(open.find('[data-test="ecto-value-info-panel"]').text()).toContain("They aren't free to salvage")
+    expect(open.find('[data-test="ecto-value-info-panel"]').text()).toContain('Choose Instant Buy or Buy Order')
+    expect(open.find('[data-test="ecto-value-info-panel"]').attributes('style')).toContain('display: none')
+    await open.find('[data-test="ecto-value-info"]').trigger('mouseenter')
+    expect(open.find('[data-test="ecto-value-info-panel"]').attributes('style') ?? '').not.toContain('display: none')
+    expect(open.find('[data-test="luck-table-info-panel"]').text()).toContain('Ectos are rounded up. Effective cost includes')
+    const button = open.find('[data-test="luck-table-info-button"]')
+    const panelId = open.find('[data-test="luck-table-info-panel"]').attributes('id')
+    expect(panelId).toBeTruthy()
+    expect(button.attributes('aria-describedby')).toBe(panelId)
+    expect(button.attributes('aria-controls')).toBe(panelId)
     expect(open.find('.source-line').text()).toContain('statistical averages')
     expect(open.find('[data-test="tp-price-disclaimer-trigger"]').attributes('aria-label'))
       .toBe('Trading Post price warning')
