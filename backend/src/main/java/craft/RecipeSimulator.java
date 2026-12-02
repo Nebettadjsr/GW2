@@ -106,6 +106,12 @@ public class RecipeSimulator {
         RecipeSimulationResult result = timedRoute(recipe, ctx, state, SimulationRoute.PER_CRAFT);
         // Plan (b): owned materials first (a no-buy pass, then the requested policy). The plan with the higher
         // total profit for its reported count wins; a tie keeps (a).
+        CandidateBSkip skipMode = candidateCounts == null ? CandidateBSkip.OFF : candidateCounts.skipMode();
+        boolean skippable = skipMode != CandidateBSkip.OFF && ownedFirstCannotWin(recipe, ctx, ownedFirstStart);
+        if (skippable && skipMode == CandidateBSkip.ON) {
+            candidateCounts.skipDecided(false);
+            return result;
+        }
         RecipeSimulationResult ownedFirst = timedRoute(recipe, ctx, ownedFirstStart, SimulationRoute.OWNED_FIRST);
         RecipeSimulationResult selected = result;
         try {
@@ -113,6 +119,7 @@ public class RecipeSimulator {
         } catch (ArithmeticException outOfRange) {
             // an unrepresentable candidate never displaces the per-craft plan
         }
+        if (skippable) candidateCounts.skipDecided(selected == ownedFirst);
         if (candidateCounts != null) candidateCounts.candidatesCompared(selected == ownedFirst);
         // The work counter is shared by both candidates: a refusal in either leaves the root's exploration
         // incomplete (DOMAIN_SPEC.md section 30), whichever candidate won. The accepted prefix is kept.
@@ -120,6 +127,52 @@ public class RecipeSimulator {
             selected.setBlockedReason(BlockedReason.WORK_LIMIT);
         }
         return selected;
+    }
+
+    /**
+     * True when candidate (b) provably cannot beat (a) for {@code recipe} (DOMAIN_SPEC.md section 22), judged on the
+     * state both candidates start from and conservative: any doubt returns false.
+     *
+     * <p>(b) first runs a no-buy pass, then the requested policy. If nothing the tree can touch is owned, that first
+     * pass finds no ingredient to use, accepts no craft and (rolled back) leaves the state unchanged, so the second
+     * pass is exactly plan (a); a tie keeps (a). "Nothing" means: no item of the recipe's whole tree (every recipe
+     * that can produce an ingredient, transitively, and the output itself) has stock in any pool or surplus, no
+     * recipe in it needs a currency, is a vendor acquisition or has no ingredient (those can craft without stock).
+     * The planning work budget is shared by both candidates, so a skip is also refused once more than an eighth of
+     * it is spent: (b)'s extra work could otherwise change a work-limited outcome.
+     */
+    private static boolean ownedFirstCannotWin(Recipe recipe, PlannerContext ctx, PlanState start) {
+        if (start.isWorkExhausted() || (long) start.workUsed() * 8 > start.workLimit()) return false;
+        java.util.Set<Integer> seen = new java.util.HashSet<>();
+        java.util.ArrayDeque<Recipe> todo = new java.util.ArrayDeque<>();
+        if (hasOwned(recipe.outputItemId, start)) return false;
+        todo.push(recipe);
+        seen.add(recipe.outputItemId);
+        while (!todo.isEmpty()) {
+            Recipe r = todo.pop();
+            if (r.isVendor() || r.ingredients.isEmpty() || (r.currencies != null && !r.currencies.isEmpty())) {
+                return false;
+            }
+            for (Ingredient ing : r.ingredients) {
+                if (hasOwned(ing.itemId, start)) return false;
+                if (!seen.add(ing.itemId)) continue;
+                for (Recipe producer : ctx.recipesByOutput.getOrDefault(ing.itemId, java.util.List.of())) {
+                    todo.push(producer);
+                }
+            }
+        }
+        return true;
+    }
+
+    private static boolean hasOwned(int itemId, PlanState s) {
+        if (s.inventory.getOrDefault(itemId, 0) > 0 || s.boundInventory.getOrDefault(itemId, 0) > 0
+                || s.surplusOf(itemId) > 0) {
+            return true;
+        }
+        for (Map<Integer, Integer> perCharacter : s.characterBoundInventory.values()) {
+            if (perCharacter.getOrDefault(itemId, 0) > 0) return true;
+        }
+        return false;
     }
 
     /**

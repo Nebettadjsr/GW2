@@ -27,11 +27,40 @@ public final class PlanCapture {
     private final LongAdder retries = new LongAdder();
     private final LongAdder nanosA = new LongAdder();
     private final LongAdder nanosB = new LongAdder();
+    private final LongAdder skippable = new LongAdder();
+    private final LongAdder violations = new LongAdder();
+    private final CandidateBSkip skipMode;
 
     /** @param rowIds rows whose crafts may be captured; @param eligible decides on the finished row result */
     public PlanCapture(Set<Integer> rowIds, Predicate<CraftResult> eligible) {
+        this(rowIds, eligible, CandidateBSkip.OFF);
+    }
+
+    /** As above, with the candidate (b) skip rule in {@code skipMode} (DOMAIN_SPEC.md section 22). */
+    public PlanCapture(Set<Integer> rowIds, Predicate<CraftResult> eligible, CandidateBSkip skipMode) {
         this.rowIds = rowIds;
         this.eligible = eligible;
+        this.skipMode = skipMode;
+    }
+
+    CandidateBSkip skipMode() {
+        return skipMode;
+    }
+
+    /** The rule would skip (b) for this recipe; {@code ownedFirstChosen} is only known in shadow mode. */
+    void skipDecided(boolean ownedFirstChosen) {
+        skippable.increment();
+        if (ownedFirstChosen) violations.increment();
+    }
+
+    /** Recipes where the skip rule held (shadow: would have skipped; on: skipped). */
+    public long skippable() {
+        return skippable.sum();
+    }
+
+    /** Shadow recipes where the rule would have skipped (b) but (b) was chosen: must stay 0. */
+    public long skipViolations() {
+        return violations.sum();
     }
 
     /** The simulator for one recipe: capturing only when this row may be wanted. */
@@ -85,15 +114,17 @@ public final class PlanCapture {
 
     /** Simulation counts and summed candidate wall times of this pass (per-thread sums add up across threads). */
     public SimCounts simCounts() {
-        return new SimCounts(simsA.sum(), simsB.sum(), retries.sum(), nanosA.sum(), nanosB.sum());
+        return new SimCounts(simsA.sum(), simsB.sum(), retries.sum(), nanosA.sum(), nanosB.sum(),
+                skippable.sum(), violations.sum());
     }
 
     /**
      * Candidate (a)/(b) simulations, Max buy retry resolutions and the summed wall time (ns) of (a) and (b)
      * across recipes. Counts and durations only.
      */
-    public record SimCounts(long simsA, long simsB, long retries, long nanosA, long nanosB) {
-        public static final SimCounts NONE = new SimCounts(0, 0, 0, 0, 0);
+    public record SimCounts(long simsA, long simsB, long retries, long nanosA, long nanosB,
+                           long skippable, long violations) {
+        public static final SimCounts NONE = new SimCounts(0, 0, 0, 0, 0, 0, 0);
 
         public long total() {
             return simsA + simsB + retries;

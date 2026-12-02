@@ -111,6 +111,14 @@ public class CraftingProfitService {
         return this;
     }
 
+    /** Candidate (b) skip mode for the planning pass (DOMAIN_SPEC.md section 22); shadow unless configured. */
+    public CraftingProfitService withCandidateBSkip(craft.CandidateBSkip mode) {
+        this.candidateBSkip = mode;
+        return this;
+    }
+
+    private craft.CandidateBSkip candidateBSkip = craft.CandidateBSkip.SHADOW;
+
     // Scoped to the most recent reload(); backs the lazy per-recipe tree lookup below so a stale
     // cache from an earlier reload() is never consulted (STORY-APP-001 acceptance criterion 3).
     private List<Recipe> lastAllRecipes = List.of();
@@ -197,7 +205,8 @@ public class CraftingProfitService {
         // accepted crafts and selected plan of the eligible visible rows so depth does not simulate them again.
         boolean depthPossible = orderBooks != null && session.connection() != null
                 && !(settings.listingBuy && settings.listingSell);
-        PlanCapture capture = new PlanCapture(depthPossible ? visibleIds : Set.of(), CraftingProfitService::depthEligible);
+        PlanCapture capture = new PlanCapture(depthPossible ? visibleIds : Set.of(), CraftingProfitService::depthEligible,
+                candidateBSkip);
         Map<Integer, CraftResult> resultsByRecipeId = planner.withVendorValues(ItemRepository.vendorValues(inputs.items())).withWallet(inputs.wallet()).evaluateAllCoordinated(
                 candidates.allRecipes(), inputs.sellableInventory(), inputs.accountBoundInventory(),
                 inputs.characterBoundInventory(), inputs.roster(), inputs.tp(), settings,

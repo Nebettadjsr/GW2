@@ -143,10 +143,13 @@ public class Gw2ApiApplication {
             TradingPostRefreshCoordinator tradingPostRefreshCoordinator,
             ScopedAccountRefreshCoordinator scopedAccountRefreshCoordinator,
             BackgroundTasks tasks,
-            @Value("${gw2.account-data.max-age-ms:900000}") long accountMaxAgeMs) {
+            @Value("${gw2.account-data.max-age-ms:900000}") long accountMaxAgeMs,
+            @Value("${crafting.planner.candidate-b-skip:shadow}") String candidateBSkip) {
+        craft.CandidateBSkip skipMode = craft.CandidateBSkip.parse(candidateBSkip);
         return new CachedCraftingProfitService(
                 ProfitInputSession::open,
-                session -> new CraftingProfitService(graphCache, session).withOrderBooks(repo.tp.OrderBookRepository::load),
+                session -> new CraftingProfitService(graphCache, session).withOrderBooks(repo.tp.OrderBookRepository::load)
+                        .withCandidateBSkip(skipMode),
                 new CalculationInputVersions.DatabaseAccountSourceStateReader(),
                 new CalculationInputVersions.DatabasePriceCoverageReader(),
                 tradingPostRefreshCoordinator,
