@@ -65,7 +65,9 @@ def dependency_merged(dependency: str, by_id: dict[str, dict], pulls: list[dict]
     )
 
 
-def select_story(issues: list[dict], pulls: list[dict]) -> tuple[dict | None, dict | None, list[str]]:
+def select_story(
+    issues: list[dict], pulls: list[dict], requested: int | None = None
+) -> tuple[dict | None, dict | None, list[str]]:
     stories = [issue for issue in issues if "pull_request" not in issue and story_id(issue)]
     by_id = {story_id(issue): issue for issue in stories}
     reasons = []
@@ -77,9 +79,16 @@ def select_story(issues: list[dict], pulls: list[dict]) -> tuple[dict | None, di
         if issue["state"] != "open":
             continue
         labels = {label["name"] for label in issue.get("labels", [])}
-        if "auto" not in labels:
-            continue
         number = issue["number"]
+        if requested is not None and number != requested:
+            continue
+        if "auto" not in labels:
+            if requested is not None:
+                reasons.append(f"#{number}: requested story has no auto label")
+            continue
+        if "in-progress" in labels:
+            reasons.append(f"#{number}: another coder run is working on it")
+            continue
         if labels & {"pairing", "needs-decision", "blocked"}:
             reasons.append(f"#{number}: pairing, decision, or blocked label")
             continue
@@ -139,7 +148,13 @@ def github_pages(path: str) -> list[dict]:
 def main() -> None:
     issues = github_pages("issues?state=all&per_page=100")
     pulls = github_pages("pulls?state=all&per_page=100")
-    selected, linked, reasons = select_story(issues, pulls)
+    requested_text = (os.environ.get("REQUESTED_ISSUE") or "").strip().lstrip("#")
+    if requested_text and not requested_text.isdigit():
+        raise SystemExit(f"REQUESTED_ISSUE must be an issue number, got {requested_text!r}")
+    requested = int(requested_text) if requested_text else None
+    selected, linked, reasons = select_story(issues, pulls, requested)
+    if requested is not None and selected is None and not reasons:
+        reasons.append(f"#{requested}: not an open STORY issue")
     summary = Path(os.environ["GITHUB_STEP_SUMMARY"])
     output = Path(os.environ["GITHUB_OUTPUT"])
     open_stories = [

@@ -30,6 +30,23 @@ class StorySelectionTest(unittest.TestCase):
         self.assertIsNone(linked)
         self.assertIn("#2: dependency lacks merged completion", reasons[0])
 
+    def test_requested_issue_is_the_only_candidate(self):
+        stories = [issue(3, labels=["auto"]), issue(5, labels=["auto"])]
+        chosen, _, _ = select_story(stories, [], requested=5)
+        self.assertEqual(chosen["number"], 5)
+
+    def test_requested_issue_without_auto_is_refused(self):
+        stories = [issue(3, labels=["auto"]), issue(5)]
+        chosen, _, reasons = select_story(stories, [], requested=5)
+        self.assertIsNone(chosen)
+        self.assertIn("#5: requested story has no auto label", reasons)
+
+    def test_story_in_progress_is_skipped(self):
+        stories = [issue(3, labels=["auto", "in-progress"]), issue(4, labels=["auto"])]
+        chosen, _, reasons = select_story(stories, [])
+        self.assertEqual(chosen["number"], 4)
+        self.assertIn("#3: another coder run is working on it", reasons)
+
     def test_closed_dependency_needs_merged_pr(self):
         stories = [issue(1, state="closed"), issue(2, labels=["auto"], deps="STORY-WEB-001")]
         self.assertEqual(dependencies(stories[1]), {"STORY-WEB-001"})
