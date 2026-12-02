@@ -136,7 +136,8 @@ describe('SyncScreen', () => {
 
     expect(api.submissions).toEqual([])
     expect(api.statusRequests).toEqual([])
-    expect(textOf(wrapper, 'sync-state-ACCOUNT_SYNC')).toBe('Not started')
+    // The idle "Not started" pill is not shown (STORY-WEB-413): only Running, Problem and OK appear.
+    expect(wrapper.find('[data-test="sync-state-ACCOUNT_SYNC"]').exists()).toBe(false)
     expect(isDisabled(wrapper, 'sync-trigger-FULL_ITEM_CATALOG')).toBe(false)
   })
 

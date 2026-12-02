@@ -52,6 +52,8 @@ export interface ConnectionState {
    * partitioned by; never the key, the access context or the generation.
    */
   accountId: string | null
+  /** The account's display name when the backend supplies one with the proof; otherwise null. */
+  accountName: string | null
 }
 
 export const connection: ConnectionState = reactive({
@@ -63,7 +65,8 @@ export const connection: ConnectionState = reactive({
   generation: 0,
   leaseVersion: 0,
   grants: [],
-  accountId: null
+  accountId: null,
+  accountName: null
 })
 
 export const KEY_REQUIRED_CODE = 'KEY_REQUIRED'
@@ -117,6 +120,7 @@ export function hasStoredKey(): boolean {
 
 interface Proven {
   accountId: string | null
+  accountName: string | null
   accessContext: string
   expiresAt: string
   grants: string[]
@@ -138,7 +142,8 @@ async function proveKey(key: string): Promise<Proven> {
     throw new ApiRequestError('The backend answered the key check unexpectedly.', 'UNEXPECTED_STATUS', response.status)
   }
   const accountId = typeof body.accountId === 'string' && body.accountId.trim() !== '' ? body.accountId : null
-  return { accountId, accessContext: body.accessContext, expiresAt: body.expiresAt, grants: body.grants ?? [] }
+  const accountName = typeof body.accountName === 'string' && body.accountName.trim() !== '' ? body.accountName.trim() : null
+  return { accountId, accountName, accessContext: body.accessContext, expiresAt: body.expiresAt, grants: body.grants ?? [] }
 }
 
 function isDefinitiveRejection(error: unknown): boolean {
@@ -169,6 +174,7 @@ function adopt(proven: Proven): void {
     connection.generation += 1
   }
   connection.accountId = proven.accountId
+  connection.accountName = proven.accountName
 }
 
 /** The key was refused for good: forget it and ask for a new one. */
@@ -182,6 +188,7 @@ function reject(error: unknown): void {
   connection.errorIsDefinitive = true
   connection.grants = []
   connection.accountId = null
+  connection.accountName = null
 }
 
 /**
@@ -279,6 +286,7 @@ export async function connectKey(rawKey: string): Promise<boolean> {
   lease = null
   connection.grants = []
   connection.accountId = null
+  connection.accountName = null
   writeKey(key)
   connection.phase = 'connecting'
   connection.error = null
@@ -318,6 +326,7 @@ export async function disconnect(): Promise<void> {
   connection.errorIsDefinitive = false
   connection.grants = []
   connection.accountId = null
+  connection.accountName = null
   connection.logoutNotice = null
   if (context === null) return
   try {
@@ -363,6 +372,7 @@ function localDeletionReset(notice: string): void {
   connection.logoutNotice = null
   connection.grants = []
   connection.accountId = null
+  connection.accountName = null
   connection.deletionNotice = notice
 }
 
@@ -498,4 +508,5 @@ export function resetAccountSession(): void {
   connection.leaseVersion = 0
   connection.grants = []
   connection.accountId = null
+  connection.accountName = null
 }

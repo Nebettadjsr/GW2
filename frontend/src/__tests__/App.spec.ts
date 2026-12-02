@@ -172,11 +172,13 @@ describe('App shell', () => {
       '#/discovery',
       '#/mystic-forge',
       '#/ecto',
-      '#/synchronization',
       '#/bank',
       '#/materials',
-      '#/characters'
+      '#/characters',
+      // System Status is the account page, reached through the account icon at the end (STORY-WEB-413).
+      '#/synchronization'
     ])
+    expect(open.find('.site-nav__list').text()).not.toContain('System Status')
     // Real links, so they are reachable and operable by keyboard without any handler of ours.
     expect(links.every((link) => link.element.tagName === 'A')).toBe(true)
     expect(open.find('.skip-link').attributes('href')).toBe('#main-content')
