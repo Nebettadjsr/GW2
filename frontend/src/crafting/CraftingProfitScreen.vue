@@ -345,7 +345,7 @@ function onMaximumDisplayedChange(event: Event): void {
           aria-labelledby="calculation-heading"
           data-test="calculation-controls"
         >
-          <h3 id="calculation-heading" class="control-column__title">Calculation</h3>
+          <h3 id="calculation-heading" class="box-title">Calculation</h3>
 
           <div class="calculation-layout">
             <div class="calculation-layout__main">
@@ -418,7 +418,7 @@ function onMaximumDisplayedChange(event: Event): void {
         data-test="results-region"
       >
         <div class="opportunities-toolbar">
-          <h2 id="crafting-results-heading">Opportunities</h2>
+          <h2 class="box-title" id="crafting-results-heading">Opportunities</h2>
 
           <div class="opportunities-toolbar__limit" data-test="opportunities-limit">
             <label class="results-limit">
@@ -588,7 +588,7 @@ function onMaximumDisplayedChange(event: Event): void {
   align-items: start;
 }
 
-.control-column--calculation > .control-column__title {
+.control-column--calculation > .box-title {
   grid-column: 1 / -1;
   grid-row: 1;
 }
@@ -696,15 +696,6 @@ function onMaximumDisplayedChange(event: Event): void {
 .control-column--display {
   display: flex;
   align-items: flex-start;
-}
-
-.control-column__title {
-  margin: 0 0 var(--space-3);
-  color: var(--color-muted);
-  font-size: var(--text-sm);
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
 }
 
 .search {

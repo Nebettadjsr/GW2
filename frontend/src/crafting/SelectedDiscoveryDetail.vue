@@ -29,7 +29,7 @@ const outputQuoteUnavailable = computed(() => {
 
 <template>
   <section class="panel detail" aria-labelledby="discovery-detail-heading" data-test="discovery-detail">
-    <h2 id="discovery-detail-heading" class="panel__title">Selected result</h2>
+    <h2 id="discovery-detail-heading" class="box-title">Selected result</h2>
 
     <p v-if="row === null" class="meta" data-test="discovery-detail-placeholder">
       {{ placeholder }}
@@ -54,7 +54,7 @@ const outputQuoteUnavailable = computed(() => {
       </p>
 
       <section class="detail__section" aria-labelledby="discovery-calculation-heading">
-        <h3 id="discovery-calculation-heading">Calculation</h3>
+        <h3 class="sub-title" id="discovery-calculation-heading">Calculation</h3>
         <dl class="detail-values" data-test="discovery-detail-calculation">
           <dt>Output sell value</dt>
           <dd class="numeric" data-test="discovery-detail-output-revenue">{{ formatCopper(row.totalSellValueCopper) }}</dd>
@@ -72,7 +72,7 @@ const outputQuoteUnavailable = computed(() => {
       </section>
 
       <section class="detail__section" aria-labelledby="discovery-price-heading">
-        <h3 id="discovery-price-heading">Trading Post price / item</h3>
+        <h3 class="sub-title" id="discovery-price-heading">Trading Post price / item</h3>
         <p v-if="outputQuoteUnavailable" class="meta" data-test="discovery-detail-output-unavailable">
           <strong>Not available on TP</strong> · {{ NO_VALUE }}
           <a v-if="wikiHref !== null" :href="wikiHref" target="_blank" rel="noopener noreferrer">GW2 Wiki: {{ recipeLabel(row) }}</a>
@@ -84,13 +84,13 @@ const outputQuoteUnavailable = computed(() => {
       </section>
 
       <section class="detail__section" aria-labelledby="discovery-tree-heading">
-        <h3 id="discovery-tree-heading">Crafting resolution</h3>
+        <h3 class="sub-title" id="discovery-tree-heading">Crafting resolution</h3>
         <CraftingResolution :phase="resolutionPhase" :detail="resolutionDetail" :failure="resolutionFailure"
           :requested-recipe-id="resolutionRecipeId" show-recipe-knowledge />
       </section>
 
       <section class="detail__section" aria-labelledby="discovery-materials-heading">
-        <h3 id="discovery-materials-heading">Materials still to buy</h3>
+        <h3 class="sub-title" id="discovery-materials-heading">Materials still to buy</h3>
         <p v-if="purchases === null" class="meta">{{ NO_VALUE }}</p>
         <p v-else-if="purchases.length === 0" class="meta">Nothing needs to be bought.</p>
         <ul v-else class="material-list" data-test="discovery-missing-items">

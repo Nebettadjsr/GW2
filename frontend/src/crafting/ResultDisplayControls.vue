@@ -36,7 +36,7 @@ function onNonPositiveProfitChange(event: Event): void {
 
 <template>
   <fieldset class="display-controls" data-test="display-controls">
-    <legend>Displayed results</legend>
+    <legend class="box-title">Displayed results</legend>
     <div class="display-controls__search">
       <slot name="search" />
     </div>
@@ -95,11 +95,6 @@ function onNonPositiveProfitChange(event: Event): void {
 
 .display-controls > legend {
   margin-bottom: var(--space-3);
-  color: var(--color-muted);
-  font-size: var(--text-sm);
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
 }
 
 .display-controls__search {

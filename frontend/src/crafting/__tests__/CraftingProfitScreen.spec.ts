@@ -711,7 +711,7 @@ describe('CraftingProfitScreen', () => {
     expect(panel?.contains(controls.element)).toBe(true)
     expect(wrapper.find('[data-test="results-region"]').element.contains(controls.element)).toBe(false)
     expect(controls.find('legend').text()).toBe('Displayed results')
-    expect(wrapper.find('[data-test="calculation-controls"]').find('.control-column__title').text())
+    expect(wrapper.find('[data-test="calculation-controls"]').find('.box-title').text())
       .toBe('Calculation')
     // Search and filters remain in Displayed results. The maximum and checkbox sit in the
     // center toolbar cell between the Opportunities heading and the order-book note.

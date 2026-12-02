@@ -239,7 +239,7 @@ function operation(key: SyncOperationKey): SyncOperationView {
 </script>
 
 <template>
-  <div class="system-status-page">
+  <div class="screen system-status-page">
     <PageHeader heading="System Status" />
 
     <ConnectionPanel />
@@ -257,7 +257,7 @@ function operation(key: SyncOperationKey): SyncOperationView {
     <section class="status-grid health-grid" :class="{ 'health-grid--single': !ownerLayout }" aria-label="System health">
       <article class="panel status-card" data-test="account-status">
         <div class="status-card__heading">
-          <h2>Account data</h2>
+          <h2 class="box-title">Account data</h2>
           <span class="status" :class="`status--${account.tone}`" data-test="account-health">{{ account.text }}</span>
         </div>
         <dl class="status-facts">
@@ -329,7 +329,7 @@ function operation(key: SyncOperationKey): SyncOperationView {
 
       <div v-if="ownerState === 'owner' && ownerDetails?.accounts" class="shared-health">
       <article class="panel status-card" data-test="owner-accounts">
-        <div class="status-card__heading"><h2>Accounts</h2></div>
+        <div class="status-card__heading"><h2 class="box-title">Accounts</h2></div>
         <p v-if="ownerDetails.accounts.state !== 'AVAILABLE' || ownerDetails.accounts.totalAccounts === null" class="meta" data-test="owner-accounts-unavailable">
           Account counts are temporarily unavailable.
         </p>
@@ -354,7 +354,7 @@ function operation(key: SyncOperationKey): SyncOperationView {
     </p>
 
     <section v-if="ownerState === 'owner' && ownerDetails" class="owner-admin" aria-label="Owner administration" data-test="owner-admin">
-      <h2>Shared game data</h2>
+      <h2 class="box-title">Shared game data</h2>
       <div class="status-grid">
         <OwnerCatalogControl
           v-for="control in OWNER_CONTROLS"
@@ -395,9 +395,6 @@ function operation(key: SyncOperationKey): SyncOperationView {
   display: flex;
   flex-direction: column;
   gap: var(--space-5);
-  width: 100%;
-  max-width: 80rem;
-  margin-inline: auto;
 }
 
 .status-grid {
@@ -429,7 +426,6 @@ function operation(key: SyncOperationKey): SyncOperationView {
 
 .status-card__heading h2 {
   margin: 0;
-  font-size: var(--text-lg);
 }
 
 .status-facts {

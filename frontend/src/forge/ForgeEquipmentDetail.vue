@@ -78,7 +78,7 @@ function noteEstimate(notes: ForgeNotes): NoteEstimate {
   <div class="equipment-grid" :class="{ 'equipment-grid--materials': materialDetail, 'equipment-grid--batches': batchTarget }" data-test="forge-equipment-layout">
     <div v-if="materialDetail" class="description-box"><slot name="item-summary" /></div>
     <section v-if="materialDetail" class="project-box base-recipe-box" data-test="forge-base-recipe">
-      <div class="box-heading"><h3>Base recipe</h3><span class="muted">1 batch</span></div>
+      <div class="box-heading"><h3 class="sub-title">Base recipe</h3><span class="muted">1 batch</span></div>
       <ul class="base-recipe">
         <li v-for="(ingredient, index) in baseIngredients" :key="`${ingredient.item.itemId}-${index}`" data-test="forge-base-ingredient">
           <span class="numeric">{{ ingredient.quantity.toLocaleString() }}</span>
@@ -89,7 +89,7 @@ function noteEstimate(notes: ForgeNotes): NoteEstimate {
       </ul>
     </section>
     <section class="project-box settings-box" data-test="forge-settings">
-      <div class="box-heading"><h3>Calculation settings</h3><span v-if="!materialDetail" class="muted">Shared across Mystic Forge recipes</span></div>
+      <div class="box-heading"><h3 class="sub-title">Calculation settings</h3><span v-if="!materialDetail" class="muted">Shared across Mystic Forge recipes</span></div>
       <div class="settings-grid">
         <label>Material price<select :value="settings.priceMode" data-test="forge-setting-price" @change="emit('update:settings', { priceMode: pick($event) as ForgeSettings['priceMode'] })"><option value="INSTANT_BUY">Instant buy</option><option value="BUY_ORDER">Buy order</option></select></label>
         <label>Use own materials<select :value="settings.useOwn ? 'YES' : 'NO'" data-test="forge-setting-use-own" @change="emit('update:settings', { useOwn: yesNo($event) })"><option value="YES">Yes</option><option value="NO">No</option></select></label>
@@ -119,7 +119,7 @@ function noteEstimate(notes: ForgeNotes): NoteEstimate {
 
     <template v-if="project">
       <section class="project-box costs-box" data-test="forge-summary">
-        <h3>Costs &amp; comparison</h3>
+        <h3 class="sub-title">Costs &amp; comparison</h3>
         <dl v-if="batchTarget" class="cost-lines yield-lines" data-test="forge-yield">
           <template v-if="!referenceOnly">
             <dt>Output per batch<small>variable yield</small></dt><dd class="numeric">{{ row.outputCount }}–{{ row.expectedMax ?? '?' }}<small>≈{{ row.expectedMean ? amount(row.expectedMean) : '?' }} expected</small></dd>
@@ -164,7 +164,7 @@ function noteEstimate(notes: ForgeNotes): NoteEstimate {
       </section>
 
       <section class="project-box owned-box" data-test="forge-owned">
-        <div class="box-heading"><h3>Using from your account</h3></div>
+        <div class="box-heading"><h3 class="sub-title">Using from your account</h3></div>
         <p class="muted">{{ settings.useOwn ? 'Including reserved materials.' : 'Own materials are not used.' }}</p>
         <div class="box-list">
           <ul class="item-list">
@@ -186,7 +186,7 @@ function noteEstimate(notes: ForgeNotes): NoteEstimate {
       </section>
 
       <section class="project-box shopping-box" data-test="forge-shopping">
-        <div class="box-heading"><h3>Shopping &amp; acquisition</h3></div>
+        <div class="box-heading"><h3 class="sub-title">Shopping &amp; acquisition</h3></div>
         <div class="box-list">
           <ul class="item-list">
             <li v-for="line in shopping" :key="`${line.source}-${line.item.itemId}`" data-test="forge-shopping-line">
@@ -213,7 +213,7 @@ function noteEstimate(notes: ForgeNotes): NoteEstimate {
 
       <section v-if="!batchTarget" class="project-box tree-box" data-test="forge-tree">
         <div class="material-heading">
-          <h3>Full material list</h3>
+          <h3 class="sub-title">Full material list</h3>
           <div v-if="settings.useOwn" class="overall-progress" role="progressbar" aria-label="Overall material readiness"
             :aria-valuenow="materialProgress?.percent" :aria-valuetext="materialProgressText" :aria-valuemin="0" :aria-valuemax="100"
             :style="{ '--progress': `${materialProgress?.percent ?? 0}%` }" :title="materialProgressDescription" data-test="forge-material-progress">
@@ -223,7 +223,7 @@ function noteEstimate(notes: ForgeNotes): NoteEstimate {
         <div class="path-content"><ForgeRecipeTable v-if="project.recipeTree" :tree="project.recipeTree" :show-progress="settings.useOwn" /><p v-else class="muted">Recipe path unavailable.</p></div>
       </section>
       <section v-if="!materialDetail" class="project-box steps-box">
-        <h3>Crafting steps</h3>
+        <h3 class="sub-title">Crafting steps</h3>
         <div class="path-content"><ForgeCraftingSteps :steps="project.craftingSteps ?? []" :shopping="project.shopping" :currencies="project.currencies" :batch-target="batchTarget" /></div>
       </section>
     </template>

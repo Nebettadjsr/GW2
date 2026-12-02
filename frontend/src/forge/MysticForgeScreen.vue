@@ -95,7 +95,7 @@ async function back(): Promise<void> {
 
 <template>
   <section class="screen forge" data-test="forge-screen">
-    <PageHeader heading="Mystic Forge" intro="Browse Mystic Forge recipes and plan one selected project from your account." />
+    <PageHeader heading="Mystic Forge" />
     <p v-if="f.preferencesUnavailable.value" role="status" class="forge-note" data-test="forge-preferences-unavailable">Settings are kept for this visit; browser storage is unavailable.</p>
 
     <!-- The list stays mounted while a project is open so its filters, scroll and focus survive. -->
@@ -146,7 +146,7 @@ async function back(): Promise<void> {
         <button type="button" data-test="forge-detail-catalogue-retry-button" @click="f.retryCatalogue()">Retry</button></p>
       <header v-if="row && !projectLayout" class="forge-detail__title">
         <ItemIcon :icon-url="row.iconUrl" :item-id="row.outputItemId" :size="40" loading="eager" />
-        <h2>{{ row.name ?? `Item ${row.outputItemId}` }}</h2>
+        <h2 class="sub-title">{{ row.name ?? `Item ${row.outputItemId}` }}</h2>
         <a v-if="row.wikiUrl" :href="row.wikiUrl" target="_blank" rel="noopener noreferrer">Wiki</a>
       </header>
       <ForgeItemSummary v-if="projectLayout && row && row.category !== 'MATERIALS'" :key="row.outputItemId" :row="row" />
@@ -190,7 +190,7 @@ async function back(): Promise<void> {
 
       <template v-if="project && !projectLayout">
         <section class="forge-summary" data-test="forge-summary">
-          <h3>Cost</h3>
+          <h3 class="sub-title">Cost</h3>
           <p data-test="forge-known-gold">Known remaining gold cost{{ referenceOnly ? ' of the inputs' : '' }}: <strong class="numeric">{{ formatCopper(project.knownGoldCopper) }}</strong>
             <template v-if="project.goldCostPartial"> (partial: {{ project.complete ? 'some requirements are unpriced' : 'the plan is incomplete, so this is only the priced part' }})</template></p>
           <p v-if="project.unpricedItems.length" data-test="forge-unpriced">Unpriced: {{ project.unpricedItems.map((i) => i.name ?? `Item ${i.itemId}`).join(', ') }}</p>
@@ -200,7 +200,7 @@ async function back(): Promise<void> {
         </section>
 
         <section v-if="project.currencies.length" data-test="forge-currencies">
-          <h3>Currencies</h3>
+          <h3 class="sub-title">Currencies</h3>
           <p v-if="!project.walletKnown" class="forge-note">Wallet unknown: balances are not available.</p>
           <ul><li v-for="c in project.currencies" :key="c.currencyId" data-test="forge-currency">
             <ItemIcon :icon-url="c.iconUrl" :item-id="null" :size="20" />
@@ -210,7 +210,7 @@ async function back(): Promise<void> {
         </section>
 
         <section v-if="project.notes" data-test="forge-notes">
-          <h3>Research Notes</h3>
+          <h3 class="sub-title">Research Notes</h3>
           <p data-test="forge-notes-needed">Needed {{ project.notes.needed }}<template v-if="project.notes.walletKnown">; wallet used {{ project.notes.walletUsed }}, missing {{ project.notes.shortfall }} before production.</template><template v-else>; wallet unknown, so no production count or deficit is claimed.</template></p>
           <p v-if="project.notes.ownedContainers > 0" data-test="forge-notes-owned">Already owned: {{ project.notes.ownedContainers }} Peer Reviewed Research to open = {{ project.notes.ownedNotes }} Notes.</p>
           <p v-if="project.notes.containersCrafted > 0" data-test="forge-notes-production">Planned work{{ project.notes.producerLocked ? ' (recipe locked)' : '' }}: craft {{ project.notes.containersCrafted }} Peer Reviewed Research (150 Notes each) = {{ project.notes.producedNotes }} Notes.</p>
@@ -223,7 +223,7 @@ async function back(): Promise<void> {
         </section>
 
         <section v-if="project.economics && showEconomics" data-test="forge-economics">
-          <h3>{{ project.economics.conditional ? 'Estimated conditional economics' : 'Economics' }}</h3>
+          <h3 class="sub-title">{{ project.economics.conditional ? 'Estimated conditional economics' : 'Economics' }}</h3>
           <p class="forge-note">Direct-input buy-all comparison for the whole project; {{ project.economics.fixedOutput ? 'output is fixed' : 'an estimate, not a guarantee' }}. Excludes unpriced inputs and currencies.</p>
           <dl class="forge-dl">
             <dt>Per-item bid quote</dt><dd data-test="forge-unit-quote">{{ quote(project.economics.outputUnitSellCopper) }}</dd>
@@ -244,14 +244,14 @@ async function back(): Promise<void> {
           <p v-for="c in project.economics.currencyInputs" :key="c.currencyId" class="forge-note">Plus {{ c.needed }} {{ c.name }} (not priced in gold)</p>
         </section>
         <section v-if="project.seed" data-test="forge-seed">
-          <h3>Seed reuse</h3>
+          <h3 class="sub-title">Seed reuse</h3>
           <p>External seed units {{ project.seed.externalSeedUnits }}, reused {{ project.seed.reusedSeedUnits }}.
             Guaranteed net {{ project.seed.netGuaranteedOutput }} (gross {{ project.seed.grossGuaranteedOutput }});
             expected net ≈ {{ project.seed.netExpectedOutput }} (estimate).</p>
         </section>
 
         <section v-if="project.shopping.length" data-test="forge-shopping">
-          <h3>Shopping</h3>
+          <h3 class="sub-title">Shopping</h3>
           <ul><li v-for="s in project.shopping" :key="`${s.source}-${s.item.itemId}`" data-test="forge-shopping-line">
             <ItemIcon :icon-url="s.item.iconUrl" :item-id="s.item.itemId" :size="20" />
             {{ s.item.name ?? `Item ${s.item.itemId}` }} × {{ s.toAcquire }} —
@@ -264,7 +264,7 @@ async function back(): Promise<void> {
         </section>
 
         <section v-if="project.tree" data-test="forge-tree">
-          <h3>How to make it</h3>
+          <h3 class="sub-title">How to make it</h3>
           <ul class="forge-tree"><MysticForgeNode :node="project.tree" :depth="0" :reference="referenceOnly" /></ul>
         </section>
       </template>

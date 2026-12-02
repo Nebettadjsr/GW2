@@ -152,7 +152,7 @@ function materialQuoteText(item: MissingItem): string {
     aria-labelledby="crafting-detail-heading"
     data-test="selected-detail"
   >
-    <h2 id="crafting-detail-heading" class="panel__title">
+    <h2 id="crafting-detail-heading" class="box-title">
       Selected result
     </h2>
 
@@ -244,7 +244,7 @@ function materialQuoteText(item: MissingItem): string {
         class="detail__section"
         aria-labelledby="detail-summary-heading"
       >
-        <h3 id="detail-summary-heading">
+        <h3 class="sub-title" id="detail-summary-heading">
           Calculation
         </h3>
 
@@ -421,7 +421,7 @@ function materialQuoteText(item: MissingItem): string {
         class="detail__section"
         aria-labelledby="detail-tree-heading"
       >
-        <h3 id="detail-tree-heading">
+        <h3 class="sub-title" id="detail-tree-heading">
           Crafting resolution
         </h3>
 
@@ -438,7 +438,7 @@ function materialQuoteText(item: MissingItem): string {
         class="detail__section"
         aria-labelledby="detail-materials-heading"
       >
-        <h3 id="detail-materials-heading">
+        <h3 class="sub-title" id="detail-materials-heading">
           Materials still to buy
         </h3>
 

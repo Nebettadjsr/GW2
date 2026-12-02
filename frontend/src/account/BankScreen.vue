@@ -112,7 +112,7 @@ const tabs = computed(() => {
 
     <MaterialSelectionBar view="bank" :item-ids="pageItemIds" />
     <MaterialItemActions view="bank" :target="actionTarget" @close="actionTarget = null" />
-    <div class="stack">
+    <div class="stack screen__grids">
       <p v-if="bank.phase.value === 'loading' && !bank.data.value" class="notice notice--info" role="status" data-test="bank-loading">
         Loading the bank…
       </p>
@@ -126,7 +126,7 @@ const tabs = computed(() => {
       <template v-else-if="bank.data.value !== null">
         <section v-for="tab in tabs" :key="tab.index" class="bank-tab" :aria-label="`Bank tab ${tab.index + 1}`">
           <div class="bank-tab__header">
-            <h2>Bank tab {{ tab.index + 1 }}</h2>
+            <h2 class="box-title">Bank tab {{ tab.index + 1 }}</h2>
             <span class="meta">{{ tab.occupied }} / {{ tab.slots.length }} slots</span>
           </div>
           <div class="bank-tab__body">
@@ -148,7 +148,8 @@ const tabs = computed(() => {
 </template>
 
 <style scoped>
-.screen { width: min(100%, 900px); margin-inline: auto; }
+/* The header box takes the page width; only the item grids stay centred at their natural width. */
+.screen__grids { width: min(100%, 900px); margin-inline: auto; }
 .bank-tab { margin-block: var(--space-4); }
 .bank-tab__header {
   display: flex;
@@ -157,7 +158,7 @@ const tabs = computed(() => {
   gap: var(--space-3);
   margin-bottom: var(--space-2);
 }
-.bank-tab__header h2 { margin: 0; font-size: var(--text-base); }
+.bank-tab__header h2 { margin: 0; }
 .bank-tab__body { display: flex; flex-wrap: wrap; align-items: flex-start; gap: var(--space-3); }
 .bank-tab__scroll { max-width: 100%; overflow-x: auto; }
 .slots {

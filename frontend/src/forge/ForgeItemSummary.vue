@@ -79,7 +79,7 @@ const sellPrice = computed(() => summaryQuotes.value?.sell ?? props.row.buyUnitC
   <div class="item-summary" :class="{ 'item-summary--compact': compact }" role="group" aria-label="Item details" data-test="forge-item-summary">
     <header class="item-summary__title">
       <ItemIcon :icon-url="row.iconUrl" :item-id="row.outputItemId" :size="40" loading="eager" />
-      <h2 :data-rarity="data?.item?.rarity ?? row.rarity" :style="{ color: itemRarityColor(data?.item?.rarity ?? row.rarity) }">{{ row.name ?? `Item ${row.outputItemId}` }}</h2>
+      <h2 class="sub-title" :data-rarity="data?.item?.rarity ?? row.rarity" :style="{ color: itemRarityColor(data?.item?.rarity ?? row.rarity) }">{{ row.name ?? `Item ${row.outputItemId}` }}</h2>
       <a v-if="row.wikiUrl" :href="row.wikiUrl" target="_blank" rel="noopener noreferrer">Wiki</a>
     </header>
     <dl class="item-facts">

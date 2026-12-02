@@ -171,7 +171,7 @@ async function onDisconnect(): Promise<void> {
 
 <template>
   <section class="connection-panel card" aria-labelledby="connection-heading" data-test="connection-panel">
-    <h2 id="connection-heading" class="connection-panel__title">GW2 API key</h2>
+    <h2 id="connection-heading" class="connection-box-title">GW2 API key</h2>
     <p class="connection-panel__help-links">
       <button
         :ref="(el) => (helpTriggers.create = el as HTMLButtonElement | null)"

@@ -106,7 +106,7 @@ const lastChecked = computed(() => {
 <template>
   <article class="panel status-card" data-test="api-compat">
     <div class="status-card__heading">
-      <h3>GW2 API</h3>
+      <h3 class="sub-title">GW2 API</h3>
       <span class="status" :class="`status--${presentation.tone}`" role="status" data-test="api-compat-state">{{ presentation.text }}</span>
     </div>
     <dl class="status-facts">

@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed, nextTick, ref } from 'vue'
 import { destinationOf, type DestinationId } from '../shell/destinations'
+import './guide.css'
 import HowToShot from './HowToShot.vue'
 
 /*
@@ -220,23 +221,6 @@ function open(event: MouseEvent, id: DestinationId): void {
 </template>
 
 <style scoped>
-/* Same chapter pattern and values as BeginnerTips.vue (UX §10 consistency); a shared guide stylesheet is a follow-up. */
-.howto { display: grid; gap: var(--space-5); }
-.howto__intro { display: grid; gap: var(--space-3); }
-.howto__intro > p { max-width: 86ch; line-height: 1.7; }
-.howto__intro h2 { font-size: var(--text-2xl); }
-.howto__eyebrow { color: var(--color-highlight); font-size: var(--text-sm); font-weight: 600; }
-.howto__chapters { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: var(--space-2); }
-.howto__chapters button { display: flex; align-items: flex-start; gap: var(--space-3); padding: var(--space-4) var(--space-3); border: 1px solid var(--color-border); border-radius: var(--radius-control); background: transparent; color: var(--color-text); font: inherit; text-align: left; }
-.howto__chapters button:hover { background: var(--color-surface); }
-.howto__chapters button[aria-pressed="true"] { background: var(--color-raised); border-color: var(--color-highlight); box-shadow: inset 0 2px var(--color-highlight); }
-.howto__chapter-number { color: var(--color-highlight); font-size: var(--text-sm); line-height: 1.8; }
-.howto__picker { display: none; }
-.howto__reading { min-width: 0; border: 1px solid var(--color-border); border-radius: var(--radius-panel); background: var(--color-surface); padding: var(--space-6); }
-.howto__article { max-width: 94ch; margin-inline: auto; }
-.howto__article-heading { display: grid; gap: var(--space-3); margin-bottom: var(--space-5); }
-.howto__article-heading h3 { color: var(--color-highlight); font-size: var(--text-xl); text-wrap: balance; }
-.howto__article p { line-height: 1.7; }
 .howto__overview { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--space-6); align-items: start; }
 .howto__steps { display: grid; gap: var(--space-2); margin-block: 0 var(--space-5); padding-left: var(--space-6); border-left: 3px solid var(--color-highlight); font-size: var(--text-lg); line-height: 1.5; }
 .howto__steps li { padding-left: var(--space-1); }
@@ -245,18 +229,7 @@ function open(event: MouseEvent, id: DestinationId): void {
 .howto__go { align-self: start; padding: var(--space-3) var(--space-4); border: 1px solid var(--color-highlight); border-radius: var(--radius-control); color: var(--color-text); font-weight: 600; text-decoration: none; white-space: nowrap; }
 .howto__go:hover, .howto__go:focus-visible { background: var(--color-raised); }
 .howto__pair { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: var(--space-5); align-items: start; }
-.howto__side-note { margin-top: var(--space-4); padding-left: var(--space-4); border-left: 1px solid var(--color-border); color: var(--color-muted); font-size: var(--text-sm); line-height: 1.65; }
-.howto__next { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-3); }
-.howto__next > span { color: var(--color-muted); font-size: var(--text-sm); }
-.howto__next button { min-height: 44px; padding: var(--space-3) var(--space-4); border: 1px solid var(--color-border); border-radius: var(--radius-control); background: transparent; color: var(--color-secondary); font: inherit; }
-.howto__next button:hover { background: var(--color-raised); }
-@media (max-width: 60rem) {
-  .howto__chapters { display: none; }
-  .howto__picker { display: grid; gap: var(--space-2); max-width: 30rem; font-weight: 600; }
-  .howto__picker select { width: 100%; min-height: 44px; padding: var(--space-3); border: 1px solid var(--color-border); border-radius: var(--radius-control); background: var(--color-surface); color: var(--color-text); font: inherit; }
-}
 @media (max-width: 48rem) {
-  .howto__reading { padding: var(--space-5) var(--space-4); }
   .howto__overview, .howto__pair { grid-template-columns: minmax(0, 1fr); }
 }
 </style>

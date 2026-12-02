@@ -65,7 +65,7 @@ const specViews = computed(() => (shown.value?.specializations ?? []).map((spec)
       <h3 class="sr-only" data-test="build-title">{{ tabName(shown) }}</h3>
 
       <div class="build__skills">
-        <h3 class="build__heading">Skills</h3>
+        <h3 class="sub-title build__heading">Skills</h3>
         <div v-for="g in [{ id: 'land', label: 'Land skills', s: shown.skills }, { id: 'aquatic', label: 'Aquatic skills', s: shown.aquaticSkills }]" :key="g.id"
           class="skills-row" :aria-label="g.label" :data-test="`skills-${g.id}`">
           <span class="skills-row__environment" :class="`skills-row__environment--${g.id}`" :title="g.label" aria-hidden="true">
@@ -81,7 +81,7 @@ const specViews = computed(() => (shown.value?.specializations ?? []).map((spec)
         </div>
       </div>
 
-      <h3 class="build__heading build__heading--traits">Traits</h3>
+      <h3 class="sub-title build__heading build__heading--traits">Traits</h3>
       <div class="build__specs" data-test="build-specializations">
         <article v-for="({ spec, selected, placed, unshown }, i) in specViews" :key="i" class="spec" :aria-label="specLabel(spec)" data-test="build-spec">
           <img v-if="spec.specialization?.backgroundUrl" :src="spec.specialization.backgroundUrl" alt="" class="spec__art" />
@@ -117,12 +117,12 @@ const specViews = computed(() => (shown.value?.specializations ?? []).map((spec)
       </div>
 
       <div v-if="shown.legends || shown.aquaticLegends" class="build__facts" data-test="build-legends">
-        <h4>Legends</h4>
+        <h4 class="sub-title">Legends</h4>
         <p class="meta">Land: {{ (shown.legends ?? []).map(legendLabel).join(', ') || 'none saved' }}</p>
         <p class="meta">Aquatic: {{ (shown.aquaticLegends ?? []).map(legendLabel).join(', ') || 'none saved' }}</p>
       </div>
       <div v-if="shown.pets || shown.aquaticPets" class="build__facts" data-test="build-pets">
-        <h4>Pets</h4>
+        <h4 class="sub-title">Pets</h4>
         <p class="meta">Land: {{ (shown.pets ?? []).map((p) => refLabel(p, 'Pet')).join(', ') || 'none saved' }}</p>
         <p class="meta">Aquatic: {{ (shown.aquaticPets ?? []).map((p) => refLabel(p, 'Pet')).join(', ') || 'none saved' }}</p>
       </div>
@@ -132,7 +132,7 @@ const specViews = computed(() => (shown.value?.specializations ?? []).map((spec)
 
 <style scoped>
 .builds { --trait-unit: calc(var(--character-panel-width, calc(980 * 60px / 76)) / 950); width: min(100%, calc(950 * var(--trait-unit))); margin-inline: auto; }
-.build__heading { margin: 0 0 16px; font-size: 1.5rem; }
+.build__heading { margin: 0 0 16px; }
 .build__heading--traits { margin-top: 32px; }
 .build__specs { display: flex; flex-direction: column; gap: calc(14 * var(--trait-unit)); }
 .spec { position: relative; isolation: isolate; display: grid; grid-template-columns: 27% 1fr; min-height: calc(206 * var(--trait-unit)); box-sizing: border-box; padding: calc(12 * var(--trait-unit)) 8%; background: #0a1010; border: 1px solid #23312e; overflow: hidden; }

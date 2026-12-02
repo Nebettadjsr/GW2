@@ -1,0 +1,52 @@
+/* Shared guide (chapter) layout of BeginnerTips and HowToUse: one definition, no visual change. */
+.beginner,
+.howto { display: grid; gap: var(--space-5); }
+.beginner__intro,
+.howto__intro { display: grid; gap: var(--space-3); }
+.beginner__intro > p,
+.howto__intro > p { max-width: 86ch; line-height: 1.7; }
+.beginner__intro h2,
+.howto__intro h2 { font-size: var(--text-2xl); }
+.beginner__chapters button,
+.howto__chapters button { display: flex; align-items: flex-start; gap: var(--space-3); padding: var(--space-4) var(--space-3); border: 1px solid var(--color-border); border-radius: var(--radius-control); background: transparent; color: var(--color-text); font: inherit; text-align: left; }
+.beginner__chapters button:hover,
+.howto__chapters button:hover { background: var(--color-surface); }
+.beginner__chapters button[aria-pressed="true"],
+.howto__chapters button[aria-pressed="true"] { background: var(--color-raised); border-color: var(--color-highlight); box-shadow: inset 0 2px var(--color-highlight); }
+.beginner__chapter-number,
+.howto__chapter-number { color: var(--color-highlight); font-size: var(--text-sm); line-height: 1.8; }
+.beginner__picker,
+.howto__picker { display: none; }
+.beginner__reading,
+.howto__reading { min-width: 0; border: 1px solid var(--color-border); border-radius: var(--radius-panel); background: var(--color-surface); padding: var(--space-6); }
+.beginner__article,
+.howto__article { max-width: 94ch; margin-inline: auto; }
+.beginner__article-heading,
+.howto__article-heading { display: grid; gap: var(--space-3); margin-bottom: var(--space-5); }
+.beginner__article-heading h3,
+.howto__article-heading h3 { color: var(--color-highlight); font-size: var(--text-xl); text-wrap: balance; }
+.beginner__article p,
+.howto__article p { line-height: 1.7; }
+.beginner__eyebrow,
+.howto__eyebrow { color: var(--color-highlight); font-size: var(--text-sm); font-weight: 600; }
+.beginner__side-note,
+.howto__side-note { margin-top: var(--space-4); padding-left: var(--space-4); border-left: 1px solid var(--color-border); color: var(--color-muted); font-size: var(--text-sm); line-height: 1.65; }
+.beginner__next,
+.howto__next { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-3); }
+.beginner__next > span,
+.howto__next > span { color: var(--color-muted); font-size: var(--text-sm); }
+.beginner__next button,
+.howto__next button { min-height: 44px; padding: var(--space-3) var(--space-4); border: 1px solid var(--color-border); border-radius: var(--radius-control); background: transparent; color: var(--color-secondary); font: inherit; }
+.beginner__next button:hover,
+.howto__next button:hover { background: var(--color-raised); }
+.beginner__chapters, .howto__chapters { display: grid; grid-template-columns: repeat(var(--guide-chapters), minmax(0, 1fr)); gap: var(--space-2); }
+.beginner { --guide-chapters: 5; }
+.howto { --guide-chapters: 6; }
+@media (max-width: 60rem) {
+  .beginner__chapters, .howto__chapters { display: none; }
+  .beginner__picker, .howto__picker { display: grid; gap: var(--space-2); max-width: 30rem; font-weight: 600; }
+  .beginner__picker select, .howto__picker select { width: 100%; min-height: 44px; padding: var(--space-3); border: 1px solid var(--color-border); border-radius: var(--radius-control); background: var(--color-surface); color: var(--color-text); font: inherit; }
+}
+@media (max-width: 48rem) {
+  .beginner__reading, .howto__reading { padding: var(--space-5) var(--space-4); }
+}

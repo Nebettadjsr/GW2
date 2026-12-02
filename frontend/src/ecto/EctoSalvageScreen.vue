@@ -565,10 +565,7 @@ onBeforeUnmount(() => {
 
 <template>
   <div class="screen" data-test="ecto-screen">
-    <PageHeader
-      heading="Ecto Salvage"
-      intro="Calculate how much Luck really costs after selling the Crystalline Dust recovered from salvaging your Ectos."
-    >
+    <PageHeader heading="Ecto Salvage">
       <template #actions>
         <StaleDataStatus
           :state="tpRefreshing ? 'refreshing' : 'idle'"
@@ -588,13 +585,13 @@ onBeforeUnmount(() => {
 
     <section class="panel" aria-labelledby="ecto-calculator-heading">
       <div class="calculation-controls-heading">
-        <h2 id="ecto-calculator-heading" class="panel__title">Calculation controls</h2>
+        <h2 id="ecto-calculator-heading" class="box-title">Calculation</h2>
         <TradingPostPriceDisclaimer class="disclaimer-trigger" />
       </div>
 
     <div class="calculator-grid">
         <fieldset>
-          <legend>Salvage tool</legend>
+          <legend class="sub-title">Salvage tool</legend>
 
           <div class="salvage-table">
             <div class="salvage-header" aria-hidden="true">
@@ -639,7 +636,7 @@ onBeforeUnmount(() => {
         </fieldset>
 
         <fieldset>
-          <legend>Trading Post prices</legend>
+          <legend class="sub-title">Trading Post prices</legend>
 
           <div class="stack tp-stack">
             <div class="tp-block">
@@ -724,7 +721,7 @@ onBeforeUnmount(() => {
     </section>
 
     <section class="panel" aria-labelledby="ecto-result-heading">
-      <h2 id="ecto-result-heading" class="panel__title">Ecto Salvage Result</h2>
+      <h2 id="ecto-result-heading" class="box-title">Result</h2>
 
         <!-- Content hooks for browser and component checks: `ecto-result` marks this region only
              while `resultReady` holds, `ecto-calculation` names the calculated figures and
@@ -787,7 +784,7 @@ onBeforeUnmount(() => {
             v-if="effectiveLuckCostCopper != null"
             class="salvage-calculation"
           >
-            <h3>Salvage calculation</h3>
+            <h3 class="sub-title">Salvage calculation</h3>
 
             <div class="calculation-group">
               <div class="calculation-row">
@@ -893,7 +890,7 @@ onBeforeUnmount(() => {
           <div class="magic-find-section">
         <div class="section-heading">
           <div class="stack heading-copy">
-            <h2>Your Luck &amp; Magic Find</h2>
+            <h2 class="box-title">Your Luck &amp; Magic Find</h2>
             <p class="meta">
               See what your next permanent Luck-based Magic Find increases would cost using the calculator settings above.
             </p>
