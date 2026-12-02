@@ -3,7 +3,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { defineComponent, effectScope, h, KeepAlive, nextTick, ref, type EffectScope } from 'vue'
 import type { CraftingProfitResponse, EffectiveSettings } from '@/api/types'
 import { SETTINGS_DEBOUNCE_MS, useCraftingProfit, type CraftingProfitState } from '../useCraftingProfit'
-import { FakeCraftingApi, finalFreshness, profitResponse, profitableRow } from './fixtures'
+import { FakeCraftingApi, finalFreshness, profitResponse, profitableRow, provisionalFreshness } from './fixtures'
 
 /**
  * Settings changes are applied after a short pause and every superseded calculation is aborted on
@@ -167,5 +167,36 @@ describe('aborting superseded requests', () => {
     expect(state!.isLoading.value).toBe(false)
     expect(state!.requestError.value).toBeNull()
     wrapper.unmount()
+  })
+})
+
+describe('a failed recovery followed by a waiting change', () => {
+  it('clearsTheFailureAndLetsARefreshInsideThePauseSettleLoadingWithResultsShown', async () => {
+    const credentialFailure = {
+      kind: 'ACCOUNT', taskId: null, taskStatusUrl: null, code: 'CREDENTIAL_REQUIRED', message: 'A key is needed', retryable: true
+    }
+    api.profitHandler = () =>
+      Promise.resolve(
+        profitResponse([profitableRow], 'ALL', undefined, provisionalFreshness({ outstandingWork: [], failures: [credentialFailure] }))
+      )
+    const state = await opened()
+    expect(state.recoveryFailure.value).not.toBeNull()
+
+    void state.applySettings({ ...base, allowBuying: true })
+    expect(state.isLoading.value).toBe(true)
+    expect(state.recoveryFailure.value).toBeNull()
+
+    api.profitHandler = () => Promise.resolve(final())
+    await vi.advanceTimersByTimeAsync(SETTINGS_DEBOUNCE_MS - 100)
+    const before = api.profitRequests.length
+    void state.retryRefresh()
+    await vi.advanceTimersByTimeAsync(SETTINGS_DEBOUNCE_MS * 2)
+    await flushPromises()
+
+    expect(api.profitRequests).toHaveLength(before + 1)
+    expect(state.isLoading.value).toBe(false)
+    expect(state.requestError.value).toBeNull()
+    expect(state.hasResult.value).toBe(true)
+    expect(state.recoveryFailure.value).toBeNull()
   })
 })

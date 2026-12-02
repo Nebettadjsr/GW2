@@ -199,8 +199,11 @@ export function useCraftingProfit(
   let settingsTimer: number | null = null
 
   function cancelSettingsTimer(): void {
-    if (settingsTimer !== null) window.clearTimeout(settingsTimer)
+    if (settingsTimer === null) return
+    window.clearTimeout(settingsTimer)
     settingsTimer = null
+    // The waiting change owned the foreground loading state; whatever replaces it sets its own.
+    isLoading.value = false
   }
 
   /** Invalidates every earlier request: pending debounce dropped, the wire request aborted, answers discarded. */
@@ -799,6 +802,7 @@ export function useCraftingProfit(
       // Wait for the user to pause: the page shows the loading state meanwhile, never the old result as current.
       supersedeRequests()
       abandonRecovery()
+      recoveryFailure.value = null
       isLoading.value = true
       settingsTimer = window.setTimeout(() => {
         settingsTimer = null
@@ -816,6 +820,7 @@ export function useCraftingProfit(
      * assumes nothing about whether earlier work was cancelled.
      */
     async retryRefresh(): Promise<void> {
+      cancelSettingsTimer()
       abandonRecovery()
       await runRecovery(true)
     }
