@@ -144,7 +144,7 @@ describe('Profit finite reservation contract', () => {
     await wrapper.get('[data-test="select-row"]').trigger('click')
     await flushPromises()
     const ingredient = wrapper.get('[data-path="0.0"]')
-    expect(ingredient.text()).toContain('Keep 250 in material storage')
+    expect(ingredient.text()).toContain('250 set aside in Materials')
     expect(ingredient.get('[data-test="node-methods"]').text()).toContain('From stock ×50')
   })
 })

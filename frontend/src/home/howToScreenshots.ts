@@ -35,12 +35,12 @@ export interface HowToScreenshot {
 export const howToShotPlans: Record<HowToScreenshotId, { what: string; width: number; height: number }> = {
   'profit-quick-gold': { what: 'Crafting Profit with Use own materials off, Allow buying on and Max buy 50 gold, sorted by Total profit', width: 1425, height: 720 },
   'profit-detail': { what: 'Crafting Profit with the top recipe selected: calculation, Trading Post prices and crafting resolution', width: 1425, height: 820 },
-  'materials-menu': { what: 'Right-click menu on a Materials stack with Keep a quantity and Open Crafting Profit', width: 700, height: 340 },
+  'materials-menu': { what: 'Right-click menu on a Materials stack with Set aside… and Open Crafting Profit', width: 700, height: 340 },
   'profit-own-materials': { what: 'Crafting Profit opened from Materials: the search holds the material, Use own materials on, Allow buying off', width: 1425, height: 640 },
   'forge-search': { what: 'Mystic Forge searched for Gift of Battle, listing the legendaries that need it', width: 1425, height: 560 },
   'forge-project': { what: 'Mystic Forge project for the legendary Bolt with Use own materials set to Yes', width: 1425, height: 1115 },
-  'bank-protect': { what: 'Bank tab with kept stacks and their keep notes', width: 980, height: 420 },
-  'profit-respect': { what: 'Crafting Profit with Leave kept items alone switched on and its saved kept items info', width: 900, height: 420 },
+  'bank-protect': { what: 'Bank tab with set-aside stacks and their set-aside notes', width: 980, height: 420 },
+  'profit-respect': { what: 'Crafting Profit with Exclude set-aside items switched on and its set-aside items info', width: 900, height: 420 },
   'ecto-result': { what: 'Ecto Salvage: salvage kits, Ecto and Dust prices, the result with Cost per 1,000 Luck, and the next Magic Find steps', width: 1425, height: 1150 },
   'discovery-list': { what: 'Crafting Discovery for one character and discipline with the list of discoverable recipes', width: 1425, height: 720 }
 }
@@ -48,12 +48,12 @@ export const howToShotPlans: Record<HowToScreenshotId, { what: string; width: nu
 export const howToScreenshots: Partial<Record<HowToScreenshotId, HowToScreenshot>> = {
   'profit-quick-gold': { src: profitQuickGold, srcset: `${profitQuickGold960} 960w, ${profitQuickGold} 1425w`, width: 1425, height: 720, alt: 'Crafting Profit with Use own materials off, Allow buying on and Max buy 50 gold, sorted by Total profit' },
   'profit-detail': { src: profitDetail, srcset: `${profitDetail960} 960w, ${profitDetail} 1425w`, width: 1425, height: 820, alt: 'Crafting Profit with the top recipe selected: calculation, Trading Post prices and crafting resolution' },
-  'materials-menu': { src: materialsMenu, width: 700, height: 340, alt: 'Right-click menu on a Materials stack with Keep a quantity and Open Crafting Profit' },
+  'materials-menu': { src: materialsMenu, width: 700, height: 340, alt: 'Right-click menu on a Materials stack with Set aside… and Open Crafting Profit' },
   'profit-own-materials': { src: profitOwnMaterials, srcset: `${profitOwnMaterials960} 960w, ${profitOwnMaterials} 1425w`, width: 1425, height: 640, alt: 'Crafting Profit opened from Materials: the search holds the material, Use own materials on, Allow buying off' },
   'forge-search': { src: forgeSearch, srcset: `${forgeSearch960} 960w, ${forgeSearch} 1425w`, width: 1425, height: 560, alt: 'Mystic Forge searched for Gift of Battle, listing the legendaries that need it' },
   'forge-project': { src: forgeProject, srcset: `${forgeProject960} 960w, ${forgeProject} 1425w`, width: 1425, height: 1115, alt: 'Mystic Forge project for the legendary Bolt with Use own materials set to Yes' },
-  'bank-protect': { src: bankProtect, width: 980, height: 420, alt: 'Bank tab with kept stacks and their keep notes' },
-  'profit-respect': { src: profitRespect, width: 900, height: 420, alt: 'Crafting Profit with Leave kept items alone switched on and its saved kept items info' },
+  'bank-protect': { src: bankProtect, width: 980, height: 420, alt: 'Bank tab with set-aside stacks and their set-aside notes' },
+  'profit-respect': { src: profitRespect, width: 900, height: 420, alt: 'Crafting Profit with Exclude set-aside items switched on and its set-aside items info' },
   'ecto-result': { src: ectoResult, srcset: `${ectoResult960} 960w, ${ectoResult} 1425w`, width: 1425, height: 1150, alt: 'Ecto Salvage: salvage kits, Ecto and Dust prices, the result with Cost per 1,000 Luck, and the next Magic Find steps' },
   'discovery-list': { src: discoveryList, srcset: `${discoveryList960} 960w, ${discoveryList} 1425w`, width: 1425, height: 720, alt: 'Crafting Discovery for one character and discipline with the list of discoverable recipes' }
 }

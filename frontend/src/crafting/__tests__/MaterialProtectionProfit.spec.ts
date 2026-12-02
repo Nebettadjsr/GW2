@@ -185,6 +185,7 @@ describe('Crafting Profit material protection', () => {
     await toggle(w).setValue(true)
     const warn = w.find('[data-test="protection-empty-warning"]')
     expect(warn.classes()).toContain('protection__popup')
+    expect(warn.text()).toContain('Set aside an item in Bank or Materials first.')
     expect(warn.find('a[href="#/bank"]').exists()).toBe(true)
     expect(warn.find('a[href="#/materials"]').exists()).toBe(true)
     await w.find('[data-test="protection-warning-dismiss"]').trigger('click')
@@ -202,7 +203,7 @@ describe('Crafting Profit material protection', () => {
     const labels = column.findAll('label').map((l) => l.text())
     expect(labels).toEqual([
       'Use own materials',
-      expect.stringContaining('Leave kept items alone'),
+      expect.stringContaining('Exclude set-aside items'),
       'Allow buying',
       'Allow daily craft'
     ])
@@ -222,6 +223,14 @@ describe('Crafting Profit material protection', () => {
     const w = await open(fake)
     expect(w.find('[data-test="request-error"]').text()).toContain('The calculation could not be loaded')
     expect(w.findAll('tbody tr')).toHaveLength(0)
+  })
+
+  it('words the panel and the info button with set-aside text (owner wording decision 2026-12-02)', async () => {
+    commit([3, 4])
+    const w = await open(api())
+    expect(w.get('[data-test="protection-count"]').text()).toBe('2 items set aside')
+    expect(w.get('[data-test="protection-links"]').text()).toBe('Change in Bank · Materials')
+    expect(w.get('[data-test="protection-info-button"]').attributes('aria-label')).toBe('About set-aside items')
   })
 })
 

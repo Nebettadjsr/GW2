@@ -4,10 +4,10 @@ defineProps<{ notes: readonly ReservationNote[]; source: string }>()
 </script>
 
 <template>
-  <ul v-if="notes.length" class="reservation-notes" data-test="reservation-notes" aria-label="Saved kept quantities">
+  <ul v-if="notes.length" class="reservation-notes" data-test="reservation-notes" aria-label="Saved set-aside quantities">
     <li v-for="note in notes" :key="note.itemId" class="reservation-notes__item" data-test="reservation-note">
       <strong>{{ note.name ?? `Item #${note.itemId}` }}</strong>:
-      keep {{ note.target.toLocaleString('en-US') }} in {{ source }}
+      set aside {{ note.target.toLocaleString('en-US') }} in {{ source }}
     </li>
   </ul>
 </template>

@@ -108,7 +108,7 @@ const heading = computed(() => ({
           <li><strong>When you visit:</strong> your IP address and HTTP connection information are needed to deliver the site. Opening these information pages makes no account-data request and needs no API key.</li>
           <li><strong>When you connect:</strong> our backend sends your read-only key to ArenaNet to verify the account and fetch the game data its permissions allow. ArenaNet does not provide your email, password or payment details through this key.</li>
           <li><strong>In our database:</strong> your verified account ID; bank and material items; unlocked recipes; character names, profiles and crafting disciplines; inventory, equipment and builds; account luck; and sync/activity timestamps.</li>
-          <li><strong>In your browser:</strong> the key, a session cookie, and account-specific saved kept items. The <a href="#/storage">browser storage page</a> explains each one.</li>
+          <li><strong>In your browser:</strong> the key, a session cookie, and account-specific set-aside items. The <a href="#/storage">browser storage page</a> explains each one.</li>
           <li><strong>If you email us:</strong> your address, message and any details you choose to include are processed to answer your request.</li>
         </ul>
         <p>
@@ -249,7 +249,7 @@ const heading = computed(() => ({
       <section class="info-page__section" aria-labelledby="storage-preferences">
         <h2 id="storage-preferences">Local storage · your saved selections</h2>
         <ul>
-          <li><strong>What:</strong> <code>gw2.materialProtection.v1.&lt;account ID&gt;</code> stores saved kept Bank/Materials items and their Crafting Profit setting, separately for each account.</li>
+          <li><strong>What:</strong> <code>gw2.materialProtection.v1.&lt;account ID&gt;</code> stores set-aside Bank/Materials items and their Crafting Profit setting, separately for each account.</li>
           <li><strong>What:</strong> <code>gw2.mysticForge.settings.v1.&lt;account ID&gt;</code> stores the six Mystic Forge calculation choices (material price, use own, value own, daily cooldowns, promotions, reduce amount), separately for each account.</li>
           <li><strong>Why:</strong> to remember the selections and settings you save in this browser.</li>
           <li><strong>How long:</strong> until changed or cleared; there is no automatic expiry. Disconnect keeps them. Delete cached data clears this account's saved selections and Mystic Forge settings in this browser. Other browsers and devices keep their own copies.</li>

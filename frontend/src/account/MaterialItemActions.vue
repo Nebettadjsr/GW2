@@ -141,16 +141,16 @@ function onKeydown(event: KeyboardEvent): void {
     <div class="item-actions__backdrop" data-test="item-actions-backdrop" @click="close()" @contextmenu.prevent="close()" />
     <div v-if="mode === 'menu'" ref="menu" class="item-actions__menu" role="menu" :aria-label="`Actions for ${label}`"
       :style="position" data-test="item-menu">
-      <button v-if="reservable" type="button" role="menuitem" data-test="menu-reserve" @click="openEditor">Keep a quantity…</button>
+      <button v-if="reservable" type="button" role="menuitem" data-test="menu-reserve" @click="openEditor">Set aside…</button>
       <button v-if="showProfit" type="button" role="menuitem" data-test="menu-open-profit" @click="openProfit">Open Crafting Profit</button>
       <button v-if="showForge" type="button" role="menuitem" data-test="menu-open-forge" @click="openForge">Open Mystic Forge</button>
     </div>
-    <form v-else class="item-actions__dialog" role="dialog" aria-modal="true" :aria-label="`Keep a quantity of ${label}`"
+    <form v-else class="item-actions__dialog" role="dialog" aria-modal="true" :aria-label="`Set aside ${label}`"
       data-test="reserve-dialog" @submit.prevent="apply">
-      <h2>{{ label }}</h2>
+      <h2>Set aside {{ label }}</h2>
       <p class="meta">In {{ storeLabel }}: {{ target.count.toLocaleString('en-US') }}</p>
       <label>
-        Keep in {{ storeLabel }}
+        Set aside in {{ storeLabel }}
         <input ref="input" v-model="draft" type="text" inputmode="numeric" autocomplete="off" data-test="reserve-input"
           :aria-invalid="error !== null">
       </label>

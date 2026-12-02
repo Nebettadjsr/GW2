@@ -135,15 +135,15 @@ describe('whole-tile selection', () => {
     expect(fetch).not.toHaveBeenCalled()
   })
 
-  it('keeps a finite reservation accessible without adding visible Keep text over the icon or count', () => {
+  it('keeps a finite reservation accessible without adding visible Set aside text over the icon or count', () => {
     const tile = mount(InventoryTile, { props: {
       itemId: ITEM_ID, itemName: ITEM_NAME, title: ITEM_NAME, count: 300,
       iconUrl: ICON_URL, selected: false, reserved: 250
     }, attachTo: document.body })
     mounted.push(tile)
-    expect(tile.get('input[type="checkbox"]').attributes('aria-label')).toMatch(/Copper Ore.*keeping 250/i)
+    expect(tile.get('input[type="checkbox"]').attributes('aria-label')).toMatch(/Copper Ore.*setting aside 250/i)
     expect(tile.get('[data-test="item-count"]').text()).toBe('300')
-    expect(tile.text()).not.toMatch(/Keep\s+250/i)
+    expect(tile.text()).not.toMatch(/set aside\s+250/i)
     expect(tile.get('img').attributes('src')).toBe(ICON_URL)
     expect(fetch).not.toHaveBeenCalled()
   })
