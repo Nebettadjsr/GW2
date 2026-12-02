@@ -288,7 +288,7 @@ function bucketNote(b: OperationsBucket): string {
 <template>
   <section class="panel owner-activity" aria-labelledby="owner-activity-heading" data-test="owner-activity">
     <div class="owner-activity__heading">
-      <h2 id="owner-activity-heading">Application activity</h2>
+      <h2 class="box-title" id="owner-activity-heading">Application activity</h2>
       <button type="button" class="button--secondary" :disabled="loading" data-test="activity-refresh" @click="load()">
         {{ loading ? 'Refreshing…' : 'Refresh' }}
       </button>
@@ -380,7 +380,7 @@ function bucketNote(b: OperationsBucket): string {
       </details>
 
       <form class="owner-activity__export" data-test="activity-export" @submit.prevent="download()">
-        <h3>Download activity file</h3>
+        <h3 class="sub-title">Download activity file</h3>
         <p class="meta">Active accounts are a five-minute estimate of distinct verified accounts, not simultaneous sessions. Missing minutes mean no stored activity, not zero users or an outage.</p>
         <p v-if="periodsState === 'unavailable'" class="meta" role="status" data-test="activity-export-unavailable">Activity files are temporarily unavailable.</p>
         <p v-else-if="!periods.length" class="meta" role="status" data-test="activity-export-empty">No activity has been stored yet, so there is no file to download.</p>

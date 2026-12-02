@@ -44,7 +44,7 @@ const isBusyRefusal = computed(() => props.operation.submissionCode === 'SYNC_AL
 <template>
   <article class="panel status-card" :data-test="`owner-control-${key}`">
     <div class="status-card__heading">
-      <h3>{{ title }}</h3>
+      <h3 class="sub-title">{{ title }}</h3>
       <span v-show="operation.taskId || operation.isBusy || operation.submissionError || operation.lookupError" class="status" :class="`status--${state.tone}`" role="status" :data-test="`sync-state-${key}`">{{ state.text }}</span>
     </div>
     <p class="meta">{{ description }}</p>

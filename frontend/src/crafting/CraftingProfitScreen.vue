@@ -418,7 +418,7 @@ function onMaximumDisplayedChange(event: Event): void {
         data-test="results-region"
       >
         <div class="opportunities-toolbar">
-          <h2 id="crafting-results-heading">Opportunities</h2>
+          <h2 class="box-title" id="crafting-results-heading">Opportunities</h2>
 
           <div class="opportunities-toolbar__limit" data-test="opportunities-limit">
             <label class="results-limit">

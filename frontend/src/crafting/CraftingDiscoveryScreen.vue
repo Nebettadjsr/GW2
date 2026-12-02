@@ -227,7 +227,7 @@ const refreshState = computed<'idle' | 'refreshing' | 'loading' | 'failed'>(() =
         </section>
 
         <div class="opportunities-toolbar">
-          <h2 id="discovery-results-heading">Discoverable recipes</h2>
+          <h2 class="box-title" id="discovery-results-heading">Discoverable recipes</h2>
 
           <div class="opportunities-toolbar__limit" data-test="discovery-limit">
             <label class="results-limit">

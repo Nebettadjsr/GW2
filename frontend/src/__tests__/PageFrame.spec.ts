@@ -40,3 +40,26 @@ describe('page frame', () => {
     expect(css).toMatch(/\.page\s*\{[^}]*max-width:\s*var\(--page-max\)/)
   })
 })
+
+describe('type scale', () => {
+  const sources = import.meta.glob<string>(
+    [
+      '../account/*Screen.vue',
+      '../characters/CharactersScreen.vue',
+      '../characters/BuildsPanel.vue',
+      '../sync/{SyncScreen,OwnerActivity,OwnerApiCompatibility,OwnerCatalogControl}.vue',
+      '../crafting/{CraftingProfitScreen,CraftingDiscoveryScreen,SelectedDiscoveryDetail,ResultDisplayControls}.vue',
+      '../forge/{MysticForgeScreen,ForgeEquipmentDetail,ForgeItemSummary}.vue',
+      '../ecto/EctoSalvageScreen.vue',
+    ],
+    { query: '?raw', import: 'default', eager: true },
+  )
+
+  it.each(Object.entries(sources))('%s headingsCarryAScaleClass', (_name, source) => {
+    const template = source.slice(source.indexOf('<template>'), source.indexOf('<style'))
+    const headings = template.match(/<(?:h[2-6]|legend)\b[^>]*>/g) ?? []
+    for (const tag of headings) {
+      expect(tag, tag).toMatch(/class="[^"]*\b(?:page-title|box-title|sub-title|sr-only|detail__name)\b/)
+    }
+  })
+})

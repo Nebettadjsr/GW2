@@ -636,7 +636,7 @@ onBeforeUnmount(() => {
         </fieldset>
 
         <fieldset>
-          <legend>Trading Post prices</legend>
+          <legend class="sub-title">Trading Post prices</legend>
 
           <div class="stack tp-stack">
             <div class="tp-block">
@@ -784,7 +784,7 @@ onBeforeUnmount(() => {
             v-if="effectiveLuckCostCopper != null"
             class="salvage-calculation"
           >
-            <h3>Salvage calculation</h3>
+            <h3 class="sub-title">Salvage calculation</h3>
 
             <div class="calculation-group">
               <div class="calculation-row">
@@ -890,7 +890,7 @@ onBeforeUnmount(() => {
           <div class="magic-find-section">
         <div class="section-heading">
           <div class="stack heading-copy">
-            <h2>Your Luck &amp; Magic Find</h2>
+            <h2 class="box-title">Your Luck &amp; Magic Find</h2>
             <p class="meta">
               See what your next permanent Luck-based Magic Find increases would cost using the calculator settings above.
             </p>
