@@ -13,9 +13,26 @@ Bank keeps the original slot order and empty cells, grouped into 30-slot tabs wi
 tiles per row and an occupied/available count. Materials keeps backend category/position order.
 Do not merge duplicate Bank stacks or collapse empty cells to make the grid denser.
 
-Below the saved-selection count, explain the current actions concisely: "Click an item to
-keep it for later and out of Crafting Profit calculations; right-click to keep a quantity or open
-Crafting Profit." Selection changes save automatically; activation remains a separate
+**Wording: "Set aside" (owner decision, 2026-12-02; replaces "Keep" of 2026-12-01).** One idea, one
+word everywhere. Visible texts: menu entry **Set aside…**; editor title "Set aside <item>"; tile note
+"set aside 250"; detail note "250 set aside in Bank" (per source); Crafting Profit toggle **Exclude
+set-aside items**; its (i) panel "3 items set aside" and "Change in Bank · Materials · Characters";
+empty-selection warning "Set aside an item in Bank or Materials first."; backend-not-confirmed notice
+"Set-aside items could not be excluded for this result."; accessible labels in the same words (for
+example "Set aside Ecto", "setting aside N"). No visible "keep", "kept", "protect", "reserve" or
+"exclusion" for this feature.
+
+**Bank and Materials header (owner decision, 2026-12-02).** The selection line reads only "Set aside:
+8 items." (no "Changes are saved automatically"; changes still save at once). Beside it, a gold info
+button **About setting aside** (the info-button style of section 11, the dialog pattern of "About TP
+prices") opens this owner-approved text:
+- Heading "About setting aside".
+- "Saving up for a legendary? Set aside the materials you need."
+- Two lines, stacked, the leading words bold: "**Click** a stack: set aside all of it." and
+  "**Right-click → Set aside…**: only part, e.g. 250 of 300 Ectos."
+- "In Crafting Profit, tick **Exclude set-aside items** and every recipe is calculated without them."
+- Close button.
+The old "Click an item to keep it for later…" sentence is removed. Activation remains a separate
 Crafting Profit choice.
 
 Bank and Materials tiles are fully clickable. A click on the checkbox, background, icon or
@@ -32,9 +49,9 @@ in ascending current Bank slot order. The kept target remains fixed after rearra
 splitting, absence or low stock. Materials item-wide actions and legacy/bulk ALL retain
 their meaning; they do not become permanent reservations of particular old slot numbers.
 
-Right-click, ContextMenu or Shift+F10 opens **Keep a quantity…**, **Open Crafting Profit** and **Open Mystic Forge**. The Forge entry opens the Mystic Forge page filtered by that item. The character inventory opens the same menu with the same entries, including **Keep a quantity…** for that character (DOMAIN_SPEC §9.1, decision of 2026-11-30: similar screens behave alike). Character inventory tiles follow the Bank tile rules of this section: each eligible tile has the same protection checkbox (Bank eligibility rule, DOMAIN_SPEC §9.1) to exclude it from Crafting Profit, click toggles the stack, solid yellow border for finite reservations, mixed checkbox state, accessible "keeping N" labels and a note list beside the inventory grid; there are no bulk or preset actions there. The two navigation entries are offered only where they can find something: **Open Mystic Forge** for items in at least one Mystic Forge recipe, **Open Crafting Profit** for items in at least one ordinary crafting recipe (public sets loaded once per session on the first menu open; while unloaded or after a failed load both are shown, and **Keep a quantity…** is unaffected). A character-inventory item in no recipe still opens the menu with **Keep a quantity…** only.
+Right-click, ContextMenu or Shift+F10 opens **Set aside…**, **Open Crafting Profit** and **Open Mystic Forge**. The Forge entry opens the Mystic Forge page filtered by that item. The character inventory opens the same menu with the same entries, including **Set aside…** for that character (DOMAIN_SPEC §9.1, decision of 2026-11-30: similar screens behave alike). Character inventory tiles follow the Bank tile rules of this section: each eligible tile has the same protection checkbox (Bank eligibility rule, DOMAIN_SPEC §9.1) to exclude it from Crafting Profit, click toggles the stack, solid yellow border for finite reservations, mixed checkbox state, accessible "keeping N" labels and a note list beside the inventory grid; there are no bulk or preset actions there. The two navigation entries are offered only where they can find something: **Open Mystic Forge** for items in at least one Mystic Forge recipe, **Open Crafting Profit** for items in at least one ordinary crafting recipe (public sets loaded once per session on the first menu open; while unloaded or after a failed load both are shown, and **Set aside…** is unaffected). A character-inventory item in no recipe still opens the menu with **Set aside…** only.
 
-**Arriving from a right-click (owner decision, 2026-12-01).** **Open Crafting Profit** and **Open Mystic Forge** put the page's calculation settings and display filters back to their defaults (Crafting Profit: the default settings and filters a new player gets; Mystic Forge: Category All, no Type or Rarity filter, default calculation settings) and set the item in the search. Only this entry resets; opening the page from the navigation keeps the saved choices. Kept items (this section) are never reset.
+**Arriving from a right-click (owner decision, 2026-12-01).** **Open Crafting Profit** and **Open Mystic Forge** put the page's calculation settings and display filters back to their defaults (Crafting Profit: the default settings and filters a new player gets; Mystic Forge: Category All, no Type or Rarity filter, default calculation settings) and set the item in the search. Only this entry resets; opening the page from the navigation keeps the saved choices. Set-aside items (this section) are never reset.
 
 The quantity editor is a small centered modal with one numeric input and Apply/Cancel;
 accept whole numbers from 0 to 2,147,483,647, zero clears, and invalid input stays visible
@@ -59,7 +76,7 @@ Selections are independent per page, including when the same item type occurs in
 
 Provide preset buttons for every intermediate-material tier (T1 through T6), including families such as dust and blood. Basic crafting materials and gemstones are excluded from these presets; users can still select them individually. Provide an additional preset selecting Mystic Clovers, Mystic Coins, Globs of Ectoplasm and Obsidian Shards; its visible button label is "Clovers, coins, ecto & obsidian", with a tooltip naming the four full item names. Presets apply immediately and are saved automatically like any other selection change. The design must allow further presets. Verify exact item-ID membership from game data; do not infer crafting tier from rarity or select unrelated items automatically. These membership choices were confirmed by the Product Owner on 2026-11-07.
 
-Crafting Profit has a protection toggle and selected-item count. The checkbox is labelled exactly "Leave kept items alone" and sits in the calculation panel's right-hand checkbox column, in this order: Use own materials; Leave kept items alone; Allow buying; Allow daily craft. The Calculation heading occupies the full width alone; the first checkbox aligns with the Discipline selection below it. Crafting Profit has no Mystic Forge checkbox, roots or nested routes (Mystic Forge is its own destination between Discovery and Ecto Salvage). Protection is unchecked by default for a new account/browser; saved per-account activation is kept, not reset per visit. A tiny (i) control at the end of the protection row hides the committed unique item count and the Bank and/or Materials selection links in a hover/focus panel: it stays open while the pointer moves from the icon into the panel and while focus is inside, closes on Escape, and has an accessible name. Links reflect which stores have committed selections (Bank, Materials, and Characters when a character stack is reserved). The empty-selection warning floats separately without shifting the layout. Attempting to activate it without a committed selection must show a short popup/floating warning explaining that nothing is selected; do not imply that stock is being protected. Repeated Materials tiles and item-wide ALL selections must remain coherent; Bank finite allocations may intentionally differ across stacks of the same item.
+Crafting Profit has a protection toggle and selected-item count. The checkbox is labelled exactly "Exclude set-aside items" and sits in the calculation panel's right-hand checkbox column, in this order: Use own materials; Exclude set-aside items; Allow buying; Allow daily craft. The Calculation heading occupies the full width alone; the first checkbox aligns with the Discipline selection below it. Crafting Profit has no Mystic Forge checkbox, roots or nested routes (Mystic Forge is its own destination between Discovery and Ecto Salvage). Protection is unchecked by default for a new account/browser; saved per-account activation is kept, not reset per visit. A tiny (i) control at the end of the protection row hides the committed unique item count and the Bank and/or Materials selection links in a hover/focus panel: it stays open while the pointer moves from the icon into the panel and while focus is inside, closes on Escape, and has an accessible name. Links reflect which stores have committed selections (Bank, Materials, and Characters when a character stack is reserved). The empty-selection warning floats separately without shifting the layout. Attempting to activate it without a committed selection must show a short popup/floating warning explaining that nothing is selected; do not imply that stock is being protected. Repeated Materials tiles and item-wide ALL selections must remain coherent; Bank finite allocations may intentionally differ across stacks of the same item.
 
 
 Remember the saved selection and activation setting per verified account on the same browser.
@@ -150,7 +167,9 @@ from Ectos, new recipes). It uses the beginner guide's chapter pattern: numbered
 three bold steps with the gold bar, short notes, a side note, one "Open <page> →" link and a Next
 button. Each chapter shows app screenshots (compressed WebP, reserved width and height so nothing
 moves); a missing picture shows a labelled frame of its final size. Step texts name the controls
-exactly as the app labels them and change together with those labels.
+exactly as the app labels them and change together with those labels. The saving chapter is titled
+"Set aside what I'm saving" and uses the section 1 wording. A click on a screenshot opens it enlarged
+in an in-page dialog over the dimmed backdrop (section 11 popup rules), never in a new tab.
 Above all three tabs, a page-width gold-crafting artwork header carries **Nebet’s GW2
 Crafting Tool** in a locally hosted Cinzel display face. Crop the decorative artwork to
 a shallow banner and darken it behind the readable title and introduction; keep the
@@ -227,7 +246,7 @@ prices" instead; the word "order book" appears nowhere on the page.
   - An example block, set off (slightly darker background, gold left border), lines stacked, results
     right-aligned, amounts in the page's usual coin format:
     - "Example: you need 10 Silk Scraps"
-    - "Best price  10 × 1s  = 10s" (normal text, the 10s muted)
+    - "Best price  10 × 1s  = 10s" (coins without a zero copper part: "1s", not "1s 0c"; owner 2026-12-02) (normal text, the 10s muted)
     - "But only 3 are offered at 1s, the rest costs 2s:" (italic)
     - "Real cost  3 × 1s + 7 × 2s  = 17s" (bold, the 17s in gold)
   - "So Crafting Profit only plans as many crafts as stay profitable at real prices."
@@ -249,7 +268,9 @@ prices" instead; the word "order book" appears nowhere on the page.
   every row; the list updates by itself when the prices arrive (the sort order may change once). An
   `UNAVAILABLE` row shows "best offer only" in the selected result.
 - **AC-OB-UI-5 Trading Post warning.** Crafting Profit no longer shows the red "TP price warning"; the
-  gold "About TP prices" button of AC-OB-UI-2 replaces it. Discovery, Mystic Forge and Ecto Salvage keep the warning.
+  gold "About TP prices" button of AC-OB-UI-2 replaces it. Discovery, Mystic Forge and Ecto Salvage keep
+  their warning text inside the dialog, but their button also reads "About TP prices" in the info-button
+  style and sits in the results title row (section 11).
 - **AC-OB-UI-6 How-to.** The Crafting Profit card side note reads: "Real TP prices: Crafting Profit plans
   only as many crafts as stay profitable."
 - **AC-OB-UI-7 Profit filter.** The display filter is labelled "Hide profit ≤ 0" and hides a row whose
@@ -259,3 +280,49 @@ prices" instead; the word "order book" appears nowhere on the page.
 ## 10. Result lists: hidden by filters
 
 Owner decision, 2026-12-01. Every result list with display filters (Crafting Profit, Crafting Discovery, Mystic Forge) shows, at the end of the list and only while its display filters actually hide at least one result that the search would otherwise list, one line: "N hidden by filters" with a button "Show them". The button switches off exactly the display filters that hide something; the search, the calculation settings and the other filters stay. When the list is otherwise empty, this line is what the player sees instead of an empty list.
+
+## 11. Page frame, header buttons and popups (owner decisions, 2026-12-02)
+
+- **Page width.** Every page (tools, Bank, Materials, Characters, System Status) uses one shared
+  maximum content width of about 1600px with the same left edge, so the page title never jumps
+  between pages. Bank and Materials: only the header box (title, "Set aside" line, info button) takes
+  that width; the item grids stay exactly where and as wide as they are today (centred, natural
+  width), never pulled left.
+- **No intro sentences.** Tool pages have no introductory sentence under the title (Discovery, Mystic
+  Forge and Ecto Salvage lose theirs). Explanations live in the info popups.
+- **Type scale.** One site-wide scale, defined once as shared tokens/classes and used everywhere; pages
+  set no font sizes of their own: page title (H1), box title (small caps, the Crafting Profit
+  "CALCULATION" style), sub-title inside a box (for example "Salvage tool"), body text, notes (small,
+  muted). Ecto Salvage: "Calculation controls" becomes the box title "CALCULATION", "Ecto Salvage
+  Result" becomes "RESULT".
+- **Results title row.** Every page with results has a title row like Crafting Profit's. On its right,
+  left to right: **Back** (only where the page has one), **Refresh** (only where the page has one), a
+  small gap, then the info buttons (**Page mechanics** where present, **About TP prices** where
+  present). A missing button leaves no hole; the others move right.
+- **Action vs. info buttons.** Back and Refresh are actions: the existing thick yellow-bordered
+  `.button--refresh` look. Info buttons (About TP prices, About setting aside, Page mechanics) have the
+  same height, a thin border and gold text that never takes the action colour. They open a dialog and
+  change nothing.
+- **Popups.** Every dialog, (i) hover/focus panel and info panel closes on Escape and on a click
+  outside it (on the page or on the dimmed backdrop); focus returns to its trigger. A click inside
+  never closes it. Dialogs that confirm a destructive action keep their own rules (section 6).
+- **Account icon.** System Status leaves the tab row. At the right end of the top navigation, a person
+  icon (own simple SVG, no third-party artwork) with the account name beside it links to the same
+  System Status page. A small status dot on the icon: green = account data current, gold pulsing =
+  refresh running, red = problem (for example an invalid key or a failed refresh). Without a key the
+  icon reads "Connect". The page itself is unchanged apart from the frame rules above; its idle
+  "Not started" pill is not shown (only Running / Problem / OK).
+- **Crafting Profit summary line.** The line "Showing 250 of 451 matching recipes · … · All
+  disciplines" has its height reserved from the first render, so the table does not move when it
+  appears.
+- **Hide recipes not allowed.** The display filter gets an (i): "Recipes you can't craft yet: not
+  learned, or no character has the discipline at the required level."
+- **Crafting Discovery, no character with a discipline:** "No character has a crafting discipline
+  yet." (replaces the longer text).
+- **Ecto Salvage.** The paragraphs "Already own the Ectos? …" and "Ectos are rounded up …" move behind
+  an (i) beside the price choice and beside the Luck table respectively.
+- **Page mechanics.** Crafting Profit, Crafting Discovery, Mystic Forge and Ecto Salvage get an info
+  button **Page mechanics** that opens a wide (about 600–700px), tall (up to 80% of the window),
+  scrolling dialog: a long list of bold keywords, each with one to three terse technical bullets,
+  covering every rule the page's calculation applies. The texts come from DOMAIN_SPEC and the code and
+  are owner-reviewed per page before they ship; the nightly drift check compares them with the code.
