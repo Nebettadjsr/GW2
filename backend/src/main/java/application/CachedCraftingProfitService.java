@@ -222,8 +222,11 @@ public class CachedCraftingProfitService {
                         fingerprint(captured, choice, settings, wallet, booksFailed));
                 claim = results.claim(key);
                 if (claim.hit() != null) {
+                    // Only the calculated table is reused; freshness, evaluatedAt and the sources needing
+                    // refresh are evaluated from this request's own capture at the current instant.
                     data = claim.hit().data();
-                    captured = claim.hit().captured();
+                    captured = withOrderBooks(session, captured, data.resultsByRecipeId().values().stream()
+                            .map(r -> r.orderBook));
                 } else if (claim.leader()) {
                     try {
                         data = profitServices.apply(session).withOrderBookRetrievalFailed(booksFailed).reload(choice, settings);

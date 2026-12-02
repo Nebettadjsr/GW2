@@ -625,9 +625,46 @@ class CachedCraftingProfitServiceTest {
         }
     }
 
+    @Test
+    void aCacheHitReevaluatesFreshnessAtTheCurrentInstant() throws Exception {
+        Instant sourceAt = NOW.minus(MAX_AGE).plusSeconds(1);   // 14m59s old
+        allSourcesAt(sourceAt);
+        Instant[] now = {NOW};
+        Clock moving = new Clock() {
+            @Override public java.time.ZoneId getZone() { return ZoneOffset.UTC; }
+            @Override public Clock withZone(java.time.ZoneId zone) { return this; }
+            @Override public Instant instant() { return now[0]; }
+        };
+        CachedCraftingProfitService service = service(moving);
+
+        var first = service.profit(SCOPE, DiscChoice.all(), settings());
+        assertFalse(first.freshness().provisional(), "14m59s is still current");
+        assertEquals(1, profitServices.created.size());
+
+        now[0] = NOW.plusSeconds(2);   // the same source is now 15m01s old
+        var second = service.profit(SCOPE, DiscChoice.all(), settings());
+
+        assertEquals(1, profitServices.created.size(), "the calculated table is reused");
+        assertTrue(second.data() == first.data());
+        assertTrue(second.freshness().provisional(), "the hit reports the inputs as no longer current");
+        assertEquals(NOW.plusSeconds(2), second.freshness().evaluatedAt());
+        for (CalculationFreshness.SourceFreshness source : second.freshness().accountSources()) {
+            assertEquals(CalculationFreshness.SourceState.STALE, source.state(), source.source());
+        }
+        var uncached = service(moving);
+        var expected = uncached.profit(SCOPE, DiscChoice.all(), settings());
+        assertEquals(expected.freshness().provisional(), second.freshness().provisional());
+        assertEquals(expected.freshness().failures(), second.freshness().failures());
+        assertEquals(expected.freshness().outstandingWork(), second.freshness().outstandingWork());
+    }
+
     // ---------- fixtures ----------
 
     private CachedCraftingProfitService service() {
+        return service(Clock.fixed(NOW, ZoneOffset.UTC));
+    }
+
+    private CachedCraftingProfitService service(Clock clock) {
         return new CachedCraftingProfitService(
                 new ProfitInputSession.Factory() {
                     @Override public ProfitInputSession open(AccountScope scope) {
@@ -647,7 +684,7 @@ class CachedCraftingProfitServiceTest {
                 (con, scope) -> coverage,
                 priceRefresh,
                 tasks,
-                Clock.fixed(NOW, ZoneOffset.UTC),
+                clock,
                 MAX_AGE);
     }
 
