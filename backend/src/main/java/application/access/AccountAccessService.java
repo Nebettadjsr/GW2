@@ -238,6 +238,6 @@ public final class AccountAccessService {
             throw e;
         }
         return new KeyedProof(new AccountContext(proved.accountId(), proved.grants(),
-                proved.endpointRestrictions(), live.accessContext(), live.expiresAt()));
+                proved.endpointRestrictions(), live.accessContext(), live.expiresAt(), proved.accountName()));
     }
 }

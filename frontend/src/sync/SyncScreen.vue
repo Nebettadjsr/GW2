@@ -286,6 +286,7 @@ function operation(key: SyncOperationKey): SyncOperationView {
             class="status"
             :class="`status--${describeOperationStatus(operation('ACCOUNT_SYNC')).tone}`"
             role="status"
+            v-if="describeOperationStatus(operation('ACCOUNT_SYNC')).tone !== 'idle'"
             data-test="sync-state-ACCOUNT_SYNC"
           >{{ describeOperationStatus(operation('ACCOUNT_SYNC')).text }}</span>
           <button

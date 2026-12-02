@@ -18,12 +18,21 @@ import java.util.Set;
  * @param endpointRestrictions the proving key's URL restriction, empty when unrestricted
  * @param accessContext        the non-secret identifier bound to this exact session
  * @param expiresAt            the session's absolute expiry; never extended by use
+ * @param accountName          the proving account's display name, or null; echoed only to this
+ *                             session's own browser, never stored or used for authorization
  */
 public record AccountContext(String accountId,
                              Set<AccountGrant> grants,
                              Set<String> endpointRestrictions,
                              String accessContext,
-                             Instant expiresAt) {
+                             Instant expiresAt,
+                             String accountName) {
+
+    /** A context without a display name. */
+    public AccountContext(String accountId, Set<AccountGrant> grants, Set<String> endpointRestrictions,
+                          String accessContext, Instant expiresAt) {
+        this(accountId, grants, endpointRestrictions, accessContext, expiresAt, null);
+    }
 
     public AccountContext {
         grants = Set.copyOf(grants);

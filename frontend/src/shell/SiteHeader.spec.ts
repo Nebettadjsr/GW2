@@ -1,0 +1,59 @@
+import { mount } from '@vue/test-utils'
+import { describe, expect, it } from 'vitest'
+import { DESTINATIONS } from './destinations'
+import SiteHeader from './SiteHeader.vue'
+import type { AccountStatus } from './accountStatus'
+
+function header(accountStatus: AccountStatus, accountName: string | null = 'Alice.1234', currentId = 'crafting', syncActivity: string | null = null) {
+  return mount(SiteHeader, {
+    props: { destinations: DESTINATIONS, currentId: currentId as never, syncActivity, accountStatus, accountName }
+  })
+}
+
+describe('SiteHeader account icon', () => {
+  it('hasNoSystemStatusTabAndOffersTheAccountIconAsTheLastLink', () => {
+    const wrapper = header('current')
+    const tabs = wrapper.findAll('.site-nav__list a')
+    expect(tabs.map((tab) => tab.text())).not.toContain('System Status')
+    expect(tabs.map((tab) => tab.attributes('href'))).not.toContain('#/synchronization')
+    const links = wrapper.findAll('[data-test="screen-nav"] a')
+    expect(links[links.length - 1]!.attributes('href')).toBe('#/synchronization')
+    expect(links[links.length - 1]!.find('svg').exists()).toBe(true)
+  })
+
+  it('withoutAKeyReadsConnectWithNoDot', () => {
+    const link = header('none', null).find('[data-test="nav-synchronization"]')
+    expect(link.attributes('aria-label')).toBe('Connect')
+    expect(link.text()).toBe('Connect')
+    expect(link.find('[data-test="account-status-dot"]').exists()).toBe(false)
+  })
+
+  it.each([
+    ['current', 'account-dot--current', 'account data is current'],
+    ['running', 'account-dot--running', 'refreshing account data'],
+    ['problem', 'account-dot--problem', 'there is a problem with the account']
+  ] as const)('showsTheDotAndItsTextEquivalentWhen_%s', (status, dotClass, text) => {
+    const link = header(status).find('[data-test="nav-synchronization"]')
+    expect(link.attributes('aria-label')).toBe('Account: Alice.1234')
+    expect(link.find('[data-test="account-name"]').text()).toBe('Alice.1234')
+    expect(link.find('[data-test="account-status-dot"]').classes()).toContain(dotClass)
+    expect(link.find('[data-test="account-status-text"]').text()).toContain(text)
+    expect(link.attributes('aria-describedby')).toBe('account-status-text')
+  })
+
+  it('isTheActiveDestinationOnlyOnTheStatusPage', () => {
+    expect(header('current', 'A', 'synchronization').find('[data-test="nav-synchronization"]').attributes('aria-current')).toBe('page')
+    expect(header('current', 'A', 'crafting').find('[data-test="nav-synchronization"]').attributes('aria-current')).toBeUndefined()
+  })
+
+  it('keepsTheTrackedTaskActivityOnTheAccountLink', () => {
+    const wrapper = header('running', 'A', 'crafting', '1 task running')
+    expect(wrapper.find('[data-test="nav-synchronization"] [data-test="nav-sync-activity"]').text()).toBe('1 task running')
+  })
+
+  it('emitsNavigateOnAPlainClick', async () => {
+    const wrapper = header('current')
+    await wrapper.find('[data-test="nav-synchronization"]').trigger('click')
+    expect(wrapper.emitted('navigate')).toEqual([['synchronization']])
+  })
+})

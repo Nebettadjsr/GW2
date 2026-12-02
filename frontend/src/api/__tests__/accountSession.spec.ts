@@ -1,5 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import {
+  NAME_STORAGE_KEY,
   STORAGE_KEY,
   connectKey,
   connection,
@@ -369,5 +370,41 @@ describe('replacement and disconnect', () => {
     await disconnect()
 
     expect(connection.logoutNotice).toBeNull()
+  })
+
+  it('keeps the account name from the proof with the key and clears it on disconnect', async () => {
+    handler = () => json({ accountId: 'g-1', accountName: ' Alice.1234 ', accessContext: 'ctx', expiresAt: '2099-01-01T00:00:00Z', grants: [] })
+    await connectKey('key-a')
+    expect(connection.accountName).toBe('Alice.1234')
+    expect(window.sessionStorage.getItem(NAME_STORAGE_KEY)).toBe('Alice.1234')
+
+    connection.accountName = null
+    connection.phase = 'disconnected'
+    await restoreConnection()
+    expect(connection.accountName).toBe('Alice.1234')
+
+    await disconnect()
+    expect(connection.accountName).toBeNull()
+    expect(window.sessionStorage.getItem(NAME_STORAGE_KEY)).toBeNull()
+  })
+
+  it('does not show the replaced account name after a reload when the replacement proof failed transiently', async () => {
+    handler = () => json({ accountId: 'g-1', accountName: 'Alice.1234', accessContext: 'ctx', expiresAt: '2099-01-01T00:00:00Z', grants: [] })
+    await connectKey('key-alice')
+    handler = UNAVAILABLE
+    await connectKey('key-bob')
+    expect(connection.accountName).toBeNull()
+    expect(window.sessionStorage.getItem(NAME_STORAGE_KEY)).toBeNull()
+
+    connection.phase = 'disconnected'
+    await restoreConnection()
+    expect(connection.accountName).toBeNull()
+  })
+
+  it('has no name when the proof carries none', async () => {
+    handler = () => proof('ctx')
+    await connectKey('key-a')
+    expect(connection.accountName).toBeNull()
+    expect(window.sessionStorage.getItem(NAME_STORAGE_KEY)).toBeNull()
   })
 })
