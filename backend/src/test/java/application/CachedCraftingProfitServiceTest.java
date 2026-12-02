@@ -540,6 +540,21 @@ class CachedCraftingProfitServiceTest {
     }
 
     @Test
+    void timingsReportMissThenHitWithoutChangingTheResult() throws Exception {
+        allSourcesAt(FRESH_AT);
+        CachedCraftingProfitService service = service();
+
+        var miss = service.profit(SCOPE, DiscChoice.all(), settings());
+        var hit = service.profit(SCOPE, DiscChoice.all(), settings());
+
+        assertEquals("miss", miss.timings().cache());
+        assertEquals("hit", hit.timings().cache());
+        assertTrue(miss.timings().loadNanos() >= 0 && miss.timings().planNanos() >= 0);
+        assertEquals(0, hit.timings().planNanos(), "a hit plans nothing");
+        org.junit.jupiter.api.Assertions.assertSame(miss.data(), hit.data());
+    }
+
+    @Test
     void aRefreshedOrderBookMakesTheCachedTableAMiss() throws Exception {
         allSourcesAt(FRESH_AT);
         CraftResult priced = RESULT.withOrderBook(craft.OrderBookResult.loading(Set.of(206)));

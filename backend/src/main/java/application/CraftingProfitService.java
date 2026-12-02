@@ -156,17 +156,39 @@ public class CraftingProfitService {
             Map<Integer, PriceQuote> tp) {
     }
 
+    private long lastLoadNanos;
+    private long lastPlanNanos;
+    private long lastDepthNanos;
+    private int lastDepthEligible;
+
+    /** Stage durations of the most recent reload(): input loading, planning, depth (monotonic clock). */
+    public StageTimes lastStageTimes() {
+        return new StageTimes(lastLoadNanos, lastPlanNanos, lastDepthNanos, lastDepthEligible);
+    }
+
+    /** Durations in nanoseconds and the number of depth-eligible rows; no identifying data. */
+    public record StageTimes(long loadNanos, long planNanos, long depthNanos, int depthEligible) {
+        public static final StageTimes NONE = new StageTimes(0, 0, 0, 0);
+    }
+
     public ProfitData reload(DiscChoice choice, CraftingSettings settings) throws SQLException {
         settings = CraftingSettings.ordinaryOnly(settings);
+        long t0 = System.nanoTime();
         Candidates candidates = loadCandidates(choice, settings);
         CalculationInputs inputs = loadCalculationInputs(choice, settings, candidates.allRecipes());
+        long t1 = System.nanoTime();
 
         Map<Integer, CraftResult> resultsByRecipeId = planner.withVendorValues(ItemRepository.vendorValues(inputs.items())).withWallet(inputs.wallet()).evaluateAllCoordinated(
                 candidates.allRecipes(), inputs.sellableInventory(), inputs.accountBoundInventory(),
                 inputs.characterBoundInventory(), inputs.roster(), inputs.tp(), settings,
                 candidates.allowedRecipeIds());
+        long t2 = System.nanoTime();
         resultsByRecipeId = applyDepth(candidates, inputs, settings, resultsByRecipeId,
                 candidates.visibleRecipes().stream().map(r -> r.recipeId).collect(Collectors.toSet()));
+        long t3 = System.nanoTime();
+        this.lastLoadNanos = t1 - t0;
+        this.lastPlanNanos = t2 - t1;
+        this.lastDepthNanos = t3 - t2;
 
         this.lastAllRecipes = candidates.allRecipes();
         this.lastSettings = settings;
@@ -244,6 +266,7 @@ public class CraftingProfitService {
                 eligible.add(id);
             }
         }
+        lastDepthEligible = eligible.size();
         if (eligible.isEmpty()) return results;
 
         CraftingPlanner depthPlanner = planner.withVendorValues(ItemRepository.vendorValues(inputs.items()))

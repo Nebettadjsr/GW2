@@ -78,6 +78,7 @@ public class CraftingProfitApiController {
             @RequestBody(required = false) CraftingProfitRequest request,
             HttpServletRequest http) throws Exception {
 
+        long start = System.nanoTime();
         CraftingProfitApiMapper.Effective effective = CraftingProfitApiMapper.toEffective(request);
 
         requireSameOriginWhenKeyed(http);
@@ -87,12 +88,45 @@ public class CraftingProfitApiController {
                 keyed, RequestAccountContext.required(http));
 
         if (!outcome.hasResult()) {
+            long mapStart = System.nanoTime();
+            var pending = CraftingProfitApiMapper.toPendingResponse(effective, outcome.freshness());
             return ResponseEntity.status(HttpStatus.ACCEPTED)
-                    .body(CraftingProfitApiMapper.toPendingResponse(effective, outcome.freshness()));
+                    .header(SERVER_TIMING, serverTiming(outcome.timings(), start, mapStart, 0))
+                    .body(pending);
         }
 
-        return ResponseEntity.ok(
-                CraftingProfitApiMapper.toResponse(effective, outcome.data(), outcome.freshness()));
+        long mapStart = System.nanoTime();
+        CraftingProfitResponse body = CraftingProfitApiMapper.toResponse(effective, outcome.data(), outcome.freshness());
+        int rows = outcome.data().visibleRecipes().size();
+        return ResponseEntity.ok()
+                .header(SERVER_TIMING, serverTiming(outcome.timings(), start, mapStart, rows))
+                .body(body);
+    }
+
+    private static final String SERVER_TIMING = "Server-Timing";
+    private static final org.slf4j.Logger LOG = org.slf4j.LoggerFactory.getLogger(CraftingProfitApiController.class);
+
+    /**
+     * Standard {@code Server-Timing} value (ms) per stage; also logs one INFO line with the same numbers.
+     * JSON serialization after the controller returns is not included (it cannot be measured here).
+     * Only durations and counts: no account, key or item data.
+     */
+    private static String serverTiming(CachedCraftingProfitService.Timings t, long start, long mapStart, int rows) {
+        long end = System.nanoTime();
+        double load = ms(t.loadNanos()), plan = ms(t.planNanos()), depth = ms(t.depthNanos());
+        double map = ms(end - mapStart), total = ms(end - start);
+        LOG.info("profit request load={}ms plan={}ms depth={}ms map={}ms total={}ms cache={} rows={} depthEligible={}",
+                fmt(load), fmt(plan), fmt(depth), fmt(map), fmt(total), t.cache(), rows, t.depthEligible());
+        return "load;dur=" + fmt(load) + ", plan;dur=" + fmt(plan) + ", depth;dur=" + fmt(depth)
+                + ", map;dur=" + fmt(map) + ", total;dur=" + fmt(total) + ", cache;desc=" + t.cache();
+    }
+
+    private static double ms(long nanos) {
+        return nanos / 1_000_000.0;
+    }
+
+    private static String fmt(double ms) {
+        return String.format(java.util.Locale.ROOT, "%.1f", ms);
     }
 
     /**

@@ -293,6 +293,11 @@ IDs after active work. There is no full-catalog price timer.
 fingerprint; provisional results are not stored; account deletion removes the account's entries; see
 DOMAIN_SPEC.md, Result cache).
 
+`POST /api/crafting/profit` answers with a standard `Server-Timing` header (ms: `load`, `plan`, `depth`,
+`map`, `total`, `cache;desc=hit|miss|wait|none`; JSON serialization after the controller is not included) and
+logs one INFO line with the same numbers, the row count and the depth-eligible row count; no account or item
+data. The frontend nginx `/api/` proxy forwards it unchanged.
+
 Global refresh publishes changed recipe data before rebuilding the shared `CraftingGraphCache`.
 Discovery and ingredient search use that shared cache. Profit separately builds a graph through
 its captured database connection with `loadForSnapshot`, preserving its repeatable-read view;
