@@ -503,7 +503,8 @@ function onMaximumDisplayedChange(event: Event): void {
         </p>
 
         <template v-else-if="profit.hasResult.value">
-          <p v-if="!isActiveRefresh" class="meta" data-test="summary">
+          <p class="meta summary" data-test="summary">
+            <template v-if="!isActiveRefresh">
             Showing {{ displayedCount }} of {{ matchingCount }} matching
             {{ matchingCount === 1 ? 'recipe' : 'recipes' }} ·
             {{ calculatedCount }} calculated
@@ -514,6 +515,7 @@ function onMaximumDisplayedChange(event: Event): void {
             >
               · {{ [profit.effectiveScope.value.discipline ?? 'All disciplines', profit.effectiveScope.value.characterName].filter(part => part !== null).join(' / ') }}
             </span>
+            </template>
           </p>
 
           <p v-if="isFilteredEmpty" class="notice" data-test="no-matches">
@@ -572,6 +574,11 @@ function onMaximumDisplayedChange(event: Event): void {
 </template>
 
 <style scoped>
+/* Reserves two lines so the result table never moves when the summary appears or disappears. */
+.summary {
+  min-height: 3em;
+}
+
 
 /* The heading spans both input columns; controls start together on the next row. */
 .control-column--calculation {

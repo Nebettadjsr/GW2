@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import InfoHint from '@/shell/InfoHint.vue'
+
 defineProps<{
   hideZeroCraftable: boolean
   hideNotAllowed: boolean
@@ -58,6 +60,11 @@ function onNonPositiveProfitChange(event: Event): void {
           @change="onNotAllowedChange"
         />
         Hide recipes not allowed
+        <InfoHint
+          label="About recipes not allowed"
+          text="Recipes you can't craft yet: not learned, or no character has the discipline at the required level."
+          data-test="not-allowed-info"
+        />
       </label>
 
       <label>

@@ -49,6 +49,15 @@ async function openScreen(api: FakeCraftingApi): Promise<VueWrapper> {
   return wrapper
 }
 
+it('shows only the short text when no character has a discipline', async () => {
+  const api = new FakeCraftingApi()
+  api.selectorHandler = () =>
+    Promise.resolve({ defaultScopeKind: 'ALL', disciplines: [], characterOptionCount: 0, characterOptions: [] })
+  const wrapper = await openScreen(api)
+
+  expect(normalized(wrapper, '[data-test="discovery-no-character"]')).toBe('No character has a crafting discipline yet.')
+})
+
 function withRows(api: FakeCraftingApi, rows = discoveryRows): void {
   api.discoveryHandler = (request) => Promise.resolve(echoedDiscoveryResponse(request, rows))
 }
