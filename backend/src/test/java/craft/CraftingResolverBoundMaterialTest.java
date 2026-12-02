@@ -58,7 +58,7 @@ class CraftingResolverBoundMaterialTest {
         assertTrue(need.hasUnvaluedOwnedInput());
 
         // Bound pool was decremented, not the ordinary sellable pool.
-        assertEquals(0, state.boundInventory.getOrDefault(SOULBOUND_TO_SELECTED_ITEM_ID, 0));
+        assertEquals(0, state.boundInventorySnapshot().getOrDefault(SOULBOUND_TO_SELECTED_ITEM_ID, 0));
     }
 
     @Test
@@ -347,7 +347,7 @@ class CraftingResolverBoundMaterialTest {
         PlanState[] st = new PlanState[1];
         ResolvedNeed need = resolveBound(lumpRecipes(), lumpTp(), Map.of(), CraftTestFixtures.defaultSettings(),
                 Map.of(ORE, 10), Map.of(LUMP, 3), LUMP, 3, st);
-        assertEquals(10, st[0].inventory.getOrDefault(ORE, 0));
+        assertEquals(10, st[0].inventorySnapshot().getOrDefault(ORE, 0));
         assertEquals(0, need.getBuyCostCopper());
         assertEquals(90, need.getOpportunityCostCopper());
     }

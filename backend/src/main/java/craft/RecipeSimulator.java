@@ -229,14 +229,7 @@ public class RecipeSimulator {
     }
 
     private static boolean hasOwned(int itemId, PlanState s) {
-        if (s.inventory.getOrDefault(itemId, 0) > 0 || s.boundInventory.getOrDefault(itemId, 0) > 0
-                || s.surplusOf(itemId) > 0) {
-            return true;
-        }
-        for (Map<Integer, Integer> perCharacter : s.characterBoundInventory.values()) {
-            if (perCharacter.getOrDefault(itemId, 0) > 0) return true;
-        }
-        return false;
+        return s.hasOwned(itemId);
     }
 
     /**

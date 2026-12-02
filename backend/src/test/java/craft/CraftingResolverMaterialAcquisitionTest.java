@@ -41,7 +41,7 @@ class CraftingResolverMaterialAcquisitionTest {
 
         assertTrue(root.isFullySatisfied());
         assertEquals(BlockedReason.NONE, root.getBlockedReason());
-        assertEquals(0, state.boundInventory.getOrDefault(BOUND_MATERIAL, 0));
+        assertEquals(0, state.boundInventorySnapshot().getOrDefault(BOUND_MATERIAL, 0));
     }
 
     @Test
@@ -57,7 +57,7 @@ class CraftingResolverMaterialAcquisitionTest {
 
         assertTrue(root.isFullySatisfied());
         assertEquals(BlockedReason.NONE, root.getBlockedReason());
-        assertEquals(0, state.inventory.getOrDefault(PART, 0));
+        assertEquals(0, state.inventorySnapshot().getOrDefault(PART, 0));
     }
 
     @Test

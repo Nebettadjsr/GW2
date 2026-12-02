@@ -45,7 +45,7 @@ class ForgeOwnerIndexTest {
         PlanState s = state(Map.of(PlanState.bankOwnerKey("B"), Map.of(A, 1), PlanState.bankOwnerKey("A"), Map.of(A, 1)));
         var used = s.consumeInventoryWithBinding(A, 2, PlanState.forgeAssignee(null));
         assertEquals(2, used.usedBound());
-        assertEquals(0, s.characterBoundInventory.get(PlanState.bankOwnerKey("A")).getOrDefault(A, 0));
+        assertEquals(0, s.characterBoundSnapshot().get(PlanState.bankOwnerKey("A")).getOrDefault(A, 0));
     }
 
     private static CraftResult run(Map<String, Map<Integer, Integer>> carried, boolean buy) {

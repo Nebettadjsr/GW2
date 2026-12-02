@@ -91,8 +91,8 @@ class ResolutionTracePreservesCalculationTest {
         PlanState tracedState = new PlanState(INVENTORY);
         ResolveResult traced = new CraftingResolver(true).resolveOneCraft(ROOT, ctx, tracedState);
 
-        assertEquals(plainState.inventory, tracedState.inventory);
-        assertEquals(plainState.boundInventory, tracedState.boundInventory);
+        assertEquals(plainState.inventorySnapshot(), tracedState.inventorySnapshot());
+        assertEquals(plainState.boundInventorySnapshot(), tracedState.boundInventorySnapshot());
         assertEquals(plainState.buyCostCopper, tracedState.buyCostCopper);
 
         assertEquals(plain.getBuyCostCopper(), traced.getBuyCostCopper());

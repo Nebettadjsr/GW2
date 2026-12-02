@@ -69,9 +69,9 @@ class CraftingCorrectnessTest {
         var state = stateWithBoundInventory(Map.of(), Map.of(1003, 1));
         var result = new CraftingResolver().resolveOneCraft(root, ctx, state);
         assertTrue(result.getQtyBlocked() > 0);
-        assertEquals(Map.of(1003, 1), state.boundInventory);
+        assertEquals(Map.of(1003, 1), state.boundInventorySnapshot());
         assertEquals(0, state.consumeSurplus(1002, 10));
-        assertTrue(state.visiting.isEmpty());
+        assertTrue(state.visitingSnapshot().isEmpty());
         assertEquals(0, state.buyCostCopper);
     }
 

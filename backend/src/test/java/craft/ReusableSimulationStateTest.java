@@ -22,11 +22,11 @@ class ReusableSimulationStateTest {
         state.consumeSurplus(50, 5);
         state.commitTo(0);
         state.rollbackTo(0);
-        assertEquals(Map.of(1, 12), state.inventory);
-        assertEquals(Map.of(2, 5), state.boundInventory);
-        assertEquals(Map.of("A", Map.of(3, 9)), state.characterBoundInventory);
-        assertTrue(state.dailyLeft.isEmpty());
-        assertTrue(state.visiting.isEmpty());
+        assertEquals(Map.of(1, 12), state.inventorySnapshot());
+        assertEquals(Map.of(2, 5), state.boundInventorySnapshot());
+        assertEquals(Map.of("A", Map.of(3, 9)), state.characterBoundSnapshot());
+        assertTrue(state.dailyLeftSnapshot().isEmpty());
+        assertTrue(state.visitingSnapshot().isEmpty());
         assertEquals(0, state.buyCostCopper);
         assertEquals(0, state.consumedSellableQuantity(1));
         assertEquals(0, state.consumeSurplus(50, 10));
@@ -63,8 +63,8 @@ class ReusableSimulationStateTest {
             assertThrows(IllegalStateException.class, () -> new RecipeSimulator(broken, false)
                     .simulateOnState(root, context(Map.of(), Map.of(), defaultSettings(), Set.of(1)), scratch));
         } finally { scratch.rollbackTo(0); }
-        assertEquals(Map.of(3, 5), scratch.inventory);
-        assertTrue(scratch.dailyLeft.isEmpty());
+        assertEquals(Map.of(3, 5), scratch.inventorySnapshot());
+        assertTrue(scratch.dailyLeftSnapshot().isEmpty());
         assertEquals(0, scratch.consumeSurplus(6, 10));
     }
 

@@ -273,7 +273,7 @@ public final class ForgeProjectPlanner {
     static String assignForge(PlanState state, Recipe r) {
         String best = null;
         long bestScore = 0;
-        for (String key : new java.util.TreeSet<>(state.characterBoundInventory.keySet())) {
+        for (String key : state.sortedOwnerKeys()) {
             if (key.startsWith(PlanState.BANK_PREFIX)) continue;
             long score = 0;
             for (Ingredient i : r.ingredients) score += state.carriedQuantity(key, i.itemId);
