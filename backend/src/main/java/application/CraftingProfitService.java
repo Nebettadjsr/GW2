@@ -207,7 +207,7 @@ public class CraftingProfitService {
                 && !(settings.listingBuy && settings.listingSell);
         PlanCapture capture = new PlanCapture(depthPossible ? visibleIds : Set.of(), CraftingProfitService::depthEligible,
                 candidateBSkip);
-        Map<Integer, CraftResult> resultsByRecipeId = planner.withVendorValues(ItemRepository.vendorValues(inputs.items())).withWallet(inputs.wallet()).evaluateAllCoordinated(
+        Map<Integer, CraftResult> resultsByRecipeId = planner.withVendorValues(inputs.vendorValues()).withWallet(inputs.wallet()).evaluateAllCoordinated(
                 candidates.allRecipes(), inputs.sellableInventory(), inputs.accountBoundInventory(),
                 inputs.characterBoundInventory(), inputs.roster(), inputs.tp(), settings,
                 candidates.allowedRecipeIds(), capture);
@@ -257,7 +257,7 @@ public class CraftingProfitService {
 
         CalculationInputs inputs = loadCalculationInputs(choice, settings, candidates.allRecipes());
 
-        CraftResult row = planner.withVendorValues(ItemRepository.vendorValues(inputs.items())).withWallet(inputs.wallet()).evaluateOneCoordinated(
+        CraftResult row = planner.withVendorValues(inputs.vendorValues()).withWallet(inputs.wallet()).evaluateOneCoordinated(
                 selected, candidates.allRecipes(), inputs.sellableInventory(),
                 inputs.accountBoundInventory(), inputs.characterBoundInventory(), inputs.roster(),
                 inputs.tp(), settings, candidates.allowedRecipeIds());
@@ -271,7 +271,7 @@ public class CraftingProfitService {
                 && row.orderBook.state() == craft.OrderBookResult.State.APPLIED && row.craftableCount == 0;
         SingleCraftExplanation explanation = zeroDepthPlan
                 ? new SingleCraftExplanation(recipeId, selected.outputItemId, 0, true, null)
-                : new SingleCraftExplainer(ItemRepository.vendorValues(inputs.items())).withWallet(inputs.wallet()).explainCoordinatedResult(
+                : new SingleCraftExplainer(inputs.vendorValues()).withWallet(inputs.wallet()).explainCoordinatedResult(
                 selected, candidates.allRecipes(), inputs.sellableInventory(),
                 inputs.accountBoundInventory(), inputs.characterBoundInventory(), inputs.roster(),
                 inputs.tp(), settings, candidates.allowedRecipeIds(), row.craftableCount);
@@ -300,7 +300,7 @@ public class CraftingProfitService {
         lastDepthEligible = eligible.size();
         if (eligible.isEmpty()) return results;
 
-        CraftingPlanner depthPlanner = planner.withVendorValues(ItemRepository.vendorValues(inputs.items()))
+        CraftingPlanner depthPlanner = planner.withVendorValues(inputs.vendorValues())
                 .withWallet(inputs.wallet());
         // Rows the planning pass already captured are not simulated again; only the others (a single-row detail
         // calculation, a row whose capture was not kept) are captured by one extra simulation.
@@ -634,7 +634,8 @@ public class CraftingProfitService {
                                      Map<String, Map<Integer, Integer>> characterBoundInventory,
                                      Map<Integer, PriceQuote> tp,
                                      Map<Integer, ItemRepository.ItemInfo> items,
-                                     Map<Integer, Integer> wallet) {
+                                     Map<Integer, Integer> wallet,
+                                     Map<Integer, Integer> vendorValues) {
     }
 
     private Candidates loadCandidates(DiscChoice choice, CraftingSettings settings) throws SQLException {
@@ -700,7 +701,7 @@ public class CraftingProfitService {
         }
 
         return new CalculationInputs(roster, sellableInv, accountBoundInv, characterBoundInv, tp,
-                items, wallet);
+                items, wallet, Map.copyOf(ItemRepository.vendorValues(items)));
     }
 
     private InventoryRepository.CoordinatedInventory loadOwnedInventory(Connection con, Set<String> names,

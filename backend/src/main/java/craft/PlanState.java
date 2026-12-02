@@ -86,10 +86,51 @@ public class PlanState {
      * (consumption, rollback and applyDelta all go through {@link #writeRaw}). Equal versions therefore mean an
      * unchanged stock, which lets {@link #ownsAnyOf} reuse an earlier answer.
      */
-    private final Map<String, long[]> ownerVersion = new HashMap<>();
+    private final long[] ownerVersion;
+    /** Stock of each owner key by dense index (the same objects as in {@link #characterBoundInventory}). */
+    private final IntIntMap[] stockByOwner;
     private long versionClock = 0;
-    /** Memoized {@link #ownsAnyOf} answers: closure (by identity) -> character -> {charVersion, bankVersion, answer}. */
-    private final java.util.IdentityHashMap<IntSet, Map<String, long[]>> ownsCache = new java.util.IdentityHashMap<>();
+    /** Dense index of every owner key; immutable and shared with copies because owner keys never change. */
+    private final OwnerIndex ownerIndex;
+    /**
+     * Memoized {@link #ownsAnyOf} answers: closure (by identity) -> per character slot {charVersion, bankVersion,
+     * answer} (stride 3, charVersion -1 = not yet computed).
+     */
+    private final java.util.IdentityHashMap<IntSet, long[]> ownsCache = new java.util.IdentityHashMap<>();
+
+    /**
+     * Dense int index for each owner key (characters and Bank keys), plus, per character name, the index of its
+     * carried stock and of its Bank stock ({@code -1} when absent). Built once from the owner key set.
+     */
+    static final class OwnerIndex {
+        private final Map<String, Integer> keyIndex = new HashMap<>();
+        /** Character name -> {characterSlot, carriedKeyIndex, bankKeyIndex}. */
+        private final Map<String, int[]> byCharacter = new HashMap<>();
+        private final int characterCount;
+
+        OwnerIndex(java.util.Collection<String> ownerKeys) {
+            for (String key : ownerKeys) keyIndex.put(key, keyIndex.size());
+            for (String key : ownerKeys) {
+                String name = key.startsWith(BANK_PREFIX) ? key.substring(BANK_PREFIX.length()) : key;
+                byCharacter.computeIfAbsent(name, n -> {
+                    Integer carried = keyIndex.get(n);
+                    Integer bank = keyIndex.get(bankOwnerKey(n));
+                    return new int[] {byCharacter.size(), carried == null ? -1 : carried, bank == null ? -1 : bank};
+                });
+            }
+            this.characterCount = byCharacter.size();
+        }
+
+        int size() {
+            return keyIndex.size();
+        }
+
+        /** Index of {@code ownerKey}, or -1 when it holds no stock. */
+        int indexOf(String ownerKey) {
+            Integer i = keyIndex.get(ownerKey);
+            return i == null ? -1 : i;
+        }
+    }
 
     /** Owner keys never change after construction (writes only touch existing stocks), so the sorted list is built once. */
     private final java.util.List<String> sortedOwnerKeyList;
@@ -235,7 +276,9 @@ public class PlanState {
         for (var e : characterBoundInventory.entrySet()) {
             this.characterBoundInventory.put(e.getKey(), IntIntMap.copyOf(e.getValue()));
         }
-        for (String key : this.characterBoundInventory.keySet()) ownerVersion.put(key, new long[1]);
+        this.ownerIndex = new OwnerIndex(this.characterBoundInventory.keySet());
+        this.ownerVersion = new long[ownerIndex.size()];
+        this.stockByOwner = stocksByIndex();
         this.sortedOwnerKeyList = java.util.List.copyOf(new java.util.TreeSet<>(this.characterBoundInventory.keySet()));
         this.visiting = new IntSet();
         this.dailyLeft = new IntIntMap();
@@ -275,7 +318,9 @@ public class PlanState {
         for (var e : other.characterBoundInventory.entrySet()) {
             this.characterBoundInventory.put(e.getKey(), e.getValue().copy());
         }
-        for (String key : this.characterBoundInventory.keySet()) ownerVersion.put(key, new long[1]);
+        this.ownerIndex = other.ownerIndex;
+        this.ownerVersion = new long[ownerIndex.size()];
+        this.stockByOwner = stocksByIndex();
         this.sortedOwnerKeyList = other.sortedOwnerKeyList;
         this.visiting = other.visiting.copy();
         this.dailyLeft = other.dailyLeft.copy();
@@ -417,7 +462,7 @@ public class PlanState {
                 IntIntMap stock = characterBoundInventory.get(owner);
                 if (stock != null) {
                     writeOrRemove(stock, key, value);
-                    ownerVersion.get(owner)[0] = ++versionClock;
+                    ownerVersion[ownerIndex.indexOf(owner)] = ++versionClock;
                 }
             }
             case DAILY -> writeOrRemove(dailyLeft, key, value);
@@ -688,21 +733,34 @@ public class PlanState {
      * {@code relevant}. Iterates the smaller side; the answer does not depend on iteration order.
      */
     boolean ownsAnyOf(String character, IntSet relevant) {
-        long[] charVersion = ownerVersion.get(character);
-        long[] bankVersion = ownerVersion.get(bankOwnerKey(character));
-        long cv = charVersion == null ? 0 : charVersion[0];
-        long bv = bankVersion == null ? 0 : bankVersion[0];
-        Map<String, long[]> perCharacter = ownsCache.computeIfAbsent(relevant, k -> new HashMap<>());
-        long[] entry = perCharacter.get(character);
-        if (entry != null && entry[0] == cv && entry[1] == bv) return entry[2] != 0;
-        boolean answer = computeOwnsAnyOf(character, relevant);
-        perCharacter.put(character, new long[] {cv, bv, answer ? 1 : 0});
+        int[] slots = ownerIndex.byCharacter.get(character);
+        if (slots == null) return false; // neither carried nor Bank stock exists for this character
+        long[] perCharacter = ownsCache.get(relevant);
+        if (perCharacter == null) {
+            perCharacter = new long[3 * ownerIndex.characterCount];
+            for (int i = 0; i < perCharacter.length; i += 3) perCharacter[i] = -1;
+            ownsCache.put(relevant, perCharacter);
+        }
+        long cv = slots[1] < 0 ? 0 : ownerVersion[slots[1]];
+        long bv = slots[2] < 0 ? 0 : ownerVersion[slots[2]];
+        int at = 3 * slots[0];
+        if (perCharacter[at] == cv && perCharacter[at + 1] == bv) return perCharacter[at + 2] != 0;
+        boolean answer = computeOwnsAnyOf(slots, relevant);
+        perCharacter[at] = cv;
+        perCharacter[at + 1] = bv;
+        perCharacter[at + 2] = answer ? 1 : 0;
         return answer;
     }
 
-    private boolean computeOwnsAnyOf(String character, IntSet relevant) {
-        return ownsAnyOf(characterBoundInventory.get(character), relevant)
-                || ownsAnyOf(characterBoundInventory.get(bankOwnerKey(character)), relevant);
+    private IntIntMap[] stocksByIndex() {
+        IntIntMap[] stocks = new IntIntMap[ownerIndex.size()];
+        for (var e : characterBoundInventory.entrySet()) stocks[ownerIndex.indexOf(e.getKey())] = e.getValue();
+        return stocks;
+    }
+
+    private boolean computeOwnsAnyOf(int[] slots, IntSet relevant) {
+        return (slots[1] >= 0 && ownsAnyOf(stockByOwner[slots[1]], relevant))
+                || (slots[2] >= 0 && ownsAnyOf(stockByOwner[slots[2]], relevant));
     }
 
     private static boolean ownsAnyOf(IntIntMap stock, IntSet relevant) {

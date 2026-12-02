@@ -13,8 +13,20 @@ public class CraftingGraph {
     }
 
     public CraftingGraph(List<Recipe> recipes, Map<Integer, String> itemNames) {
-        this.recipes = List.copyOf(recipes);
-        this.itemNames = Map.copyOf(itemNames);
+        this(Map.copyOf(itemNames), List.copyOf(recipes));
+    }
+
+    /**
+     * Graph that takes over {@code itemNames} without copying it. The caller hands the map over and must neither
+     * keep a reference nor modify it afterwards, so the graph stays an immutable snapshot.
+     */
+    public static CraftingGraph adoptingItemNames(List<Recipe> recipes, Map<Integer, String> itemNames) {
+        return new CraftingGraph(java.util.Collections.unmodifiableMap(itemNames), List.copyOf(recipes));
+    }
+
+    private CraftingGraph(Map<Integer, String> itemNames, List<Recipe> recipes) {
+        this.recipes = recipes;
+        this.itemNames = itemNames;
         Map<Integer, List<Recipe>> byIngredient = new HashMap<>();
 
         for (Recipe recipe : this.recipes) {
