@@ -93,12 +93,16 @@ Start it with **Actions → Run next ready story with Claude → Run workflow** 
 equivalent:
 
 ```sh
-gh workflow run claude.yml --repo Nebettadjsr/GW2 --ref master
+gh workflow run claude.yml --repo Nebettadjsr/GW2 --ref master            # next ready story
+gh workflow run claude.yml --repo Nebettadjsr/GW2 --ref master -f issue=N # exactly story #N
 ```
 
 Only an explicit dispatch starts implementation; labels, comments, merges and pushes do not. The workflow
-requires actor `Nebettadjsr` and `refs/heads/master`, serializes attempts, has a 45-minute timeout and a
-turn limit (`CLAUDE_MAX_TURNS`, default 40, range 1 to 100). One dispatch makes one attempt.
+requires actor `Nebettadjsr` and `refs/heads/master`, has a 45-minute timeout and a turn limit
+(`CLAUDE_MAX_TURNS`, default 40, range 1 to 100). One dispatch makes one attempt. Runs for the same
+requested issue (or all runs without an issue) queue one after another; runs for different requested issues
+may run in parallel. A run labels its story `in-progress` while it works, and the selector skips such
+stories (a label left by an interrupted run is ignored when no other coder run is active). The issue input accepts only a plain number. When to run coders in parallel: [PARALLEL_CODERS.md](PARALLEL_CODERS.md).
 
 What `claude.yml` does, in order:
 

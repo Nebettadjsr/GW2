@@ -2,9 +2,15 @@ name: Run next ready story with Claude
 
 on:
   workflow_dispatch:
+    inputs:
+      issue:
+        description: 'Story issue number to implement (empty: the next ready story). Runs for different issues may run in parallel; see agent/PARALLEL_CODERS.md.'
+        required: false
+        type: string
 
 concurrency:
-  group: claude-implementation
+  # One queue per requested issue; runs without an issue share the "next" queue.
+  group: claude-implementation-${{ inputs.issue || 'next' }}
   cancel-in-progress: false
 
 permissions:
@@ -85,7 +91,18 @@ jobs:
         id: select
         env:
           GH_TOKEN: ${{ github.token }}
+          REQUESTED_ISSUE: ${{ inputs.issue }}
         run: python .github/scripts/select_claude_story.py
+
+      - name: Mark story in progress
+        id: mark
+        if: steps.select.outputs.issue_number != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ISSUE_NUMBER: ${{ steps.select.outputs.issue_number }}
+        run: |
+          gh label create in-progress -R "$GITHUB_REPOSITORY" --color FBCA04 --description 'A coder run is working on this story' 2>/dev/null || true
+          gh issue edit "$ISSUE_NUMBER" -R "$GITHUB_REPOSITORY" --add-label in-progress
 
       - name: Validate story and prepare branch
         id: prepare
@@ -351,3 +368,10 @@ jobs:
           path: ${{ runner.temp }}/claude-recovery
           retention-days: 7
           if-no-files-found: error
+
+      - name: Clear in-progress mark
+        if: ${{ always() && steps.mark.outcome == 'success' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ISSUE_NUMBER: ${{ steps.select.outputs.issue_number }}
+        run: gh issue edit "$ISSUE_NUMBER" -R "$GITHUB_REPOSITORY" --remove-label in-progress || true
