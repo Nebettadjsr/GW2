@@ -155,7 +155,7 @@ class CraftingMaterialDemandBoundsTest {
 
         assertFalse(result.getRoot().isFullySatisfied());
         assertEquals(BlockedReason.MATERIAL_LIMIT, result.getRoot().getBlockedReason());
-        assertEquals(Map.of(300, Integer.MAX_VALUE), state.inventory);
+        assertEquals(Map.of(300, Integer.MAX_VALUE), state.inventorySnapshot());
         assertEquals(0, state.buyCostCopper);
     }
 
@@ -175,7 +175,7 @@ class CraftingMaterialDemandBoundsTest {
         ResolveResult failed = resolver.resolveOneCraft(rejected, context, state);
         assertFalse(failed.getRoot().isFullySatisfied());
         assertEquals(BlockedReason.MATERIAL_LIMIT, failed.getRoot().getBlockedReason());
-        assertEquals(Map.of(300, 2_500), state.inventory);
+        assertEquals(Map.of(300, 2_500), state.inventorySnapshot());
         assertEquals(0, state.buyCostCopper);
 
         ResolveResult retried = resolver.resolveOneCraft(retry, context, state);

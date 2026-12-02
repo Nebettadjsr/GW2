@@ -99,7 +99,7 @@ class MysticForgeBankBoundTest {
         var used = state.consumeInventoryWithBinding(IN, 2, PlanState.forgeAssignee(null));
         assertEquals(2, used.usedBound());
         state.rollbackTo(mark);
-        assertEquals(3, state.characterBoundInventory.get(PlanState.bankOwnerKey("A")).get(IN));
+        assertEquals(3, state.characterBoundSnapshot().get(PlanState.bankOwnerKey("A")).get(IN));
         assertEquals(0, state.consumedBoundQuantity(IN));
     }
 

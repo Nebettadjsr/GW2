@@ -55,7 +55,7 @@ class CraftingTerminalFailurePropagationTest {
                         "the later owned root sibling must never be visited, even speculatively"),
                 () -> assertTrue(state.visitedItems.contains(400)),
                 () -> assertTrue(state.visitedItems.contains(500)),
-                () -> assertEquals(Map.of(300, 1, 600, quantity), state.inventory),
+                () -> assertEquals(Map.of(300, 1, 600, quantity), state.inventorySnapshot()),
                 () -> assertEquals(0, state.buyCostCopper));
     }
 

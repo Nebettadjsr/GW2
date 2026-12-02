@@ -57,6 +57,6 @@ class CraftingResolverBoundMaterialCharacterizationTest {
 
         // The PlanState inventory itself was decremented as normal usable stock, with no
         // trace of it having been off-limits to the selected character.
-        assertEquals(0, state.inventory.getOrDefault(SOULBOUND_MATERIAL_ITEM_ID, 0));
+        assertEquals(0, state.inventorySnapshot().getOrDefault(SOULBOUND_MATERIAL_ITEM_ID, 0));
     }
 }

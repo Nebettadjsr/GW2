@@ -29,11 +29,11 @@ class PlanStateJournalTest {
     }
 
     private static String snapshot(PlanState s) {
-        return "inv=" + new java.util.TreeMap<>(s.inventory)
-                + " bound=" + new java.util.TreeMap<>(s.boundInventory)
-                + " charBound=" + new java.util.TreeMap<>(s.characterBoundInventory)
-                + " visiting=" + new java.util.TreeSet<>(s.visiting)
-                + " daily=" + new java.util.TreeMap<>(s.dailyLeft)
+        return "inv=" + new java.util.TreeMap<>(s.inventorySnapshot())
+                + " bound=" + new java.util.TreeMap<>(s.boundInventorySnapshot())
+                + " charBound=" + new java.util.TreeMap<>(s.characterBoundSnapshot())
+                + " visiting=" + new java.util.TreeSet<>(s.visitingSnapshot())
+                + " daily=" + new java.util.TreeMap<>(s.dailyLeftSnapshot())
                 + " buyCost=" + s.buyCostCopper;
     }
 
@@ -64,11 +64,11 @@ class PlanStateJournalTest {
         int mark = state.mark();
 
         assertEquals(3, state.consumeInventory(100, 3));
-        assertFalse(state.inventory.containsKey(100), "a fully consumed item is removed, not left at 0");
+        assertFalse(state.inventorySnapshot().containsKey(100), "a fully consumed item is removed, not left at 0");
 
         state.rollbackTo(mark);
 
-        assertEquals(3, state.inventory.get(100));
+        assertEquals(3, state.inventorySnapshot().get(100));
     }
 
     @Test

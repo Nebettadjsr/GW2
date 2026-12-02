@@ -445,12 +445,12 @@ public class CraftingResolver {
 
         // Characters owning no carried/own-Bank stock of anything this step can transitively consume all produce the
         // identical attempt; only the LAST of them is tried (it is the one the ">=" tie rule would have kept).
-        Set<Integer> relevantClosure = ownerRelevantClosure(recipe, ctx);
+        IntSet relevantClosure = ownerRelevantClosure(recipe, ctx);
         int lastUnbound = -1;
         // Each trial rolls back to the starting state, so one answer per character holds for both loops.
         boolean[] owns = new boolean[eligible.size()];
         for (int i = 0; i < eligible.size(); i++) {
-            owns[i] = ownsRelevantStock(state, eligible.get(i), relevantClosure);
+            owns[i] = state.ownsAnyOf(eligible.get(i), relevantClosure);
             if (!owns[i]) lastUnbound = i;
         }
         for (int i = 0; i < eligible.size(); i++) {
@@ -546,20 +546,20 @@ public class CraftingResolver {
         return ids;
     }
 
-    private final Map<Recipe, Set<Integer>> ownerClosureCache = new java.util.IdentityHashMap<>();
+    private final Map<Recipe, IntSet> ownerClosureCache = new java.util.IdentityHashMap<>();
 
     /** Immutable fact: every item the recipe's whole candidate subtree (and wallet-currency producers) could consume. */
-    private Set<Integer> ownerRelevantClosure(Recipe recipe, PlannerContext ctx) {
-        Set<Integer> cached = ownerClosureCache.get(recipe);
+    private IntSet ownerRelevantClosure(Recipe recipe, PlannerContext ctx) {
+        IntSet cached = ownerClosureCache.get(recipe);
         if (cached != null) return cached;
-        Set<Integer> ids = new java.util.HashSet<>();
+        IntSet ids = new IntSet();
         java.util.ArrayDeque<Recipe> todo = new java.util.ArrayDeque<>();
         Set<Recipe> seen = java.util.Collections.newSetFromMap(new java.util.IdentityHashMap<>());
         todo.add(recipe);
         while (!todo.isEmpty()) {
             Recipe r = todo.poll();
             if (!seen.add(r)) continue;
-            ids.addAll(carriedRelevantItems(r));
+            for (int relevantId : carriedRelevantItems(r)) ids.add(relevantId);
             for (Ingredient ing : r.ingredients) todo.addAll(ctx.recipesByOutput.getOrDefault(ing.itemId, List.of()));
             for (CurrencyRequirement c : r.currencies) {
                 CurrencyProduction.forCurrency(c.currencyId())
@@ -568,23 +568,6 @@ public class CraftingResolver {
         }
         ownerClosureCache.put(recipe, ids);
         return ids;
-    }
-
-    private static boolean ownsRelevantStock(PlanState state, String character, Set<Integer> relevant) {
-        for (String key : new String[]{character, PlanState.bankOwnerKey(character)}) {
-            Map<Integer, Integer> stock = state.characterBoundInventory.get(key);
-            if (stock == null || stock.isEmpty()) continue;
-            // Iterate the smaller collection; the answer (some relevant item has positive stock) is identical.
-            if (stock.size() < relevant.size()) {
-                for (Map.Entry<Integer, Integer> e : stock.entrySet()) {
-                    Integer qty = e.getValue();
-                    if (qty != null && qty > 0 && relevant.contains(e.getKey())) return true;
-                }
-            } else {
-                for (int id : relevant) if (stock.getOrDefault(id, 0) > 0) return true;
-            }
-        }
-        return false;
     }
 
     /** Items a Forge assignee's carried stock can affect: the step's own inputs and wallet-currency producers. */

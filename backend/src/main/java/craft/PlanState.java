@@ -1,9 +1,7 @@
 package craft;
 
 import java.util.HashMap;
-import java.util.HashSet;
 import java.util.Map;
-import java.util.Set;
 
 /**
  * Mutable planning state for one recipe's simulation: what is still owned, which items are
@@ -28,9 +26,9 @@ import java.util.Set;
  */
 public class PlanState {
 
-    public final Map<Integer, Integer> inventory;
-    private final Map<Integer, Integer> initialSellableInventory;
-    private final Map<Integer, Integer> initialBoundTotals;
+    private final IntIntMap inventory;
+    private final IntIntMap initialSellableInventory;
+    private final IntIntMap initialBoundTotals;
     /**
      * Immutable INITIAL owner facts, shared by every copy (never another account's data): sorted Bank keys and
      * item -> carried (non-Bank) owners holding it initially. Consumption/rollback only ever lowers or restores
@@ -45,7 +43,7 @@ public class PlanState {
      * charged Trading-Post opportunity cost. Empty for callers that only ever populate
      * {@link #inventory} (today's production call path), so existing behavior is unchanged.
      */
-    public final Map<Integer, Integer> boundInventory;
+    private final IntIntMap boundInventory;
 
     /**
      * Soulbound-and-usable owned quantity, per owning character (DOMAIN_SPEC.md section 2.2.1's
@@ -56,7 +54,7 @@ public class PlanState {
      * populate {@link #boundInventory} directly (today's single-character call path), so
      * existing behavior is unchanged for them.
      */
-    public final Map<String, Map<Integer, Integer>> characterBoundInventory;
+    private final Map<String, IntIntMap> characterBoundInventory;
 
     /** Prefix of {@link #characterBoundInventory} keys holding character-bound stock that sits in the Bank. */
     static final String BANK_PREFIX = "\u0000bank:";
@@ -83,10 +81,10 @@ public class PlanState {
         return assignee;
     }
 
-    public final Set<Integer> visiting;
-    public final Map<Integer, Integer> dailyLeft;
+    private final IntSet visiting;
+    private final IntIntMap dailyLeft;
     // Already paid for by earlier steps of this simulation, never valued as owned stock.
-    private final Map<Integer, Integer> surplus = new HashMap<>();
+    private final IntIntMap surplus;
 
     /** DOMAIN_SPEC.md: most units of one material item ID one candidate recipe plan may require. */
     public static final int MAX_MATERIAL_UNITS = 2_500;
@@ -137,14 +135,14 @@ public class PlanState {
     }
 
     // Required units per material item ID in this plan, owned and purchased alike. Journalled.
-    private final Map<Integer, Integer> demand = new HashMap<>();
+    private final IntIntMap demand;
 
     // Currency units consumed so far by this plan, per currency id (not item id). One account-wide pool
     // shared by nested and repeated crafts; journalled so a failed attempt/alternative restores it.
-    private final Map<Integer, Integer> currencySpent = new HashMap<>();
+    private final IntIntMap currencySpent;
     // Currency units credited so far by production batches in this plan (for example Peer Reviewed Research
     // awarding Research Notes); journalled with everything else so a rejected attempt leaves no credit behind.
-    private final Map<Integer, Integer> currencyProduced = new HashMap<>();
+    private final IntIntMap currencyProduced;
 
     public int buyCostCopper = 0;
 
@@ -213,24 +211,34 @@ public class PlanState {
     public PlanState(Map<Integer, Integer> sellableInventory,
                       Map<Integer, Integer> accountBoundInventory,
                       Map<String, Map<Integer, Integer>> characterBoundInventory) {
-        this.inventory = new HashMap<>(sellableInventory);
-        this.initialSellableInventory = Map.copyOf(sellableInventory);
-        Map<Integer, Integer> boundTotals = new HashMap<>(accountBoundInventory);
-        for (var stock : characterBoundInventory.values()) stock.forEach((k, v) -> boundTotals.merge(k, v, Integer::sum));
-        this.initialBoundTotals = Map.copyOf(boundTotals);
-        this.boundInventory = new HashMap<>(accountBoundInventory);
+        this.initialSellableInventory = IntIntMap.copyOf(sellableInventory);
+        this.inventory = initialSellableInventory.copy();
+        IntIntMap boundTotals = IntIntMap.copyOf(accountBoundInventory);
+        for (var stock : characterBoundInventory.values()) {
+            for (var item : stock.entrySet()) boundTotals.add(item.getKey(), item.getValue());
+        }
+        this.initialBoundTotals = boundTotals;
+        this.boundInventory = IntIntMap.copyOf(accountBoundInventory);
         this.characterBoundInventory = new HashMap<>();
         for (var e : characterBoundInventory.entrySet()) {
-            this.characterBoundInventory.put(e.getKey(), new HashMap<>(e.getValue()));
+            this.characterBoundInventory.put(e.getKey(), IntIntMap.copyOf(e.getValue()));
         }
-        this.visiting = new HashSet<>();
-        this.dailyLeft = new HashMap<>();
+        this.visiting = new IntSet();
+        this.dailyLeft = new IntIntMap();
+        this.surplus = new IntIntMap();
+        this.demand = new IntIntMap();
+        this.currencySpent = new IntIntMap();
+        this.currencyProduced = new IntIntMap();
         java.util.List<String> bank = new java.util.ArrayList<>();
         Map<Integer, java.util.List<String>> carried = new HashMap<>();
+        // Owner order is the order of this state's own HashMap, exactly as before the primitive maps.
         for (var e : this.characterBoundInventory.entrySet()) {
             if (e.getKey().startsWith(BANK_PREFIX)) { bank.add(e.getKey()); continue; }
-            for (var item : e.getValue().entrySet()) {
-                if (item.getValue() > 0) carried.computeIfAbsent(item.getKey(), k -> new java.util.ArrayList<>()).add(e.getKey());
+            IntIntMap stock = e.getValue();
+            for (int sl = 0, n = stock.slotCount(); sl < n; sl++) {
+                if (stock.slotUsed(sl) && stock.slotValue(sl) > 0) {
+                    carried.computeIfAbsent(stock.slotKey(sl), k -> new java.util.ArrayList<>()).add(e.getKey());
+                }
             }
         }
         java.util.Collections.sort(bank);
@@ -243,23 +251,23 @@ public class PlanState {
      * be rolled back past its own creation, which is exactly what its users want.
      */
     public PlanState(PlanState other) {
-        this.inventory = new HashMap<>(other.inventory);
+        this.inventory = other.inventory.copy();
         this.initialSellableInventory = other.initialSellableInventory;
         this.initialBoundTotals = other.initialBoundTotals;
         this.initialBankKeys = other.initialBankKeys;
         this.initialCarriedOwners = other.initialCarriedOwners;
-        this.boundInventory = new HashMap<>(other.boundInventory);
+        this.boundInventory = other.boundInventory.copy();
         this.characterBoundInventory = new HashMap<>();
         for (var e : other.characterBoundInventory.entrySet()) {
-            this.characterBoundInventory.put(e.getKey(), new HashMap<>(e.getValue()));
+            this.characterBoundInventory.put(e.getKey(), e.getValue().copy());
         }
-        this.visiting = new HashSet<>(other.visiting);
-        this.dailyLeft = new HashMap<>(other.dailyLeft);
+        this.visiting = other.visiting.copy();
+        this.dailyLeft = other.dailyLeft.copy();
         this.buyCostCopper = other.buyCostCopper;
-        this.surplus.putAll(other.surplus);
-        this.demand.putAll(other.demand);
-        this.currencySpent.putAll(other.currencySpent);
-        this.currencyProduced.putAll(other.currencyProduced);
+        this.surplus = other.surplus.copy();
+        this.demand = other.demand.copy();
+        this.currencySpent = other.currencySpent.copy();
+        this.currencyProduced = other.currencyProduced.copy();
         this.work = other.work;
     }
 
@@ -371,7 +379,7 @@ public class PlanState {
             case SELLABLE -> valueOrAbsent(inventory, key);
             case ACCOUNT_BOUND -> valueOrAbsent(boundInventory, key);
             case CHARACTER_BOUND -> {
-                Map<Integer, Integer> stock = characterBoundInventory.get(owner);
+                IntIntMap stock = characterBoundInventory.get(owner);
                 yield stock == null ? ABSENT : valueOrAbsent(stock, key);
             }
             case DAILY -> valueOrAbsent(dailyLeft, key);
@@ -390,7 +398,7 @@ public class PlanState {
             case SELLABLE -> writeOrRemove(inventory, key, value);
             case ACCOUNT_BOUND -> writeOrRemove(boundInventory, key, value);
             case CHARACTER_BOUND -> {
-                Map<Integer, Integer> stock = characterBoundInventory.get(owner);
+                IntIntMap stock = characterBoundInventory.get(owner);
                 if (stock != null) writeOrRemove(stock, key, value);
             }
             case DAILY -> writeOrRemove(dailyLeft, key, value);
@@ -407,12 +415,11 @@ public class PlanState {
         }
     }
 
-    private static int valueOrAbsent(Map<Integer, Integer> map, int key) {
-        Integer v = map.get(key);
-        return v == null ? ABSENT : v;
+    private static int valueOrAbsent(IntIntMap map, int key) {
+        return map.get(key, ABSENT);
     }
 
-    private static void writeOrRemove(Map<Integer, Integer> map, int key, int value) {
+    private static void writeOrRemove(IntIntMap map, int key, int value) {
         if (value == ABSENT) map.remove(key);
         else map.put(key, value);
     }
@@ -420,15 +427,15 @@ public class PlanState {
     // ---------------- journalled mutations ----------------
 
     public void addSurplus(int itemId, int quantity) {
-        if (quantity > 0) setValue(SURPLUS, itemId, null, Math.addExact(surplus.getOrDefault(itemId, 0), quantity));
+        if (quantity > 0) setValue(SURPLUS, itemId, null, Math.addExact(surplus.get(itemId, 0), quantity));
     }
 
     public int surplusOf(int itemId) {
-        return surplus.getOrDefault(itemId, 0);
+        return surplus.get(itemId, 0);
     }
 
     public int consumeSurplus(int itemId, int wanted) {
-        int have = surplus.getOrDefault(itemId, 0);
+        int have = surplus.get(itemId, 0);
         int used = Math.min(have, wanted);
         if (used > 0) setValue(SURPLUS, itemId, null, have == used ? ABSENT : have - used);
         return used;
@@ -446,7 +453,7 @@ public class PlanState {
      */
     public boolean reserveDemand(int itemId, long quantity) {
         if (quantity < 0 || quantity > MAX_MATERIAL_UNITS) return false;
-        long total = demand.getOrDefault(itemId, 0) + quantity;
+        long total = demand.get(itemId, 0) + quantity;
         if (total > MAX_MATERIAL_UNITS) return false;
         if (quantity > 0) setValue(DEMAND, itemId, null, (int) total);
         return true;
@@ -457,7 +464,7 @@ public class PlanState {
      * {@code balance} (null = unknown) cannot cover it; {@code enforce=false} tallies without limiting.
      */
     public boolean spendCurrency(int currencyId, long quantity, Integer balance, boolean enforce) {
-        long total = currencySpent.getOrDefault(currencyId, 0) + quantity;
+        long total = currencySpent.get(currencyId, 0) + quantity;
         if (total > Integer.MAX_VALUE) throw new ArithmeticException("currency spending out of range");
         if (enforce && (balance == null || total > balance)) return false;
         if (quantity > 0) setValue(CURRENCY_SPENT, currencyId, null, (int) total);
@@ -466,23 +473,23 @@ public class PlanState {
 
     /** Credits {@code quantity} units of a currency produced by an accepted production batch of this plan. */
     public void creditCurrency(int currencyId, long quantity) {
-        long total = currencyProduced.getOrDefault(currencyId, 0) + quantity;
+        long total = currencyProduced.get(currencyId, 0) + quantity;
         if (total > Integer.MAX_VALUE) throw new ArithmeticException("currency credit out of range");
         if (quantity > 0) setValue(CURRENCY_PRODUCED, currencyId, null, (int) total);
     }
 
     /** Units of this currency credited by production batches so far (not the account wallet balance). */
     public int currencyProduced(int currencyId) {
-        return currencyProduced.getOrDefault(currencyId, 0);
+        return currencyProduced.get(currencyId, 0);
     }
 
     public int currencySpent(int currencyId) {
-        return currencySpent.getOrDefault(currencyId, 0);
+        return currencySpent.get(currencyId, 0);
     }
 
     /** Immutable copy of cumulative currency spending, following journalled rollback. */
     public Map<Integer, Integer> currencySpentSnapshot() {
-        return currencySpent.isEmpty() ? Map.of() : Map.copyOf(currencySpent);
+        return currencySpent.isEmpty() ? Map.of() : Map.copyOf(currencySpent.toMap());
     }
 
     /** True while {@code itemId} is being resolved higher up the current recursion (cycle guard). */
@@ -500,7 +507,7 @@ public class PlanState {
 
     /** Daily-craft operations still available for {@code itemId}, defaulting to {@code ifAbsent}. */
     public int dailyLeft(int itemId, int ifAbsent) {
-        return dailyLeft.getOrDefault(itemId, ifAbsent);
+        return dailyLeft.get(itemId, ifAbsent);
     }
 
     public void setDailyLeft(int itemId, int value) {
@@ -512,8 +519,8 @@ public class PlanState {
     }
 
     /** Takes up to {@code wanted} from a sellable/account-bound pool (returns 0 when nothing is taken), journalling the new value. */
-    private int consumeFrom(int kind, Map<Integer, Integer> pool, String owner, int itemId, int wanted) {
-        int have = pool.getOrDefault(itemId, 0);
+    private int consumeFrom(int kind, IntIntMap pool, String owner, int itemId, int wanted) {
+        int have = pool.get(itemId, 0);
         int used = Math.min(have, wanted);
         if (used <= 0) return 0;
 
@@ -524,14 +531,14 @@ public class PlanState {
 
     /** Cumulative consumption follows the journalled inventory, including speculative rollback. */
     public int consumedSellableQuantity(int itemId) {
-        return initialSellableInventory.getOrDefault(itemId, 0) - inventory.getOrDefault(itemId, 0);
+        return initialSellableInventory.get(itemId, 0) - inventory.get(itemId, 0);
     }
 
     /** Cumulative account-bound plus soulbound consumption, following journalled rollback. */
     public int consumedBoundQuantity(int itemId) {
-        int remaining = boundInventory.getOrDefault(itemId, 0);
-        for (var stock : characterBoundInventory.values()) remaining += stock.getOrDefault(itemId, 0);
-        return initialBoundTotals.getOrDefault(itemId, 0) - remaining;
+        int remaining = boundInventory.get(itemId, 0);
+        for (IntIntMap stock : characterBoundInventory.values()) remaining += stock.get(itemId, 0);
+        return initialBoundTotals.get(itemId, 0) - remaining;
     }
 
     /**
@@ -607,9 +614,9 @@ public class PlanState {
     }
 
     private int consumeCharacterStock(String key, int itemId, int wanted) {
-        Map<Integer, Integer> stock = characterBoundInventory.get(key);
+        IntIntMap stock = characterBoundInventory.get(key);
         if (stock == null) return 0;
-        int have = stock.getOrDefault(itemId, 0);
+        int have = stock.get(itemId, 0);
         int used = Math.min(have, wanted);
         if (used > 0) setValue(CHARACTER_BOUND, itemId, key, have > used ? have - used : ABSENT);
         return used;
@@ -627,8 +634,86 @@ public class PlanState {
 
     /** Current carried quantity of {@code itemId} for owner key {@code owner}. */
     int carriedQuantity(String owner, int itemId) {
-        Map<Integer, Integer> stock = characterBoundInventory.get(owner);
-        return stock == null ? 0 : stock.getOrDefault(itemId, 0);
+        IntIntMap stock = characterBoundInventory.get(owner);
+        return stock == null ? 0 : stock.get(itemId, 0);
+    }
+
+    // ---------------- narrow read access (replaces the former public map fields) ----------------
+
+    /** Current sellable quantity of {@code itemId}. */
+    public int inventoryQuantity(int itemId) {
+        return inventory.get(itemId, 0);
+    }
+
+    /** Current account-bound quantity of {@code itemId}. */
+    public int accountBoundQuantity(int itemId) {
+        return boundInventory.get(itemId, 0);
+    }
+
+    /** True when any sellable, bound, character or surplus stock of {@code itemId} remains. */
+    boolean hasOwned(int itemId) {
+        if (inventory.get(itemId, 0) > 0 || boundInventory.get(itemId, 0) > 0 || surplusOf(itemId) > 0) return true;
+        for (IntIntMap perCharacter : characterBoundInventory.values()) {
+            if (perCharacter.get(itemId, 0) > 0) return true;
+        }
+        return false;
+    }
+
+    /** Owner keys (characters and Bank keys) in sorted order: the defined iteration order for owner-dependent results. */
+    java.util.SortedSet<String> sortedOwnerKeys() {
+        return new java.util.TreeSet<>(characterBoundInventory.keySet());
+    }
+
+    /**
+     * True when {@code character}'s carried stock or own Bank stock holds a positive quantity of any item in
+     * {@code relevant}. Iterates the smaller side; the answer does not depend on iteration order.
+     */
+    boolean ownsAnyOf(String character, IntSet relevant) {
+        return ownsAnyOf(characterBoundInventory.get(character), relevant)
+                || ownsAnyOf(characterBoundInventory.get(bankOwnerKey(character)), relevant);
+    }
+
+    private static boolean ownsAnyOf(IntIntMap stock, IntSet relevant) {
+        if (stock == null || stock.isEmpty()) return false;
+        if (stock.size() < relevant.size()) {
+            for (int s = 0, n = stock.slotCount(); s < n; s++) {
+                if (stock.slotUsed(s) && stock.slotValue(s) > 0 && relevant.contains(stock.slotKey(s))) return true;
+            }
+        } else {
+            for (int s = 0, n = relevant.slotCount(); s < n; s++) {
+                if (relevant.slotUsed(s) && stock.get(relevant.slotKey(s), 0) > 0) return true;
+            }
+        }
+        return false;
+    }
+
+    /** Boxed snapshot of the sellable inventory (tests and cold callers only). */
+    public Map<Integer, Integer> inventorySnapshot() {
+        return inventory.toMap();
+    }
+
+    /** Boxed snapshot of the account-bound inventory (tests and cold callers only). */
+    public Map<Integer, Integer> boundInventorySnapshot() {
+        return boundInventory.toMap();
+    }
+
+    /** Boxed snapshot of per-owner bound stock (tests and cold callers only). */
+    public Map<String, Map<Integer, Integer>> characterBoundSnapshot() {
+        Map<String, Map<Integer, Integer>> out = new HashMap<>();
+        characterBoundInventory.forEach((k, v) -> out.put(k, v.toMap()));
+        return out;
+    }
+
+    /** Boxed snapshot of remaining daily allowances (tests and cold callers only). */
+    public Map<Integer, Integer> dailyLeftSnapshot() {
+        return dailyLeft.toMap();
+    }
+
+    /** Sorted ids currently being resolved (tests and cold callers only). */
+    public java.util.List<Integer> visitingSnapshot() {
+        java.util.List<Integer> out = new java.util.ArrayList<>();
+        for (int id : visiting.sortedKeys()) out.add(id);
+        return out;
     }
 
     public record InventoryConsumption(int usedBound, int usedSellable) {
