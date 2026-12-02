@@ -69,7 +69,7 @@ public class RecipeSimulator {
             PlannerContext ctx,
             PlanState baseState
                                                 ) {
-        return simulateOnState(recipe, ctx, new PlanState(baseState));
+        return simulateOnState(recipe, ctx, PlanState.journalledCopy(baseState));
     }
 
     /** Caller owns this state exclusively and restores it after the recipe, including on failure. */
@@ -98,19 +98,30 @@ public class RecipeSimulator {
             }
             return replayed;
         }
-        // The owned-first candidate starts from the same state; it runs on a copy so the live state is
-        // used exactly once, by the per-craft cheapest-route plan.
-        PlanState ownedFirstStart = new PlanState(state);
+        // Plan (a) runs on the live state, its net effect is captured and rolled back so plan (b) starts from the
+        // identical state without a full copy. The work counter is shared and never journalled (as it was with a copy).
+        // A state that drops committed journal entries (not reusable) cannot roll back past an accepted craft: it
+        // keeps the copy.
+        boolean journalled = state.isReusable();
+        PlanState ownedFirstStart = journalled ? state : new PlanState(state);
+        int mark = state.mark();
 
         // DOMAIN_SPEC.md section 22 plan (a): each craft takes the route with the lowest effective cost.
         int workBeforeA = state.workUsed();
         RecipeSimulationResult result = timedRoute(recipe, ctx, state, SimulationRoute.PER_CRAFT);
+        int workA = state.workUsed() - workBeforeA;
+        PlanState.Delta effectA = null;
+        if (journalled) {
+            effectA = state.captureDelta(mark);
+            state.rollbackTo(mark);
+        }
         // Plan (b): owned materials first (a no-buy pass, then the requested policy). The plan with the higher
         // total profit for its reported count wins; a tie keeps (a).
         CandidateBSkip skipMode = candidateCounts == null ? CandidateBSkip.OFF : candidateCounts.skipMode();
-        boolean skippable = skipMode != CandidateBSkip.OFF && ownedFirstCannotWin(recipe, ctx, ownedFirstStart, state.workUsed() - workBeforeA);
+        boolean skippable = skipMode != CandidateBSkip.OFF && ownedFirstCannotWin(recipe, ctx, ownedFirstStart, workA);
         if (skippable && skipMode == CandidateBSkip.ON) {
             candidateCounts.skipDecided(false);
+            if (journalled) state.applyDelta(effectA);
             return result;
         }
         RecipeSimulationResult ownedFirst = timedRoute(recipe, ctx, ownedFirstStart, SimulationRoute.OWNED_FIRST);
@@ -119,6 +130,10 @@ public class RecipeSimulator {
             if (ownedFirstWins(recipe, ctx, ownedFirst, result)) selected = ownedFirst;
         } catch (ArithmeticException outOfRange) {
             // an unrepresentable candidate never displaces the per-craft plan
+        }
+        if (journalled && selected == result) {
+            state.rollbackTo(mark);
+            state.applyDelta(effectA);
         }
         if (candidateCounts != null) candidateCounts.candidatesCompared(selected == ownedFirst);
         // The work counter is shared by both candidates: a refusal in either leaves the root's exploration

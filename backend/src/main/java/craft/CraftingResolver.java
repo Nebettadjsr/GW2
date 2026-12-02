@@ -447,12 +447,15 @@ public class CraftingResolver {
         // identical attempt; only the LAST of them is tried (it is the one the ">=" tie rule would have kept).
         Set<Integer> relevantClosure = ownerRelevantClosure(recipe, ctx);
         int lastUnbound = -1;
+        // Each trial rolls back to the starting state, so one answer per character holds for both loops.
+        boolean[] owns = new boolean[eligible.size()];
         for (int i = 0; i < eligible.size(); i++) {
-            if (!ownsRelevantStock(state, eligible.get(i), relevantClosure)) lastUnbound = i;
+            owns[i] = ownsRelevantStock(state, eligible.get(i), relevantClosure);
+            if (!owns[i]) lastUnbound = i;
         }
         for (int i = 0; i < eligible.size(); i++) {
             String character = eligible.get(i);
-            if (i != lastUnbound && !ownsRelevantStock(state, character, relevantClosure)) continue;
+            if (i != lastUnbound && !owns[i]) continue;
             ResolvedNeed attempt = tryCraftAssigned(itemId, qtyRequested, recipe, ctx, state, character);
             if (isBetterCraftAttempt(attempt, best, ctx.minimizeBuyCost)) {
                 best = attempt;
