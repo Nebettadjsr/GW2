@@ -146,6 +146,29 @@ public class PlannerContext {
                 coordinatedRoster, eligibleCharactersByRecipeId, vendorValues, wallet, walletMode, true, noteEstimateHolder);
     }
 
+    /**
+     * Per-context memo of {@link #seedPromotion}: the answer depends only on the item id and this context
+     * (its recipes, settings, allowed set and roster), none of which change after construction. Not shared with
+     * derived contexts, whose settings may differ. Value: empty list = no promotion, else the single recipe.
+     */
+    private final Map<Integer, List<Recipe>> seedPromotionByItem = new ConcurrentHashMap<>();
+
+    /** The self-seeded variable Forge promotion for {@code itemId} that really gains units per batch, or null. */
+    Recipe seedPromotion(int itemId) {
+        List<Recipe> known = seedPromotionByItem.get(itemId);
+        if (known == null) {
+            known = List.of();
+            for (Recipe r : recipesByOutput.getOrDefault(itemId, List.of())) {
+                if (CraftingResolver.isPromotion(r) && isPerformable(r)) {
+                    known = List.of(r);
+                    break;
+                }
+            }
+            seedPromotionByItem.put(itemId, known);
+        }
+        return known.isEmpty() ? null : known.get(0);
+    }
+
     public boolean isCoordinated() {
         return coordinatedRoster != null;
     }

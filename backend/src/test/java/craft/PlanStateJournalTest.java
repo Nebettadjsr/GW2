@@ -199,6 +199,43 @@ class PlanStateJournalTest {
     }
 
     @Test
+    void ownsAnyOfOwnerIndexCoversCarriedOnlyBankOnlyAndUnknownOwnersAndCopies() {
+        PlanState state = new PlanState(Map.of(), Map.of(), Map.of(
+                "Carrier", new HashMap<>(Map.of(1, 2)),
+                "Both", new HashMap<>(Map.of(2, 1)),
+                PlanState.bankOwnerKey("Both"), new HashMap<>(Map.of(3, 1)),
+                PlanState.bankOwnerKey("BankOnly"), new HashMap<>(Map.of(4, 5)),
+                PlanState.bankOwnerKey(null), new HashMap<>(Map.of(9, 1))));
+        IntSet one = new IntSet();
+        one.add(1);
+        IntSet three = new IntSet();
+        three.add(3);
+        IntSet four = new IntSet();
+        four.add(4);
+
+        assertTrue(state.ownsAnyOf("Carrier", one));
+        assertFalse(state.ownsAnyOf("Carrier", three));
+        assertTrue(state.ownsAnyOf("Both", three), "own Bank stock counts");
+        assertFalse(state.ownsAnyOf("Both", four), "another owner's Bank stock does not");
+        assertTrue(state.ownsAnyOf("BankOnly", four), "character without carried stock still owns its Bank stock");
+        assertFalse(state.ownsAnyOf("BankOnly", one));
+        assertFalse(state.ownsAnyOf("Nobody", one));
+
+        int mark = state.mark();
+        assertEquals(5, state.consumeInventoryWithBinding(4, 5, "BankOnly").usedBound());
+        assertFalse(state.ownsAnyOf("BankOnly", four), "Bank-only consumption is seen");
+        assertTrue(state.ownsAnyOf("Both", three), "other owners are unaffected");
+        state.rollbackTo(mark);
+        assertTrue(state.ownsAnyOf("BankOnly", four), "rollback restores Bank-only ownership");
+
+        PlanState copy = new PlanState(state);
+        assertTrue(copy.ownsAnyOf("BankOnly", four));
+        copy.consumeInventoryWithBinding(4, 5, "BankOnly");
+        assertFalse(copy.ownsAnyOf("BankOnly", four));
+        assertTrue(state.ownsAnyOf("BankOnly", four), "the copy has its own versions and cache");
+    }
+
+    @Test
     void ownsAnyOfFollowsStockChangesIncludingRollbackAndDelta() {
         PlanState state = new PlanState(Map.of(), Map.of(), Map.of(
                 "Hero", new HashMap<>(Map.of(400, 3)),

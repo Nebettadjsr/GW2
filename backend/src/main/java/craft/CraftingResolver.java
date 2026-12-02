@@ -166,10 +166,7 @@ public class CraftingResolver {
 
     /** The self-seeded variable Forge promotion for {@code itemId} that really gains units per batch, or null. */
     private static Recipe seedPromotion(int itemId, PlannerContext ctx) {
-        for (Recipe r : ctx.recipesByOutput.getOrDefault(itemId, List.of())) {
-            if (isPromotion(r) && ctx.isPerformable(r)) return r;
-        }
-        return null;
+        return ctx.seedPromotion(itemId);
     }
 
     /** A guaranteed-gain self-seeded variable route: each batch's minimum exceeds the seed it consumes. */

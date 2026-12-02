@@ -119,7 +119,7 @@ public class CraftingGraphCache {
         itemRepo.loadItems(con, itemIds).forEach((itemId, item) -> {
             if (item.name != null) itemNames.put(itemId, item.name);
         });
-        return new CraftingGraph(recipes, itemNames);
+        return CraftingGraph.adoptingItemNames(recipes, itemNames);
     }
 
     private static Set<Integer> referencedItemIds(List<Recipe> recipes) {

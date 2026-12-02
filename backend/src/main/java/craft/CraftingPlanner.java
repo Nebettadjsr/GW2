@@ -51,7 +51,7 @@ public class CraftingPlanner {
      * (DOMAIN_SPEC.md 11.2 step 2), keyed by item id; non-positive values mean "no vendor value".
      */
     public CraftingPlanner withVendorValues(Map<Integer, Integer> vendorValues) {
-        return vendorValues.equals(this.vendorValues) ? this : new CraftingPlanner(Map.copyOf(vendorValues), reuseSimulationState, wallet);
+        return vendorValues == this.vendorValues || vendorValues.equals(this.vendorValues) ? this : new CraftingPlanner(Map.copyOf(vendorValues), reuseSimulationState, wallet);
     }
 
     /** A planner spending from this account wallet (currency id to balance); {@code null} means unknown. */

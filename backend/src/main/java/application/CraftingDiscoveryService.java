@@ -343,7 +343,7 @@ public class CraftingDiscoveryService {
         CalculationInputs inputs =
                 loadCalculationInputs(oneCraftSettings, choice.charName, candidates.allRecipes());
 
-        Map<Integer, CraftResult> results = planner.withVendorValues(ItemRepository.vendorValues(inputs.items())).withWallet(inputs.wallet()).evaluateAllSingleCraft(
+        Map<Integer, CraftResult> results = planner.withVendorValues(inputs.vendorValues()).withWallet(inputs.wallet()).evaluateAllSingleCraft(
                 candidates.allRecipes(), inputs.sellableInventory(), inputs.boundInventory(),
                 inputs.tp(), oneCraftSettings, candidates.usableRecipeIds());
 
@@ -389,11 +389,11 @@ public class CraftingDiscoveryService {
         CalculationInputs inputs =
                 loadCalculationInputs(oneCraftSettings, choice.charName, candidates.allRecipes());
 
-        CraftResult row = planner.withVendorValues(ItemRepository.vendorValues(inputs.items())).withWallet(inputs.wallet()).evaluateSingleCraft(
+        CraftResult row = planner.withVendorValues(inputs.vendorValues()).withWallet(inputs.wallet()).evaluateSingleCraft(
                 selected, candidates.allRecipes(), inputs.sellableInventory(),
                 inputs.boundInventory(), inputs.tp(), oneCraftSettings, candidates.usableRecipeIds());
 
-        SingleCraftExplanation explanation = new SingleCraftExplainer(ItemRepository.vendorValues(inputs.items())).withWallet(inputs.wallet()).explainIndividual(
+        SingleCraftExplanation explanation = new SingleCraftExplainer(inputs.vendorValues()).withWallet(inputs.wallet()).explainIndividual(
                 selected, candidates.allRecipes(), inputs.sellableInventory(),
                 inputs.boundInventory(), inputs.tp(), oneCraftSettings, candidates.usableRecipeIds());
 
@@ -454,7 +454,8 @@ public class CraftingDiscoveryService {
                                      Map<Integer, Integer> boundInventory,
                                      Map<Integer, PriceQuote> tp,
                                      Map<Integer, ItemRepository.ItemInfo> items,
-                                     Map<Integer, Integer> wallet) {
+                                     Map<Integer, Integer> wallet,
+                                     Map<Integer, Integer> vendorValues) {
     }
 
     private Candidates loadCandidates(DiscChoice choice) throws SQLException {
@@ -553,7 +554,8 @@ public class CraftingDiscoveryService {
             }
         }
 
-        return new CalculationInputs(sellableInv, boundInv, tp, items, wallet);
+        return new CalculationInputs(sellableInv, boundInv, tp, items, wallet,
+                Map.copyOf(ItemRepository.vendorValues(items)));
     }
 
     /**
