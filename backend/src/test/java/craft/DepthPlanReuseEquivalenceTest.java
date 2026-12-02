@@ -112,6 +112,8 @@ class DepthPlanReuseEquivalenceTest {
 
         int compared = 0;
         int mismatches = 0;
+        // STORY-PERF-424: one context (recipe index built once) serves every depth row.
+        PlannerContext shared = planner.coordinatedContext(tree.recipes(), tree.tp(), s, allowed, ROSTER);
         for (Integer id : eligible) {
             CraftingPlanner.AcceptedCrafts a = old.get(id);
             CraftingPlanner.AcceptedCrafts b = capture.captured().get(id);
@@ -139,6 +141,12 @@ class DepthPlanReuseEquivalenceTest {
             CraftResult after = planner.evaluateLimitedCoordinated(recipe, tree.recipes(), tree.owned(), Map.of(), Map.of(),
                     ROSTER, tree.tp(), s, allowed, planB.plannedCount(), b);
             assertEquals(describe(before), describe(after), "depth result of row " + id);
+            CraftResult viaShared = planner.evaluateLimitedCoordinated(recipe, shared, tree.owned(), Map.of(), Map.of(),
+                    planB.plannedCount(), b);
+            assertEquals(describe(before), describe(viaShared), "shared-context depth result of row " + id);
+            CraftResult viaSharedNoPlan = planner.evaluateLimitedCoordinated(recipe, shared, tree.owned(), Map.of(), Map.of(),
+                    planA.plannedCount(), null);
+            assertEquals(describe(before), describe(viaSharedNoPlan), "shared-context replay without plan, row " + id);
             compared++;
         }
         return new int[] {compared, mismatches, (int) capture.candidatesEvaluated(), (int) capture.candidateBWon()};
