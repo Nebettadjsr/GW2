@@ -314,16 +314,40 @@ public class CraftingPlanner {
             Set<Integer> allowedRecipeIds,
             int craftLimit,
             AcceptedCrafts planned) {
-        if (planned == null || planned.route() == null) {
-            return evaluateLimitedCoordinated(recipe, recipes, sellableInventory, accountBoundInventory,
-                    characterBoundInventory, roster, tp, settings, allowedRecipeIds, craftLimit);
-        }
-        PlannerContext ctx = new PlannerContext(
-                buildRecipesByOutput(recipes), tp, settings, allowedRecipeIds, roster).withVendorValues(vendorValues).withWallet(wallet);
+        return evaluateLimitedCoordinated(recipe, coordinatedContext(recipes, tp, settings, allowedRecipeIds, roster),
+                sellableInventory, accountBoundInventory, characterBoundInventory, craftLimit, planned);
+    }
+
+    /**
+     * The context a coordinated calculation shares across rows: the recipe index and everything else that does not
+     * depend on the row is built once here and reused by {@link #evaluateLimitedCoordinated(Recipe, PlannerContext,
+     * Map, Map, Map, int, AcceptedCrafts)} for every depth row.
+     */
+    public PlannerContext coordinatedContext(
+            List<Recipe> recipes,
+            Map<Integer, PriceQuote> tp,
+            CraftingSettings settings,
+            Set<Integer> allowedRecipeIds,
+            List<CharacterCraftingProfile> roster) {
+        return new PlannerContext(buildRecipesByOutput(recipes), tp, settings, allowedRecipeIds, roster)
+                .withVendorValues(vendorValues).withWallet(wallet);
+    }
+
+    /** As the overload taking the recipe list, on a context from {@link #coordinatedContext} built once per request. */
+    public CraftResult evaluateLimitedCoordinated(
+            Recipe recipe,
+            PlannerContext ctx,
+            Map<Integer, Integer> sellableInventory,
+            Map<Integer, Integer> accountBoundInventory,
+            Map<String, Map<Integer, Integer>> characterBoundInventory,
+            int craftLimit,
+            AcceptedCrafts planned) {
+        RecipeSimulator replay = planned == null || planned.route() == null
+                ? RecipeSimulator.replay(new CraftingResolver(), Math.max(1, craftLimit))
+                : RecipeSimulator.replay(new CraftingResolver(), Math.max(1, craftLimit), planned.route(),
+                        planned.selectionWorkLimited());
         return evaluateOneRecipeNew(recipe,
-                new PlanState(sellableInventory, accountBoundInventory, characterBoundInventory), ctx,
-                RecipeSimulator.replay(new CraftingResolver(), Math.max(1, craftLimit), planned.route(),
-                        planned.selectionWorkLimited()), null);
+                new PlanState(sellableInventory, accountBoundInventory, characterBoundInventory), ctx, replay, null);
     }
 
     static Map<Integer, List<Recipe>> buildRecipesByOutput(List<Recipe> recipes) {

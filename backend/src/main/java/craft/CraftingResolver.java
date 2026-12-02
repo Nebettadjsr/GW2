@@ -570,8 +570,16 @@ public class CraftingResolver {
     private static boolean ownsRelevantStock(PlanState state, String character, Set<Integer> relevant) {
         for (String key : new String[]{character, PlanState.bankOwnerKey(character)}) {
             Map<Integer, Integer> stock = state.characterBoundInventory.get(key);
-            if (stock == null) continue;
-            for (int id : relevant) if (stock.getOrDefault(id, 0) > 0) return true;
+            if (stock == null || stock.isEmpty()) continue;
+            // Iterate the smaller collection; the answer (some relevant item has positive stock) is identical.
+            if (stock.size() < relevant.size()) {
+                for (Map.Entry<Integer, Integer> e : stock.entrySet()) {
+                    Integer qty = e.getValue();
+                    if (qty != null && qty > 0 && relevant.contains(e.getKey())) return true;
+                }
+            } else {
+                for (int id : relevant) if (stock.getOrDefault(id, 0) > 0) return true;
+            }
         }
         return false;
     }

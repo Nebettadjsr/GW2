@@ -333,6 +333,7 @@ public class CraftingProfitService {
 
         Map<Integer, CraftResult> out = new HashMap<>(results);
         UnavailableTally tally = new UnavailableTally();
+        PlannerContext depthContext = null;
         for (Integer id : eligible) {
             CraftResult unit = results.get(id);
             Set<Integer> ids = needed.get(id);
@@ -377,10 +378,13 @@ public class CraftingProfitService {
             try {
                 craft.DepthPlan plan = craft.OrderBookDepthPlanner.plan(recipes.get(id), crafts.crafts(),
                         crafts.reusedSeedAfterCraft(), books, inputs.tp(), settings, unit);
+                if (depthContext == null && plan.plannedCount() != 0) {
+                    depthContext = depthPlanner.coordinatedContext(candidates.allRecipes(), inputs.tp(), settings,
+                            candidates.allowedRecipeIds(), inputs.roster());
+                }
                 CraftResult base = plan.plannedCount() == 0 ? unit : depthPlanner.evaluateLimitedCoordinated(
-                        recipes.get(id), candidates.allRecipes(), inputs.sellableInventory(),
-                        inputs.accountBoundInventory(), inputs.characterBoundInventory(), inputs.roster(),
-                        inputs.tp(), settings, candidates.allowedRecipeIds(), plan.plannedCount(), crafts);
+                        recipes.get(id), depthContext, inputs.sellableInventory(),
+                        inputs.accountBoundInventory(), inputs.characterBoundInventory(), plan.plannedCount(), crafts);
                 CraftResult depth = CraftResult.atDepth(base, plan, ids);
                 depth.orderBook = depth.orderBook.withBooksVersion(version);
                 out.put(id, depth);
