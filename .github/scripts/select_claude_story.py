@@ -5,6 +5,7 @@ from __future__ import annotations
 import json
 import os
 import re
+import urllib.error
 import urllib.request
 from pathlib import Path
 
@@ -152,6 +153,34 @@ def github_pages(path: str) -> list[dict]:
         page += 1
 
 
+def github_get(path: str) -> dict | None:
+    request = urllib.request.Request(
+        f"https://api.github.com/repos/{os.environ['GITHUB_REPOSITORY']}/{path}",
+        headers={
+            "Accept": "application/vnd.github+json",
+            "Authorization": f"Bearer {os.environ['GH_TOKEN']}",
+            "User-Agent": "GW2-Claude-story-selector",
+            "X-GitHub-Api-Version": "2022-11-28",
+        },
+    )
+    try:
+        with urllib.request.urlopen(request, timeout=20) as response:
+            return json.load(response)
+    except urllib.error.HTTPError as error:
+        if error.code == 404:
+            return None
+        raise
+
+
+def with_requested_issue(issues: list[dict], fetched: dict | None) -> list[dict]:
+    """Adds a directly fetched issue the list endpoint did not return yet (never a pull request)."""
+    if fetched is None or fetched.get("pull_request") is not None:
+        return issues
+    if any(issue["number"] == fetched["number"] for issue in issues):
+        return issues
+    return [*issues, fetched]
+
+
 def other_coder_runs_active() -> bool:
     own = os.environ.get("GITHUB_RUN_ID", "")
     for status in ("in_progress", "queued"):
@@ -181,6 +210,9 @@ def main() -> None:
     if requested_text and not re.fullmatch(r"[1-9][0-9]*", requested_text):
         raise SystemExit(f"issue must be a plain issue number such as 582, got {requested_text!r}")
     requested = int(requested_text) if requested_text else None
+    if requested is not None and not any(issue["number"] == requested for issue in issues):
+        # The list endpoint can lag behind a freshly created issue by minutes; read it directly.
+        issues = with_requested_issue(issues, github_get(f"issues/{requested}"))
     selected, linked, reasons = select_story(issues, pulls, requested, other_coder_runs_active())
     if requested is not None and selected is None and not reasons:
         reasons.append(f"#{requested}: not an open STORY issue")

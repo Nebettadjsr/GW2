@@ -1,6 +1,6 @@
 import unittest
 
-from select_claude_story import dependencies, select_story
+from select_claude_story import dependencies, select_story, with_requested_issue
 
 
 REPO = "https://api.github.com/repos/Nebettadjsr/GW2"
@@ -95,6 +95,20 @@ class StorySelectionTest(unittest.TestCase):
         next_story, _, reasons = select_story(stories, [pull])
         self.assertEqual(next_story["number"], 2)
         self.assertIn("does not target master", reasons[0])
+
+    def test_requested_issue_missing_from_list_is_added(self):
+        listed = [issue(1, labels=["auto"])]
+        fetched = issue(5, labels=["auto"])
+        combined = with_requested_issue(listed, fetched)
+        self.assertEqual([1, 5], [i["number"] for i in combined])
+        selected, _, _ = select_story(combined, [], requested=5, other_runs_active=False)
+        self.assertEqual(5, selected["number"])
+
+    def test_fetched_pull_request_or_duplicate_is_ignored(self):
+        listed = [issue(1, labels=["auto"])]
+        self.assertIs(listed, with_requested_issue(listed, None))
+        self.assertIs(listed, with_requested_issue(listed, {**issue(2), "pull_request": {}}))
+        self.assertIs(listed, with_requested_issue(listed, issue(1)))
 
     def test_fork_pr_blocks_duplicate_run(self):
         stories = [issue(2, labels=["auto", "needs-rework"])]
