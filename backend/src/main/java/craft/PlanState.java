@@ -179,6 +179,13 @@ public class PlanState {
         return state;
     }
 
+    /** Independent copy that keeps its journal across accepted crafts, so a candidate can be rolled back past them. */
+    static PlanState journalledCopy(PlanState other) {
+        PlanState copy = new PlanState(other);
+        copy.retainCommittedChanges = true;
+        return copy;
+    }
+
     boolean isReusable() { return retainCommittedChanges; }
 
     public PlanState(Map<Integer, Integer> baseInventory) {
