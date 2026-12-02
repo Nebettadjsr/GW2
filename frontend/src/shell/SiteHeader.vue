@@ -1,5 +1,7 @@
 <script setup lang="ts">
-import type { Destination, DestinationId } from './destinations'
+import { computed } from 'vue'
+import { ACCOUNT_STATUS_TEXT, type AccountStatus } from './accountStatus'
+import { destinationOf, type Destination, type DestinationId } from './destinations'
 
 /**
  * The site header: the identity of the application and its navigation
@@ -18,6 +20,8 @@ const props = defineProps<{
   destinations: readonly Destination[]
   currentId: DestinationId
   syncActivity: string | null
+  accountStatus: AccountStatus
+  accountName: string | null
 }>()
 
 const emit = defineEmits<{ navigate: [id: DestinationId] }>()
@@ -29,9 +33,12 @@ function onLinkClick(event: MouseEvent, id: DestinationId): void {
   emit('navigate', id)
 }
 
-function activityOf(destination: Destination): string | null {
-  return destination.id === 'synchronization' ? props.syncActivity : null
-}
+/** System Status is the account page: it is reached through the account icon, not a tab. */
+const tabs = computed(() => props.destinations.filter((destination) => destination.id !== 'synchronization'))
+const account = destinationOf('synchronization')
+const accountLabel = computed(() => props.accountStatus === 'none'
+  ? 'Connect' : props.accountName === null ? 'Account' : `Account: ${props.accountName}`)
+const accountText = computed(() => props.accountStatus === 'none' ? 'Connect' : props.accountName ?? 'Account')
 
 function hrefOf(destination: Destination): string {
   return props.currentId === 'home' && destination.id !== 'home'
@@ -50,7 +57,7 @@ function hrefOf(destination: Destination): string {
 
       <nav class="site-nav" aria-label="Application areas" data-test="screen-nav">
         <ul class="site-nav__list">
-          <li v-for="destination in destinations" :key="destination.id">
+          <li v-for="destination in tabs" :key="destination.id">
             <a
               class="site-nav__link"
               :href="hrefOf(destination)"
@@ -59,15 +66,34 @@ function hrefOf(destination: Destination): string {
               @click="onLinkClick($event, destination.id)"
             >
               {{ destination.label }}
-              <span
-                v-if="activityOf(destination) !== null"
-                class="activity"
-                data-test="nav-sync-activity"
-                >{{ activityOf(destination) }}</span
-              >
             </a>
           </li>
         </ul>
+        <a
+          class="site-nav__link account-link"
+          :href="hrefOf(account)"
+          data-test="nav-synchronization"
+          :aria-current="currentId === 'synchronization' ? 'page' : undefined"
+          :aria-label="accountLabel"
+          :aria-describedby="accountStatus !== 'none' ? 'account-status-text' : undefined"
+          @click="onLinkClick($event, 'synchronization')"
+        >
+          <span class="account-link__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+              <circle cx="12" cy="8" r="4" />
+              <path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7" />
+            </svg>
+            <span
+              v-if="accountStatus !== 'none'"
+              class="account-dot"
+              :class="`account-dot--${accountStatus}`"
+              data-test="account-status-dot"
+            />
+          </span>
+          <span data-test="account-name" aria-hidden="true">{{ accountText }}</span>
+          <span v-if="accountStatus !== 'none'" id="account-status-text" class="sr-only" data-test="account-status-text">Status: {{ ACCOUNT_STATUS_TEXT[accountStatus] }}</span>
+          <span v-if="syncActivity !== null" class="activity" data-test="nav-sync-activity">{{ syncActivity }}</span>
+        </a>
       </nav>
     </div>
   </header>
@@ -76,6 +102,21 @@ function hrefOf(destination: Destination): string {
 <style scoped>
 .site-wordmark {
   margin-right: auto;
+}
+
+.site-nav { display: flex; align-items: center; gap: var(--space-2); }
+.account-link__icon { position: relative; display: inline-flex; }
+.account-dot {
+  position: absolute; top: -2px; right: -3px; width: 0.6rem; height: 0.6rem;
+  border-radius: 50%; border: 1px solid var(--color-bg, #000);
+}
+.account-dot--current { background: var(--color-success); }
+.account-dot--running { background: var(--color-warning); animation: account-pulse 1.5s ease-in-out infinite; }
+.account-dot--problem { background: var(--color-danger); }
+@keyframes account-pulse { 50% { opacity: .35; } }
+@media (prefers-reduced-motion: reduce) { .account-dot--running { animation: none; } }
+.sr-only {
+  position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap;
 }
 
 /* Reads as part of the link, not as a second control: no background fill and no pointer target. */

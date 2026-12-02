@@ -184,6 +184,8 @@ the pool. Flyway initialization uses its own connection before application traff
 HTTP outcomes. Proof validates the same transient key through `/v2/account` and `/v2/tokeninfo`.
 Only the account response GUID establishes identity. Effective permissions, URL restrictions
 and expiry come from that key's proof, not another session's previously cached data.
+The session response (`POST /api/session`, `/renew`) may carry one optional `accountName`, the
+`name` of that same `/v2/account` answer, for the proving browser's account icon; it is never stored.
 
 The backend issues an opaque 256-bit session identifier and retains only its verifier and
 immutable principal in bounded process memory. A session is not an upstream credential.

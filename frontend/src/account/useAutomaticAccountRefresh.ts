@@ -3,6 +3,7 @@ import { connection } from '@/api/accountSession'
 import { getAccountMaxAgeMs } from '@/api/http'
 import { useSharedSyncOperations, type SharedSyncOperations } from '@/sync/provideSyncOperations'
 import type { AccountViewOperation } from '@/sync/operations'
+import { registerRefreshActivity } from '@/shell/accountStatus'
 
 interface RefreshOptions {
   operation: AccountViewOperation
@@ -22,6 +23,7 @@ export function useAutomaticAccountRefresh(options: RefreshOptions, shared?: Sha
   const updating = ref(false)
   const active = ref(true)
   const failed = ref(false)
+  const unregisterActivity = registerRefreshActivity(updating, failed)
   let disposed = false
   let failures = 0
   let timer: ReturnType<typeof setTimeout> | undefined
@@ -101,7 +103,7 @@ export function useAutomaticAccountRefresh(options: RefreshOptions, shared?: Sha
   const onVisible = () => { if (document.hidden) clearTimeout(timer); else void run() }
   document.addEventListener('visibilitychange', onVisible)
   onScopeDispose(() => {
-    disposed = true; clearTimeout(timer)
+    disposed = true; clearTimeout(timer); unregisterActivity()
     document.removeEventListener('visibilitychange', onVisible)
     for (const cancel of [...cancelWaits]) cancel()
   })

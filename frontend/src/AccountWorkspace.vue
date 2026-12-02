@@ -13,6 +13,7 @@ import { DESTINATIONS, isInfoDestination, type DestinationId } from './shell/des
 import InfoPage from './shell/InfoPage.vue'
 import HomeScreen from './home/HomeScreen.vue'
 import SiteFooter from './shell/SiteFooter.vue'
+import { useAccountStatus } from './shell/accountStatus'
 import SiteHeader from './shell/SiteHeader.vue'
 import PageHeader from './shell/PageHeader.vue'
 import { useHashRoute } from './shell/useHashRoute'
@@ -47,6 +48,7 @@ import SyncScreen from './sync/SyncScreen.vue'
 const route = useHashRoute()
 const narrow = useNarrowViewport()
 const sync = provideSyncOperations()
+const account = useAccountStatus(sync)
 const bootstrap = useAccountBootstrap()
 const isConnected = computed(() => connection.phase === 'connected')
 const isConnecting = computed(() => connection.phase === 'restoring' || connection.phase === 'connecting')
@@ -102,6 +104,8 @@ watch(
     :destinations="DESTINATIONS"
     :current-id="route.current.value.id"
     :sync-activity="syncActivity"
+    :account-status="account.status.value"
+    :account-name="account.name.value"
     @navigate="onNavigate"
   />
 

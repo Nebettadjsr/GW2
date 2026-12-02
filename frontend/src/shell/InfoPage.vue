@@ -240,7 +240,7 @@ const heading = computed(() => ({
       <section class="info-page__section" aria-labelledby="storage-key">
         <h2 id="storage-key">Tab storage · your API key</h2>
         <ul>
-          <li><strong>What:</strong> <code>gw2.apiKey</code> in this tab's session storage. The backend receives the key temporarily to verify access and fetch game data; it does not persist it.</li>
+          <li><strong>What:</strong> <code>gw2.apiKey</code> in this tab's session storage. The backend receives the key temporarily to verify access and fetch game data; it does not persist it. Your account name, returned by the backend with that check, is kept next to it for the account icon and removed with it.</li>
           <li><strong>Why:</strong> navigation and reloads can reconnect without asking you to paste the key again.</li>
           <li><strong>How long:</strong> normally until the tab's session ends. A fresh tab normally has no key; duplicated or restored tabs may retain it. Disconnect removes it from this tab. Clearing cached images or files alone does not reliably remove it.</li>
         </ul>

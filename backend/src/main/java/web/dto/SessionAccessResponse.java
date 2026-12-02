@@ -19,12 +19,14 @@ import java.util.List;
  *                      {@code X-Account-Context}; a consistency assertion, never a credential
  * @param expiresAt     the session's absolute expiry, so the browser can renew rather than guess
  * @param grants        the effective grants of the key that proved this session
+ * @param accountName   the proving account's display name from {@code /v2/account}, or null; never stored
  */
-public record SessionAccessResponse(String accountId, String accessContext, Instant expiresAt, List<String> grants) {
+public record SessionAccessResponse(String accountId, String accessContext, Instant expiresAt, List<String> grants,
+                                    String accountName) {
 
     /** The one mapping from a resolved context to its body, with grants sorted for a stable shape. */
     public static SessionAccessResponse of(AccountContext context) {
         return new SessionAccessResponse(context.accountId(), context.accessContext(), context.expiresAt(),
-                context.grants().stream().map(AccountGrant::apiName).sorted().toList());
+                context.grants().stream().map(AccountGrant::apiName).sorted().toList(), context.accountName());
     }
 }
