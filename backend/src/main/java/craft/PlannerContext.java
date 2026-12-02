@@ -175,6 +175,8 @@ public class PlannerContext {
     }
 
     public List<String> eligibleCharactersFor(Recipe recipe) {
+        List<String> known = eligibleCharactersByRecipeId.get(recipe.recipeId);
+        if (known != null) return known;
         return eligibleCharactersByRecipeId.computeIfAbsent(recipe.recipeId, id -> computeEligible(recipe));
     }
 

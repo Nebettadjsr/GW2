@@ -1,6 +1,5 @@
 package craft;
 
-import java.util.HashMap;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
@@ -49,9 +48,8 @@ public class RecipeSimulationResult {
      */
     private ResolvedNeed blockedAttempt;
 
-    private final Map<Integer, Integer> totalMissingToBuy = new HashMap<>();
-    /** Vendor-bought units ([0]) and exact vendor cash ([1]) per item across all accepted crafts. */
-    private final Map<Integer, int[]> totalVendorPurchases = new HashMap<>();
+    /** Bought units and vendor units/cash per item across all accepted crafts, accumulated without boxing. */
+    private final PurchaseTotals purchaseTotals = new PurchaseTotals();
 
     public RecipeSimulationResult(int recipeId, int outputItemId) {
         this.recipeId = recipeId;
@@ -161,12 +159,19 @@ public class RecipeSimulationResult {
         opportunityCostTotal += value;
     }
 
-    public Map<Integer, int[]> getTotalVendorPurchases() {
-        return totalVendorPurchases;
+    /** Adds every purchase of an accepted craft to the plan totals. */
+    void accumulatePurchasesOf(ResolvedNeed craft) {
+        craft.accumulatePurchases(purchaseTotals);
     }
 
+    /** Vendor-bought units ([0]) and exact vendor cash ([1]) per item across all accepted crafts (read-only view). */
+    public Map<Integer, int[]> getTotalVendorPurchases() {
+        return purchaseTotals.vendorMap();
+    }
+
+    /** Units to buy per item across all accepted crafts (read-only view). */
     public Map<Integer, Integer> getTotalMissingToBuy() {
-        return totalMissingToBuy;
+        return purchaseTotals.boughtMap();
     }
 
     public BlockedReason getBlockedReason() {
