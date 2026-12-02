@@ -38,13 +38,15 @@ function formatted(key: string): string {
 </script>
 
 <template>
-  <section ref="root" class="equipment-stats" aria-label="Equipment stats">
+  <section class="equipment-stats" aria-label="Equipment stats">
+    <div ref="root" class="equipment-stats__popup-boundary">
     <button ref="settingsButton" class="equipment-stats__settings" type="button" aria-label="Attribute calculation options" :aria-expanded="optionsOpen" @click="optionsOpen = !optionsOpen">⚙</button>
     <div v-if="optionsOpen" class="equipment-stats__options">
       <label>Game mode <select v-model="mode"><option value="PVE">PvE</option><option value="WVW">WvW</option></select></label>
       <label><input v-model="reinforced" type="checkbox" /> Reinforced Armor</label>
       <small>Anvil buff — select if active in game. Its status is not provided by the API.</small>
       <small>Uses saved land weapon set I and supported passive traits. Trait support is currently limited. Food, boons and temporary combat effects are not included.</small>
+    </div>
     </div>
     <div v-for="(row, index) in rows" :key="index" class="equipment-stats__row">
       <template v-for="(key, column) in row" :key="column">

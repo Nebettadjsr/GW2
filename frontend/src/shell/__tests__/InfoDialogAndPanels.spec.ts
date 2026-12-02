@@ -137,6 +137,15 @@ describe('equipment stats options panel', () => {
     expect(document.activeElement).toBe(w.get(toggle).element)
     w.unmount()
   })
+
+  it('closes when an attribute row is pressed', async () => {
+    const w = make()
+    await w.get(toggle).trigger('click')
+    expect(w.find('.equipment-stats__options').exists()).toBe(true)
+    await w.get('.equipment-stats__value').trigger('pointerdown')
+    expect(w.find('.equipment-stats__options').exists()).toBe(false)
+    w.unmount()
+  })
 })
 
 describe('screenshot lightbox', () => {
