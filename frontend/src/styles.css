@@ -469,6 +469,20 @@ button:disabled {
   box-shadow: none;
 }
 
+/* The info button: opens an explanation, never performs an action. Same height as the refresh action button,
+   thin border, gold text in every state, never the action colour (UI_SPEC section 11). */
+.button--info {
+  border: 1px solid var(--color-highlight);
+  color: var(--color-highlight);
+  font-size: var(--text-sm);
+}
+
+.button--info:hover:not(:disabled) {
+  border-color: var(--color-highlight);
+  color: var(--color-highlight);
+  background: var(--color-surface);
+}
+
 input,
 select {
   min-height: 2.5rem;
