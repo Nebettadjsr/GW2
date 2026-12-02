@@ -14,12 +14,13 @@ sharpen the rules when the log shows a pattern.
    named in each story's Facts. If you are unsure, run them one after the other.
 4. **No dependency.** Neither story depends on the other, and neither depends on an open spec PR.
 5. **At most one database migration story at a time.** Migration numbers would collide.
-6. **Dispatch with an explicit issue** (`-f issue=N`) for every parallel run. The auto-pick queue is for
+6. **Check review findings against the other run.** Before ordering a rework, make sure it does not reach into files the parallel story is changing; otherwise decline it or defer it.
+7. **Dispatch with an explicit issue** (`-f issue=N`) for every parallel run. The auto-pick queue is for
    single runs.
-7. **Supervision stays complete.** Each run gets its own watcher, and each PR is reviewed and merged
+8. **Supervision stays complete.** Each run gets its own watcher, and each PR is reviewed and merged
    separately. Merge one PR, update the other (`gh pr update-branch`) and wait for its checks again
    before merging it.
-8. **Rework counts as a run.** A rework of story A does not start while story B touches A's files.
+9. **Rework counts as a run.** A rework of story A does not start while story B touches A's files.
 
 Good pairs: frontend and backend stories, documentation-only work beside code, stories in separate
 pages or packages. Bad pairs: two stories on the same page, a story and its follow-up, two migrations.
@@ -48,3 +49,5 @@ or slip (a supervision mistake caused by parallel work).
 
 | Date | Stories | Why they fit | Wall time vs. serial estimate | Outcome | Lesson |
 |---|---|---|---|---|---|
+| 2026-12-02 | #597 (account icon, PR #600) ∥ #593 (popups, PR #601) | Nav/session/status vs. dialogs/info panels/screenshots; disjoint files | ~1h05 for both (06:36–07:45) vs. ~1h40 serial | clean (no conflict between them; 3 Codex reworks each, unrelated to parallelism; update-branch after the first merge, auto-merge) | Codex reworks, not merges, set the pace; overlapping reworks were easy to supervise one at a time |
+| 2026-12-02 | #596 (title row, PR #604) ∥ #594 (set aside, PR #605) | Page title rows vs. set-aside wording/popup; Bank/Materials header was the touch point | ~1h vs. ~1h45 serial | clean, one near-conflict: Codex asked #604 to rebuild the Bank/Materials header that #605 was changing; declined by the supervisor | Check Codex findings against the parallel story's files before ordering a rework |
