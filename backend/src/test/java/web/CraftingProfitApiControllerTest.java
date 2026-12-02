@@ -109,6 +109,19 @@ class CraftingProfitApiControllerTest {
     }
 
     @Test
+    void profitResponseCarriesServerTimingWithEveryStageAndNoPrivateData() throws Exception {
+        factory.next(service -> service.canned = profitData(List.of(RECIPE), Map.of(), Map.of(), Map.of()));
+
+        String header = mockMvc.perform(post("/api/crafting/profit").contentType(MediaType.APPLICATION_JSON).content("{}"))
+                .andExpect(status().isOk())
+                .andReturn().getResponse().getHeader("Server-Timing");
+
+        assertNotNull(header);
+        assertTrue(header.matches("load;dur=\\d+\\.\\d, plan;dur=\\d+\\.\\d, depth;dur=\\d+\\.\\d, "
+                + "map;dur=\\d+\\.\\d, total;dur=\\d+\\.\\d, cache;desc=\\w+"), header);
+    }
+
+    @Test
     void absentBodyIsTreatedTheSameAsAnEmptyOne() throws Exception {
         factory.next(service -> service.canned = profitData(List.of(), Map.of(), Map.of(), Map.of()));
 

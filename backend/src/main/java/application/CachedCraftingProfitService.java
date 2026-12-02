@@ -161,11 +161,25 @@ public class CachedCraftingProfitService {
      *
      * @param data null when no usable cached inputs existed; never a fabricated empty result
      */
-    public record ProfitOutcome(CraftingProfitService.ProfitData data, CalculationFreshness freshness) {
+    public record ProfitOutcome(CraftingProfitService.ProfitData data, CalculationFreshness freshness,
+                                Timings timings) {
+
+        public ProfitOutcome(CraftingProfitService.ProfitData data, CalculationFreshness freshness) {
+            this(data, freshness, Timings.NONE);
+        }
 
         public boolean hasResult() {
             return data != null;
         }
+    }
+
+    /**
+     * Where a profit request spent its time (monotonic clock, nanoseconds), for Server-Timing and the
+     * request log. {@code cache} is {@code hit}, {@code miss} or {@code wait}; {@code none} when the
+     * request had no usable inputs. Carries no account or item data.
+     */
+    public record Timings(long loadNanos, long planNanos, long depthNanos, int depthEligible, String cache) {
+        public static final Timings NONE = new Timings(0, 0, 0, 0, "none");
     }
 
     /**
@@ -210,6 +224,10 @@ public class CachedCraftingProfitService {
         CalculationInputVersions captured;
         CraftingProfitService.ProfitData data = null;
         ProfitResultCache.Claim<CachedProfit> claim = null;
+        long start = System.nanoTime();
+        long calcPlan = 0, calcDepth = 0;
+        int eligible = 0;
+        String cacheState = "none";
 
         verifyProof(keyed);
         verifyCharacter(scope, choice);
@@ -236,10 +254,16 @@ public class CachedCraftingProfitService {
                     claim = results.claim(key);
                 }
                 if (claim.hit() != null) {
-                    // answered from the cache above
+                    cacheState = "hit";
                 } else if (claim.leader()) {
+                    cacheState = "miss";
                     try {
-                        data = profitServices.apply(session).withOrderBookRetrievalFailed(booksFailed).reload(choice, settings);
+                        CraftingProfitService calc = profitServices.apply(session).withOrderBookRetrievalFailed(booksFailed);
+                        data = calc.reload(choice, settings);
+                        CraftingProfitService.StageTimes st = calc.lastStageTimes();
+                        calcPlan = st.planNanos();
+                        calcDepth = st.depthNanos();
+                        eligible = st.depthEligible();
                         captured = withOrderBooks(session, captured, data.resultsByRecipeId().values().stream()
                                 .map(r -> r.orderBook));
                     } catch (Throwable failure) {
@@ -251,13 +275,17 @@ public class CachedCraftingProfitService {
             }
         }
         if (claim != null && claim.hit() == null && !claim.leader()) {
+            cacheState = "wait";
             // The session is closed: a waiter holds no connection while the identical calculation runs.
             CachedProfit shared = await(claim.flight());
             data = shared.data();
             captured = shared.captured();
         }
 
-        return new ProfitOutcome(data, describe(requestId, captured, data != null, scope, keyed));
+        // load = the rest of the service call: session open, capture, input loading and any wait.
+        long load = Math.max(System.nanoTime() - start - calcPlan - calcDepth, 0);
+        return new ProfitOutcome(data, describe(requestId, captured, data != null, scope, keyed),
+                new Timings(load, calcPlan, calcDepth, eligible, cacheState));
     }
 
     /** A finished calculation and the captured inputs (with order-book coverage) it was made from. */
