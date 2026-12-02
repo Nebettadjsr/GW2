@@ -57,6 +57,8 @@ describe('character inventory reservations (like Bank)', () => {
     const w = open()
     await w.get('.inventory-tile').trigger('contextmenu', { button: 2, clientX: 5, clientY: 5 })
     await w.get('[data-test="menu-reserve"]').trigger('click')
+    expect(w.get('[data-test="reserve-dialog"]').attributes('aria-label')).toMatch(/^Set aside /)
+    expect(w.get('[data-test="reserve-dialog"] h2').text()).toMatch(/^Set aside /)
     expect(w.get('[data-test="reserve-dialog"]').text()).toContain('350')
     await w.get('[data-test="reserve-input"]').setValue('300')
     await w.get('[data-test="reserve-dialog"]').trigger('submit')
@@ -64,17 +66,17 @@ describe('character inventory reservations (like Bank)', () => {
     expect(p.characterQuantityFor('Aria', 11)).toBe(300)
     expect(boxes(w)[0]!.element.checked).toBe(true)
     expect(boxes(w)[1]!.element.indeterminate).toBe(true)
-    expect(boxes(w)[1]!.attributes('aria-label')).toBe('Keep Iron Ore for later (keeping 50)')
+    expect(boxes(w)[1]!.attributes('aria-label')).toBe('Set aside Iron Ore (setting aside 50)')
     expect(w.findAll('.inventory-tile--reserved')).toHaveLength(2)
     expect(w.get('[data-test="reservation-note"]').text()).toContain('Iron Ore')
-    expect(w.get('[data-test="reservation-note"]').text()).toContain('300')
+    expect(w.get('[data-test="reservation-note"]').text()).toContain('set aside 300')
   })
 
-  it('opens the menu for an item in no recipe with Keep a quantity… (navigation entries are gated as today)', async () => {
+  it('opens the menu for an item in no recipe with Set aside… (navigation entries are gated as today)', async () => {
     const w = open()
     await w.findAll('.inventory-tile')[2]!.trigger('contextmenu', { button: 2, clientX: 5, clientY: 5 })
     expect(w.find('[data-test="menu-reserve"]').exists()).toBe(true)
-    expect(w.get('[data-test="menu-reserve"]').text()).toBe('Keep a quantity…')
+    expect(w.get('[data-test="menu-reserve"]').text()).toBe('Set aside…')
   })
 
   it('persists per account and character across reloads, and builds the request fields', async () => {

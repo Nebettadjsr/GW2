@@ -81,7 +81,7 @@ function onKey(event: KeyboardEvent): void {
       data-test="protect-checkbox"
       :checked="selected"
       :indeterminate.prop="mixed"
-      :aria-label="hasFiniteReservation && reserved > 0 ? `Keep ${label} for later (keeping ${reserved})` : `Keep ${label} for later`"
+      :aria-label="hasFiniteReservation && reserved > 0 ? `Set aside ${label} (setting aside ${reserved})` : `Set aside ${label}`"
       @click="onClick"
       @change="onChange"
       @keydown="onKey"

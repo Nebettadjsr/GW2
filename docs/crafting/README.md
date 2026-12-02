@@ -136,23 +136,24 @@ ingredients in the same plan both need Wood, the simulation consumes owned Wood 
 before considering the second — it does not let the same 10 Wood "satisfy" two separate 8-Wood and
 5-Wood requirements simultaneously (§10).
 
-### Keeping materials for later
+### Setting aside materials
 
-Bank and Materials let you reserve stock for other goals (§9.1). Changes save immediately in
-this browser for the verified account. Turn on **Respect excluded items/ mats** in Crafting
-Profit to apply them; Discovery and Ecto do not use these reservations.
+Bank, Materials and the character inventories let you set aside stock for other goals (§9.1).
+Changes save immediately in this browser for the verified account. Turn on **Exclude set-aside
+items** in Crafting Profit to apply them; Discovery and Ecto do not use set-aside stock.
 
-- Click a Materials tile to exclude all of that item in material storage. Bank stack clicks
-  instead keep or release that particular current stack; the saved total follows the item if
-  you rearrange or split stacks later.
-- Right-click and choose **Reserve quantity…** to keep a fixed amount. With 300 Ectos and a
-  target of 250, the remaining 50 stay usable. If stock later falls to 200, all 200 are kept
-  without reducing the saved target. Four Bank stacks of 250 with a target of 300 initially
-  keep one full stack and 50 from the next.
-- Bank and Materials are independent; character bags are unaffected. Excluding Bank stock
-  does not also exclude the same item in material storage.
+- Click a Materials tile to set aside all of that item in material storage. Bank stack clicks
+  instead set aside or release that particular current stack; the saved total follows the item
+  if you rearrange or split stacks later.
+- Right-click and choose **Set aside…** to set aside a fixed amount. With 300 Ectos and a
+  target of 250, the remaining 50 stay usable. If stock later falls to 200, all 200 stay set
+  aside without reducing the saved target. Four Bank stacks of 250 with a target of 300 initially
+  set aside one full stack and 50 from the next.
+- Bank, Materials and each character are independent; character stacks can be set aside too
+  (per stack, like Bank). Setting aside Bank stock does not also set aside the same item in
+  material storage.
 
-Reserved stock is unavailable as an owned input, including through recursive crafting. The
+Set-aside stock is unavailable as an owned input, including through recursive crafting. The
 item itself is still allowed in recipes: the normal crafting rules apply, and **Allow buying**
 can permit replacement purchases. A yellow border and notes beside the grid identify finite
 targets. The same right-click menu offers **Open Crafting Profit**, which searches the current
@@ -192,8 +193,8 @@ Trading Post (§18):
 - **Buying enabled**: missing tradable materials may be bought at the selected buy price (see price
   modes below), and that cost is added to the plan's total.
 
-You can also cap how much cash the plan is allowed to spend on purchases (§19). Zero or a negative
-value means no limit. When a positive budget is set, a craft whose purchases would exceed it is
+You can also cap how much cash the plan is allowed to spend on purchases (§19). Zero means no
+limit; a negative value is rejected. When a positive budget is set, a craft whose purchases would exceed it is
 first retried once choosing the lowest immediate cash at each step; it is blocked as over budget
 only when that retry still exceeds the budget.
 
@@ -361,7 +362,7 @@ A candidate recipe plan can require at most **2,500 units of each material item 
 Count repeated ingredient requirements, nested requirements and all accepted batches together,
 whether their units come from stock, crafting, purchases or reused surplus. This is ten ordinary
 250-item stacks of demand for one material, not ten stacks total across every material, and it
-does not cap the quantity you may reserve in Bank or Materials.
+does not cap the quantity you may set aside in Bank or Materials.
 
 An attempt that crosses this bound stops before expanding the excessive requirement and rolls
 back. Profit retains earlier complete batches; Discovery's single attempt is unavailable if it

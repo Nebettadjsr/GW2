@@ -15,7 +15,7 @@ const CHAPTERS = [
   { id: 'gold', label: 'I need gold now' },
   { id: 'storage', label: 'My storage is full' },
   { id: 'legendary', label: 'My first legendary' },
-  { id: 'protect', label: 'Keep what I’m saving' },
+  { id: 'protect', label: 'Set aside what I’m saving' },
   { id: 'luck', label: 'Luck from Ectos' },
   { id: 'discovery', label: 'New recipes worth learning' }
 ] as const
@@ -147,19 +147,19 @@ function open(event: MouseEvent, id: DestinationId): void {
 
       <article v-show="selected === 'protect'" id="howto-protect" class="howto__article" aria-labelledby="howto-protect-title">
         <header class="howto__article-heading">
-          <h3 id="howto-protect-title">Don’t craft away what you’re saving</h3>
-          <p>Your legendary needs 250 Globs of Ectoplasm? Keep them, and Crafting Profit leaves them alone.</p>
+          <h3 id="howto-protect-title">Set aside what I’m saving</h3>
+          <p>Your legendary needs 250 Globs of Ectoplasm? Set them aside, and Crafting Profit leaves them alone.</p>
         </header>
         <div class="howto__overview">
           <div>
             <ol class="howto__steps">
               <li><strong>Click an item in Bank, Materials or a character’s inventory.</strong></li>
-              <li><strong>Right-click → “Keep a quantity…” to keep only part, e.g. 250.</strong></li>
-              <li><strong>In Crafting Profit, tick “Leave kept items alone”.</strong></li>
+              <li><strong>Right-click → “Set aside…” to set aside only part, e.g. 250.</strong></li>
+              <li><strong>In Crafting Profit, tick “Exclude set-aside items”.</strong></li>
             </ol>
             <ul class="howto__notes">
-              <li>A yellow frame marks kept stacks. Changes save at once.</li>
-              <li>Everything above the kept quantity can still be used.</li>
+              <li>A yellow frame marks set-aside stacks. Changes save at once.</li>
+              <li>Everything above the set-aside quantity can still be used.</li>
               <li>With “Allow buying” on, the calculation buys a replacement instead.</li>
             </ul>
           </div>

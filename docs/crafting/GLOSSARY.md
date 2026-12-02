@@ -20,10 +20,10 @@ Companion to [README.md](README.md), which explains the full calculation flow. S
   craft-count or max-buy budget; its output valuation still uses the recipe's actual output quantity.
 - **Owned-material pool** — the combined total of account material storage, account bank, and all
   character inventories, used only for economic analysis (§9).
-- **Material reservation / exclusion** — stock kept out of Crafting Profit when **Respect excluded
-  items/ mats** is enabled. Bank and Materials are independent sources; a reservation keeps ALL
-  units or a fixed finite quantity (§9.1).
-- **Finite reservation** — a saved amount to keep, independent of current stock. Bank may allocate
+- **Set aside** — stock kept out of Crafting Profit when **Exclude set-aside items** is enabled.
+  Bank, Materials and each character are independent sources; setting aside covers ALL units or
+  a fixed finite quantity (§9.1).
+- **Finite set-aside quantity** — a saved amount to set aside, independent of current stock. Bank may allocate
   it across individual current stacks; rearranging stacks keeps the amount, not old slot identity.
 - **Account-bound** — an item usable by any character on the account, but not sellable on the
   Trading Post (§11.1).
@@ -137,11 +137,11 @@ The separate **2,500-unit limit per material** and numeric-range checks can also
 plan. Earlier complete Profit batches remain valid. See
 [The separate material and numeric bounds](README.md#the-separate-material-and-numeric-bounds).
 
-**Can I keep 250 Ectos while using the rest?**
-Yes. In Bank or Materials, right-click Ectos, choose **Reserve quantity…** and enter 250.
-Enable **Respect excluded items/ mats** in Crafting Profit. With 300 in that selected store,
-50 remain usable. Reservations save automatically for this account in this browser. See
-[Keeping materials for later](README.md#keeping-materials-for-later).
+**Can I set aside 250 Ectos while using the rest?**
+Yes. In Bank, Materials or a character inventory, right-click Ectos, choose **Set aside…** and enter 250.
+Enable **Exclude set-aside items** in Crafting Profit. With 300 in that selected store,
+50 remain usable. Set-aside quantities save automatically for this account in this browser. See
+[Setting aside materials](README.md#setting-aside-materials).
 
 **Why is Total Sell Value minus my costs more than the Total Profit shown?**
 Because the 15% Trading Post selling fee is deducted from profit only (`DOMAIN_SPEC.md` §25,

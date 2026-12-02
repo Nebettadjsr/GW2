@@ -46,7 +46,7 @@ export function describeRootSourcing(root: ResolutionNode, requestedRecipeId: nu
 export const RESOLUTION_SETTINGS_KEY: InjectionKey<Ref<EffectiveSettings | null>> = Symbol('resolutionSettings')
 
 /**
- * Small finite keep-target note for one material, naming each source. It describes a fixed target
+ * Small finite set-aside note for one material, naming each source. It describes a fixed target
  * from the confirmed effective settings and never claims current stock.
  */
 export function keepTargetNote(settings: EffectiveSettings | null | undefined, itemId: number): string | null {
@@ -54,7 +54,7 @@ export function keepTargetNote(settings: EffectiveSettings | null | undefined, i
   const parts: string[] = []
   const bank = settings.protectedBankQuantities?.[String(itemId)]
   const materials = settings.protectedMaterialQuantities?.[String(itemId)]
-  if (typeof bank === 'number' && bank > 0) parts.push(`Keep ${bank.toLocaleString('en-US')} in bank`)
-  if (typeof materials === 'number' && materials > 0) parts.push(`Keep ${materials.toLocaleString('en-US')} in material storage`)
+  if (typeof bank === 'number' && bank > 0) parts.push(`${bank.toLocaleString('en-US')} set aside in Bank`)
+  if (typeof materials === 'number' && materials > 0) parts.push(`${materials.toLocaleString('en-US')} set aside in Materials`)
   return parts.length === 0 ? null : parts.join(' · ')
 }

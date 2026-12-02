@@ -80,7 +80,7 @@ function onToggle(event: Event): void {
     <div class="protection__row">
       <label class="protection__toggle">
         <input type="checkbox" data-test="protection-toggle" :checked="enabled" @change="onToggle" />
-        <span>Leave kept items alone</span>
+        <span>Exclude set-aside items</span>
       </label>
       <span
         ref="infoRoot"
@@ -96,7 +96,7 @@ function onToggle(event: Event): void {
           type="button"
           class="protection__info-button"
           data-test="protection-info-button"
-          aria-label="About kept items"
+          aria-label="About set-aside items"
           :aria-expanded="infoOpen"
           aria-controls="protection-info-panel"
         >
@@ -107,18 +107,18 @@ function onToggle(event: Event): void {
           id="protection-info-panel"
           class="protection__panel"
           role="group"
-          aria-label="Saved kept items"
+          aria-label="Set-aside items"
           data-test="protection-panel"
         >
           <span data-test="protection-count">
-            {{ count }} {{ count === 1 ? 'item' : 'items' }} in the saved kept items
+            {{ count }} {{ count === 1 ? 'item' : 'items' }} set aside
           </span>
           <span v-if="count > 0" data-test="protection-links">
-            Change kept items in
+            Change in
             <a v-if="showBank" href="#/bank" data-test="protection-bank-link">Bank</a>
-            <template v-if="showBank && showMaterials"> or </template>
+            <template v-if="showBank && showMaterials"> · </template>
             <a v-if="showMaterials" href="#/materials" data-test="protection-materials-link">Materials</a>
-            <template v-if="hasCharacters && (showBank || showMaterials)"> or </template>
+            <template v-if="hasCharacters && (showBank || showMaterials)"> · </template>
             <a v-if="hasCharacters" href="#/characters" data-test="protection-characters-link">Characters</a>
           </span>
         </span>
@@ -130,8 +130,7 @@ function onToggle(event: Event): void {
       role="alert"
       data-test="protection-empty-warning"
     >
-      Select at least one item in Bank or Materials before turning on “Leave kept items alone”.
-      <a href="#/bank">Bank</a> · <a href="#/materials">Materials</a>
+      Set aside an item in <a href="#/bank">Bank</a> or <a href="#/materials">Materials</a> first.
       <button type="button" data-test="protection-warning-dismiss" @click="dismiss">Dismiss</button>
     </div>
   </div>
