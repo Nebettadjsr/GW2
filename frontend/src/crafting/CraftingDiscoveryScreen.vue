@@ -7,6 +7,7 @@ import type { EffectiveDiscoverySettings } from '@/api/types'
 import TradingPostPriceDisclaimer from '@/items/TradingPostPriceDisclaimer.vue'
 import PageHeader from '@/shell/PageHeader.vue'
 import StaleDataStatus from '@/shell/StaleDataStatus.vue'
+import ResultsTitleRow from '@/shell/ResultsTitleRow.vue'
 import DiscoveryScopeSelector from './DiscoveryScopeSelector.vue'
 import DiscoverySettingsForm from './DiscoverySettingsForm.vue'
 import DiscoveryTable from './DiscoveryTable.vue'
@@ -171,15 +172,7 @@ const refreshState = computed<'idle' | 'refreshing' | 'loading' | 'failed'>(() =
 
 <template>
   <div class="screen">
-    <PageHeader heading="Crafting Discovery">
-      <template #actions>
-        <StaleDataStatus
-          :state="refreshState"
-          :has-data="discovery.hasResult.value"
-          @refresh="onRefresh"
-        />
-      </template>
-    </PageHeader>
+    <PageHeader heading="Crafting Discovery" />
 
     <div class="results-split">
       <section
@@ -226,8 +219,8 @@ const refreshState = computed<'idle' | 'refreshing' | 'loading' | 'failed'>(() =
           </p>
         </section>
 
-        <div class="opportunities-toolbar">
-          <h2 class="box-title" id="discovery-results-heading">Discoverable recipes</h2>
+        <ResultsTitleRow class="opportunities-toolbar">
+          <template #title><h2 class="box-title" id="discovery-results-heading">Discoverable recipes</h2></template>
 
           <div class="opportunities-toolbar__limit" data-test="discovery-limit">
             <label class="results-limit">
@@ -261,10 +254,15 @@ const refreshState = computed<'idle' | 'refreshing' | 'loading' | 'failed'>(() =
             </p>
           </div>
 
-          <div class="opportunities-toolbar__warning">
-            <TradingPostPriceDisclaimer v-if="discovery.hasResult.value" />
-          </div>
-        </div>
+          <template #refresh>
+            <StaleDataStatus
+              :state="refreshState"
+              :has-data="discovery.hasResult.value"
+              @refresh="onRefresh"
+            />
+          </template>
+          <template v-if="discovery.hasResult.value" #info><TradingPostPriceDisclaimer /></template>
+        </ResultsTitleRow>
 
         <p
           v-if="discovery.refreshNotice.value !== null"
@@ -401,12 +399,6 @@ const refreshState = computed<'idle' | 'refreshing' | 'loading' | 'failed'>(() =
   .discovery-controls__top { grid-template-columns: minmax(0, 1fr); }
 }
 
-.opportunities-toolbar {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
-  align-items: center;
-  gap: var(--space-4);
-}
 .opportunities-toolbar h2 { margin: 0; }
 .results-limit, .show-all {
   display: flex;
@@ -416,6 +408,7 @@ const refreshState = computed<'idle' | 'refreshing' | 'loading' | 'failed'>(() =
 }
 .results-limit input { width: 5rem; }
 .opportunities-toolbar__limit {
+  flex: 1 1 auto;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -427,16 +420,8 @@ const refreshState = computed<'idle' | 'refreshing' | 'loading' | 'failed'>(() =
   margin: 0;
   text-align: center;
 }
-.opportunities-toolbar__warning {
-  display: flex;
-  justify-content: flex-end;
-  min-width: 0;
-  justify-self: end;
-}
 @media (max-width: 1150px) {
-  .opportunities-toolbar { grid-template-columns: 1fr; align-items: start; }
   .opportunities-toolbar__limit { justify-content: flex-start; }
   .opportunities-toolbar__limit-error { text-align: left; }
-  .opportunities-toolbar__warning { justify-content: flex-start; justify-self: start; }
-}
+  }
 </style>

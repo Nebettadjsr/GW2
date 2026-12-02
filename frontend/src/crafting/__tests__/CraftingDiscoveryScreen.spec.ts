@@ -125,7 +125,11 @@ describe('CraftingDiscoveryScreen', () => {
     const wrapper = await openScreen(new FakeCraftingApi())
 
     const trigger = wrapper.find('[data-test="tp-price-disclaimer-trigger"]')
-    expect(trigger.attributes('aria-label')).toBe('Trading Post price warning')
+    expect(trigger.text()).toContain('About TP prices')
+    expect(trigger.classes()).toContain('button--info')
+    const row = wrapper.get('[data-test="results-title-row"]')
+    const order = [...row.element.querySelectorAll('[data-test="stale-refresh"], [data-test="tp-price-disclaimer-trigger"]')].map((e) => e.getAttribute('data-test'))
+    expect(order).toEqual(['stale-refresh', 'tp-price-disclaimer-trigger'])
     expect(wrapper.find('[data-test="tp-price-disclaimer-dialog"]').exists()).toBe(true)
   })
 

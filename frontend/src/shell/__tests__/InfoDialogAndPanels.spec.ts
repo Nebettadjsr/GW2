@@ -40,7 +40,7 @@ const escape = (target: Element | Document = document): void => {
 describe.each([
   ['InfoDialog', () => mount(InfoDialog, { attachTo: document.body, props: { testId: 'x', triggerLabel: 'About', heading: 'About' }, slots: { default: '<p data-test="inside">Text</p>' } }), 'x'],
   ['About TP prices', () => mount(AboutTradingPostPrices, { attachTo: document.body }), 'tp-about'],
-  ['TP price warning', () => mount(TradingPostPriceDisclaimer, { attachTo: document.body }), 'tp-price-disclaimer']
+  ['About TP prices (warning)', () => mount(TradingPostPriceDisclaimer, { attachTo: document.body }), 'tp-price-disclaimer']
 ])('%s dialog', (_name, make, id) => {
   async function opened() {
     const wrapper = make()

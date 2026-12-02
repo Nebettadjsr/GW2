@@ -7,6 +7,7 @@ import { formatCopper } from '@/crafting/formatCopper'
 import ItemIcon from '@/items/ItemIcon.vue'
 import CoinAmount from '@/items/CoinAmount.vue'
 import { itemRarityColor } from '@/items/itemRarity'
+import ResultsTitleRow from '@/shell/ResultsTitleRow.vue'
 import TradingPostPriceDisclaimer from '@/items/TradingPostPriceDisclaimer.vue'
 import PageHeader from '@/shell/PageHeader.vue'
 import HiddenByFilters from '@/shell/HiddenByFilters.vue'
@@ -110,6 +111,10 @@ async function back(): Promise<void> {
         Recipe details are still being completed in the background, but automatic checking has stopped. Your rows, search and tab are kept.
         <button type="button" data-test="forge-catalogue-retry" @click="f.retryCatalogue()">Retry</button></p>
       <div v-if="f.catalogue.value" id="forge-results" class="forge-results">
+        <ResultsTitleRow data-test="forge-title-row">
+          <template #title><h2 class="box-title">Recipes</h2></template>
+          <template #info><TradingPostPriceDisclaimer /></template>
+        </ResultsTitleRow>
         <p class="forge-count" data-test="forge-count" aria-live="polite">{{ f.filtered.value.length }} items</p>
         <p v-if="!f.filtered.value.length && f.hiddenByFilters.value === 0" class="forge-note">No matching recipes.</p>
         <ul class="forge-list">
@@ -133,12 +138,14 @@ async function back(): Promise<void> {
           Show more ({{ f.filtered.value.length - f.visible.value.length }} more)
         </button>
         <HiddenByFilters :count="f.hiddenByFilters.value" @show="f.showHiddenByFilters()" />
-        <TradingPostPriceDisclaimer />
       </div>
     </div>
 
     <div v-if="detail" class="forge-detail" data-test="forge-detail">
-      <button type="button" data-test="forge-back" @click="back()">← All Mystic Forge recipes</button>
+      <ResultsTitleRow data-test="forge-detail-title-row">
+        <template #title><h2 class="box-title">Recipe</h2></template>
+        <template #back><button type="button" class="button--refresh" data-test="forge-back" @click="back()">← All Mystic Forge recipes</button></template>
+      </ResultsTitleRow>
       <p v-if="f.catalogueStalled.value || (f.catalogueError.value && f.catalogue.value?.completing === true)" role="status"
         data-test="forge-detail-catalogue-retry">
         Recipe details are still being completed in the background{{ f.catalogueStalled.value ? ', but automatic checking has stopped' : '' }}.

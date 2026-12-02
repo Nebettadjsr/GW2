@@ -15,6 +15,7 @@ import CraftingProfitTable from './CraftingProfitTable.vue'
 import MaterialProtectionControl from './MaterialProtectionControl.vue'
 import ProfitRefreshStatus from './ProfitRefreshStatus.vue'
 import StaleDataStatus from '@/shell/StaleDataStatus.vue'
+import ResultsTitleRow from '@/shell/ResultsTitleRow.vue'
 import ProfitSettingsForm from './ProfitSettingsForm.vue'
 import ResultDisplayControls from './ResultDisplayControls.vue'
 import ScopeSelector from './ScopeSelector.vue'
@@ -317,17 +318,7 @@ function onMaximumDisplayedChange(event: Event): void {
 
 <template>
   <div class="screen">
-    <PageHeader heading="Crafting Profit">
-      <template #actions>
-        <!-- The shared stale-data convention; its one button is this page's refresh (the calculation is
-             asked for again and the backend admits the refresh its inputs still need). -->
-        <StaleDataStatus
-          :state="staleState"
-          :has-data="profit.hasResult.value"
-          @refresh="onRefresh"
-        />
-      </template>
-    </PageHeader>
+    <PageHeader heading="Crafting Profit" />
 
     <!-- The backend's freshness detail lines appear only while this page has some. -->
     <ProfitRefreshStatus
@@ -417,8 +408,8 @@ function onMaximumDisplayedChange(event: Event): void {
         aria-labelledby="crafting-results-heading"
         data-test="results-region"
       >
-        <div class="opportunities-toolbar">
-          <h2 class="box-title" id="crafting-results-heading">Opportunities</h2>
+        <ResultsTitleRow class="opportunities-toolbar">
+          <template #title><h2 class="box-title" id="crafting-results-heading">Opportunities</h2></template>
 
           <div class="opportunities-toolbar__limit" data-test="opportunities-limit">
             <label class="results-limit">
@@ -454,10 +445,17 @@ function onMaximumDisplayedChange(event: Event): void {
             </p>
           </div>
 
-          <div class="opportunities-toolbar__warning">
-            <AboutTradingPostPrices v-if="profit.hasResult.value" />
-          </div>
-        </div>
+          <!-- The shared stale-data convention; its one button is this page's refresh (the calculation is
+               asked for again and the backend admits the refresh its inputs still need). -->
+          <template #refresh>
+            <StaleDataStatus
+              :state="staleState"
+              :has-data="profit.hasResult.value"
+              @refresh="onRefresh"
+            />
+          </template>
+          <template v-if="profit.hasResult.value" #info><AboutTradingPostPrices /></template>
+        </ResultsTitleRow>
 
         <p
           v-if="profit.isLoading.value"
@@ -629,12 +627,6 @@ function onMaximumDisplayedChange(event: Event): void {
   }
 }
 
-.opportunities-toolbar {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
-  align-items: center;
-  gap: var(--space-4);
-}
 
 .opportunities-toolbar h2 {
   margin: 0;
@@ -653,6 +645,7 @@ function onMaximumDisplayedChange(event: Event): void {
 }
 
 .opportunities-toolbar__limit {
+  flex: 1 1 auto;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -666,12 +659,6 @@ function onMaximumDisplayedChange(event: Event): void {
   text-align: center;
 }
 
-.opportunities-toolbar__warning {
-  display: flex;
-  justify-content: flex-end;
-  min-width: 0;
-  justify-self: end;
-}
 
 .controls-panel {
   display: flex;
@@ -719,11 +706,6 @@ function onMaximumDisplayedChange(event: Event): void {
     grid-template-columns: 1fr;
   }
 
-  .opportunities-toolbar {
-    grid-template-columns: 1fr;
-    align-items: start;
-  }
-
   .opportunities-toolbar__limit {
     justify-content: flex-start;
   }
@@ -732,9 +714,5 @@ function onMaximumDisplayedChange(event: Event): void {
     text-align: left;
   }
 
-  .opportunities-toolbar__warning {
-    justify-content: flex-start;
-    justify-self: start;
   }
-}
 </style>
