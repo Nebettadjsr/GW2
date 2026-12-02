@@ -120,7 +120,7 @@ public class CraftingProfitApiController {
                 t.candidateBWon(), t.candidatesEvaluated());
         return "load;dur=" + fmt(load) + ", plan;dur=" + fmt(plan) + ", depth;dur=" + fmt(depth)
                 + ", map;dur=" + fmt(map) + ", total;dur=" + fmt(total) + ", cache;desc=" + t.cache()
-                + ", candB;desc=" + t.candidateBWon() + "/" + t.candidatesEvaluated();
+                + ", candB;desc=\"" + t.candidateBWon() + "/" + t.candidatesEvaluated() + "\"";
     }
 
     private static double ms(long nanos) {
