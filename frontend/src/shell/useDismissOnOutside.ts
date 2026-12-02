@@ -34,3 +34,14 @@ export function useDismissOnOutside(
   )
   onBeforeUnmount(stop)
 }
+
+/**
+ * True when a click on a modal `<dialog>` landed on its dimmed backdrop: the click target is the dialog
+ * element itself and the pointer lies outside its bounding rectangle. A click on the dialog's padding
+ * also targets the element but lies inside the rectangle, so it never counts.
+ */
+export function isBackdropClick(event: MouseEvent, dialog: HTMLDialogElement | null): boolean {
+  if (!dialog || event.target !== dialog) return false
+  const rect = dialog.getBoundingClientRect()
+  return event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom
+}

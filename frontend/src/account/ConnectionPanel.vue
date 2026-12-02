@@ -4,6 +4,7 @@ import { connection, deleteAccountData, disconnect, retryConnection } from '@/ap
 import '@/materials/materialProtectionState'
 import '@/forge/forgePreferences'
 import { clearDraft, draft, isAttempting, showDraft, submitDraft } from './keyDraft'
+import { isBackdropClick } from '@/shell/useDismissOnOutside'
 
 /**
  * The API-key area: a masked field with Connect, Replace and
@@ -34,9 +35,9 @@ function closeHelp(): void {
   helpDialog.value?.close()
 }
 
-/** A click on the backdrop lands on the dialog element itself, never on its content. */
+/** Only a click outside the dialog's rectangle (the backdrop) closes it, not one on its padding. */
 function onHelpBackdrop(event: MouseEvent): void {
-  if (event.target === helpDialog.value) closeHelp()
+  if (isBackdropClick(event, helpDialog.value)) closeHelp()
 }
 
 function onHelpClosed(): void {

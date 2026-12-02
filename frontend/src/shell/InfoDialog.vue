@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { ref, useId } from 'vue'
+import { isBackdropClick } from './useDismissOnOutside'
 
 /**
  * The shared info dialog: an info button (`.button--info`) that opens a native modal `<dialog>`.
@@ -47,9 +48,9 @@ function restoreFocus(): void {
   opener?.focus()
 }
 
-/** A click on the backdrop lands on the dialog element itself, never on its content. */
+/** Only a click outside the dialog's rectangle (the backdrop) closes it, not one on its padding. */
 function onBackdrop(event: MouseEvent): void {
-  if (event.target === dialog.value) close()
+  if (isBackdropClick(event, dialog.value)) close()
 }
 
 defineExpose({ open, close })

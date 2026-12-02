@@ -324,7 +324,11 @@ it('closes the help dialog on a click on the backdrop but not on a click inside 
   await w.get('[data-test="help-create"]').trigger('click')
   await w.get('[data-test="help-dialog"] h3').trigger('click')
   expect(w.find('[data-test="help-dialog"]').exists()).toBe(true)
-  await w.get('[data-test="help-dialog"]').trigger('click')
+  const dialog = w.get('[data-test="help-dialog"]')
+  dialog.element.getBoundingClientRect = () => ({ left: 100, right: 500, top: 100, bottom: 400 }) as DOMRect
+  await dialog.trigger('click', { clientX: 110, clientY: 110 }) // padding: inside the rectangle
+  expect(w.find('[data-test="help-dialog"]').exists()).toBe(true)
+  await dialog.trigger('click', { clientX: 10, clientY: 10 })
   expect(w.find('[data-test="help-dialog"]').exists()).toBe(false)
   expect(document.activeElement).toBe(w.get('[data-test="help-create"]').element)
   w.unmount()

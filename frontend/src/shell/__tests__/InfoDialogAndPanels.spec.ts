@@ -26,6 +26,13 @@ afterEach(() => {
   document.body.innerHTML = ''
 })
 
+const RECT = { left: 100, right: 500, top: 100, bottom: 400 }
+/** jsdom has no layout: give the dialog a rectangle, then click at a point (default: far outside it). */
+function clickAt(dialog: { element: Element; trigger: (e: string, o?: object) => Promise<void> }, x: number, y: number) {
+  dialog.element.getBoundingClientRect = () => RECT as DOMRect
+  return dialog.trigger('click', { clientX: x, clientY: y })
+}
+
 const escape = (target: Element | Document = document): void => {
   target.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }))
 }
@@ -53,7 +60,7 @@ describe.each([
 
   it('closes on a click on the dimmed backdrop and returns focus to the trigger', async () => {
     const { wrapper, trigger, dialog } = await opened()
-    await dialog.trigger('click')
+    await clickAt(dialog, 10, 10)
     expect(dialog.attributes('open')).toBeUndefined()
     expect(document.activeElement).toBe(trigger.element)
     wrapper.unmount()
@@ -71,6 +78,7 @@ describe.each([
     const { wrapper, dialog } = await opened()
     await dialog.get('p').trigger('click')
     await dialog.get('h2').trigger('click')
+    await clickAt(dialog, 110, 110) // padding of the dialog: targets the element but lies inside its rectangle
     expect(dialog.attributes('open')).toBeDefined()
     wrapper.unmount()
   })
@@ -144,7 +152,9 @@ describe('screenshot lightbox', () => {
     expect(dialog.attributes('open')).toBeDefined()
     expect(w.get(`#${dialog.attributes('aria-labelledby')}`).text()).toBe(alt)
     expect(w.get('[data-test="screenshot-large"]').attributes('alt')).toBe(alt)
-    await dialog.trigger('click')
+    await clickAt(dialog, 110, 110)
+    expect(dialog.attributes('open')).toBeDefined()
+    await clickAt(dialog, 10, 10)
     expect(dialog.attributes('open')).toBeUndefined()
     expect(document.activeElement).toBe(w.get('[data-test="screenshot-trigger"]').element)
     w.unmount()
