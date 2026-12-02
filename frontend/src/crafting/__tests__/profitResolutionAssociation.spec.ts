@@ -17,8 +17,7 @@ import {
   otherRecipeTree,
   profitResponse,
   profitableRow,
-  resolutionResponse
-} from './fixtures'
+  resolutionResponse, afterSettingsDebounce } from './fixtures'
 
 const completedSyncApi: SyncApi = {
   async startAccountSync() { return { taskId: 'account', operation: 'ACCOUNT_SYNC', statusUrl: '/api/sync/tasks/account' } },
@@ -142,7 +141,7 @@ describe('Crafting Profit resolution detail association', () => {
       })
 
       await wrapper.find('[data-test="setting-allowBuying"]').setValue(true)
-      await flushPromises()
+      await afterSettingsDebounce()
 
       expect(api.resolutionRequests.at(-1)?.calculation.settings).toEqual({
         ...DEFAULT_SETTINGS,

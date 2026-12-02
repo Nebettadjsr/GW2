@@ -94,11 +94,12 @@ async function getTextAttempt(path: string, accept: string, signal: AbortSignal 
   return { text, filename: attachmentName(response.headers.get('Content-Disposition')) }
 }
 
-export async function postJson<T>(path: string, body: unknown): Promise<T> {
+export async function postJson<T>(path: string, body: unknown, signal?: AbortSignal): Promise<T> {
   return sendJson<T>(path, {
     method: 'POST',
     headers: { Accept: 'application/json', 'Content-Type': 'application/json' },
-    body: JSON.stringify(body)
+    body: JSON.stringify(body),
+    ...(signal === undefined ? {} : { signal })
   })
 }
 

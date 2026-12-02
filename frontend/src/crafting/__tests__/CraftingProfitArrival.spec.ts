@@ -5,7 +5,7 @@ import type { SyncApi } from '@/api/syncApi'
 import { requestProfitSearch, pendingProfitSearch } from '@/materials/profitSearchIntent'
 import { resetMaterialProtection, useMaterialProtection } from '@/materials/materialProtectionState'
 import CraftingProfitScreen from '../CraftingProfitScreen.vue'
-import { FakeCraftingApi, deferred, selectorOptions, allRows, notAllowedRow, priceUnavailableRow, profitResponse, profitableRow } from './fixtures'
+import { FakeCraftingApi, deferred, selectorOptions, allRows, notAllowedRow, priceUnavailableRow, profitResponse, profitableRow, afterSettingsDebounce } from './fixtures'
 
 const syncApi = {} as SyncApi
 const ACCOUNT = 'acc-1'
@@ -34,7 +34,7 @@ describe('Crafting Profit arriving from a right-click', () => {
     const api = new FakeCraftingApi()
     const w = await openScreen(api)
     await w.find('[data-test="setting-allowBuying"]').setValue(true)
-    await flushPromises()
+    await afterSettingsDebounce()
     await w.find('[data-test="filter-zero-craftable"]').setValue(false)
     await w.find('[data-test="filter-non-positive-profit"]').setValue(false)
     const before = api.profitRequests.length
@@ -107,7 +107,7 @@ describe('Crafting Profit right-click arrival after leaving the page', () => {
     const api = new FakeCraftingApi()
     const w = await mountShell(api)
     await w.find('[data-test="setting-allowBuying"]').setValue(true)
-    await flushPromises()
+    await afterSettingsDebounce()
     await w.find('[data-test="toggle"]').trigger('click')
     await flushPromises()
     useMaterialProtection().togglePending(19721, 'bank') // kept-item change while the page is inactive
@@ -131,7 +131,7 @@ describe('Crafting Profit right-click arrival after leaving the page', () => {
     const pending = deferred<ReturnType<typeof profitResponse>>()
     api.profitHandler = () => pending.promise
     await w.find('[data-test="setting-allowBuying"]').setValue(false)
-    await flushPromises()
+    await afterSettingsDebounce()
     await w.find('[data-test="toggle"]').trigger('click')
     await flushPromises()
     api.profitHandler = () => Promise.resolve(profitResponse([profitableRow]))
@@ -161,7 +161,7 @@ describe('Crafting Profit right-click arrival after leaving the page', () => {
     const api = new FakeCraftingApi()
     const w = await mountShell(api)
     await w.find('[data-test="setting-allowBuying"]').setValue(true)
-    await flushPromises()
+    await afterSettingsDebounce()
     const before = api.profitRequests.length
     const selector = deferred<typeof selectorOptions>()
     api.selectorHandler = () => selector.promise

@@ -32,8 +32,7 @@ import {
   profitResponse,
   profitableRow,
   selectorOptions,
-  zeroProfitRow
-} from './fixtures'
+  zeroProfitRow, afterSettingsDebounce } from './fixtures'
 
 async function openScreen(api: FakeCraftingApi): Promise<VueWrapper> {
   const wrapper = mount(CraftingProfitScreen, { props: { api, refreshApi: completedSyncApi } })
@@ -171,7 +170,7 @@ describe('CraftingProfitScreen', () => {
     await wrapper.find('[data-test="scope-selector"]').setValue('DISCIPLINE|Chef')
     await flushPromises()
     await wrapper.find('[data-test="setting-allowBuying"]').setValue(true)
-    await flushPromises()
+    await afterSettingsDebounce()
 
     expect(api.profitRequests.at(2)).toEqual({
       scope: { kind: 'DISCIPLINE', discipline: 'Chef' },
@@ -184,14 +183,14 @@ describe('CraftingProfitScreen', () => {
     const wrapper = await openScreen(api)
 
     await wrapper.find('[data-test="setting-allowDailyCrafts"]').setValue(true)
-    await flushPromises()
+    await afterSettingsDebounce()
 
     expect(api.profitRequests.at(1)?.settings?.allowDailyCrafts).toBe(true)
     expect((wrapper.find('[data-test="setting-allowDailyCrafts"]').element as HTMLInputElement).checked)
       .toBe(true)
 
     await wrapper.find('[data-test="setting-allowDailyCrafts"]').setValue(false)
-    await flushPromises()
+    await afterSettingsDebounce()
 
     expect(api.profitRequests.at(2)?.settings?.allowDailyCrafts).toBe(false)
     expect((wrapper.find('[data-test="setting-allowDailyCrafts"]').element as HTMLInputElement).checked)
@@ -204,7 +203,7 @@ describe('CraftingProfitScreen', () => {
 
     expect(wrapper.find('[data-test="setting-allowMysticForge"]').exists()).toBe(false)
     await wrapper.find('[data-test="setting-useOwnMats"]').setValue(false)
-    await flushPromises()
+    await afterSettingsDebounce()
     for (const request of api.profitRequests) {
       expect(request.settings?.allowMysticForge).toBeUndefined()
     }
@@ -217,7 +216,7 @@ describe('CraftingProfitScreen', () => {
     await wrapper.find('[data-test="scope-selector"]').setValue('DISCIPLINE|Chef')
     await flushPromises()
     await wrapper.find('[data-test="setting-useOwnMats"]').setValue(false)
-    await flushPromises()
+    await afterSettingsDebounce()
     await wrapper.find('[data-test="search"]').setValue('o')
     await wrapper.find('[data-test="sort-outputName"]').trigger('click')
     const sortedBeforeReload = wrapper.findAll('[data-test="profit-row"]').map((row) => row.text())
@@ -528,7 +527,7 @@ describe('CraftingProfitScreen', () => {
     api.profitHandler = () =>
       Promise.resolve(profitResponse([{ ...profitableRow, totalProfitCopper: 111 }, lessProfitableRow]))
     await wrapper.find('[data-test="setting-allowBuying"]').setValue(true)
-    await flushPromises()
+    await afterSettingsDebounce()
 
     expect(wrapper.find('[data-test="detail-name"]').text()).toBe(profitableRow.outputName)
     expect(detailTotalProfit(wrapper)).toBe('+1s 11c')

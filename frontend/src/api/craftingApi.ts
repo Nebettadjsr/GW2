@@ -27,7 +27,7 @@ import type {
  */
 export interface CraftingApi {
   loadSelectorOptions(): Promise<SelectorOptions>
-  calculateProfit(request: CraftingProfitRequest): Promise<CraftingProfitResponse>
+  calculateProfit(request: CraftingProfitRequest, signal?: AbortSignal): Promise<CraftingProfitResponse>
   resolveProfitDetail(
     request: CraftingProfitResolutionRequest
   ): Promise<CraftingProfitResolutionResponse>
@@ -52,8 +52,8 @@ export const craftingApi: CraftingApi = {
   },
 
   /** An empty `request` asks the backend for its own documented default scope and settings. */
-  calculateProfit(request: CraftingProfitRequest): Promise<CraftingProfitResponse> {
-    return postJson<CraftingProfitResponse>('/crafting/profit', request)
+  calculateProfit(request: CraftingProfitRequest, signal?: AbortSignal): Promise<CraftingProfitResponse> {
+    return postJson<CraftingProfitResponse>('/crafting/profit', request, signal)
   },
 
   /**

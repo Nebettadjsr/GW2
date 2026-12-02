@@ -33,6 +33,9 @@ import { buildScopeOptions, defaultScopeOptionId, type ScopeOption } from './sco
 /** One overall budget for the whole automatic recovery cycle (UD-015 item 6, AC4). */
 export const RECOVERY_BUDGET_MS = 5 * 60_000
 
+/** Pause after the last settings change before one calculation is sent (typing, several toggles). */
+export const SETTINGS_DEBOUNCE_MS = 400
+
 /** How long to wait between two reads of an advertised task's status resource. */
 export const RECOVERY_POLL_INTERVAL_MS = 1_000
 
@@ -190,6 +193,26 @@ export function useCraftingProfit(
    * selection nor a recovery resubmission can overwrite a newer context's results.
    */
   let newestRequestId = 0
+  /** The request on the wire, aborted as soon as anything supersedes it. */
+  let inflight: AbortController | null = null
+  /** The waiting debounce timer of a settings change, if any. */
+  let settingsTimer: number | null = null
+
+  function cancelSettingsTimer(): void {
+    if (settingsTimer === null) return
+    window.clearTimeout(settingsTimer)
+    settingsTimer = null
+    // The waiting change owned the foreground loading state; whatever replaces it sets its own.
+    isLoading.value = false
+  }
+
+  /** Invalidates every earlier request: pending debounce dropped, the wire request aborted, answers discarded. */
+  function supersedeRequests(): void {
+    newestRequestId += 1
+    cancelSettingsTimer()
+    inflight?.abort()
+    inflight = null
+  }
 
   /**
    * The only recovery cycle whose steps may still act. Every event that invalidates a cycle — a new
@@ -200,7 +223,7 @@ export function useCraftingProfit(
   let disposed = false
   onScopeDispose(() => {
     disposed = true
-    newestRequestId += 1
+    supersedeRequests()
     abandonRecovery()
   })
 
@@ -230,7 +253,7 @@ export function useCraftingProfit(
       if (opened && !disposed && (isLoading.value || isRecovering.value || isProvisional.value)) {
         interruptedWhileInactive = true
       }
-      newestRequestId += 1
+      supersedeRequests()
       abandonRecovery()
       isLoading.value = false
     })
@@ -258,14 +281,14 @@ export function useCraftingProfit(
       if (key === 'none') {
         // Identity is not (yet) validated: drop old in-flight work, but never submit a request built
         // from the previous account's scope/settings. The workspace/account transport reconnects.
-        newestRequestId += 1
+        supersedeRequests()
         abandonRecovery()
         isLoading.value = false
         return
       }
       if (!active) {
         // Persisted already; invalidate obsolete work and remember to calculate the latest context once.
-        newestRequestId += 1
+        supersedeRequests()
         abandonRecovery()
         isLoading.value = false
         dirtyWhileInactive = true
@@ -276,7 +299,7 @@ export function useCraftingProfit(
       if (account !== boundAccountId) {
         // Another account became current before the connection generation moved on: this workspace's
         // scope/settings are the old account's. Submit nothing; the incoming workspace calculates itself.
-        newestRequestId += 1
+        supersedeRequests()
         abandonRecovery()
         isLoading.value = false
         return
@@ -375,13 +398,17 @@ export function useCraftingProfit(
     cycle?: number
   ): Promise<RequestOutcome> {
     if (disposed) return { kind: 'superseded' }
+    cancelSettingsTimer()
+    inflight?.abort()
+    const controller = new AbortController()
+    inflight = controller
     const requestId = ++newestRequestId
     const dispatchedContext = effectiveKey()
     const token = protection.beginRequest()
     if (foreground) isLoading.value = true
 
     try {
-      const response = await api.calculateProfit(request)
+      const response = await api.calculateProfit(request, controller.signal)
       if (requestId !== newestRequestId) return { kind: 'superseded' }
       if (cycle !== undefined && cycle !== activeCycle) return { kind: 'superseded' }
       if (dispatchedContext !== effectiveKey()) return { kind: 'superseded' }
@@ -393,11 +420,14 @@ export function useCraftingProfit(
       apply(response)
       return { kind: 'applied', response }
     } catch (cause) {
+      // An aborted request is superseded work, never an error; its protection token simply never reconciles.
+      if (controller.signal.aborted) return { kind: 'superseded' }
       if (requestId !== newestRequestId) return { kind: 'superseded' }
       if (cycle !== undefined && cycle !== activeCycle) return { kind: 'superseded' }
       if (dispatchedContext !== effectiveKey()) return { kind: 'superseded' }
       return { kind: 'failed', message: describeFailure(cause) }
     } finally {
+      if (inflight === controller) inflight = null
       if (foreground && requestId === newestRequestId) isLoading.value = false
     }
   }
@@ -764,7 +794,20 @@ export function useCraftingProfit(
 
     async applySettings(next: EffectiveSettings): Promise<void> {
       settings.value = next
-      await requestProfit(currentRequest())
+      if (!opened || disposed) return
+      if (!active) {
+        dirtyWhileInactive = true
+        return
+      }
+      // Wait for the user to pause: the page shows the loading state meanwhile, never the old result as current.
+      supersedeRequests()
+      abandonRecovery()
+      recoveryFailure.value = null
+      isLoading.value = true
+      settingsTimer = window.setTimeout(() => {
+        settingsTimer = null
+        void requestProfit(currentRequest())
+      }, SETTINGS_DEBOUNCE_MS)
     },
 
     /**
@@ -777,6 +820,7 @@ export function useCraftingProfit(
      * assumes nothing about whether earlier work was cancelled.
      */
     async retryRefresh(): Promise<void> {
+      cancelSettingsTimer()
       abandonRecovery()
       await runRecovery(true)
     }
