@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { ref } from 'vue'
 import InfoDialog from '@/shell/InfoDialog.vue'
 
 /**
@@ -13,6 +14,9 @@ defineProps<{
   width: number
   height: number
 }>()
+
+/** The full-size picture is only requested once the lightbox is first opened; a closed one downloads nothing. */
+const opened = ref(false)
 </script>
 
 <template>
@@ -25,13 +29,13 @@ defineProps<{
         :aria-controls="dialogId"
         :aria-label="`Enlarge image: ${alt}`"
         data-test="screenshot-trigger"
-        @click="open"
+        @click="opened = true; open($event)"
       >
         <img :src="src" :srcset="srcset" :sizes="sizes" :width="width" :height="height" :alt="alt"
           loading="lazy" decoding="async" />
       </button>
     </template>
-    <img class="lightbox__image" :src="src" :alt="alt" :width="width" :height="height" data-test="screenshot-large" />
+    <img v-if="opened" class="lightbox__image" :src="src" :alt="alt" :width="width" :height="height" data-test="screenshot-large" />
   </InfoDialog>
 </template>
 

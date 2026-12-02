@@ -147,6 +147,7 @@ describe('screenshot lightbox', () => {
     const w = make()
     expect(w.find('a[target="_blank"]').exists()).toBe(false)
     const alt = w.get('[data-test="screenshot-trigger"] img').attributes('alt')
+    expect(w.find('[data-test="screenshot-large"]').exists()).toBe(false)
     await w.get('[data-test="screenshot-trigger"]').trigger('click')
     const dialog = w.get('[data-test="screenshot-dialog"]')
     expect(dialog.attributes('open')).toBeDefined()
