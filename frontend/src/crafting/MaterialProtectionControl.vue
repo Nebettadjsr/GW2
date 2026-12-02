@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue'
+import { useDismissOnOutside } from '@/shell/useDismissOnOutside'
 import { useMaterialProtection } from '@/materials/materialProtectionState'
 
 /**
@@ -22,6 +23,19 @@ const hovered = ref(false)
 const focused = ref(false)
 const infoOpen = computed(() => (hovered.value || focused.value) && !infoDismissed.value)
 const infoDismissed = ref(false)
+const infoRoot = ref<HTMLElement | null>(null)
+const infoButton = ref<HTMLButtonElement | null>(null)
+// Escape or a press outside closes the panel; Escape returns focus to the (i) button.
+useDismissOnOutside(infoOpen, infoRoot, (reason) => {
+  infoDismissed.value = true
+  if (reason === 'escape' && document.activeElement !== infoButton.value) {
+    // Focus returns to the (i) button without that focus reopening the panel just closed.
+    returning = true
+    infoButton.value?.focus()
+    returning = false
+  }
+})
+let returning = false
 /** UI-only origin hint; an unknown (legacy) origin honestly shows both destinations. */
 const sources = computed(() => {
   const s = protection.state.committedSources
@@ -36,7 +50,7 @@ function onEnter(): void {
 }
 function onFocusIn(): void {
   focused.value = true
-  infoDismissed.value = false
+  if (!returning) infoDismissed.value = false
 }
 function onFocusOut(event: FocusEvent): void {
   const next = event.relatedTarget
@@ -69,6 +83,7 @@ function onToggle(event: Event): void {
         <span>Leave kept items alone</span>
       </label>
       <span
+        ref="infoRoot"
         class="protection__info"
         data-test="protection-info"
         @mouseenter="onEnter"
@@ -77,6 +92,7 @@ function onToggle(event: Event): void {
         @focusout="onFocusOut"
       >
         <button
+          ref="infoButton"
           type="button"
           class="protection__info-button"
           data-test="protection-info-button"

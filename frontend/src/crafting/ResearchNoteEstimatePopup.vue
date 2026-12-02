@@ -1,55 +1,30 @@
 <script setup lang="ts">
-import { ref, useId } from 'vue'
 import type { NoteEstimate } from '@/api/types'
+import InfoDialog from '@/shell/InfoDialog.vue'
 import ItemIcon from '@/items/ItemIcon.vue'
 import { formatCopper } from './formatCopper'
 import { wikiUrl } from './recipeLabel'
 
 defineProps<{ estimate: NoteEstimate }>()
-
-const dialogId = useId()
-const headingId = `${dialogId}-heading`
-const trigger = ref<HTMLButtonElement | null>(null)
-const dialog = ref<HTMLDialogElement | null>(null)
-
-function open(): void {
-  dialog.value?.showModal()
-}
-
-function close(): void {
-  dialog.value?.close()
-}
-
-function restoreFocus(): void {
-  trigger.value?.focus()
-}
 </script>
 
 <template>
   <span class="note-estimate">
-    <button
-      ref="trigger"
-      type="button"
-      class="note-estimate__trigger"
-      aria-haspopup="dialog"
-      :aria-controls="dialogId"
-      :disabled="estimate.variants.length === 0"
-      :title="estimate.variants.length === 0 ? 'Recipe comparison is loading' : undefined"
-      data-test="note-estimate-trigger"
-      @click="open"
-    >
-      Estimated value
-    </button>
-
-    <dialog
-      :id="dialogId"
-      ref="dialog"
-      class="note-estimate__dialog"
-      :aria-labelledby="headingId"
-      data-test="note-estimate-dialog"
-      @close="restoreFocus"
-    >
-      <h2 :id="headingId">Research Note estimate</h2>
+    <InfoDialog test-id="note-estimate" trigger-label="Estimated value" heading="Research Note estimate" width="60rem">
+      <template #trigger="{ open, dialogId }">
+        <button
+          type="button"
+          class="note-estimate__trigger"
+          aria-haspopup="dialog"
+          :aria-controls="dialogId"
+          :disabled="estimate.variants.length === 0"
+          :title="estimate.variants.length === 0 ? 'Recipe comparison is loading' : undefined"
+          data-test="note-estimate-trigger"
+          @click="open"
+        >
+          Estimated value
+        </button>
+      </template>
       <p class="note-estimate__intro">
         Wallet Notes are valued at the cheaper fully priced recipe, using current prices.
       </p>
@@ -117,9 +92,7 @@ function restoreFocus(): void {
           </dl>
         </section>
       </div>
-
-      <button type="button" data-test="note-estimate-close" @click="close">Close</button>
-    </dialog>
+    </InfoDialog>
   </span>
 </template>
 
@@ -131,24 +104,6 @@ function restoreFocus(): void {
   font-size: var(--text-sm);
   background: none;
   text-decoration: underline dotted;
-}
-
-.note-estimate__dialog {
-  width: min(60rem, calc(100% - 2 * var(--space-4)));
-  font-size: 1rem;
-  max-height: calc(100% - 2 * var(--space-4));
-  overflow-y: auto;
-  padding: var(--space-5);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-panel);
-  background: var(--color-surface);
-  color: var(--color-text);
-  text-align: left;
-  white-space: normal;
-}
-
-.note-estimate__dialog::backdrop {
-  background: rgb(0 0 0 / 65%);
 }
 
 .note-estimate__grid {

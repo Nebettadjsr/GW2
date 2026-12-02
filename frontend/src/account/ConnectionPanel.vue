@@ -4,6 +4,7 @@ import { connection, deleteAccountData, disconnect, retryConnection } from '@/ap
 import '@/materials/materialProtectionState'
 import '@/forge/forgePreferences'
 import { clearDraft, draft, isAttempting, showDraft, submitDraft } from './keyDraft'
+import { isBackdropClick } from '@/shell/useDismissOnOutside'
 
 /**
  * The API-key area: a masked field with Connect, Replace and
@@ -32,6 +33,11 @@ async function openHelp(kind: HelpKind): Promise<void> {
 /** Closes the popup; the native `close` event returns focus to the trigger that opened it. */
 function closeHelp(): void {
   helpDialog.value?.close()
+}
+
+/** Only a click outside the dialog's rectangle (the backdrop) closes it, not one on its padding. */
+function onHelpBackdrop(event: MouseEvent): void {
+  if (isBackdropClick(event, helpDialog.value)) closeHelp()
 }
 
 function onHelpClosed(): void {
@@ -302,6 +308,7 @@ async function onDisconnect(): Promise<void> {
       aria-labelledby="api-key-help-title"
       data-test="help-dialog"
       @close="onHelpClosed"
+      @click="onHelpBackdrop"
     >
       <h3 id="api-key-help-title" ref="helpHeading" tabindex="-1">{{ help === 'create' ? 'Get your API key' : 'Your key is read-only' }}</h3>
       <template v-if="help === 'create'">
