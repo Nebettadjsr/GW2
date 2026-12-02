@@ -20,21 +20,24 @@ cd backend
 Data: synthetic and seeded (Random 416), no production data and no account key. 12,000 recipes (40 % intermediates over
 400 raw materials, the rest final items with 2-4 ingredients), about 12,400 priced items, about 920 owned stacks,
 two crafters. Planning ran in a `ForkJoinPool` of 2 threads, like the 2-core server (parallel streams in the planner run
-in it). Medians of 3 runs after a warm-up, on a CI runner (not the production host).
+in it). The depth replay runs sequentially, like `CraftingProfitService.applyDepth` (a plain loop over the eligible rows); a parallel variant is measured separately and is an option, not production behavior. Medians of 3 runs after a warm-up, on a CI runner (not the production host).
 
 | Stage (12,000 recipes, 2 threads) | Default (own, no buy, 1g) | Own + buy (50g) |
 |---|---|---|
-| Per-recipe planning, `evaluateAllCoordinated` (candidates a + b when both flags are set) | 184 ms | 1,172 ms |
+| Per-recipe planning, `evaluateAllCoordinated` (candidates a + b when both flags are set) | 236 ms | 1,450 ms |
 | Rows eligible for order-book depth (profit > 0) | 72 | 491 |
-| Depth step 1: `captureAcceptedCoordinated` re-simulation | 6 ms | 79 ms |
-| Depth step 2: `OrderBookDepthPlanner.plan` + `evaluateLimitedCoordinated` replay | 31 ms | 206 ms |
-| Domain total | about 221 ms | about 1,457 ms |
+| Depth step 1: `captureAcceptedCoordinated` re-simulation | 9 ms | 97 ms |
+| Depth step 2, production (sequential): `OrderBookDepthPlanner.plan` + `evaluateLimitedCoordinated` replay | 36 ms | 319 ms |
+| Domain total (production, sequential depth) | about 281 ms | about 1,866 ms |
+| Option only: depth step 2 in parallel on 2 threads | 32 ms | 279 ms |
 
-Same run with 1 thread: planning 282 ms / 1,420 ms, depth capture 9 / 90 ms, depth plan + replay 35 / 215 ms, so the
+Timings vary by about 20 % between runs on the shared CI runner (an earlier run gave planning 1,172 ms); read them as orders of magnitude. Depth is about 22 % of the own + buy domain time (capture + replay 416 of 1,866 ms), planning about 78 %.
+
+Same measurement with 1 thread (earlier run, before the sequential-depth correction; planning only is comparable): planning 282 ms / 1,420 ms, so the
 second core buys only about 1.2x on this data.
 
-Candidate split (sequential, one thread, own + buy, same data): (a) per-craft cheapest 513 ms, (b) owned-first
-413 ms. So (b) costs about 45 % of the own + buy planning. (b) displaced (a) for 1 of 12,000 recipes; for 1,654 recipes
+Candidate split (sequential, one thread, own + buy, same data): (a) per-craft cheapest 676 ms, (b) owned-first
+620 ms. So (b) costs about 48 % of the own + buy planning. (b) displaced (a) for 1 of 12,000 recipes; for 1,654 recipes
 that craft at all, (a) and (b) had the identical total profit; 10,342 recipes craft nothing under either candidate.
 Smaller run (3,000 recipes): planning 31 ms vs 358 ms, (a) 128 ms, (b) 121 ms, (b) wins 0.
 
@@ -46,7 +49,7 @@ Not measured, and why:
   own + buy planning and depth (inference). Measuring them needs the owner's machine or a fixture-filled database
   and is a follow-up if wanted.
 - Synthetic data are lighter than production: production default takes 1.8 s in total, here planning is 0.2 s. The
-  ratio own + buy / default is 6.4x here; production shows about 5x to 9x (9 to 16 s vs 1.8 s), so the shape matches but
+  ratio own + buy / default is 6.6x here; production shows about 5x to 9x (9 to 16 s vs 1.8 s), so the shape matches but
   absolute numbers do not transfer. A real-data profile on the owner's data set remains the decisive check.
 - The data set has little owned-stock/purchase interplay (b wins 1 of 12,000), so the share of rows where (b) matters
   on real accounts is unknown. This is the key unknown for option 1.
@@ -81,12 +84,12 @@ Gains are for the own + buy request; they are estimates from the measurement abo
 
 | # | Option | Expected gain | Risk | Size |
 |---|---|---|---|---|
-| 1 | Skip candidate (b) when it cannot differ from (a): for example run (b) only if (a) consumed owned stock via a purchase, or when no ingredient of the tree is both owned and buyable. The cheap pre-test is "(a) already used owned-first order for every owned ingredient". | Up to about 45 % of planning here (413 of 926 ms sequential); on production perhaps 3 to 6 s of 9 to 16 s. Real gain depends on how often (b) differs on real accounts: unknown (1 of 12,000 here). | Medium: DOMAIN_SPEC section 22 requires the better of both; a wrong skip changes results silently. Needs an equivalence test (skip result == full result) over many generated trees. | M |
-| 2 | Reuse the unit-quote plans in the depth step: keep the accepted crafts and the selected plan from the first simulation of eligible rows instead of `captureAcceptedCoordinated` + replay re-simulation (return crafts from `evaluateAllCoordinated`, or capture only for eligible rows in the same pass). | Depth stage 285 ms of 1,457 ms here (about 20 %); on production about 1 to 3 s. | Medium: crafts captured during planning cost memory for every row, and AC-OB-3 capture mismatches must still be detected. | M |
+| 1 | Skip candidate (b) when it cannot differ from (a): for example run (b) only if (a) consumed owned stock via a purchase, or when no ingredient of the tree is both owned and buyable. The cheap pre-test is "(a) already used owned-first order for every owned ingredient". | Up to about 48 % of planning here (620 of 1,296 ms sequential); on production perhaps 3 to 6 s of 9 to 16 s. Real gain depends on how often (b) differs on real accounts: unknown (1 of 12,000 here). | Medium: DOMAIN_SPEC section 22 requires the better of both; a wrong skip changes results silently. Needs an equivalence test (skip result == full result) over many generated trees. | M |
+| 2 | Reuse the unit-quote plans in the depth step: keep the accepted crafts and the selected plan from the first simulation of eligible rows instead of `captureAcceptedCoordinated` + replay re-simulation (return crafts from `evaluateAllCoordinated`, or capture only for eligible rows in the same pass). | Depth stage 416 ms of 1,866 ms here (about 22 %); on production about 1 to 3 s. | Medium: crafts captured during planning cost memory for every row, and AC-OB-3 capture mismatches must still be detected. | M |
 | 3 | Cache the result per input fingerprint (account, settings, input generation/markers, books version) for a short time, with single-flight for identical in-flight requests. | An identical follow-up POST costs about 0; the repeated POST in the three-POST sequence becomes free (one of three, about a third of the total). | Low to medium: the fingerprint must contain every input (snapshot generation, settings, protection, order-book version); memory per account; invalidate on refresh. A stale hit would show wrong profit. | M |
 | 4 | Avoid duplicate UI requests: debounce Max buy edits and settings changes (for example 400 ms), abort superseded requests (`AbortController`), and send one request for a Max buy edit. | Removes up to 2 of 3 POSTs for the interaction (the user sees the final answer after one calculation instead of three, because the backend works on superseded requests today). | Low: frontend only; an aborted request must not leave the UI in a loading state; the superseded id logic exists already. | S |
-| 5 | Parallelize more: the planner already uses `parallelStream`; depth plan+replay uses its own streams. Not a lever on 2 cores: measured speedup 2 threads vs 1 is about 1.2x on planning and 1.1x on depth. | Under 20 % | Low, but contention with other requests on the 2-core host. | S |
-| 6 | Skip depth for unchanged books/inputs by reusing a row's earlier depth result per row fingerprint. | Depth stage only (about 20 %), subsumed by option 2/3. | Medium | M |
+| 5 | Parallelize the depth loop: `applyDepth` is sequential today; measured parallel replay on 2 threads saves 40 ms of 319 ms (about 12 %) of the depth step, about 2 % of the total. Planning already uses `parallelStream` and gains only about 1.2x from the second core. | Under 5 % of the request | Low, but contention with other requests on the 2-core host; not worth it alone. | S |
+| 6 | Skip depth for unchanged books/inputs by reusing a row's earlier depth result per row fingerprint. | Depth stage only (about 22 %), subsumed by option 2/3. | Medium | M |
 
 ### Recommended order (recommendation)
 

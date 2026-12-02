@@ -68,6 +68,7 @@ public class OwnBuyPerfMeasurement {
         }
         long[] capture = new long[RUNS];
         long[] depth = new long[RUNS];
+        long[] depthPar = new long[RUNS];
         for (int i = -1; i < RUNS; i++) {
             long t = System.nanoTime();
             Map<Integer, CraftingPlanner.AcceptedCrafts> cap = inPool(() -> planner.captureAcceptedCoordinated(
@@ -76,25 +77,34 @@ public class OwnBuyPerfMeasurement {
             Map<Integer, Recipe> byId = new HashMap<>();
             for (Recipe r : recipes) byId.put(r.recipeId, r);
             final Map<Integer, CraftResult> unit = results;
+            // Production baseline: CraftingProfitService.applyDepth walks the eligible rows sequentially.
             inPool(() -> {
-                cap.entrySet().parallelStream().forEach(e -> {
-                    Recipe r = byId.get(e.getKey());
-                    CraftingPlanner.AcceptedCrafts c = e.getValue();
-                    Set<Integer> ids = OrderBookDepthPlanner.neededItemIds(r, c.crafts(), s);
-                    Map<Integer, OrderBook> books = new HashMap<>();
-                    for (Integer id : ids) books.put(id, book(tp.get(id)));
-                    DepthPlan p = OrderBookDepthPlanner.plan(r, c.crafts(), c.reusedSeedAfterCraft(), books, tp, s, unit.get(e.getKey()));
-                    if (p.plannedCount() > 0) {
-                        planner.evaluateLimitedCoordinated(r, recipes, owned, Map.of(), Map.of(), roster, tp, s, allowed, p.plannedCount());
-                    }
-                });
+                cap.forEach((id, c) -> depthRow(planner, byId.get(id), c, unit.get(id), s, allowed));
                 return null;
             });
             long t3 = System.nanoTime();
-            if (i >= 0) { capture[i] = t2 - t; depth[i] = t3 - t2; }
+            // Proposed optimisation (not in production): the same rows in parallel on the pool.
+            inPool(() -> {
+                cap.entrySet().parallelStream().forEach(e ->
+                        depthRow(planner, byId.get(e.getKey()), e.getValue(), unit.get(e.getKey()), s, allowed));
+                return null;
+            });
+            long t4 = System.nanoTime();
+            if (i >= 0) { capture[i] = t2 - t; depth[i] = t3 - t2; depthPar[i] = t4 - t3; }
         }
-        System.out.printf("PERF [%s] rows=%d eligibleForDepth=%d | planning median %d ms | depth capture median %d ms | depth plan+replay median %d ms%n",
-                label, results.size(), eligible.size(), med(plan), med(capture), med(depth));
+        System.out.printf("PERF [%s] rows=%d eligibleForDepth=%d | planning median %d ms | depth capture median %d ms | depth plan+replay sequential (production) median %d ms | depth plan+replay parallel (option) median %d ms%n",
+                label, results.size(), eligible.size(), med(plan), med(capture), med(depth), med(depthPar));
+    }
+
+    private void depthRow(CraftingPlanner planner, Recipe r, CraftingPlanner.AcceptedCrafts c, CraftResult unit,
+                          CraftingSettings s, Set<Integer> allowed) {
+        Set<Integer> ids = OrderBookDepthPlanner.neededItemIds(r, c.crafts(), s);
+        Map<Integer, OrderBook> books = new HashMap<>();
+        for (Integer id : ids) books.put(id, book(tp.get(id)));
+        DepthPlan p = OrderBookDepthPlanner.plan(r, c.crafts(), c.reusedSeedAfterCraft(), books, tp, s, unit);
+        if (p.plannedCount() > 0) {
+            planner.evaluateLimitedCoordinated(r, recipes, owned, Map.of(), Map.of(), roster, tp, s, allowed, p.plannedCount());
+        }
     }
 
     /** Candidate (a) vs (b) of RecipeSimulator.simulateOnState, timed sequentially per recipe on one thread. */
