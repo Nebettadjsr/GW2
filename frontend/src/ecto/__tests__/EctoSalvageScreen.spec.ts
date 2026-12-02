@@ -1,5 +1,9 @@
 import { flushPromises, mount, type VueWrapper } from '@vue/test-utils'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
+import { connection } from '@/api/accountSession'
+import { useAccountStatus } from '@/shell/accountStatus'
+import type { SharedSyncOperations } from '@/sync/provideSyncOperations'
+import { effectScope } from 'vue'
 import EctoSalvageScreen from '../EctoSalvageScreen.vue'
 import {
   accountLuck,
@@ -391,6 +395,35 @@ describe('EctoSalvageScreen', () => {
     expect(requests.filter(({ method }) => method === 'POST')).toHaveLength(2)
     expect(open.find('[data-test="ecto-luck-missing"]').exists()).toBe(false)
     expect(open.find('[data-test="ecto-account-luck"]').exists()).toBe(true)
+  })
+
+  describe('account icon status', () => {
+    const idle = { operations: [] } as unknown as SharedSyncOperations
+    afterEach(() => { connection.phase = 'disconnected' })
+
+    it('is gold while Luck refreshes, red after a failure and green after leaving the page', async () => {
+      connection.phase = 'connected'
+      const icon = effectScope().run(() => useAccountStatus(idle))!
+      vi.useFakeTimers()
+      luckStored = false
+      stallAdmission = true
+      const open = await openScreen()
+      expect(icon.status.value).toBe('running')
+      await vi.advanceTimersByTimeAsync(60_000)
+      await flushPromises()
+      expect(icon.status.value).toBe('problem')
+      open.unmount()
+      wrapper = null
+      expect(icon.status.value).toBe('current')
+    })
+
+    it('returns to green when the Luck refresh completes', async () => {
+      connection.phase = 'connected'
+      const icon = effectScope().run(() => useAccountStatus(idle))!
+      luckStored = false
+      await openScreen()
+      expect(icon.status.value).toBe('current')
+    })
   })
 
   it('retries admission after the advertised delay without observing an inaccessible Profit task', async () => {

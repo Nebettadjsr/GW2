@@ -1,4 +1,5 @@
-import { getCurrentScope, onScopeDispose, ref } from 'vue'
+import { computed, getCurrentScope, onScopeDispose, ref } from 'vue'
+import { useRefreshActivity } from '@/shell/accountStatus'
 import { connection } from '@/api/accountSession'
 import { ApiRequestError } from '@/api/http'
 import { craftingApi } from '@/api/craftingApi'
@@ -24,6 +25,7 @@ export type BootstrapPhase = 'checking' | 'syncing' | 'ready' | 'failed'
 export function useAccountBootstrap(sleep: (ms: number) => Promise<void> = defaultSleep) {
   const phase = ref<BootstrapPhase>('checking')
   const error = ref<string | null>(null)
+  const reportSucceeded = useRefreshActivity(computed(() => phase.value === 'syncing'), computed(() => phase.value === 'failed'))
   let running = false
   let disposed = false
   if (getCurrentScope()) onScopeDispose(() => { disposed = true })
@@ -44,6 +46,8 @@ export function useAccountBootstrap(sleep: (ms: number) => Promise<void> = defau
       if (options.pending) {
         phase.value = 'syncing'
         await refreshAccountData(generation)
+        phase.value = 'ready'
+        reportSucceeded()
       }
       phase.value = 'ready'
     } catch (cause) {
