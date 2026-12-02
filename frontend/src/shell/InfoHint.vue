@@ -51,6 +51,7 @@ function onFocusIn(): void {
       :aria-label="props.label"
       :aria-expanded="open"
       :aria-controls="panelId"
+      :aria-describedby="panelId"
       :data-test="`${props.dataTest}-button`"
     >
       i
