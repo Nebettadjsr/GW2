@@ -1,3 +1,5 @@
+import { flushPromises } from '@vue/test-utils'
+import { SETTINGS_DEBOUNCE_MS } from '../useCraftingProfit'
 import type { CraftingApi } from '@/api/craftingApi'
 import type {
   CalculationFreshness,
@@ -816,9 +818,12 @@ export class FakeCraftingApi implements CraftingApi {
     return this.ingredientSearchHandler(query)
   }
 
-  calculateProfit(request: CraftingProfitRequest): Promise<CraftingProfitResponse> {
+  profitSignals: (AbortSignal | undefined)[] = []
+
+  calculateProfit(request: CraftingProfitRequest, signal?: AbortSignal): Promise<CraftingProfitResponse> {
     const callIndex = this.profitRequests.length
     this.profitRequests.push(request)
+    this.profitSignals.push(signal)
     return this.profitHandler(request, callIndex)
   }
 
@@ -856,4 +861,10 @@ export class FakeCraftingApi implements CraftingApi {
     this.discoveryResolutionRequests.push(request)
     return this.discoveryResolutionHandler(request, callIndex)
   }
+}
+
+/** Lets the Crafting Profit settings debounce elapse (real timers), then the answer settle. */
+export async function afterSettingsDebounce(): Promise<void> {
+  await new Promise<void>((resolve) => setTimeout(resolve, SETTINGS_DEBOUNCE_MS + 30))
+  await flushPromises()
 }
