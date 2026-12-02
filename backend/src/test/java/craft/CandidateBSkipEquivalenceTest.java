@@ -178,6 +178,42 @@ class CandidateBSkipEquivalenceTest {
     }
 
     @Test
+    void aBranchingGraphWhoseNoBuyPassExhaustsTheWorkBudgetIsNotSkipped() {
+        // Empty inventory, 17 levels of two intermediates that each need both items of the level below and output
+        // batches of 1000: plan (a) reuses the surplus and needs few attempts, but (b)'s no-buy pass cannot buy the
+        // raw items and re-expands the failing branches until the shared budget is spent (WORK_LIMIT, section 30).
+        List<Recipe> recipes = new ArrayList<>();
+        Map<Integer, PriceQuote> tp = new HashMap<>();
+        tp.put(1, new PriceQuote(5, 6));
+        tp.put(2, new PriceQuote(5, 6));
+        int id = 1;
+        for (int level = 1; level <= 17; level++) {
+            for (int side = 0; side < 2; side++) {
+                int out = level * 10 + side;
+                int below = (level - 1) * 10;
+                List<Ingredient> ings = level == 1
+                        ? List.of(new Ingredient(1, 1), new Ingredient(2, 1))
+                        : List.of(new Ingredient(below, 1), new Ingredient(below + 1, 1));
+                recipes.add(new Recipe(id++, out, 1000, 0, "Artificer", ings));
+                tp.put(out, new PriceQuote(1, 2));
+            }
+        }
+        recipes.add(new Recipe(id, 999_999, 1, 0, "Artificer",
+                List.of(new Ingredient(170, 1), new Ingredient(171, 1))));
+        tp.put(999_999, new PriceQuote(900_000, 1_000_000));
+        Tree t = new Tree(recipes, tp, Map.of(), Map.of(), Map.of());
+        CraftingSettings s = settings(0, false, false, false, Set.of());
+        Outcome off = run(t, s, CandidateBSkip.OFF, 0);
+        Outcome shadow = run(t, s, CandidateBSkip.SHADOW, 0);
+        Outcome on = run(t, s, CandidateBSkip.ON, 0);
+        assertEquals(off.rows(), shadow.rows());
+        assertEquals(off.rows(), on.rows(), "on == off including the limitation status");
+        assertEquals(0, shadow.capture().skipViolations());
+        assertTrue(shadow.capture().skippable() < recipes.size(), "the deep recipes are not skippable");
+        assertTrue(off.rows().get(recipes.size()).contains("WORK_LIMIT"), "the full path reports the work limit");
+    }
+
+    @Test
     void parsesTheConfigurationValues() {
         assertEquals(CandidateBSkip.SHADOW, CandidateBSkip.parse(null));
         assertEquals(CandidateBSkip.OFF, CandidateBSkip.parse("off"));
