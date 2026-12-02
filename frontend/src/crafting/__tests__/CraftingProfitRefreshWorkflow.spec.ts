@@ -24,8 +24,7 @@ import {
   provisionalFreshness,
   resolutionResponse,
   tradingPostWork,
-  uncoveredPrices
-} from './fixtures'
+  uncoveredPrices, afterSettingsDebounce } from './fixtures'
 
 /**
  * The provisional-result lifecycle of UD-015, driven through the real Crafting Profit screen with a
@@ -513,7 +512,7 @@ describe('Crafting Profit provisional refresh workflow', () => {
       await wrapper.find('[data-test="sort-outputName"]').trigger('click')
       await selectRecipe(wrapper, 'Bowl of Soup')
       await wrapper.find('[data-test="setting-allowBuying"]').setValue(true)
-      await flushPromises()
+      await afterSettingsDebounce()
 
       // A foreground request takes over: the user's own settings are what the page asked with.
       expect(api.profitRequests.at(-1)?.settings?.allowBuying).toBe(true)
