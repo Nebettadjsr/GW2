@@ -1,4 +1,4 @@
-import { computed, reactive, watch, type Ref } from 'vue'
+import { computed, getCurrentScope, onScopeDispose, reactive, watch, type Ref } from 'vue'
 import { connection } from '@/api/accountSession'
 import type { SharedSyncOperations } from '@/sync/provideSyncOperations'
 
@@ -18,6 +18,16 @@ export function registerRefreshActivity(updating: Ref<boolean>, failed: Ref<bool
   activity.set(id, { updating: updating.value, failed: failed.value })
   const stop = watch([updating, failed], ([u, f]) => { activity.set(id, { updating: u, failed: f }) }, { flush: 'sync' })
   return () => { stop(); activity.delete(id) }
+}
+
+/**
+ * Reports a page's own account-data refresh (Discovery inputs, Ecto Luck, crafting bootstrap, Profit
+ * recovery) to the shared status. The activity ends with the calling scope, so leaving the page
+ * returns the icon to what the shell itself tracks.
+ */
+export function useRefreshActivity(updating: Ref<boolean>, failed: Ref<boolean>): void {
+  const unregister = registerRefreshActivity(updating, failed)
+  if (getCurrentScope()) onScopeDispose(unregister)
 }
 
 export const ACCOUNT_STATUS_TEXT: Readonly<Record<AccountStatus, string>> = {

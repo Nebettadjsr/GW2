@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { ApiRequestError, getJson } from '@/api/http'
+import { useRefreshActivity } from '@/shell/accountStatus'
 import { startLuckRefresh, syncApi } from '@/api/syncApi'
 import { formatCopper } from '@/crafting/formatCopper'
 import InfoHint from '@/shell/InfoHint.vue'
@@ -190,6 +191,7 @@ const loadError = ref<string | null>(null)
 const luckProblem = ref<'missing' | 'failed' | null>(null)
 const luckRefreshing = ref(false)
 const luckRefreshError = ref<string | null>(null)
+useRefreshActivity(luckRefreshing, computed(() => luckRefreshError.value !== null))
 const LUCK_POLL_MS = 1_000
 const LUCK_MAX_POLLS = 60
 const LUCK_ADMISSION_RETRIES = 3
