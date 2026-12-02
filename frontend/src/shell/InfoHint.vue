@@ -1,5 +1,6 @@
 <script setup lang="ts">
-import { computed, onBeforeUnmount, ref, useId, watch } from 'vue'
+import { computed, ref, useId } from 'vue'
+import { useDismissOnOutside } from './useDismissOnOutside'
 
 /**
  * A small (i) button whose text opens on hover or keyboard focus and closes on blur, leave or Escape.
@@ -13,17 +14,24 @@ const focused = ref(false)
 const dismissed = ref(false)
 const open = computed(() => (hovered.value || focused.value) && !dismissed.value)
 
-function onDocumentKeydown(event: KeyboardEvent): void {
-  if (event.key === 'Escape') dismissed.value = true
-}
+const root = ref<HTMLElement | null>(null)
+const button = ref<HTMLButtonElement | null>(null)
 
 // Escape goes to the focused element, so a hint opened by hover listens on the document while open.
-watch(open, (isOpen) => {
-  if (isOpen) document.addEventListener('keydown', onDocumentKeydown)
-  else document.removeEventListener('keydown', onDocumentKeydown)
+// Escape and a press outside both close it; Escape returns focus to the (i) button.
+useDismissOnOutside(open, root, (reason) => {
+  dismissed.value = true
+  if (reason === 'escape') returnFocus()
 })
 
-onBeforeUnmount(() => document.removeEventListener('keydown', onDocumentKeydown))
+/** Focus returns to the (i) button without that focus reopening the panel that was just closed. */
+function returnFocus(): void {
+  if (document.activeElement === button.value) return
+  returning = true
+  button.value?.focus()
+  returning = false
+}
+let returning = false
 
 function onEnter(): void {
   hovered.value = true
@@ -32,12 +40,13 @@ function onEnter(): void {
 
 function onFocusIn(): void {
   focused.value = true
-  dismissed.value = false
+  if (!returning) dismissed.value = false
 }
 </script>
 
 <template>
   <span
+    ref="root"
     class="info-hint"
     :data-test="props.dataTest"
     @mouseenter="onEnter"
@@ -46,6 +55,7 @@ function onFocusIn(): void {
     @focusout="focused = false"
   >
     <button
+      ref="button"
       type="button"
       class="info-hint__button"
       :aria-label="props.label"

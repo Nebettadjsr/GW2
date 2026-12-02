@@ -318,3 +318,14 @@ it('keeps the help links, field and actions in separate rows of one card', () =>
   expect(w.get('.connection-panel__field').find('a, [data-test^="help"]').exists()).toBe(false)
   expect(w.get('[data-test="key-actions"]').findAll('button').map((b) => b.text())).toEqual(['Connect'])
 })
+
+it('closes the help dialog on a click on the backdrop but not on a click inside it', async () => {
+  const w = mount(ConnectionPanel, { attachTo: document.body })
+  await w.get('[data-test="help-create"]').trigger('click')
+  await w.get('[data-test="help-dialog"] h3').trigger('click')
+  expect(w.find('[data-test="help-dialog"]').exists()).toBe(true)
+  await w.get('[data-test="help-dialog"]').trigger('click')
+  expect(w.find('[data-test="help-dialog"]').exists()).toBe(false)
+  expect(document.activeElement).toBe(w.get('[data-test="help-create"]').element)
+  w.unmount()
+})

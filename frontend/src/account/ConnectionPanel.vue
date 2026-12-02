@@ -34,6 +34,11 @@ function closeHelp(): void {
   helpDialog.value?.close()
 }
 
+/** A click on the backdrop lands on the dialog element itself, never on its content. */
+function onHelpBackdrop(event: MouseEvent): void {
+  if (event.target === helpDialog.value) closeHelp()
+}
+
 function onHelpClosed(): void {
   const kind = openedFrom
   help.value = null
@@ -302,6 +307,7 @@ async function onDisconnect(): Promise<void> {
       aria-labelledby="api-key-help-title"
       data-test="help-dialog"
       @close="onHelpClosed"
+      @click="onHelpBackdrop"
     >
       <h3 id="api-key-help-title" ref="helpHeading" tabindex="-1">{{ help === 'create' ? 'Get your API key' : 'Your key is read-only' }}</h3>
       <template v-if="help === 'create'">

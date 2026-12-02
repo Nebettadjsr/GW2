@@ -4,6 +4,7 @@ import type { ForgeBaseIngredient, ForgeNode, ForgeNotes, ForgeProject, ForgeRec
 import { formatCopper } from '@/crafting/formatCopper'
 import ResearchNoteEstimatePopup from '@/crafting/ResearchNoteEstimatePopup.vue'
 import ItemIcon from '@/items/ItemIcon.vue'
+import { useDismissOnOutside } from '@/shell/useDismissOnOutside'
 import ForgeCraftingSteps from './ForgeCraftingSteps.vue'
 import ForgeMerchantDetails from './ForgeMerchantDetails.vue'
 import ForgeRecipeTable from './ForgeRecipeTable.vue'
@@ -43,6 +44,12 @@ const materialProgressDescription = computed(() => {
   return `Material readiness: owned items, their components and wallet purchases, weighted equally at each recipe level.${progress?.estimated ? ' Includes estimated Mystic Clover supplies.' : ''}${progress?.partial ? ' A lower bound; some requirements or wallet balances are unknown.' : ''}`
 })
 const reductionHelp = ref(false)
+const reductionRoot = ref<HTMLElement | null>(null)
+const reductionButton = ref<HTMLButtonElement | null>(null)
+useDismissOnOutside(reductionHelp, reductionRoot, (reason) => {
+  reductionHelp.value = false
+  if (reason === 'escape') reductionButton.value?.focus()
+})
 const owned = computed(() => [...(props.project?.ownedItems ?? [])]
   .sort((a, b) => (a.item.name ?? '').localeCompare(b.item.name ?? '')))
 const shopping = computed(() => {
@@ -98,8 +105,8 @@ function noteEstimate(notes: ForgeNotes): NoteEstimate {
           <label for="forge-reduce">Reduce amount by owned items</label>
           <div class="reduction-input">
             <select id="forge-reduce" :value="settings.reduce" :disabled="batchTarget" data-test="forge-setting-reduce" @change="emit('update:settings', { reduce: pick($event) as ForgeSettings['reduce'] })"><option value="NO">No</option><option value="YES">Yes</option><option value="TRADABLE">Tradable only</option><option value="UNTRADABLE">Untradable only</option></select>
-            <div class="help" @keydown.esc="reductionHelp = false">
-              <button type="button" aria-label="Explain reducing the amount by owned items" :aria-expanded="reductionHelp" aria-controls="forge-reduction-help" @click="reductionHelp = !reductionHelp">?</button>
+            <div ref="reductionRoot" class="help">
+              <button ref="reductionButton" type="button" aria-label="Explain reducing the amount by owned items" :aria-expanded="reductionHelp" aria-controls="forge-reduction-help" @click="reductionHelp = !reductionHelp">?</button>
               <div v-if="reductionHelp" id="forge-reduction-help" class="help-panel">
                 <dl><dt>No</dt><dd>Craft the full amount entered.</dd><dt>Yes</dt><dd>Reduce it by the items already owned.</dd><dt>Tradable only</dt><dd>Count owned items that can be sold.</dd><dt>Untradable only</dt><dd>Count account-bound and soulbound items.</dd></dl>
               </div>

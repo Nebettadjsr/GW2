@@ -1,9 +1,16 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue'
 import type { EquipmentStats } from '@/api/types'
+import { useDismissOnOutside } from '@/shell/useDismissOnOutside'
 
 const props = defineProps<{ stats?: EquipmentStats }>()
 const optionsOpen = ref(false)
+const root = ref<HTMLElement | null>(null)
+const settingsButton = ref<HTMLButtonElement | null>(null)
+useDismissOnOutside(optionsOpen, root, (reason) => {
+  optionsOpen.value = false
+  if (reason === 'escape') settingsButton.value?.focus()
+})
 const mode = ref('PVE')
 const reinforced = ref(false)
 const profile = computed(() => `${mode.value}${reinforced.value ? '_REINFORCED' : ''}`)
@@ -31,8 +38,8 @@ function formatted(key: string): string {
 </script>
 
 <template>
-  <section class="equipment-stats" aria-label="Equipment stats" @keydown.esc="optionsOpen = false">
-    <button class="equipment-stats__settings" type="button" aria-label="Attribute calculation options" :aria-expanded="optionsOpen" @click="optionsOpen = !optionsOpen">⚙</button>
+  <section ref="root" class="equipment-stats" aria-label="Equipment stats">
+    <button ref="settingsButton" class="equipment-stats__settings" type="button" aria-label="Attribute calculation options" :aria-expanded="optionsOpen" @click="optionsOpen = !optionsOpen">⚙</button>
     <div v-if="optionsOpen" class="equipment-stats__options">
       <label>Game mode <select v-model="mode"><option value="PVE">PvE</option><option value="WVW">WvW</option></select></label>
       <label><input v-model="reinforced" type="checkbox" /> Reinforced Armor</label>
