@@ -8,8 +8,7 @@ const messageId = `${useId()}-message`
 <template>
   <InfoDialog
     test-id="tp-price-disclaimer"
-    trigger-label="TP price warning"
-    trigger-aria-label="Trading Post price warning"
+    trigger-label="About TP prices"
     heading="Trading Post price warning"
     tone="danger"
     :described-by="messageId"

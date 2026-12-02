@@ -451,7 +451,12 @@ describe('remaining acceptance fixes', () => {
     await flushPromises()
     await w.findAll('[data-test="roster-item"]')[0]!.trigger('click'); await flushPromises()
     expect(document.activeElement).toBe(w.find('[data-test="page-heading"]').element)
-    expect(w.find('[data-test="page-actions"] [data-test="character-back"]').exists()).toBe(true)
+    // Back moved from the page header into the results title row (UI_SPEC section 11), before Refresh.
+    const row = w.find('[data-test="characters-title-row"]')
+    const order = [...row.element.querySelectorAll('[data-test="character-back"], [data-test="stale-refresh"]')].map((e) => e.getAttribute('data-test'))
+    expect(order).toEqual(['character-back', 'stale-refresh'])
+    expect(row.find('[data-test="character-back"]').classes()).toContain('button--refresh')
+    expect(w.find('[data-test="page-actions"] [data-test="character-back"]').exists()).toBe(false)
     w.unmount()
   })
 

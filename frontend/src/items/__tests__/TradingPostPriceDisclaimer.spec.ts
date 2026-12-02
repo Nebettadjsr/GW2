@@ -39,7 +39,8 @@ describe('TradingPostPriceDisclaimer', () => {
     const dialog = wrapper.find('[data-test="tp-price-disclaimer-dialog"]')
 
     expect(trigger.attributes('aria-haspopup')).toBe('dialog')
-    expect(trigger.attributes('aria-label')).toBe('Trading Post price warning')
+    expect(trigger.text()).toContain('About TP prices')
+    expect(trigger.classes()).toContain('button--info')
     expect(trigger.attributes('aria-controls')).toBe(dialog.attributes('id'))
     expect((dialog.element as HTMLDialogElement).open).toBe(false)
 
