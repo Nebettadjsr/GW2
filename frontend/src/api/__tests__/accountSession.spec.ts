@@ -388,6 +388,19 @@ describe('replacement and disconnect', () => {
     expect(window.sessionStorage.getItem(NAME_STORAGE_KEY)).toBeNull()
   })
 
+  it('does not show the replaced account name after a reload when the replacement proof failed transiently', async () => {
+    handler = () => json({ accountId: 'g-1', accountName: 'Alice.1234', accessContext: 'ctx', expiresAt: '2099-01-01T00:00:00Z', grants: [] })
+    await connectKey('key-alice')
+    handler = UNAVAILABLE
+    await connectKey('key-bob')
+    expect(connection.accountName).toBeNull()
+    expect(window.sessionStorage.getItem(NAME_STORAGE_KEY)).toBeNull()
+
+    connection.phase = 'disconnected'
+    await restoreConnection()
+    expect(connection.accountName).toBeNull()
+  })
+
   it('has no name when the proof carries none', async () => {
     handler = () => proof('ctx')
     await connectKey('key-a')

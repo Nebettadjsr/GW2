@@ -310,6 +310,7 @@ export async function connectKey(rawKey: string): Promise<boolean> {
   connection.grants = []
   connection.accountId = null
   connection.accountName = null
+  writeName(null)
   writeKey(key)
   connection.phase = 'connecting'
   connection.error = null
