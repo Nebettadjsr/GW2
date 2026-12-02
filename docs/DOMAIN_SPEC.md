@@ -1098,6 +1098,20 @@ greedy choice cannot know future consumption of a batch's surplus, which §17 gi
 the plan ends, so the comparison is made on whole plans. Owned stock of the very item a requirement
 asks for is still used before buying that item, as today.
 
+**Skipping plan (b) (performance only; the result is unchanged).** Plan (b) is not simulated when it provably
+cannot be better than (a). The rule holds when nothing in the recipe's whole tree is owned (the output and every
+ingredient, transitively through every recipe that can produce it, has no stock in any pool and no surplus) and no
+recipe in the tree needs a currency, is a vendor acquisition, a Mystic Forge step or has no ingredient, and the planning
+work budget (section 30) provably cannot run out because (b) was skipped: the work already spent, plus (a)'s work once
+more (the second pass of (b) repeats (a)), plus a bound on the omitted no-buy pass computed from the tree alone (every
+producer of every ingredient expanded without surplus reuse, doubled per level for seed promotion and multiplied by the
+roster size) must fit in the remaining budget, otherwise (b) runs so the limitation status is unchanged. Then (b)'s no-buy first pass has nothing to use, accepts no craft and leaves the state
+unchanged, so its second pass repeats (a) and a tie keeps (a). When unsure the rule does not hold and (b) runs.
+`crafting.planner.candidate-b-skip` selects `off` (always run (b)), `shadow` (default: run (b) and only count the
+recipes where the rule would skip, `skippable`, and where it would have skipped although (b) was chosen,
+`violations`, which must stay 0 and counts any difference in chosen candidate or limitation status) or `on` (skip). Both counts are reported as `candSkip` in `Server-Timing` and in the
+request's INFO line.
+
 If an ingredient may either be crafted or purchased, the planner must select the valid acquisition path with the lowest total effective economic cost.
 
 The optimization objective is:

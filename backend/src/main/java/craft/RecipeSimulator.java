@@ -103,9 +103,16 @@ public class RecipeSimulator {
         PlanState ownedFirstStart = new PlanState(state);
 
         // DOMAIN_SPEC.md section 22 plan (a): each craft takes the route with the lowest effective cost.
+        int workBeforeA = state.workUsed();
         RecipeSimulationResult result = timedRoute(recipe, ctx, state, SimulationRoute.PER_CRAFT);
         // Plan (b): owned materials first (a no-buy pass, then the requested policy). The plan with the higher
         // total profit for its reported count wins; a tie keeps (a).
+        CandidateBSkip skipMode = candidateCounts == null ? CandidateBSkip.OFF : candidateCounts.skipMode();
+        boolean skippable = skipMode != CandidateBSkip.OFF && ownedFirstCannotWin(recipe, ctx, ownedFirstStart, state.workUsed() - workBeforeA);
+        if (skippable && skipMode == CandidateBSkip.ON) {
+            candidateCounts.skipDecided(false);
+            return result;
+        }
         RecipeSimulationResult ownedFirst = timedRoute(recipe, ctx, ownedFirstStart, SimulationRoute.OWNED_FIRST);
         RecipeSimulationResult selected = result;
         try {
@@ -116,10 +123,105 @@ public class RecipeSimulator {
         if (candidateCounts != null) candidateCounts.candidatesCompared(selected == ownedFirst);
         // The work counter is shared by both candidates: a refusal in either leaves the root's exploration
         // incomplete (DOMAIN_SPEC.md section 30), whichever candidate won. The accepted prefix is kept.
-        if (state.isWorkExhausted() && selected.getBlockedReason() != BlockedReason.WORK_LIMIT) {
+        boolean statusChanged = state.isWorkExhausted() && selected.getBlockedReason() != BlockedReason.WORK_LIMIT;
+        if (statusChanged) {
             selected.setBlockedReason(BlockedReason.WORK_LIMIT);
         }
+        // A violation is any visible difference between skipping (b) and the full path: the chosen candidate
+        // or the limitation status.
+        if (skippable) candidateCounts.skipDecided(selected == ownedFirst || statusChanged);
         return selected;
+    }
+
+    /**
+     * True when candidate (b) provably cannot beat (a) for {@code recipe} (DOMAIN_SPEC.md section 22), judged on the
+     * state both candidates start from and conservative: any doubt returns false.
+     *
+     * <p>(b) first runs a no-buy pass, then the requested policy. If nothing the tree can touch is owned, that first
+     * pass finds no ingredient to use, accepts no craft and (rolled back) leaves the state unchanged, so the second
+     * pass is exactly plan (a); a tie keeps (a). "Nothing" means: no item of the recipe's whole tree (every recipe
+     * that can produce an ingredient, transitively, and the output itself) has stock in any pool or surplus, no
+     * recipe in it needs a currency, is a vendor acquisition or has no ingredient (those can craft without stock).
+     * (b)'s extra work must also be unable to change a work-limited outcome (section 30): the budget is shared, so the
+     * skip needs {@code used + bound + workA <= limit}, where {@code workA} is what (a) just spent (the second pass of
+     * (b) repeats it exactly) and {@code bound} is {@link #noBuyPassWorkBound} for the omitted no-buy pass.
+     */
+    private static boolean ownedFirstCannotWin(Recipe recipe, PlannerContext ctx, PlanState start, int workA) {
+        if (start.isWorkExhausted()) return false;
+        java.util.Set<Integer> seen = new java.util.HashSet<>();
+        java.util.ArrayDeque<Recipe> todo = new java.util.ArrayDeque<>();
+        if (hasOwned(recipe.outputItemId, start)) return false;
+        todo.push(recipe);
+        seen.add(recipe.outputItemId);
+        while (!todo.isEmpty()) {
+            Recipe r = todo.pop();
+            if (r.isVendor() || r.isMysticForge() || r.ingredients.isEmpty()
+                    || (r.currencies != null && !r.currencies.isEmpty())) {
+                return false;
+            }
+            for (Ingredient ing : r.ingredients) {
+                if (hasOwned(ing.itemId, start)) return false;
+                if (!seen.add(ing.itemId)) continue;
+                for (Recipe producer : ctx.recipesByOutput.getOrDefault(ing.itemId, java.util.List.of())) {
+                    todo.push(producer);
+                }
+            }
+        }
+        long room = (long) start.workLimit() - start.workUsed() - workA;
+        return room >= 0 && noBuyPassWorkBound(recipe, ctx, room) <= room;
+    }
+
+    private static final int BOUND_MAX_DEPTH = 64;
+
+    /**
+     * Upper bound on the work units (crafting attempts) the omitted no-buy pass could charge, computed from the tree
+     * alone, without surplus reuse, early exits or memoisation, so it only over-counts. Every attempt of a recipe
+     * charges one unit and expands each ingredient; an ingredient resolves each producing recipe (a seed promotion
+     * resolves an item twice) and a coordinated roster tries each recipe once per character. An ingredient that is
+     * already being crafted on the path charges one blocked attempt per producer. Returns {@code cap + 1} as soon as
+     * the bound exceeds {@code cap} (or the tree is deeper than {@link #BOUND_MAX_DEPTH}).
+     */
+    private static long noBuyPassWorkBound(Recipe root, PlannerContext ctx, long cap) {
+        long perAttempt = ctx.isCoordinated() ? 2L * (ctx.coordinatedRoster.size() + 1) : 2L;
+        long[] total = {0};
+        boolean ok = boundVisit(root, ctx.isCoordinated() ? ctx.coordinatedRoster.size() + 1 : 1, perAttempt, ctx, cap,
+                new java.util.HashSet<>(), total, 0);
+        return ok ? total[0] : cap + 1;
+    }
+
+    private static boolean boundVisit(Recipe r, long times, long perAttempt, PlannerContext ctx, long cap,
+                                      java.util.Set<Integer> path, long[] total, int depth) {
+        total[0] += times;
+        if (total[0] > cap || times > cap || depth > BOUND_MAX_DEPTH) return false;
+        path.add(r.outputItemId);
+        try {
+            for (Ingredient ing : r.ingredients) {
+                java.util.List<Recipe> producers = ctx.recipesByOutput.getOrDefault(ing.itemId, java.util.List.of());
+                long childTimes = Math.multiplyHigh(times, perAttempt) == 0 ? times * perAttempt : cap + 1;
+                if (path.contains(ing.itemId)) {
+                    total[0] += childTimes * producers.size();
+                    if (total[0] > cap) return false;
+                    continue;
+                }
+                for (Recipe producer : producers) {
+                    if (!boundVisit(producer, childTimes, perAttempt, ctx, cap, path, total, depth + 1)) return false;
+                }
+            }
+            return true;
+        } finally {
+            path.remove(r.outputItemId);
+        }
+    }
+
+    private static boolean hasOwned(int itemId, PlanState s) {
+        if (s.inventory.getOrDefault(itemId, 0) > 0 || s.boundInventory.getOrDefault(itemId, 0) > 0
+                || s.surplusOf(itemId) > 0) {
+            return true;
+        }
+        for (Map<Integer, Integer> perCharacter : s.characterBoundInventory.values()) {
+            if (perCharacter.getOrDefault(itemId, 0) > 0) return true;
+        }
+        return false;
     }
 
     /**
