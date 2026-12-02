@@ -1,8 +1,9 @@
-import { effectScope, reactive, ref } from 'vue'
+import { mount } from '@vue/test-utils'
+import { defineComponent, effectScope, h, KeepAlive, reactive, ref, type Ref } from 'vue'
 import { afterEach, describe, expect, it } from 'vitest'
 import { connection } from '@/api/accountSession'
 import type { SharedSyncOperations } from '@/sync/provideSyncOperations'
-import { registerRefreshActivity, useAccountStatus } from './accountStatus'
+import { registerRefreshActivity, useAccountStatus, useRefreshActivity } from './accountStatus'
 
 const account = reactive({ key: 'ACCOUNT_SYNC', isBusy: false, submissionError: null as string | null, lookupError: null as string | null, status: null as { state: string } | null })
 const bank = reactive({ key: 'BANK_SYNC', isBusy: false, submissionError: null as string | null, lookupError: null as string | null, status: null as { state: string } | null })
@@ -66,5 +67,66 @@ describe('useAccountStatus', () => {
     bank.isBusy = false
     bank.status = { state: 'FAILED' }
     expect(s.status.value).toBe('problem')
+  })
+})
+
+describe('useRefreshActivity in a KeepAlive page', () => {
+  function pages() {
+    const states: Record<string, { updating: Ref<boolean>; failed: Ref<boolean> }> = {
+      a: { updating: ref(false), failed: ref(false) },
+      b: { updating: ref(false), failed: ref(false) }
+    }
+    const make = (name: string) => defineComponent({
+      name,
+      setup() { useRefreshActivity(states[name]!.updating, states[name]!.failed); return () => h('div', name) }
+    })
+    const A = make('a')
+    const B = make('b')
+    const shown = ref<'a' | 'b'>('a')
+    const wrapper = mount(defineComponent({ setup: () => () => h(KeepAlive, null, { default: () => h(shown.value === 'a' ? A : B) }) }))
+    const go = async (to: 'a' | 'b') => { shown.value = to; await wrapper.vm.$nextTick() }
+    return { states, go, wrapper }
+  }
+
+  it('withdrawsAFailureOnDeactivationAndRestoresItWhileItIsStillCurrent', async () => {
+    connection.phase = 'connected'
+    const s = status()
+    const { states, go, wrapper } = pages()
+    states.a!.failed.value = true
+    expect(s.status.value).toBe('problem')
+    await go('b')
+    expect(s.status.value).toBe('current')
+    await go('a')
+    expect(s.status.value).toBe('problem')
+    wrapper.unmount()
+    expect(s.status.value).toBe('current')
+  })
+
+  it('keepsTrackingARefreshThatEndsWhileThePageIsCached', async () => {
+    connection.phase = 'connected'
+    const s = status()
+    const { states, go, wrapper } = pages()
+    states.a!.updating.value = true
+    await go('b')
+    states.a!.updating.value = false
+    states.a!.failed.value = true
+    expect(s.status.value).toBe('current')
+    await go('a')
+    expect(s.status.value).toBe('problem')
+    wrapper.unmount()
+  })
+
+  it('clearsAFailureOnceALaterRefreshSucceedsAnywhere', async () => {
+    connection.phase = 'connected'
+    const s = status()
+    const { states, go, wrapper } = pages()
+    states.a!.failed.value = true
+    await go('b')
+    states.b!.updating.value = true
+    states.b!.updating.value = false
+    expect(s.status.value).toBe('current')
+    await go('a')
+    expect(s.status.value).toBe('current')
+    wrapper.unmount()
   })
 })
