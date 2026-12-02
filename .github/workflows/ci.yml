@@ -36,7 +36,7 @@ jobs:
       - name: Compose stack smoke
         # One retry: the backend image build downloads Maven dependencies and failed twice on
         # 2026-12-02 on a transient download error. A real failure fails both attempts.
-        run: bash scripts/compose-smoke.sh || { echo '::warning::Compose smoke failed once; retrying'; bash scripts/compose-smoke.sh; }
+        run: bash scripts/compose-smoke.sh || { echo '::warning::Compose smoke failed once; retrying in 20 s'; sleep 20; bash scripts/compose-smoke.sh; }
 
   workflow-checks:
     name: Workflow checks
