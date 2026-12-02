@@ -187,7 +187,7 @@ export function useCraftingDiscovery(
       apply(response)
       if (needsKeyedRefresh(response)) {
         isLoading.value = false
-        await refreshThenRecalculate(requestId)
+        await runAutomaticRefresh(requestId)
       }
     } catch (cause) {
       if (requestId !== newestRequestId) return requestId
@@ -207,6 +207,20 @@ export function useCraftingDiscovery(
       }
     }
     return requestId
+  }
+
+  /**
+   * The automatic refresh a load answer asked for reports like the manual one: running while it runs,
+   * failed when it was not admitted or its task failed, a shared success only when it completed.
+   * Without a retained key nothing is run, so nothing is reported.
+   */
+  async function runAutomaticRefresh(requestId: number): Promise<void> {
+    const reports = refresh !== null && refresh.hasKey()
+    if (reports) isRefreshing.value = true
+    await refreshThenRecalculate(requestId)
+    if (!reports || requestId !== newestRequestId) return
+    refreshFailed.value = refreshNotice.value !== null
+    if (!refreshFailed.value && requestError.value === null) reportSucceeded()
   }
 
   const NO_KEY_NOTICE = 'Account data needs a refresh, but no GW2 API key is connected. Connect a key to refresh.'

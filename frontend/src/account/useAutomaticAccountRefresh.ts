@@ -71,14 +71,17 @@ export function useAutomaticAccountRefresh(options: RefreshOptions, shared?: Sha
       await options.load()
       if (!current()) return
       if (options.readFailed?.()) throw new Error('Saved data could not be read')
+      let refreshed = false
       if (force || options.stale()) {
         await (options.refresh ?? refreshSource)(force)
         if (!current()) return
         await options.load()
         if (options.stale() || options.readFailed?.()) throw new Error('Data is still out of date')
+        refreshed = true
       }
       failures = 0; failed.value = false
-      reportSucceeded()
+      // A cached read only resets this page's own failure; a shared success needs a completed refresh.
+      if (refreshed) reportSucceeded()
     } catch {
       if (current()) { failures += 1; failed.value = true }
     } finally {
