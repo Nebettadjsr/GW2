@@ -7,10 +7,12 @@ import { syncApi } from '@/api/syncApi'
 import type { SyncTaskStatus } from '@/api/types'
 import { useCraftingDiscovery, type DiscoveryRefreshPorts } from '@/crafting/useCraftingDiscovery'
 import { useCraftingProfit, type ProfitRefreshPorts, type RecoveryAlarm } from '@/crafting/useCraftingProfit'
-import { FakeCraftingApi, deferred, profitResponse, profitableRow, provisionalFreshness, selectorOptions } from '@/crafting/__tests__/fixtures'
+import { FakeCraftingApi, deferred, echoedDiscoveryResponse, profitResponse, profitableRow, provisionalFreshness, selectorOptions } from '@/crafting/__tests__/fixtures'
 import { useAccountStatus } from '@/shell/accountStatus'
 import type { SharedSyncOperations } from '@/sync/provideSyncOperations'
 import { useAccountBootstrap } from '../useAccountBootstrap'
+import { useAutomaticAccountRefresh } from '../useAutomaticAccountRefresh'
+import { reactive } from 'vue'
 
 /** The account icon follows each page-owned account refresh: running, failed, and gone after leaving. */
 const idle = { operations: [] } as unknown as SharedSyncOperations
@@ -53,6 +55,59 @@ describe('Discovery account inputs', () => {
     await state.open()
     await state.refreshNow()
     expect(icon.status.value).toBe('current')
+  })
+})
+
+describe('Discovery automatic refresh and cached reads', () => {
+  function keyedApi(): FakeCraftingApi {
+    const api = new FakeCraftingApi()
+    api.discoveryHandler = (request, i) => {
+      const response = echoedDiscoveryResponse(request, [])
+      return Promise.resolve(i === 0 ? { ...response, freshness: { status: 'STALE', refresh: 'CREDENTIAL_REQUIRED' } } : response)
+    }
+    return api
+  }
+
+  it('shows running, then problem when the automatic refresh fails', async () => {
+    const started = deferred<typeof accepted>()
+    const state = scope.run(() => useCraftingDiscovery(keyedApi(), {
+      hasKey: () => true, startAccountRefresh: () => started.promise,
+      readTaskStatus: async () => task('FAILED'), sleep: async () => undefined
+    }))!
+    const opening = state.open()
+    await vi.waitFor(() => expect(icon.status.value).toBe('running'))
+    started.resolve(accepted)
+    await opening
+    expect(icon.status.value).toBe('problem')
+  })
+
+  it('shows problem when the automatic refresh is not admitted', async () => {
+    const state = scope.run(() => useCraftingDiscovery(keyedApi(), {
+      hasKey: () => true, startAccountRefresh: () => Promise.reject(new Error('refused')),
+      readTaskStatus: async () => task('SUCCEEDED'), sleep: async () => undefined
+    }))!
+    await state.open()
+    expect(icon.status.value).toBe('problem')
+  })
+
+  it('stays red when an already-current Bank page is activated after a Discovery failure', async () => {
+    vi.useFakeTimers()
+    vi.spyOn(document, 'hidden', 'get').mockReturnValue(false)
+    const discovery = scope.run(() => useCraftingDiscovery(keyedApi(), {
+      hasKey: () => true, startAccountRefresh: () => Promise.reject(new Error('refused')),
+      readTaskStatus: async () => task('SUCCEEDED'), sleep: async () => undefined
+    }))!
+    await discovery.open()
+    expect(icon.status.value).toBe('problem')
+    const operation = reactive({ key: 'BANK_SYNC', isBusy: false, status: null, submissionError: null, lookupError: null })
+    const shared = { operations: [operation], trigger: vi.fn() } as unknown as SharedSyncOperations
+    const bank = scope.run(() => useAutomaticAccountRefresh({
+      operation: 'BANK_SYNC', load: async () => undefined, stale: () => false, timestamps: () => []
+    }, shared))!
+    await bank.run()
+    expect(shared.trigger).not.toHaveBeenCalled()
+    expect(icon.status.value).toBe('problem')
+    vi.useRealTimers()
   })
 })
 
