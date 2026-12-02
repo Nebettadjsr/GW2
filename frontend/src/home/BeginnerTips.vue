@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { computed, nextTick, onUnmounted, ref } from 'vue'
+import './guide.css'
 import GuideScreenshot from './GuideScreenshot.vue'
 import copperFedIcon from './images/copper-fed.webp?no-inline'
 import runecraftersIcon from './images/runecrafters.webp?no-inline'
@@ -301,24 +302,8 @@ async function advanceHabit(): Promise<void> {
 </template>
 
 <style scoped>
-.beginner { display: grid; gap: var(--space-5); }
-.beginner__intro { display: grid; gap: var(--space-3); }
-.beginner__intro > p { max-width: 86ch; line-height: 1.7; }
-.beginner__intro h2 { font-size: var(--text-2xl); }
-.beginner__chapters { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: var(--space-2); }
-.beginner__chapters button { display: flex; align-items: flex-start; gap: var(--space-3); padding: var(--space-4) var(--space-3); border: 1px solid var(--color-border); border-radius: var(--radius-control); background: transparent; color: var(--color-text); font: inherit; text-align: left; }
-.beginner__chapters button:hover { background: var(--color-surface); }
-.beginner__chapters button[aria-pressed="true"] { background: var(--color-raised); border-color: var(--color-highlight); box-shadow: inset 0 2px var(--color-highlight); }
-.beginner__chapter-number { color: var(--color-highlight); font-size: var(--text-sm); line-height: 1.8; }
-.beginner__picker { display: none; }
-.beginner__reading { min-width: 0; border: 1px solid var(--color-border); border-radius: var(--radius-panel); background: var(--color-surface); padding: var(--space-6); }
-.beginner__article { max-width: 94ch; margin-inline: auto; }
-.beginner__article-heading { display: grid; gap: var(--space-3); margin-bottom: var(--space-5); }
-.beginner__article-heading h3 { color: var(--color-highlight); font-size: var(--text-xl); text-wrap: balance; }
 .beginner__article h4 { color: var(--color-highlight); margin: 0 0 var(--space-3); font-size: var(--text-lg); line-height: 1.4; }
-.beginner__article p { line-height: 1.7; }
 .beginner__article p + p { margin-top: var(--space-3); }
-.beginner__eyebrow { color: var(--color-highlight); font-size: var(--text-sm); font-weight: 600; }
 .beginner__main-point { padding-left: var(--space-4); border-left: 3px solid var(--color-highlight); font-size: var(--text-lg); }
 .beginner__gear-notes, .beginner__shipment-notes { display: grid; gap: var(--space-2); margin: 0; padding-left: var(--space-5); line-height: 1.7; }
 .beginner__gear-steps, .beginner__shipment-steps { display: grid; gap: var(--space-2); margin-block: var(--space-5); padding-left: var(--space-6); border-left: 3px solid var(--color-highlight); font-size: var(--text-lg); line-height: 1.5; }
@@ -350,7 +335,6 @@ async function advanceHabit(): Promise<void> {
 .beginner__kit-list p { color: var(--color-muted); font-size: var(--text-sm); }
 .beginner__kit-list .beginner__kit-cost { margin-top: var(--space-3); color: var(--color-text); font-weight: 600; }
 .beginner__illustrated { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 20rem); gap: var(--space-5); align-items: center; }
-.beginner__side-note { margin-top: var(--space-4); padding-left: var(--space-4); border-left: 1px solid var(--color-border); color: var(--color-muted); font-size: var(--text-sm); line-height: 1.65; }
 .beginner__details { margin-top: var(--space-4); border-bottom: 1px solid var(--color-border); }
 .beginner__details summary { cursor: pointer; padding-block: var(--space-4); font-weight: 600; }
 .beginner__details summary:hover { color: var(--color-secondary); }
@@ -363,17 +347,7 @@ async function advanceHabit(): Promise<void> {
 .beginner__closing { margin-top: var(--space-5); }
 .beginner__sources { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--space-2) var(--space-4); margin-top: var(--space-5); padding-top: var(--space-4); border-top: 1px solid var(--color-border); font-size: var(--text-sm); }
 .beginner__sources > span { flex-basis: 100%; color: var(--color-muted); }
-.beginner__next { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-3); }
-.beginner__next > span { color: var(--color-muted); font-size: var(--text-sm); }
-.beginner__next button { min-height: 44px; padding: var(--space-3) var(--space-4); border: 1px solid var(--color-border); border-radius: var(--radius-control); background: transparent; color: var(--color-secondary); font: inherit; }
-.beginner__next button:hover { background: var(--color-raised); }
-@media (max-width: 60rem) {
-  .beginner__chapters { display: none; }
-  .beginner__picker { display: grid; gap: var(--space-2); max-width: 30rem; font-weight: 600; }
-  .beginner__picker select { width: 100%; min-height: 44px; padding: var(--space-3); border: 1px solid var(--color-border); border-radius: var(--radius-control); background: var(--color-surface); color: var(--color-text); font: inherit; }
-}
 @media (max-width: 48rem) {
-  .beginner__reading { padding: var(--space-5) var(--space-4); }
   .beginner__gear-overview, .beginner__shipment-overview, .beginner__shipment-sale, .beginner__magic-overview { grid-template-columns: minmax(0, 1fr); }
   .beginner__gear-overview .beginner__image-pair { width: 100%; max-width: 18rem; justify-self: center; }
   .beginner__shipment-sale .guide-screenshot { width: min(100%, 18rem); justify-self: center; }

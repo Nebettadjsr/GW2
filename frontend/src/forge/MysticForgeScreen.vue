@@ -95,7 +95,7 @@ async function back(): Promise<void> {
 
 <template>
   <section class="screen forge" data-test="forge-screen">
-    <PageHeader heading="Mystic Forge" intro="Browse Mystic Forge recipes and plan one selected project from your account." />
+    <PageHeader heading="Mystic Forge" />
     <p v-if="f.preferencesUnavailable.value" role="status" class="forge-note" data-test="forge-preferences-unavailable">Settings are kept for this visit; browser storage is unavailable.</p>
 
     <!-- The list stays mounted while a project is open so its filters, scroll and focus survive. -->

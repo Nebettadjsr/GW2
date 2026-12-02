@@ -171,10 +171,7 @@ const refreshState = computed<'idle' | 'refreshing' | 'loading' | 'failed'>(() =
 
 <template>
   <div class="screen">
-    <PageHeader
-      heading="Crafting Discovery"
-      intro="Discover a recipe by crafting it once. Level fast or find profitable recipes."
-    >
+    <PageHeader heading="Crafting Discovery">
       <template #actions>
         <StaleDataStatus
           :state="refreshState"

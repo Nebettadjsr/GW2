@@ -65,7 +65,7 @@ function presetSelected(preset: MaterialPreset): boolean {
     </PageHeader>
     <MaterialSelectionBar view="materials" :item-ids="pageItemIds" />
     <MaterialItemActions view="materials" :target="actionTarget" @close="actionTarget = null" />
-    <div class="stack">
+    <div class="stack screen__grids">
       <p v-if="materials.phase.value === 'loading' && !materials.data.value" class="notice notice--info" role="status" data-test="materials-loading">Loading material storage…</p>
       <div v-else-if="materials.failure.value !== null && !automatic.failed.value && !automatic.updating.value" class="notice notice--error" role="alert" data-test="materials-error">
         {{ materials.data.value ? 'Could not update material storage. Showing the previous saved snapshot below; it may be out of date.' : 'Could not load material storage. This does not mean your material storage is empty.' }}
@@ -74,7 +74,7 @@ function presetSelected(preset: MaterialPreset): boolean {
       <p v-if="hasNoCategories" class="notice" data-test="materials-empty">No material categories are available.</p>
       <template v-else-if="materials.data.value !== null">
         <section v-for="category in materials.data.value.categories" :key="category.category" class="material-category" data-test="material-category">
-          <h2 data-test="material-category-name">{{ category.name }}</h2>
+          <h2 class="box-title" data-test="material-category-name">{{ category.name }}</h2>
           <div v-if="selectable" class="material-category__actions">
             <span v-if="presetsFor(category).length" class="material-category__presets" role="group"
               :aria-label="`${category.name} presets`" data-test="selection-presets">
@@ -109,9 +109,10 @@ function presetSelected(preset: MaterialPreset): boolean {
 </template>
 
 <style scoped>
-.screen { width: min(100%, 900px); margin-inline: auto; }
+/* The header box takes the page width; only the item grids stay centred at their natural width. */
+.screen__grids { width: min(100%, 900px); margin-inline: auto; }
 .material-category { margin-block: var(--space-4); }
-.material-category h2 { margin: 0 0 var(--space-2); font-size: var(--text-base); }
+.material-category h2 { margin: 0 0 var(--space-2); }
 .material-category__actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-2); margin-bottom: var(--space-2); }
 .material-category__presets { display: flex; flex-wrap: wrap; gap: var(--space-2); min-width: 0; max-width: 100%; }
 .material-category__actions button { padding: 4px 10px; font-size: var(--text-sm); }

@@ -45,8 +45,15 @@
   --text-xl: 1.375rem;
   --text-2xl: 1.75rem;
 
-  /* Data-rich pages may use the wider bound; explanatory copy stays at a readable measure. */
-  --page-max: 1440px;
+  /* The site-wide type scale (UI_SPEC section 11). Pages use the classes below and set no sizes. */
+  --type-page-title: var(--text-2xl);
+  --type-box-title: var(--text-sm);
+  --type-sub-title: var(--text-base);
+  --type-body: var(--text-base);
+  --type-note: var(--text-sm);
+
+  /* The one page width every page shares (title, boxes, tables); explanatory copy keeps a readable measure. */
+  --page-max: 1600px;
   --prose-max: 68ch;
 
   --transition-fast: 140ms ease;
@@ -270,8 +277,33 @@ a {
   margin-top: var(--space-3);
 }
 
+/* Type scale classes. Page title: the page's h1. Box title: small caps, the Crafting Profit style.
+   Sub-title: a heading inside a box. Body: the default. Note: small, muted. */
+h1,
+.page-title {
+  font-size: var(--type-page-title);
+}
+
+.box-title,
 .panel__title {
-  font-size: var(--text-lg);
+  margin: 0 0 var(--space-3);
+  color: var(--color-muted);
+  font-size: var(--type-box-title);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.sub-title {
+  margin: 0;
+  color: var(--color-text);
+  font-size: var(--type-sub-title);
+  font-weight: 600;
+}
+
+.note {
+  color: var(--color-muted);
+  font-size: var(--type-note);
 }
 
 .stack {

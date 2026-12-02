@@ -239,7 +239,7 @@ function operation(key: SyncOperationKey): SyncOperationView {
 </script>
 
 <template>
-  <div class="system-status-page">
+  <div class="screen system-status-page">
     <PageHeader heading="System Status" />
 
     <ConnectionPanel />
@@ -395,9 +395,6 @@ function operation(key: SyncOperationKey): SyncOperationView {
   display: flex;
   flex-direction: column;
   gap: var(--space-5);
-  width: 100%;
-  max-width: 80rem;
-  margin-inline: auto;
 }
 
 .status-grid {
@@ -429,7 +426,6 @@ function operation(key: SyncOperationKey): SyncOperationView {
 
 .status-card__heading h2 {
   margin: 0;
-  font-size: var(--text-lg);
 }
 
 .status-facts {
