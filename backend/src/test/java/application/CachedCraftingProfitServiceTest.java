@@ -59,6 +59,7 @@ class CachedCraftingProfitServiceTest {
     private final Map<String, Instant> versions = new LinkedHashMap<>();
     private final StubProfitServices profitServices = new StubProfitServices();
     private CalculationFreshness.PriceCoverage coverage = covered();
+    private long generation = 1L;
 
     // ---------- the freshness matrix ----------
 
@@ -388,10 +389,11 @@ class CachedCraftingProfitServiceTest {
         allSourcesAt(FRESH_AT);
         CachedCraftingProfitService service = service();
 
+        // Different requests: an identical one is answered from the result cache (see the cache tests below).
         service.profit(SCOPE, DiscChoice.all(), settings());
-        service.profit(SCOPE, DiscChoice.all(), settings());
+        service.profit(SCOPE, DiscChoice.all(), new CraftingSettings(true, false, 10_000, false, false, true));
 
-        assertEquals(2, profitServices.created.size(), "one calculation service per request");
+        assertEquals(2, profitServices.created.size(), "one calculation service per distinct request");
         assertNotEquals(profitServices.created.get(0), profitServices.created.get(1));
         assertEquals(2, profitServices.sessions.size());
         assertNotEquals(profitServices.sessions.get(0), profitServices.sessions.get(1),
@@ -475,9 +477,217 @@ class CachedCraftingProfitServiceTest {
                 resolveWith("books-1", null, "books-2").consistency());
     }
 
+    // ---------- result cache and single-flight (STORY-PERF-418) ----------
+
+    @Test
+    void identicalRequestIsAnsweredFromTheCacheWithTheSameResult() throws Exception {
+        allSourcesAt(FRESH_AT);
+        CachedCraftingProfitService service = service();
+
+        var first = service.profit(SCOPE, DiscChoice.all(), settings());
+        var second = service.profit(SCOPE, DiscChoice.all(), settings());
+
+        assertEquals(1, profitServices.created.size(), "the second identical request must not recalculate");
+        assertEquals(first.data().resultsByRecipeId(), second.data().resultsByRecipeId());
+        assertEquals(first.data().visibleRecipes(), second.data().visibleRecipes());
+        assertEquals(first.freshness().calculationId(), second.freshness().calculationId());
+        assertEquals(first.freshness().provisional(), second.freshness().provisional());
+        assertEquals(first.freshness().accountSources(), second.freshness().accountSources());
+        assertNotEquals(first.freshness().requestId(), second.freshness().requestId(), "each response is its own request");
+    }
+
+    @Test
+    void everyFingerprintPartMissesTheCache() throws Exception {
+        allSourcesAt(FRESH_AT);
+        CachedCraftingProfitService service = service();
+        service.profit(SCOPE, DiscChoice.all(), settings());
+        int calculations = 1;
+
+        List<CraftingSettings> changedSettings = List.of(
+                new CraftingSettings(false, false, 10_000, false, false, false),   // own materials
+                new CraftingSettings(true, true, 10_000, false, false, false),     // buying
+                new CraftingSettings(true, false, 20_000, false, false, false),    // Max buy
+                new CraftingSettings(true, false, 10_000, true, false, false),     // listing sell
+                new CraftingSettings(true, false, 10_000, false, true, false),     // listing buy
+                new CraftingSettings(true, false, 10_000, false, false, true),     // daily
+                new CraftingSettings(true, false, 10_000, false, false, false, true, Set.of(5)),  // set-aside on
+                new CraftingSettings(true, false, 10_000, false, false, false, true, Set.of(6)),  // other set-aside ids
+                new CraftingSettings(true, false, 10_000, false, false, false, true, Set.of(5),
+                        Set.of(), Set.of(), Map.of(7, 3), Map.of(8, 4)),               // quantities
+                new CraftingSettings(true, false, 10_000, false, false, false, true, Set.of(5),
+                        Set.of(), Set.of(), Map.of(7, 4), Map.of(8, 4)));              // other quantity
+        for (CraftingSettings changed : changedSettings) {
+            service.profit(SCOPE, DiscChoice.all(), changed);
+            assertEquals(++calculations, profitServices.created.size(), "a changed setting must recalculate");
+        }
+        for (DiscChoice changed : List.of(DiscChoice.disciplineOnly("Artificer"), DiscChoice.disciplineOnly("Chef"),
+                DiscChoice.charDiscipline("Chef", 400, "A"), DiscChoice.charDiscipline("Chef", 400, "B"),
+                DiscChoice.charDiscipline("Chef", 500, "B"))) {
+            service.profit(SCOPE, changed, settings());
+            assertEquals(++calculations, profitServices.created.size(), "a changed scope must recalculate");
+        }
+
+        generation = 2L;      // an account refresh published a new generation
+        service.profit(SCOPE, DiscChoice.all(), settings());
+        assertEquals(++calculations, profitServices.created.size(), "a new account generation must recalculate");
+
+        coverage = covered("quotes-b");   // a new price snapshot
+        service.profit(SCOPE, DiscChoice.all(), settings());
+        assertEquals(++calculations, profitServices.created.size(), "a new price snapshot must recalculate");
+
+        service.profit(AccountScope.of("50000000-0000-0000-0000-000000000006"), DiscChoice.all(), settings());
+        assertEquals(++calculations, profitServices.created.size(), "another account must recalculate");
+    }
+
+    @Test
+    void aRefreshedOrderBookMakesTheCachedTableAMiss() throws Exception {
+        allSourcesAt(FRESH_AT);
+        CraftResult priced = RESULT.withOrderBook(craft.OrderBookResult.loading(Set.of(206)));
+        profitServices.canned = new CraftingProfitService.ProfitData(
+                List.of(RECIPE), List.of(RECIPE), Map.of(RECIPE.recipeId, priced), Map.of(), Map.of());
+        CachedCraftingProfitService service = service();
+        service.orderBookCoverageReader = ids -> new CalculationFreshness.PriceCoverage(1, 1, 0, 0, null, null, true, "books-1");
+
+        service.profit(SCOPE, DiscChoice.all(), settings());
+        service.profit(SCOPE, DiscChoice.all(), settings());
+        assertEquals(1, profitServices.created.size(), "unchanged books are a hit");
+
+        service.orderBookCoverageReader = ids -> new CalculationFreshness.PriceCoverage(1, 1, 0, 0, null, null, true, "books-2");
+        var after = service.profit(SCOPE, DiscChoice.all(), settings());
+        assertEquals(2, profitServices.created.size(), "a newer book for a priced item must recalculate");
+
+        service.orderBookCoverageReader = ids -> new CalculationFreshness.PriceCoverage(1, 0, 1, 0, null, null, false, "books-2");
+        service.profit(SCOPE, DiscChoice.all(), settings());
+        assertEquals(3, profitServices.created.size(), "a book gone stale is not reused");
+        assertTrue(after.freshness().calculationId() != null);
+    }
+
+    @Test
+    void provisionalAnswersAreNotCached() throws Exception {
+        allSourcesAt(EXPIRED_AT);
+        CachedCraftingProfitService service = service();
+
+        var first = service.profit(SCOPE, DiscChoice.all(), settings());
+        service.profit(SCOPE, DiscChoice.all(), settings());
+
+        assertTrue(first.freshness().provisional());
+        assertEquals(2, profitServices.created.size(), "stale inputs are recalculated every time");
+    }
+
+    @Test
+    void deletedAccountEntriesAreRemoved() throws Exception {
+        allSourcesAt(FRESH_AT);
+        CachedCraftingProfitService service = service();
+        service.profit(SCOPE, DiscChoice.all(), settings());
+
+        service.forgetAccount(SCOPE);
+        service.profit(SCOPE, DiscChoice.all(), settings());
+
+        assertEquals(2, profitServices.created.size());
+    }
+
+    @Test
+    void identicalConcurrentRequestsShareOneCalculation() throws Exception {
+        allSourcesAt(FRESH_AT);
+        CachedCraftingProfitService service = service();
+        CountDownLatch inCalculation = new CountDownLatch(1);
+        CountDownLatch release = new CountDownLatch(1);
+        profitServices.onReload = () -> {
+            inCalculation.countDown();
+            try { release.await(5, TimeUnit.SECONDS); } catch (InterruptedException e) { Thread.currentThread().interrupt(); }
+        };
+        var pool = java.util.concurrent.Executors.newFixedThreadPool(2);
+        try {
+            var leader = pool.submit(() -> service.profit(SCOPE, DiscChoice.all(), settings()));
+            assertTrue(inCalculation.await(5, TimeUnit.SECONDS));
+            var waiter = pool.submit(() -> service.profit(SCOPE, DiscChoice.all(), settings()));
+            Thread.sleep(200);   // the waiter reaches the running calculation
+            assertFalse(waiter.isDone(), "the identical request waits for the running calculation");
+            release.countDown();
+            var a = leader.get(5, TimeUnit.SECONDS);
+            var b = waiter.get(5, TimeUnit.SECONDS);
+            assertEquals(1, profitServices.created.size(), "two identical concurrent requests, one calculation");
+            assertTrue(a.data() == b.data(), "the waiter receives the same result");
+            assertEquals(a.freshness().calculationId(), b.freshness().calculationId());
+        } finally {
+            release.countDown();
+            pool.shutdownNow();
+        }
+    }
+
+    @Test
+    void aFailureIsDeliveredToWaitersAndNotCached() throws Exception {
+        allSourcesAt(FRESH_AT);
+        CachedCraftingProfitService service = service();
+        CountDownLatch inCalculation = new CountDownLatch(1);
+        CountDownLatch release = new CountDownLatch(1);
+        profitServices.onReload = () -> {
+            inCalculation.countDown();
+            try { release.await(5, TimeUnit.SECONDS); } catch (InterruptedException e) { Thread.currentThread().interrupt(); }
+            throw new IllegalStateException("boom");
+        };
+        var pool = java.util.concurrent.Executors.newFixedThreadPool(2);
+        try {
+            var leader = pool.submit(() -> service.profit(SCOPE, DiscChoice.all(), settings()));
+            assertTrue(inCalculation.await(5, TimeUnit.SECONDS));
+            var waiter = pool.submit(() -> service.profit(SCOPE, DiscChoice.all(), settings()));
+            Thread.sleep(200);
+            release.countDown();
+            for (var call : List.of(leader, waiter)) {
+                var failure = org.junit.jupiter.api.Assertions.assertThrows(java.util.concurrent.ExecutionException.class,
+                        () -> call.get(5, TimeUnit.SECONDS));
+                assertTrue(failure.getCause() instanceof IllegalStateException, String.valueOf(failure.getCause()));
+            }
+            assertEquals(1, profitServices.created.size());
+            profitServices.onReload = null;
+            service.profit(SCOPE, DiscChoice.all(), settings());
+            assertEquals(2, profitServices.created.size(), "a failure is not cached");
+        } finally {
+            release.countDown();
+            pool.shutdownNow();
+        }
+    }
+
+    @Test
+    void aCacheHitReevaluatesFreshnessAtTheCurrentInstant() throws Exception {
+        Instant sourceAt = NOW.minus(MAX_AGE).plusSeconds(1);   // 14m59s old
+        allSourcesAt(sourceAt);
+        Instant[] now = {NOW};
+        Clock moving = new Clock() {
+            @Override public java.time.ZoneId getZone() { return ZoneOffset.UTC; }
+            @Override public Clock withZone(java.time.ZoneId zone) { return this; }
+            @Override public Instant instant() { return now[0]; }
+        };
+        CachedCraftingProfitService service = service(moving);
+
+        var first = service.profit(SCOPE, DiscChoice.all(), settings());
+        assertFalse(first.freshness().provisional(), "14m59s is still current");
+        assertEquals(1, profitServices.created.size());
+
+        now[0] = NOW.plusSeconds(2);   // the same source is now 15m01s old
+        var second = service.profit(SCOPE, DiscChoice.all(), settings());
+
+        assertEquals(1, profitServices.created.size(), "the calculated table is reused");
+        assertTrue(second.data() == first.data());
+        assertTrue(second.freshness().provisional(), "the hit reports the inputs as no longer current");
+        assertEquals(NOW.plusSeconds(2), second.freshness().evaluatedAt());
+        for (CalculationFreshness.SourceFreshness source : second.freshness().accountSources()) {
+            assertEquals(CalculationFreshness.SourceState.STALE, source.state(), source.source());
+        }
+        var uncached = service(moving);
+        var expected = uncached.profit(SCOPE, DiscChoice.all(), settings());
+        assertEquals(expected.freshness().provisional(), second.freshness().provisional());
+        assertEquals(expected.freshness().failures(), second.freshness().failures());
+        assertEquals(expected.freshness().outstandingWork(), second.freshness().outstandingWork());
+    }
+
     // ---------- fixtures ----------
 
     private CachedCraftingProfitService service() {
+        return service(Clock.fixed(NOW, ZoneOffset.UTC));
+    }
+
+    private CachedCraftingProfitService service(Clock clock) {
         return new CachedCraftingProfitService(
                 new ProfitInputSession.Factory() {
                     @Override public ProfitInputSession open(AccountScope scope) {
@@ -489,7 +699,7 @@ class CachedCraftingProfitServiceTest {
                     Map<String, AccountSourceStateRepository.SourceState> states = new LinkedHashMap<>();
                     versions.forEach((source, at) -> {
                         if (sources.contains(source)) {
-                            states.put(source, new AccountSourceStateRepository.SourceState(source, 1L, at));
+                            states.put(source, new AccountSourceStateRepository.SourceState(source, generation, at));
                         }
                     });
                     return states;
@@ -497,7 +707,7 @@ class CachedCraftingProfitServiceTest {
                 (con, scope) -> coverage,
                 priceRefresh,
                 tasks,
-                Clock.fixed(NOW, ZoneOffset.UTC),
+                clock,
                 MAX_AGE);
     }
 

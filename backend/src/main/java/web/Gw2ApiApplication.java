@@ -88,8 +88,10 @@ public class Gw2ApiApplication {
 
     @Bean
     public application.AccountDataDeletionService accountDataDeletionService(
-            AccountAccessService access, ScopedAccountRefreshCoordinator coordinator) {
-        return new application.AccountDataDeletionService(access, coordinator);
+            AccountAccessService access, ScopedAccountRefreshCoordinator coordinator,
+            CachedCraftingProfitService profitService) {
+        return new application.AccountDataDeletionService(access, coordinator)
+                .withAfterDelete(profitService::forgetAccount);
     }
 
     /** Production reader behind the System Status own-account projection; connects only when called. */
