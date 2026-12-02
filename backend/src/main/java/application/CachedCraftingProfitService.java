@@ -179,8 +179,8 @@ public class CachedCraftingProfitService {
      * request had no usable inputs. Carries no account or item data.
      */
     public record Timings(long loadNanos, long planNanos, long depthNanos, int depthEligible, String cache,
-                          long candidatesEvaluated, long candidateBWon) {
-        public static final Timings NONE = new Timings(0, 0, 0, 0, "none", 0, 0);
+                          long candidatesEvaluated, long candidateBWon, craft.PlanCapture.SimCounts sims) {
+        public static final Timings NONE = new Timings(0, 0, 0, 0, "none", 0, 0, craft.PlanCapture.SimCounts.NONE);
     }
 
     /**
@@ -229,6 +229,7 @@ public class CachedCraftingProfitService {
         long calcPlan = 0, calcDepth = 0;
         int eligible = 0;
         long candEvaluated = 0, candWon = 0;
+        craft.PlanCapture.SimCounts sims = craft.PlanCapture.SimCounts.NONE;
         String cacheState = "none";
 
         verifyProof(keyed);
@@ -268,6 +269,7 @@ public class CachedCraftingProfitService {
                         eligible = st.depthEligible();
                         candEvaluated = st.candidatesEvaluated();
                         candWon = st.candidateBWon();
+                        sims = st.sims();
                         captured = withOrderBooks(session, captured, data.resultsByRecipeId().values().stream()
                                 .map(r -> r.orderBook));
                     } catch (Throwable failure) {
@@ -289,7 +291,7 @@ public class CachedCraftingProfitService {
         // load = the rest of the service call: session open, capture, input loading and any wait.
         long load = Math.max(System.nanoTime() - start - calcPlan - calcDepth, 0);
         return new ProfitOutcome(data, describe(requestId, captured, data != null, scope, keyed),
-                new Timings(load, calcPlan, calcDepth, eligible, cacheState, candEvaluated, candWon));
+                new Timings(load, calcPlan, calcDepth, eligible, cacheState, candEvaluated, candWon, sims));
     }
 
     /** A finished calculation and the captured inputs (with order-book coverage) it was made from. */

@@ -163,11 +163,12 @@ public class CraftingProfitService {
     private int lastDepthEligible;
     private long lastCandidatesEvaluated;
     private long lastCandidateBWon;
+    private PlanCapture.SimCounts lastSimCounts = PlanCapture.SimCounts.NONE;
 
     /** Stage durations of the most recent reload(): input loading, planning, depth (monotonic clock). */
     public StageTimes lastStageTimes() {
         return new StageTimes(lastLoadNanos, lastPlanNanos, lastDepthNanos, lastDepthEligible,
-                lastCandidatesEvaluated, lastCandidateBWon);
+                lastCandidatesEvaluated, lastCandidateBWon, lastSimCounts);
     }
 
     /**
@@ -175,8 +176,8 @@ public class CraftingProfitService {
      * (a)/(b) evaluated and how many of those chose (b); counts only, no identifying data.
      */
     public record StageTimes(long loadNanos, long planNanos, long depthNanos, int depthEligible,
-                             long candidatesEvaluated, long candidateBWon) {
-        public static final StageTimes NONE = new StageTimes(0, 0, 0, 0, 0, 0);
+                             long candidatesEvaluated, long candidateBWon, PlanCapture.SimCounts sims) {
+        public static final StageTimes NONE = new StageTimes(0, 0, 0, 0, 0, 0, PlanCapture.SimCounts.NONE);
     }
 
     /** AC-OB-1: a row that is worth pricing at order-book depth. */
@@ -204,6 +205,7 @@ public class CraftingProfitService {
         long t2 = System.nanoTime();
         this.lastCandidatesEvaluated = capture.candidatesEvaluated();
         this.lastCandidateBWon = capture.candidateBWon();
+        this.lastSimCounts = capture.simCounts();
         resultsByRecipeId = applyDepth(candidates, inputs, settings, resultsByRecipeId, visibleIds,
                 capture.captured());
         long t3 = System.nanoTime();

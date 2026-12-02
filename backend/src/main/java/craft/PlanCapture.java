@@ -22,6 +22,11 @@ public final class PlanCapture {
     private final Map<Integer, CraftingPlanner.AcceptedCrafts> captured = new ConcurrentHashMap<>();
     private final LongAdder evaluated = new LongAdder();
     private final LongAdder won = new LongAdder();
+    private final LongAdder simsA = new LongAdder();
+    private final LongAdder simsB = new LongAdder();
+    private final LongAdder retries = new LongAdder();
+    private final LongAdder nanosA = new LongAdder();
+    private final LongAdder nanosB = new LongAdder();
 
     /** @param rowIds rows whose crafts may be captured; @param eligible decides on the finished row result */
     public PlanCapture(Set<Integer> rowIds, Predicate<CraftResult> eligible) {
@@ -39,6 +44,22 @@ public final class PlanCapture {
     void candidatesCompared(boolean ownedFirstChosen) {
         evaluated.increment();
         if (ownedFirstChosen) won.increment();
+    }
+
+    /** One full-plan simulation of candidate (a) (per-craft) or (b) (owned-first) and its wall time on this thread. */
+    void simulated(boolean ownedFirst, long nanos) {
+        if (ownedFirst) {
+            simsB.increment();
+            nanosB.add(nanos);
+        } else {
+            simsA.increment();
+            nanosA.add(nanos);
+        }
+    }
+
+    /** One Max buy retry (cheapest-cash route) resolution of a craft. */
+    void budgetRetried() {
+        retries.increment();
     }
 
     void offer(int recipeId, CraftResult result, RecipeSimulationResult sim, boolean hypothetical) {
@@ -60,5 +81,22 @@ public final class PlanCapture {
     /** Recipes where candidate (b) was selected over (a). */
     public long candidateBWon() {
         return won.sum();
+    }
+
+    /** Simulation counts and summed candidate wall times of this pass (per-thread sums add up across threads). */
+    public SimCounts simCounts() {
+        return new SimCounts(simsA.sum(), simsB.sum(), retries.sum(), nanosA.sum(), nanosB.sum());
+    }
+
+    /**
+     * Candidate (a)/(b) simulations, Max buy retry resolutions and the summed wall time (ns) of (a) and (b)
+     * across recipes. Counts and durations only.
+     */
+    public record SimCounts(long simsA, long simsB, long retries, long nanosA, long nanosB) {
+        public static final SimCounts NONE = new SimCounts(0, 0, 0, 0, 0);
+
+        public long total() {
+            return simsA + simsB + retries;
+        }
     }
 }
