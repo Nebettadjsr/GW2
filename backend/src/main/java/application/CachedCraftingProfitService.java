@@ -71,6 +71,7 @@ public class CachedCraftingProfitService {
     private final BackgroundTasks tasks;
     private final Clock clock;
     private final Duration accountMaxAge;
+    private final ProfitResultCache<CachedProfit> results;
     private ScopedAccountRefreshCoordinator scopedRefresh;
     private CharacterRoster roster;
 
@@ -152,6 +153,7 @@ public class CachedCraftingProfitService {
         this.tasks = tasks;
         this.clock = clock;
         this.accountMaxAge = accountMaxAge;
+        this.results = new ProfitResultCache<>(clock);
     }
 
     /**
@@ -207,6 +209,7 @@ public class CachedCraftingProfitService {
         String requestId = UUID.randomUUID().toString();
         CalculationInputVersions captured;
         CraftingProfitService.ProfitData data = null;
+        ProfitResultCache.Claim<CachedProfit> claim = null;
 
         verifyProof(keyed);
         verifyCharacter(scope, choice);
@@ -214,13 +217,93 @@ public class CachedCraftingProfitService {
         try (ProfitInputSession session = sessions.open(scope).authorizeWallet(wallet)) {
             captured = capture(session, scope, wallet, settings);
             if (captured.usable()) {
-                data = profitServices.apply(session).withOrderBookRetrievalFailed(priceRefresh.lastOrderBookFailure().isPresent()).reload(choice, settings);
-                captured = withOrderBooks(session, captured, data.resultsByRecipeId().values().stream()
-                        .map(r -> r.orderBook));
+                boolean booksFailed = priceRefresh.lastOrderBookFailure().isPresent();
+                ProfitResultCache.Key key = new ProfitResultCache.Key(scope.id().toString(),
+                        fingerprint(captured, choice, settings, wallet, booksFailed));
+                claim = results.claim(key);
+                if (claim.hit() != null) {
+                    data = claim.hit().data();
+                    captured = claim.hit().captured();
+                } else if (claim.leader()) {
+                    try {
+                        data = profitServices.apply(session).withOrderBookRetrievalFailed(booksFailed).reload(choice, settings);
+                        captured = withOrderBooks(session, captured, data.resultsByRecipeId().values().stream()
+                                .map(r -> r.orderBook));
+                    } catch (Throwable failure) {
+                        results.fail(key, claim, failure);
+                        throw failure;
+                    }
+                    results.complete(key, claim, new CachedProfit(data, captured), cacheable(captured));
+                }
             }
+        }
+        if (claim != null && claim.hit() == null && !claim.leader()) {
+            // The session is closed: a waiter holds no connection while the identical calculation runs.
+            CachedProfit shared = await(claim.flight());
+            data = shared.data();
+            captured = shared.captured();
         }
 
         return new ProfitOutcome(data, describe(requestId, captured, data != null, scope, keyed));
+    }
+
+    /** A finished calculation and the captured inputs (with order-book coverage) it was made from. */
+    private record CachedProfit(CraftingProfitService.ProfitData data, CalculationInputVersions captured) { }
+
+    /** Provisional answers (stale or missing inputs, uncovered books) are never stored. */
+    private static boolean cacheable(CalculationInputVersions captured) {
+        return captured.confirmedCurrent() && captured.coverage().covered() && captured.orderBooksCovered()
+                && captured.sourcesNeedingRefresh().isEmpty();
+    }
+
+    private static CachedProfit await(java.util.concurrent.CompletableFuture<CachedProfit> flight) throws Exception {
+        try {
+            return flight.get();
+        } catch (java.util.concurrent.ExecutionException failure) {
+            Throwable cause = failure.getCause();
+            if (cause instanceof Exception e) throw e;
+            if (cause instanceof Error e) throw e;
+            throw failure;
+        }
+    }
+
+    /**
+     * Every input of a table calculation: the account generations and price snapshot (inside
+     * {@code inputsId}), the wallet authority, the order-book failure state and the whole request
+     * (scope, own materials, buying, Max buy, listing buy/sell, daily, protection and its quantities).
+     */
+    static String fingerprint(CalculationInputVersions captured, DiscChoice choice, CraftingSettings s,
+                              boolean wallet, boolean booksFailed) {
+        StringBuilder m = new StringBuilder();
+        m.append(captured.inputsId()).append("|wallet=").append(wallet).append("|booksFailed=").append(booksFailed);
+        m.append("|choice=").append(choice == null ? null
+                : choice.kind + "/" + choice.discipline + "/" + choice.charName + "/" + choice.rating);
+        m.append("|own=").append(s.useOwnMats).append("|buy=").append(s.allowBuying).append("|max=").append(s.maxBuyCopper)
+                .append("|lsell=").append(s.listingSell).append("|lbuy=").append(s.listingBuy)
+                .append("|daily=").append(s.allowDailyCrafts).append("|forge=").append(s.allowMysticForge)
+                .append("|prot=").append(s.materialProtectionEnabled)
+                .append("|ids=").append(new java.util.TreeSet<>(s.protectedItemIds))
+                .append("|bankIds=").append(new java.util.TreeSet<>(s.protectedBankItemIds))
+                .append("|matIds=").append(new java.util.TreeSet<>(s.protectedMaterialItemIds))
+                .append("|bankQ=").append(new java.util.TreeMap<>(s.protectedBankQuantities))
+                .append("|matQ=").append(new java.util.TreeMap<>(s.protectedMaterialQuantities))
+                .append("|bankA=").append(s.protectedBankAllocations)
+                .append("|charA=").append(s.protectedCharacterAllocations);
+        m.append("|charQ=");
+        new java.util.TreeMap<>(s.protectedCharacterQuantities)
+                .forEach((c, q) -> m.append(c).append(new java.util.TreeMap<>(q)).append(';'));
+        try {
+            byte[] hash = java.security.MessageDigest.getInstance("SHA-256")
+                    .digest(m.toString().getBytes(java.nio.charset.StandardCharsets.UTF_8));
+            return java.util.HexFormat.of().formatHex(hash);
+        } catch (java.security.NoSuchAlgorithmException impossible) {
+            throw new IllegalStateException(impossible);
+        }
+    }
+
+    /** Drops every cached table result of a deleted account (deletion cleanup). */
+    public void forgetAccount(AccountScope scope) {
+        results.invalidateAccount(scope.id().toString());
     }
 
     /** One account's resolution detail (STORY-APP-015).

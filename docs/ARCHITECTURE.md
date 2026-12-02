@@ -288,6 +288,11 @@ Profit/Discovery select different TP relevance sets but share one quote reposito
 `TradingPostRefreshCoordinator` coalesces coverage demands and rechecks uncovered/newly relevant
 IDs after active work. There is no full-catalog price timer.
 
+`CachedCraftingProfitService` also keeps a short-lived result cache with single-flight for
+`POST /api/crafting/profit` (at most 60 s, 2 entries per account, 300 overall; keyed by account and input
+fingerprint; provisional results are not stored; account deletion removes the account's entries; see
+DOMAIN_SPEC.md, Result cache).
+
 Global refresh publishes changed recipe data before rebuilding the shared `CraftingGraphCache`.
 Discovery and ingredient search use that shared cache. Profit separately builds a graph through
 its captured database connection with `loadForSnapshot`, preserving its repeatable-read view;

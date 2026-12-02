@@ -32,6 +32,7 @@ public final class AccountDataDeletionService {
     private final AccountAccessService access;
     private final ScopedAccountRefreshCoordinator coordinator;
     private final Deleter deleter;
+    private java.util.function.Consumer<AccountScope> afterDelete = scope -> { };
 
     public AccountDataDeletionService(AccountAccessService access, ScopedAccountRefreshCoordinator coordinator) {
         this(access, coordinator, AccountDataDeletionService::deleteInTransaction);
@@ -42,6 +43,12 @@ public final class AccountDataDeletionService {
         this.access = access;
         this.coordinator = coordinator;
         this.deleter = deleter;
+    }
+
+    /** Cleanup run after a committed deletion (for example dropping cached calculation results). */
+    public AccountDataDeletionService withAfterDelete(java.util.function.Consumer<AccountScope> cleanup) {
+        this.afterDelete = cleanup;
+        return this;
     }
 
     /** @param ownAdmissions shared gate admissions held by the calling request itself */
@@ -87,6 +94,7 @@ public final class AccountDataDeletionService {
                 return Result.UNAVAILABLE;
             }
             coordinator.forgetAccount(scope);
+            afterDelete.accept(scope);
             access.invalidateAccountSessions(scope.id());
             return Result.DELETED;
         }

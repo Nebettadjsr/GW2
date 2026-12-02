@@ -1203,6 +1203,18 @@ The 300c gross output with materials quoted at 204c gross (173c after the fee) g
 missing-material resolution, craft quantities, buying
 costs, budgets and expected salvage yields remain unchanged.
 
+**Result cache (Crafting Profit table).** `POST /api/crafting/profit` keeps the finished table result of a
+calculation for at most 60 seconds, below the ten-minute order-book reuse window. The key is the account plus
+a fingerprint of every input: the account's source generations and completion markers, the wallet authority,
+the price snapshot, the order-book failure state and the whole request (scope/selection, own materials,
+buying, Max buy, listing buy/sell, daily, set-aside exclusion with its item IDs and quantities). An identical
+request inside the lifetime is answered without recalculating; each response still gets its own request id and
+freshness description. While a calculation runs, an identical request waits for it and receives the same
+result; a failure reaches all waiters and is never stored. Provisional answers (stale or missing inputs,
+uncovered order books) are not stored. Any account refresh, set-aside change or price snapshot change changes
+the fingerprint, and deleting the account's data removes its entries. The cache holds at most 2 entries per
+account and 300 overall (least recently used first).
+
 ## 25.1 Verified fee semantics
 
 STORY-DOM-022 records the evidence and limitations of the existing explicit-sale
