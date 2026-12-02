@@ -118,7 +118,8 @@ class CraftingProfitApiControllerTest {
 
         assertNotNull(header);
         assertTrue(header.matches("load;dur=\\d+\\.\\d, plan;dur=\\d+\\.\\d, depth;dur=\\d+\\.\\d, "
-                + "map;dur=\\d+\\.\\d, total;dur=\\d+\\.\\d, cache;desc=\\w+, candB;desc=\"\\d+/\\d+\""), header);
+                + "map;dur=\\d+\\.\\d, total;dur=\\d+\\.\\d, cache;desc=\\w+, candB;desc=\"\\d+/\\d+\", "
+                + "planA;dur=\\d+\\.\\d, planB;dur=\\d+\\.\\d, sims;desc=\"\\d+/\\d+/\\d+\""), header);
     }
 
     @Test

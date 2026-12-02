@@ -197,4 +197,27 @@ class DepthPlanReuseEquivalenceTest {
         assertEquals(tree.recipes().size(), both.candidatesEvaluated(), "every recipe compares (a) and (b)");
         assertTrue(both.candidateBWon() <= both.candidatesEvaluated());
     }
+
+    @Test
+    void simulationCountsAreConsistentPerCandidateAndSum() {
+        Tree tree = generate(77, 40, 90);
+        Set<Integer> allowed = new HashSet<>();
+        tree.recipes().forEach(r -> allowed.add(r.recipeId));
+        PlanCapture noBuy = new PlanCapture(Set.of(), r -> false);
+        new CraftingPlanner().evaluateAllCoordinated(tree.recipes(), tree.owned(), Map.of(), Map.of(), ROSTER, tree.tp(),
+                new CraftingSettings(true, false, 0, false, false, false), allowed, noBuy);
+        PlanCapture.SimCounts n = noBuy.simCounts();
+        assertEquals(tree.recipes().size(), n.simsA(), "without buying only (a) runs, once per recipe");
+        assertEquals(0, n.simsB());
+        assertEquals(0, n.retries());
+
+        PlanCapture both = new PlanCapture(Set.of(), r -> false);
+        new CraftingPlanner().evaluateAllCoordinated(tree.recipes(), tree.owned(), Map.of(), Map.of(), ROSTER, tree.tp(),
+                new CraftingSettings(true, true, 200_000, false, false, false), allowed, both);
+        PlanCapture.SimCounts c = both.simCounts();
+        assertEquals(tree.recipes().size(), c.simsA());
+        assertEquals(tree.recipes().size(), c.simsB());
+        assertEquals(c.simsA() + c.simsB() + c.retries(), c.total());
+        assertTrue(c.nanosA() > 0 && c.nanosB() > 0, "candidate wall times are summed");
+    }
 }

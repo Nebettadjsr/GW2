@@ -296,7 +296,11 @@ DOMAIN_SPEC.md, Result cache).
 `POST /api/crafting/profit` answers with a standard `Server-Timing` header (ms: `load`, `plan`, `depth`,
 `map`, `total`, `cache;desc=hit|miss|wait|none`; JSON serialization after the controller is not included) and
 logs one INFO line with the same numbers, the row count and the depth-eligible row count; no account or item
-data. The frontend nginx `/api/` proxy forwards it unchanged.
+data. Planning adds `candB;desc="won/evaluated"`, `planA;dur` and `planB;dur` (summed wall time of candidate
+(a) and (b) simulations across recipes; per-thread sums, so they add up across the planner threads and can exceed
+`plan`) and `sims;desc="a/b/retry"` (candidate (a) and (b) simulations and Max buy retry resolutions of the
+cheapest-cash route; the INFO line also logs their total). They cost two `nanoTime` calls per candidate and recipe
+and change no result. The frontend nginx `/api/` proxy forwards it unchanged.
 
 Global refresh publishes changed recipe data before rebuilding the shared `CraftingGraphCache`.
 Discovery and ingredient search use that shared cache. Profit separately builds a graph through

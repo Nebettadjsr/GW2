@@ -76,7 +76,7 @@ public class RecipeSimulator {
     RecipeSimulationResult simulateOnState(Recipe recipe, PlannerContext ctx, PlanState state) {
         boolean both = ctx.settings.useOwnMats && ctx.settings.allowBuying;
         if (!both) {
-            return runRoute(recipe, ctx, state, SimulationRoute.PER_CRAFT);
+            return timedRoute(recipe, ctx, state, SimulationRoute.PER_CRAFT);
         }
         if (replaySelectedRoute && acceptedCraftLimit > 0 && knownRoute != null) {
             RecipeSimulationResult replayed = runRoute(recipe, ctx, state, knownRoute);
@@ -103,10 +103,10 @@ public class RecipeSimulator {
         PlanState ownedFirstStart = new PlanState(state);
 
         // DOMAIN_SPEC.md section 22 plan (a): each craft takes the route with the lowest effective cost.
-        RecipeSimulationResult result = runRoute(recipe, ctx, state, SimulationRoute.PER_CRAFT);
+        RecipeSimulationResult result = timedRoute(recipe, ctx, state, SimulationRoute.PER_CRAFT);
         // Plan (b): owned materials first (a no-buy pass, then the requested policy). The plan with the higher
         // total profit for its reported count wins; a tie keeps (a).
-        RecipeSimulationResult ownedFirst = runRoute(recipe, ctx, ownedFirstStart, SimulationRoute.OWNED_FIRST);
+        RecipeSimulationResult ownedFirst = timedRoute(recipe, ctx, ownedFirstStart, SimulationRoute.OWNED_FIRST);
         RecipeSimulationResult selected = result;
         try {
             if (ownedFirstWins(recipe, ctx, ownedFirst, result)) selected = ownedFirst;
@@ -137,6 +137,18 @@ public class RecipeSimulator {
             return !ownedFirst.spendsUnpricedCurrency();
         }
         return planProfit(recipe, ctx, ownedFirst) > planProfit(recipe, ctx, perCraft);
+    }
+
+    /** {@link #runRoute} of a planning candidate, counted and timed (two nanoTime calls) when a capture is attached. */
+    private RecipeSimulationResult timedRoute(Recipe recipe, PlannerContext ctx, PlanState state,
+                                               SimulationRoute route) {
+        if (candidateCounts == null) return runRoute(recipe, ctx, state, route);
+        long t0 = System.nanoTime();
+        try {
+            return runRoute(recipe, ctx, state, route);
+        } finally {
+            candidateCounts.simulated(route == SimulationRoute.OWNED_FIRST, System.nanoTime() - t0);
+        }
     }
 
     private RecipeSimulationResult runRoute(Recipe recipe, PlannerContext ctx, PlanState state,
@@ -203,6 +215,7 @@ public class RecipeSimulator {
             if (budgetExceeded(ctx, result, rr) && root.getQtySatisfied() >= root.getQtyRequested()
                     && !ctx.minimizeBuyCost) {
                 state.rollbackTo(mark);
+                if (candidateCounts != null) candidateCounts.budgetRetried();
                 ResolveResult retry = resolver.resolveOneCraft(recipe, ctx.withBuyCostMinimized(), state);
                 if (retry.getRoot().getQtySatisfied() >= retry.getRoot().getQtyRequested()
                         && !budgetExceeded(ctx, result, retry)) {
