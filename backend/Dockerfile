@@ -14,13 +14,25 @@ COPY .mvn/ .mvn/
 COPY pom.xml ./
 COPY --chmod=755 mvnw ./
 # Existing Windows checkouts may still contain CRLF even after the repository attributes change.
-RUN sed -i 's/\r$//' mvnw && ./mvnw -B -q dependency:resolve
+# Errors stay visible (no -q; -ntp keeps the log short). Transient download failures are retried by the
+# resolver (HTTP retry handler, Maven 3.9 resolver 1.9) and by three attempts here with 10 s then 30 s
+# pauses; the build still fails when the last attempt fails.
+ENV MVN_OPTS="-B -ntp -Daether.connector.http.retryHandler.count=5"
+RUN sed -i 's/\r$//' mvnw \
+ && for pause in 10 30 0; do \
+      ./mvnw $MVN_OPTS dependency:resolve && exit 0; \
+      [ "$pause" -gt 0 ] && { echo "Maven dependency step failed; retrying in ${pause}s"; sleep "$pause"; }; \
+    done; exit 1
 # Checkstyle runs in the validate phase and reads its rules from config/.
 COPY config/ config/
 COPY src/ src/
 # The pom deliberately has no repackage execution (ordinary `mvn package` keeps a plain jar), so the
 # executable Spring Boot jar is produced by invoking the pinned plugin goal explicitly. Tests run in CI.
-RUN ./mvnw -B -q -DskipTests package spring-boot:repackage
+# The plugins of this build are not fetched by dependency:resolve, so this step downloads too and gets the same retry.
+RUN for pause in 10 30 0; do \
+      ./mvnw $MVN_OPTS -q -DskipTests package spring-boot:repackage && exit 0; \
+      [ "$pause" -gt 0 ] && { echo "Maven package step failed; retrying in ${pause}s"; sleep "$pause"; }; \
+    done; exit 1
 
 FROM ${JRE_IMAGE}
 RUN useradd --system --uid 10001 --user-group --home-dir /app --shell /usr/sbin/nologin gw2 \
