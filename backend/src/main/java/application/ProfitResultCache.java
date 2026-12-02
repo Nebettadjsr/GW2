@@ -89,6 +89,11 @@ final class ProfitResultCache<V> {
         entries.keySet().removeIf(k -> k.accountId().equals(accountId));
     }
 
+    /** Drops one entry (a hit that turned out to be priced from other order books). */
+    synchronized void discard(Key key) {
+        entries.remove(key);
+    }
+
     synchronized int size() {
         return entries.size();
     }

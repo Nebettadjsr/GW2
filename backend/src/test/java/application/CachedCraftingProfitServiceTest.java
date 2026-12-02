@@ -540,6 +540,29 @@ class CachedCraftingProfitServiceTest {
     }
 
     @Test
+    void aRefreshedOrderBookMakesTheCachedTableAMiss() throws Exception {
+        allSourcesAt(FRESH_AT);
+        CraftResult priced = RESULT.withOrderBook(craft.OrderBookResult.loading(Set.of(206)));
+        profitServices.canned = new CraftingProfitService.ProfitData(
+                List.of(RECIPE), List.of(RECIPE), Map.of(RECIPE.recipeId, priced), Map.of(), Map.of());
+        CachedCraftingProfitService service = service();
+        service.orderBookCoverageReader = ids -> new CalculationFreshness.PriceCoverage(1, 1, 0, 0, null, null, true, "books-1");
+
+        service.profit(SCOPE, DiscChoice.all(), settings());
+        service.profit(SCOPE, DiscChoice.all(), settings());
+        assertEquals(1, profitServices.created.size(), "unchanged books are a hit");
+
+        service.orderBookCoverageReader = ids -> new CalculationFreshness.PriceCoverage(1, 1, 0, 0, null, null, true, "books-2");
+        var after = service.profit(SCOPE, DiscChoice.all(), settings());
+        assertEquals(2, profitServices.created.size(), "a newer book for a priced item must recalculate");
+
+        service.orderBookCoverageReader = ids -> new CalculationFreshness.PriceCoverage(1, 0, 1, 0, null, null, false, "books-2");
+        service.profit(SCOPE, DiscChoice.all(), settings());
+        assertEquals(3, profitServices.created.size(), "a book gone stale is not reused");
+        assertTrue(after.freshness().calculationId() != null);
+    }
+
+    @Test
     void provisionalAnswersAreNotCached() throws Exception {
         allSourcesAt(EXPIRED_AT);
         CachedCraftingProfitService service = service();

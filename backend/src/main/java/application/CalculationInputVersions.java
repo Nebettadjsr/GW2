@@ -181,6 +181,11 @@ public final class CalculationInputVersions {
     private CalculationFreshness.PriceCoverage orderBookCoverage;
     private java.util.Set<Integer> orderBookPendingIds = java.util.Set.of();
 
+    /** The order-book coverage joined by {@link #withOrderBooks}; null when none was joined. */
+    public CalculationFreshness.PriceCoverage orderBookCoverage() {
+        return orderBookCoverage;
+    }
+
     /** True when no order book was needed or every needed one is fresh. */
     public boolean orderBooksCovered() {
         return orderBookCoverage == null || orderBookCoverage.covered();

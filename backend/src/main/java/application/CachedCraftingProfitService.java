@@ -221,12 +221,22 @@ public class CachedCraftingProfitService {
                 ProfitResultCache.Key key = new ProfitResultCache.Key(scope.id().toString(),
                         fingerprint(captured, choice, settings, wallet, booksFailed));
                 claim = results.claim(key);
-                if (claim.hit() != null) {
+                while (claim.hit() != null) {
                     // Only the calculated table is reused; freshness, evaluatedAt and the sources needing
                     // refresh are evaluated from this request's own capture at the current instant.
-                    data = claim.hit().data();
-                    captured = withOrderBooks(session, captured, data.resultsByRecipeId().values().stream()
-                            .map(r -> r.orderBook));
+                    CalculationInputVersions current = withOrderBooks(session, captured, claim.hit().data()
+                            .resultsByRecipeId().values().stream().map(r -> r.orderBook));
+                    if (sameOrderBooks(claim.hit().captured(), current)) {
+                        data = claim.hit().data();
+                        captured = current;
+                        break;
+                    }
+                    // A book was refreshed, added or went missing since the table was priced: recalculate.
+                    results.discard(key);
+                    claim = results.claim(key);
+                }
+                if (claim.hit() != null) {
+                    // answered from the cache above
                 } else if (claim.leader()) {
                     try {
                         data = profitServices.apply(session).withOrderBookRetrievalFailed(booksFailed).reload(choice, settings);
@@ -252,6 +262,15 @@ public class CachedCraftingProfitService {
 
     /** A finished calculation and the captured inputs (with order-book coverage) it was made from. */
     private record CachedProfit(CraftingProfitService.ProfitData data, CalculationInputVersions captured) { }
+
+    /** The books a cached table was priced with are still the stored, fresh ones. */
+    private static boolean sameOrderBooks(CalculationInputVersions priced, CalculationInputVersions current) {
+        var then = priced.orderBookCoverage();
+        var now = current.orderBookCoverage();
+        if (then == null || now == null) return then == now;
+        return current.orderBooksCovered() && java.util.Objects.equals(then.quoteVersion(), now.quoteVersion())
+                && then.requiredItems() == now.requiredItems();
+    }
 
     /** Provisional answers (stale or missing inputs, uncovered books) are never stored. */
     private static boolean cacheable(CalculationInputVersions captured) {
