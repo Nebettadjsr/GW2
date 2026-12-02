@@ -303,6 +303,9 @@ describe('selected project', () => {
     pendingProject[0]!(project(1))
     await flushPromises()
     expect(w.get('[data-test="forge-output"]').text()).toContain('7')
+    // Back sits in the results title row in the action look; the list row holds About TP prices.
+    expect(w.get('[data-test="forge-detail-title-row"] [data-test="forge-back"]').classes()).toContain('button--refresh')
+    expect(w.get('[data-test="forge-title-row"] [data-test="tp-price-disclaimer-trigger"]').classes()).toContain('button--info')
     await w.get('[data-test="forge-back"]').trigger('click')
     await flushPromises()
     expect(w.find('[data-test="forge-tree"]').exists()).toBe(false)

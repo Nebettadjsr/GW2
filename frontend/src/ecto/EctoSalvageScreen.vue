@@ -8,6 +8,7 @@ import ItemIcon from '@/items/ItemIcon.vue'
 import TradingPostPriceDisclaimer from '@/items/TradingPostPriceDisclaimer.vue'
 import PageHeader from '@/shell/PageHeader.vue'
 import StaleDataStatus from '@/shell/StaleDataStatus.vue'
+import ResultsTitleRow from '@/shell/ResultsTitleRow.vue'
 
 type BuyMode = 'instant' | 'order'
 type SellMode = 'instant' | 'listing'
@@ -565,15 +566,7 @@ onBeforeUnmount(() => {
 
 <template>
   <div class="screen" data-test="ecto-screen">
-    <PageHeader heading="Ecto Salvage">
-      <template #actions>
-        <StaleDataStatus
-          :state="tpRefreshing ? 'refreshing' : 'idle'"
-          :has-data="true"
-          @refresh="refreshTradingPostPrices"
-        />
-      </template>
-    </PageHeader>
+    <PageHeader heading="Ecto Salvage" />
 
     <p v-if="tpRefreshError" class="notice notice--warning" role="alert">
       {{ tpRefreshError }}
@@ -584,10 +577,17 @@ onBeforeUnmount(() => {
     </div>
 
     <section class="panel" aria-labelledby="ecto-calculator-heading">
-      <div class="calculation-controls-heading">
-        <h2 id="ecto-calculator-heading" class="box-title">Calculation</h2>
-        <TradingPostPriceDisclaimer class="disclaimer-trigger" />
-      </div>
+      <ResultsTitleRow class="calculation-controls-heading">
+        <template #title><h2 id="ecto-calculator-heading" class="box-title">Calculation</h2></template>
+        <template #refresh>
+          <StaleDataStatus
+            :state="tpRefreshing ? 'refreshing' : 'idle'"
+            :has-data="true"
+            @refresh="refreshTradingPostPrices"
+          />
+        </template>
+        <template #info><TradingPostPriceDisclaimer /></template>
+      </ResultsTitleRow>
 
     <div class="calculator-grid">
         <fieldset>
@@ -1097,11 +1097,6 @@ onBeforeUnmount(() => {
   margin-top: var(--space-3);
 }
 
-.disclaimer-trigger {
-  color: var(--color-negative);
-  border-color: var(--color-negative);
-}
-
 .result-details p + p {
   margin-top: var(--space-3);
 }
@@ -1203,13 +1198,6 @@ onBeforeUnmount(() => {
   padding-left: var(--space-5);
   border-top: 0;
   border-left: 1px solid var(--color-border);
-}
-
-.calculation-controls-heading {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--space-3);
 }
 
 .calculator-grid {

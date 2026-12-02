@@ -13,6 +13,7 @@ import InventoryPanel from './InventoryPanel.vue'
 import BuildsPanel from './BuildsPanel.vue'
 import { useCharacters } from './useCharacters'
 import StaleDataStatus from '@/shell/StaleDataStatus.vue'
+import ResultsTitleRow from '@/shell/ResultsTitleRow.vue'
 import { automaticRefreshState } from '@/shell/automaticRefreshState'
 import { useAutomaticAccountRefresh } from '@/account/useAutomaticAccountRefresh'
 
@@ -182,16 +183,24 @@ const inventoryProblem = computed(() => {
         <span :style="{ color: professionColors[c.shownDetail.value.profession] }" data-test="character-subtitle">Lvl {{ c.shownDetail.value.level ?? '?' }} {{ c.shownDetail.value.race }} {{ c.activeElite.value ?? c.shownDetail.value.profession }}</span>
       </template>
       <template #actions>
-        <button v-if="c.selectedName.value !== null" type="button" data-test="character-back" @click="back()">← All characters</button>
-        <label v-else-if="characters.length > 0" class="roster-sort">
+        <label v-if="c.selectedName.value === null && characters.length > 0" class="roster-sort">
           <span>Sort by</span>
           <select v-model="rosterSort" data-test="roster-sort">
             <option v-for="sort in ROSTER_SORTS" :key="sort.value" :value="sort.value">{{ sort.label }}</option>
           </select>
         </label>
-        <StaleDataStatus :state="automaticRefreshState(automatic.updating.value, automatic.failed.value)" :has-data="!!c.roster.value" @refresh="automatic.run(true)" />
       </template>
     </PageHeader>
+
+    <ResultsTitleRow data-test="characters-title-row">
+      <template #title><h2 class="box-title">{{ c.selectedName.value === null ? 'Roster' : 'Character' }}</h2></template>
+      <template v-if="c.selectedName.value !== null" #back>
+        <button type="button" class="button--refresh" data-test="character-back" @click="back()">← All characters</button>
+      </template>
+      <template #refresh>
+        <StaleDataStatus :state="automaticRefreshState(automatic.updating.value, automatic.failed.value)" :has-data="!!c.roster.value" @refresh="automatic.run(true)" />
+      </template>
+    </ResultsTitleRow>
 
     <!-- Roster -->
     <p v-if="c.rosterPhase.value === 'loading' && !c.roster.value" class="notice notice--info" role="status" data-test="roster-loading">Loading characters…</p>
