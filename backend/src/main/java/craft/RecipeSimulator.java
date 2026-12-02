@@ -20,6 +20,10 @@ public class RecipeSimulator {
     private final boolean captureAcceptedCrafts;
     /** True for a replay of an already selected result: the full plan's candidate is run without comparing again. */
     private final boolean replaySelectedRoute;
+    /** A replay's selected plan known from the planning pass (null: select it again). */
+    private SimulationRoute knownRoute;
+    private boolean knownWorkLimited;
+    private PlanCapture candidateCounts;
 
     public RecipeSimulator() {
         this(new CraftingResolver(), 0, false);
@@ -36,6 +40,20 @@ public class RecipeSimulator {
     /** A simulator replaying a selected result limited to {@code acceptedCraftLimit} crafts on its selected route. */
     static RecipeSimulator replay(CraftingResolver resolver, int acceptedCraftLimit) {
         return new RecipeSimulator(resolver, acceptedCraftLimit, true, true);
+    }
+
+    /** As {@link #replay(CraftingResolver, int)} for a plan already selected by the full pass (no second selection). */
+    static RecipeSimulator replay(CraftingResolver resolver, int acceptedCraftLimit, SimulationRoute route,
+                                  boolean selectionWorkLimited) {
+        RecipeSimulator sim = replay(resolver, acceptedCraftLimit);
+        sim.knownRoute = route;
+        sim.knownWorkLimited = selectionWorkLimited;
+        return sim;
+    }
+
+    RecipeSimulator withCandidateCounts(PlanCapture counts) {
+        this.candidateCounts = counts;
+        return this;
     }
 
     private RecipeSimulator(CraftingResolver resolver, int acceptedCraftLimit, boolean captureAcceptedCrafts,
@@ -59,6 +77,11 @@ public class RecipeSimulator {
         boolean both = ctx.settings.useOwnMats && ctx.settings.allowBuying;
         if (!both) {
             return runRoute(recipe, ctx, state, SimulationRoute.PER_CRAFT);
+        }
+        if (replaySelectedRoute && acceptedCraftLimit > 0 && knownRoute != null) {
+            RecipeSimulationResult replayed = runRoute(recipe, ctx, state, knownRoute);
+            if (knownWorkLimited) replayed.setBlockedReason(BlockedReason.WORK_LIMIT);
+            return replayed;
         }
         if (replaySelectedRoute && acceptedCraftLimit > 0) {
             // A replay of a selected result (explanation, depth replay) runs the candidate the full plan selected;
@@ -90,6 +113,7 @@ public class RecipeSimulator {
         } catch (ArithmeticException outOfRange) {
             // an unrepresentable candidate never displaces the per-craft plan
         }
+        if (candidateCounts != null) candidateCounts.candidatesCompared(selected == ownedFirst);
         // The work counter is shared by both candidates: a refusal in either leaves the root's exploration
         // incomplete (DOMAIN_SPEC.md section 30), whichever candidate won. The accepted prefix is kept.
         if (state.isWorkExhausted() && selected.getBlockedReason() != BlockedReason.WORK_LIMIT) {

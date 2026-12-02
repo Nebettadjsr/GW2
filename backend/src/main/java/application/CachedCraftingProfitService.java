@@ -178,8 +178,9 @@ public class CachedCraftingProfitService {
      * request log. {@code cache} is {@code hit}, {@code miss} or {@code wait}; {@code none} when the
      * request had no usable inputs. Carries no account or item data.
      */
-    public record Timings(long loadNanos, long planNanos, long depthNanos, int depthEligible, String cache) {
-        public static final Timings NONE = new Timings(0, 0, 0, 0, "none");
+    public record Timings(long loadNanos, long planNanos, long depthNanos, int depthEligible, String cache,
+                          long candidatesEvaluated, long candidateBWon) {
+        public static final Timings NONE = new Timings(0, 0, 0, 0, "none", 0, 0);
     }
 
     /**
@@ -227,6 +228,7 @@ public class CachedCraftingProfitService {
         long start = System.nanoTime();
         long calcPlan = 0, calcDepth = 0;
         int eligible = 0;
+        long candEvaluated = 0, candWon = 0;
         String cacheState = "none";
 
         verifyProof(keyed);
@@ -264,6 +266,8 @@ public class CachedCraftingProfitService {
                         calcPlan = st.planNanos();
                         calcDepth = st.depthNanos();
                         eligible = st.depthEligible();
+                        candEvaluated = st.candidatesEvaluated();
+                        candWon = st.candidateBWon();
                         captured = withOrderBooks(session, captured, data.resultsByRecipeId().values().stream()
                                 .map(r -> r.orderBook));
                     } catch (Throwable failure) {
@@ -285,7 +289,7 @@ public class CachedCraftingProfitService {
         // load = the rest of the service call: session open, capture, input loading and any wait.
         long load = Math.max(System.nanoTime() - start - calcPlan - calcDepth, 0);
         return new ProfitOutcome(data, describe(requestId, captured, data != null, scope, keyed),
-                new Timings(load, calcPlan, calcDepth, eligible, cacheState));
+                new Timings(load, calcPlan, calcDepth, eligible, cacheState, candEvaluated, candWon));
     }
 
     /** A finished calculation and the captured inputs (with order-book coverage) it was made from. */

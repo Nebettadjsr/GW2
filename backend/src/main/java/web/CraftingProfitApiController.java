@@ -115,10 +115,12 @@ public class CraftingProfitApiController {
         long end = System.nanoTime();
         double load = ms(t.loadNanos()), plan = ms(t.planNanos()), depth = ms(t.depthNanos());
         double map = ms(end - mapStart), total = ms(end - start);
-        LOG.info("profit request load={}ms plan={}ms depth={}ms map={}ms total={}ms cache={} rows={} depthEligible={}",
-                fmt(load), fmt(plan), fmt(depth), fmt(map), fmt(total), t.cache(), rows, t.depthEligible());
+        LOG.info("profit request load={}ms plan={}ms depth={}ms map={}ms total={}ms cache={} rows={} depthEligible={} candBWon={} candEvaluated={}",
+                fmt(load), fmt(plan), fmt(depth), fmt(map), fmt(total), t.cache(), rows, t.depthEligible(),
+                t.candidateBWon(), t.candidatesEvaluated());
         return "load;dur=" + fmt(load) + ", plan;dur=" + fmt(plan) + ", depth;dur=" + fmt(depth)
-                + ", map;dur=" + fmt(map) + ", total;dur=" + fmt(total) + ", cache;desc=" + t.cache();
+                + ", map;dur=" + fmt(map) + ", total;dur=" + fmt(total) + ", cache;desc=" + t.cache()
+                + ", candB;desc=" + t.candidateBWon() + "/" + t.candidatesEvaluated();
     }
 
     private static double ms(long nanos) {

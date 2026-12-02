@@ -81,7 +81,7 @@ public class CraftingPlanner {
         return recipes.parallelStream().collect(Collectors.toConcurrentMap(
                 r -> r.recipeId,
                 r -> evaluateOneRecipeNew(r, new PlanState(sellableInventory, boundInventory), ctx,
-                        new RecipeSimulator(new CraftingResolver(), 1, true)),
+                        new RecipeSimulator(new CraftingResolver(), 1, true), null),
                 (a, b) -> b));
     }
 
@@ -110,7 +110,7 @@ public class CraftingPlanner {
         // result-preserving optimization rather than an assumed one.
         return recipes.parallelStream().collect(Collectors.toConcurrentMap(
                 r -> r.recipeId,
-                r -> evaluateOneRecipeNew(r, new PlanState(sellableInventory, boundInventory), ctx, new RecipeSimulator()),
+                r -> evaluateOneRecipeNew(r, new PlanState(sellableInventory, boundInventory), ctx, new RecipeSimulator(), null),
                 (a, b) -> b
         ));
     }
@@ -134,6 +134,25 @@ public class CraftingPlanner {
             Map<Integer, PriceQuote> tp,
             CraftingSettings settings,
             Set<Integer> allowedRecipeIds) {
+        return evaluateAllCoordinated(recipes, sellableInventory, accountBoundInventory, characterBoundInventory,
+                roster, tp, settings, allowedRecipeIds, PlanCapture.NONE);
+    }
+
+    /**
+     * As {@link #evaluateAllCoordinated(List, Map, Map, Map, List, Map, CraftingSettings, Set)}, additionally
+     * recording into {@code capture} the accepted crafts and selected plan of the rows it wants (the depth-eligible
+     * ones) from this same simulation pass, and the candidate (a)/(b) counts. The returned results are identical.
+     */
+    public Map<Integer, CraftResult> evaluateAllCoordinated(
+            List<Recipe> recipes,
+            Map<Integer, Integer> sellableInventory,
+            Map<Integer, Integer> accountBoundInventory,
+            Map<String, Map<Integer, Integer>> characterBoundInventory,
+            List<CharacterCraftingProfile> roster,
+            Map<Integer, PriceQuote> tp,
+            CraftingSettings settings,
+            Set<Integer> allowedRecipeIds,
+            PlanCapture capture) {
 
         Map<Integer, List<Recipe>> recipesByOutput = buildRecipesByOutput(recipes);
         PlannerContext ctx = new PlannerContext(recipesByOutput, tp, settings, allowedRecipeIds,
@@ -149,7 +168,7 @@ public class CraftingPlanner {
                                 PlanState.reusable(sellableInventory, accountBoundInventory, characterBoundInventory))
                             : new PlanState(sellableInventory, accountBoundInventory, characterBoundInventory);
                     try {
-                        return evaluateOneRecipeNew(r, state, ctx, new RecipeSimulator());
+                        return evaluateOneRecipeNew(r, state, ctx, capture.simulatorFor(r.recipeId), capture);
                     } finally {
                         if (reuseSimulationState) state.rollbackTo(0);
                     }
@@ -177,7 +196,7 @@ public class CraftingPlanner {
                 buildRecipesByOutput(recipes), tp, settings, allowedRecipeIds).withVendorValues(vendorValues).withWallet(wallet);
 
         return evaluateOneRecipeNew(
-                recipe, new PlanState(sellableInventory, boundInventory), ctx, new RecipeSimulator());
+                recipe, new PlanState(sellableInventory, boundInventory), ctx, new RecipeSimulator(), null);
     }
 
     /** Resolves the row values for one Discovery craft, regardless of available inventory. */
@@ -191,7 +210,7 @@ public class CraftingPlanner {
         PlannerContext ctx = new PlannerContext(
                 buildRecipesByOutput(recipes), tp, settings, allowedRecipeIds).withVendorValues(vendorValues).withWallet(wallet);
         return evaluateOneRecipeNew(recipe, new PlanState(sellableInventory, boundInventory), ctx,
-                new RecipeSimulator(new CraftingResolver(), 1, true));
+                new RecipeSimulator(new CraftingResolver(), 1, true), null);
     }
 
     /**
@@ -217,11 +236,17 @@ public class CraftingPlanner {
                 recipe,
                 new PlanState(sellableInventory, accountBoundInventory, characterBoundInventory),
                 ctx,
-                new RecipeSimulator());
+                new RecipeSimulator(), null);
     }
 
     /** The accepted crafts of one capturing simulation and the root's cumulative seed reuse after each (AC-OB-3). */
-    public record AcceptedCrafts(List<ResolvedNeed> crafts, List<Integer> reusedSeedAfterCraft) { }
+    public record AcceptedCrafts(List<ResolvedNeed> crafts, List<Integer> reusedSeedAfterCraft,
+                                 SimulationRoute route, boolean selectionWorkLimited) {
+        /** Crafts without a known selected plan: a replay selects the plan again. */
+        public AcceptedCrafts(List<ResolvedNeed> crafts, List<Integer> reusedSeedAfterCraft) {
+            this(crafts, reusedSeedAfterCraft, null, false);
+        }
+    }
 
     /**
      * Re-simulates exactly the recipes {@code recipeIds} like {@link #evaluateAllCoordinated}, capturing every
@@ -270,7 +295,35 @@ public class CraftingPlanner {
                 buildRecipesByOutput(recipes), tp, settings, allowedRecipeIds, roster).withVendorValues(vendorValues).withWallet(wallet);
         return evaluateOneRecipeNew(recipe,
                 new PlanState(sellableInventory, accountBoundInventory, characterBoundInventory), ctx,
-                RecipeSimulator.replay(new CraftingResolver(), Math.max(1, craftLimit)));
+                RecipeSimulator.replay(new CraftingResolver(), Math.max(1, craftLimit)), null);
+    }
+
+    /**
+     * As the overload without {@code planned}, but when {@code planned} carries the plan the full pass selected the
+     * replay runs that plan directly instead of selecting it again. Identical result.
+     */
+    public CraftResult evaluateLimitedCoordinated(
+            Recipe recipe,
+            List<Recipe> recipes,
+            Map<Integer, Integer> sellableInventory,
+            Map<Integer, Integer> accountBoundInventory,
+            Map<String, Map<Integer, Integer>> characterBoundInventory,
+            List<CharacterCraftingProfile> roster,
+            Map<Integer, PriceQuote> tp,
+            CraftingSettings settings,
+            Set<Integer> allowedRecipeIds,
+            int craftLimit,
+            AcceptedCrafts planned) {
+        if (planned == null || planned.route() == null) {
+            return evaluateLimitedCoordinated(recipe, recipes, sellableInventory, accountBoundInventory,
+                    characterBoundInventory, roster, tp, settings, allowedRecipeIds, craftLimit);
+        }
+        PlannerContext ctx = new PlannerContext(
+                buildRecipesByOutput(recipes), tp, settings, allowedRecipeIds, roster).withVendorValues(vendorValues).withWallet(wallet);
+        return evaluateOneRecipeNew(recipe,
+                new PlanState(sellableInventory, accountBoundInventory, characterBoundInventory), ctx,
+                RecipeSimulator.replay(new CraftingResolver(), Math.max(1, craftLimit), planned.route(),
+                        planned.selectionWorkLimited()), null);
     }
 
     static Map<Integer, List<Recipe>> buildRecipesByOutput(List<Recipe> recipes) {
@@ -285,10 +338,11 @@ public class CraftingPlanner {
             Recipe recipe,
             PlanState baseState,
             PlannerContext ctx,
-            RecipeSimulator recipeSimulator
+            RecipeSimulator recipeSimulator,
+            PlanCapture capture
     ) {
         try {
-            return evaluateOneRecipeChecked(recipe, baseState, ctx, recipeSimulator);
+            return evaluateOneRecipeChecked(recipe, baseState, ctx, recipeSimulator, capture);
         } catch (ArithmeticException outOfRange) {
             // A quantity, price, fee or profit left the supported range: the recipe is unavailable
             // with an explicit reason, never a wrapped, clamped or fabricated figure.
@@ -301,7 +355,8 @@ public class CraftingPlanner {
             Recipe recipe,
             PlanState baseState,
             PlannerContext ctx,
-            RecipeSimulator recipeSimulator
+            RecipeSimulator recipeSimulator,
+            PlanCapture capture
     ) {
         RecipeSimulationResult sim;
         baseState.resetWork(workLimit);
@@ -453,6 +508,7 @@ public class CraftingPlanner {
                 result.noteEstimate = noteEstimate;
             }
         }
+        if (capture != null) capture.offer(recipe.recipeId, result, sim, hypothetical);
         return result;
     }
 

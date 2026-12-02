@@ -263,9 +263,10 @@ class CraftingProfitServiceTest {
             public Map<Integer, CraftResult> evaluateAllCoordinated(List<Recipe> recipes, Map<Integer, Integer> sellable,
                     Map<Integer, Integer> accountBound, Map<String, Map<Integer, Integer>> characterBound,
                     List<CharacterCraftingProfile> roster, Map<Integer, PriceQuote> tp, CraftingSettings settings,
-                    Set<Integer> allowed) {
+                    Set<Integer> allowed,
+                    craft.PlanCapture capture) {
                 Map<Integer, CraftResult> out = new java.util.HashMap<>(super.evaluateAllCoordinated(recipes, sellable,
-                        accountBound, characterBound, roster, tp, settings, allowed));
+                        accountBound, characterBound, roster, tp, settings, allowed, capture));
                 CraftResult r = out.get(1);
                 r.profitUnknown = true;
                 r.expectedYield = yield;
@@ -433,7 +434,8 @@ class CraftingProfitServiceTest {
                 List<CharacterCraftingProfile> roster,
                 Map<Integer, PriceQuote> tp,
                 CraftingSettings settings,
-                Set<Integer> allowedRecipeIds) {
+                Set<Integer> allowedRecipeIds,
+                    craft.PlanCapture capture) {
             this.capturedRecipes = recipes;
             this.capturedSellable = sellableInventory;
             this.capturedAccountBound = accountBoundInventory;
@@ -443,7 +445,7 @@ class CraftingProfitServiceTest {
             this.capturedSettings = settings;
             this.capturedAllowedRecipeIds = allowedRecipeIds;
             return super.evaluateAllCoordinated(recipes, sellableInventory, accountBoundInventory,
-                    characterBoundInventory, roster, tp, settings, allowedRecipeIds);
+                    characterBoundInventory, roster, tp, settings, allowedRecipeIds, capture);
         }
     }
 }

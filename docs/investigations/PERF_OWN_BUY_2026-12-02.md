@@ -108,3 +108,23 @@ into loading, planning, depth and serialization, since this investigation measur
 ## Limits
 
 Synthetic data, CI hardware, domain stages only; no browser journey for the third POST; no live API or production data was used.
+
+## Real data (2026-12-02)
+
+Production `Server-Timing` (STORY-PERF-417), owner's account, 2-core host (supervisor's readings, not reproduced here):
+
+| Request | load | plan | depth | map | total |
+|---|---|---|---|---|---|
+| default | 0.3-0.6 s | 0.5-1.7 s | 0.9-1.3 s | < 0.2 s | |
+| own materials + buying, Max buy 50g | 0.3-0.5 s | 8.3-10.1 s | 4.0-5.2 s | 0.1-0.5 s | 12.6-16 s |
+
+On real data depth is about 30 % of the own + buy request (the synthetic measurement above showed 22 %).
+
+What STORY-PERF-421 changed (option 2 above): the planning pass now keeps the accepted crafts and the selected plan
+(route) of the depth-eligible rows only (`PlanCapture`), and the depth step uses them instead of
+`captureAcceptedCoordinated` plus a replay that selects the plan again. Per eligible row only the depth-limited replay
+runs. Results are unchanged (`DepthPlanReuseEquivalenceTest` compares row by row with the previous path). Same synthetic
+data and seed, 12,000 recipes, 2 threads, own + buy 50g, medians of 3 CI runs: depth capture + plan + replay 77 + 206 =
+283 ms before, 132 ms after (default request: 21 ms before, 26 ms after, within noise); planning is unchanged (about 1.13 s).
+The request also reports how many recipes had both candidates evaluated and how many chose candidate (b) (INFO log
+`candBWon`/`candEvaluated` and `Server-Timing` `candB;desc=<won>/<evaluated>`), the evidence for option 1.
