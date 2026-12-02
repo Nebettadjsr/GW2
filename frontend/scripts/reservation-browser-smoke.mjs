@@ -118,7 +118,7 @@ async function noPageOverflow(page) {
   assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth + 1), true, 'The page overflows horizontally')
 }
 async function reservationPresentation(page, gridSelector, quantity, source) {
-  assert.equal(await page.locator('.inventory-tile').evaluateAll(tiles => tiles.some(tile => /Keep\s+\d/i.test(tile.innerText))), false,
+  assert.equal(await page.locator('.inventory-tile').evaluateAll(tiles => tiles.some(tile => /set aside\s+\d/i.test(tile.innerText))), false,
     'Reservation text overlaps a tile instead of appearing beside its grid')
   const section = page.locator('section').filter({ has: page.locator(gridSelector) }).first()
   const notes = section.locator('[data-test="reservation-notes"]')
@@ -305,8 +305,8 @@ async function runViewport(browser, stub, viewport) {
     await page.locator('[data-path="0"] > [data-test="node-children"]').evaluate(element => { element.open = true })
     const requirement = page.locator('[data-path="0.0"]')
     assert.match(await text(requirement), /From stock ×50/)
-    assert.match(await text(requirement), /Keep 250 in bank/)
-    assert.match(await text(requirement), /Keep 17 in material storage/)
+    assert.match(await text(requirement), /250 set aside in Bank/)
+    assert.match(await text(requirement), /17 set aside in Materials/)
     record(`${label} zero offscreen calculations, latest return once, explicit enable, echoed detail and supplied 50-stock result`)
 
     const beforeSearch = requestCount(stub, TABLE)
