@@ -102,7 +102,7 @@ requires actor `Nebettadjsr` and `refs/heads/master`, has a 45-minute timeout an
 (`CLAUDE_MAX_TURNS`, default 40, range 1 to 100). One dispatch makes one attempt. Runs for the same
 requested issue (or all runs without an issue) queue one after another; runs for different requested issues
 may run in parallel. A run labels its story `in-progress` while it works, and the selector skips such
-stories. When to run coders in parallel: [PARALLEL_CODERS.md](PARALLEL_CODERS.md).
+stories (a label left by an interrupted run is ignored when no other coder run is active). The issue input accepts only a plain number. When to run coders in parallel: [PARALLEL_CODERS.md](PARALLEL_CODERS.md).
 
 What `claude.yml` does, in order:
 

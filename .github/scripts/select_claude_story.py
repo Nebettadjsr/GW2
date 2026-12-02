@@ -66,8 +66,13 @@ def dependency_merged(dependency: str, by_id: dict[str, dict], pulls: list[dict]
 
 
 def select_story(
-    issues: list[dict], pulls: list[dict], requested: int | None = None
+    issues: list[dict],
+    pulls: list[dict],
+    requested: int | None = None,
+    other_runs_active: bool = True,
 ) -> tuple[dict | None, dict | None, list[str]]:
+    """`other_runs_active` is False when no other coder run is queued or running: an
+    `in-progress` label is then left over from an interrupted run and is ignored."""
     stories = [issue for issue in issues if "pull_request" not in issue and story_id(issue)]
     by_id = {story_id(issue): issue for issue in stories}
     reasons = []
@@ -87,8 +92,10 @@ def select_story(
                 reasons.append(f"#{number}: requested story has no auto label")
             continue
         if "in-progress" in labels:
-            reasons.append(f"#{number}: another coder run is working on it")
-            continue
+            if other_runs_active:
+                reasons.append(f"#{number}: another coder run is working on it")
+                continue
+            reasons.append(f"#{number}: stale in-progress label ignored (no other coder run is active)")
         if labels & {"pairing", "needs-decision", "blocked"}:
             reasons.append(f"#{number}: pairing, decision, or blocked label")
             continue
@@ -145,14 +152,36 @@ def github_pages(path: str) -> list[dict]:
         page += 1
 
 
+def other_coder_runs_active() -> bool:
+    own = os.environ.get("GITHUB_RUN_ID", "")
+    for status in ("in_progress", "queued"):
+        request = urllib.request.Request(
+            f"https://api.github.com/repos/{os.environ['GITHUB_REPOSITORY']}"
+            f"/actions/workflows/claude.yml/runs?status={status}&per_page=100",
+            headers={
+                "Accept": "application/vnd.github+json",
+                "Authorization": f"Bearer {os.environ['GH_TOKEN']}",
+                "User-Agent": "GW2-Claude-story-selector",
+                "X-GitHub-Api-Version": "2022-11-28",
+            },
+        )
+        with urllib.request.urlopen(request, timeout=20) as response:
+            runs = json.load(response).get("workflow_runs", [])
+        if any(str(run.get("id")) != own for run in runs):
+            return True
+    return False
+
+
 def main() -> None:
     issues = github_pages("issues?state=all&per_page=100")
     pulls = github_pages("pulls?state=all&per_page=100")
-    requested_text = (os.environ.get("REQUESTED_ISSUE") or "").strip().lstrip("#")
-    if requested_text and not requested_text.isdigit():
-        raise SystemExit(f"REQUESTED_ISSUE must be an issue number, got {requested_text!r}")
+    requested_text = os.environ.get("REQUESTED_ISSUE") or ""
+    # Only the canonical form is accepted: the concurrency group uses the raw input, so "#5",
+    # " 5" or "05" must not create a second queue for the same story.
+    if requested_text and not re.fullmatch(r"[1-9][0-9]*", requested_text):
+        raise SystemExit(f"issue must be a plain issue number such as 582, got {requested_text!r}")
     requested = int(requested_text) if requested_text else None
-    selected, linked, reasons = select_story(issues, pulls, requested)
+    selected, linked, reasons = select_story(issues, pulls, requested, other_coder_runs_active())
     if requested is not None and selected is None and not reasons:
         reasons.append(f"#{requested}: not an open STORY issue")
     summary = Path(os.environ["GITHUB_STEP_SUMMARY"])

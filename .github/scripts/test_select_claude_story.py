@@ -47,6 +47,12 @@ class StorySelectionTest(unittest.TestCase):
         self.assertEqual(chosen["number"], 4)
         self.assertIn("#3: another coder run is working on it", reasons)
 
+    def test_stale_in_progress_label_is_ignored_without_other_runs(self):
+        stories = [issue(3, labels=["auto", "in-progress"]), issue(4, labels=["auto"])]
+        chosen, _, reasons = select_story(stories, [], other_runs_active=False)
+        self.assertEqual(chosen["number"], 3)
+        self.assertIn("stale in-progress label ignored", reasons[0])
+
     def test_closed_dependency_needs_merged_pr(self):
         stories = [issue(1, state="closed"), issue(2, labels=["auto"], deps="STORY-WEB-001")]
         self.assertEqual(dependencies(stories[1]), {"STORY-WEB-001"})
