@@ -52,20 +52,22 @@ function onNonPositiveProfitChange(event: Event): void {
         Hide craftable count 0
       </label>
 
-      <label>
-        <input
-          type="checkbox"
-          data-test="filter-not-allowed"
-          :checked="hideNotAllowed"
-          @change="onNotAllowedChange"
-        />
-        Hide recipes not allowed
+      <span class="display-controls__with-hint">
+        <label>
+          <input
+            type="checkbox"
+            data-test="filter-not-allowed"
+            :checked="hideNotAllowed"
+            @change="onNotAllowedChange"
+          />
+          Hide recipes not allowed
+        </label>
         <InfoHint
           label="About recipes not allowed"
           text="Recipes you can't craft yet: not learned, or no character has the discipline at the required level."
           data-test="not-allowed-info"
         />
-      </label>
+      </span>
 
       <label>
         <input
@@ -109,6 +111,12 @@ function onNonPositiveProfitChange(event: Event): void {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
+  gap: var(--space-2);
+}
+
+.display-controls__with-hint {
+  display: flex;
+  align-items: center;
   gap: var(--space-2);
 }
 

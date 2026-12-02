@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, ref, useId } from 'vue'
+import { computed, onBeforeUnmount, ref, useId, watch } from 'vue'
 
 /**
  * A small (i) button whose text opens on hover or keyboard focus and closes on blur, leave or Escape.
@@ -12,6 +12,18 @@ const hovered = ref(false)
 const focused = ref(false)
 const dismissed = ref(false)
 const open = computed(() => (hovered.value || focused.value) && !dismissed.value)
+
+function onDocumentKeydown(event: KeyboardEvent): void {
+  if (event.key === 'Escape') dismissed.value = true
+}
+
+// Escape goes to the focused element, so a hint opened by hover listens on the document while open.
+watch(open, (isOpen) => {
+  if (isOpen) document.addEventListener('keydown', onDocumentKeydown)
+  else document.removeEventListener('keydown', onDocumentKeydown)
+})
+
+onBeforeUnmount(() => document.removeEventListener('keydown', onDocumentKeydown))
 
 function onEnter(): void {
   hovered.value = true
@@ -32,7 +44,6 @@ function onFocusIn(): void {
     @mouseleave="hovered = false"
     @focusin="onFocusIn"
     @focusout="focused = false"
-    @keydown.esc="dismissed = true"
   >
     <button
       type="button"

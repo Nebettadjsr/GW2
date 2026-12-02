@@ -25,4 +25,28 @@ describe('Hide recipes not allowed hint', () => {
     await wrapper.find('[data-test="not-allowed-info-button"]').trigger('focusin')
     expect(panel.attributes('style') ?? '').not.toContain('display: none')
   })
+
+  it('closes a hover-opened hint on Escape at document level', async () => {
+    const wrapper = mount(ResultDisplayControls, {
+      attachTo: document.body,
+      props: { hideZeroCraftable: false, hideNotAllowed: false, hideNonPositiveProfit: false }
+    })
+    const panel = wrapper.find('[data-test="not-allowed-info-panel"]')
+    await wrapper.find('[data-test="not-allowed-info"]').trigger('mouseenter')
+    expect(panel.attributes('style') ?? '').not.toContain('display: none')
+    document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }))
+    await wrapper.vm.$nextTick()
+    expect(panel.attributes('style')).toContain('display: none')
+    wrapper.unmount()
+  })
+
+  it('keeps the filter unchanged when the open panel is clicked', async () => {
+    const wrapper = mount(ResultDisplayControls, {
+      props: { hideZeroCraftable: false, hideNotAllowed: false, hideNonPositiveProfit: false }
+    })
+    await wrapper.find('[data-test="not-allowed-info"]').trigger('mouseenter')
+    await wrapper.find('[data-test="not-allowed-info-panel"]').trigger('click')
+    expect(wrapper.find('[data-test="not-allowed-info"]').element.closest('label')).toBeNull()
+    expect(Object.keys(wrapper.emitted()).filter((name) => name !== 'click')).toEqual([])
+  })
 })
