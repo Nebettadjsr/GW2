@@ -105,7 +105,8 @@ class CraftingProfitServiceSessionTest {
                             List<CharacterCraftingProfile> roster,
                             Map<Integer, PriceQuote> tp,
                             CraftingSettings settings,
-                            Set<Integer> allowedRecipeIds) {
+                            Set<Integer> allowedRecipeIds,
+                    craft.PlanCapture capture) {
                         return Map.of();
                     }
                 },

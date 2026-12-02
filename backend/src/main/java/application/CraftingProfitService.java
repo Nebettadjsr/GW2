@@ -4,6 +4,7 @@ import craft.CharacterCraftingProfile;
 import craft.CraftResult;
 import craft.CraftingGraph;
 import craft.CraftingPlanner;
+import craft.PlanCapture;
 import craft.CraftingSettings;
 import craft.Ingredient;
 import parser.MysticForgeCatalogLoader;
@@ -160,15 +161,27 @@ public class CraftingProfitService {
     private long lastPlanNanos;
     private long lastDepthNanos;
     private int lastDepthEligible;
+    private long lastCandidatesEvaluated;
+    private long lastCandidateBWon;
 
     /** Stage durations of the most recent reload(): input loading, planning, depth (monotonic clock). */
     public StageTimes lastStageTimes() {
-        return new StageTimes(lastLoadNanos, lastPlanNanos, lastDepthNanos, lastDepthEligible);
+        return new StageTimes(lastLoadNanos, lastPlanNanos, lastDepthNanos, lastDepthEligible,
+                lastCandidatesEvaluated, lastCandidateBWon);
     }
 
-    /** Durations in nanoseconds and the number of depth-eligible rows; no identifying data. */
-    public record StageTimes(long loadNanos, long planNanos, long depthNanos, int depthEligible) {
-        public static final StageTimes NONE = new StageTimes(0, 0, 0, 0);
+    /**
+     * Durations in nanoseconds, the number of depth-eligible rows, and how many recipes had both candidates
+     * (a)/(b) evaluated and how many of those chose (b); counts only, no identifying data.
+     */
+    public record StageTimes(long loadNanos, long planNanos, long depthNanos, int depthEligible,
+                             long candidatesEvaluated, long candidateBWon) {
+        public static final StageTimes NONE = new StageTimes(0, 0, 0, 0, 0, 0);
+    }
+
+    /** AC-OB-1: a row that is worth pricing at order-book depth. */
+    private static boolean depthEligible(CraftResult r) {
+        return r != null && r.craftableCount > 0 && !r.profitUnknown && (r.totalProfitCopper > 0 || r.profitCopper > 0);
     }
 
     public ProfitData reload(DiscChoice choice, CraftingSettings settings) throws SQLException {
@@ -178,13 +191,21 @@ public class CraftingProfitService {
         CalculationInputs inputs = loadCalculationInputs(choice, settings, candidates.allRecipes());
         long t1 = System.nanoTime();
 
+        Set<Integer> visibleIds = candidates.visibleRecipes().stream().map(r -> r.recipeId).collect(Collectors.toSet());
+        // Depth runs only with order books and a listing choice that allows it; then the planning pass keeps the
+        // accepted crafts and selected plan of the eligible visible rows so depth does not simulate them again.
+        boolean depthPossible = orderBooks != null && session.connection() != null
+                && !(settings.listingBuy && settings.listingSell);
+        PlanCapture capture = new PlanCapture(depthPossible ? visibleIds : Set.of(), CraftingProfitService::depthEligible);
         Map<Integer, CraftResult> resultsByRecipeId = planner.withVendorValues(ItemRepository.vendorValues(inputs.items())).withWallet(inputs.wallet()).evaluateAllCoordinated(
                 candidates.allRecipes(), inputs.sellableInventory(), inputs.accountBoundInventory(),
                 inputs.characterBoundInventory(), inputs.roster(), inputs.tp(), settings,
-                candidates.allowedRecipeIds());
+                candidates.allowedRecipeIds(), capture);
         long t2 = System.nanoTime();
-        resultsByRecipeId = applyDepth(candidates, inputs, settings, resultsByRecipeId,
-                candidates.visibleRecipes().stream().map(r -> r.recipeId).collect(Collectors.toSet()));
+        this.lastCandidatesEvaluated = capture.candidatesEvaluated();
+        this.lastCandidateBWon = capture.candidateBWon();
+        resultsByRecipeId = applyDepth(candidates, inputs, settings, resultsByRecipeId, visibleIds,
+                capture.captured());
         long t3 = System.nanoTime();
         this.lastLoadNanos = t1 - t0;
         this.lastPlanNanos = t2 - t1;
@@ -230,7 +251,7 @@ public class CraftingProfitService {
                 inputs.accountBoundInventory(), inputs.characterBoundInventory(), inputs.roster(),
                 inputs.tp(), settings, candidates.allowedRecipeIds());
         Map<Integer, CraftResult> priced = applyDepth(candidates, inputs, settings,
-                Map.of(recipeId, row), Set.of(recipeId));
+                Map.of(recipeId, row), Set.of(recipeId), Map.of());
         row = priced.get(recipeId);
 
         // A depth plan of zero crafts (first craft beyond the market or budget) explains zero crafts: no tree, no
@@ -256,25 +277,34 @@ public class CraftingProfitService {
      */
     private Map<Integer, CraftResult> applyDepth(Candidates candidates, CalculationInputs inputs,
                                                  CraftingSettings settings, Map<Integer, CraftResult> results,
-                                                 Set<Integer> rowIds) throws SQLException {
+                                                 Set<Integer> rowIds,
+                                                 Map<Integer, CraftingPlanner.AcceptedCrafts> planned)
+            throws SQLException {
         Connection con = session.connection();
         if (orderBooks == null || con == null || (settings.listingBuy && settings.listingSell)) return results;
         Set<Integer> eligible = new HashSet<>();
         for (Integer id : rowIds) {
-            CraftResult r = results.get(id);
-            if (r != null && r.craftableCount > 0 && !r.profitUnknown && (r.totalProfitCopper > 0 || r.profitCopper > 0)) {
-                eligible.add(id);
-            }
+            if (depthEligible(results.get(id))) eligible.add(id);
         }
         lastDepthEligible = eligible.size();
         if (eligible.isEmpty()) return results;
 
         CraftingPlanner depthPlanner = planner.withVendorValues(ItemRepository.vendorValues(inputs.items()))
                 .withWallet(inputs.wallet());
-        Map<Integer, CraftingPlanner.AcceptedCrafts> captured = depthPlanner.captureAcceptedCoordinated(
-                candidates.allRecipes(), inputs.sellableInventory(), inputs.accountBoundInventory(),
-                inputs.characterBoundInventory(), inputs.roster(), inputs.tp(), settings,
-                candidates.allowedRecipeIds(), eligible);
+        // Rows the planning pass already captured are not simulated again; only the others (a single-row detail
+        // calculation, a row whose capture was not kept) are captured by one extra simulation.
+        Map<Integer, CraftingPlanner.AcceptedCrafts> captured = new HashMap<>();
+        Set<Integer> uncaptured = new HashSet<>();
+        for (Integer id : eligible) {
+            CraftingPlanner.AcceptedCrafts known = planned.get(id);
+            if (known != null) captured.put(id, known); else uncaptured.add(id);
+        }
+        if (!uncaptured.isEmpty()) {
+            captured.putAll(depthPlanner.captureAcceptedCoordinated(
+                    candidates.allRecipes(), inputs.sellableInventory(), inputs.accountBoundInventory(),
+                    inputs.characterBoundInventory(), inputs.roster(), inputs.tp(), settings,
+                    candidates.allowedRecipeIds(), uncaptured));
+        }
         Map<Integer, Recipe> recipes = new HashMap<>();
         for (Recipe r : candidates.allRecipes()) if (eligible.contains(r.recipeId)) recipes.put(r.recipeId, r);
 
@@ -296,7 +326,7 @@ public class CraftingProfitService {
             CraftResult unit = results.get(id);
             Set<Integer> ids = needed.get(id);
             CraftingPlanner.AcceptedCrafts crafts = captured.get(id);
-            if (ids == null || crafts.crafts().size() != unit.craftableCount) {
+            if (ids == null || crafts == null || crafts.crafts().size() != unit.craftableCount) {
                 tally.captureMismatchRows++;
                 tally.captureMismatch.add("recipe " + id + " captured "
                         + (crafts == null ? "none" : String.valueOf(crafts.crafts().size()))
@@ -339,7 +369,7 @@ public class CraftingProfitService {
                 CraftResult base = plan.plannedCount() == 0 ? unit : depthPlanner.evaluateLimitedCoordinated(
                         recipes.get(id), candidates.allRecipes(), inputs.sellableInventory(),
                         inputs.accountBoundInventory(), inputs.characterBoundInventory(), inputs.roster(),
-                        inputs.tp(), settings, candidates.allowedRecipeIds(), plan.plannedCount());
+                        inputs.tp(), settings, candidates.allowedRecipeIds(), plan.plannedCount(), crafts);
                 CraftResult depth = CraftResult.atDepth(base, plan, ids);
                 depth.orderBook = depth.orderBook.withBooksVersion(version);
                 out.put(id, depth);

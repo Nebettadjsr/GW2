@@ -92,6 +92,27 @@ public class OwnBuyPerfMeasurement {
             long t4 = System.nanoTime();
             if (i >= 0) { capture[i] = t2 - t; depth[i] = t3 - t2; depthPar[i] = t4 - t3; }
         }
+        // STORY-PERF-421 "after": planning that keeps the eligible rows' crafts and plan, then depth without re-simulation.
+        long[] planKeep = new long[RUNS];
+        long[] depthReuse = new long[RUNS];
+        for (int i = -1; i < RUNS; i++) {
+            long t = System.nanoTime();
+            PlanCapture keep = new PlanCapture(allowed, r -> r.craftableCount > 0 && !r.profitUnknown
+                    && (r.totalProfitCopper > 0 || r.profitCopper > 0));
+            final Map<Integer, CraftResult> unit2 = inPool(() -> planner.evaluateAllCoordinated(
+                    recipes, owned, Map.of(), Map.of(), roster, tp, s, allowed, keep));
+            long t2 = System.nanoTime();
+            Map<Integer, Recipe> byId = new HashMap<>();
+            for (Recipe r : recipes) byId.put(r.recipeId, r);
+            inPool(() -> {
+                keep.captured().forEach((id, c) -> depthRowReused(planner, byId.get(id), c, unit2.get(id), s, allowed));
+                return null;
+            });
+            long t3 = System.nanoTime();
+            if (i >= 0) { planKeep[i] = t2 - t; depthReuse[i] = t3 - t2; }
+        }
+        System.out.printf("PERF421 [%s] AFTER: planning with capture median %d ms | depth plan+replay reusing plans (sequential) median %d ms | BEFORE: planning %d ms + capture %d ms + depth %d ms%n",
+                label, med(planKeep), med(depthReuse), med(plan), med(capture), med(depth));
         System.out.printf("PERF [%s] rows=%d eligibleForDepth=%d | planning median %d ms | depth capture median %d ms | depth plan+replay sequential (production) median %d ms | depth plan+replay parallel (option) median %d ms%n",
                 label, results.size(), eligible.size(), med(plan), med(capture), med(depth), med(depthPar));
     }
@@ -104,6 +125,17 @@ public class OwnBuyPerfMeasurement {
         DepthPlan p = OrderBookDepthPlanner.plan(r, c.crafts(), c.reusedSeedAfterCraft(), books, tp, s, unit);
         if (p.plannedCount() > 0) {
             planner.evaluateLimitedCoordinated(r, recipes, owned, Map.of(), Map.of(), roster, tp, s, allowed, p.plannedCount());
+        }
+    }
+
+    private void depthRowReused(CraftingPlanner planner, Recipe r, CraftingPlanner.AcceptedCrafts c, CraftResult unit,
+                                CraftingSettings s, Set<Integer> allowed) {
+        Set<Integer> ids = OrderBookDepthPlanner.neededItemIds(r, c.crafts(), s);
+        Map<Integer, OrderBook> books = new HashMap<>();
+        for (Integer id : ids) books.put(id, book(tp.get(id)));
+        DepthPlan p = OrderBookDepthPlanner.plan(r, c.crafts(), c.reusedSeedAfterCraft(), books, tp, s, unit);
+        if (p.plannedCount() > 0) {
+            planner.evaluateLimitedCoordinated(r, recipes, owned, Map.of(), Map.of(), roster, tp, s, allowed, p.plannedCount(), c);
         }
     }
 
