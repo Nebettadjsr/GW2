@@ -156,6 +156,12 @@ Keep brand and semantic roles separate even where hues are related: a crimson pr
 
 **Consistency (owner rule, 29 Nov 2026).** Things that look alike or work alike must look and work alike everywhere. Before a control, label, status, notice, table or form is added or changed, find the existing one that does the same or a similar job and reuse it (the shared component, its tokens, its texts, its states). Several states of one thing share shape, size, spacing and motion and differ only in colour or text (the "refreshing" and "Loading…" labels are one family). The same action has the same name on every page ("Refresh", not a description of what happens in the background), the same place (the page header's actions) and the same behavior (it starts the page's own stale-data refresh, it is not a plain reload). A deliberate difference needs a reason stated in the run report. Fix an inconsistency you find in the area you touch, or list it as a follow-up.
 
+**Exception: control placement (owner rule, 2 Dec 2026).** Filter and setting controls are placed per page to use as little space as possible while keeping logical groups easy to understand. Understanding beats uniformity here: label position and control arrangement may differ between pages and are not a consistency finding. Fonts, sizes, colours and button styles stay uniform.
+
+**Type scale (owner rule, 2 Dec 2026).** One site-wide scale defined once in shared tokens/classes: page title (H1), box title (small caps), sub-title inside a box, body text, notes (small, muted). Pages do not set their own font sizes or title styles.
+
+**Action vs. info buttons (owner rule, 2 Dec 2026).** Action buttons (Refresh, Back and other page actions) use the thick yellow-bordered refresh look. Info buttons, which only open an explanation and change nothing (About TP prices, About setting aside, Page mechanics), have the same height, a thin border and gold text, and sit after the actions with a small gap. Every popup, dialog and (i) panel closes on Escape and on a click outside it.
+
 Use a readable sans-serif body face with robust system fallbacks. A restrained fantasy-inspired display face may distinguish page titles or the site identity; keep it out of numeric tables and forms. Limit font families and weights. Body and input text should normally be around 16px, with a clear heading scale and comfortable line height; do not shrink the whole interface to fit mobile. Use tabular numerals and aligned monetary values. Long item names must wrap or have an accessible way to reveal the full name.
 
 Build shared spacing around a small scale such as 4, 8, 12, 16, 24, 32 and 48px. Give sections room to breathe while keeping related labels, controls and values together. Use consistent corner radii (roughly 8–12px for panels), restrained shadows and subtle borders. Reserve stronger elevation for actual overlays. Avoid putting every short label in its own card, excessive pill badges and visually identical boxes with no hierarchy.
@@ -164,7 +170,7 @@ Define default, hover, focus, active, selected, disabled and busy treatments for
 
 ## 11. Website character and responsive composition
 
-Use a recognizable site header with logo/wordmark, concise destination links and a clear active page. Give each page a meaningful title and, where helpful, one short introductory sentence. Keep ordinary vertical document scrolling and a modest footer for useful guide/about links when those destinations exist. Preserve space for results rather than surrounding them with permanent toolbars, window-like chrome or multiple nested scrolling panes.
+Use a recognizable site header with logo/wordmark, concise destination links and a clear active page. Give each page a meaningful title; tool pages have no introductory sentence (owner decision, 2 Dec 2026), explanations go behind info buttons. Keep ordinary vertical document scrolling and a modest footer for useful guide/about links when those destinations exist. Preserve space for results rather than surrounding them with permanent toolbars, window-like chrome or multiple nested scrolling panes.
 
 Navigation destinations use real links, direct URLs, normal Back/Forward and meaningful
 document titles. Actions use buttons. Navigation remains keyboard-accessible, including
@@ -172,8 +178,8 @@ public reading at narrow widths and the informational tool notice. Avoid a modal
 detail; inline or dedicated regions usually preserve browsing context better. Sticky
 elements must not obscure content or consume excessive height in a short desktop viewport.
 
-Use fluid widths and content-driven breakpoints within the supported tool range. Around
-1200–1440px is a starting maximum width for data-rich pages; explanatory copy needs a narrower
+Use fluid widths and content-driven breakpoints within the supported tool range. All pages share one
+maximum content width of about 1600px and the same left edge (owner decision, 2 Dec 2026); explanatory copy needs a narrower
 reading measure. Preserve all information and comparison tasks at supported widths. Wide
 tables may retain region-level scrolling with a visible cue. Public reading pages use a
 single-column flow and wrap their navigation/actions when their narrower layout needs it.
