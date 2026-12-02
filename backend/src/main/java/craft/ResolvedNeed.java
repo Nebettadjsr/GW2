@@ -206,6 +206,23 @@ public class ResolvedNeed {
         for (ResolvedNeed child : children) child.accumulateVendorPurchases(purchases);
     }
 
+    /** Primitive twin of {@link #accumulateVendorPurchases(Map)} and {@link #accumulateBoughtItems(Map)}, same traversal. */
+    void accumulatePurchases(PurchaseTotals totals) {
+        accumulateBought(totals);
+        accumulateVendor(totals);
+    }
+
+    private void accumulateVendor(PurchaseTotals totals) {
+        if (vendorBatches > 0) totals.addVendor(itemId, vendorProduced, buyCostCopper);
+        for (ResolvedNeed child : children) child.accumulateVendor(totals);
+    }
+
+    private void accumulateBought(PurchaseTotals totals) {
+        if (vendorBatches > 0) totals.addBought(itemId, vendorProduced);
+        else if (qtyBought > 0) totals.addBought(itemId, qtyBought);
+        for (ResolvedNeed child : children) child.accumulateBought(totals);
+    }
+
     /** Accumulates every purchase represented by this resolved need and its descendants. */
     public void accumulateBoughtItems(Map<Integer, Integer> purchases) {
         // A vendor purchase is whole batches: the shopping quantity is every unit bought, not only what was used here.
@@ -253,7 +270,7 @@ public class ResolvedNeed {
         this.opportunityCostCopper = Math.addExact(this.opportunityCostCopper, child.getOpportunityCostCopper());
         this.unvaluedOwnedInput |= child.unvaluedOwnedInput;
         this.spendsUnpricedCurrency |= child.spendsUnpricedCurrency;
-        this.unpricedCurrencyIds.addAll(child.unpricedCurrencyIds);
+        if (!child.unpricedCurrencyIds.isEmpty()) this.unpricedCurrencyIds.addAll(child.unpricedCurrencyIds);
         if (child.walletNoteUnits > 0) addWalletNotes(child.walletNoteUnits, child.noteEstimate);
     }
 

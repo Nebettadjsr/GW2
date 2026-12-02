@@ -81,6 +81,18 @@ public class PlanState {
         return assignee;
     }
 
+    /**
+     * Stock version per owner key: set to a fresh, never reused value on every write to that owner's stock
+     * (consumption, rollback and applyDelta all go through {@link #writeRaw}). Equal versions therefore mean an
+     * unchanged stock, which lets {@link #ownsAnyOf} reuse an earlier answer.
+     */
+    private final Map<String, long[]> ownerVersion = new HashMap<>();
+    private long versionClock = 0;
+    /** Memoized {@link #ownsAnyOf} answers: closure (by identity) -> character -> {charVersion, bankVersion, answer}. */
+    private final java.util.IdentityHashMap<IntSet, Map<String, long[]>> ownsCache = new java.util.IdentityHashMap<>();
+
+    /** Owner keys never change after construction (writes only touch existing stocks), so the sorted list is built once. */
+    private final java.util.List<String> sortedOwnerKeyList;
     private final IntSet visiting;
     private final IntIntMap dailyLeft;
     // Already paid for by earlier steps of this simulation, never valued as owned stock.
@@ -223,6 +235,8 @@ public class PlanState {
         for (var e : characterBoundInventory.entrySet()) {
             this.characterBoundInventory.put(e.getKey(), IntIntMap.copyOf(e.getValue()));
         }
+        for (String key : this.characterBoundInventory.keySet()) ownerVersion.put(key, new long[1]);
+        this.sortedOwnerKeyList = java.util.List.copyOf(new java.util.TreeSet<>(this.characterBoundInventory.keySet()));
         this.visiting = new IntSet();
         this.dailyLeft = new IntIntMap();
         this.surplus = new IntIntMap();
@@ -261,6 +275,8 @@ public class PlanState {
         for (var e : other.characterBoundInventory.entrySet()) {
             this.characterBoundInventory.put(e.getKey(), e.getValue().copy());
         }
+        for (String key : this.characterBoundInventory.keySet()) ownerVersion.put(key, new long[1]);
+        this.sortedOwnerKeyList = other.sortedOwnerKeyList;
         this.visiting = other.visiting.copy();
         this.dailyLeft = other.dailyLeft.copy();
         this.buyCostCopper = other.buyCostCopper;
@@ -399,7 +415,10 @@ public class PlanState {
             case ACCOUNT_BOUND -> writeOrRemove(boundInventory, key, value);
             case CHARACTER_BOUND -> {
                 IntIntMap stock = characterBoundInventory.get(owner);
-                if (stock != null) writeOrRemove(stock, key, value);
+                if (stock != null) {
+                    writeOrRemove(stock, key, value);
+                    ownerVersion.get(owner)[0] = ++versionClock;
+                }
             }
             case DAILY -> writeOrRemove(dailyLeft, key, value);
             case VISITING -> {
@@ -589,7 +608,7 @@ public class PlanState {
      */
     public InventoryConsumption consumeOwnedOutput(int itemId, int qtyWanted) {
         int used = 0;
-        for (String key : new java.util.TreeSet<>(characterBoundInventory.keySet())) {
+        for (String key : sortedOwnerKeyList) {
             if (used >= qtyWanted) break;
             used += consumeCharacterStock(key, itemId, qtyWanted - used);
         }
@@ -606,7 +625,7 @@ public class PlanState {
     /** Untradable-only root reduction: character/Bank-bound then account-bound stock, never sellable stock. */
     public int consumeBoundOutput(int itemId, int qtyWanted) {
         int used = 0;
-        for (String key : new java.util.TreeSet<>(characterBoundInventory.keySet())) {
+        for (String key : sortedOwnerKeyList) {
             if (used >= qtyWanted) break;
             used += consumeCharacterStock(key, itemId, qtyWanted - used);
         }
@@ -661,7 +680,7 @@ public class PlanState {
 
     /** Owner keys (characters and Bank keys) in sorted order: the defined iteration order for owner-dependent results. */
     java.util.SortedSet<String> sortedOwnerKeys() {
-        return new java.util.TreeSet<>(characterBoundInventory.keySet());
+        return new java.util.TreeSet<>(sortedOwnerKeyList);
     }
 
     /**
@@ -669,6 +688,19 @@ public class PlanState {
      * {@code relevant}. Iterates the smaller side; the answer does not depend on iteration order.
      */
     boolean ownsAnyOf(String character, IntSet relevant) {
+        long[] charVersion = ownerVersion.get(character);
+        long[] bankVersion = ownerVersion.get(bankOwnerKey(character));
+        long cv = charVersion == null ? 0 : charVersion[0];
+        long bv = bankVersion == null ? 0 : bankVersion[0];
+        Map<String, long[]> perCharacter = ownsCache.computeIfAbsent(relevant, k -> new HashMap<>());
+        long[] entry = perCharacter.get(character);
+        if (entry != null && entry[0] == cv && entry[1] == bv) return entry[2] != 0;
+        boolean answer = computeOwnsAnyOf(character, relevant);
+        perCharacter.put(character, new long[] {cv, bv, answer ? 1 : 0});
+        return answer;
+    }
+
+    private boolean computeOwnsAnyOf(String character, IntSet relevant) {
         return ownsAnyOf(characterBoundInventory.get(character), relevant)
                 || ownsAnyOf(characterBoundInventory.get(bankOwnerKey(character)), relevant);
     }

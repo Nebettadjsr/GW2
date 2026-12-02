@@ -197,4 +197,34 @@ class PlanStateJournalTest {
         assertEquals(0, ordinary.usedSellable());
         assertEquals(3, state.consumeInventoryWithBinding(1, 9, "A").usedBound());
     }
+
+    @Test
+    void ownsAnyOfFollowsStockChangesIncludingRollbackAndDelta() {
+        PlanState state = new PlanState(Map.of(), Map.of(), Map.of(
+                "Hero", new HashMap<>(Map.of(400, 3)),
+                PlanState.bankOwnerKey("Hero"), new HashMap<>(Map.of(500, 1))));
+        IntSet closure = new IntSet();
+        closure.add(400);
+        closure.add(500);
+
+        assertTrue(state.ownsAnyOf("Hero", closure));
+        assertFalse(state.ownsAnyOf("Other", closure));
+
+        int mark = state.mark();
+        state.consumeInventoryWithBinding(400, 3, "Hero");
+        assertTrue(state.ownsAnyOf("Hero", closure), "Bank stock still counts");
+        state.consumeInventoryWithBinding(500, 1, "Hero");
+        assertFalse(state.ownsAnyOf("Hero", closure), "consumed stock is seen on the next call");
+        PlanState.Delta delta = state.captureDelta(mark);
+
+        state.rollbackTo(mark);
+        assertTrue(state.ownsAnyOf("Hero", closure), "rollback restores ownership");
+
+        state.applyDelta(delta);
+        assertFalse(state.ownsAnyOf("Hero", closure), "applyDelta changes ownership again");
+
+        IntSet other = new IntSet();
+        other.add(999);
+        assertFalse(state.ownsAnyOf("Hero", other), "another closure is cached independently");
+    }
 }
