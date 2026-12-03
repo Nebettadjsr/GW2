@@ -549,7 +549,7 @@ async function titleRow1024Journey({ page, origin, step }) {
   step('title row at 1024px: Refresh, info place and Sort by stay beside the title on the roster and in a long-name detail with Back')
 }
 
-/** #658: Discovery controls stay in the left column; Bank/Materials heading rows span exactly the grid. */
+/** #658/#662: Profit and Discovery list geometry; Bank/Materials heading rows span exactly the grid. */
 async function layoutRestoreJourney({ page, origin, step }) {
   await page.goto(`${origin}/#/synchronization`)
   await connect(page, KEY_A)
@@ -563,16 +563,38 @@ async function layoutRestoreJourney({ page, origin, step }) {
   await mkdir(join(OUTPUT, 'layout-658'), { recursive: true })
   const shot = async name => page.screenshot({ path: join(OUTPUT, 'layout-658', `${name}.png`), fullPage: true })
   await page.setViewportSize({ width: 1440, height: 900 })
-  await go(page, 'discovery')
-  await get(page, 'discovery-results-region').waitFor()
-  const controls = await rect('.discovery-controls'), list = await rect('[data-test="discovery-results-region"]')
-  const heading = await rect('#discovery-results-heading'), aside = await rect('.results-split__aside')
-  assert.ok(controls.right <= list.right + TOL, `Discovery controls are wider than the result list ${JSON.stringify({ controls, list })}`)
-  assert.ok(Math.abs(aside.top - list.top) <= TOL, `detail panel is not level with the result list heading ${JSON.stringify({ aside, list, heading })}`)
-  assert.ok(aside.top >= controls.bottom - TOL, `detail panel starts above the controls bottom ${JSON.stringify({ aside, controls })}`)
-  assert.ok(aside.left >= controls.right, 'detail panel is beside the controls box')
-  for (const width of [1024, 1280, 1440]) { await page.setViewportSize({ width, height: 900 }); await shot(`discovery-${width}`) }
-  step('Discovery at 1440px: controls box inside the left column, detail panel level with the result list heading')
+  // #662: Profit and Discovery put the list and the detail panel directly below the two control boxes.
+  const GAP = 16 // var(--space-5) between the control boxes and the list split, plus tolerance below
+  const geometry = async (destination, regionTestId, tableSelector) => {
+    await go(page, destination)
+    await get(page, regionTestId).waitFor()
+    const boxes = await rect('.controls-grid'), region = await rect(`[data-test="${regionTestId}"]`)
+    const aside = await rect('.results-split__aside'), table = await rect(tableSelector)
+    const heading = await page.evaluate(sel => document.querySelector(sel)?.textContent ?? '',
+      `[data-test="${regionTestId}"] h2`)
+    assert.equal(heading, '', `${destination}: a list heading is still shown`)
+    assert.ok(Math.abs(aside.top - region.top) <= TOL, `${destination}: detail top differs from list top ${JSON.stringify({ aside, region })}`)
+    if (table) assert.ok(Math.abs(table.top - region.top) <= TOL, `${destination}: table top differs from list top ${JSON.stringify({ table, region })}`)
+    const gap = region.top - boxes.bottom
+    assert.ok(gap > 0 && gap <= 2 * GAP, `${destination}: list is not one standard gap below the boxes ${JSON.stringify({ boxes, region, gap })}`)
+    const summary = await rect('.list-limit__summary'), calc = await rect('.control-column--calculation')
+    const display = await rect('.control-column--display')
+    assert.ok(summary.bottom - summary.top >= 16, `${destination}: summary line has no reserved height ${JSON.stringify(summary)}`)
+    assert.ok(Math.abs(display.bottom - calc.bottom) <= TOL, `${destination}: the two control boxes differ in height ${JSON.stringify({ calc, display })}`)
+    return { gap }
+  }
+  const gaps = new Set()
+  for (const width of [1024, 1280, 1440]) {
+    await page.setViewportSize({ width, height: 900 })
+    const profit = await geometry('crafting', 'results-region', '[data-test="profit-table"]')
+    gaps.add(Math.round(profit.gap))
+    await shot(`profit-${width}`)
+    const discovery = await geometry('discovery', 'discovery-results-region', '.table-region')
+    gaps.add(Math.round(discovery.gap))
+    await shot(`discovery-${width}`)
+  }
+  assert.ok(gaps.size === 1, `the gap below the control boxes differs between pages/widths ${JSON.stringify([...gaps])}`)
+  step('Profit and Discovery at 1024, 1280 and 1440px: list top = detail top, one standard gap below the control boxes, no list heading')
   await page.setViewportSize({ width: 1440, height: 900 })
   for (const width of [1024, 1100, 1440]) {
     await page.setViewportSize({ width, height: 900 })
