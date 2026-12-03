@@ -1,12 +1,12 @@
 # Order Book depth
 
-Status: specified (PR #550): [DOMAIN_SPEC section 20.1](../DOMAIN_SPEC.md#201-order-book-depth-crafting-profit) and [UI_SPEC section 9](../UI_SPEC.md#9-crafting-profit-order-book); the owner's merge approves the theme.
+Status: done (theme issue #558 closed 2026-12-02 after owner review; archived 2026-12-03): [DOMAIN_SPEC section 20.1](../../DOMAIN_SPEC.md#201-order-book-depth-crafting-profit) and [UI_SPEC section 9](../../UI_SPEC.md#9-crafting-profit-order-book); the owner's merge approves the theme.
 
 ## Player question
 
 "If I craft this 50 times, what does buying the materials really cost, and what do I really get when I
 sell the results, not just for the first unit?" This is the money-making scenario in
-[Player and page purpose](../PLAYER_AND_PAGE_PURPOSE.md): buy for about 10 gold, craft, sell for about
+[Player and page purpose](../../PLAYER_AND_PAGE_PURPOSE.md): buy for about 10 gold, craft, sell for about
 50 gold, repeat. How much the market can absorb limits it.
 
 ## Today
@@ -15,7 +15,7 @@ sell the results, not just for the first unit?" This is the money-making scenari
   one row per item; transport `api/tp/TpPriceApi.java`). Every unit of a planned quantity is priced at
   that best quote.
 - Quotes are fetched on demand for feature-relevant items, batched, and reused for ten minutes
-  ([Architecture](../ARCHITECTURE.md), Trading Post row of the freshness table).
+  ([Architecture](../../ARCHITECTURE.md), Trading Post row of the freshness table).
 - The Trading Post disclaimer already says the tool uses only the best quote and does not model
   quantities across price levels, and advises checking the Trading Post in game before large trades
   (STORY-WEB-360).

@@ -12,7 +12,7 @@ import java.util.concurrent.ForkJoinPool;
 import java.util.function.Supplier;
 
 /**
- * Manual measurement tool for STORY-PERF-416 (docs/investigations/PERF_OWN_BUY_2026-12-02.md). Its name does not
+ * Manual measurement tool for STORY-PERF-416 (docs/archive/investigations/PERF_OWN_BUY_2026-12-02.md). Its name does not
  * end in {@code Test}, so the default surefire include list never selects it. Run it explicitly with
  * {@code ./mvnw -o test -Dtest=OwnBuyPerfMeasurement -Dsurefire.failIfNoSpecifiedTests=false} and optionally
  * {@code -Dperf.recipes=N -Dperf.runs=N -Dperf.threads=N}; the results are printed as {@code PERF} lines.
