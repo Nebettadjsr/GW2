@@ -297,7 +297,7 @@ Owner decision, 2026-12-01. Every result list with display filters (Crafting Pro
 ## 11. Page frame, header buttons and popups (owner decisions, 2026-12-02)
 
 - **Page width.** Every page (tools, Bank, Materials, Characters, System Status) uses one shared
-  maximum content width of about 1600px with the same left edge, so the page title never jumps
+  maximum content width of 1440px (owner decision 2026-12-03; 1600px was too wide) with the same left edge, so the page title never jumps
   between pages. Bank and Materials: the title row takes that width; the item grids stay centred at
   their natural width, never pulled left (section 1).
 - **No intro sentences.** Tool pages have no introductory sentence under the title (Discovery, Mystic

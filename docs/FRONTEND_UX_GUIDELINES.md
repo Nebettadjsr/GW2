@@ -179,7 +179,7 @@ detail; inline or dedicated regions usually preserve browsing context better. St
 elements must not obscure content or consume excessive height in a short desktop viewport.
 
 Use fluid widths and content-driven breakpoints within the supported tool range. All pages share one
-maximum content width of about 1600px and the same left edge (owner decision, 2 Dec 2026); explanatory copy needs a narrower
+maximum content width of 1440px and the same left edge (owner decisions, 2 and 3 Dec 2026); explanatory copy needs a narrower
 reading measure. Preserve all information and comparison tasks at supported widths. Wide
 tables may retain region-level scrolling with a visible cue. Public reading pages use a
 single-column flow and wrap their navigation/actions when their narrower layout needs it.

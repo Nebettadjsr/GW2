@@ -53,7 +53,7 @@
   --type-note: var(--text-sm);
 
   /* The one page width every page shares (title, boxes, tables); explanatory copy keeps a readable measure. */
-  --page-max: 1600px;
+  --page-max: 1440px;
   --prose-max: 68ch;
 
   --transition-fast: 140ms ease;
