@@ -26,9 +26,9 @@ goes through steps 1 to 4; small fixes and follow-ups inside an approved theme s
 
 | Step | Who | Result |
 |---|---|---|
-| 1. Idea conversation | owner and supervisor | `docs/ideas/<THEME>.md`: the player question, what exists today, the idea, open questions. The supervisor checks the idea critically against [Player and page purpose](../docs/PLAYER_AND_PAGE_PURPOSE.md) and the domain, and asks its questions in one batch, not one by one. |
+| 1. Idea conversation | owner and supervisor | `docs/ideas/<THEME>.md`: the player question, what exists today, the idea, open questions. The supervisor checks the idea critically against [Player and page purpose](../docs/PLAYER_AND_PAGE_PURPOSE.md) and the domain, and asks its questions in one batch, not one by one. It plays its understanding back in short sections (200-300 words): what the owner said as the owner's, what it filled in marked as its proposal with the reason, each section ending with "What is wrong or missing?"; anything visible gets a text sketch. It names 2-3 approaches with their trade-offs for the owner to pick, and says the size: *small change* (straight to a story) or *theme* (all steps). |
 | 2. Business requirements | supervisor, owner answers | Numbered requirements `REQ-<THEME>-<n>` in the idea document: what the player can do and see, in game terms, without technical design. |
-| 3. Technical analysis | supervisor | Current code, data and API facts, small measurements where a number decides something (load, sizes, call counts), risks and the choices that are left. At most one more question batch to the owner. |
+| 3. Technical analysis | supervisor | Current code, data and API facts, small measurements where a number decides something (load, sizes, call counts), risks and the choices that are left. A **threat model** for every theme that adds an endpoint, a data source, an upload or key use: who could misuse it, what could leak or be abused (for example a public endpoint as a proxy to the upstream API), which check prevents it. At most one more question batch to the owner. |
 | 4. Specification PR | supervisor writes, owner merges | `DOMAIN_SPEC` and `UI_SPEC` changes with acceptance criteria ids, linked to the REQ ids. **The owner's merge is the approval** of behavior and layout for the whole theme. |
 | 5. Theme issue | supervisor | One issue `THEME: <name>` with the ordered list of stories (backend before UI, a `CLEAN` story after larger changes) and a `## Decisions` section. Each story is a normal story (section 1) that cites its REQ and AC ids. |
 | 6. Autonomous implementation | supervisor, programmer | Sections 1 to 4 and 8, story after story, including deployment (standing authorization, see the supervisor contract). A gap the spec does not settle is decided by the supervisor in the spirit of the requirements and logged in the theme issue under `## Decisions` (date, question, decision, reason). The owner can veto a decision; a veto becomes a follow-up story. |
@@ -49,8 +49,9 @@ Status: idea | requirements | analysed | specified (PR #n) | theme issue #n | do
 ## Today                — what the application does now (facts, with code or page references)
 ## Idea                 — what should change, as the owner described it
 ## Questions and answers — batched; each answer dated
+## Approaches           — 2-3 ways, their trade-offs, the owner's pick and why
 ## Requirements         — REQ-<THEME>-1 ... (step 2)
-## Technical analysis   — facts, measurements, risks, remaining choices (step 3)
+## Technical analysis   — facts, measurements, risks, threat model, remaining choices (step 3)
 ## Non-goals            — what this theme deliberately does not do
 ```
 

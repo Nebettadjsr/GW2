@@ -31,6 +31,7 @@ planner role is assigned explicitly per task.
 | [`PLANNER_INSTRUCTIONS.md`](PLANNER_INSTRUCTIONS.md) | Story planning method and handoff |
 | [`VIDEO_COMPARISON.md`](VIDEO_COMPARISON.md) | Reference workflow versus this implementation, and the open items |
 | [`PARALLEL_CODERS.md`](PARALLEL_CODERS.md) | When two coder runs may work at the same time, and the log comparing one and two coders |
+| [`SKILLS.md`](SKILLS.md) | When a skill is needed (and when it is too much), how to write and test one, the skill registry and candidate log |
 | [`PO_SUPERVISOR_COWORK_EXAMPLE_2026-12-02.md`](PO_SUPERVISOR_COWORK_EXAMPLE_2026-12-02.md) | Worked example: Order Book, a second coder and Crafting Profit load times, from idea to production in two days |
 
 The programmer's instructions are [`../CLAUDE.md`](../CLAUDE.md); the shared rules and the native

@@ -34,7 +34,11 @@ acceptance criterion with the concrete test or evidence that verifies it (or `no
 When you change production behavior, search the existing tests for assertions of the old behavior
 (grep the changed method and its callers) and run those complete test classes, not only new ones; a
 test that asserts the old behavior is updated with a stated reason. On rework, read the context file
-named by `GW2_REWORK_CONTEXT` first.
+named by `GW2_REWORK_CONTEXT` first. Verify each review finding against the code, the issue and the specs
+before changing anything: implement correct findings; do not implement a finding that is wrong or that
+contradicts the issue or a spec, and list it in the report under `## Rejected findings` with the reason
+(the supervisor decides). A finding that asks for more than the issue does is answered with the issue's
+scope, not with new features. Fix the root cause of a failing check, not its symptom.
 Normally implement meaningful tests/fixtures with code. A scoped approved issue
 or session may give independent QA that ownership; honor the override. Run narrow
 checks locally and let CI run full default suites. Report actual commands/results,
@@ -55,7 +59,8 @@ describe it in the report and the PR instead of working around it.
 Use the Test strategy for meaningful assertions. CI supplies an isolated
 PostgreSQL service for database-backed `*Test` cases; `*IT` remains outside
 the default naming set. Browser smoke/live API checks require their explicit
-setup/evidence. Never claim unrun checks passed or use real owner credentials
+setup/evidence. Never claim unrun checks passed: every "pass" in the report comes from a command you ran
+in this run, with its result; warnings in that output are findings. Never use real owner credentials
 for routine tests.
 
 Preserve unrelated maintainer edits. Keep the diff focused; separate facts,
