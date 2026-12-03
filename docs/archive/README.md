@@ -16,6 +16,7 @@ Current behavior belongs in [the domain specification](../DOMAIN_SPEC.md), curre
 | `architecture/CURRENT_ARCHITECTURE.md` | Structural snapshot before consolidation into the maintained architecture. |
 | `architecture/TARGET_ARCHITECTURE.md` | Former migration target and selected design constraints. |
 | `investigations/` | Retired capacity plans, dated observations, optimization reports and experiment evidence. |
+| `ideas/` | Idea documents of finished themes (questions, requirements, analysis); the rules live on in the specifications. |
 | `quality/` | Retired coverage snapshots, tied to their original commits. |
 | `GW2 GitHub Flow Migration.md` | Rationale and stages of the completed GitHub workflow migration. |
 

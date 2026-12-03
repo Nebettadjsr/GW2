@@ -32,11 +32,13 @@ goes through steps 1 to 4; small fixes and follow-ups inside an approved theme s
 | 4. Specification PR | supervisor writes, owner merges | `DOMAIN_SPEC` and `UI_SPEC` changes with acceptance criteria ids, linked to the REQ ids. **The owner's merge is the approval** of behavior and layout for the whole theme. |
 | 5. Theme issue | supervisor | One issue `THEME: <name>` with the ordered list of stories (backend before UI, a `CLEAN` story after larger changes) and a `## Decisions` section. Each story is a normal story (section 1) that cites its REQ and AC ids. |
 | 6. Autonomous implementation | supervisor, programmer | Sections 1 to 4 and 8, story after story, including deployment (standing authorization, see the supervisor contract). A gap the spec does not settle is decided by the supervisor in the spirit of the requirements and logged in the theme issue under `## Decisions` (date, question, decision, reason). The owner can veto a decision; a veto becomes a follow-up story. |
-| 7. Owner review | owner | The owner uses the theme on production and reports what is wrong or missing; each finding becomes a story in the theme or a new idea. The supervisor closes the theme issue when the owner is content. |
+| 7. Owner review | owner | The owner uses the theme on production and reports what is wrong or missing; each finding becomes a story in the theme or a new idea. The supervisor closes the theme issue when the owner is content, and in the same step moves the idea document to `docs/archive/ideas/` (status `done`, links updated). |
 
 The supervisor stops the autonomous run and asks only for a genuine product choice the approved spec and the
 requirements do not answer and that cannot be reversed cheaply, for paid services or budget, for missing
 access, and for irreversible harm to production data. Everything else it decides, logs and continues.
+
+**Keep the documents lean.** A document that has served its purpose (a finished theme's idea document, an investigation or review whose items are all decided or done) moves to `docs/archive/` in the next supervisor PR, with its links repaired. Delete only what has no historical value. The maintained documents carry the rules; the archive keeps the story of how they came about.
 
 **Idea document template** (`docs/ideas/<THEME>.md`):
 
