@@ -69,7 +69,9 @@ describe('character inventory reservations (like Bank)', () => {
     expect(boxes(w)[1]!.attributes('aria-label')).toBe('Set aside Iron Ore (setting aside 50)')
     expect(w.findAll('.inventory-tile--reserved')).toHaveLength(2)
     expect(w.get('[data-test="reservation-note"]').text()).toContain('Iron Ore')
-    expect(w.get('[data-test="reservation-note"]').text()).toContain('set aside 300')
+    // Changed: notes use the shared list (heading "Inventory · Set aside", name and quantity columns); "set aside" is no longer repeated per line.
+    expect(w.get('[data-test="reservation-notes-heading"]').text()).toBe('Inventory · Set aside')
+    expect(w.get('[data-test="reservation-note-quantity"]').text()).toBe('300')
   })
 
   it('opens the menu for an item in no recipe with Set aside… (navigation entries are gated as today)', async () => {

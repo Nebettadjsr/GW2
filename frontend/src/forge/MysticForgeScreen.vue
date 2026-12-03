@@ -96,7 +96,12 @@ async function back(): Promise<void> {
 
 <template>
   <section class="screen forge" data-test="forge-screen">
-    <PageHeader heading="Mystic Forge" />
+    <PageHeader heading="Mystic Forge">
+      <template #buttons>
+        <button v-if="detail" type="button" class="button--refresh" data-test="forge-back" @click="back()">← All Mystic Forge recipes</button>
+      </template>
+      <template #info><TradingPostPriceDisclaimer /></template>
+    </PageHeader>
     <p v-if="f.preferencesUnavailable.value" role="status" class="forge-note" data-test="forge-preferences-unavailable">Settings are kept for this visit; browser storage is unavailable.</p>
 
     <!-- The list stays mounted while a project is open so its filters, scroll and focus survive. -->
@@ -113,7 +118,6 @@ async function back(): Promise<void> {
       <div v-if="f.catalogue.value" id="forge-results" class="forge-results">
         <ResultsTitleRow data-test="forge-title-row">
           <template #title><h2 class="box-title">Recipes</h2></template>
-          <template #info><TradingPostPriceDisclaimer /></template>
         </ResultsTitleRow>
         <p class="forge-count" data-test="forge-count" aria-live="polite">{{ f.filtered.value.length }} items</p>
         <p v-if="!f.filtered.value.length && f.hiddenByFilters.value === 0" class="forge-note">No matching recipes.</p>
@@ -144,7 +148,6 @@ async function back(): Promise<void> {
     <div v-if="detail" class="forge-detail" data-test="forge-detail">
       <ResultsTitleRow data-test="forge-detail-title-row">
         <template #title><h2 class="box-title">Recipe</h2></template>
-        <template #back><button type="button" class="button--refresh" data-test="forge-back" @click="back()">← All Mystic Forge recipes</button></template>
       </ResultsTitleRow>
       <p v-if="f.catalogueStalled.value || (f.catalogueError.value && f.catalogue.value?.completing === true)" role="status"
         data-test="forge-detail-catalogue-retry">

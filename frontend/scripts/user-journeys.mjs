@@ -456,6 +456,75 @@ async function forgeJourney({ page, api, origin, step }) {
   await get(page, 'note-estimate-close').click()
   await get(page, 'note-estimate-dialog').waitFor({ state: 'hidden' })
   step('ordinary Research Note estimate popup still opens as a modal and closes beside Forge rows')
+
+  // UI_SPEC section 11: Refresh stands in the page title row at one fixed place on every page (1440px).
+  const refreshPlace = async () => {
+    await get(page, 'stale-refresh').waitFor()
+    return page.evaluate(() => {
+      const button = document.querySelector('[data-test="stale-refresh"]').getBoundingClientRect()
+      const heading = document.querySelector('[data-page-heading]').getBoundingClientRect()
+      return { right: Math.round(button.right), inTitleRow: button.top < heading.bottom && button.bottom > heading.top }
+    })
+  }
+  const places = { crafting: await refreshPlace() }
+  for (const id of ['bank', 'materials', 'characters', 'discovery', 'ecto']) {
+    await go(page, id)
+    places[id] = await refreshPlace()
+  }
+  for (const [id, place] of Object.entries(places)) {
+    assert.equal(place.inTitleRow, true, `${id}: Refresh is not in the page title row`)
+    assert.equal(place.right, places.crafting.right, `${id}: Refresh is not at the shared position ${JSON.stringify(places)}`)
+  }
+  step('title row: Refresh stands in the page title row at the same position on Crafting Profit, Bank, Materials, Characters, Discovery and Ecto at 1440px')
+}
+
+/** UI_SPEC section 11 at 1024px: title, Sort by and the button group stay in one row, also with a long name and Back. */
+async function titleRow1024Journey({ page, origin, step }) {
+  const NAME = 'Sir Bartholomew Fitzwilliam-Throckmorton the Third of Lornar'
+  const fresh = { status: 'CURRENT', completedAt: '2099-01-01T00:00:00Z', refresh: 'CURRENT' }
+  const overview = { name: NAME, profession: 'Guardian', race: 'Human', gender: 'Female', level: 80, createdAt: null, craftingDisciplines: [] }
+  await page.route('**/api/account/characters**', route => {
+    const path = new URL(route.request().url()).pathname
+    const json = body => route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(body) })
+    if (path === '/api/account/characters') return json({ state: 'AVAILABLE', characterCount: 1, characters: [overview], freshness: fresh })
+    if (path.endsWith('/' + encodeURIComponent(NAME))) return json({ state: 'AVAILABLE', character: overview, freshness: fresh })
+    return json({ state: 'NOT_FOUND' })
+  })
+  await page.goto(`${origin}/#/synchronization`)
+  await connect(page, KEY_A)
+  const inOneRow = async label => {
+    await get(page, 'stale-refresh').waitFor()
+    const geometry = await page.evaluate(() => {
+      const box = selector => document.querySelector(selector)?.getBoundingClientRect()
+      const heading = box('[data-page-heading]'), refresh = box('[data-test="stale-refresh"]'), info = box('[data-test="page-info"]')
+      const sort = box('[data-test="roster-sort"]'), buttons = box('[data-test="page-buttons"]')
+      return { heading, refresh, info, sort, buttons, scroll: document.documentElement.scrollWidth, width: window.innerWidth }
+    })
+    const overlapsRow = rect => rect.top < geometry.heading.bottom && rect.bottom > geometry.heading.top
+    assert.ok(overlapsRow(geometry.refresh) && overlapsRow(geometry.info), `${label}: Refresh and the info place left the title row ${JSON.stringify(geometry)}`)
+    if (geometry.sort) assert.ok(overlapsRow(geometry.sort), `${label}: Sort by left the title row`)
+    assert.ok(geometry.heading.right <= geometry.buttons.left + 1, `${label}: the title overlaps the buttons`)
+    assert.ok(geometry.scroll <= geometry.width + 1, `${label}: the page overflows horizontally`)
+  }
+  await go(page, 'characters')
+  await get(page, 'roster-sort').waitFor()
+  await inOneRow('Characters roster')
+  await page.getByText(NAME).first().click()
+  await get(page, 'character-back').waitFor()
+  await inOneRow('long-name character detail with Back')
+  // The header height is identical whether the label is idle, loading or refreshing (nothing shifts).
+  const headerState = async () => page.evaluate(() => ({
+    height: Math.round(document.querySelector('.page-head').getBoundingClientRect().height),
+    refreshTop: Math.round(document.querySelector('[data-test="stale-refresh"]').getBoundingClientRect().top),
+  }))
+  const idle = await headerState()
+  await page.evaluate(() => {
+    const line = document.querySelector('.stale-status__line')
+    line.innerHTML = '<p class="stale-status__chip" role="status"><span>↻ Stale data – refreshing…</span></p>'
+  })
+  const refreshing = await headerState()
+  assert.deepEqual(refreshing, idle, `refreshing label shifted the header at 1024px ${JSON.stringify({ idle, refreshing })}`)
+  step('title row at 1024px: Refresh, info place and Sort by stay beside the title on the roster and in a long-name detail with Back')
 }
 
 const forgeCalls = (api, path) => api.calls.filter(call => call.path === path)
@@ -560,6 +629,19 @@ async function mysticForgeJourney({ page, api, origin, step }) {
   await waitFor(async () => (await get(page, 'forge-own-value').innerText()) !== 'Not valued', 'Expected the own-value answer to paint')
   step('functional settings reach the backend request; Clover attempts and merchant waypoint instructions come from backend facts')
 
+  // UI_SPEC section 11: the detail Back stands in the title row in the Refresh place, directly left of the fixed info place.
+  const backPlace = await page.evaluate(() => {
+    const back = document.querySelector('[data-test="forge-back"]').getBoundingClientRect()
+    const info = document.querySelector('[data-test="page-info"]').getBoundingClientRect()
+    const heading = document.querySelector('[data-page-heading]').getBoundingClientRect()
+    return { gap: Math.round(info.left - back.right), infoWidth: Math.round(info.width),
+      inTitleRow: back.top < heading.bottom && back.bottom > heading.top }
+  })
+  assert.equal(backPlace.inTitleRow, true, `Forge Back is not in the page title row: ${JSON.stringify(backPlace)}`)
+  assert.equal(backPlace.infoWidth, 224, `Forge info place is not fixed width: ${JSON.stringify(backPlace)}`)
+  assert.ok(backPlace.gap >= 0 && backPlace.gap <= 24, `Forge Back is not next to the info place: ${JSON.stringify(backPlace)}`)
+  step('title row: the Forge detail Back stands in the title row in the Refresh place beside the fixed info place')
+
   await get(page, 'forge-back').click()
   await get(page, 'forge-overview').waitFor()
   assert.equal(await get(page, 'forge-search').inputValue(), 'weapon')
@@ -632,7 +714,8 @@ export async function runUserJourneys({ recoveryOnly = false } = {}) {
     ['failure-recovery', recoveryJourney], ['account-isolation', isolationJourney], ['desktop-boundary', boundaryJourney],
     ['pending-profit-resize', pendingProfitResize], ['ecto-resize-state', ectoResizeState],
     ['help-dialog-resize', context => modalResize(context, 'help')],
-    ['delete-confirmation-resize', context => modalResize(context, 'delete')], ['profit-ordinary-only', forgeJourney], ['mystic-forge', mysticForgeJourney]
+    ['delete-confirmation-resize', context => modalResize(context, 'delete')], ['profit-ordinary-only', forgeJourney], ['mystic-forge', mysticForgeJourney],
+    ['title-row-1024', titleRow1024Journey, { width: 1024, height: 900 }]
   ]
   try {
     console.log(`Bundle: ${requireFreshBundle()}`)
@@ -655,7 +738,7 @@ export async function runUserJourneys({ recoveryOnly = false } = {}) {
       process.exitCode = 1
       console.error(error.message)
     }
-    await writeFile(join(OUTPUT, 'user-journeys.json'), JSON.stringify({ measurement: 'controlled-browser-journeys', results }, null, 2))
+    await writeFile(join(OUTPUT, 'user-journeys.json'), JSON.stringify({ measurement: 'controlled-browser-journeys', expected: cases.length, results }, null, 2))
   }
 }
 

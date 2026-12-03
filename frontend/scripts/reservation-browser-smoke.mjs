@@ -125,7 +125,10 @@ async function reservationPresentation(page, gridSelector, quantity, source) {
   const note = notes.locator('[data-test="reservation-note"]')
   assert.equal(await note.count(), 1, 'Duplicate stacks must not repeat the item note within a grid')
   const content = await text(note)
-  for (const fact of ['Copper Ore', String(quantity), source]) assert.ok(content.includes(fact), `Reservation note omitted ${fact}: ${content}`)
+  for (const fact of ['Copper Ore', String(quantity)]) assert.ok(content.includes(fact), `Reservation note omitted ${fact}: ${content}`)
+  // The source is named by the list heading "<section> · Set aside" (UI_SPEC section 1), not repeated per line.
+  const heading = await text(notes.locator('[data-test="reservation-notes-heading"]'))
+  assert.ok(heading.endsWith('· Set aside') && heading.toLowerCase().includes(source.split(' ')[0]), `Reservation list heading unexpected: ${heading}`)
   const layout = await section.evaluate((element, selector) => {
     const grid = element.querySelector(selector).getBoundingClientRect()
     const notes = element.querySelector('[data-test="reservation-notes"]')
@@ -175,6 +178,16 @@ async function runViewport(browser, stub, viewport) {
     await navigate(page, 'bank')
     assert.equal(await page.locator('[data-test="bank-empty-slot"]').count(), 2)
     assert.equal(await page.locator('[data-slot="4"] input').count(), 0, 'Ineligible Bank tile became selectable')
+    // UI_SPEC sections 1 and 11: below the three-column breakpoint (1024-1199px) the grid stays centred at its natural width.
+    await page.setViewportSize({ width: 1100, height: 900 })
+    const stacked = await page.locator('[data-test="bank-layout"]').evaluate(layout => {
+      const frame = layout.getBoundingClientRect()
+      const grid = layout.querySelector('.bank-tab__scroll').getBoundingClientRect()
+      return { frameCenter: (frame.left + frame.right) / 2, gridCenter: (grid.left + grid.right) / 2, grid: grid.width, frame: frame.width }
+    })
+    assert.ok(Math.abs(stacked.frameCenter - stacked.gridCenter) <= 2 && stacked.grid < stacked.frame,
+      `Bank grid is not centred at its natural width at 1100px: ${JSON.stringify(stacked)}`)
+    await page.setViewportSize({ width: viewport.width, height: viewport.height })
     const beforeHover = stub.requests.length
     await tile(page).hover()
     assert.match(await tile(page).getAttribute('title'), /Copper Ore/)

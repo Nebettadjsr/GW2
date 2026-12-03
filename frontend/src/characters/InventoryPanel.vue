@@ -122,7 +122,7 @@ function describe(slot: InventorySlot, bag: number): string {
         </li>
       </ul>
     </div>
-    <ReservationNotes class="inventory__notes" :notes="notes" source="this character" />
+    <ReservationNotes class="inventory__notes" :notes="notes" heading="Inventory" />
     <ol class="inventory__rail" aria-label="Bag positions" data-test="inventory-rail">
       <li v-for="bag in bags" :key="bag.bag" class="inventory__rail-item" :class="{ 'inventory__rail-item--empty': !bag.installed }"
         :data-bag="bag.bag" :title="railText(bag)" :aria-label="railText(bag)" tabindex="0" data-test="inventory-bag">

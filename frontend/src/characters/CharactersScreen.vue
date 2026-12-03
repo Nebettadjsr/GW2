@@ -190,16 +190,15 @@ const inventoryProblem = computed(() => {
           </select>
         </label>
       </template>
+      <template #buttons>
+        <StaleDataStatus :state="automaticRefreshState(automatic.updating.value, automatic.failed.value)" :has-data="!!c.roster.value" @refresh="automatic.run(true)">
+          <button v-if="c.selectedName.value !== null" type="button" class="button--refresh" data-test="character-back" @click="back()">← All characters</button>
+        </StaleDataStatus>
+      </template>
     </PageHeader>
 
     <ResultsTitleRow data-test="characters-title-row">
       <template #title><h2 class="box-title">{{ c.selectedName.value === null ? 'Roster' : 'Character' }}</h2></template>
-      <template v-if="c.selectedName.value !== null" #back>
-        <button type="button" class="button--refresh" data-test="character-back" @click="back()">← All characters</button>
-      </template>
-      <template #refresh>
-        <StaleDataStatus :state="automaticRefreshState(automatic.updating.value, automatic.failed.value)" :has-data="!!c.roster.value" @refresh="automatic.run(true)" />
-      </template>
     </ResultsTitleRow>
 
     <!-- Roster -->

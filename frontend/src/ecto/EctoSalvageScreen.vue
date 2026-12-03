@@ -569,7 +569,12 @@ onBeforeUnmount(() => {
 
 <template>
   <div class="screen" data-test="ecto-screen">
-    <PageHeader heading="Ecto Salvage" />
+    <PageHeader heading="Ecto Salvage">
+      <template #buttons>
+        <StaleDataStatus :state="tpRefreshing ? 'refreshing' : 'idle'" :has-data="true" @refresh="refreshTradingPostPrices" />
+      </template>
+      <template #info><TradingPostPriceDisclaimer /></template>
+    </PageHeader>
 
     <p v-if="tpRefreshError" class="notice notice--warning" role="alert">
       {{ tpRefreshError }}
@@ -582,14 +587,6 @@ onBeforeUnmount(() => {
     <section class="panel" aria-labelledby="ecto-calculator-heading">
       <ResultsTitleRow class="calculation-controls-heading">
         <template #title><h2 id="ecto-calculator-heading" class="box-title">Calculation</h2></template>
-        <template #refresh>
-          <StaleDataStatus
-            :state="tpRefreshing ? 'refreshing' : 'idle'"
-            :has-data="true"
-            @refresh="refreshTradingPostPrices"
-          />
-        </template>
-        <template #info><TradingPostPriceDisclaimer /></template>
       </ResultsTitleRow>
 
     <div class="calculator-grid">

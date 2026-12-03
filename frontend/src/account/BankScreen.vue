@@ -3,6 +3,7 @@ import { computed, onMounted, ref, watch } from 'vue'
 import { accountApi, type AccountApi } from '@/api/accountApi'
 import type { BankContents, BankSlot } from '@/api/types'
 import PageHeader from '@/shell/PageHeader.vue'
+import SetAsideAbout from './SetAsideAbout.vue'
 import BankSlotTile from './BankSlotTile.vue'
 import { useAccountRead } from './useAccountRead'
 import StaleDataStatus from '@/shell/StaleDataStatus.vue'
@@ -64,15 +65,16 @@ function isEmptySlot(slot: BankSlot): boolean {
   return slot.itemId === null && slot.count === null
 }
 
-/** One note per distinct reserved item in a tab; same-item stacks are not repeated and the target is never clamped. */
+/** One note per distinct set-aside item in a tab ("all" or the saved amount); same-item stacks are not repeated and the target is never clamped. */
 function notesFor(slots: BankSlot[]): ReservationNote[] {
   const notes = new Map<number, ReservationNote>()
   for (const slot of slots) {
-    if (slot.itemId === null || slot.protectionSelectable === false || selectedIds.value.has(slot.itemId)) continue
-    const target = protection.quantityFor('bank', slot.itemId)
-    if (target <= 0) continue
+    if (slot.itemId === null || slot.protectionSelectable === false) continue
+    const all = selectedIds.value.has(slot.itemId)
+    const target = all ? 0 : protection.quantityFor('bank', slot.itemId)
+    if (!all && target <= 0) continue
     const known = notes.get(slot.itemId)
-    if (!known) notes.set(slot.itemId, { itemId: slot.itemId, name: slot.itemName ?? null, target })
+    if (!known) notes.set(slot.itemId, { itemId: slot.itemId, name: slot.itemName ?? null, target, all })
     else if (known.name === null && slot.itemName) known.name = slot.itemName
   }
   return [...notes.values()]
@@ -105,32 +107,34 @@ const tabs = computed(() => {
     <!-- The shared heading block, which carries the hooks `App.vue` moves focus to after a
          navigation and groups this page's own actions. -->
     <PageHeader heading="Bank">
-      <template #actions>
+      <template #buttons>
         <StaleDataStatus :state="automaticRefreshState(automatic.updating.value, automatic.failed.value)" :has-data="!!bank.data.value?.slots" @refresh="automatic.run(true)" />
       </template>
+      <template #info><SetAsideAbout /></template>
     </PageHeader>
 
-    <MaterialSelectionBar view="bank" :item-ids="pageItemIds" />
     <MaterialItemActions view="bank" :target="actionTarget" @close="actionTarget = null" />
-    <div class="stack screen__grids">
-      <p v-if="bank.phase.value === 'loading' && !bank.data.value" class="notice notice--info" role="status" data-test="bank-loading">
+    <!-- The grids stay centred at natural width; the selection bar stands left of the first grid and the
+         set-aside list right of each grid (UI_SPEC section 1). -->
+    <div class="aside-layout" data-test="bank-layout">
+      <MaterialSelectionBar class="aside-layout__bar" view="bank" :item-ids="pageItemIds" />
+      <p v-if="bank.phase.value === 'loading' && !bank.data.value" class="notice notice--info aside-layout__main" role="status" data-test="bank-loading">
         Loading the bank…
       </p>
-      <div v-else-if="bank.failure.value !== null && !automatic.failed.value && !automatic.updating.value" class="notice notice--error" role="alert" data-test="bank-error">
+      <div v-else-if="bank.failure.value !== null && !automatic.failed.value && !automatic.updating.value" class="notice notice--error aside-layout__main" role="alert" data-test="bank-error">
         {{ bank.data.value ? 'Could not update the bank. Showing the previous saved snapshot below; it may be out of date.' : 'Could not load the bank. This does not mean your bank is empty.' }}
         <details><summary>Error details</summary>{{ bank.failure.value.code }} — {{ bank.failure.value.message }}</details>
       </div>
-      <p v-if="hasNoSlots" class="notice" data-test="bank-no-slots">
+      <p v-if="hasNoSlots" class="notice aside-layout__main" data-test="bank-no-slots">
         Your bank has no slots yet.
       </p>
       <template v-else-if="bank.data.value !== null">
-        <section v-for="tab in tabs" :key="tab.index" class="bank-tab" :aria-label="`Bank tab ${tab.index + 1}`">
-          <div class="bank-tab__header">
+        <section v-for="tab in tabs" :key="tab.index" class="bank-tab aside-layout__section" :aria-label="`Bank tab ${tab.index + 1}`">
+          <div class="bank-tab__header aside-layout__main">
             <h2 class="box-title">Bank tab {{ tab.index + 1 }}</h2>
             <span class="meta">{{ tab.occupied }} / {{ tab.slots.length }} slots</span>
           </div>
-          <div class="bank-tab__body">
-          <div class="bank-tab__scroll">
+          <div class="bank-tab__scroll aside-layout__main">
             <ol class="slots" data-test="bank-slots">
               <BankSlotTile v-for="slot in tab.slots" :key="slot.slot" :bank-slot="slot"
                 :selected="selectable && slot.protectionSelectable !== false && slot.itemId !== null ? stackState(slot).selected : undefined"
@@ -139,8 +143,7 @@ const tabs = computed(() => {
                 @toggle="(id: number) => protection.toggleBankStack(id, slot.slot, rowGuards)" />
             </ol>
           </div>
-          <ReservationNotes :notes="notesFor(tab.slots)" source="bank" />
-          </div>
+          <ReservationNotes class="aside-layout__notes" :notes="notesFor(tab.slots)" :heading="`Bank tab ${tab.index + 1}`" />
         </section>
       </template>
     </div>
@@ -148,18 +151,15 @@ const tabs = computed(() => {
 </template>
 
 <style scoped>
-/* The header box takes the page width; only the item grids stay centred at their natural width. */
-.screen__grids { width: min(100%, 900px); margin-inline: auto; }
-.bank-tab { margin-block: var(--space-4); }
 .bank-tab__header {
   display: flex;
   align-items: baseline;
   justify-content: space-between;
   gap: var(--space-3);
+  margin-top: var(--space-4);
   margin-bottom: var(--space-2);
 }
 .bank-tab__header h2 { margin: 0; }
-.bank-tab__body { display: flex; flex-wrap: wrap; align-items: flex-start; gap: var(--space-3); }
 .bank-tab__scroll { max-width: 100%; overflow-x: auto; }
 .slots {
   display: grid;

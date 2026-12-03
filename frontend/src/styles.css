@@ -1016,3 +1016,26 @@ html {
   width: calc(100vw - 2 * var(--space-4));
   max-width: 100%;
 }
+
+/* ---------------------------------------------------------------- set-aside layout (Bank, Materials) ---
+   Three columns on a wide window: selection bar | grid at its natural width, centred | set-aside list
+   (UI_SPEC section 1). Sections are transparent (`display: contents`) so their parts sit in the columns.
+   Below the breakpoint everything stacks in one column. */
+.aside-layout { display: flex; flex-direction: column; gap: var(--space-2); margin-top: var(--space-3); }
+.aside-layout__section { display: contents; }
+@media (max-width: 1199.98px) {
+  /* Stacked layout: the grid keeps its natural width and stays centred (UI_SPEC sections 1 and 11). */
+  .aside-layout__main { align-self: center; max-width: 100%; min-width: 0; }
+}
+@media (min-width: 1200px) {
+  .aside-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) max-content minmax(0, 1fr);
+    column-gap: var(--space-5);
+    row-gap: 0;
+    align-items: start;
+  }
+  .aside-layout__bar { grid-column: 1; grid-row: 1; align-self: start; justify-self: end; margin-top: var(--space-4); }
+  .aside-layout__main { grid-column: 2; max-width: 100%; min-width: 0; }
+  .aside-layout__notes { grid-column: 3; align-self: start; }
+}
