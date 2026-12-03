@@ -231,7 +231,7 @@ Top navigation **Mystic Forge** sits between Crafting Discovery and Ecto Salvage
 
 ## 9. Crafting Profit order book
 
-Theme [Order Book](ideas/ORDER_BOOK.md); domain rules in DOMAIN_SPEC section 20.1.
+Theme [Order Book](archive/ideas/ORDER_BOOK.md); domain rules in DOMAIN_SPEC section 20.1.
 
 Owner review 2026-12-01: players do not know the word "order book". Visible text says "Trading Post
 prices" instead; the word "order book" appears nowhere on the page.

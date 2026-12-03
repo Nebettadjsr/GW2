@@ -988,7 +988,7 @@ Profit prices instant purchases and instant sales at order-book depth instead (s
 
 ## 20.1 Order-book depth (Crafting Profit)
 
-Theme [Order Book](ideas/ORDER_BOOK.md), REQ-OB-1 to REQ-OB-9. The order book of an item is its
+Theme [Order Book](archive/ideas/ORDER_BOOK.md), REQ-OB-1 to REQ-OB-9. The order book of an item is its
 `/v2/commerce/listings` price levels: the buy orders (highest price first) and the sell listings
 (lowest price first), each with a unit price and a quantity.
 
