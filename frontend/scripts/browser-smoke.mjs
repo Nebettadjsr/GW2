@@ -98,9 +98,11 @@ async function run() {
     if (selectorCall === undefined) throw new Error('The browser never called /api/crafting/selector-options.')
     if (selectorCall.status !== 200) throw new Error(`selector-options answered HTTP ${selectorCall.status}.`)
 
-    const scopeLabels = await page.$$eval('[data-test="scope-selector"] option', (options) =>
+    await page.click('[data-test="scope-selector"]')
+    const scopeLabels = await page.$$eval('[data-test="scope-selector-list"] [role="option"]', (options) =>
       options.map((option) => option.textContent?.trim() ?? '')
     )
+    await page.keyboard.press('Escape')
     if (scopeLabels[0] !== 'All') throw new Error(`First scope entry is "${scopeLabels[0]}", expected "All".`)
     record('selector loaded from backend', `${scopeLabels.length} entries, first "${scopeLabels[0]}"`)
 
@@ -238,10 +240,8 @@ async function run() {
 
     // A scope change must reach the backend as a further calculation request.
     const callsBeforeScopeChange = apiCalls.filter((call) => call.path === '/api/crafting/profit').length
-    const secondScopeValue = await page.$eval('[data-test="scope-selector"] option:nth-child(2)', (option) =>
-      option.getAttribute('value')
-    )
-    await page.selectOption('[data-test="scope-selector"]', secondScopeValue)
+    await page.click('[data-test="scope-selector"]')
+    await page.click('[data-test="scope-selector-list"] [role="option"]:nth-child(2)')
     await page.waitForFunction(
       (before) =>
         !document.querySelector('[data-test="loading"]') &&

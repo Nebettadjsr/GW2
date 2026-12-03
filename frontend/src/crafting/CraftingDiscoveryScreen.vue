@@ -187,51 +187,51 @@ const refreshState = computed<'idle' | 'refreshing' | 'loading' | 'failed'>(() =
       <template v-if="discovery.hasResult.value" #info><TradingPostPriceDisclaimer /></template>
     </PageHeader>
 
+    <!-- Discovery always evaluates one craft per recipe. These are the only calculation
+         controls; search affects the displayed rows, not the backend calculation. -->
+    <section class="discovery-controls" aria-label="Discovery controls">
+      <div class="discovery-controls__top">
+        <div class="discovery-controls__scope" data-test="discovery-calculation-controls">
+          <DiscoveryScopeSelector
+            :options="discovery.scopeOptions.value"
+            :selected-id="discovery.selectedScopeId.value"
+            @select="onScopeSelected"
+          />
+        </div>
+        <div class="discovery-controls__search" data-test="discovery-display-controls">
+          <label class="search">
+            <span>Search</span>
+            <input
+              type="search"
+              data-test="discovery-search"
+              placeholder="Recipe, level, item id, discipline"
+              :value="table.searchText.value"
+              @input="onSearchInput"
+            />
+          </label>
+        </div>
+      </div>
+      <DiscoverySettingsForm :settings="discovery.settings.value" @apply="onSettingsApplied" />
+
+      <p
+        v-if="discovery.selectorError.value !== null"
+        class="notice notice--warning"
+        data-test="discovery-selector-error"
+      >
+        The character and discipline options could not be loaded, so no discovery calculation was
+        requested — this page has no default character to fall back on.
+        <span class="notice__actions">
+          <button type="button" data-test="discovery-selector-retry" @click="onReload">Try again</button>
+        </span>
+      </p>
+    </section>
+
     <div class="results-split">
       <section
         class="results-split__main stack"
         aria-labelledby="discovery-results-heading"
         data-test="discovery-results-region"
       >
-        <!-- Discovery always evaluates one craft per recipe. These are the only calculation
-             controls; search affects the displayed rows, not the backend calculation. -->
-        <section class="discovery-controls" aria-label="Discovery controls">
-          <div class="discovery-controls__top">
-            <div class="discovery-controls__scope" data-test="discovery-calculation-controls">
-              <DiscoveryScopeSelector
-                :options="discovery.scopeOptions.value"
-                :selected-id="discovery.selectedScopeId.value"
-                @select="onScopeSelected"
-              />
-            </div>
-            <div class="discovery-controls__search" data-test="discovery-display-controls">
-              <label class="search">
-                <span>Search</span>
-                <input
-                  type="search"
-                  data-test="discovery-search"
-                  placeholder="Recipe, level, item id, discipline"
-                  :value="table.searchText.value"
-                  @input="onSearchInput"
-                />
-              </label>
-            </div>
-          </div>
-          <DiscoverySettingsForm :settings="discovery.settings.value" @apply="onSettingsApplied" />
-
-          <p
-            v-if="discovery.selectorError.value !== null"
-            class="notice notice--warning"
-            data-test="discovery-selector-error"
-          >
-            The character and discipline options could not be loaded, so no discovery calculation was
-            requested — this page has no default character to fall back on.
-            <span class="notice__actions">
-              <button type="button" data-test="discovery-selector-retry" @click="onReload">Try again</button>
-            </span>
-          </p>
-        </section>
-
         <ResultsTitleRow class="opportunities-toolbar">
           <template #title><h2 class="box-title" id="discovery-results-heading">Discoverable recipes</h2></template>
 
@@ -374,6 +374,7 @@ const refreshState = computed<'idle' | 'refreshing' | 'loading' | 'failed'>(() =
 
 <style scoped>
 .discovery-controls {
+  margin-bottom: var(--space-5);
   display: flex;
   flex-direction: column;
   gap: var(--space-4);
@@ -392,11 +393,6 @@ const refreshState = computed<'idle' | 'refreshing' | 'loading' | 'failed'>(() =
 .discovery-controls__scope, .discovery-controls__search { min-width: 0; }
 .discovery-controls__scope { text-align: left; }
 .discovery-controls__scope :deep(label) { text-align: left; }
-.discovery-controls__scope :deep(select) {
-  width: 100%;
-  max-width: 100%;
-  box-sizing: border-box;
-}
 .search { display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-2); }
 .search input { width: 100%; box-sizing: border-box; }
 @media (max-width: 640px) {

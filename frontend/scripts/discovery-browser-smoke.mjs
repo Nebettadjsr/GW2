@@ -487,9 +487,14 @@ async function run() {
     )
 
     // 4. Individual character disciplines only, each carrying the rating the backend reported.
-    const scopeOptions = await textsOf(page, '[data-test="discovery-scope-selector"] option')
+    await page.click('[data-test="discovery-scope-selector"]')
+    const scopeOptions = await page.$$eval(
+      '[data-test="discovery-scope-selector-list"] [role="option"]',
+      (options) => options.map((option) => option.getAttribute('aria-label') ?? '')
+    )
+    await page.keyboard.press('Escape')
     check(
-      scopeOptions.join(' | ') === 'Armorsmith lvl 500 — Nbt Anch | Chef lvl 400 — Sat Anat',
+      scopeOptions.join(' | ') === 'Armorsmith level 500, Nbt Anch, active | Chef level 400, Sat Anat, inactive',
       `The scope options are not the selector's own character disciplines: ${scopeOptions.join(' | ')}`
     )
     check(

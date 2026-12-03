@@ -25,6 +25,7 @@ import {
   resolutionResponse,
   tradingPostWork,
   uncoveredPrices, afterSettingsDebounce } from './fixtures'
+import { chooseScope } from './chooseScope'
 
 /**
  * The provisional-result lifecycle of UD-015, driven through the real Crafting Profit screen with a
@@ -579,7 +580,7 @@ describe('Crafting Profit provisional refresh workflow', () => {
       const sync = recordingSyncApi(statesByTask({ 'task-account-1': 'SUCCEEDED' }))
       const { wrapper } = await openScreen(api, sync)
 
-      await wrapper.find('[data-test="scope-selector"]').setValue('DISCIPLINE|Chef')
+      await chooseScope(wrapper, 'scope-selector', 'DISCIPLINE|Chef')
       await flushPromises()
       expect(rowNames(wrapper)).toEqual(['Bowl of Soup'])
 

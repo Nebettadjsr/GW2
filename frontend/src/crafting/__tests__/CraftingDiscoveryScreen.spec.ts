@@ -20,6 +20,7 @@ import {
   unnamedRow,
   zeroProfitRow
 } from './fixtures'
+import { chooseScope, scopeValue } from './chooseScope'
 
 /**
  * The Crafting Discovery page over its own two routes (STORY-WEB-012, `DOMAIN_SPEC.md` 2.2.2).
@@ -140,20 +141,22 @@ describe('CraftingDiscoveryScreen', () => {
 
     const wrapper = await openScreen(api)
 
-    const options = wrapper.find('[data-test="discovery-scope-selector"]').findAll('option')
+    await wrapper.get('[data-test="discovery-scope-selector"]').trigger('click')
+    const options = wrapper.get('[data-test="discovery-scope-selector-list"]').findAll('[role="option"]')
     // One entry per synced character discipline, each naming the rating the backend reported for it.
     expect(options.map((option) => option.text())).toEqual([
-      'Armorsmith lvl 500 — Nbt Anch',
-      'Chef lvl 400 — Sat Anat'
+      'Armorsmithlvl 500Nbt Anch(active)',
+      'Cheflvl 400Sat Anat'
     ])
-    expect(options.map((option) => option.attributes('value'))).toEqual([
+    expect(options[1]!.classes()).toContain('scope-option--inactive')
+    expect(options.map((option) => option.attributes('data-scope-option-id'))).toEqual([
       FIRST_SCOPE_ID,
       SECOND_SCOPE_ID
     ])
     // No All reading and no generic-discipline entry: Discovery has neither.
     expect(options.some((option) => option.text() === 'All')).toBe(false)
-    expect(options.some((option) => option.attributes('value') === 'ALL')).toBe(false)
-    expect(selectValue(wrapper, 'discovery-scope-selector')).toBe(FIRST_SCOPE_ID)
+    expect(options.some((option) => option.attributes('data-scope-option-id') === 'ALL')).toBe(false)
+    expect(scopeValue(wrapper, 'discovery-scope-selector')).toBe(FIRST_SCOPE_ID)
   })
 
 
@@ -562,7 +565,7 @@ describe('CraftingDiscoveryScreen', () => {
     const api = new FakeCraftingApi()
     const wrapper = await openScreen(api)
 
-    await wrapper.find('[data-test="discovery-scope-selector"]').setValue(SECOND_SCOPE_ID)
+    await chooseScope(wrapper, 'discovery-scope-selector', SECOND_SCOPE_ID)
     await flushPromises()
     await wrapper.find('[data-test="discovery-setting-allowBuying"]').setValue(false)
     await flushPromises()
@@ -578,7 +581,7 @@ describe('CraftingDiscoveryScreen', () => {
       scope: { discipline: 'Chef', characterName: 'Sat Anat', rating: 400 },
       settings: { ...DISCOVERY_SETTINGS_REQUEST, allowBuying: false }
     })
-    expect(selectValue(wrapper, 'discovery-scope-selector')).toBe(SECOND_SCOPE_ID)
+    expect(scopeValue(wrapper, 'discovery-scope-selector')).toBe(SECOND_SCOPE_ID)
     expect((wrapper.find('[data-test="discovery-search"]').element as HTMLInputElement).value).toBe('o')
     expect(wrapper.find('[data-test="discovery-sort-outputName"]').text()).toContain('▲')
     expect(recipeNames(wrapper)).toEqual(orderBeforeReload)
@@ -686,9 +689,9 @@ describe('CraftingDiscoveryScreen', () => {
         ? slowSecondScope.promise
         : Promise.resolve(echoedDiscoveryResponse(request, [profitableRow]))
 
-    await wrapper.find('[data-test="discovery-scope-selector"]').setValue(SECOND_SCOPE_ID)
+    await chooseScope(wrapper, 'discovery-scope-selector', SECOND_SCOPE_ID)
     await flushPromises()
-    await wrapper.find('[data-test="discovery-scope-selector"]').setValue(FIRST_SCOPE_ID)
+    await chooseScope(wrapper, 'discovery-scope-selector', FIRST_SCOPE_ID)
     await flushPromises()
 
     slowSecondScope.resolve(
@@ -721,9 +724,11 @@ describe('CraftingDiscoveryScreen', () => {
     expect(controls.element.contains(calculation.element)).toBe(true)
     expect(controls.element.contains(display.element)).toBe(true)
     expect(display.element.contains(wrapper.find('[data-test="discovery-search"]').element)).toBe(true)
-    expect(
-      wrapper.find('[data-test="discovery-results-region"]').element.contains(controls.element)
-    ).toBe(true)
+    // Like Profit's: the controls sit above the split, so the detail panel starts level with the list.
+    const split = wrapper.get('.results-split').element
+    expect(split.contains(controls.element)).toBe(false)
+    expect(split.contains(wrapper.get('[data-test="discovery-results-region"]').element)).toBe(true)
+    expect(split.contains(wrapper.get('[data-test="discovery-detail"]').element)).toBe(true)
 
     expect(calculation.find('[data-test="discovery-scope-selector"]').exists()).toBe(true)
     expect(controls.find('[data-test="discovery-settings-form"]').exists()).toBe(true)

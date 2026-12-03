@@ -36,9 +36,11 @@ function onLinkClick(event: MouseEvent, id: DestinationId): void {
 /** System Status is the account page: it is reached through the account icon, not a tab. */
 const tabs = computed(() => props.destinations.filter((destination) => destination.id !== 'synchronization'))
 const account = destinationOf('synchronization')
-const accountLabel = computed(() => props.accountStatus === 'none'
-  ? 'Connect' : props.accountName === null ? 'Account' : `Account: ${props.accountName}`)
-const accountText = computed(() => props.accountStatus === 'none' ? 'Connect' : props.accountName ?? 'Account')
+const accountLabel = computed(() => {
+  if (props.accountStatus === 'none') return 'Connect'
+  const base = props.accountName === null ? 'Account' : `Account: ${props.accountName}`
+  return props.syncActivity === null ? base : `${base} (${props.syncActivity})`
+})
 
 function hrefOf(destination: Destination): string {
   return props.currentId === 'home' && destination.id !== 'home'
@@ -75,11 +77,12 @@ function hrefOf(destination: Destination): string {
           data-test="nav-synchronization"
           :aria-current="currentId === 'synchronization' ? 'page' : undefined"
           :aria-label="accountLabel"
+          :title="accountLabel"
           :aria-describedby="accountStatus !== 'none' ? 'account-status-text' : undefined"
           @click="onLinkClick($event, 'synchronization')"
         >
           <span class="account-link__icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
               <circle cx="12" cy="8" r="4" />
               <path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7" />
             </svg>
@@ -90,7 +93,7 @@ function hrefOf(destination: Destination): string {
               data-test="account-status-dot"
             />
           </span>
-          <span data-test="account-name" aria-hidden="true">{{ accountText }}</span>
+          <span v-if="accountStatus === 'none'" data-test="account-connect-label">Connect</span>
           <span v-if="accountStatus !== 'none'" id="account-status-text" class="sr-only" data-test="account-status-text">Status: {{ ACCOUNT_STATUS_TEXT[accountStatus] }}</span>
           <span v-if="syncActivity !== null" class="activity" data-test="nav-sync-activity">{{ syncActivity }}</span>
         </a>
@@ -104,7 +107,7 @@ function hrefOf(destination: Destination): string {
   margin-right: auto;
 }
 
-.site-nav { display: flex; align-items: center; gap: var(--space-2); }
+.site-nav { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); }
 .account-link__icon { position: relative; display: inline-flex; }
 .account-dot {
   position: absolute; top: -2px; right: -3px; width: 0.6rem; height: 0.6rem;
@@ -119,13 +122,10 @@ function hrefOf(destination: Destination): string {
   position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap;
 }
 
-/* Reads as part of the link, not as a second control: no background fill and no pointer target. */
+/* The running-task count is part of the icon's tooltip and accessible name and shown by the pulsing
+   status dot; as a visible pill it made the navigation wrap and the page jump. Kept as text for
+   assistive technology. */
 .activity {
-  padding: 0 var(--space-2);
-  border: 1px solid var(--color-info);
-  border-radius: var(--radius-pill);
-  color: var(--color-info);
-  font-size: var(--text-sm);
-  white-space: nowrap;
+  position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap;
 }
 </style>
