@@ -32,7 +32,8 @@ defineEmits<{ refresh: [] }>()
         Loading…
       </p>
       <p v-else-if="state === 'failed'" class="stale-status__failed" role="status" data-test="stale-status-failed">
-        {{ hasData ? 'Update failed — showing saved data.' : 'Could not load data.' }}
+        <template v-if="hasData">Update failed<span class="stale-status__long"> — showing saved data.</span></template>
+        <template v-else>Could not load data.</template>
         <a href="#/synchronization">System Status</a>
       </p>
     </div>
@@ -61,11 +62,15 @@ defineEmits<{ refresh: [] }>()
 @keyframes stale-pulse { 50% { opacity: .55; } }
 @media (prefers-reduced-motion: reduce) { .stale-status__chip, .stale-status__loading { animation: none; } }
 @media (min-width: 700px) {
+  /* The label stays on one line at every desktop width: the 14rem slot holds the refreshing chip at the system font; the failure wording is shortened below 1280px. */
+  .stale-status__chip, .stale-status__loading, .stale-status__failed { white-space: nowrap; }
+  .stale-status__long { display: none; }
   /* Label left of the button in the same row; the label's slot keeps its width in every state. */
   .stale-status { flex-direction: row; align-items: center; }
-  .stale-status__line { width: 11rem; min-height: 2.25rem; }
+  .stale-status__line { width: 14rem; min-height: 2.25rem; }
 }
 @media (min-width: 1280px) {
   .stale-status__line { width: 17rem; }
+  .stale-status__long { display: inline; }
 }
 </style>

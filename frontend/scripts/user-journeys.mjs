@@ -512,6 +512,18 @@ async function titleRow1024Journey({ page, origin, step }) {
   await page.getByText(NAME).first().click()
   await get(page, 'character-back').waitFor()
   await inOneRow('long-name character detail with Back')
+  // The header height is identical whether the label is idle, loading or refreshing (nothing shifts).
+  const headerState = async () => page.evaluate(() => ({
+    height: Math.round(document.querySelector('.page-head').getBoundingClientRect().height),
+    refreshTop: Math.round(document.querySelector('[data-test="stale-refresh"]').getBoundingClientRect().top),
+  }))
+  const idle = await headerState()
+  await page.evaluate(() => {
+    const line = document.querySelector('.stale-status__line')
+    line.innerHTML = '<p class="stale-status__chip" role="status"><span>↻ Stale data – refreshing…</span></p>'
+  })
+  const refreshing = await headerState()
+  assert.deepEqual(refreshing, idle, `refreshing label shifted the header at 1024px ${JSON.stringify({ idle, refreshing })}`)
   step('title row at 1024px: Refresh, info place and Sort by stay beside the title on the roster and in a long-name detail with Back')
 }
 
