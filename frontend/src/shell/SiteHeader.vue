@@ -93,6 +93,7 @@ function hrefOf(destination: Destination): string {
               data-test="account-status-dot"
             />
           </span>
+          <span v-if="accountStatus === 'none'" data-test="account-connect-label">Connect</span>
           <span v-if="accountStatus !== 'none'" id="account-status-text" class="sr-only" data-test="account-status-text">Status: {{ ACCOUNT_STATUS_TEXT[accountStatus] }}</span>
           <span v-if="syncActivity !== null" class="activity" data-test="nav-sync-activity">{{ syncActivity }}</span>
         </a>
@@ -106,7 +107,7 @@ function hrefOf(destination: Destination): string {
   margin-right: auto;
 }
 
-.site-nav { display: flex; align-items: center; gap: var(--space-2); }
+.site-nav { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); }
 .account-link__icon { position: relative; display: inline-flex; }
 .account-dot {
   position: absolute; top: -2px; right: -3px; width: 0.6rem; height: 0.6rem;

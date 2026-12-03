@@ -25,7 +25,7 @@ describe('SiteHeader account icon', () => {
     const link = header('none', null).find('[data-test="nav-synchronization"]')
     expect(link.attributes('aria-label')).toBe('Connect')
     expect(link.attributes('title')).toBe('Connect')
-    expect(link.text()).toBe('')
+    expect(link.text()).toBe('Connect')
     expect(link.find('[data-test="account-status-dot"]').exists()).toBe(false)
   })
 
