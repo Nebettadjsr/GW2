@@ -28,7 +28,7 @@ defineExpose({ focusHeading: (options?: FocusOptions) => headingEl.value?.focus(
     <div class="page-head__text">
       <div class="page-head__title">
         <slot name="icon" />
-        <h1 ref="headingEl" tabindex="-1" data-page-heading data-test="page-heading">{{ heading }}</h1>
+        <h1 ref="headingEl" tabindex="-1" data-page-heading data-test="page-heading" :title="heading">{{ heading }}</h1>
       </div>
       <p v-if="$slots.subtitle !== undefined" class="page-head__intro" data-test="page-subtitle"><slot name="subtitle" /></p>
       <p v-if="intro !== undefined" class="page-head__intro" data-test="page-intro">{{ intro }}</p>
@@ -49,10 +49,21 @@ defineExpose({ focusHeading: (options?: FocusOptions) => headingEl.value?.focus(
 <style scoped>
 .page-head__title { display: flex; align-items: center; gap: 8px; }
 .page-head__title h1 { margin: 0; }
+@media (min-width: 700px) {
+  /* One row: the title takes what is left and truncates (full name in the tooltip); sort and buttons never wrap below it. */
+  .page-head { flex-wrap: nowrap; }
+  .page-head__text { flex: 1 1 0; min-width: 0; }
+  .page-head__title { min-width: 0; }
+  .page-head__title h1 { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .page-head .page-actions, .page-head__buttons { flex: 0 0 auto; flex-wrap: nowrap; }
+}
 .page-head__buttons { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: var(--space-3); margin-left: auto; }
 /* The fixed info place: Refresh stands at the same position on every page, whatever info buttons follow it. */
 .page-head__info { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: var(--space-2); }
 @media (min-width: 700px) {
-  .page-head__info { width: 14rem; flex-wrap: nowrap; }
+  .page-head__info { width: 11rem; flex-wrap: nowrap; }
+}
+@media (min-width: 1280px) {
+  .page-head__info { width: 14rem; }
 }
 </style>

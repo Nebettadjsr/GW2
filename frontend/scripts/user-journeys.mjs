@@ -478,6 +478,43 @@ async function forgeJourney({ page, api, origin, step }) {
   step('title row: Refresh stands in the page title row at the same position on Crafting Profit, Bank, Materials, Characters, Discovery and Ecto at 1440px')
 }
 
+/** UI_SPEC section 11 at 1024px: title, Sort by and the button group stay in one row, also with a long name and Back. */
+async function titleRow1024Journey({ page, origin, step }) {
+  const NAME = 'Sir Bartholomew Fitzwilliam-Throckmorton the Third of Lornar'
+  const fresh = { status: 'CURRENT', completedAt: '2099-01-01T00:00:00Z', refresh: 'CURRENT' }
+  const overview = { name: NAME, profession: 'Guardian', race: 'Human', gender: 'Female', level: 80, createdAt: null, craftingDisciplines: [] }
+  await page.route('**/api/account/characters**', route => {
+    const path = new URL(route.request().url()).pathname
+    const json = body => route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(body) })
+    if (path === '/api/account/characters') return json({ state: 'AVAILABLE', characterCount: 1, characters: [overview], freshness: fresh })
+    if (path.endsWith('/' + encodeURIComponent(NAME))) return json({ state: 'AVAILABLE', character: overview, freshness: fresh })
+    return json({ state: 'NOT_FOUND' })
+  })
+  await page.goto(`${origin}/#/synchronization`)
+  await connect(page, KEY_A)
+  const inOneRow = async label => {
+    await get(page, 'stale-refresh').waitFor()
+    const geometry = await page.evaluate(() => {
+      const box = selector => document.querySelector(selector)?.getBoundingClientRect()
+      const heading = box('[data-page-heading]'), refresh = box('[data-test="stale-refresh"]'), info = box('[data-test="page-info"]')
+      const sort = box('[data-test="roster-sort"]'), buttons = box('[data-test="page-buttons"]')
+      return { heading, refresh, info, sort, buttons, scroll: document.documentElement.scrollWidth, width: window.innerWidth }
+    })
+    const overlapsRow = rect => rect.top < geometry.heading.bottom && rect.bottom > geometry.heading.top
+    assert.ok(overlapsRow(geometry.refresh) && overlapsRow(geometry.info), `${label}: Refresh and the info place left the title row ${JSON.stringify(geometry)}`)
+    if (geometry.sort) assert.ok(overlapsRow(geometry.sort), `${label}: Sort by left the title row`)
+    assert.ok(geometry.heading.right <= geometry.buttons.left + 1, `${label}: the title overlaps the buttons`)
+    assert.ok(geometry.scroll <= geometry.width + 1, `${label}: the page overflows horizontally`)
+  }
+  await go(page, 'characters')
+  await get(page, 'roster-sort').waitFor()
+  await inOneRow('Characters roster')
+  await page.getByText(NAME).first().click()
+  await get(page, 'character-back').waitFor()
+  await inOneRow('long-name character detail with Back')
+  step('title row at 1024px: Refresh, info place and Sort by stay beside the title on the roster and in a long-name detail with Back')
+}
+
 const forgeCalls = (api, path) => api.calls.filter(call => call.path === path)
 const forgeProjects = api => forgeCalls(api, '/api/mystic-forge/project').map(call => JSON.parse(call.body))
 
@@ -665,7 +702,8 @@ export async function runUserJourneys({ recoveryOnly = false } = {}) {
     ['failure-recovery', recoveryJourney], ['account-isolation', isolationJourney], ['desktop-boundary', boundaryJourney],
     ['pending-profit-resize', pendingProfitResize], ['ecto-resize-state', ectoResizeState],
     ['help-dialog-resize', context => modalResize(context, 'help')],
-    ['delete-confirmation-resize', context => modalResize(context, 'delete')], ['profit-ordinary-only', forgeJourney], ['mystic-forge', mysticForgeJourney]
+    ['delete-confirmation-resize', context => modalResize(context, 'delete')], ['profit-ordinary-only', forgeJourney], ['mystic-forge', mysticForgeJourney],
+    ['title-row-1024', titleRow1024Journey, { width: 1024, height: 900 }]
   ]
   try {
     console.log(`Bundle: ${requireFreshBundle()}`)

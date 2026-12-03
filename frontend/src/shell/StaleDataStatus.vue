@@ -63,6 +63,9 @@ defineEmits<{ refresh: [] }>()
 @media (min-width: 700px) {
   /* Label left of the button in the same row; the label's slot keeps its width in every state. */
   .stale-status { flex-direction: row; align-items: center; }
-  .stale-status__line { width: 17rem; min-height: 2.25rem; }
+  .stale-status__line { width: 11rem; min-height: 2.25rem; }
+}
+@media (min-width: 1280px) {
+  .stale-status__line { width: 17rem; }
 }
 </style>
