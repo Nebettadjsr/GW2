@@ -47,10 +47,12 @@ for (const [script, reportFile] of [['user-journeys.mjs', 'user-journeys.json'],
   if (exitCode !== 0) process.exitCode = 1
 }
 const journeys = []
-for (const [file, expected] of [['user-journeys.json', 11], ['reservations.json', 1]]) {
+for (const [file, expected] of [['user-journeys.json', null], ['reservations.json', 1]]) {
   try {
     const report = JSON.parse(await readFile(join(output, file), 'utf8'))
-    if (report.results.length !== expected || report.results.some(result => result.status !== 'passed')) process.exitCode = 1
+    // user-journeys.mjs records the size of its own journey list, so adding a journey cannot desynchronise this gate.
+    const required = expected ?? report.expected
+    if (!Number.isInteger(required) || required < 1 || report.results.length !== required || report.results.some(result => result.status !== 'passed')) process.exitCode = 1
     journeys.push(...report.results)
   } catch (error) {
     journeys.push({ name: file, status: 'failed', error: `Missing/unreadable evidence: ${error.message}` })

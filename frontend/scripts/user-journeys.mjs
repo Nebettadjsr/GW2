@@ -726,7 +726,7 @@ export async function runUserJourneys({ recoveryOnly = false } = {}) {
       process.exitCode = 1
       console.error(error.message)
     }
-    await writeFile(join(OUTPUT, 'user-journeys.json'), JSON.stringify({ measurement: 'controlled-browser-journeys', results }, null, 2))
+    await writeFile(join(OUTPUT, 'user-journeys.json'), JSON.stringify({ measurement: 'controlled-browser-journeys', expected: cases.length, results }, null, 2))
   }
 }
 
