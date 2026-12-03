@@ -1,0 +1,108 @@
+<script setup lang="ts">
+/**
+ * The list controls of a "Displayed results" box (UI_SPEC section 11): line 1 `Show [n] ☐ Show all`,
+ * line 2 "N of M recipes match the filters". Line 2 keeps its height whether or not it has text, so
+ * nothing below the box moves while a calculation runs.
+ */
+const props = defineProps<{
+  maxDisplayed: number
+  showAll: boolean
+  maximumRejected: boolean
+  matchingCount: number
+  calculatedCount: number
+  /** False while the counts are not known (loading, error, recalculating): the text is hidden, the space kept. */
+  summaryVisible: boolean
+  testIds: { limit: string; max: string; showAll: string; rejected: string; summary: string }
+}>()
+
+const emit = defineEmits<{
+  'max-change': [event: Event]
+  'update:showAll': [value: boolean]
+}>()
+
+const count = (value: number): string => value.toLocaleString('en-US')
+
+function onShowAll(event: Event): void {
+  if (event.target instanceof HTMLInputElement) emit('update:showAll', event.target.checked)
+}
+</script>
+
+<template>
+  <div class="list-limit" :data-test="props.testIds.limit">
+    <div class="list-limit__line">
+      <label class="list-limit__show">
+        <span>Show</span>
+        <input
+          type="number"
+          min="1"
+          step="1"
+          :data-test="props.testIds.max"
+          :value="props.maxDisplayed"
+          :disabled="props.showAll"
+          @change="emit('max-change', $event)"
+        />
+      </label>
+      <label class="list-limit__all">
+        <input
+          type="checkbox"
+          :data-test="props.testIds.showAll"
+          :checked="props.showAll"
+          @change="onShowAll"
+        />
+        <span>Show all</span>
+      </label>
+    </div>
+    <p
+      v-if="props.maximumRejected"
+      class="notice notice--warning list-limit__error"
+      role="alert"
+      :data-test="props.testIds.rejected"
+    >
+      Enter a maximum of at least 1.
+    </p>
+    <p class="meta list-limit__summary">
+      <span v-if="props.summaryVisible" :data-test="props.testIds.summary">
+        {{ count(props.matchingCount) }} of {{ count(props.calculatedCount) }}
+        {{ props.matchingCount === 1 ? 'recipe matches' : 'recipes match' }} the filters
+      </span>
+      <span v-else aria-hidden="true">&nbsp;</span>
+    </p>
+  </div>
+</template>
+
+<style scoped>
+.list-limit {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.list-limit__line {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.list-limit__show,
+.list-limit__all {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  white-space: nowrap;
+}
+
+.list-limit__show input {
+  width: 5rem;
+}
+
+.list-limit__error {
+  margin: 0;
+}
+
+/* One line reserved from the first render. */
+.list-limit__summary {
+  margin: 0;
+  min-height: 1.5em;
+  line-height: 1.5;
+}
+</style>

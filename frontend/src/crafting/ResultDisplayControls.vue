@@ -79,6 +79,8 @@ function onNonPositiveProfitChange(event: Event): void {
         Hide profit ≤ 0
       </label>
     </div>
+
+    <slot name="list" />
   </fieldset>
 </template>
 
