@@ -292,6 +292,12 @@ public class Gw2ApiApplication {
         return new ItemReadService();
     }
 
+    /** Account-free read of the shared order-book store; demands refreshes through the ten-minute mechanism. */
+    @Bean
+    public application.ItemOrderBookService itemOrderBookService(TradingPostRefreshCoordinator coordinator) {
+        return new application.ItemOrderBookService(coordinator);
+    }
+
     /**
      * Upstream validation of a caller-supplied GW2 key (STORY-API-010; docs/ARCHITECTURE.md, Account access, credentials and deletion).
      *

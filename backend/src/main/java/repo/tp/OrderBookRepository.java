@@ -45,6 +45,13 @@ public final class OrderBookRepository {
         return out;
     }
 
+    /** Reads the stored books of {@code itemIds} on a connection of its own. */
+    public static Map<Integer, OrderBook.Stored> loadStandalone(Set<Integer> itemIds, Instant now) throws SQLException {
+        try (Connection con = repo.Db.open()) {
+            return load(con, itemIds, now);
+        }
+    }
+
     public static Map<Integer, OrderBook.Stored> load(Connection con, Set<Integer> itemIds) throws SQLException {
         return load(con, itemIds, Instant.now());
     }

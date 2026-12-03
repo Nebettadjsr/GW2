@@ -14,6 +14,7 @@ import {
   itemPrices,
   METADATA_IDS
 } from './currentEctoFixtures'
+import { formatCopper } from '@/crafting/formatCopper'
 import { withoutDigitGrouping } from './renderedNumbers'
 
 interface RecordedRequest { method: string; url: string }
@@ -21,6 +22,8 @@ const requests: RecordedRequest[] = []
 let luckAnswer: unknown = accountLuck
 let pricesAnswer: unknown = itemPrices
 let priceFailure = false
+/** The order-book answer; null = the endpoint fails, so the page keeps the unit quotes. */
+let booksAnswer: unknown = null
 let luckStored = true
 let taskState: 'SUCCEEDED' | 'FAILED' = 'SUCCEEDED'
 let admissionCoverage: boolean[] = []
@@ -76,6 +79,7 @@ beforeEach(() => {
   luckAnswer = accountLuck
   pricesAnswer = itemPrices
   priceFailure = false
+  booksAnswer = null
   luckStored = true
   taskState = 'SUCCEEDED'
   admissionCoverage = []
@@ -90,6 +94,11 @@ beforeEach(() => {
       return priceFailure
         ? Promise.reject(new Error('prices unavailable'))
         : Promise.resolve(jsonResponse(pricesAnswer))
+    }
+    if (url.pathname === '/api/items/order-books') {
+      return booksAnswer === null
+        ? Promise.reject(new Error('order books unavailable'))
+        : Promise.resolve(jsonResponse(booksAnswer))
     }
     if (url.pathname === '/api/account/luck') {
       return luckStored
@@ -125,10 +134,14 @@ afterEach(() => {
 })
 
 describe('EctoSalvageScreen', () => {
-  it('loads metadata for every displayed item, only two TP prices, and current account Luck', async () => {
+  it('loads metadata for every displayed item, only two TP prices, the two order books and current account Luck', async () => {
     await openScreen()
 
-    expect(requests).toHaveLength(3)
+    // Four reads: the order-book read (STORY-ECTO-433) joins metadata, prices and Luck.
+    expect(requests).toHaveLength(4)
+    const bookRequest = requests.find(({ url }) => url.startsWith('/api/items/order-books?'))
+    expect(new URL(bookRequest!.url, 'http://test.local').searchParams.get('ids')?.split(',').map(Number))
+      .toEqual([ECTO_ID, DUST_ID])
     expect(requests.every((request) => request.method === 'GET')).toBe(true)
     const metadataRequest = requests.find(({ url }) => url.startsWith('/api/items/metadata?'))
     const priceRequest = requests.find(({ url }) => url.startsWith('/api/items/prices?'))
@@ -183,14 +196,13 @@ describe('EctoSalvageScreen', () => {
     expect(button.attributes('aria-describedby')).toBe(panelId)
     expect(button.attributes('aria-controls')).toBe(panelId)
     expect(open.find('.source-line').text()).toContain('statistical averages')
-    // The trigger is the shared info button "About TP prices" (UI_SPEC section 11); the dialog keeps its warning.
-    expect(open.find('[data-test="tp-price-disclaimer-trigger"]').text()).toContain('About TP prices')
-    expect(open.find('[data-test="tp-price-disclaimer-trigger"]').classes()).toContain('button--info')
+    // The trigger is the gold shared info button "About TP prices" (UI_SPEC sections 11 and 12): the red warning is gone.
+    expect(open.find('[data-test="tp-about-trigger"]').text()).toContain('About TP prices')
+    expect(open.find('[data-test="tp-about-trigger"]').classes()).toContain('button--info')
     const row = open.get('[data-test="page-buttons"]') // Changed: buttons moved into the page title row
-    const order = [...row.element.querySelectorAll('[data-test="stale-refresh"], [data-test="tp-price-disclaimer-trigger"]')].map((e) => e.getAttribute('data-test'))
-    expect(order).toEqual(['stale-refresh', 'tp-price-disclaimer-trigger'])
-    expect(open.find('[data-test="tp-price-disclaimer-dialog"]').text())
-      .toContain('CHECK IN-GAME PRICE & QUANTITY')
+    const order = [...row.element.querySelectorAll('[data-test="stale-refresh"], [data-test="tp-about-trigger"]')].map((e) => e.getAttribute('data-test'))
+    expect(order).toEqual(['stale-refresh', 'tp-about-trigger'])
+    expect(open.find('[data-test="tp-about-dialog"]').text()).not.toContain('CHECK IN-GAME PRICE')
   })
 
   it('refreshes only Ecto and Dust prices without reloading metadata or account Luck', async () => {
@@ -205,7 +217,9 @@ describe('EctoSalvageScreen', () => {
     await open.get('[data-test="stale-refresh"]').trigger('click')
     await flushPromises()
 
-    expect(requests).toHaveLength(4)
+    // Refresh re-reads the prices and the order books only: 4 initial + 2.
+    expect(requests).toHaveLength(6)
+    expect(requests.filter(({ url }) => url.startsWith('/api/items/order-books?'))).toHaveLength(2)
     expect(requests.filter(({ url }) => url.startsWith('/api/items/metadata?'))).toHaveLength(1)
     expect(requests.filter(({ url }) => url === '/api/account/luck')).toHaveLength(1)
     expect(requests.filter(({ url }) => url === '/api/items/prices?ids=19721,24277')).toHaveLength(2)
@@ -228,7 +242,7 @@ describe('EctoSalvageScreen', () => {
     expect(open.find('.result-details').text()).toContain('16 Dust')
     expect(open.find('.result-details').text()).toContain('30c')
     expect(calculationFigure(open, 'Effective cost').text()).toContain('-15s 40c')
-    expect(requests).toHaveLength(3)
+    expect(requests).toHaveLength(4) // metadata, prices, order books, Luck: no recalculation request
   })
 
   it('charges the selected exact tool in coin rather than treating a method as one cost', async () => {
@@ -240,7 +254,7 @@ describe('EctoSalvageScreen', () => {
     expect(open.find('.result-details').text()).toContain('10s 50c') // rounded 100 x 10.496c
     expect(calculationFigure(open, 'Effective cost').text()).toContain('-1g 84s 0c')
     expect(open.find('.tool-cost-note').text()).toContain('Mystic Forge Stone')
-    expect(requests).toHaveLength(3)
+    expect(requests).toHaveLength(4) // metadata, prices, order books, Luck: no recalculation request
   })
 
   it('keeps Black Lion Gem cost separate from the effective coin cost', async () => {
@@ -254,7 +268,7 @@ describe('EctoSalvageScreen', () => {
     expect(ungrouped(calculationFigure(open, 'Additional cost'))).toContain(`${1_200} Gems`)
     expect(open.find('.tool-cost-note').text()).toContain('not converted to gold')
     expect(open.find('.target-row .target-cost small').text()).toContain('Gems')
-    expect(requests).toHaveLength(3)
+    expect(requests).toHaveLength(4) // metadata, prices, order books, Luck: no recalculation request
   })
 
   it('applies the 15% Dust sale fee and recalculates both TP modes locally', async () => {
@@ -269,7 +283,7 @@ describe('EctoSalvageScreen', () => {
     await buttonIn(open, '.tp-block:first-child .tp-option', 'Buy order').trigger('click')
     expect(calculationFigure(open, 'Ecto value consumed').text()).toContain('-1g 0s 0c')
     expect(calculationFigure(open, 'Effective cost').text()).toContain('-2g 17s 40c')
-    expect(requests).toHaveLength(3)
+    expect(requests).toHaveLength(4) // metadata, prices, order books, Luck: no recalculation request
   })
 
   it('prices Luck targets using the selected yield, exact tool, and TP modes', async () => {
@@ -287,7 +301,7 @@ describe('EctoSalvageScreen', () => {
     expect(open.find('.target-row .target-cost strong').text()).toBe('-7s 67c')
     await buttonIn(open, '.tp-block:first-child .tp-option', 'Buy order').trigger('click')
     expect(open.find('.target-row .target-cost strong').text()).toBe('-8s 67c')
-    expect(requests).toHaveLength(3)
+    expect(requests).toHaveLength(4) // metadata, prices, order books, Luck: no recalculation request
   })
 
   it('treats zero quotes as valid prices but missing quotes as unavailable, for quantity and target', async () => {
@@ -342,7 +356,7 @@ describe('EctoSalvageScreen', () => {
     // The supplied `accountLuck.consumedLuck`, by its digits rather than by this runner's locale.
     expect(ungrouped(luck)).toContain(String(14_134))
     expect(luck.element).not.toBe(result.element)
-    expect(requests).toHaveLength(3)
+    expect(requests).toHaveLength(4) // metadata, prices, order books, Luck: no recalculation request
   })
 
   it('withholds the result hook and warns when the Trading Post quotes could not be read', async () => {
@@ -510,5 +524,99 @@ describe('EctoSalvageScreen', () => {
     expect(open.find('[data-test="ecto-account-luck"]').exists()).toBe(true)
     expect(requests.filter(({ url }) => url.startsWith('/api/sync/tasks/'))).toHaveLength(1)
     expect(requests.filter(({ method }) => method === 'POST')).toHaveLength(1)
+  })
+})
+
+
+describe('EctoSalvageScreen order book pricing', () => {
+  function level(unitPrice: number, cumulativeQuantity: number) { return { unitPrice, cumulativeQuantity } }
+
+  function books(ecto: unknown[], dust: unknown[], state = 'READY') {
+    return {
+      books: [
+        { itemId: ECTO_ID, state, fresh: true, sells: ecto, buys: [] },
+        { itemId: DUST_ID, state, fresh: true, sells: [], buys: dust }
+      ]
+    }
+  }
+
+  it('prices Instant Buy along the cheapest listings and Instant Sell along the highest buy orders', async () => {
+    const quote = itemPrices.prices.find((p) => p.itemId === ECTO_ID)!
+    const dustQuote = itemPrices.prices.find((p) => p.itemId === DUST_ID)!
+    // 100 Ectos (default): 60 at the best price then 40 one copper higher; Dust 185 over two buy-order levels.
+    booksAnswer = books(
+      [level(quote.sellUnitCopper!, 60), level(quote.sellUnitCopper! + 1, 5000)],
+      [level(dustQuote.buyUnitCopper!, 100), level(dustQuote.buyUnitCopper! - 1, 5000)]
+    )
+    const open = await openScreen()
+
+    const ectoCost = 60 * quote.sellUnitCopper! + 40 * (quote.sellUnitCopper! + 1)
+    const dustNet = Math.floor((100 * dustQuote.buyUnitCopper! + 85 * (dustQuote.buyUnitCopper! - 1)) * 0.85)
+    expect(calculationFigure(open, 'Ecto value consumed').text()).toContain(`-${formatCopper(ectoCost)}`)
+    expect(calculationFigure(open, 'Dust value after TP fees').text()).toContain(`+${formatCopper(dustNet)}`)
+    // Differs from the unit-quote result, which the other tests of this class assert.
+    expect(ectoCost).toBeGreaterThan(100 * quote.sellUnitCopper!)
+    // The 300% cap target needs more than the 5000-deep book, which is now disclosed separately;
+    // the entered quantity itself is fully covered.
+    const notes = open.findAll('[data-test="tp-about-note"]').map((n) => n.text())
+    expect(notes.filter((note) => note.includes('whole amount'))).toHaveLength(0)
+  })
+
+  it('keeps the unit quote and says so in the dialog while a book is missing, never blocking the result', async () => {
+    booksAnswer = books([], [], 'MISSING')
+    const open = await openScreen()
+    expect(open.find('[data-test="ecto-result"]').exists()).toBe(true)
+    const notes = open.findAll('[data-test="tp-about-note"]').map((n) => n.text())
+    expect(notes).toHaveLength(2)
+    expect(notes[0]).toContain('Ecto order book is not available yet')
+    expect(notes[1]).toContain('Dust order book is not available yet')
+  })
+
+  it('says the rest uses the unit quote when a book is shorter than the amount', async () => {
+    booksAnswer = books([level(10, 20)], [level(5, 10)])
+    const open = await openScreen()
+    const notes = open.findAll('[data-test="tp-about-note"]').map((n) => n.text())
+    expect(notes.join(' ')).toContain('Ecto order book does not cover the whole amount')
+    expect(notes.join(' ')).toContain('Dust order book does not cover the whole amount')
+  })
+
+  it('says separately when only the Luck / Magic Find targets need more than the book covers', async () => {
+    // The book covers 500 Ectos: the entered 100 is fully covered, the 300% cap target needs far more.
+    booksAnswer = books([level(10, 500)], [level(5, 100000)])
+    const open = await openScreen()
+    const notes = open.findAll('[data-test="tp-about-note"]').map((n) => n.text())
+    expect(notes).toHaveLength(1)
+    expect(notes[0]).toContain('Luck / Magic Find targets')
+    expect(notes[0]).toContain('Ecto order book does not cover the Ectos needed')
+  })
+
+  it('keeps polling a stale book until a fresh one is published', async () => {
+    vi.useFakeTimers()
+    try {
+      let call = 0
+      const stale = books([level(10, 20)], [level(5, 10)])
+      stale.books.forEach((book) => { book.fresh = false })
+      const fresh = books([level(10, 5000)], [level(5, 100000)])
+      booksAnswer = stale
+      const open = await openScreen()
+      call = open.findAll('[data-test="tp-about-note"]').length
+      expect(call).toBeGreaterThan(0) // the stale book still covers only part
+      booksAnswer = fresh
+      await vi.advanceTimersByTimeAsync(3_000)
+      await flushPromises()
+      expect(open.findAll('[data-test="tp-about-note"]').filter((n) => n.text().includes('whole amount'))).toHaveLength(0)
+      const bookRequests = requests.filter(({ url }) => url.startsWith('/api/items/order-books') || url.startsWith('/items/order-books'))
+      expect(bookRequests).toHaveLength(2)
+    } finally {
+      vi.useRealTimers()
+    }
+  })
+
+  it('replaces the red warning with the gold About TP prices button and the Ecto example', async () => {
+    const open = await openScreen()
+    expect(open.find('[data-test="tp-price-disclaimer-trigger"]').exists()).toBe(false)
+    expect(open.find('[data-test="tp-about-trigger"]').text()).toContain('About TP prices')
+    expect(open.find('[data-test="tp-about-example"]').text().replace(/\s+/g, ''))
+      .toContain('200×30s+300×32s=156g')
   })
 })

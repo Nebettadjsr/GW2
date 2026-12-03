@@ -230,7 +230,7 @@ export function createJourneyBackend() {
         assert.equal(key, undefined, 'Public Forge item summary carried a key')
         return sendJson(200, forgeItemSummary(Number(summary[1])))
       }
-      const sharedItemRead = ['/api/items/metadata', '/api/items/prices'].includes(path)
+      const sharedItemRead = ['/api/items/metadata', '/api/items/prices', '/api/items/order-books'].includes(path)
       if (sharedItemRead) assert.equal(ticket, undefined, `Public item read carried account context on ${path}`)
       else {
         assert.notEqual(context, null, `Protected request preceded proof: ${path}`)
@@ -307,6 +307,18 @@ export function createJourneyBackend() {
         return sendJson(200, { prices: [
           { itemId: 19721, buyUnitCopper: 100, sellUnitCopper: 120 },
           { itemId: 24277, buyUnitCopper: 200, sellUnitCopper: 240 }
+        ] })
+      }
+      if (path === '/api/items/order-books') {
+        assert.equal(url.searchParams.get('ids'), '19721,24277')
+        // Depth deep enough that journey amounts are priced at the unit quotes along the book.
+        return sendJson(200, { books: [
+          { itemId: 19721, state: 'READY', fresh: true,
+            sells: [{ unitPrice: 120, cumulativeQuantity: 100000 }, { unitPrice: 125, cumulativeQuantity: 200000 }],
+            buys: [{ unitPrice: 100, cumulativeQuantity: 100000 }, { unitPrice: 96, cumulativeQuantity: 200000 }] },
+          { itemId: 24277, state: 'READY', fresh: true,
+            sells: [{ unitPrice: 240, cumulativeQuantity: 100000 }, { unitPrice: 250, cumulativeQuantity: 200000 }],
+            buys: [{ unitPrice: 200, cumulativeQuantity: 100000 }, { unitPrice: 190, cumulativeQuantity: 200000 }] }
         ] })
       }
       if (path === '/api/account/luck') return sendJson(200, {
