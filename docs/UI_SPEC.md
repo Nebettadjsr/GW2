@@ -22,10 +22,14 @@ empty-selection warning "Set aside an item in Bank or Materials first."; backend
 example "Set aside Ecto", "setting aside N"). No visible "keep", "kept", "protect", "reserve" or
 "exclusion" for this feature.
 
-**Bank and Materials header (owner decision, 2026-12-02).** The selection line reads only "Set aside:
-8 items." (no "Changes are saved automatically"; changes still save at once). Beside it, a gold info
-button **About setting aside** (the info-button style of section 11, the dialog pattern of "About TP
-prices") opens this owner-approved text:
+**Bank and Materials header (owner decisions, 2026-12-02 and 2026-12-03).** There is no separate
+header box any more. The page title row (section 11) carries **Refresh** and, in the info place,
+**About setting aside**; Bank and Materials have no Back button. The item grid starts directly under the
+title row. To the left of the grid, at its top, stand the selection line "Set aside: 8 items." (no
+"Changes are saved automatically"; changes still save at once) and below it the **Select all** /
+**Deselect all** button. To the right of the grid stays the set-aside list (below). The grid itself
+keeps its place in the middle and its natural width. **About setting aside** (the info-button style of
+section 11, the dialog pattern of "About TP prices") opens this owner-approved text:
 - Heading "About setting aside".
 - "Saving up for a legendary? Set aside the materials you need."
 - Two lines, stacked, the leading words bold: "**Click** a stack: set aside all of it." and
@@ -34,6 +38,13 @@ prices") opens this owner-approved text:
 - Close button.
 The old "Click an item to keep it for later…" sentence is removed. Activation remains a separate
 Crafting Profit choice.
+
+**Set-aside list beside the grid (owner decision, 2026-12-03).** Right of the grid, per section (Bank
+tab, Materials category) that has set-aside items: one heading "<section name> · Set aside", then one
+line per item with two aligned columns: the item name (left, names start at the same place) and the
+quantity (right-aligned): the number for a partial amount ("250"), **all** for a whole item or stack.
+"Set aside" appears only in the heading, never in each line. Same small note text style for both kinds
+of line. Sections without set-aside items show nothing.
 
 Bank and Materials tiles are fully clickable. A click on the checkbox, background, icon or
 quantity toggles keeping exactly once, as does keyboard activation. Every accepted change
@@ -287,9 +298,8 @@ Owner decision, 2026-12-01. Every result list with display filters (Crafting Pro
 
 - **Page width.** Every page (tools, Bank, Materials, Characters, System Status) uses one shared
   maximum content width of about 1600px with the same left edge, so the page title never jumps
-  between pages. Bank and Materials: only the header box (title, "Set aside" line, info button) takes
-  that width; the item grids stay exactly where and as wide as they are today (centred, natural
-  width), never pulled left.
+  between pages. Bank and Materials: the title row takes that width; the item grids stay centred at
+  their natural width, never pulled left (section 1).
 - **No intro sentences.** Tool pages have no introductory sentence under the title (Discovery, Mystic
   Forge and Ecto Salvage lose theirs). Explanations live in the info popups.
 - **Type scale.** One site-wide scale, defined once as shared tokens/classes and used everywhere; pages
@@ -297,10 +307,16 @@ Owner decision, 2026-12-01. Every result list with display filters (Crafting Pro
   "CALCULATION" style), sub-title inside a box (for example "Salvage tool"), body text, notes (small,
   muted). Ecto Salvage: "Calculation controls" becomes the box title "CALCULATION", "Ecto Salvage
   Result" becomes "RESULT".
-- **Results title row.** Every page with results has a title row like Crafting Profit's. On its right,
-  left to right: **Back** (only where the page has one), **Refresh** (only where the page has one), a
-  small gap, then the info buttons (**Page mechanics** where present, **About TP prices** where
-  present). A missing button leaves no hole; the others move right.
+- **Results title row (owner decisions, 2026-12-02 and 2026-12-03).** Every page with a Refresh or an
+  info button (Bank, Materials, Characters, Crafting Profit, Crafting Discovery, Mystic Forge, Ecto
+  Salvage) has one title row: the page title on the left, the buttons on the right **in the same row**,
+  never below it or elsewhere on the page. From the right edge: a **fixed-width info place** holding
+  the page's info buttons (About TP prices, About setting aside, later Page mechanics), sized for the
+  widest set any page uses and reserved even when a page has none; a small gap; **Refresh**; then
+  **Back** where the page has one. So Refresh stands at exactly the same position on every page,
+  whatever info button follows it. The stale/loading label of section 4 sits left of these buttons in
+  its reserved place. Nothing in the row shifts when a label appears. Characters' Refresh moves from
+  below the sort selector into this row.
 - **Action vs. info buttons.** Back and Refresh are actions: the existing thick yellow-bordered
   `.button--refresh` look. Info buttons (About TP prices, About setting aside, Page mechanics) have the
   same height, a thin border and gold text that never takes the action colour. They open a dialog and
@@ -309,8 +325,9 @@ Owner decision, 2026-12-01. Every result list with display filters (Crafting Pro
   outside it (on the page or on the dimmed backdrop); focus returns to its trigger. A click inside
   never closes it. Dialogs that confirm a destructive action keep their own rules (section 6).
 - **Account icon.** System Status leaves the tab row. At the right end of the top navigation, a person
-  icon (own simple SVG, no third-party artwork) with the account name beside it links to the same
-  System Status page. A small status dot on the icon: green = account data current, gold pulsing =
+  icon (own simple SVG, no third-party artwork) links to the same System Status page. No account name
+  beside it (owner decision, 2026-12-03: too wide); the icon is a little larger instead, and the account
+  name is its tooltip and accessible name. A small status dot on the icon: green = account data current, gold pulsing =
   refresh running, red = problem (for example an invalid key or a failed refresh). Without a key the
   icon reads "Connect". The page itself is unchanged apart from the frame rules above; its idle
   "Not started" pill is not shown (only Running / Problem / OK).
@@ -328,3 +345,23 @@ Owner decision, 2026-12-01. Every result list with display filters (Crafting Pro
   scrolling dialog: a long list of bold keywords, each with one to three terse technical bullets,
   covering every rule the page's calculation applies. The texts come from DOMAIN_SPEC and the code and
   are owner-reviewed per page before they ship; the nightly drift check compares them with the code.
+
+## 12. Owner decisions of 2026-12-03
+
+- **Character + discipline selector (Crafting Discovery and Crafting Profit).** One shared dropdown
+  (own list component with keyboard use, Escape and outside-click closing, not the native select) whose
+  entries are aligned columns: discipline, level, character name (names start at the same place), then
+  "(active)" for a discipline the character has active. An inactive discipline is shown slightly dimmed,
+  like the game, and stays selectable. Profit's "All" and discipline-only entries keep their meaning.
+- **Crafting Discovery detail position.** The detail panel starts level with the top of the result list,
+  exactly as on Crafting Profit, not attached to the top of the page.
+- **Crafting Discovery, nothing to discover.** When the selected character has no undiscovered recipe up
+  to its level in that discipline, the list says "Nothing left to discover up to level <rating>." instead
+  of an empty table.
+- **Ecto Salvage order book.** The red TP price warning is replaced by the gold **About TP prices** info
+  button of section 9 (same dialog, with an Ecto example instead of the crafting one: buying 500 Ectos
+  takes the cheapest listings first, so the average price per Ecto is higher than the best price). No
+  "best amount" hint on the page (owner: no meaningful optimum for Luck).
+- **Character builds.** Opening a character's build shows the stored build at once, even when it is
+  old, with the stale label; only a character without any stored build shows "Loading…". The refresh
+  fetches the shown character first.
