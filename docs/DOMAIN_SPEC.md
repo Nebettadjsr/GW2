@@ -305,7 +305,7 @@ and a dedicated selected-result detail area.
 Let the user select a character and an available crafting discipline, using
 backend-provided character/rating facts and the established eligibility rules in
 sections 34-35. The backend must exclude recipes above the character's applicable
-rating, already-known recipes under account-wide ownership semantics, and recipes
+rating, recipes the selected character already knows (section 34), and recipes
 that cannot be learned through normal ingredient-combination discovery, including
 vendor/scroll-only recipes. The browser must not reimplement these rules.
 
@@ -357,7 +357,15 @@ the unit price used for that consumed value, and the page explains this choice. 
 uses the selected Instant Sell or Listing Sell quote after the 15% TP selling fee. The selected tool's
 coin usage cost contributes to effective Luck cost; Black Lion Gem cost is displayed separately and
 is not converted to coin. The result separates Ecto value consumed, tool cost, net Dust value and
-effective cost. Magic Find targets use the same selected yields, tool and TP valuation, while the
+effective cost.
+
+**Order book (owner decision, 2026-12-03).** With Instant Buy, the Ectos for the entered amount are
+priced along the Ecto sell listings (cheapest first, as AC-OB of section 20.1), not at the best price
+times the amount; owned Ectos keep that same market value. With Instant Sell, the expected Dust is
+priced along the Dust buy orders (highest first), then the 15% fee. Buy Order and Listing Sell keep the
+unit quote, as on Crafting Profit. Both order books come from the shared ten-minute order-book store of
+section 20.1; while one is missing the page uses the unit quote and says so in the About TP prices
+dialog, never blocking the result. The page shows no "best amount". Magic Find targets use the same selected yields, tool and TP valuation, while the
 target table distinguishes Ecto value consumed from effective cost. Salvage yields are statistical
 averages, not guaranteed drops. The shared TP price warning describes the unit-quote quantity
 limitation in section 20.
@@ -1316,7 +1324,7 @@ Only recipes the selected character can legitimately use should be considered al
 
 The semantics differ further because the purpose is specifically to analyze recipes not yet known.
 
-Keep the target candidate set separate from the resolver's intermediate recipe set. Discovery candidates contain only undiscovered recipes eligible for normal ingredient discovery by the selected character. Ingredient resolution may use recipes already known account-wide and undiscovered recipes that are themselves normally discoverable and usable by that character. A recipe's mere presence in the global graph does not make it usable; unknown non-discoverable recipes remain excluded. The final target may be undiscovered because Discovery evaluates that one attempt.
+Keep the target candidate set separate from the resolver's intermediate recipe set. Discovery candidates contain only recipes eligible for normal ingredient discovery that the **selected character** does not know: a recipe counts as known when it is unlocked for the account (`/v2/account/recipes`, for example from recipe sheets) or known by that character (`/v2/characters/:id/recipes`); a recipe known only by another character of the account is still a candidate (owner decision, 2026-12-03, replacing the account-wide reading of DQ-010). Ingredient resolution may use recipes known in that sense by the selected character and undiscovered recipes that are themselves normally discoverable and usable by that character. A recipe's mere presence in the global graph does not make it usable; unknown non-discoverable recipes remain excluded. The final target may be undiscovered because Discovery evaluates that one attempt.
 
 ---
 
@@ -1376,18 +1384,16 @@ The application does not attempt to infer or track whether additional copies cou
 
 # 34. Recipe Discovery
 
-Normal crafting recipe unlocks are treated as account-wide.
-
-A recipe is considered already learned if it has been unlocked anywhere on the account, regardless of which character originally discovered or learned it.
+For Discovery, a recipe counts as already learned when it is unlocked for the account (`/v2/account/recipes`, for example from recipe sheets) or known by the **selected character** (`/v2/characters/:id/recipes`). A recipe known only by another character of the account is not learned for the selected one (owner decision, 2026-12-03; in the game it is mixed, and Discovery always selects one character).
 
 The Discovery feature concerns recipes that are:
 
 - discoverable through the normal Guild Wars 2 Discovery system,
-- not already unlocked account-wide,
+- not already learned in that sense,
 - compatible with the selected character's crafting discipline,
 - usable at the selected character's current crafting rating.
 
-Character-specific information determines whether the selected character can currently discover or craft the recipe. Recipe ownership itself is account-wide.
+Character-specific information determines whether the selected character can currently discover or craft the recipe.
 
 Recipes learned through mechanisms other than normal ingredient discovery must not be presented as discoverable recipes when they are not eligible for the Discovery system.
 
@@ -1399,12 +1405,13 @@ A recipe may appear as a discovery candidate only when:
 
 ```text
 recipe is discoverable
-AND recipe is not unlocked account-wide
+AND recipe is not unlocked for the account
+AND recipe is not known by the selected character
 AND selected character has the required crafting discipline
 AND recipe.minimum_rating <= character.rating
 ```
 
-Once any character unlocks the recipe, it must no longer appear as undiscovered for other characters on the account.
+Once the selected character, or the account (for example a recipe sheet), unlocks the recipe, it no longer appears as undiscovered for that character. Another character discovering it does not remove it.
 
 Additional Guild Wars 2-specific discovery restrictions should be documented if identified.
 
@@ -1982,6 +1989,8 @@ Reuse intermediate leftovers within the same crafting simulation, including acro
 ## DQ-010 — Discovery recipe ownership semantics
 
 Normal recipe unlocks are account-wide. Character-specific information determines whether the selected character can currently discover or craft the recipe.
+
+**Revised 2026-12-03 (owner):** in Discovery a recipe is known only when it is unlocked for the account or known by the selected character; recipes known by other characters do not count (section 51, Discovery Mode). In the game it is mixed, and Discovery always selects one character, so it counts per character.
 
 **Status:** DECIDED
 
