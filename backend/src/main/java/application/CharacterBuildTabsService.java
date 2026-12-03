@@ -94,6 +94,19 @@ public class CharacterBuildTabsService {
                     "No character with that name exists in the current account roster.",
                     null, parentAt, parentGeneration, null, null, null, null);
         }
+        if (snapshot.freshFetchedAt().isPresent() && !snapshot.tabs().isEmpty()) {
+            // The shown character was published early in a running refresh: current for this roster, while
+            // the account-wide marker and coverage still describe the last complete refresh.
+            boolean failedEarly = coordinator != null
+                    && !coordinator.isRefreshing(scope, AccountSyncStateRepository.CHARACTER_BUILD_TABS)
+                    && coordinator.lastRefreshFailed(scope, AccountSyncStateRepository.CHARACTER_BUILD_TABS);
+            return new Result(failedEarly ? State.STALE : State.AVAILABLE,
+                    failedEarly ? "BUILD_TABS_REFRESH_FAILED" : null,
+                    failedEarly ? "The latest build-tab refresh failed; showing the last successful data." : null,
+                    name, parentAt, parentGeneration, snapshot.freshFetchedAt().get(),
+                    snapshot.builds().map(b -> b.generation()).orElse(null),
+                    snapshot.coveredParentGeneration().orElse(null), snapshot.tabs(), snapshot.metadata());
+        }
         if (snapshot.builds().isEmpty() || snapshot.coveredParentGeneration().isEmpty()) {
             boolean refreshing = coordinator != null
                     && coordinator.isRefreshing(scope, AccountSyncStateRepository.CHARACTER_BUILD_TABS);

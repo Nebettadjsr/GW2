@@ -636,22 +636,22 @@ describe('Character inventory section', () => {
     expect(c.activeElite.value).toBeNull()
   })
 
-  it('reads the shown build while the refresh task still runs, once it is published first', async () => {
+  it('keeps reading while the shown build is published but its metadata is still unresolved (cold cache)', async () => {
+    const cold = { ...buildsResponse, tabs: [{ tab: 1, active: true, specializations: [spec(62, 'Willbender', 'Guardian', true, false)] }] }
     let reads = 0
     const api = fakeApi({ loadBuildTabs: async (n) => { api.calls.push(`builds:${n}`); reads += 1
-      return reads < 3 ? { state: 'PENDING', reason: 'REFRESH_IN_PROGRESS' } : { ...buildsResponse, character: n } } })
+      if (reads < 3) return { state: 'PENDING', reason: 'REFRESH_IN_PROGRESS' }
+      return reads < 5 ? { ...cold, character: n } : { ...buildsResponse, character: n } } })
     let polls = 0
-    const running = { readTaskStatus: async () => ({ taskId: 'b', operation: 'X', state: ++polls < 4 ? 'RUNNING' : 'SUCCEEDED' }) as never }
+    const running = { readTaskStatus: async () => ({ taskId: 'b', operation: 'X', state: ++polls < 6 ? 'RUNNING' : 'SUCCEEDED' }) as never }
     const c = useCharacters(api, running, noSleep)
     c.select('Ana B'); await c.loadBuildTabs('Ana B')
     expect(c.buildTabs.value).toBeNull() // PENDING: nothing stored yet, loading note only
     const outcome = recoverBuilds(c, 'Ana B'); await flushPromises()
     expect(await outcome).toEqual(fulfilled)
-    expect(polls).toBeGreaterThanOrEqual(4)
-    expect(c.buildTabs.value).not.toBeNull()
-    // Initial read, two polls while RUNNING (the second already had the tabs and stopped further polling reads), final read.
-    expect(api.calls.filter((x) => x === 'builds:Ana B')).toHaveLength(4)
-    expect(reads).toBe(4)
+    // Initial read, polling reads 2-5 (PENDING, two unresolved, then resolved), no read at the fifth poll, final read.
+    expect(reads).toBe(6)
+    expect(c.buildTabs.value?.[0]?.specializations[0]?.specialization?.resolved).toBe(true)
   })
 
   it('shows a stored STALE build at once with the stale label, and Loading only without a stored build', async () => {

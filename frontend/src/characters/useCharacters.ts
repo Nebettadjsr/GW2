@@ -37,6 +37,14 @@ function failureOf(cause: unknown): ReadFailure {
   return { code: 'CLIENT_ERROR', message: cause instanceof Error ? cause.message : String(cause) }
 }
 
+/** True once a shown build has tabs and every specialization/trait reference in them is resolved. */
+function buildMetadataResolved(tabs: BuildTab[] | null | undefined): boolean {
+  if (!tabs?.length) return false
+  return tabs.every((t) => t.specializations.every((s) =>
+    (!s.specialization || s.specialization.resolved) &&
+    (s.traits ?? []).every((x) => !x || x.resolved)))
+}
+
 export function useCharacters(
   api: CharactersApi = charactersApi,
   tasks: Pick<SyncApi, 'readTaskStatus'> = syncApi,
@@ -206,7 +214,7 @@ export function useCharacters(
       const accepted = await api.startBuildTabsRefresh()
       // The refresh publishes the shown character first: read it while the task still runs.
       const readShownWhileRunning = async (): Promise<void> => {
-        if (live() && !buildTabs.value?.length) await loadBuildTabs(name)
+        if (live() && !buildMetadataResolved(buildTabs.value)) await loadBuildTabs(name)
       }
       if (!live() || !(await awaitTask(accepted.statusUrl, readShownWhileRunning)) || !live()) return
       if (accepted.coversRequest !== false) { await loadBuildTabs(name); return }

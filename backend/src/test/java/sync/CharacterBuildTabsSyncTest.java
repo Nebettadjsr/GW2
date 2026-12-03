@@ -64,6 +64,15 @@ class CharacterBuildTabsSyncTest {
     }
 
     private void publishRoster(AccountScope scope, String... names) throws Exception {
+        publishRoster(scope, NOW, names);
+    }
+
+    /** A later roster publication, as in production: it completes after the build rows already stored. */
+    private void republishRoster(AccountScope scope, String... names) throws Exception {
+        publishRoster(scope, Clock.fixed(Instant.now(), ZoneOffset.UTC), names);
+    }
+
+    private void publishRoster(AccountScope scope, Clock clock, String... names) throws Exception {
         List<CharacterSync.CharPayload> payloads = new ArrayList<>();
         for (String n : names) {
             payloads.add(new CharacterSync.CharPayload(new CharacterInfo(n, "Engineer", "Norn", "Male", 80, null),
@@ -71,7 +80,7 @@ class CharacterBuildTabsSyncTest {
         }
         try (Connection c = connect()) {
             c.setSchema(schema);
-            CharacterSync.publishRoster(c, scope, payloads, NOW);
+            CharacterSync.publishRoster(c, scope, payloads, clock);
         }
     }
 
@@ -263,7 +272,7 @@ class CharacterBuildTabsSyncTest {
                 AccountGrant.INVENTORIES), A, "Ana").reason());
         assertEquals("PARENT_GRANT_REQUIRED", svc.read(ctx(A_ID, AccountGrant.ACCOUNT, AccountGrant.CHARACTERS,
                 AccountGrant.BUILDS), A, "Ana").reason());
-        publishRoster(A, "Ana");
+        republishRoster(A, "Ana");
         var r = svc.read(ctx(A_ID, ALL), A, "Ana");
         // Owner 2026-12-03: a stored build is shown at once, even when the roster generation moved on.
         assertEquals(CharacterBuildTabsService.State.STALE, r.state());
@@ -275,7 +284,7 @@ class CharacterBuildTabsSyncTest {
     void incompatibleCoverageWithoutAStoredBuildForTheCharacterStaysPendingNotEmpty() throws Exception {
         publishRoster(A, "Ana", "Bo");
         CharacterBuildTabsSync.sync(A, fetcher(A_ID, new ArrayList<>(), Map.of("/characters/Ana/", TABS, "/characters/Bo/", "[]")));
-        publishRoster(A, "Ana", "Bo");
+        republishRoster(A, "Ana", "Bo");
         var r = service(Duration.ofHours(1)).read(ctx(A_ID, ALL), A, "Bo");
         assertEquals("COVERAGE_INCOMPATIBLE", r.reason());
         assertNull(r.tabs(), "no stored build: never read as []");
@@ -303,7 +312,39 @@ class CharacterBuildTabsSyncTest {
         assertTrue(characterUrls.get(0).contains("/characters/Cy/"), "shown character first: " + characterUrls);
         assertEquals(List.of("AVAILABLE:2", "AVAILABLE:2"), readableAfterFirst);
         assertEquals(6, count("SELECT count(*) FROM character_build_tabs"), "final publication covers every character");
-        assertEquals(2, generation(A, "CHARACTER_BUILD_TABS"), "early publication, then the full one");
+        assertEquals(1, generation(A, "CHARACTER_BUILD_TABS"), "the early publication never advances the marker");
+    }
+
+    @Test
+    void earlyPublicationKeepsOtherCharactersOldRowsStaleDuringAndAfterAFailedRefresh() throws Exception {
+        publishRoster(A, "Ana", "Bo");
+        var all = Map.of("/characters/Ana/", TABS, "/characters/Bo/", TABS);
+        CharacterBuildTabsSync.sync(A, fetcher(A_ID, new ArrayList<>(), all));
+        republishRoster(A, "Ana", "Bo");
+        long parentGen = generation(A, "CHARACTERS");
+        long coveredBefore = count("SELECT parent_generation FROM character_build_coverage");
+        assertTrue(coveredBefore < parentGen);
+        long markerBefore = generation(A, "CHARACTER_BUILD_TABS");
+        var svc = service(Duration.ofHours(1));
+        assertEquals("BUILD_TABS_PARENT_CHANGED", svc.read(ctx(A_ID, ALL), A, "Bo").reason());
+        model.BuildTabsFocus.shown(A, "Ana");
+        List<String> during = new ArrayList<>();
+        var f = fetcher(A_ID, new ArrayList<>(), all);
+        AccountSync.AuthFetcher failing = url -> {
+            if (url.contains("/characters/Bo/")) {
+                during.add(svc.read(ctx(A_ID, ALL), A, "Bo").reason());
+                during.add(svc.read(ctx(A_ID, ALL), A, "Ana").state().name());
+                throw new IllegalStateException("later fetch fails");
+            }
+            return f.get(url);
+        };
+        assertThrows(IllegalStateException.class, () -> CharacterBuildTabsSync.sync(A, failing));
+        assertEquals(List.of("BUILD_TABS_PARENT_CHANGED", "AVAILABLE"), during,
+                "Bo stays stale while Ana (published early) is current");
+        assertEquals(coveredBefore, count("SELECT parent_generation FROM character_build_coverage"),
+                "coverage stays behind the roster, so activeTraits' coverage join excludes every old row");
+        assertEquals(markerBefore, generation(A, "CHARACTER_BUILD_TABS"));
+        assertEquals("BUILD_TABS_PARENT_CHANGED", svc.read(ctx(A_ID, ALL), A, "Bo").reason(), "still stale after the failure");
     }
 
     @Test
