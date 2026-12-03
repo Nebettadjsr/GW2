@@ -11,7 +11,7 @@ import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 import web.dto.ApiErrorResponse;
 
-@RestControllerAdvice(assignableTypes = ItemReadApiController.class)
+@RestControllerAdvice(assignableTypes = {ItemReadApiController.class, ItemOrderBookApiController.class})
 public class ItemReadApiExceptionHandler {
     private static final Logger LOG = LoggerFactory.getLogger(ItemReadApiExceptionHandler.class);
     @ExceptionHandler(ApiValidationException.class)

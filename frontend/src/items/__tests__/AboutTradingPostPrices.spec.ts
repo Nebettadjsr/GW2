@@ -12,6 +12,17 @@ describe('AboutTradingPostPrices example', () => {
   })
 })
 
+describe('AboutTradingPostPrices Ecto example', () => {
+  it('shows the Ecto example and the given notes', () => {
+    const wrapper = mount(AboutTradingPostPrices, { props: { example: 'ecto', notes: ['Book missing.'] } })
+    const text = wrapper.find('[data-test="tp-about-example"]').text().replace(/\s+/g, '')
+    expect(text).toContain('500×30s=150g')
+    expect(text).toContain('200×30s+300×32s=156g')
+    expect(text).not.toContain('SilkScraps')
+    expect(wrapper.find('[data-test="tp-about-note"]').text()).toBe('Book missing.')
+  })
+})
+
 describe('Hide recipes not allowed hint', () => {
   it('carries the exact explanation behind an (i)', async () => {
     const wrapper = mount(ResultDisplayControls, {

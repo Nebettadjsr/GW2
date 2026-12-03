@@ -6,7 +6,8 @@ import { startLuckRefresh, syncApi } from '@/api/syncApi'
 import { formatCopper } from '@/crafting/formatCopper'
 import InfoHint from '@/shell/InfoHint.vue'
 import ItemIcon from '@/items/ItemIcon.vue'
-import TradingPostPriceDisclaimer from '@/items/TradingPostPriceDisclaimer.vue'
+import AboutTradingPostPrices from '@/items/AboutTradingPostPrices.vue'
+import { depthState, priceAlongLevels, type BookAnswer, type BookLevel } from './orderBookPricing'
 import PageHeader from '@/shell/PageHeader.vue'
 import StaleDataStatus from '@/shell/StaleDataStatus.vue'
 import ResultsTitleRow from '@/shell/ResultsTitleRow.vue'
@@ -29,6 +30,10 @@ interface ItemPrice {
 
 interface ItemPricesResponse {
   prices: ItemPrice[]
+}
+
+interface OrderBooksResponse {
+  books: BookAnswer[]
 }
 
 interface ItemMetadataResponse {
@@ -184,6 +189,7 @@ const TP_SELL_MULTIPLIER = 0.85
 
 const metadata = ref<Map<number, ItemMetadata>>(new Map())
 const prices = ref<Map<number, ItemPrice>>(new Map())
+const books = ref<Map<number, BookAnswer>>(new Map())
 const accountLuck = ref<AccountLuckResponse | null>(null)
 const loading = ref(true)
 const loadError = ref<string | null>(null)
@@ -257,17 +263,58 @@ const normalizedEctoCount = computed(() => {
 const expectedLuck = computed(() => normalizedEctoCount.value * selectedMethod.value.luckPerEcto)
 const expectedDust = computed(() => normalizedEctoCount.value * selectedMethod.value.dustPerEcto)
 
+const BOOK_POLL_MS = 3_000
+const BOOK_MAX_POLLS = 20
+
+function bookLevels(itemId: number, side: 'sells' | 'buys'): BookLevel[] {
+  return books.value.get(itemId)?.[side] ?? []
+}
+
+/** Ecto value consumed for `ectos`: Instant Buy takes the cheapest listings upward; Buy Order keeps the unit quote. */
+function ectoPrice(ectos: number) {
+  if (ectoBuyMode.value !== 'instant') {
+    return { total: selectedEctoPrice.value == null ? null : ectos * selectedEctoPrice.value, uncovered: 0, state: null }
+  }
+  const levels = bookLevels(ECTO_ID, 'sells')
+  const priced = priceAlongLevels(levels, ectos, ectoInstantBuyCopper.value)
+  return { ...priced, state: ectos > 0 ? depthState(levels, priced.uncovered) : null }
+}
+
+/** Dust recovered from `ectos`: Instant Sell goes down the highest buy orders, then the 15% fee. */
+function dustPrice(ectos: number) {
+  const dust = ectos * selectedMethod.value.dustPerEcto
+  if (dustSellMode.value !== 'instant') {
+    return { gross: selectedDustPrice.value == null ? null : dust * selectedDustPrice.value, uncovered: 0, state: null }
+  }
+  const levels = bookLevels(DUST_ID, 'buys')
+  const priced = priceAlongLevels(levels, dust, dustInstantSellCopper.value)
+  return { gross: priced.total, uncovered: priced.uncovered, state: dust > 0 ? depthState(levels, priced.uncovered) : null }
+}
+
 /** One arithmetic for the quantity result and every Luck target: same rounding, fee and null rules. */
 function costsFor(ectos: number) {
-  const ectoCost = selectedEctoPrice.value == null ? null : ectos * selectedEctoPrice.value
+  const ecto = ectoPrice(ectos)
+  const ectoCost = ecto.total
   const salvageCost = Math.round(ectos * selectedTool.value.costPerUseCopper)
   const gemCost = ectos * (selectedTool.value.gemsPerUse ?? 0)
-  const dustNet = selectedDustPrice.value == null
-    ? null
-    : Math.floor(ectos * selectedMethod.value.dustPerEcto * selectedDustPrice.value * TP_SELL_MULTIPLIER)
+  const dustGross = dustPrice(ectos).gross
+  const dustNet = dustGross == null ? null : Math.floor(dustGross * TP_SELL_MULTIPLIER)
   const effective = ectoCost == null || dustNet == null ? null : ectoCost + salvageCost - dustNet
   return { ectoCost, salvageCost, gemCost, dustNet, effective }
 }
+
+/** Says in the About TP prices dialog where the unit quote stood in for the order book (never blocking). */
+const depthNotes = computed<string[]>(() => {
+  const notes: string[] = []
+  const count = normalizedEctoCount.value
+  const ecto = ectoPrice(count).state
+  const dust = dustPrice(count).state
+  if (ecto === 'unit') notes.push('The Ecto order book is not available yet, so the Ectos use the best single price.')
+  if (ecto === 'partial') notes.push('The Ecto order book does not cover the whole amount; the rest uses the best single price.')
+  if (dust === 'unit') notes.push('The Dust order book is not available yet, so the Dust uses the best single price.')
+  if (dust === 'partial') notes.push('The Dust order book does not cover the whole amount; the rest uses the best single price.')
+  return notes
+})
 
 const quantityCosts = computed(() => costsFor(normalizedEctoCount.value))
 const ectoCostCopper = computed(() => quantityCosts.value.ectoCost)
@@ -389,6 +436,21 @@ function formatToolCost(copper: number, gems: number): string {
   return parts.join(' + ')
 }
 
+/** Reads the stored Ecto and Dust order books; a failure keeps the unit quotes. Polls while one is missing. */
+async function loadBooks(poll = 0): Promise<void> {
+  try {
+    const response = await getJson<OrderBooksResponse>(`/items/order-books?ids=${ECTO_ID},${DUST_ID}`)
+    if (unmounted) return
+    books.value = new Map(response.books.map(book => [book.itemId, book]))
+    if (response.books.some(book => book.state === 'MISSING') && poll < BOOK_MAX_POLLS) {
+      bookTimer = window.setTimeout(() => { void loadBooks(poll + 1) }, BOOK_POLL_MS)
+    }
+  } catch {
+    // The page keeps working at the unit quotes.
+  }
+}
+let bookTimer = 0
+
 async function refreshTradingPostPrices(): Promise<void> {
   if (tpRefreshing.value) return
 
@@ -400,6 +462,7 @@ async function refreshTradingPostPrices(): Promise<void> {
       `/items/prices?ids=${ECTO_ID},${DUST_ID}`
     )
     prices.value = new Map(response.prices.map(price => [price.itemId, price]))
+    void loadBooks()
   } catch {
     tpRefreshError.value = 'Trading Post prices could not be refreshed.'
   } finally {
@@ -453,6 +516,7 @@ async function loadPage(): Promise<void> {
 
   loadError.value = errors.length > 0 ? errors.join(' ') : null
   loading.value = false
+  void loadBooks()
 
   if (luckProblem.value === 'missing' && !luckAutoTried) {
     luckAutoTried = true
@@ -563,6 +627,7 @@ async function readLuckAfterSharedTask(cycle: number): Promise<void> {
 onMounted(loadPage)
 onBeforeUnmount(() => {
   unmounted = true
+  window.clearTimeout(bookTimer)
   cancelLuckRefresh?.()
 })
 </script>
@@ -573,7 +638,7 @@ onBeforeUnmount(() => {
       <template #buttons>
         <StaleDataStatus :state="tpRefreshing ? 'refreshing' : 'idle'" :has-data="true" @refresh="refreshTradingPostPrices" />
       </template>
-      <template #info><TradingPostPriceDisclaimer /></template>
+      <template #info><AboutTradingPostPrices example="ecto" :notes="depthNotes" /></template>
     </PageHeader>
 
     <p v-if="tpRefreshError" class="notice notice--warning" role="alert">
