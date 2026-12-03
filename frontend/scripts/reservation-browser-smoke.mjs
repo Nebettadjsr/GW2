@@ -178,6 +178,16 @@ async function runViewport(browser, stub, viewport) {
     await navigate(page, 'bank')
     assert.equal(await page.locator('[data-test="bank-empty-slot"]').count(), 2)
     assert.equal(await page.locator('[data-slot="4"] input').count(), 0, 'Ineligible Bank tile became selectable')
+    // UI_SPEC sections 1 and 11: below the three-column breakpoint (1024-1199px) the grid stays centred at its natural width.
+    await page.setViewportSize({ width: 1100, height: 900 })
+    const stacked = await page.locator('[data-test="bank-layout"]').evaluate(layout => {
+      const frame = layout.getBoundingClientRect()
+      const grid = layout.querySelector('.bank-tab__scroll').getBoundingClientRect()
+      return { frameCenter: (frame.left + frame.right) / 2, gridCenter: (grid.left + grid.right) / 2, grid: grid.width, frame: frame.width }
+    })
+    assert.ok(Math.abs(stacked.frameCenter - stacked.gridCenter) <= 2 && stacked.grid < stacked.frame,
+      `Bank grid is not centred at its natural width at 1100px: ${JSON.stringify(stacked)}`)
+    await page.setViewportSize({ width: viewport.width, height: viewport.height })
     const beforeHover = stub.requests.length
     await tile(page).hover()
     assert.match(await tile(page).getAttribute('title'), /Copper Ore/)
