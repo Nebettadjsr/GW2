@@ -38,7 +38,6 @@ const tabs = computed(() => props.destinations.filter((destination) => destinati
 const account = destinationOf('synchronization')
 const accountLabel = computed(() => props.accountStatus === 'none'
   ? 'Connect' : props.accountName === null ? 'Account' : `Account: ${props.accountName}`)
-const accountText = computed(() => props.accountStatus === 'none' ? 'Connect' : props.accountName ?? 'Account')
 
 function hrefOf(destination: Destination): string {
   return props.currentId === 'home' && destination.id !== 'home'
@@ -75,11 +74,12 @@ function hrefOf(destination: Destination): string {
           data-test="nav-synchronization"
           :aria-current="currentId === 'synchronization' ? 'page' : undefined"
           :aria-label="accountLabel"
+          :title="accountLabel"
           :aria-describedby="accountStatus !== 'none' ? 'account-status-text' : undefined"
           @click="onLinkClick($event, 'synchronization')"
         >
           <span class="account-link__icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
               <circle cx="12" cy="8" r="4" />
               <path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7" />
             </svg>
@@ -90,7 +90,6 @@ function hrefOf(destination: Destination): string {
               data-test="account-status-dot"
             />
           </span>
-          <span data-test="account-name" aria-hidden="true">{{ accountText }}</span>
           <span v-if="accountStatus !== 'none'" id="account-status-text" class="sr-only" data-test="account-status-text">Status: {{ ACCOUNT_STATUS_TEXT[accountStatus] }}</span>
           <span v-if="syncActivity !== null" class="activity" data-test="nav-sync-activity">{{ syncActivity }}</span>
         </a>

@@ -24,7 +24,8 @@ describe('SiteHeader account icon', () => {
   it('withoutAKeyReadsConnectWithNoDot', () => {
     const link = header('none', null).find('[data-test="nav-synchronization"]')
     expect(link.attributes('aria-label')).toBe('Connect')
-    expect(link.text()).toBe('Connect')
+    expect(link.attributes('title')).toBe('Connect')
+    expect(link.text()).toBe('')
     expect(link.find('[data-test="account-status-dot"]').exists()).toBe(false)
   })
 
@@ -35,7 +36,8 @@ describe('SiteHeader account icon', () => {
   ] as const)('showsTheDotAndItsTextEquivalentWhen_%s', (status, dotClass, text) => {
     const link = header(status).find('[data-test="nav-synchronization"]')
     expect(link.attributes('aria-label')).toBe('Account: Alice.1234')
-    expect(link.find('[data-test="account-name"]').text()).toBe('Alice.1234')
+    expect(link.attributes('title')).toBe('Account: Alice.1234')
+    expect(link.text()).not.toContain('Alice.1234')
     expect(link.find('[data-test="account-status-dot"]').classes()).toContain(dotClass)
     expect(link.find('[data-test="account-status-text"]').text()).toContain(text)
     expect(link.attributes('aria-describedby')).toBe('account-status-text')

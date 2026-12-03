@@ -1652,7 +1652,8 @@ async function run() {
     )
 
     // 11. A replacement calculation that no longer contains the selected recipe clears the detail.
-    await page.selectOption('[data-test="scope-selector"]', 'DISCIPLINE|Chef')
+    await page.click('[data-test="scope-selector"]')
+    await page.click('[data-test="scope-selector-list"] [data-scope-option-id="DISCIPLINE|Chef"]')
     await page.waitForSelector('[data-test="detail-placeholder"]', { timeout: TIMEOUT_MS })
     check(
       (await page.$('[data-test="profit-row"][aria-current="true"]')) === null,

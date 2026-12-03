@@ -18,6 +18,7 @@ import {
   profitResponse,
   profitableRow,
   resolutionResponse, afterSettingsDebounce } from './fixtures'
+import { chooseScope } from './chooseScope'
 
 const completedSyncApi: SyncApi = {
   async startAccountSync() { return { taskId: 'account', operation: 'ACCOUNT_SYNC', statusUrl: '/api/sync/tasks/account' } },
@@ -131,7 +132,7 @@ describe('Crafting Profit resolution detail association', () => {
 
       // The default handler echoes the request the way the contract does, so the detail request
       // carries what the *table response* reported rather than what the selector was set to.
-      await wrapper.find('[data-test="scope-selector"]').setValue('DISCIPLINE|Chef')
+      await chooseScope(wrapper, 'scope-selector', 'DISCIPLINE|Chef')
       await flushPromises()
 
       expect(api.resolutionRequests[1]?.calculation.scope).toEqual({

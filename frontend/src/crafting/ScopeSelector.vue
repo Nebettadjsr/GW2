@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import { computed } from 'vue'
+import ScopeListbox from './ScopeListbox.vue'
 import type { ScopeOption } from './scopeOptions'
 
 /**
@@ -9,36 +11,22 @@ import type { ScopeOption } from './scopeOptions'
  * locking the selection for its duration would both strand the user and make the screen's
  * superseded-response handling unreachable. Only a selector that has no entries yet is disabled.
  */
-defineProps<{
+const props = defineProps<{
   options: readonly ScopeOption[]
   selectedId: string | null
 }>()
 
 const emit = defineEmits<{ select: [scopeOptionId: string] }>()
 
-function onChange(event: Event): void {
-  const target = event.target
-  if (target instanceof HTMLSelectElement) emit('select', target.value)
-}
+const entries = computed(() => props.options.map((option) => ({ id: option.id, label: option.label, parts: option.parts })))
 </script>
 
 <template>
-  <label class="scope">
-    <span>Discipline</span>
-    <select
-      data-test="scope-selector"
-      :value="selectedId ?? ''"
-      :disabled="options.length === 0"
-      @change="onChange"
-    >
-      <option v-for="option in options" :key="option.id" :value="option.id">{{ option.label }}</option>
-    </select>
-  </label>
+  <ScopeListbox
+    label="Discipline"
+    test-id="scope-selector"
+    :options="entries"
+    :selected-id="selectedId"
+    @select="emit('select', $event)"
+  />
 </template>
-
-<style scoped>
-select {
-  /* Wide enough for a character-and-discipline entry, but it shrinks with the available width. */
-  width: 16rem;
-}
-</style>
