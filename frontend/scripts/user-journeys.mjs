@@ -463,19 +463,41 @@ async function forgeJourney({ page, api, origin, step }) {
     return page.evaluate(() => {
       const button = document.querySelector('[data-test="stale-refresh"]').getBoundingClientRect()
       const heading = document.querySelector('[data-page-heading]').getBoundingClientRect()
-      return { right: Math.round(button.right), inTitleRow: button.top < heading.bottom && button.bottom > heading.top }
+      return { right: Math.round(button.right), top: Math.round(button.top), inTitleRow: button.top < heading.bottom && button.bottom > heading.top }
     })
   }
-  const places = { crafting: await refreshPlace() }
-  for (const id of ['bank', 'materials', 'characters', 'discovery', 'ecto']) {
-    await go(page, id)
-    places[id] = await refreshPlace()
+  const checkPlaces = async width => {
+    await page.setViewportSize({ width, height: 900 })
+    await go(page, 'crafting')
+    const places = { crafting: await refreshPlace() }
+    // A label on one line is shorter than two of its own line heights (padding and border included).
+    const infoLabelsOneLine = async id => {
+      const buttons = await page.evaluate(() => [...document.querySelectorAll('.page-head__info .button--info')].map(button => ({
+        label: button.textContent.trim(), height: button.getBoundingClientRect().height,
+        line: parseFloat(getComputedStyle(button).lineHeight) || parseFloat(getComputedStyle(button).fontSize) * 1.2 })))
+      for (const button of buttons) {
+        assert.ok(button.height < 2 * button.line, `${id}: info button "${button.label}" wraps at ${width}px ${JSON.stringify(button)}`)
+      }
+    }
+    await infoLabelsOneLine('crafting')
+    for (const id of ['bank', 'materials', 'characters', 'discovery', 'ecto']) {
+      await go(page, id)
+      places[id] = await refreshPlace()
+      await infoLabelsOneLine(id)
+    }
+    // The Forge catalogue has no Refresh (only the detail's Back); its info label must still not wrap.
+    await go(page, 'forge')
+    await get(page, 'page-info').waitFor()
+    await infoLabelsOneLine('forge')
+    for (const [id, place] of Object.entries(places)) {
+      assert.equal(place.inTitleRow, true, `${id}: Refresh is not in the page title row at ${width}px`)
+      assert.equal(place.right, places.crafting.right, `${id}: Refresh is not at the shared x at ${width}px ${JSON.stringify(places)}`)
+      assert.equal(place.top, places.crafting.top, `${id}: Refresh is not at the shared y at ${width}px ${JSON.stringify(places)}`)
+    }
   }
-  for (const [id, place] of Object.entries(places)) {
-    assert.equal(place.inTitleRow, true, `${id}: Refresh is not in the page title row`)
-    assert.equal(place.right, places.crafting.right, `${id}: Refresh is not at the shared position ${JSON.stringify(places)}`)
-  }
-  step('title row: Refresh stands in the page title row at the same position on Crafting Profit, Bank, Materials, Characters, Discovery and Ecto at 1440px')
+  await checkPlaces(1024)
+  await checkPlaces(1440)
+  step('title row: Refresh has the same x and y on Crafting Profit, Bank, Materials, Characters, Discovery and Ecto at 1024px and 1440px; info labels never wrap')
 }
 
 /** UI_SPEC section 11 at 1024px: title, Sort by and the button group stay in one row, also with a long name and Back. */
