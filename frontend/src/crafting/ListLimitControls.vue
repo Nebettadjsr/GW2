@@ -74,7 +74,7 @@ function onShowAll(event: Event): void {
 .list-limit {
   display: flex;
   flex-direction: column;
-  gap: var(--space-2);
+  gap: var(--space-1);
 }
 
 .list-limit__line {
@@ -102,7 +102,7 @@ function onShowAll(event: Event): void {
 /* One line reserved from the first render. */
 .list-limit__summary {
   margin: 0;
-  min-height: 1.5em;
-  line-height: 1.5;
+  min-height: 1.25em;
+  line-height: 1.25;
 }
 </style>

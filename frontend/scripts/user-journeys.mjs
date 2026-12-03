@@ -579,7 +579,7 @@ async function layoutRestoreJourney({ page, origin, step }) {
     assert.ok(gap > 0 && gap <= 2 * GAP, `${destination}: list is not one standard gap below the boxes ${JSON.stringify({ boxes, region, gap })}`)
     const summary = await rect('.list-limit__summary'), calc = await rect('.control-column--calculation')
     const display = await rect('.control-column--display')
-    assert.ok(summary.bottom - summary.top >= 18, `${destination}: summary line has no reserved height ${JSON.stringify(summary)}`)
+    assert.ok(summary.bottom - summary.top >= 16, `${destination}: summary line has no reserved height ${JSON.stringify(summary)}`)
     assert.ok(Math.abs(display.bottom - calc.bottom) <= TOL, `${destination}: the two control boxes differ in height ${JSON.stringify({ calc, display })}`)
     return { gap }
   }
