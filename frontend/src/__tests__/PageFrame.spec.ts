@@ -36,7 +36,7 @@ describe('page frame', () => {
   })
 
   it('definesOnePageWidthTokenUsedByThePageContainer', () => {
-    expect(css).toMatch(/--page-max:\s*1600px/)
+    expect(css).toMatch(/--page-max:\s*1440px/)
     expect(css).toMatch(/\.page\s*\{[^}]*max-width:\s*var\(--page-max\)/)
   })
 })
