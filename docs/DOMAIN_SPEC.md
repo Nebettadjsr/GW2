@@ -1043,8 +1043,9 @@ Theme [Order Book](ideas/ORDER_BOOK.md), REQ-OB-1 to REQ-OB-9. The order book of
 - **AC-OB-10 Freshness.** Order books are shared by all accounts and reused for ten minutes per item;
   missing or older ones are refreshed in the background like quotes (section 40) and never delay a
   result. While an item's order book is missing the row is calculated at the unit quotes and marked
-  `LOADING`; when an order book cannot be obtained the row keeps the unit quotes and is marked
-  `UNAVAILABLE`. Depth-priced rows are marked `APPLIED`, rows outside AC-OB-1 `NOT_NEEDED`.
+  `LOADING`; when an order book cannot be obtained, when the item's order book is empty, or when the
+  depth result cannot be priced (arithmetic range exceeded, or the accepted crafts do not match the
+  craftable count) the row keeps the unit quotes and is marked `UNAVAILABLE`. Depth-priced rows are marked `APPLIED`, rows outside AC-OB-1 `NOT_NEEDED`.
 - **AC-OB-11 Sorting.** Sorting by total profit, total sell value or craft count uses the reported values
   of AC-OB-9.
 
@@ -1092,8 +1093,10 @@ Profit calculations requiring that purchase are therefore incomplete or invalid.
 the planner builds two candidate plans for the recipe from the same starting state: (a) every craft
 takes the route with the lowest effective cost, so an intermediate crafted from owned materials
 (effective 80) loses to buying it (60); (b) owned materials first, the crafts possible without
-purchases before any purchase. The plan with the higher total profit for its reported craft count is
-kept; a tie keeps (a). The reported total is therefore never worse than either plan. Per-craft
+purchases before any purchase. A plan with accepted crafts is kept over one without, even when its
+total is lower, so a loss row still shows what can be made (AC-OB-5); a plan that spends an unpriced
+currency never beats a fully valued one (section 2.1.0). Otherwise the plan with the higher total profit
+for its reported craft count is kept; a tie keeps (a). Per-craft
 greedy choice cannot know future consumption of a batch's surplus, which §17 gives no credit after
 the plan ends, so the comparison is made on whole plans. Owned stock of the very item a requirement
 asks for is still used before buying that item, as today.
