@@ -451,12 +451,13 @@ describe('remaining acceptance fixes', () => {
     await flushPromises()
     await w.findAll('[data-test="roster-item"]')[0]!.trigger('click'); await flushPromises()
     expect(document.activeElement).toBe(w.find('[data-test="page-heading"]').element)
-    // Back moved from the page header into the results title row (UI_SPEC section 11), before Refresh.
-    const row = w.find('[data-test="characters-title-row"]')
+    // Back and Refresh stand in the page title row (UI_SPEC section 11): Back, then Refresh. Changed: they used to sit in a results row below the header.
+    const row = w.find('[data-test="page-buttons"]')
     const order = [...row.element.querySelectorAll('[data-test="character-back"], [data-test="stale-refresh"]')].map((e) => e.getAttribute('data-test'))
     expect(order).toEqual(['character-back', 'stale-refresh'])
     expect(row.find('[data-test="character-back"]').classes()).toContain('button--refresh')
     expect(w.find('[data-test="page-actions"] [data-test="character-back"]').exists()).toBe(false)
+    expect(w.find('[data-test="characters-title-row"] [data-test="stale-refresh"]').exists()).toBe(false)
     w.unmount()
   })
 

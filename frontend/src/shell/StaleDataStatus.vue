@@ -1,12 +1,13 @@
 <script setup lang="ts">
 /**
  * The one stale-data convention: a status label ("Stale data – refreshing…" / failure) and one uniform
- * manual refresh button, placed in the page header's actions (top right, in the heading row), so no row of
+ * manual refresh button, placed in the page header's `buttons` slot (top right, in the heading row), so no row of
  * its own is needed on any page.
  *
  * The label has a reserved place next to the button and the button never moves, so appearing,
  * disappearing and the text change between idle, refreshing and failed shift nothing. The button is
  * disabled while a refresh runs. A page without a page-scoped refresh passes `:can-refresh="false"`.
+ * The default slot holds a Back button, which stands between the label and Refresh.
  * Longer, page-specific explanations are the page's own business and sit below the header.
  */
 withDefaults(defineProps<{
@@ -35,6 +36,7 @@ defineEmits<{ refresh: [] }>()
         <a href="#/synchronization">System Status</a>
       </p>
     </div>
+    <slot />
     <button
       v-if="canRefresh"
       type="button"
@@ -48,6 +50,7 @@ defineEmits<{ refresh: [] }>()
 
 <style scoped>
 .stale-status { display: flex; flex-direction: column; align-items: flex-end; gap: var(--space-2); }
+.stale-status { flex-wrap: wrap; }
 /* Reserved: the label's place never changes with the state (one line on desktop, up to two on a phone). */
 .stale-status__line { display: flex; justify-content: flex-end; align-items: center; min-height: 2.25rem; width: 100%; }
 .stale-status__chip, .stale-status__loading, .stale-status__failed { margin: 0; font-size: var(--text-sm); text-align: right; }

@@ -186,7 +186,7 @@ describe('EctoSalvageScreen', () => {
     // The trigger is the shared info button "About TP prices" (UI_SPEC section 11); the dialog keeps its warning.
     expect(open.find('[data-test="tp-price-disclaimer-trigger"]').text()).toContain('About TP prices')
     expect(open.find('[data-test="tp-price-disclaimer-trigger"]').classes()).toContain('button--info')
-    const row = open.get('[data-test="results-title-row"]')
+    const row = open.get('[data-test="page-buttons"]') // Changed: buttons moved into the page title row
     const order = [...row.element.querySelectorAll('[data-test="stale-refresh"], [data-test="tp-price-disclaimer-trigger"]')].map((e) => e.getAttribute('data-test'))
     expect(order).toEqual(['stale-refresh', 'tp-price-disclaimer-trigger'])
     expect(open.find('[data-test="tp-price-disclaimer-dialog"]').text())

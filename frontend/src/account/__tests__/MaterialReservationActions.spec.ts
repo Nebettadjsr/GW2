@@ -22,7 +22,9 @@ function expectNote(note: { text(): string }, name: string, target: number, sour
   const content = note.text()
   expect(content).toContain(name)
   expect(content.replaceAll(',', '')).toContain(String(target))
-  expect(content.toLowerCase()).toContain(source)
+  // Changed: the source is named by the list heading ("<section> · Set aside"), not repeated in each line.
+  expect(note.text()).not.toMatch(/set aside/i)
+  void source
 }
 
 beforeEach(() => {

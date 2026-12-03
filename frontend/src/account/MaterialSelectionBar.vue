@@ -1,6 +1,5 @@
 <script setup lang="ts">
 import { computed } from 'vue'
-import InfoDialog from '@/shell/InfoDialog.vue'
 import { useMaterialProtection, type SelectionView } from '@/materials/materialProtectionState'
 
 const props = defineProps<{ view: SelectionView; itemIds: readonly number[] }>()
@@ -30,12 +29,6 @@ function items(n: number): string { return `${n} ${n === 1 ? 'item' : 'items'}` 
       <p class="selection-bar__committed" data-test="selection-committed">
         Set aside: {{ items(committedCount) }}.
       </p>
-      <InfoDialog test-id="set-aside-about" trigger-label="About setting aside" heading="About setting aside">
-        <p>Saving up for a legendary? Set aside the materials you need.</p>
-        <p class="selection-bar__how" data-test="set-aside-about-click"><strong>Click</strong> a stack: set aside all of it.</p>
-        <p class="selection-bar__how" data-test="set-aside-about-menu"><strong>Right-click → Set aside…</strong>: only part, e.g. 250 of 300 Ectos.</p>
-        <p>In Crafting Profit, tick <strong>Exclude set-aside items</strong> and every recipe is calculated without them.</p>
-      </InfoDialog>
     </div>
     <p v-if="storageNotice" class="notice notice--warning" role="status" data-test="selection-storage-notice">{{ storageNotice }}</p>
     <span class="selection-bar__actions">
@@ -45,10 +38,8 @@ function items(n: number): string { return `${n} ${n === 1 ? 'item' : 'items'}` 
 </template>
 
 <style scoped>
-.selection-bar { margin-block: var(--space-3); display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-2); }
+.selection-bar { margin: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-2); }
 .selection-bar p { margin: 0; }
-.selection-bar__line { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3); }
-.selection-bar__how { margin: var(--space-1) 0; }
 .selection-bar__actions { display: flex; flex-wrap: wrap; gap: var(--space-2); min-width: 0; max-width: 100%; }
 .selection-bar__actions [data-test='selection-toggle'] { min-inline-size: 8.5em; }
 </style>

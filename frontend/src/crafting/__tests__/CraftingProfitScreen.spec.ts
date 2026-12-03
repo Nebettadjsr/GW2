@@ -101,8 +101,9 @@ describe('CraftingProfitScreen', () => {
     const wrapper = await openScreen(new FakeCraftingApi())
 
     expect(wrapper.find('[data-test="tp-price-disclaimer-trigger"]').exists()).toBe(false)
-    // Title row order: Refresh, then the info button (no Back on this page), the info button in the info style.
-    const row = wrapper.get('[data-test="results-title-row"]')
+    // Page title row order: Refresh, then the info button (no Back on this page), the info button in the info style.
+    // Changed: the buttons moved from the Opportunities box row up into the page title row (UI_SPEC section 11).
+    const row = wrapper.get('[data-test="page-buttons"]')
     const order = [...row.element.querySelectorAll('[data-test="stale-refresh"], [data-test="tp-about-trigger"]')].map((e) => e.getAttribute('data-test'))
     expect(order).toEqual(['stale-refresh', 'tp-about-trigger'])
     expect(row.get('[data-test="stale-refresh"]').classes()).toContain('button--refresh')
@@ -730,8 +731,8 @@ describe('CraftingProfitScreen', () => {
     expect(toolbarChildren[1]?.getAttribute('data-test')).toBe('opportunities-limit')
     expect(toolbarChildren[1]?.contains(wrapper.find('[data-test="max-displayed"]').element)).toBe(true)
     expect(toolbarChildren[1]?.contains(wrapper.find('[data-test="show-all"]').element)).toBe(true)
-    // Changed: the right side is the shared results title row actions (Refresh, gap, info), not the old warning cell.
-    expect(toolbarChildren[2]?.getAttribute('data-test')).toBe('results-title-actions')
+    // Changed: Refresh and the info button moved into the page title row, so the toolbar ends with the limit controls.
+    expect(toolbarChildren).toHaveLength(2)
 
     // The prose the correction removes: the group's own note, the row-selection/keyboard
     // instructions and the paragraph explaining the display limit.

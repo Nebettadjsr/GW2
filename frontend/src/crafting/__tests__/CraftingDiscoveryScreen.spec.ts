@@ -127,7 +127,7 @@ describe('CraftingDiscoveryScreen', () => {
     const trigger = wrapper.find('[data-test="tp-price-disclaimer-trigger"]')
     expect(trigger.text()).toContain('About TP prices')
     expect(trigger.classes()).toContain('button--info')
-    const row = wrapper.get('[data-test="results-title-row"]')
+    const row = wrapper.get('[data-test="page-buttons"]') // Changed: buttons moved into the page title row
     const order = [...row.element.querySelectorAll('[data-test="stale-refresh"], [data-test="tp-price-disclaimer-trigger"]')].map((e) => e.getAttribute('data-test'))
     expect(order).toEqual(['stale-refresh', 'tp-price-disclaimer-trigger'])
     expect(wrapper.find('[data-test="tp-price-disclaimer-dialog"]').exists()).toBe(true)

@@ -318,7 +318,14 @@ function onMaximumDisplayedChange(event: Event): void {
 
 <template>
   <div class="screen">
-    <PageHeader heading="Crafting Profit" />
+    <PageHeader heading="Crafting Profit">
+      <!-- The shared stale-data convention; its one button is this page's refresh (the calculation is
+           asked for again and the backend admits the refresh its inputs still need). -->
+      <template #buttons>
+        <StaleDataStatus :state="staleState" :has-data="profit.hasResult.value" @refresh="onRefresh" />
+      </template>
+      <template v-if="profit.hasResult.value" #info><AboutTradingPostPrices /></template>
+    </PageHeader>
 
     <!-- The backend's freshness detail lines appear only while this page has some. -->
     <ProfitRefreshStatus
@@ -445,16 +452,6 @@ function onMaximumDisplayedChange(event: Event): void {
             </p>
           </div>
 
-          <!-- The shared stale-data convention; its one button is this page's refresh (the calculation is
-               asked for again and the backend admits the refresh its inputs still need). -->
-          <template #refresh>
-            <StaleDataStatus
-              :state="staleState"
-              :has-data="profit.hasResult.value"
-              @refresh="onRefresh"
-            />
-          </template>
-          <template v-if="profit.hasResult.value" #info><AboutTradingPostPrices /></template>
         </ResultsTitleRow>
 
         <p

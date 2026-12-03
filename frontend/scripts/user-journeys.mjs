@@ -456,6 +456,26 @@ async function forgeJourney({ page, api, origin, step }) {
   await get(page, 'note-estimate-close').click()
   await get(page, 'note-estimate-dialog').waitFor({ state: 'hidden' })
   step('ordinary Research Note estimate popup still opens as a modal and closes beside Forge rows')
+
+  // UI_SPEC section 11: Refresh stands in the page title row at one fixed place on every page (1440px).
+  const refreshPlace = async () => {
+    await get(page, 'stale-refresh').waitFor()
+    return page.evaluate(() => {
+      const button = document.querySelector('[data-test="stale-refresh"]').getBoundingClientRect()
+      const heading = document.querySelector('[data-page-heading]').getBoundingClientRect()
+      return { right: Math.round(button.right), inTitleRow: button.top < heading.bottom && button.bottom > heading.top }
+    })
+  }
+  const places = { crafting: await refreshPlace() }
+  for (const id of ['bank', 'characters', 'discovery', 'ecto']) {
+    await go(page, id)
+    places[id] = await refreshPlace()
+  }
+  for (const [id, place] of Object.entries(places)) {
+    assert.equal(place.inTitleRow, true, `${id}: Refresh is not in the page title row`)
+    assert.equal(place.right, places.crafting.right, `${id}: Refresh is not at the shared position ${JSON.stringify(places)}`)
+  }
+  step('title row: Refresh stands in the page title row at the same position on Crafting Profit, Bank, Characters, Discovery and Ecto at 1440px')
 }
 
 const forgeCalls = (api, path) => api.calls.filter(call => call.path === path)

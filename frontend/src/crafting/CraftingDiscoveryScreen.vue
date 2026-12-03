@@ -172,7 +172,12 @@ const refreshState = computed<'idle' | 'refreshing' | 'loading' | 'failed'>(() =
 
 <template>
   <div class="screen">
-    <PageHeader heading="Crafting Discovery" />
+    <PageHeader heading="Crafting Discovery">
+      <template #buttons>
+        <StaleDataStatus :state="refreshState" :has-data="discovery.hasResult.value" @refresh="onRefresh" />
+      </template>
+      <template v-if="discovery.hasResult.value" #info><TradingPostPriceDisclaimer /></template>
+    </PageHeader>
 
     <div class="results-split">
       <section
@@ -254,14 +259,6 @@ const refreshState = computed<'idle' | 'refreshing' | 'loading' | 'failed'>(() =
             </p>
           </div>
 
-          <template #refresh>
-            <StaleDataStatus
-              :state="refreshState"
-              :has-data="discovery.hasResult.value"
-              @refresh="onRefresh"
-            />
-          </template>
-          <template v-if="discovery.hasResult.value" #info><TradingPostPriceDisclaimer /></template>
         </ResultsTitleRow>
 
         <p

@@ -3,6 +3,11 @@
  * The heading block every page starts with: the page's own name, one optional introductory sentence
  * and the page's actions grouped together (`FRONTEND_UX_GUIDELINES.md` 2, 3).
  *
+ * The title row (UI_SPEC section 11): the page's buttons stand in the same row as the title, at fixed
+ * places from the right: the info place (fixed width, reserved even when a page has no info button), a
+ * small gap, then the `buttons` slot (the page's `StaleDataStatus`: status label, Back, Refresh). Pages
+ * never position these buttons themselves.
+ *
  * The heading is the page's only `h1` and is focusable programmatically (`tabindex="-1"`), which is
  * how the shell points assistive technology and the keyboard at the newly opened page.
  */
@@ -32,6 +37,11 @@ defineExpose({ focusHeading: (options?: FocusOptions) => headingEl.value?.focus(
     <div v-if="$slots.actions !== undefined" class="page-actions" data-test="page-actions">
       <slot name="actions" />
     </div>
+
+    <div v-if="$slots.buttons !== undefined || $slots.info !== undefined" class="page-head__buttons" data-test="page-buttons">
+      <slot name="buttons" />
+      <div class="page-head__info" data-test="page-info"><slot name="info" /></div>
+    </div>
   </div>
 </template>
 
@@ -39,4 +49,10 @@ defineExpose({ focusHeading: (options?: FocusOptions) => headingEl.value?.focus(
 <style scoped>
 .page-head__title { display: flex; align-items: center; gap: 8px; }
 .page-head__title h1 { margin: 0; }
+.page-head__buttons { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: var(--space-3); margin-left: auto; }
+/* The fixed info place: Refresh stands at the same position on every page, whatever info buttons follow it. */
+.page-head__info { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: var(--space-2); }
+@media (min-width: 700px) {
+  .page-head__info { width: 14rem; flex-wrap: nowrap; }
+}
 </style>

@@ -125,7 +125,10 @@ async function reservationPresentation(page, gridSelector, quantity, source) {
   const note = notes.locator('[data-test="reservation-note"]')
   assert.equal(await note.count(), 1, 'Duplicate stacks must not repeat the item note within a grid')
   const content = await text(note)
-  for (const fact of ['Copper Ore', String(quantity), source]) assert.ok(content.includes(fact), `Reservation note omitted ${fact}: ${content}`)
+  for (const fact of ['Copper Ore', String(quantity)]) assert.ok(content.includes(fact), `Reservation note omitted ${fact}: ${content}`)
+  // The source is named by the list heading "<section> · Set aside" (UI_SPEC section 1), not repeated per line.
+  const heading = await text(notes.locator('[data-test="reservation-notes-heading"]'))
+  assert.ok(heading.endsWith('· Set aside') && heading.toLowerCase().includes(source.split(' ')[0]), `Reservation list heading unexpected: ${heading}`)
   const layout = await section.evaluate((element, selector) => {
     const grid = element.querySelector(selector).getBoundingClientRect()
     const notes = element.querySelector('[data-test="reservation-notes"]')
