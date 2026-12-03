@@ -5,6 +5,7 @@ import type { SelectorOptions } from '@/api/types'
 import type { SyncApi } from '@/api/syncApi'
 import CraftingProfitScreen from '../CraftingProfitScreen.vue'
 import CraftingProfitTable from '../CraftingProfitTable.vue'
+import { chooseScope, scopeValue } from './chooseScope'
 
 const completedSyncApi: SyncApi = {
   async startAccountSync() { return { taskId: 'account', operation: 'ACCOUNT_SYNC', statusUrl: '/api/sync/tasks/account' } },
@@ -134,8 +135,9 @@ describe('CraftingProfitScreen', () => {
 
     expect(api.profitRequests).toEqual([{}])
     expect(wrapper.findAll('[data-test="profit-row"]')).toHaveLength(allRows.length)
-    expect(wrapper.find('[data-test="scope-selector"]').findAll('option').at(0)?.text()).toBe('All')
-    expect((wrapper.find('[data-test="scope-selector"]').element as HTMLSelectElement).value).toBe('ALL')
+    await wrapper.get('[data-test="scope-selector"]').trigger('click')
+    expect(wrapper.get('[data-test="scope-selector-list"]').findAll('[role="option"]').at(0)?.text()).toBe('All')
+    expect(scopeValue(wrapper, 'scope-selector')).toBe('ALL')
   })
 
   it('takesTheSettingsControlStateFromTheResponseEcho', async () => {
@@ -155,7 +157,7 @@ describe('CraftingProfitScreen', () => {
     const api = new FakeCraftingApi()
     const wrapper = await openScreen(api)
 
-    await wrapper.find('[data-test="scope-selector"]').setValue('CHARACTER_DISCIPLINE|Armorsmith|500|Nbt Anch')
+    await chooseScope(wrapper, 'scope-selector', 'CHARACTER_DISCIPLINE|Armorsmith|500|Nbt Anch')
     await flushPromises()
 
     expect(api.profitRequests.at(1)).toEqual({
@@ -168,7 +170,7 @@ describe('CraftingProfitScreen', () => {
     const api = new FakeCraftingApi()
     const wrapper = await openScreen(api)
 
-    await wrapper.find('[data-test="scope-selector"]').setValue('DISCIPLINE|Chef')
+    await chooseScope(wrapper, 'scope-selector', 'DISCIPLINE|Chef')
     await flushPromises()
     await wrapper.find('[data-test="setting-allowBuying"]').setValue(true)
     await afterSettingsDebounce()
@@ -214,7 +216,7 @@ describe('CraftingProfitScreen', () => {
     const api = new FakeCraftingApi()
     const wrapper = await openScreen(api)
 
-    await wrapper.find('[data-test="scope-selector"]').setValue('DISCIPLINE|Chef')
+    await chooseScope(wrapper, 'scope-selector', 'DISCIPLINE|Chef')
     await flushPromises()
     await wrapper.find('[data-test="setting-useOwnMats"]').setValue(false)
     await afterSettingsDebounce()
@@ -257,7 +259,7 @@ describe('CraftingProfitScreen', () => {
     const api = new FakeCraftingApi()
     const wrapper = await openScreen(api)
 
-    await wrapper.find('[data-test="scope-selector"]').setValue('CHARACTER_DISCIPLINE|Chef|400|Sat Anat')
+    await chooseScope(wrapper, 'scope-selector', 'CHARACTER_DISCIPLINE|Chef|400|Sat Anat')
     await flushPromises()
 
     const withoutThatCharacter: SelectorOptions = {
@@ -269,7 +271,7 @@ describe('CraftingProfitScreen', () => {
     await wrapper.find('[data-test="stale-refresh"]').trigger('click')
     await flushPromises()
 
-    expect((wrapper.find('[data-test="scope-selector"]').element as HTMLSelectElement).value).toBe('ALL')
+    expect(scopeValue(wrapper, 'scope-selector')).toBe('ALL')
     expect(api.profitRequests.at(2)).toEqual({ scope: { kind: 'ALL' }, settings: DEFAULT_SETTINGS })
   })
 
@@ -334,9 +336,9 @@ describe('CraftingProfitScreen', () => {
     api.profitHandler = (_request, callIndex) =>
       callIndex === 1 ? slowFirstScope.promise : Promise.resolve(profitResponse([profitableRow], 'DISCIPLINE'))
 
-    await wrapper.find('[data-test="scope-selector"]').setValue('DISCIPLINE|Chef')
+    await chooseScope(wrapper, 'scope-selector', 'DISCIPLINE|Chef')
     await flushPromises()
-    await wrapper.find('[data-test="scope-selector"]').setValue('DISCIPLINE|Huntsman')
+    await chooseScope(wrapper, 'scope-selector', 'DISCIPLINE|Huntsman')
     await flushPromises()
 
     slowFirstScope.resolve(profitResponse([lessProfitableRow, noResultRow], 'DISCIPLINE'))
@@ -558,9 +560,9 @@ describe('CraftingProfitScreen', () => {
         ? slowFirstScope.promise
         : Promise.resolve(profitResponse([{ ...profitableRow, totalProfitCopper: 111 }], 'DISCIPLINE'))
 
-    await wrapper.find('[data-test="scope-selector"]').setValue('DISCIPLINE|Chef')
+    await chooseScope(wrapper, 'scope-selector', 'DISCIPLINE|Chef')
     await flushPromises()
-    await wrapper.find('[data-test="scope-selector"]').setValue('DISCIPLINE|Huntsman')
+    await chooseScope(wrapper, 'scope-selector', 'DISCIPLINE|Huntsman')
     await flushPromises()
     await selectRecipe(wrapper, profitableRow.outputName as string)
     expect(detailTotalProfit(wrapper)).toBe('+1s 11c')

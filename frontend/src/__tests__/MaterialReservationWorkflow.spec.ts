@@ -11,6 +11,7 @@ import {
 } from '@/crafting/__tests__/fixtures'
 import { pendingProfitSearch } from '@/materials/profitSearchIntent'
 import { resetMaterialProtection, useMaterialProtection } from '@/materials/materialProtectionState'
+import { chooseScope, scopeValue } from '../crafting/__tests__/chooseScope'
 
 const ACCOUNT = 'aaaaaaaa-0000-0000-0000-000000000235'
 const ITEM = 19697
@@ -316,7 +317,7 @@ describe('reservation edits through the real kept-alive workspace', () => {
 
   it('prefills cached ingredient search with one default calculation and keeps the display limit and browser history', async () => {
     const app = await open()
-    await app.get('[data-test="scope-selector"]').setValue('DISCIPLINE|Chef')
+    await chooseScope(app, 'scope-selector', 'DISCIPLINE|Chef')
     await flushPromises()
     await app.get('[data-test="max-displayed"]').setValue('7')
     await app.get('[data-test="max-displayed"]').trigger('change')
@@ -336,7 +337,7 @@ describe('reservation edits through the real kept-alive workspace', () => {
     expect(calls(TABLE)).toHaveLength(before + 1)
     expect(lastRequest().settings).toBeUndefined()
     expect(calls(DETAIL)).toHaveLength(0)
-    expect((app.get('[data-test="scope-selector"]').element as HTMLSelectElement).value).toBe('ALL')
+    expect(scopeValue(app, 'scope-selector')).toBe('ALL')
     expect((app.get('[data-test="max-displayed"]').element as HTMLInputElement).value).toBe('7')
     window.history.back()
     await vi.waitFor(() => expect(app.find('[data-test="bank-screen"]').exists()).toBe(true))

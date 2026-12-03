@@ -422,8 +422,11 @@ function answerApi(context) {
     return sendJson(200, {
       defaultScopeKind: 'ALL',
       disciplines: ['Armorsmith', 'Chef', 'Weaponsmith'],
-      characterOptionCount: 0,
-      characterOptions: []
+      characterOptionCount: 2,
+      characterOptions: [
+        { characterName: 'Nbt Anchorite', discipline: 'Armorsmith', rating: 500, active: true },
+        { characterName: 'Sat Anatomist', discipline: 'Armorsmith', rating: 500, active: false }
+      ]
     })
   }
   if (url.pathname === '/api/crafting/profit') {
@@ -687,6 +690,29 @@ async function run() {
         'on that port. Nothing was checked.'
     )
     record('page served by this script', `${stub.servedCount()} requests answered so far`)
+
+    // 0. Geometry at 1024, 1280 and 1440 px: the top navigation stays on one line, and the scope
+    // selector's popup shows readable, distinguishable character names inside the viewport.
+    for (const width of [1024, 1280, 1440]) {
+      await page.setViewportSize({ width, height: 900 })
+      const nav = await page.$eval('[data-test="screen-nav"]', (element) => {
+        const tops = [...element.querySelectorAll('a')].map((link) => Math.round(link.getBoundingClientRect().top))
+        const header = element.closest('header').getBoundingClientRect()
+        return { tops, headerHeight: header.height, right: element.getBoundingClientRect().right }
+      })
+      check(new Set(nav.tops).size === 1 && nav.right <= width,
+        `At ${width}px the top navigation wrapped or overflowed (tops ${nav.tops.join(',')}, right ${nav.right}).`)
+      await page.click('[data-test="scope-selector"]')
+      const names = await page.$$eval('[data-test="scope-selector-list"] .scope-row > span[title]', (spans) =>
+        spans.map((span) => ({ width: span.getBoundingClientRect().width, right: span.getBoundingClientRect().right,
+          clipped: span.scrollWidth > span.clientWidth })))
+      check(names.length === 2 && names.every((name) => name.width >= 100 && !name.clipped && name.right <= width),
+        `At ${width}px the character names in the scope list were too narrow, clipped or off-screen ` +
+          `(${JSON.stringify(names)}).`)
+      await page.keyboard.press('Escape')
+      record(`geometry ${width}px`, 'navigation on one line; character names readable')
+    }
+    await page.setViewportSize(WIDE)
 
     // 1. Wide: the comparison region and the detail region sit side by side, both bounded.
     const wideResults = await boxOf(page, '[data-test="results-region"]')
@@ -1652,7 +1678,8 @@ async function run() {
     )
 
     // 11. A replacement calculation that no longer contains the selected recipe clears the detail.
-    await page.selectOption('[data-test="scope-selector"]', 'DISCIPLINE|Chef')
+    await page.click('[data-test="scope-selector"]')
+    await page.click('[data-test="scope-selector-list"] [data-scope-option-id="DISCIPLINE|Chef"]')
     await page.waitForSelector('[data-test="detail-placeholder"]', { timeout: TIMEOUT_MS })
     check(
       (await page.$('[data-test="profit-row"][aria-current="true"]')) === null,

@@ -7,10 +7,20 @@ import type { ScopeRequest, SelectorOptions } from '@/api/types'
  * Every entry is built from facts the backend supplied; no discipline list, character or rating is
  * invented here, and no eligibility rule is applied.
  */
+/** The columns of a character-discipline entry in the shared selector. */
+export interface ScopeParts {
+  discipline: string
+  rating: number
+  characterName: string
+  active: boolean
+}
+
 export interface ScopeOption {
   /** Stable identity of this entry, used as the `<select>` value and to re-find it after a reload. */
   id: string
   label: string
+  /** Set only for a character discipline; All and discipline-only entries are plain text. */
+  parts?: ScopeParts
   request: ScopeRequest
 }
 
@@ -38,6 +48,7 @@ export function buildScopeOptions(options: SelectorOptions): ScopeOption[] {
   const characterOptions = options.characterOptions.map<ScopeOption>((option) => ({
     id: `${CHARACTER_DISCIPLINE_SCOPE_KIND}|${option.discipline}|${option.rating}|${option.characterName}`,
     label: `${option.discipline} lvl ${option.rating} — ${option.characterName}`,
+    parts: { discipline: option.discipline, rating: option.rating, characterName: option.characterName, active: option.active },
     request: {
       kind: CHARACTER_DISCIPLINE_SCOPE_KIND,
       discipline: option.discipline,

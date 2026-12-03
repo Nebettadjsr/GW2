@@ -189,6 +189,11 @@ a {
   padding: 0;
 }
 
+/* Desktop widths keep the navigation on one line; below that public reading pages reflow. */
+@media (min-width: 64rem) {
+  .site-nav__list { flex-wrap: nowrap; }
+}
+
 .site-nav__link {
   display: inline-flex;
   align-items: center;
