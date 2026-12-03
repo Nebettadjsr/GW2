@@ -254,9 +254,11 @@ class CharacterBuildTabsHttpTest {
                 .andExpect(jsonPath("$.tabs.length()").value(2));
         failedRefresh.set(false);
         exec("UPDATE account_source_state SET generation = 3 WHERE source = 'CHARACTERS'");
-        mvc.perform(as(A, ALL, PATH)).andExpect(status().isAccepted())
-                .andExpect(jsonPath("$.reason").value("COVERAGE_INCOMPATIBLE"))
-                .andExpect(jsonPath("$.tabs").doesNotExist());
+        // Roster generation moved on: the stored build is still served at once, labelled stale.
+        mvc.perform(as(A, ALL, PATH)).andExpect(status().isOk())
+                .andExpect(jsonPath("$.state").value("STALE"))
+                .andExpect(jsonPath("$.reason").value("BUILD_TABS_PARENT_CHANGED"))
+                .andExpect(jsonPath("$.tabs.length()").value(2));
     }
 
     @Test

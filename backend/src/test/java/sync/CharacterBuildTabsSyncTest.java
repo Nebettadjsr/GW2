@@ -48,6 +48,7 @@ class CharacterBuildTabsSyncTest {
                 EnvConfig.require("DATABASE_PASSWORD")).schemas(schema).defaultSchema(schema)
                 .locations("classpath:db/migration").load().migrate();
         System.setProperty(Db.TEST_SCHEMA_PROPERTY, schema);
+        model.BuildTabsFocus.clear();
     }
 
     @AfterEach
@@ -255,7 +256,7 @@ class CharacterBuildTabsSyncTest {
         publishRoster(A, "Ana");
         assertEquals("COVERAGE_NOT_PUBLISHED", svc.read(ctx(A_ID, ALL), A, "Ana").reason());
         assertEquals(CharacterBuildTabsService.State.NOT_FOUND, svc.read(ctx(A_ID, ALL), A, "Nobody").state());
-        CharacterBuildTabsSync.sync(A, fetcher(A_ID, new ArrayList<>(), Map.of("/characters/Ana/", "[]")));
+        CharacterBuildTabsSync.sync(A, fetcher(A_ID, new ArrayList<>(), Map.of("/characters/Ana/", TABS)));
         assertEquals(CharacterBuildTabsService.State.AVAILABLE, svc.read(ctx(A_ID, ALL), A, "Ana").state());
         assertEquals("BUILD_TABS_SOURCE_EXPIRED", service(Duration.ofSeconds(-1)).read(ctx(A_ID, ALL), A, "Ana").reason());
         assertEquals("BUILD_TABS_GRANT_REQUIRED", svc.read(ctx(A_ID, AccountGrant.ACCOUNT, AccountGrant.CHARACTERS,
@@ -264,8 +265,63 @@ class CharacterBuildTabsSyncTest {
                 AccountGrant.BUILDS), A, "Ana").reason());
         publishRoster(A, "Ana");
         var r = svc.read(ctx(A_ID, ALL), A, "Ana");
+        // Owner 2026-12-03: a stored build is shown at once, even when the roster generation moved on.
+        assertEquals(CharacterBuildTabsService.State.STALE, r.state());
+        assertEquals("BUILD_TABS_PARENT_CHANGED", r.reason());
+        assertNotNull(r.tabs());
+    }
+
+    @Test
+    void incompatibleCoverageWithoutAStoredBuildForTheCharacterStaysPendingNotEmpty() throws Exception {
+        publishRoster(A, "Ana", "Bo");
+        CharacterBuildTabsSync.sync(A, fetcher(A_ID, new ArrayList<>(), Map.of("/characters/Ana/", TABS, "/characters/Bo/", "[]")));
+        publishRoster(A, "Ana", "Bo");
+        var r = service(Duration.ofHours(1)).read(ctx(A_ID, ALL), A, "Bo");
         assertEquals("COVERAGE_INCOMPATIBLE", r.reason());
-        assertNull(r.tabs(), "absent/incompatible tabs never read as []");
+        assertNull(r.tabs(), "no stored build: never read as []");
+    }
+
+    @Test
+    void shownCharacterIsFetchedAndPublishedBeforeTheRest() throws Exception {
+        publishRoster(A, "Ana", "Bo", "Cy");
+        model.BuildTabsFocus.clear();
+        var svc = service(Duration.ofHours(1));
+        assertEquals("COVERAGE_NOT_PUBLISHED", svc.read(ctx(A_ID, ALL), A, "Cy").reason(), "records Cy as shown");
+        List<String> urls = new ArrayList<>();
+        List<String> readableAfterFirst = new ArrayList<>();
+        var f = fetcher(A_ID, urls, Map.of("/characters/Cy/", TABS, "/characters/Ana/", TABS, "/characters/Bo/", TABS));
+        AccountSync.AuthFetcher watching = url -> {
+            if (url.contains("/characters/Ana/") || url.contains("/characters/Bo/")) {
+                // The shown character is already readable while the others are still being fetched.
+                var r = svc.read(ctx(A_ID, ALL), A, "Cy");
+                readableAfterFirst.add(r.state() + ":" + (r.tabs() == null ? 0 : r.tabs().size()));
+            }
+            return f.get(url);
+        };
+        CharacterBuildTabsSync.sync(A, watching);
+        var characterUrls = urls.stream().filter(u -> u.contains("/characters/")).toList();
+        assertTrue(characterUrls.get(0).contains("/characters/Cy/"), "shown character first: " + characterUrls);
+        assertEquals(List.of("AVAILABLE:2", "AVAILABLE:2"), readableAfterFirst);
+        assertEquals(6, count("SELECT count(*) FROM character_build_tabs"), "final publication covers every character");
+        assertEquals(2, generation(A, "CHARACTER_BUILD_TABS"), "early publication, then the full one");
+    }
+
+    @Test
+    void firstPublicationHookRunsOnceAfterTheShownCharacterOnly() throws Exception {
+        publishRoster(A, "Ana", "Bo");
+        model.BuildTabsFocus.clear();
+        model.BuildTabsFocus.shown(A, "Bo");
+        int[] hook = new int[1];
+        long[] tabsAtHook = new long[1];
+        CharacterBuildTabsSync.sync(A, fetcher(A_ID, new ArrayList<>(), Map.of("/characters/Ana/", TABS, "/characters/Bo/", TABS)),
+                () -> { hook[0]++; tabsAtHook[0] = count("SELECT count(*) FROM character_build_tabs"); });
+        assertEquals(1, hook[0]);
+        assertEquals(2, tabsAtHook[0], "only the shown character was published at that point");
+        // No hint or a single character: no early publication.
+        model.BuildTabsFocus.clear();
+        CharacterBuildTabsSync.sync(A, fetcher(A_ID, new ArrayList<>(), Map.of("/characters/Ana/", TABS, "/characters/Bo/", TABS)),
+                () -> hook[0]++);
+        assertEquals(1, hook[0]);
     }
 
     @Test

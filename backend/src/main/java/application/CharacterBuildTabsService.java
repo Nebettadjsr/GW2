@@ -81,6 +81,7 @@ public class CharacterBuildTabsService {
                     "The verified key is restricted from an endpoint build tabs need.");
         }
         Snapshot snapshot;
+        model.BuildTabsFocus.shown(scope, name);
         snapshot = DataStoreException.translate(() -> connections.snapshot(con -> repository.load(con, scope, name)));
         if (snapshot.parent().isEmpty()) {
             return denied(State.PENDING, "PARENT_NOT_PUBLISHED",
@@ -110,6 +111,27 @@ public class CharacterBuildTabsService {
         }
         var builds = snapshot.builds().get();
         long covered = snapshot.coveredParentGeneration().get();
+        boolean refreshingNow = coordinator != null
+                && coordinator.isRefreshing(scope, AccountSyncStateRepository.CHARACTER_BUILD_TABS);
+        boolean failedNow = coordinator != null
+                && coordinator.lastRefreshFailed(scope, AccountSyncStateRepository.CHARACTER_BUILD_TABS);
+        if (snapshot.tabs().isEmpty() && (refreshingNow || failedNow)) {
+            // A refresh publishes the shown character first: the others have no stored build yet.
+            if (!refreshingNow) {
+                return new Result(State.UNAVAILABLE, "REFRESH_FAILED",
+                        "The build-tab refresh failed and no build tabs are stored for this character yet.",
+                        name, parentAt, parentGeneration, null, null, null, null);
+            }
+            return pending("REFRESH_IN_PROGRESS", "This character's build tabs are being refreshed.",
+                    name, parentAt, parentGeneration, builds.completedAt(), builds.generation(), covered);
+        }
+        if (covered != parentGeneration && !snapshot.tabs().isEmpty()) {
+            // A stored build is shown at once, even when old: only the stale label tells it apart.
+            return new Result(State.STALE, "BUILD_TABS_PARENT_CHANGED",
+                    "The character roster changed since these builds were saved; showing the last saved data.",
+                    name, parentAt, parentGeneration, builds.completedAt(), builds.generation(), covered,
+                    snapshot.tabs(), snapshot.metadata());
+        }
         if (covered != parentGeneration) {
             return pending("COVERAGE_INCOMPATIBLE",
                     "Build tabs describe an older character roster; they are pending for the current one.",

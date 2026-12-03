@@ -60,15 +60,43 @@ public final class CharacterBuildTabsSync {
         return "https://api.guildwars2.com/v2/characters/" + enc + "/buildtabs?tabs=all&v=" + SCHEMA_VERSION;
     }
 
+    /** Work that runs once the shown character's build is readable, before the rest are fetched. */
+    @FunctionalInterface
+    interface AfterFirstPublication {
+        void run() throws Exception;
+    }
+
     static void sync(AccountScope scope, AccountSync.AuthFetcher fetcher) throws Exception {
+        sync(scope, fetcher, () -> { });
+    }
+
+    /**
+     * The character the account was last shown is fetched and published first (rows, coverage and marker
+     * in its own transaction), so its build is readable after one request instead of after the whole
+     * roster. The other characters follow and a final publication replaces every row as before.
+     */
+    static void sync(AccountScope scope, AccountSync.AuthFetcher fetcher, AfterFirstPublication afterFirst)
+            throws Exception {
         AccountSync.requireCredentialOwner(scope, fetcher);
         Capture capture;
         try (Connection con = Db.open()) {
             capture = capture(con, scope);
         }
+        List<String> order = new ArrayList<>(capture.names());
+        String first = model.BuildTabsFocus.of(scope).filter(order::contains).orElse(null);
+        if (first != null) {
+            order.remove(first);
+            order.add(0, first);
+        }
         Map<String, List<Tab>> fetched = new LinkedHashMap<>();
-        for (String name : capture.names()) {
+        for (String name : order) {
             fetched.put(name, CharacterBuildTabsParser.parse(fetcher.get(url(name))));
+            if (first != null && fetched.size() == 1 && order.size() > 1) {
+                try (Connection con = Db.open()) {
+                    publish(con, scope, capture, Map.copyOf(fetched), java.time.Clock.systemUTC(), false);
+                }
+                afterFirst.run();
+            }
         }
         try (Connection con = Db.open()) {
             publish(con, scope, capture, fetched, java.time.Clock.systemUTC());
@@ -100,6 +128,14 @@ public final class CharacterBuildTabsSync {
     static AccountSourcePublication.Published publish(Connection con, AccountScope scope, Capture capture,
                                                       Map<String, List<Tab>> fetched, java.time.Clock clock)
             throws Exception {
+        return publish(con, scope, capture, fetched, clock, true);
+    }
+
+    /** {@code replaceAll} false replaces only the supplied characters' rows (the early shown-first publication). */
+    static AccountSourcePublication.Published publish(Connection con, AccountScope scope, Capture capture,
+                                                      Map<String, List<Tab>> fetched, java.time.Clock clock,
+                                                      boolean replaceAll)
+            throws Exception {
         return new AccountSourcePublication(clock).publish(
                 con, scope, AccountSyncStateRepository.CHARACTER_BUILD_TABS,
                 (tx, owner, runTs) -> {
@@ -108,13 +144,23 @@ public final class CharacterBuildTabsSync {
                     if (current.isEmpty() || current.get().generation() != capture.parentGeneration()) {
                         throw new ParentChangedException();
                     }
-                    try (PreparedStatement ps = tx.prepareStatement(
-                            "DELETE FROM character_build_tabs WHERE account_id = ?")) {
-                        ps.setObject(1, owner.accountId());
-                        ps.executeUpdate();
+                    if (replaceAll) {
+                        try (PreparedStatement ps = tx.prepareStatement(
+                                "DELETE FROM character_build_tabs WHERE account_id = ?")) {
+                            ps.setObject(1, owner.accountId());
+                            ps.executeUpdate();
+                        }
                     }
                     for (var character : fetched.entrySet()) {
                         long characterId = characterId(tx, owner, character.getKey());
+                        if (!replaceAll) {
+                            try (PreparedStatement ps = tx.prepareStatement(
+                                    "DELETE FROM character_build_tabs WHERE account_id = ? AND character_id = ?")) {
+                                ps.setObject(1, owner.accountId());
+                                ps.setLong(2, characterId);
+                                ps.executeUpdate();
+                            }
+                        }
                         for (Tab tab : character.getValue()) insertTab(tx, owner, characterId, tab, runTs);
                     }
                     try (PreparedStatement ps = tx.prepareStatement("""

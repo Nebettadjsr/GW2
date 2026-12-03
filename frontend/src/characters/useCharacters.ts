@@ -204,7 +204,11 @@ export function useCharacters(
     for (let attempt = 0; attempt <= EQUIPMENT_MAX_COVER_RETRIES; attempt += 1) {
       if (!live()) return
       const accepted = await api.startBuildTabsRefresh()
-      if (!live() || !(await awaitTask(accepted.statusUrl)) || !live()) return
+      // The refresh publishes the shown character first: read it while the task still runs.
+      const readShownWhileRunning = async (): Promise<void> => {
+        if (live() && !buildTabs.value?.length) await loadBuildTabs(name)
+      }
+      if (!live() || !(await awaitTask(accepted.statusUrl, readShownWhileRunning)) || !live()) return
       if (accepted.coversRequest !== false) { await loadBuildTabs(name); return }
     }
     throw new Error('Build refresh is still waiting for another update')
@@ -485,7 +489,7 @@ export function useCharacters(
   }
 
   /** Resolves true on success, false when the workspace/account is no longer current. */
-  async function awaitTask(statusUrl: string): Promise<boolean> {
+  async function awaitTask(statusUrl: string, whileRunning?: () => Promise<void>): Promise<boolean> {
     for (let poll = 0; poll < EQUIPMENT_MAX_POLLS; poll += 1) {
       if (!current()) return false
       const status = await tasks.readTaskStatus(statusUrl)
@@ -496,6 +500,7 @@ export function useCharacters(
       }
       await sleep(EQUIPMENT_POLL_MS)
       if (!current()) return false
+      if (whileRunning) await whileRunning()
     }
     throw new Error('The equipment update is taking longer than expected.')
   }
