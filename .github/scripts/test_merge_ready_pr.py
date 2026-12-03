@@ -117,9 +117,14 @@ class MergeGateTest(unittest.TestCase):
     def test_skipped_suites_of_a_documentation_only_change_allow_merge(self):
         pr, issue, comments, checks, files = fixtures()
         for check in checks:
-            if check["name"] != "Workflow checks":
+            if check["name"] not in {"Workflow checks", "Change scope"}:
                 check["conclusion"] = "skipped"
         self.assertIsNone(gate.ready_reason(pr, issue, comments, checks, files, REPO))
+        scope = next(check for check in checks if check["name"] == "Change scope")
+        for conclusion in ("failure", "skipped"):
+            scope["conclusion"] = conclusion
+            self.assertIn("CI checks", gate.ready_reason(pr, issue, comments, checks, files, REPO))
+        scope["conclusion"] = "success"
         checks[0]["conclusion"] = "cancelled"
         self.assertIn("CI checks", gate.ready_reason(pr, issue, comments, checks, files, REPO))
 

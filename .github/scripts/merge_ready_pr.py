@@ -19,7 +19,9 @@ from harness_paths import needs_supervised_merge
 
 
 REQUIRED_CHECKS = {"Backend tests (Maven)", "Frontend tests (Vitest)", "Coverage KPI report", "Workflow checks",
-                   "Container smoke (Compose)"}
+                   "Container smoke (Compose)", "Change scope"}
+# Change scope itself must succeed: only a successful scope decision may justify skipped suites.
+NEVER_SKIPPED = {"Change scope", "Workflow checks"}
 # "skipped": CI skips the application suites for documentation-only changes (ci.yml, Change scope).
 PASSING = {"success", "skipped"}
 BOT_LOGIN = "chatgpt-codex-connector[bot]"
@@ -121,7 +123,8 @@ def checks_green(checks: list[dict]) -> bool:
             by_name[check["name"]].append(check)
     return all(
         by_name[name]
-        and all(check.get("status") == "completed" and check.get("conclusion") in PASSING
+        and all(check.get("status") == "completed"
+                and check.get("conclusion") in ({"success"} if name in NEVER_SKIPPED else PASSING)
                 for check in by_name[name])
         for name in REQUIRED_CHECKS
     )
