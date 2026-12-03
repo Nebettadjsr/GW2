@@ -357,6 +357,9 @@ const inventoryProblem = computed(() => {
           <button v-if="buildState?.state !== 'NOT_FOUND'" type="button" data-test="builds-recheck" :disabled="c.buildPhase.value === 'loading'"
             @click="c.loadBuildTabs(c.selectedName.value!)">Check again</button>
         </div>
+        <p v-else-if="buildState?.state === 'STALE' && c.buildTabs.value?.length" class="notice" role="status" data-test="builds-stale">
+          Showing the last saved builds; they may be out of date{{ automatic.updating.value ? ', updating…' : '' }}.
+        </p>
         <p v-else-if="c.buildIsRetained.value && !automatic.updating.value" class="notice" data-test="builds-retained">Showing previously saved builds.</p>
         <p v-if="c.buildTabs.value && c.buildTabs.value.length === 0" class="meta" data-test="builds-none">No saved builds are listed for this character.</p>
         <BuildsPanel v-if="c.buildTabs.value?.length" :tabs="c.buildTabs.value" :selected="c.shownBuild.value?.tab" />

@@ -31,7 +31,14 @@ public class CharacterBuildTabsRepository {
     public record Snapshot(boolean characterFound, Optional<Long> coveredParentGeneration, List<TabView> tabs,
                            Optional<AccountSourceStateRepository.SourceState> parent,
                            Optional<AccountSourceStateRepository.SourceState> builds,
-                           BuildMetadataRepository.Metadata metadata) {
+                           BuildMetadataRepository.Metadata metadata, Optional<java.time.Instant> freshFetchedAt) {
+        public Snapshot(boolean characterFound, Optional<Long> coveredParentGeneration, List<TabView> tabs,
+                        Optional<AccountSourceStateRepository.SourceState> parent,
+                        Optional<AccountSourceStateRepository.SourceState> builds,
+                        BuildMetadataRepository.Metadata metadata) {
+            this(characterFound, coveredParentGeneration, tabs, parent, builds, metadata, Optional.empty());
+        }
+
         public Snapshot(boolean characterFound, Optional<Long> coveredParentGeneration, List<TabView> tabs,
                         Optional<AccountSourceStateRepository.SourceState> parent,
                         Optional<AccountSourceStateRepository.SourceState> builds) {
@@ -62,11 +69,30 @@ public class CharacterBuildTabsRepository {
                 if (rs.next()) covered = Optional.of(rs.getLong(1));
             }
         }
-        if (builds.isEmpty() || covered.isEmpty()) {
-            return new Snapshot(true, covered, List.of(), parent, builds);
+        boolean coherent = builds.isPresent() && covered.isPresent();
+        boolean current = coherent && parent.isPresent() && covered.get() == parent.get().generation();
+        Optional<java.time.Instant> fresh = Optional.empty();
+        if (!current && parent.isPresent()) {
+            // Rows of the shown character published early (no marker/coverage advance) are current when
+            // stored after the published roster; older rows are not.
+            fresh = freshFetchedAt(con, scope, characterId, parent.get().completedAt());
         }
         List<TabView> tabs = tabs(con, scope, characterId);
-        return new Snapshot(true, covered, tabs, parent, builds, metadata(con, tabs));
+        return new Snapshot(true, covered, tabs, parent, builds, metadata(con, tabs), fresh);
+    }
+
+    private static Optional<java.time.Instant> freshFetchedAt(Connection con, AccountScope scope, long characterId,
+                                                              java.time.Instant parentCompletedAt) throws SQLException {
+        try (PreparedStatement ps = con.prepareStatement(
+                "SELECT min(fetched_at) FROM character_build_tabs WHERE account_id = ? AND character_id = ?")) {
+            ps.setObject(1, scope.accountId());
+            ps.setLong(2, characterId);
+            try (ResultSet rs = ps.executeQuery()) {
+                if (!rs.next() || rs.getTimestamp(1) == null) return Optional.empty();
+                var at = rs.getTimestamp(1).toInstant();
+                return at.isBefore(parentCompletedAt) ? Optional.empty() : Optional.of(at);
+            }
+        }
     }
 
     /**

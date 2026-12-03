@@ -236,7 +236,14 @@ class CharacterBuildTabsHttpTest {
         mvc.perform(as(A, ALL, "/api/account/characters/Bo/build-tabs")).andExpect(status().isOk())
                 .andExpect(jsonPath("$.state").value("AVAILABLE"))
                 .andExpect(jsonPath("$.tabs.length()").value(0));
-        exec("DELETE FROM character_build_coverage", "DELETE FROM account_source_state WHERE source = 'CHARACTER_BUILD_TABS'");
+        // Rows stored before the roster was published and without coverage/marker are still a saved build:
+        // shown at once, labelled stale (changed from PENDING: stored builds are never dropped for age).
+        exec("UPDATE character_build_tabs SET fetched_at = '2026-01-01T00:00:00Z'",
+                "DELETE FROM character_build_coverage", "DELETE FROM account_source_state WHERE source = 'CHARACTER_BUILD_TABS'");
+        mvc.perform(as(A, ALL, PATH)).andExpect(status().isOk())
+                .andExpect(jsonPath("$.state").value("STALE"))
+                .andExpect(jsonPath("$.tabs.length()").value(2));
+        exec("DELETE FROM character_build_tab_specializations", "DELETE FROM character_build_tabs");
         mvc.perform(as(A, ALL, PATH)).andExpect(status().isAccepted())
                 .andExpect(jsonPath("$.state").value("PENDING"))
                 .andExpect(jsonPath("$.reason").value("COVERAGE_NOT_PUBLISHED"))
@@ -253,10 +260,45 @@ class CharacterBuildTabsHttpTest {
                 .andExpect(jsonPath("$.reason").value("BUILD_TABS_REFRESH_FAILED"))
                 .andExpect(jsonPath("$.tabs.length()").value(2));
         failedRefresh.set(false);
-        exec("UPDATE account_source_state SET generation = 3 WHERE source = 'CHARACTERS'");
-        mvc.perform(as(A, ALL, PATH)).andExpect(status().isAccepted())
-                .andExpect(jsonPath("$.reason").value("COVERAGE_INCOMPATIBLE"))
-                .andExpect(jsonPath("$.tabs").doesNotExist());
+        // A newer roster publication completes after the stored rows were fetched.
+        exec("UPDATE account_source_state SET generation = 3, completed_at = '" + NOW.plusSeconds(60) + "' WHERE source = 'CHARACTERS'",
+                "UPDATE character_build_tabs SET fetched_at = '" + NOW.minusSeconds(3600) + "'");
+        // Roster generation moved on: the stored build is still served at once, labelled stale.
+        mvc.perform(as(A, ALL, PATH)).andExpect(status().isOk())
+                .andExpect(jsonPath("$.state").value("STALE"))
+                .andExpect(jsonPath("$.reason").value("BUILD_TABS_PARENT_CHANGED"))
+                .andExpect(jsonPath("$.tabs.length()").value(2));
+    }
+
+    @Test
+    void earlyPublishedBuildExpiresByItsOwnFetchTimeEvenWithoutFailureHistory() throws Exception {
+        seedRoster();
+        seedBuilds();
+        // Early publication: no marker/coverage, rows fetched after the roster; failure history is gone.
+        exec("DELETE FROM character_build_coverage", "DELETE FROM account_source_state WHERE source = 'CHARACTER_BUILD_TABS'",
+                "UPDATE account_source_state SET completed_at = '" + NOW.minusSeconds(3 * 3600) + "' WHERE source = 'CHARACTERS'",
+                "UPDATE character_build_tabs SET fetched_at = '" + NOW.minusSeconds(2 * 3600) + "'");
+        failedRefresh.set(false);
+        mvc.perform(as(A, ALL, PATH)).andExpect(status().isOk())
+                .andExpect(jsonPath("$.state").value("STALE"))
+                .andExpect(jsonPath("$.reason").value("BUILD_TABS_SOURCE_EXPIRED"))
+                .andExpect(jsonPath("$.tabs.length()").value(2));
+        exec("UPDATE character_build_tabs SET fetched_at = '" + NOW.minusSeconds(60) + "'");
+        mvc.perform(as(A, ALL, PATH)).andExpect(status().isOk())
+                .andExpect(jsonPath("$.state").value("AVAILABLE"));
+    }
+
+    @Test
+    void earlyPublishedRowsOlderThanTheRosterStayVisibleAsStaleWithoutMarker() throws Exception {
+        seedRoster();
+        seedBuilds();
+        exec("DELETE FROM character_build_coverage", "DELETE FROM account_source_state WHERE source = 'CHARACTER_BUILD_TABS'",
+                "UPDATE character_build_tabs SET fetched_at = '" + NOW.minusSeconds(3600) + "'");
+        failedRefresh.set(true);
+        mvc.perform(as(A, ALL, PATH)).andExpect(status().isOk())
+                .andExpect(jsonPath("$.state").value("STALE"))
+                .andExpect(jsonPath("$.reason").value("BUILD_TABS_PARENT_CHANGED"))
+                .andExpect(jsonPath("$.tabs.length()").value(2));
     }
 
     @Test

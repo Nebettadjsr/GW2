@@ -46,11 +46,16 @@ public class AccountRefreshGateway {
 
     public void syncCharacterBuildTabs(model.AccountScope scope, AccountSync.AuthFetcher fetcher)
             throws Exception {
-        // Metadata repair stays outside the account publication: stored references first (so metadata
-        // recovers even when the refresh below fails), then those the successful publication added.
+        // Metadata repair stays outside the account publication.
         BuildMetadataRepair repair = new BuildMetadataRepair(this::fetchBuildMetadata, java.time.Clock.systemUTC());
-        repair.repairStored(scope);
-        CharacterBuildTabsSync.sync(scope, fetcher);
+        // Shown character first: its metadata is resolved as soon as its build is published, and a
+        // failed refresh still repairs what is stored. Metadata that is already cached is not fetched again.
+        try {
+            CharacterBuildTabsSync.sync(scope, fetcher, () -> repair.repairStored(scope));
+        } catch (Exception failed) {
+            repair.repairStored(scope);
+            throw failed;
+        }
         repair.repairStored(scope);
     }
 
