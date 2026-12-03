@@ -20,6 +20,8 @@ from harness_paths import needs_supervised_merge
 
 REQUIRED_CHECKS = {"Backend tests (Maven)", "Frontend tests (Vitest)", "Coverage KPI report", "Workflow checks",
                    "Container smoke (Compose)"}
+# "skipped": CI skips the application suites for documentation-only changes (ci.yml, Change scope).
+PASSING = {"success", "skipped"}
 BOT_LOGIN = "chatgpt-codex-connector[bot]"
 REVIEW_MARKER = "<!-- codex-pull-request-review-summary -->"
 REVIEW_STATE = re.compile(r"<!-- codex-review-state:v1 (\{.*?\}) -->", re.DOTALL)
@@ -119,7 +121,7 @@ def checks_green(checks: list[dict]) -> bool:
             by_name[check["name"]].append(check)
     return all(
         by_name[name]
-        and all(check.get("status") == "completed" and check.get("conclusion") == "success"
+        and all(check.get("status") == "completed" and check.get("conclusion") in PASSING
                 for check in by_name[name])
         for name in REQUIRED_CHECKS
     )

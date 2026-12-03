@@ -22,12 +22,50 @@ permissions:
   contents: read
 
 jobs:
+  # Documentation-only changes (Markdown outside .github/, anything under docs/) cannot change what the
+  # application suites test, so the heavy jobs are skipped for them. GitHub counts a skipped required
+  # check as passed; the merge gate accepts it too. Workflow checks (with the link check) always run.
+  changes:
+    name: Change scope
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      code: ${{ steps.scope.outputs.code }}
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+
+      - name: Decide whether application code changed
+        id: scope
+        shell: bash
+        env:
+          EVENT: ${{ github.event_name }}
+          PR_BASE: ${{ github.event.pull_request.base.sha }}
+          PUSH_BEFORE: ${{ github.event.before }}
+        run: |
+          set -euo pipefail
+          base=""
+          if [ "$EVENT" = "pull_request" ]; then base="$PR_BASE";
+          elif [ "$EVENT" = "push" ] && [ -n "$PUSH_BEFORE" ] && [ "$PUSH_BEFORE" != "0000000000000000000000000000000000000000" ]; then base="$PUSH_BEFORE"; fi
+          if [ -z "$base" ] || ! files=$(git diff --name-only "$base" HEAD); then
+            echo "code=true" >> "$GITHUB_OUTPUT"; echo "No reliable base: full CI."; exit 0
+          fi
+          code=$(printf '%s
+' "$files" | python3 .github/scripts/change_scope.py)
+          echo "code=$code" >> "$GITHUB_OUTPUT"
+          echo "Changed files:"; printf '%s
+' "$files"
+          echo "Application code changed: $code"
+
   # Builds both production images exactly as Compose does (including the backend's Maven quality
   # gates inside the image build), starts the stack and runs the offline smoke from
   # scripts/compose-smoke.sh: health, static UI, proxied read, keyless refusal, session boundary,
   # published ports and schema reuse after a restart. No GW2 key or ArenaNet access is needed.
   container-smoke:
     name: Container smoke (Compose)
+    needs: changes
+    if: needs.changes.outputs.code == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
@@ -60,6 +98,15 @@ jobs:
           sudo apt-get update -qq
           sudo apt-get install -y --no-install-recommends nginx
 
+      - name: Documentation links
+        # Every change, including documentation-only ones: relative links and repository paths must resolve.
+        shell: bash
+        run: |
+          set -euo pipefail
+          report=$(python .github/scripts/check_doc_references.py)
+          echo "$report"
+          grep -q '^No unresolved links or repository paths found' <<<"$report"
+
       - name: Test workflow helpers
         run: |
           python -m unittest discover -s .github/scripts
@@ -68,6 +115,8 @@ jobs:
 
   backend:
     name: Backend tests (Maven)
+    needs: changes
+    if: needs.changes.outputs.code == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 30
 
@@ -153,6 +202,8 @@ jobs:
 
   frontend:
     name: Frontend tests (Vitest)
+    needs: changes
+    if: needs.changes.outputs.code == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 20
 
@@ -218,8 +269,8 @@ jobs:
   coverage-kpi:
     name: Coverage KPI report
     runs-on: ubuntu-latest
-    needs: [backend, frontend]
-    if: always()
+    needs: [changes, backend, frontend]
+    if: always() && needs.changes.outputs.code == 'true'
     steps:
       - uses: actions/checkout@v5
 

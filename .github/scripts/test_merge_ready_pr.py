@@ -114,6 +114,15 @@ class MergeGateTest(unittest.TestCase):
     def test_clean_current_review_and_all_checks_allow_merge(self):
         self.assertIsNone(gate.ready_reason(*fixtures(), REPO))
 
+    def test_skipped_suites_of_a_documentation_only_change_allow_merge(self):
+        pr, issue, comments, checks, files = fixtures()
+        for check in checks:
+            if check["name"] != "Workflow checks":
+                check["conclusion"] = "skipped"
+        self.assertIsNone(gate.ready_reason(pr, issue, comments, checks, files, REPO))
+        checks[0]["conclusion"] = "cancelled"
+        self.assertIn("CI checks", gate.ready_reason(pr, issue, comments, checks, files, REPO))
+
     def test_stale_or_unresolved_review_blocks_merge(self):
         pr, issue, comments, checks, files = fixtures()
         comments[0]["body"] = comments[0]["body"].replace(SHA, "b" * 40)

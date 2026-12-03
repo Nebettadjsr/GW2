@@ -145,10 +145,16 @@ wall-clock time, tokens, API-equivalent cost) rendered by `summarize_claude_run.
   and the ArchUnit rules, and the bounded public API compatibility step.
 - **Frontend tests (Vitest):** lint, unit tests with coverage, type check and build, and the curated
   controlled browser journeys (`npm run smoke:ci`).
-- **Workflow checks:** actionlint and the helper-script tests.
+- **Workflow checks:** actionlint, the documentation link check and the helper-script tests.
 - **Container smoke (Compose):** both images built as Compose builds them, stack started, offline health
   and boundary checks, restart on the managed schema.
 - **Coverage KPI report:** summarizes the product coverage (a warning below 90%, never a failure).
+
+**Documentation-only changes** (owner 2026-12-03): the first job, *Change scope*, compares the change with
+its base. When every changed file is Markdown outside `.github/` or lies under `docs/`, the backend,
+frontend, container smoke and coverage jobs are skipped; they cannot test a documentation change. Workflow
+checks still run, including the link check. GitHub and the merge gate count a skipped required check as
+passed. Any other file, an unknown base or a manual dispatch runs everything.
 
 Commands, layers and limits are in [Test strategy](../docs/TEST_STRATEGY.md); run counts stay in CI.
 Every PR also receives the native Codex review.
