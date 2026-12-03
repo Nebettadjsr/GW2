@@ -556,7 +556,10 @@ describe('EctoSalvageScreen order book pricing', () => {
     expect(calculationFigure(open, 'Dust value after TP fees').text()).toContain(`+${formatCopper(dustNet)}`)
     // Differs from the unit-quote result, which the other tests of this class assert.
     expect(ectoCost).toBeGreaterThan(100 * quote.sellUnitCopper!)
-    expect(open.find('[data-test="tp-about-note"]').exists()).toBe(false)
+    // The 300% cap target needs more than the 5000-deep book, which is now disclosed separately;
+    // the entered quantity itself is fully covered.
+    const notes = open.findAll('[data-test="tp-about-note"]').map((n) => n.text())
+    expect(notes.filter((note) => note.includes('whole amount'))).toHaveLength(0)
   })
 
   it('keeps the unit quote and says so in the dialog while a book is missing, never blocking the result', async () => {
@@ -575,6 +578,38 @@ describe('EctoSalvageScreen order book pricing', () => {
     const notes = open.findAll('[data-test="tp-about-note"]').map((n) => n.text())
     expect(notes.join(' ')).toContain('Ecto order book does not cover the whole amount')
     expect(notes.join(' ')).toContain('Dust order book does not cover the whole amount')
+  })
+
+  it('says separately when only the Luck / Magic Find targets need more than the book covers', async () => {
+    // The book covers 500 Ectos: the entered 100 is fully covered, the 300% cap target needs far more.
+    booksAnswer = books([level(10, 500)], [level(5, 100000)])
+    const open = await openScreen()
+    const notes = open.findAll('[data-test="tp-about-note"]').map((n) => n.text())
+    expect(notes).toHaveLength(1)
+    expect(notes[0]).toContain('Luck / Magic Find targets')
+    expect(notes[0]).toContain('Ecto order book does not cover the Ectos needed')
+  })
+
+  it('keeps polling a stale book until a fresh one is published', async () => {
+    vi.useFakeTimers()
+    try {
+      let call = 0
+      const stale = books([level(10, 20)], [level(5, 10)])
+      stale.books.forEach((book) => { book.fresh = false })
+      const fresh = books([level(10, 5000)], [level(5, 100000)])
+      booksAnswer = stale
+      const open = await openScreen()
+      call = open.findAll('[data-test="tp-about-note"]').length
+      expect(call).toBeGreaterThan(0) // the stale book still covers only part
+      booksAnswer = fresh
+      await vi.advanceTimersByTimeAsync(3_000)
+      await flushPromises()
+      expect(open.findAll('[data-test="tp-about-note"]').filter((n) => n.text().includes('whole amount'))).toHaveLength(0)
+      const bookRequests = requests.filter(({ url }) => url.startsWith('/api/items/order-books') || url.startsWith('/items/order-books'))
+      expect(bookRequests).toHaveLength(2)
+    } finally {
+      vi.useRealTimers()
+    }
   })
 
   it('replaces the red warning with the gold About TP prices button and the Ecto example', async () => {

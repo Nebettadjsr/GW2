@@ -313,6 +313,11 @@ const depthNotes = computed<string[]>(() => {
   if (ecto === 'partial') notes.push('The Ecto order book does not cover the whole amount; the rest uses the best single price.')
   if (dust === 'unit') notes.push('The Dust order book is not available yet, so the Dust uses the best single price.')
   if (dust === 'partial') notes.push('The Dust order book does not cover the whole amount; the rest uses the best single price.')
+  const targetEctos = luckTargets.value.map(target => target.ectosRequired).filter(required => required > 0)
+  const targetEcto = targetEctos.map(required => ectoPrice(required).state)
+  const targetDust = targetEctos.map(required => dustPrice(required).state)
+  if (ecto !== 'partial' && targetEcto.includes('partial')) notes.push('For the Luck / Magic Find targets, the Ecto order book does not cover the Ectos needed; the rest uses the best single price.')
+  if (dust !== 'partial' && targetDust.includes('partial')) notes.push('For the Luck / Magic Find targets, the Dust order book does not cover the Dust recovered; the rest uses the best single price.')
   return notes
 })
 
@@ -436,13 +441,15 @@ function formatToolCost(copper: number, gems: number): string {
   return parts.join(' + ')
 }
 
-/** Reads the stored Ecto and Dust order books; a failure keeps the unit quotes. Polls while one is missing. */
+/** Reads the stored Ecto and Dust order books; a failure keeps the unit quotes. Polls while one is missing or stale, until the background refresh is published. */
 async function loadBooks(poll = 0): Promise<void> {
+  if (poll === 0) window.clearTimeout(bookTimer)
   try {
     const response = await getJson<OrderBooksResponse>(`/items/order-books?ids=${ECTO_ID},${DUST_ID}`)
     if (unmounted) return
     books.value = new Map(response.books.map(book => [book.itemId, book]))
-    if (response.books.some(book => book.state === 'MISSING') && poll < BOOK_MAX_POLLS) {
+    if (response.books.some(book => book.state === 'MISSING' || !book.fresh) && poll < BOOK_MAX_POLLS) {
+      window.clearTimeout(bookTimer)
       bookTimer = window.setTimeout(() => { void loadBooks(poll + 1) }, BOOK_POLL_MS)
     }
   } catch {
