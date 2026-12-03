@@ -549,6 +549,55 @@ async function titleRow1024Journey({ page, origin, step }) {
   step('title row at 1024px: Refresh, info place and Sort by stay beside the title on the roster and in a long-name detail with Back')
 }
 
+/** #658: Discovery controls stay in the left column; Bank/Materials heading rows span exactly the grid. */
+async function layoutRestoreJourney({ page, origin, step }) {
+  await page.goto(`${origin}/#/synchronization`)
+  await connect(page, KEY_A)
+  const TOL = 2
+  const rect = async selector => page.evaluate(sel => {
+    const node = document.querySelector(sel)
+    if (!node) return null
+    const { left, right, top, bottom } = node.getBoundingClientRect()
+    return { left, right, top, bottom }
+  }, selector)
+  await mkdir(join(OUTPUT, 'layout-658'), { recursive: true })
+  const shot = async name => page.screenshot({ path: join(OUTPUT, 'layout-658', `${name}.png`), fullPage: true })
+  await page.setViewportSize({ width: 1440, height: 900 })
+  await go(page, 'discovery')
+  await get(page, 'discovery-results-region').waitFor()
+  const controls = await rect('.discovery-controls'), list = await rect('[data-test="discovery-results-region"]')
+  const heading = await rect('#discovery-results-heading'), aside = await rect('.results-split__aside')
+  assert.ok(controls.right <= list.right + TOL, `Discovery controls are wider than the result list ${JSON.stringify({ controls, list })}`)
+  assert.ok(Math.abs(aside.top - list.top) <= TOL, `detail panel is not level with the result list heading ${JSON.stringify({ aside, list, heading })}`)
+  assert.ok(aside.top >= controls.bottom - TOL, `detail panel starts above the controls bottom ${JSON.stringify({ aside, controls })}`)
+  assert.ok(aside.left >= controls.right, 'detail panel is beside the controls box')
+  for (const width of [1024, 1280, 1440]) { await page.setViewportSize({ width, height: 900 }); await shot(`discovery-${width}`) }
+  step('Discovery at 1440px: controls box inside the left column, detail panel level with the result list heading')
+  await page.setViewportSize({ width: 1440, height: 900 })
+  for (const width of [1024, 1100, 1440]) {
+    await page.setViewportSize({ width, height: 900 })
+    await go(page, 'bank')
+    await get(page, 'bank-slots').first().waitFor()
+    const grid = await rect('[data-test="bank-slots"]'), title = await rect('.bank-tab__header h2')
+    const count = await rect('.bank-tab__header .meta')
+    assert.ok(Math.abs(title.left - grid.left) <= TOL, `Bank title left edge differs from the grid at ${width}px ${JSON.stringify({ title, grid })}`)
+    assert.ok(Math.abs(count.right - grid.right) <= TOL, `Bank slot count right edge differs from the grid at ${width}px ${JSON.stringify({ count, grid })}`)
+    await shot(`bank-${width}`)
+  }
+  step('Bank at 1024, 1100 and 1440px: title at the grid left edge, slot count at the grid right edge')
+  for (const width of [1024, 1280, 1440]) {
+    await page.setViewportSize({ width, height: 900 })
+    await go(page, 'materials')
+    await get(page, 'material-grid').first().waitFor()
+    const grid = await rect('[data-test="material-grid"]'), title = await rect('[data-test="material-category-name"]')
+    assert.ok(Math.abs(title.left - grid.left) <= TOL, `Materials category title left edge differs from the grid at ${width}px ${JSON.stringify({ title, grid })}`)
+    const toggle = await rect('[data-test="category-toggle"]')
+    if (toggle) assert.ok(Math.abs(toggle.right - grid.right) <= TOL, `Select all is not at the grid right edge at ${width}px ${JSON.stringify({ toggle, grid })}`)
+    await shot(`materials-${width}`)
+  }
+  step('Materials at 1024, 1280 and 1440px: category title at the grid left edge')
+}
+
 const forgeCalls = (api, path) => api.calls.filter(call => call.path === path)
 const forgeProjects = api => forgeCalls(api, '/api/mystic-forge/project').map(call => JSON.parse(call.body))
 
@@ -737,7 +786,8 @@ export async function runUserJourneys({ recoveryOnly = false } = {}) {
     ['pending-profit-resize', pendingProfitResize], ['ecto-resize-state', ectoResizeState],
     ['help-dialog-resize', context => modalResize(context, 'help')],
     ['delete-confirmation-resize', context => modalResize(context, 'delete')], ['profit-ordinary-only', forgeJourney], ['mystic-forge', mysticForgeJourney],
-    ['title-row-1024', titleRow1024Journey, { width: 1024, height: 900 }]
+    ['title-row-1024', titleRow1024Journey, { width: 1024, height: 900 }],
+    ['layout-restore-658', layoutRestoreJourney]
   ]
   try {
     console.log(`Bundle: ${requireFreshBundle()}`)

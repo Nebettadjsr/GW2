@@ -724,9 +724,11 @@ describe('CraftingDiscoveryScreen', () => {
     expect(controls.element.contains(calculation.element)).toBe(true)
     expect(controls.element.contains(display.element)).toBe(true)
     expect(display.element.contains(wrapper.find('[data-test="discovery-search"]').element)).toBe(true)
-    // Like Profit's: the controls sit above the split, so the detail panel starts level with the list.
+    // #658: the controls box is back in the left column (a sibling of the results region, before it);
+    // the detail panel is placed on the next grid row by CSS, level with the list heading.
     const split = wrapper.get('.results-split').element
-    expect(split.contains(controls.element)).toBe(false)
+    expect(split.contains(controls.element)).toBe(true)
+    expect(controls.element.nextElementSibling).toBe(wrapper.get('[data-test="discovery-results-region"]').element)
     expect(split.contains(wrapper.get('[data-test="discovery-results-region"]').element)).toBe(true)
     expect(split.contains(wrapper.get('[data-test="discovery-detail"]').element)).toBe(true)
 

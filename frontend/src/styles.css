@@ -1030,7 +1030,20 @@ html {
 .aside-layout__section { display: contents; }
 @media (max-width: 1199.98px) {
   /* Stacked layout: the grid keeps its natural width and stays centred (UI_SPEC sections 1 and 11). */
-  .aside-layout__main { align-self: center; max-width: 100%; min-width: 0; }
+  .aside-layout > .aside-layout__main { align-self: center; max-width: 100%; min-width: 0; }
+  /* A section is one column as wide as its grid, so the heading row spans exactly the grid: title at
+     its left edge, slot count / Select all at its right edge, at every width. */
+  .aside-layout__section {
+    display: grid;
+    grid-template-columns: minmax(0, max-content);
+    justify-content: center;
+    align-self: center;
+    max-width: 100%;
+    min-width: 0;
+  }
+  .aside-layout__section > .aside-layout__main { min-width: 0; max-width: 100%; }
+  /* Notes never widen the column the headings are measured against. */
+  .aside-layout__section > .aside-layout__notes { width: 0; min-width: 100%; }
 }
 @media (min-width: 1200px) {
   .aside-layout {

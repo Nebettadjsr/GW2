@@ -187,46 +187,46 @@ const refreshState = computed<'idle' | 'refreshing' | 'loading' | 'failed'>(() =
       <template v-if="discovery.hasResult.value" #info><TradingPostPriceDisclaimer /></template>
     </PageHeader>
 
-    <!-- Discovery always evaluates one craft per recipe. These are the only calculation
-         controls; search affects the displayed rows, not the backend calculation. -->
-    <section class="discovery-controls" aria-label="Discovery controls">
-      <div class="discovery-controls__top">
-        <div class="discovery-controls__scope" data-test="discovery-calculation-controls">
-          <DiscoveryScopeSelector
-            :options="discovery.scopeOptions.value"
-            :selected-id="discovery.selectedScopeId.value"
-            @select="onScopeSelected"
-          />
-        </div>
-        <div class="discovery-controls__search" data-test="discovery-display-controls">
-          <label class="search">
-            <span>Search</span>
-            <input
-              type="search"
-              data-test="discovery-search"
-              placeholder="Recipe, level, item id, discipline"
-              :value="table.searchText.value"
-              @input="onSearchInput"
+    <div class="results-split results-split--discovery">
+      <!-- Discovery always evaluates one craft per recipe. These are the only calculation
+           controls; search affects the displayed rows, not the backend calculation. -->
+      <section class="discovery-controls" aria-label="Discovery controls">
+        <div class="discovery-controls__top">
+          <div class="discovery-controls__scope" data-test="discovery-calculation-controls">
+            <DiscoveryScopeSelector
+              :options="discovery.scopeOptions.value"
+              :selected-id="discovery.selectedScopeId.value"
+              @select="onScopeSelected"
             />
-          </label>
+          </div>
+          <div class="discovery-controls__search" data-test="discovery-display-controls">
+            <label class="search">
+              <span>Search</span>
+              <input
+                type="search"
+                data-test="discovery-search"
+                placeholder="Recipe, level, item id, discipline"
+                :value="table.searchText.value"
+                @input="onSearchInput"
+              />
+            </label>
+          </div>
         </div>
-      </div>
-      <DiscoverySettingsForm :settings="discovery.settings.value" @apply="onSettingsApplied" />
+        <DiscoverySettingsForm :settings="discovery.settings.value" @apply="onSettingsApplied" />
 
-      <p
-        v-if="discovery.selectorError.value !== null"
-        class="notice notice--warning"
-        data-test="discovery-selector-error"
-      >
-        The character and discipline options could not be loaded, so no discovery calculation was
-        requested — this page has no default character to fall back on.
-        <span class="notice__actions">
-          <button type="button" data-test="discovery-selector-retry" @click="onReload">Try again</button>
-        </span>
-      </p>
-    </section>
+        <p
+          v-if="discovery.selectorError.value !== null"
+          class="notice notice--warning"
+          data-test="discovery-selector-error"
+        >
+          The character and discipline options could not be loaded, so no discovery calculation was
+          requested — this page has no default character to fall back on.
+          <span class="notice__actions">
+            <button type="button" data-test="discovery-selector-retry" @click="onReload">Try again</button>
+          </span>
+        </p>
+      </section>
 
-    <div class="results-split">
       <section
         class="results-split__main stack"
         aria-labelledby="discovery-results-heading"
@@ -373,8 +373,14 @@ const refreshState = computed<'idle' | 'refreshing' | 'loading' | 'failed'>(() =
 </template>
 
 <style scoped>
+/* The controls box sits in the left column above the result list; the detail panel starts on the
+   next grid row, level with the "Discoverable recipes" heading, and the cell beside the box stays empty. */
+@media (min-width: 64rem) {
+  .results-split--discovery > .discovery-controls,
+  .results-split--discovery > .results-split__main { grid-column: 1; }
+  .results-split--discovery > .results-split__aside { grid-column: 2; grid-row: 2; }
+}
 .discovery-controls {
-  margin-bottom: var(--space-5);
   display: flex;
   flex-direction: column;
   gap: var(--space-4);
