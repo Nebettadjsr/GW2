@@ -86,6 +86,19 @@ references and unresolved decisions. Before acceptance, inspect the actual diff,
 spot-check what a report claims (a pass in the criteria table is a claim, not evidence). Required local-only
 checks need supervision, not automatic repeated coding runs.
 
+**Builder check before dispatch (2026-12-03).** Before dispatching a story, let a fresh agent with no
+other context read only the issue body and answer: "You must implement this and cannot ask anyone. List
+only the questions where you would have to guess and a wrong guess would matter, ranked." Put each
+answer into the issue, or batch it as an owner question. Skip it only for one-line fixes.
+
+**Rework cap (2026-12-03).** After two rework rounds on one PR, decide whether the story is too large
+(split it) or a finding is wrong (reject it with a reason in the thread). After three rounds, adjudicate
+every open finding yourself (accept, reject with reason, or follow-up story) before any further run.
+
+**Reading large output safely.** Measure transcripts, CI logs and profiler dumps before reading them
+(`wc -lc`, long-line check), read field extracts and line ranges, cut anything over about 500 characters
+per record, and never print secrets that may sit in logs.
+
 ## Production and repository care
 
 A GitHub merge is separate from production deployment. Deploy only within the owner's publication

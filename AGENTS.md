@@ -143,6 +143,14 @@ are harness paths (see Scope and the harness boundary): propose a change, never 
 - Compare the PR with its linked issue and owning product docs. Flag missing
   criteria that affect observable behavior; cite the criterion and conflicting
   code/test.
+- Check scope in both directions against the issue (its `## Change` list when it has one):
+  **Extra**: any visible or behavioral change the issue does not ask for (layout, widths,
+  positions, texts, defaults, new options), even when it looks like an improvement;
+  **Missing**: an asked-for item with no matching change; **Misunderstood**: an asked-for item
+  built differently than described. When the issue names a reference page or component for one
+  property, copying other properties from it is Extra.
+- Treat the run report as unverified claims, including its design reasons ("kept simple", "per
+  YAGNI"); judge the diff on its merits.
 - Flag removed, skipped or weakened assertions when required behavior is left
   unverified without a sound reason or replacement evidence.
 - Flag any change that weakens a quality gate (see Automated quality gates) or extends its
