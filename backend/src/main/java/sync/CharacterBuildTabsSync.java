@@ -60,15 +60,43 @@ public final class CharacterBuildTabsSync {
         return "https://api.guildwars2.com/v2/characters/" + enc + "/buildtabs?tabs=all&v=" + SCHEMA_VERSION;
     }
 
+    /** Work that runs once the shown character's build is readable, before the rest are fetched. */
+    @FunctionalInterface
+    interface AfterFirstPublication {
+        void run() throws Exception;
+    }
+
     static void sync(AccountScope scope, AccountSync.AuthFetcher fetcher) throws Exception {
+        sync(scope, fetcher, () -> { });
+    }
+
+    /**
+     * The character the account was last shown is fetched and published first (its rows
+     * in its own transaction, without advancing the account-wide marker), so its build is readable after one request instead of after the whole
+     * roster. The other characters follow and a final publication replaces every row as before.
+     */
+    static void sync(AccountScope scope, AccountSync.AuthFetcher fetcher, AfterFirstPublication afterFirst)
+            throws Exception {
         AccountSync.requireCredentialOwner(scope, fetcher);
         Capture capture;
         try (Connection con = Db.open()) {
             capture = capture(con, scope);
         }
+        List<String> order = new ArrayList<>(capture.names());
+        String first = model.BuildTabsFocus.of(scope).filter(order::contains).orElse(null);
+        if (first != null) {
+            order.remove(first);
+            order.add(0, first);
+        }
         Map<String, List<Tab>> fetched = new LinkedHashMap<>();
-        for (String name : capture.names()) {
+        for (String name : order) {
             fetched.put(name, CharacterBuildTabsParser.parse(fetcher.get(url(name))));
+            if (first != null && fetched.size() == 1 && order.size() > 1) {
+                try (Connection con = Db.open()) {
+                    publishShown(con, scope, capture, first, fetched.get(first));
+                }
+                afterFirst.run();
+            }
         }
         try (Connection con = Db.open()) {
             publish(con, scope, capture, fetched, java.time.Clock.systemUTC());
@@ -103,11 +131,7 @@ public final class CharacterBuildTabsSync {
         return new AccountSourcePublication(clock).publish(
                 con, scope, AccountSyncStateRepository.CHARACTER_BUILD_TABS,
                 (tx, owner, runTs) -> {
-                    var current = new AccountSourceStateRepository()
-                            .read(tx, owner, AccountSyncStateRepository.CHARACTERS);
-                    if (current.isEmpty() || current.get().generation() != capture.parentGeneration()) {
-                        throw new ParentChangedException();
-                    }
+                    verifyParent(tx, owner, capture);
                     try (PreparedStatement ps = tx.prepareStatement(
                             "DELETE FROM character_build_tabs WHERE account_id = ?")) {
                         ps.setObject(1, owner.accountId());
@@ -126,6 +150,46 @@ public final class CharacterBuildTabsSync {
                         ps.executeUpdate();
                     }
                 });
+    }
+
+    /**
+     * Early publication of the shown character only: replaces just that character's rows, stamped with the
+     * database clock. It deliberately does not touch the account-wide coverage or the source marker, so the
+     * other characters' old rows keep their classification (stale, never compatible with current equipment)
+     * until the full publication succeeds. The read recognises these rows as current by their timestamp
+     * being newer than the published roster.
+     */
+    static void publishShown(Connection con, AccountScope scope, Capture capture, String name, List<Tab> tabs)
+            throws Exception {
+        con.setAutoCommit(false);
+        try {
+            verifyParent(con, scope, capture);
+            long characterId = characterId(con, scope, name);
+            try (PreparedStatement ps = con.prepareStatement(
+                    "DELETE FROM character_build_tabs WHERE account_id = ? AND character_id = ?")) {
+                ps.setObject(1, scope.accountId());
+                ps.setLong(2, characterId);
+                ps.executeUpdate();
+            }
+            Timestamp runTs;
+            try (PreparedStatement ps = con.prepareStatement("SELECT clock_timestamp()");
+                 ResultSet rs = ps.executeQuery()) {
+                rs.next();
+                runTs = rs.getTimestamp(1);
+            }
+            for (Tab tab : tabs) insertTab(con, scope, characterId, tab, runTs);
+            con.commit();
+        } catch (Exception failure) {
+            con.rollback();
+            throw failure;
+        }
+    }
+
+    private static void verifyParent(Connection tx, AccountScope owner, Capture capture) throws SQLException {
+        var current = new AccountSourceStateRepository().read(tx, owner, AccountSyncStateRepository.CHARACTERS);
+        if (current.isEmpty() || current.get().generation() != capture.parentGeneration()) {
+            throw new ParentChangedException();
+        }
     }
 
     private static long characterId(Connection tx, AccountScope owner, String name) throws SQLException {

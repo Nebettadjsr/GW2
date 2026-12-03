@@ -81,6 +81,7 @@ public class CharacterBuildTabsService {
                     "The verified key is restricted from an endpoint build tabs need.");
         }
         Snapshot snapshot;
+        model.BuildTabsFocus.shown(scope, name);
         snapshot = DataStoreException.translate(() -> connections.snapshot(con -> repository.load(con, scope, name)));
         if (snapshot.parent().isEmpty()) {
             return denied(State.PENDING, "PARENT_NOT_PUBLISHED",
@@ -92,6 +93,35 @@ public class CharacterBuildTabsService {
             return new Result(State.NOT_FOUND, "CHARACTER_NOT_FOUND",
                     "No character with that name exists in the current account roster.",
                     null, parentAt, parentGeneration, null, null, null, null);
+        }
+        if (snapshot.freshFetchedAt().isPresent() && !snapshot.tabs().isEmpty()) {
+            // The shown character was published early in a running refresh: current for this roster, while
+            // the account-wide marker and coverage still describe the last complete refresh.
+            boolean failedEarly = coordinator != null
+                    && !coordinator.isRefreshing(scope, AccountSyncStateRepository.CHARACTER_BUILD_TABS)
+                    && coordinator.lastRefreshFailed(scope, AccountSyncStateRepository.CHARACTER_BUILD_TABS);
+            Instant fetchedAt = snapshot.freshFetchedAt().get();
+            boolean expiredEarly = fetchedAt.plus(maxAge).isBefore(clock.instant());
+            boolean stale = failedEarly || expiredEarly;
+            return new Result(stale ? State.STALE : State.AVAILABLE,
+                    failedEarly ? "BUILD_TABS_REFRESH_FAILED" : expiredEarly ? "BUILD_TABS_SOURCE_EXPIRED" : null,
+                    failedEarly ? "The latest build-tab refresh failed; showing the last successful data."
+                            : expiredEarly ? "Build-tab data is older than the freshness limit; showing the last successful data."
+                            : null,
+                    name, parentAt, parentGeneration, fetchedAt,
+                    snapshot.builds().map(b -> b.generation()).orElse(null),
+                    snapshot.coveredParentGeneration().orElse(null), snapshot.tabs(), snapshot.metadata());
+        }
+        if (!snapshot.tabs().isEmpty()
+                && (snapshot.builds().isEmpty() || snapshot.coveredParentGeneration().isEmpty())) {
+            // Stored rows without an account-wide marker (e.g. an early publication followed by a failed
+            // refresh) whose roster is no longer current: shown at once, labelled stale.
+            return new Result(State.STALE, "BUILD_TABS_PARENT_CHANGED",
+                    "The character roster changed since these builds were saved; showing the last saved data.",
+                    name, parentAt, parentGeneration,
+                    snapshot.builds().map(b -> b.completedAt()).orElse(null),
+                    snapshot.builds().map(b -> b.generation()).orElse(null),
+                    snapshot.coveredParentGeneration().orElse(null), snapshot.tabs(), snapshot.metadata());
         }
         if (snapshot.builds().isEmpty() || snapshot.coveredParentGeneration().isEmpty()) {
             boolean refreshing = coordinator != null
@@ -110,6 +140,27 @@ public class CharacterBuildTabsService {
         }
         var builds = snapshot.builds().get();
         long covered = snapshot.coveredParentGeneration().get();
+        boolean refreshingNow = coordinator != null
+                && coordinator.isRefreshing(scope, AccountSyncStateRepository.CHARACTER_BUILD_TABS);
+        boolean failedNow = coordinator != null
+                && coordinator.lastRefreshFailed(scope, AccountSyncStateRepository.CHARACTER_BUILD_TABS);
+        if (snapshot.tabs().isEmpty() && (refreshingNow || failedNow)) {
+            // A refresh publishes the shown character first: the others have no stored build yet.
+            if (!refreshingNow) {
+                return new Result(State.UNAVAILABLE, "REFRESH_FAILED",
+                        "The build-tab refresh failed and no build tabs are stored for this character yet.",
+                        name, parentAt, parentGeneration, null, null, null, null);
+            }
+            return pending("REFRESH_IN_PROGRESS", "This character's build tabs are being refreshed.",
+                    name, parentAt, parentGeneration, builds.completedAt(), builds.generation(), covered);
+        }
+        if (covered != parentGeneration && !snapshot.tabs().isEmpty()) {
+            // A stored build is shown at once, even when old: only the stale label tells it apart.
+            return new Result(State.STALE, "BUILD_TABS_PARENT_CHANGED",
+                    "The character roster changed since these builds were saved; showing the last saved data.",
+                    name, parentAt, parentGeneration, builds.completedAt(), builds.generation(), covered,
+                    snapshot.tabs(), snapshot.metadata());
+        }
         if (covered != parentGeneration) {
             return pending("COVERAGE_INCOMPATIBLE",
                     "Build tabs describe an older character roster; they are pending for the current one.",

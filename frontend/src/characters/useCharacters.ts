@@ -37,6 +37,14 @@ function failureOf(cause: unknown): ReadFailure {
   return { code: 'CLIENT_ERROR', message: cause instanceof Error ? cause.message : String(cause) }
 }
 
+/** True once a shown build has tabs and every specialization/trait reference in them is resolved. */
+function buildMetadataResolved(tabs: BuildTab[] | null | undefined): boolean {
+  if (!tabs?.length) return false
+  return tabs.every((t) => t.specializations.every((s) =>
+    (!s.specialization || s.specialization.resolved) &&
+    (s.traits ?? []).every((x) => !x || x.resolved)))
+}
+
 export function useCharacters(
   api: CharactersApi = charactersApi,
   tasks: Pick<SyncApi, 'readTaskStatus'> = syncApi,
@@ -204,7 +212,25 @@ export function useCharacters(
     for (let attempt = 0; attempt <= EQUIPMENT_MAX_COVER_RETRIES; attempt += 1) {
       if (!live()) return
       const accepted = await api.startBuildTabsRefresh()
-      if (!live() || !(await awaitTask(accepted.statusUrl)) || !live()) return
+      // The refresh publishes the shown character first: read it while the task still runs.
+      // Reads stop only once this refresh's publication (a new builds.completedAt) was observed.
+      const publishedBefore = buildResponse.value?.builds?.completedAt
+      let observed = false
+      const readShownWhileRunning = async (): Promise<void> => {
+        if (!live() || observed) return
+        await loadBuildTabs(name)
+        observed = buildResponse.value?.builds?.completedAt !== publishedBefore
+          && buildMetadataResolved(buildTabs.value)
+      }
+      let finished: boolean
+      try {
+        finished = await awaitTask(accepted.statusUrl, readShownWhileRunning)
+      } catch (failure) {
+        // A later character may fail after the shown one was published: still do the final read.
+        if (live()) await loadBuildTabs(name)
+        throw failure
+      }
+      if (!live() || !finished) return
       if (accepted.coversRequest !== false) { await loadBuildTabs(name); return }
     }
     throw new Error('Build refresh is still waiting for another update')
@@ -485,7 +511,7 @@ export function useCharacters(
   }
 
   /** Resolves true on success, false when the workspace/account is no longer current. */
-  async function awaitTask(statusUrl: string): Promise<boolean> {
+  async function awaitTask(statusUrl: string, whileRunning?: () => Promise<void>): Promise<boolean> {
     for (let poll = 0; poll < EQUIPMENT_MAX_POLLS; poll += 1) {
       if (!current()) return false
       const status = await tasks.readTaskStatus(statusUrl)
@@ -496,6 +522,7 @@ export function useCharacters(
       }
       await sleep(EQUIPMENT_POLL_MS)
       if (!current()) return false
+      if (whileRunning) await whileRunning()
     }
     throw new Error('The equipment update is taking longer than expected.')
   }

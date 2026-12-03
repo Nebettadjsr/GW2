@@ -636,6 +636,55 @@ describe('Character inventory section', () => {
     expect(c.activeElite.value).toBeNull()
   })
 
+  it('keeps reading while the shown build is published but its metadata is still unresolved (cold cache)', async () => {
+    const cold = { ...buildsResponse, tabs: [{ tab: 1, active: true, specializations: [spec(62, 'Willbender', 'Guardian', true, false)] }] }
+    let reads = 0
+    const api = fakeApi({ loadBuildTabs: async (n) => { api.calls.push(`builds:${n}`); reads += 1
+      if (reads < 3) return { state: 'PENDING', reason: 'REFRESH_IN_PROGRESS' }
+      const builds = { generation: 1, completedAt: '2026-12-03T08:00:00Z' } // this refresh's publication
+      return reads < 5 ? { ...cold, builds, character: n } : { ...buildsResponse, builds, character: n } } })
+    let polls = 0
+    const running = { readTaskStatus: async () => ({ taskId: 'b', operation: 'X', state: ++polls < 6 ? 'RUNNING' : 'SUCCEEDED' }) as never }
+    const c = useCharacters(api, running, noSleep)
+    c.select('Ana B'); await c.loadBuildTabs('Ana B')
+    expect(c.buildTabs.value).toBeNull() // PENDING: nothing stored yet, loading note only
+    const outcome = recoverBuilds(c, 'Ana B'); await flushPromises()
+    expect(await outcome).toEqual(fulfilled)
+    // Initial read, polling reads 2-5 (PENDING, two unresolved, then resolved), no read at the fifth poll, final read.
+    expect(reads).toBe(6)
+    expect(c.buildTabs.value?.[0]?.specializations[0]?.specialization?.resolved).toBe(true)
+  })
+
+  it('keeps reading past a retained resolved STALE build until this refresh publishes, and reads once more after a failure', async () => {
+    let reads = 0
+    const old = { generation: 1, completedAt: '2026-12-02T08:00:00Z' }
+    const api = fakeApi({ loadBuildTabs: async (n) => { api.calls.push(`builds:${n}`); reads += 1
+      return reads < 4 ? { ...buildsResponse, state: 'STALE', builds: old, character: n }
+        : { ...buildsResponse, builds: { generation: 1, completedAt: '2026-12-03T08:00:00Z' }, character: n } } })
+    let polls = 0
+    const failing = { readTaskStatus: async () => { if (++polls > 4) return { taskId: 'b', operation: 'X', state: 'FAILED' } as never
+      return { taskId: 'b', operation: 'X', state: 'RUNNING' } as never } }
+    const c = useCharacters(api, failing, noSleep)
+    c.select('Ana B'); await c.loadBuildTabs('Ana B')
+    const outcome = recoverBuilds(c, 'Ana B'); await flushPromises()
+    await outcome
+    expect(c.buildResponse.value?.builds?.completedAt).toBe('2026-12-03T08:00:00Z')
+    expect(c.buildResponse.value?.state).not.toBe('STALE')
+  })
+
+  it('shows a stored STALE build at once with the stale label, and Loading only without a stored build', async () => {
+    const stale = await open(fakeApi({ loadBuildTabs: async (n) => ({ ...buildsResponse, character: n, state: 'STALE', reason: 'BUILD_TABS_PARENT_CHANGED' }) }))
+    await stale.find('[data-test="section-builds"]').trigger('click'); await flushPromises()
+    expect(stale.find('[data-test="builds-stale"]').text()).toContain('out of date')
+    expect(stale.find('[data-test="builds-panel"]').exists()).toBe(true)
+    expect(stale.find('[data-test="builds-loading"]').exists()).toBe(false)
+    const gate = deferred<CharacterBuildTabsResponse>()
+    const none = await open(fakeApi({ loadBuildTabs: () => gate.promise }))
+    await none.find('[data-test="section-builds"]').trigger('click'); await flushPromises()
+    expect(none.find('[data-test="builds-loading"]').exists()).toBe(true)
+    gate.resolve({ state: 'PENDING', reason: 'COVERAGE_NOT_PUBLISHED' } as CharacterBuildTabsResponse)
+  })
+
   it('shows grant, failure and retains last-good inventory on a later failed read', async () => {
     const grant = await open(fakeApi({ loadInventory: async () => ({ state: 'GRANT_REQUIRED', reason: 'MISSING_GRANT' }) }))
     await grant.find('[data-test="section-inventory"]').trigger('click'); await flushPromises()
