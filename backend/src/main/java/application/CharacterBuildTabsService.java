@@ -112,6 +112,17 @@ public class CharacterBuildTabsService {
                     snapshot.builds().map(b -> b.generation()).orElse(null),
                     snapshot.coveredParentGeneration().orElse(null), snapshot.tabs(), snapshot.metadata());
         }
+        if (!snapshot.tabs().isEmpty()
+                && (snapshot.builds().isEmpty() || snapshot.coveredParentGeneration().isEmpty())) {
+            // Stored rows without an account-wide marker (e.g. an early publication followed by a failed
+            // refresh) whose roster is no longer current: shown at once, labelled stale.
+            return new Result(State.STALE, "BUILD_TABS_PARENT_CHANGED",
+                    "The character roster changed since these builds were saved; showing the last saved data.",
+                    name, parentAt, parentGeneration,
+                    snapshot.builds().map(b -> b.completedAt()).orElse(null),
+                    snapshot.builds().map(b -> b.generation()).orElse(null),
+                    snapshot.coveredParentGeneration().orElse(null), snapshot.tabs(), snapshot.metadata());
+        }
         if (snapshot.builds().isEmpty() || snapshot.coveredParentGeneration().isEmpty()) {
             boolean refreshing = coordinator != null
                     && coordinator.isRefreshing(scope, AccountSyncStateRepository.CHARACTER_BUILD_TABS);

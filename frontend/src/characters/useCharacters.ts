@@ -213,10 +213,24 @@ export function useCharacters(
       if (!live()) return
       const accepted = await api.startBuildTabsRefresh()
       // The refresh publishes the shown character first: read it while the task still runs.
+      // Reads stop only once this refresh's publication (a new builds.completedAt) was observed.
+      const publishedBefore = buildResponse.value?.builds?.completedAt
+      let observed = false
       const readShownWhileRunning = async (): Promise<void> => {
-        if (live() && !buildMetadataResolved(buildTabs.value)) await loadBuildTabs(name)
+        if (!live() || observed) return
+        await loadBuildTabs(name)
+        observed = buildResponse.value?.builds?.completedAt !== publishedBefore
+          && buildMetadataResolved(buildTabs.value)
       }
-      if (!live() || !(await awaitTask(accepted.statusUrl, readShownWhileRunning)) || !live()) return
+      let finished: boolean
+      try {
+        finished = await awaitTask(accepted.statusUrl, readShownWhileRunning)
+      } catch (failure) {
+        // A later character may fail after the shown one was published: still do the final read.
+        if (live()) await loadBuildTabs(name)
+        throw failure
+      }
+      if (!live() || !finished) return
       if (accepted.coversRequest !== false) { await loadBuildTabs(name); return }
     }
     throw new Error('Build refresh is still waiting for another update')

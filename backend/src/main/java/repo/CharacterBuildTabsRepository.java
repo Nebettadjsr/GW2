@@ -77,9 +77,6 @@ public class CharacterBuildTabsRepository {
             // stored after the published roster; older rows are not.
             fresh = freshFetchedAt(con, scope, characterId, parent.get().completedAt());
         }
-        if (!coherent && fresh.isEmpty()) {
-            return new Snapshot(true, covered, List.of(), parent, builds);
-        }
         List<TabView> tabs = tabs(con, scope, characterId);
         return new Snapshot(true, covered, tabs, parent, builds, metadata(con, tabs), fresh);
     }

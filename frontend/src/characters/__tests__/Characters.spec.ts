@@ -641,7 +641,8 @@ describe('Character inventory section', () => {
     let reads = 0
     const api = fakeApi({ loadBuildTabs: async (n) => { api.calls.push(`builds:${n}`); reads += 1
       if (reads < 3) return { state: 'PENDING', reason: 'REFRESH_IN_PROGRESS' }
-      return reads < 5 ? { ...cold, character: n } : { ...buildsResponse, character: n } } })
+      const builds = { generation: 1, completedAt: '2026-12-03T08:00:00Z' } // this refresh's publication
+      return reads < 5 ? { ...cold, builds, character: n } : { ...buildsResponse, builds, character: n } } })
     let polls = 0
     const running = { readTaskStatus: async () => ({ taskId: 'b', operation: 'X', state: ++polls < 6 ? 'RUNNING' : 'SUCCEEDED' }) as never }
     const c = useCharacters(api, running, noSleep)
@@ -652,6 +653,23 @@ describe('Character inventory section', () => {
     // Initial read, polling reads 2-5 (PENDING, two unresolved, then resolved), no read at the fifth poll, final read.
     expect(reads).toBe(6)
     expect(c.buildTabs.value?.[0]?.specializations[0]?.specialization?.resolved).toBe(true)
+  })
+
+  it('keeps reading past a retained resolved STALE build until this refresh publishes, and reads once more after a failure', async () => {
+    let reads = 0
+    const old = { generation: 1, completedAt: '2026-12-02T08:00:00Z' }
+    const api = fakeApi({ loadBuildTabs: async (n) => { api.calls.push(`builds:${n}`); reads += 1
+      return reads < 4 ? { ...buildsResponse, state: 'STALE', builds: old, character: n }
+        : { ...buildsResponse, builds: { generation: 1, completedAt: '2026-12-03T08:00:00Z' }, character: n } } })
+    let polls = 0
+    const failing = { readTaskStatus: async () => { if (++polls > 4) return { taskId: 'b', operation: 'X', state: 'FAILED' } as never
+      return { taskId: 'b', operation: 'X', state: 'RUNNING' } as never } }
+    const c = useCharacters(api, failing, noSleep)
+    c.select('Ana B'); await c.loadBuildTabs('Ana B')
+    const outcome = recoverBuilds(c, 'Ana B'); await flushPromises()
+    await outcome
+    expect(c.buildResponse.value?.builds?.completedAt).toBe('2026-12-03T08:00:00Z')
+    expect(c.buildResponse.value?.state).not.toBe('STALE')
   })
 
   it('shows a stored STALE build at once with the stale label, and Loading only without a stored build', async () => {

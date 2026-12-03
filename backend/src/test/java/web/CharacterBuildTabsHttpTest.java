@@ -236,9 +236,14 @@ class CharacterBuildTabsHttpTest {
         mvc.perform(as(A, ALL, "/api/account/characters/Bo/build-tabs")).andExpect(status().isOk())
                 .andExpect(jsonPath("$.state").value("AVAILABLE"))
                 .andExpect(jsonPath("$.tabs.length()").value(0));
-        // Rows stored before the roster was published and without coverage/marker are not coverage.
+        // Rows stored before the roster was published and without coverage/marker are still a saved build:
+        // shown at once, labelled stale (changed from PENDING: stored builds are never dropped for age).
         exec("UPDATE character_build_tabs SET fetched_at = '2026-01-01T00:00:00Z'",
                 "DELETE FROM character_build_coverage", "DELETE FROM account_source_state WHERE source = 'CHARACTER_BUILD_TABS'");
+        mvc.perform(as(A, ALL, PATH)).andExpect(status().isOk())
+                .andExpect(jsonPath("$.state").value("STALE"))
+                .andExpect(jsonPath("$.tabs.length()").value(2));
+        exec("DELETE FROM character_build_tab_specializations", "DELETE FROM character_build_tabs");
         mvc.perform(as(A, ALL, PATH)).andExpect(status().isAccepted())
                 .andExpect(jsonPath("$.state").value("PENDING"))
                 .andExpect(jsonPath("$.reason").value("COVERAGE_NOT_PUBLISHED"))
@@ -281,6 +286,19 @@ class CharacterBuildTabsHttpTest {
         exec("UPDATE character_build_tabs SET fetched_at = '" + NOW.minusSeconds(60) + "'");
         mvc.perform(as(A, ALL, PATH)).andExpect(status().isOk())
                 .andExpect(jsonPath("$.state").value("AVAILABLE"));
+    }
+
+    @Test
+    void earlyPublishedRowsOlderThanTheRosterStayVisibleAsStaleWithoutMarker() throws Exception {
+        seedRoster();
+        seedBuilds();
+        exec("DELETE FROM character_build_coverage", "DELETE FROM account_source_state WHERE source = 'CHARACTER_BUILD_TABS'",
+                "UPDATE character_build_tabs SET fetched_at = '" + NOW.minusSeconds(3600) + "'");
+        failedRefresh.set(true);
+        mvc.perform(as(A, ALL, PATH)).andExpect(status().isOk())
+                .andExpect(jsonPath("$.state").value("STALE"))
+                .andExpect(jsonPath("$.reason").value("BUILD_TABS_PARENT_CHANGED"))
+                .andExpect(jsonPath("$.tabs.length()").value(2));
     }
 
     @Test
