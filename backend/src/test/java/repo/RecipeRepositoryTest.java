@@ -13,6 +13,7 @@ import java.util.List;
 import java.util.UUID;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /**
@@ -325,24 +326,30 @@ class RecipeRepositoryTest {
     }
 
     @Test
-    void loadMissingDiscoverableRecipeIdsForCharacter_knownOnlyByAnotherCharacter_isExcluded() throws Exception {
-        // DQ-010 / STORY-DOM-019: a recipe unlocked only by another character (no account_recipes
-        // row) is already known account-wide, so it must not be reported as a missing/discoverable
-        // candidate for the selected character. Intentional behavior change from STORY-DOM-018,
-        // which preserved this case as a still-missing disagreement with loadRecipes.
+    void loadMissingDiscoverableRecipeIdsForCharacter_knownOnlyByAnotherCharacter_isCandidateForTheOtherOnly() throws Exception {
+        // DQ-010 revised (STORY-CRAFT-430): Discovery counts per character. Changed from the account-wide
+        // assertion (empty for Bob): a recipe only Alice knows is still a candidate for Bob.
         try (Statement st = con.createStatement()) {
             st.execute("""
                 INSERT INTO recipes (recipe_id, output_item_id, output_item_count, min_rating, disciplines, flags)
-                VALUES (34, 3400, 1, 0, ARRAY['Chef'], NULL)
+                VALUES (34, 3400, 1, 0, ARRAY['Chef'], NULL), (35, 3500, 1, 0, ARRAY['Chef'], NULL)
                 """);
             st.execute("INSERT INTO characters (account_id, character_id, name) SELECT '10000000-0000-0000-0000-00000000000a', c, n FROM (VALUES (1, 'Alice'), (2, 'Bob')) t(c, n)");
             st.execute("INSERT INTO character_recipes (account_id, character_id, recipe_id) SELECT '10000000-0000-0000-0000-00000000000a', c, r FROM (VALUES (1, 34)) t(c, r)");
+            st.execute("INSERT INTO account_recipes (account_id, recipe_id) SELECT '10000000-0000-0000-0000-00000000000a', v FROM (VALUES (35)) t(v)");
         }
+        RecipeRepository repo = new RecipeRepository();
 
-        List<Integer> missing = new RecipeRepository()
-                .loadMissingDiscoverableRecipeIdsForCharacter(con, A, "Bob", "All");
-
-        assertTrue(missing.isEmpty());
+        assertEquals(List.of(34), repo.loadMissingDiscoverableRecipeIdsForCharacter(con, A, "Bob", "All"));
+        // Alice knows 34; 35 is account-unlocked and never a candidate
+        assertTrue(repo.loadMissingDiscoverableRecipeIdsForCharacter(con, A, "Alice", "All").isEmpty());
+        // unknown / differently cased name matches no character's knowledge
+        assertEquals(List.of(34), repo.loadMissingDiscoverableRecipeIdsForCharacter(con, A, "alice", "All"));
+        // known set for Discovery ingredient resolution is per character, account-wide users unchanged
+        assertTrue(repo.loadKnownRecipeIdsForCharacter(con, A, "Bob").contains(35));
+        assertFalse(repo.loadKnownRecipeIdsForCharacter(con, A, "Bob").contains(34));
+        assertTrue(repo.loadKnownRecipeIdsForCharacter(con, A, "Alice").contains(34));
+        assertTrue(repo.loadKnownRecipeIds(con, A).contains(34));
     }
 
     @Test
@@ -388,9 +395,9 @@ class RecipeRepositoryTest {
         assertTrue(recipesForBob.stream().anyMatch(r -> r.recipeId == 40),
                 "loadRecipesForCharacter should treat a recipe known by any character as known "
                         + "account-wide for a different selected character too");
-        assertTrue(missingForBob.isEmpty(),
-                "loadMissingDiscoverableRecipeIdsForCharacter must no longer report a recipe known "
-                        + "account-wide via another character as missing for a different character");
+        // Changed (STORY-CRAFT-430): Discovery candidates are per character, so the recipe stays a candidate for Bob.
+        assertEquals(List.of(40), missingForBob,
+                "Discovery counts per character: a recipe known only by Alice is still a candidate for Bob");
     }
 
     @Test

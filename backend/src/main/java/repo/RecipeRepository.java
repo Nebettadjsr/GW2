@@ -227,7 +227,7 @@ public class RecipeRepository {
     private List<Integer> readMissingDiscoverable(Connection con,
                                                   String discipline,
                                                   Set<Integer> accountUnlocked,
-                                                  Set<Integer> unlockedByAnyCharacter) throws SQLException {
+                                                  Set<Integer> unlockedByCharacter) throws SQLException {
         String sql = """
             SELECT r.recipe_id
             FROM recipes r
@@ -254,11 +254,10 @@ public class RecipeRepository {
                 while (rs.next()) {
                     int recipeId = rs.getInt(1);
 
-                    // Ownership is account-wide (DQ-010); see loadRecipesForCharacter above.
-                    boolean known = RecipeKnowledgePolicy.isKnownAccountWide(
-                            accountUnlocked.contains(recipeId),
-                            unlockedByAnyCharacter.contains(recipeId));
-                    if (!known) ids.add(recipeId);
+                    // Discovery counts per character (DQ-010, revised).
+                    if (!accountUnlocked.contains(recipeId) && !unlockedByCharacter.contains(recipeId)) {
+                        ids.add(recipeId);
+                    }
                 }
             }
         }
@@ -311,14 +310,48 @@ public class RecipeRepository {
     }
 
     /**
-     * Discoverable recipe ids one account does not yet know; see
-     * {@link #readMissingDiscoverable}.
+     * Discoverable recipe ids the selected character has not unlocked (DQ-010, revised): excluded are only
+     * recipes unlocked for the account ({@code account_recipes}) or known by <em>that</em> character
+     * (exact name within the account). A recipe known only by another character remains a candidate.
      */
     public List<Integer> loadMissingDiscoverableRecipeIdsForCharacter(Connection con, model.AccountScope scope,
                                                                       String charName, String discipline)
             throws SQLException {
         return readMissingDiscoverable(con, discipline,
-                loadAccountUnlockedRecipeIds(con, scope), loadAnyCharacterUnlockedRecipeIds(con, scope));
+                loadAccountUnlockedRecipeIds(con, scope), loadCharacterUnlockedRecipeIds(con, scope, charName));
+    }
+
+    /**
+     * Recipes known to one selected character for Discovery: account unlocks, that character's own
+     * unlocks and auto-learned recipes. Recipes known only by other characters are not included.
+     */
+    public Set<Integer> loadKnownRecipeIdsForCharacter(Connection con, model.AccountScope scope, String charName)
+            throws SQLException {
+        Set<Integer> ids = loadAccountUnlockedRecipeIds(con, scope);
+        ids.addAll(loadCharacterUnlockedRecipeIds(con, scope, charName));
+        try (PreparedStatement ps = con.prepareStatement(
+                "SELECT recipe_id FROM recipes WHERE 'AutoLearned' = ANY(flags)");
+             ResultSet rs = ps.executeQuery()) {
+            while (rs.next()) ids.add(rs.getInt(1));
+        }
+        return Set.copyOf(ids);
+    }
+
+    private Set<Integer> loadCharacterUnlockedRecipeIds(Connection con, model.AccountScope scope, String charName)
+            throws SQLException {
+        ManagedSchema.requireManagedAccountSchema(con, "character_recipes");
+        Set<Integer> ids = new HashSet<>();
+        try (PreparedStatement ps = con.prepareStatement("""
+                SELECT DISTINCT cr.recipe_id FROM character_recipes cr
+                JOIN characters c ON c.account_id = cr.account_id AND c.character_id = cr.character_id
+                WHERE cr.account_id = ? AND c.name = ?""")) {
+            ps.setObject(1, scope.accountId());
+            ps.setString(2, charName);
+            try (ResultSet rs = ps.executeQuery()) {
+                while (rs.next()) ids.add(rs.getInt(1));
+            }
+        }
+        return ids;
     }
 
     private Set<Integer> loadAccountUnlockedRecipeIds(Connection con, model.AccountScope scope) throws SQLException {

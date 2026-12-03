@@ -171,7 +171,7 @@ public class CraftingDiscoveryService {
                 List<Integer> missingIds =
                         recipeRepo.loadMissingDiscoverableRecipeIdsForCharacter(con, scope, charName, discipline);
                 return new MissingRecipes(missingIds,
-                        missingIds.isEmpty() ? Set.of() : recipeRepo.loadKnownRecipeIds(con, scope));
+                        missingIds.isEmpty() ? Set.of() : recipeRepo.loadKnownRecipeIdsForCharacter(con, scope, charName));
             }
         }
 

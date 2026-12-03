@@ -167,6 +167,21 @@ class CraftingDiscoveryServiceTest {
     }
 
     @Test
+    void everyMissingRecipeAboveTheRatingYieldsAnEmptyResultForTheEmptyState() throws SQLException {
+        var recipeRepo = new FakeRecipeRepository();
+        recipeRepo.missingIds = List.of(2);
+        var planner = new RecordingCraftingPlanner();
+        Recipe tooHigh = new Recipe(2, 999, 1, 500, "Chef", List.of());
+        var service = serviceWith(recipeRepo, new FakeInventoryRepository(), new FakeTpPriceRepository(),
+                new FakeItemRepository(), List.of(tooHigh), planner);
+
+        CraftingDiscoveryService.DiscoveryData data =
+                service.reload(DiscChoice.charDiscipline("Chef", 45, "Aria"), settings(true, true));
+
+        assertTrue(data.visibleRecipes().isEmpty(), "nothing up to the rating: an empty, successful result");
+    }
+
+    @Test
     void selectedCharacterBindingSplitIsHandedToPlanner() throws SQLException {
         var recipeRepo = new FakeRecipeRepository();
         recipeRepo.missingIds = List.of(1);

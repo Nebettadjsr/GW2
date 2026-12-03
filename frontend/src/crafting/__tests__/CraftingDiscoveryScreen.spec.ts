@@ -647,8 +647,8 @@ describe('CraftingDiscoveryScreen', () => {
     withRows(empty, [])
     const emptyWrapper = await openScreen(empty)
     // An empty success is the backend's own answer, not a failure and not "nothing was asked".
-    expect(emptyWrapper.find('[data-test="discovery-empty"]').text()).toContain(
-      'Nothing left to discover here'
+    expect(emptyWrapper.find('[data-test="discovery-empty"]').text()).toMatch(
+      /^Nothing left to discover up to level \d+\.$/
     )
     expect(emptyWrapper.find('[data-test="discovery-table"]').exists()).toBe(false)
     expect(emptyWrapper.find('[data-test="discovery-request-error"]').exists()).toBe(false)
