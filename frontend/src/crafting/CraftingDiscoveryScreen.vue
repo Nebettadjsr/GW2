@@ -106,6 +106,14 @@ const isSearchEmpty = computed(
   () => discovery.rows.value.length > 0 && table.matchingRows.value.length === 0
 )
 
+/** The player-facing empty state: names the level the search covered, so the answer is self-explanatory. */
+const emptyText = computed(() => {
+  const rating = discovery.effectiveScope.value?.rating
+  return rating === undefined
+    ? 'Nothing left to discover.'
+    : `Nothing left to discover up to level ${rating}.`
+})
+
 /** How many candidates the search keeps, and how many the backend actually calculated. */
 const matchingCount = computed(() => table.matchingRows.value.length)
 const displayedCount = computed(() => table.visibleRows.value.length)
@@ -309,8 +317,7 @@ const refreshState = computed<'idle' | 'refreshing' | 'loading' | 'failed'>(() =
         </p>
 
         <p v-else-if="isEmptyResult" class="notice" data-test="discovery-empty">
-          Nothing left to discover here: every recipe is already known, above this character's level,
-          or not learnable by discovery.
+          {{ emptyText }}
         </p>
 
         <template v-else-if="discovery.hasResult.value">
