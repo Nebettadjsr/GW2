@@ -51,6 +51,7 @@ describe('SiteHeader account icon', () => {
   it('keepsTheTrackedTaskActivityOnTheAccountLink', () => {
     const wrapper = header('running', 'A', 'crafting', '1 task running')
     expect(wrapper.find('[data-test="nav-synchronization"] [data-test="nav-sync-activity"]').text()).toBe('1 task running')
+    expect(wrapper.get('[data-test="nav-synchronization"]').attributes('title')).toContain('1 task running')
   })
 
   it('emitsNavigateOnAPlainClick', async () => {

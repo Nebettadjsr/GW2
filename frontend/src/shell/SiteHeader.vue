@@ -36,8 +36,11 @@ function onLinkClick(event: MouseEvent, id: DestinationId): void {
 /** System Status is the account page: it is reached through the account icon, not a tab. */
 const tabs = computed(() => props.destinations.filter((destination) => destination.id !== 'synchronization'))
 const account = destinationOf('synchronization')
-const accountLabel = computed(() => props.accountStatus === 'none'
-  ? 'Connect' : props.accountName === null ? 'Account' : `Account: ${props.accountName}`)
+const accountLabel = computed(() => {
+  if (props.accountStatus === 'none') return 'Connect'
+  const base = props.accountName === null ? 'Account' : `Account: ${props.accountName}`
+  return props.syncActivity === null ? base : `${base} (${props.syncActivity})`
+})
 
 function hrefOf(destination: Destination): string {
   return props.currentId === 'home' && destination.id !== 'home'
@@ -118,13 +121,10 @@ function hrefOf(destination: Destination): string {
   position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap;
 }
 
-/* Reads as part of the link, not as a second control: no background fill and no pointer target. */
+/* The running-task count is part of the icon's tooltip and accessible name and shown by the pulsing
+   status dot; as a visible pill it made the navigation wrap and the page jump. Kept as text for
+   assistive technology. */
 .activity {
-  padding: 0 var(--space-2);
-  border: 1px solid var(--color-info);
-  border-radius: var(--radius-pill);
-  color: var(--color-info);
-  font-size: var(--text-sm);
-  white-space: nowrap;
+  position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap;
 }
 </style>

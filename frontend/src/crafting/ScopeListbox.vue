@@ -26,11 +26,14 @@ const emit = defineEmits<{ select: [scopeOptionId: string] }>()
 const uid = useId()
 const listId = `${uid}-list`
 const labelId = `${uid}-label`
+const valueId = `${uid}-value`
 const open = ref(false)
 const activeIndex = ref(0)
 const root = ref<HTMLElement | null>(null)
 const trigger = ref<HTMLButtonElement | null>(null)
 const list = ref<HTMLElement | null>(null)
+/** Pixels the popup is moved left so a wide list stays inside the viewport. */
+const shiftX = ref(0)
 let typed = ''
 let typedAt = 0
 
@@ -51,9 +54,16 @@ async function openList(): Promise<void> {
   if (props.options.length === 0) return
   const index = props.options.findIndex((option) => option.id === props.selectedId)
   activeIndex.value = index < 0 ? 0 : index
+  shiftX.value = 0
   open.value = true
   await nextTick()
   list.value?.focus()
+  // The popup may be wider than its trigger; keep it anchored at the trigger but never off-screen.
+  const rect = list.value?.getBoundingClientRect()
+  if (rect !== undefined && rect.width > 0) {
+    const overflow = rect.right - (window.innerWidth - 8)
+    if (overflow > 0) shiftX.value = Math.min(overflow, Math.max(rect.left - 8, 0))
+  }
 }
 
 function close(returnFocus: boolean): void {
@@ -130,18 +140,21 @@ onBeforeUnmount(() => document.removeEventListener('mousedown', onDocumentPointe
         aria-haspopup="listbox"
         :aria-expanded="open"
         :aria-controls="open ? listId : undefined"
-        :aria-labelledby="labelId"
+        :aria-labelledby="`${labelId} ${valueId}`"
+        :title="selected ? accessibleName(selected) : undefined"
         :disabled="options.length === 0"
         @click="open ? close(true) : openList()"
         @keydown="onTriggerKey"
       >
-        <span v-if="selected?.parts" class="scope-row" :class="{ 'scope-row--inactive': !selected.parts.active }">
+        <span :id="valueId" class="scope-value">
+        <span v-if="selected?.parts" class="scope-row scope-row--trigger" :class="{ 'scope-row--inactive': !selected.parts.active }">
           <span>{{ selected.parts.discipline }}</span>
           <span class="scope-level">lvl {{ selected.parts.rating }}</span>
-          <span>{{ selected.parts.characterName }}</span>
+          <span :title="selected.parts.characterName">{{ selected.parts.characterName }}</span>
           <span class="scope-active">{{ selected.parts.active ? '(active)' : '' }}</span>
         </span>
         <span v-else class="scope-plain">{{ selected?.label ?? '' }}</span>
+        </span>
         <span class="scope-caret" aria-hidden="true">▾</span>
       </button>
       <ul
@@ -154,6 +167,7 @@ onBeforeUnmount(() => document.removeEventListener('mousedown', onDocumentPointe
         :aria-labelledby="labelId"
         :aria-activedescendant="optionDomId(activeIndex)"
         :data-test="`${testId}-list`"
+        :style="shiftX > 0 ? { transform: `translateX(-${shiftX}px)` } : undefined"
         @keydown="onListKey"
       >
         <li
@@ -175,7 +189,7 @@ onBeforeUnmount(() => document.removeEventListener('mousedown', onDocumentPointe
           <span v-if="option.parts" class="scope-row">
             <span>{{ option.parts.discipline }}</span>
             <span class="scope-level">lvl {{ option.parts.rating }}</span>
-            <span>{{ option.parts.characterName }}</span>
+            <span :title="option.parts.characterName">{{ option.parts.characterName }}</span>
             <span class="scope-active">{{ option.parts.active ? '(active)' : '' }}</span>
           </span>
           <span v-else class="scope-plain">{{ option.label }}</span>
@@ -193,7 +207,9 @@ onBeforeUnmount(() => document.removeEventListener('mousedown', onDocumentPointe
   width: 100%; box-sizing: border-box; text-align: left;
 }
 .scope-list {
-  position: absolute; z-index: 20; left: 0; right: 0; top: 100%;
+  position: absolute; z-index: 20; left: 0; top: 100%; box-sizing: border-box;
+  /* Wider than a narrow trigger so character names stay readable; anchored at its left edge. */
+  width: max(100%, 31rem); max-width: calc(100vw - 1rem);
   max-height: 20rem; overflow-y: auto; margin: 2px 0 0; padding: var(--space-1);
   list-style: none; background: var(--color-surface, var(--color-bg, #111));
   border: 1px solid var(--color-border); border-radius: 6px;
@@ -204,9 +220,11 @@ onBeforeUnmount(() => document.removeEventListener('mousedown', onDocumentPointe
 /* Dimmed like in the game, but still readable and selectable. */
 .scope-option--inactive, .scope-row--inactive { opacity: 0.6; }
 .scope-row {
-  display: grid; grid-template-columns: 7.5rem 4.5rem minmax(0, 1fr) 4.5rem; gap: var(--space-2);
+  display: grid; grid-template-columns: 7.5rem 4.5rem minmax(9rem, 1fr) 4.5rem; gap: var(--space-2);
   align-items: baseline; flex: 1 1 auto; min-width: 0;
 }
+.scope-row--trigger { grid-template-columns: 5.5rem 3rem minmax(3.5rem, 1fr) auto; gap: var(--space-1); }
+.scope-value { flex: 1 1 auto; min-width: 0; display: flex; }
 .scope-row > span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .scope-level { text-align: right; font-variant-numeric: tabular-nums; }
 .scope-active { color: var(--color-muted); font-size: var(--text-sm); }

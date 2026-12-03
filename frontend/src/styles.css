@@ -182,7 +182,7 @@ a {
 
 .site-nav__list {
   display: flex;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
   gap: var(--space-1);
   list-style: none;
   margin: 0;
