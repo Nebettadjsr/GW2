@@ -305,7 +305,7 @@ and a dedicated selected-result detail area.
 Let the user select a character and an available crafting discipline, using
 backend-provided character/rating facts and the established eligibility rules in
 sections 34-35. The backend must exclude recipes above the character's applicable
-rating, already-known recipes under account-wide ownership semantics, and recipes
+rating, recipes the selected character already knows (section 34), and recipes
 that cannot be learned through normal ingredient-combination discovery, including
 vendor/scroll-only recipes. The browser must not reimplement these rules.
 
@@ -1384,18 +1384,16 @@ The application does not attempt to infer or track whether additional copies cou
 
 # 34. Recipe Discovery
 
-Normal crafting recipe unlocks are treated as account-wide.
-
-A recipe is considered already learned if it has been unlocked anywhere on the account, regardless of which character originally discovered or learned it.
+For Discovery, a recipe counts as already learned when it is unlocked for the account (`/v2/account/recipes`, for example from recipe sheets) or known by the **selected character** (`/v2/characters/:id/recipes`). A recipe known only by another character of the account is not learned for the selected one (owner decision, 2026-12-03; in the game it is mixed, and Discovery always selects one character).
 
 The Discovery feature concerns recipes that are:
 
 - discoverable through the normal Guild Wars 2 Discovery system,
-- not already unlocked account-wide,
+- not already learned in that sense,
 - compatible with the selected character's crafting discipline,
 - usable at the selected character's current crafting rating.
 
-Character-specific information determines whether the selected character can currently discover or craft the recipe. Recipe ownership itself is account-wide.
+Character-specific information determines whether the selected character can currently discover or craft the recipe.
 
 Recipes learned through mechanisms other than normal ingredient discovery must not be presented as discoverable recipes when they are not eligible for the Discovery system.
 
@@ -1407,12 +1405,13 @@ A recipe may appear as a discovery candidate only when:
 
 ```text
 recipe is discoverable
-AND recipe is not unlocked account-wide
+AND recipe is not unlocked for the account
+AND recipe is not known by the selected character
 AND selected character has the required crafting discipline
 AND recipe.minimum_rating <= character.rating
 ```
 
-Once any character unlocks the recipe, it must no longer appear as undiscovered for other characters on the account.
+Once the selected character, or the account (for example a recipe sheet), unlocks the recipe, it no longer appears as undiscovered for that character. Another character discovering it does not remove it.
 
 Additional Guild Wars 2-specific discovery restrictions should be documented if identified.
 
