@@ -111,4 +111,29 @@ describe('ScopeListbox', () => {
     expect(list(w).find('[title="Nbt Anch"]').exists()).toBe(true)
     w.unmount()
   })
+
+  it('scrollsTheSelectedEntryOfALongListIntoViewWhenOpeningWithoutChangingTheSelection', async () => {
+    const many: ScopeListboxOption[] = Array.from({ length: 40 }, (_, n) => ({
+      id: `O${n}`,
+      label: `Entry ${n}`,
+      parts: { discipline: 'Chef', rating: 400, characterName: `Char ${n}`, active: n % 2 === 0 }
+    }))
+    const scrolled: string[] = []
+    const original = Element.prototype.scrollIntoView
+    Element.prototype.scrollIntoView = function (this: Element) { scrolled.push(this.id) }
+    try {
+      const w = mount(ScopeListbox, {
+        props: { label: 'Discipline', testId: 'sel', options: many, selectedId: 'O37' },
+        attachTo: document.body
+      })
+      await w.get('[data-test="sel"]').trigger('click')
+      const rows = list(w).findAll('[role="option"]')
+      expect(scrolled).toEqual([rows[37]!.attributes('id')])
+      expect(list(w).attributes('aria-activedescendant')).toBe(rows[37]!.attributes('id'))
+      expect(w.emitted('select')).toBeUndefined()
+      w.unmount()
+    } finally {
+      Element.prototype.scrollIntoView = original
+    }
+  })
 })

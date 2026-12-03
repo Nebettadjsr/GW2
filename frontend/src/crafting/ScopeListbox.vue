@@ -58,6 +58,8 @@ async function openList(): Promise<void> {
   open.value = true
   await nextTick()
   list.value?.focus()
+  // A fresh list starts at scroll position zero; bring the selected entry into view without selecting.
+  scrollActiveIntoView()
   // The popup may be wider than its trigger; keep it anchored at the trigger but never off-screen.
   const rect = list.value?.getBoundingClientRect()
   if (rect !== undefined && rect.width > 0) {
@@ -81,7 +83,11 @@ function choose(index: number): void {
 
 function move(index: number): void {
   activeIndex.value = Math.min(Math.max(index, 0), props.options.length - 1)
-  void nextTick(() => document.getElementById(optionDomId(activeIndex.value))?.scrollIntoView?.({ block: 'nearest' }))
+  void nextTick(scrollActiveIntoView)
+}
+
+function scrollActiveIntoView(): void {
+  document.getElementById(optionDomId(activeIndex.value))?.scrollIntoView?.({ block: 'nearest' })
 }
 
 function onTriggerKey(event: KeyboardEvent): void {
