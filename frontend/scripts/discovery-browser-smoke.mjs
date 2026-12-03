@@ -444,7 +444,7 @@ async function run() {
     // `aria-label` and marks each group with its own hook rather than with a `fieldset`/`legend` pair,
     // so what this step compares is membership: a control that moved between the two still fails here.
     const grouping = await page.evaluate(() => {
-      const panel = document.querySelector('.discovery-controls')
+      const panel = document.querySelector('.controls-panel')
       const calculation = document.querySelector('[data-test="discovery-calculation-controls"]')
       const display = document.querySelector('[data-test="discovery-display-controls"]')
       const holds = (group, selector) => group !== null && group.querySelector(selector) !== null
