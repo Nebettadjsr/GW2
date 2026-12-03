@@ -100,10 +100,15 @@ public class CharacterBuildTabsService {
             boolean failedEarly = coordinator != null
                     && !coordinator.isRefreshing(scope, AccountSyncStateRepository.CHARACTER_BUILD_TABS)
                     && coordinator.lastRefreshFailed(scope, AccountSyncStateRepository.CHARACTER_BUILD_TABS);
-            return new Result(failedEarly ? State.STALE : State.AVAILABLE,
-                    failedEarly ? "BUILD_TABS_REFRESH_FAILED" : null,
-                    failedEarly ? "The latest build-tab refresh failed; showing the last successful data." : null,
-                    name, parentAt, parentGeneration, snapshot.freshFetchedAt().get(),
+            Instant fetchedAt = snapshot.freshFetchedAt().get();
+            boolean expiredEarly = fetchedAt.plus(maxAge).isBefore(clock.instant());
+            boolean stale = failedEarly || expiredEarly;
+            return new Result(stale ? State.STALE : State.AVAILABLE,
+                    failedEarly ? "BUILD_TABS_REFRESH_FAILED" : expiredEarly ? "BUILD_TABS_SOURCE_EXPIRED" : null,
+                    failedEarly ? "The latest build-tab refresh failed; showing the last successful data."
+                            : expiredEarly ? "Build-tab data is older than the freshness limit; showing the last successful data."
+                            : null,
+                    name, parentAt, parentGeneration, fetchedAt,
                     snapshot.builds().map(b -> b.generation()).orElse(null),
                     snapshot.coveredParentGeneration().orElse(null), snapshot.tabs(), snapshot.metadata());
         }

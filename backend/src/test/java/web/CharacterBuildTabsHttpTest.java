@@ -266,6 +266,24 @@ class CharacterBuildTabsHttpTest {
     }
 
     @Test
+    void earlyPublishedBuildExpiresByItsOwnFetchTimeEvenWithoutFailureHistory() throws Exception {
+        seedRoster();
+        seedBuilds();
+        // Early publication: no marker/coverage, rows fetched after the roster; failure history is gone.
+        exec("DELETE FROM character_build_coverage", "DELETE FROM account_source_state WHERE source = 'CHARACTER_BUILD_TABS'",
+                "UPDATE account_source_state SET completed_at = '" + NOW.minusSeconds(3 * 3600) + "' WHERE source = 'CHARACTERS'",
+                "UPDATE character_build_tabs SET fetched_at = '" + NOW.minusSeconds(2 * 3600) + "'");
+        failedRefresh.set(false);
+        mvc.perform(as(A, ALL, PATH)).andExpect(status().isOk())
+                .andExpect(jsonPath("$.state").value("STALE"))
+                .andExpect(jsonPath("$.reason").value("BUILD_TABS_SOURCE_EXPIRED"))
+                .andExpect(jsonPath("$.tabs.length()").value(2));
+        exec("UPDATE character_build_tabs SET fetched_at = '" + NOW.minusSeconds(60) + "'");
+        mvc.perform(as(A, ALL, PATH)).andExpect(status().isOk())
+                .andExpect(jsonPath("$.state").value("AVAILABLE"));
+    }
+
+    @Test
     void grantEndpointRestrictionNotFoundAndOtherAccountStatesAreDistinct() throws Exception {
         seedRoster();
         seedBuilds();
