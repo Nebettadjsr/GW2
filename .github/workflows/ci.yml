@@ -51,11 +51,9 @@ jobs:
           if [ -z "$base" ] || ! files=$(git diff --name-only "$base" HEAD); then
             echo "code=true" >> "$GITHUB_OUTPUT"; echo "No reliable base: full CI."; exit 0
           fi
-          code=$(printf '%s
-' "$files" | python3 .github/scripts/change_scope.py)
+          code=$(printf '%s\n' "$files" | python3 .github/scripts/change_scope.py)
           echo "code=$code" >> "$GITHUB_OUTPUT"
-          echo "Changed files:"; printf '%s
-' "$files"
+          echo "Changed files:"; printf '%s\n' "$files"
           echo "Application code changed: $code"
 
   # Builds both production images exactly as Compose does (including the backend's Maven quality
