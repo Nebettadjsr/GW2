@@ -131,33 +131,32 @@ def checks_green(checks: list[dict]) -> bool:
     )
 
 
-BASE_UPDATE_MESSAGE = re.compile(r"^Merge branch '(master|main)' into ")
+def story_change(comparison: dict) -> dict[str, tuple] | None:
+    """The story's own change in a compare(master...sha): file -> (status, patch or blob), or None if unknown."""
+    files = comparison.get("files")
+    if not files or len(files) >= 300:  # empty, or truncated by the compare endpoint
+        return None
+    return {f.get("filename"): (f.get("status"), f.get("patch") if "patch" in f else f.get("sha")) for f in files}
 
 
-def only_base_updates(comparison: dict, master_shas: set[str]) -> bool:
-    """True when compare(report head...current head) adds nothing but master: `update-branch` merges of
-    master plus the master commits they import (`master_shas`: compare(report head...master) commits).
+def same_story_change(at_report: dict, at_head: dict) -> bool:
+    """True when the story changes exactly the same files in exactly the same way at both heads.
 
-    Such updates bring in already-reviewed master commits and nothing of their own, so the implementation
-    report of the earlier head still describes the story's change (update-behind-prs.yml).
+    compare(master...sha) diffs sha against its merge base with master, so a branch that only took in master
+    (update-behind-prs.yml) shows the same change as when the report was written. Any extra edit, conflict
+    resolution or overlap with master's changes makes the patches differ, and the gate needs a fresh report.
     """
-    commits = comparison.get("commits") or []
-    merges = [c for c in commits if len(c.get("parents") or []) == 2
-              and BASE_UPDATE_MESSAGE.match((c.get("commit") or {}).get("message") or "")]
-    return (comparison.get("status") == "ahead" and bool(merges)
-            and all(c in merges or c.get("sha") in master_shas for c in commits))
+    before, after = story_change(at_report), story_change(at_head)
+    return before is not None and before == after
 
 
 def report_head_equivalent(report_sha: str, head_sha: str) -> bool:
     try:
-        comparison = api(f"compare/{report_sha}...{head_sha}")
-        on_master = api(f"compare/{report_sha}...master")
+        at_report = api(f"compare/master...{report_sha}")
+        at_head = api(f"compare/master...{head_sha}")
     except urllib.error.HTTPError:
         return False
-    if not isinstance(comparison, dict) or not isinstance(on_master, dict):
-        return False
-    master_shas = {c.get("sha") for c in on_master.get("commits") or []}
-    return only_base_updates(comparison, master_shas)
+    return isinstance(at_report, dict) and isinstance(at_head, dict) and same_story_change(at_report, at_head)
 
 
 def report_for_head(pr: dict, comments: list[dict], repository: str,

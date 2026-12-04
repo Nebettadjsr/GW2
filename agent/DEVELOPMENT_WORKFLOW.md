@@ -181,7 +181,7 @@ stay with the supervisor.
 
 - an open, non-draft, same-repository PR to `master` on a `story/issue-<N>-run-...` branch that closes its
   open `auto` story, with no issue or PR hold;
-- a current-head report (or one for an earlier head that differs only by `update-branch` merges of master) with both truthful `none` lines, a populated criteria table and a
+- a current-head report (or one for an earlier head whose story change, file by file, is identical after master was merged in) with both truthful `none` lines, a populated criteria table and a
   `## Harness feedback` section, and without `## Out-of-scope changes discarded`;
 - all five checks above successful at the exact head;
 - the latest Codex summary for that head completed with no findings and none unresolved;

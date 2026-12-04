@@ -37,15 +37,15 @@ class MergeGateTest(unittest.TestCase):
         self.assertTrue(gate.waits_for_branch_update(pr))
         self.assertIsNone(gate.rework_reason(pr, issue, comments, checks, REPO))
 
-    def test_report_of_an_earlier_head_counts_only_across_pure_master_updates(self):
-        merge = {"sha": "m1", "parents": [{}, {}], "commit": {"message": "Merge branch 'master' into story/issue-1-run-2-1"}}
-        imported = {"sha": "s1", "parents": [{}], "commit": {"message": "Harness: something (#99)"}}
-        own = {"sha": "o1", "parents": [{}], "commit": {"message": "Implement issue #1"}}
-        self.assertTrue(gate.only_base_updates({"status": "ahead", "commits": [imported, merge]}, {"s1"}))
-        self.assertFalse(gate.only_base_updates({"status": "ahead", "commits": [imported, merge, own]}, {"s1"}))
-        self.assertFalse(gate.only_base_updates({"status": "ahead", "commits": [imported]}, {"s1"}))
-        self.assertFalse(gate.only_base_updates({"status": "diverged", "commits": [merge]}, set()))
-        self.assertFalse(gate.only_base_updates({"status": "ahead", "commits": []}, set()))
+    def test_report_of_an_earlier_head_counts_only_for_an_identical_story_change(self):
+        story = [{"filename": "frontend/src/a.vue", "status": "modified", "patch": "@@ -1 +1 @@\n-a\n+b"}]
+        same = {"files": [dict(f) for f in story]}
+        extra = {"files": story + [{"filename": "frontend/src/b.vue", "status": "modified", "patch": "@@ -1 +1 @@\n-x\n+y"}]}
+        edited = {"files": [dict(story[0], patch="@@ -1 +1 @@\n-a\n+c")]}
+        self.assertTrue(gate.same_story_change({"files": story}, same))
+        self.assertFalse(gate.same_story_change({"files": story}, extra))
+        self.assertFalse(gate.same_story_change({"files": story}, edited))
+        self.assertFalse(gate.same_story_change({"files": []}, {"files": []}))
         pr, issue, comments, checks, files = fixtures()
         updated = dict(pr, head=dict(pr["head"], sha="c" * 40))
         self.assertIn("implementation report", gate.ready_reason(updated, issue, comments, checks, files, REPO) or "")
