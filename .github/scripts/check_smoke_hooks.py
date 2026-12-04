@@ -23,6 +23,8 @@ import sys
 SCRIPT_HOOK = re.compile(r"""\[data-test([\^*]?)=\\?["']?([^"'\\\]]+)\\?["']?\]""")
 TEMPLATE_PREFIX = re.compile(r"`([A-Za-z0-9_-]+)\$\{")
 TEMPLATE_SUFFIX = re.compile(r"\}([A-Za-z0-9_-]+)`")
+# Templates count only inside a bound data-test attribute, so unrelated keys (`i${fi}`) cannot excuse a hook.
+DATA_TEST_BINDING = re.compile(r''':data-test="([^"]*)"''')
 SOURCE_SUFFIXES = {".vue", ".ts", ".js"}
 ALLOWED_FILE = pathlib.Path(__file__).with_name("smoke_hooks_allowed.txt")
 
@@ -59,10 +61,15 @@ def parse_allowed(text: str) -> set[str]:
     return entries
 
 
+def template_parts(source: str) -> tuple[set[str], set[str]]:
+    """Fixed prefixes and suffixes of template literals inside bound data-test attributes."""
+    bindings = " ".join(DATA_TEST_BINDING.findall(source))
+    return set(TEMPLATE_PREFIX.findall(bindings)), set(TEMPLATE_SUFFIX.findall(bindings))
+
+
 def missing_hooks(root: pathlib.Path) -> list[str]:
     source = source_text(root / "frontend" / "src")
-    prefixes = set(TEMPLATE_PREFIX.findall(source))
-    suffixes = set(TEMPLATE_SUFFIX.findall(source))
+    prefixes, suffixes = template_parts(source)
     missing = []
     for script in sorted((root / "frontend" / "scripts").glob("*.mjs")):
         for op, hook in sorted(script_hooks(script.read_text(encoding="utf-8"))):
