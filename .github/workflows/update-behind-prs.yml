@@ -3,13 +3,21 @@
 # Branch protection requires a PR branch to be up to date before it merges, so every merge leaves the
 # other open PRs BEHIND, and auto-merge then waits forever (PR #659 sat a day like that). After each push
 # to master this job merges master into every open same-repository PR that has auto-merge enabled and is
-# BEHIND. It uses GW2_AUTOMATION_TOKEN so the update push starts the normal CI (a GITHUB_TOKEN push would
+# BEHIND (also after the merge gate, whose GITHUB_TOKEN merges start no push workflow, and hourly).
+# It uses GW2_AUTOMATION_TOKEN so the update push starts the normal CI (a GITHUB_TOKEN push would
 # not). It never merges a PR itself and skips conflicting PRs; those stay with the supervisor.
 name: Update behind PRs
 
 on:
   push:
     branches: [master]
+  # The merge gate merges with GITHUB_TOKEN, and such pushes start no push workflow: react to the gate too.
+  workflow_run:
+    workflows: ['Merge reviewed auto story']
+    types: [completed]
+  # Safety net for anything else that moves master without a push event.
+  schedule:
+    - cron: '17 * * * *'
   workflow_dispatch:
 
 permissions:
