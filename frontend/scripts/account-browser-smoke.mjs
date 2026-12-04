@@ -278,7 +278,7 @@ async function run() {
       (response) => new URL(response.url()).pathname === '/api/account/bank',
       { timeout: TIMEOUT_MS }
     )
-    await page.click('[data-test="bank-reload"]')
+    await page.click('[data-test="stale-refresh"]')
     await reloadAnswered
     await page.waitForSelector('[data-test="bank-slots"], [data-test="bank-no-slots"]', {
       timeout: TIMEOUT_MS
