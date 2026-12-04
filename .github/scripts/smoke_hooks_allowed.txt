@@ -1,18 +1,7 @@
 # Known smoke-script hooks that frontend/src does not have (check_smoke_hooks.py). Supervisor-owned.
 # "absent": the script deliberately asserts that the element does not exist.
-# "review": found on 2026-12-04 when the check was introduced; the smoke repair story replaces the hook
-# with the current one, turns it into a deliberate absence check, or removes it.
 frontend/scripts/discovery-browser-smoke.mjs: [data-test=resolution-row]  # absent
 frontend/scripts/discovery-browser-smoke.mjs: [data-test=resolution-total-profit]  # absent
 frontend/scripts/profit-browser-smoke.mjs: [data-test=detail-quote-basis]  # absent
 frontend/scripts/profit-browser-smoke.mjs: [data-test=limit-note]  # absent (removed prose)
 frontend/scripts/profit-browser-smoke.mjs: [data-test=table-note]  # absent (removed prose)
-frontend/scripts/account-browser-smoke.mjs: [data-test=bank-reload]  # review: clicked, Refresh moved to the title row
-frontend/scripts/browser-smoke.mjs: [data-test=detail-diagnostics]  # review: read with $eval
-frontend/scripts/discovery-browser-smoke.mjs: [data-test=discovery-inventory-selector]  # review: alternative selector
-frontend/scripts/profit-browser-smoke.mjs: [data-test=missing-one]  # review
-frontend/scripts/profit-browser-smoke.mjs: [data-test=missing-one-item]  # review
-frontend/scripts/profit-browser-smoke.mjs: [data-test=missing-one-none]  # review
-frontend/scripts/profit-browser-smoke.mjs: [data-test=row-diagnostic]  # review: $$eval over no elements passes vacuously
-frontend/scripts/profit-refresh-browser-smoke.mjs: [data-test=detail-recalculated]  # review: asserted present
-frontend/scripts/sync-browser-smoke.mjs: [data-test=calculate]  # review: alternative selector
