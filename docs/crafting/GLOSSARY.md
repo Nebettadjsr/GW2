@@ -9,9 +9,9 @@ Companion to [README.md](README.md), which explains the full calculation flow. S
   belongs to one or more disciplines; a character may have several, each at its own rating (§7).
 - **Crafting rating** — a character's skill level within one discipline. A recipe has a minimum
   rating requirement; a character below it cannot use that recipe (§8).
-- **Recipe knowledge / recipe unlock** — whether a recipe has been learned. Unlocks are
-  account-wide: once any character learns a recipe, every character is considered to know it (§6,
-  §34).
+- **Recipe knowledge / recipe unlock** — whether a recipe has been learned. Crafting Profit treats
+  account unlocks as known for every character; Crafting Discovery counts a recipe as known when the
+  account unlocked it or the selected character knows it (§6, §34, §35).
 - **Recipe discovery** — the Guild Wars 2 system for learning a recipe you don't know yet by
   combining ingredients, as opposed to buying/finding a recipe scroll. Crafting Discovery only
   covers recipes eligible for this system (§34–§35), evaluates one attempt per candidate, and uses
