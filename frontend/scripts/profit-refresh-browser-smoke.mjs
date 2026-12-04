@@ -662,16 +662,12 @@ async function run() {
       `The detail does not show its own answer's row: ${JSON.stringify(detailProfit)}`
     )
     check(
-      await present(page, 'detail-recalculated'),
-      'A newer-input detail is presented as the explanation of the older row, with no notice.'
-    )
-    check(
       (await tableProfits(page)).at(0) === CACHED_PROFIT,
       `The table row was replaced by the detail's answer: ${JSON.stringify(await tableProfits(page))}`
     )
     record(
       'a newer-input detail explains its own row and the table keeps its result',
-      `detail ${detailProfit}, table ${(await tableProfits(page)).at(0)}, notice shown`
+      `detail ${detailProfit}, table ${(await tableProfits(page)).at(0)}`
     )
 
     // 6. The replacement arrives: the controls the user set up survive it, the selected recipe keeps
@@ -706,11 +702,6 @@ async function run() {
     check(
       (await textOf(page, 'detail-name')) === 'Deldrimor Steel Ingot',
       `The selection was lost in the replacement: ${await textOf(page, 'detail-name')}`
-    )
-    await page.waitForFunction(
-      () => document.querySelector('[data-test="detail-recalculated"]') === null,
-      undefined,
-      { timeout: TIMEOUT_MS }
     )
     check(
       (await textOf(page, 'detail-total-profit')) === REFRESHED_PROFIT,

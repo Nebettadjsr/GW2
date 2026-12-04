@@ -221,7 +221,7 @@ async function run() {
 
     // While the account task is still unfinished: leaving the area and returning must keep it.
     await page.click('[data-test="nav-crafting"]')
-    await page.waitForSelector('[data-test="profit-table"], [data-test="empty"], [data-test="calculate"]', { timeout: TIMEOUT_MS })
+    await page.waitForSelector('[data-test="profit-table"], [data-test="empty"]', { timeout: TIMEOUT_MS })
     check(
       (await page.$('[data-test="account-status"]')) === null,
       'The System Status cards are still on the Crafting Profit page.'
