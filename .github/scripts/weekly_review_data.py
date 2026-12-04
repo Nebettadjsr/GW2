@@ -36,6 +36,11 @@ def is_codex(login: str) -> bool:
     return CODEX_LOGIN_PART in (login or "").lower()
 
 
+def in_window(timestamp: str, since: str) -> bool:
+    """True when an ISO timestamp (2026-12-04T10:00:00Z) lies on or after the ISO date `since`."""
+    return (timestamp or "")[:10] >= since
+
+
 def _gh(args: list[str]) -> object:
     out = subprocess.run(["gh", *args], check=True, capture_output=True, text=True, encoding="utf-8").stdout
     return json.loads(out) if out.strip() else []
@@ -48,10 +53,12 @@ def _max_turns(repo: str, run_id: int) -> bool:
 
 
 def collect(repo: str, since: str) -> str:
-    prs = _gh(["pr", "list", "-R", repo, "--state", "merged", "--limit", "200",
-               "--search", f"merged:>={since}", "--json", "number,headRefName,title"])
+    # Every state: a story still open or closed unmerged after rework is exactly what the review is for.
+    prs = _gh(["pr", "list", "-R", repo, "--state", "all", "--limit", "200",
+               "--search", f"updated:>={since}", "--json", "number,headRefName,title,state"])
     lines = [f"# Weekly review data since {since}", "", "## Story PRs", "",
-             "| PR | Title | Commits | Codex findings | Supervisor directions |", "|---|---|---|---|---|"]
+             "Findings and directions count only activity in the window.", "",
+             "| PR | State | Title | Commits | Codex findings | Supervisor directions |", "|---|---|---|---|---|---|"]
     findings: list[str] = []
     for pr in sorted(prs, key=lambda p: p["number"]):
         if not pr["headRefName"].startswith("story/"):
@@ -60,9 +67,12 @@ def collect(repo: str, since: str) -> str:
         commits = _gh(["api", f"repos/{repo}/pulls/{n}"])["commits"]
         inline = _gh(["api", f"repos/{repo}/pulls/{n}/comments?per_page=100"])
         talk = _gh(["api", f"repos/{repo}/issues/{n}/comments?per_page=100"])
-        codex = [c for c in inline if is_codex(c["user"]["login"]) and not c.get("in_reply_to_id")]
-        directions = sum(1 for c in talk if is_direction(c["body"]))
-        lines.append(f"| #{n} | {pr['title']} | {commits} | {len(codex)} | {directions} |")
+        codex = [c for c in inline if is_codex(c["user"]["login"]) and not c.get("in_reply_to_id")
+                 and in_window(c["created_at"], since)]
+        directions = sum(1 for c in talk if is_direction(c["body"]) and in_window(c["created_at"], since))
+        if not codex and not directions and pr["state"] != "MERGED":
+            continue
+        lines.append(f"| #{n} | {pr['state'].lower()} | {pr['title']} | {commits} | {len(codex)} | {directions} |")
         for c in codex:
             prio, title = codex_title(c["body"])
             findings.append(f"- #{n} {prio} `{c['path']}`: {title}")

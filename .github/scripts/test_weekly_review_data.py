@@ -1,6 +1,6 @@
 import unittest
 
-from weekly_review_data import codex_title, is_codex, is_direction
+from weekly_review_data import codex_title, in_window, is_codex, is_direction
 
 
 class WeeklyReviewDataTest(unittest.TestCase):
@@ -21,6 +21,12 @@ class WeeklyReviewDataTest(unittest.TestCase):
     def test_codex_login(self):
         self.assertTrue(is_codex("chatgpt-codex-connector[bot]"))
         self.assertFalse(is_codex("Nebettadjsr"))
+
+    def test_in_window_compares_dates(self):
+        self.assertTrue(in_window("2026-12-04T00:01:00Z", "2026-12-04"))
+        self.assertTrue(in_window("2026-12-05T10:00:00Z", "2026-12-04"))
+        self.assertFalse(in_window("2026-12-03T23:59:59Z", "2026-12-04"))
+        self.assertFalse(in_window(None, "2026-12-04"))
 
 
 if __name__ == "__main__":
