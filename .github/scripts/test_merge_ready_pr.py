@@ -38,12 +38,14 @@ class MergeGateTest(unittest.TestCase):
         self.assertIsNone(gate.rework_reason(pr, issue, comments, checks, REPO))
 
     def test_report_of_an_earlier_head_counts_only_across_pure_master_updates(self):
-        merge = {"parents": [{}, {}], "commit": {"message": "Merge branch 'master' into story/issue-1-run-2-1"}}
-        own = {"parents": [{}], "commit": {"message": "Implement issue #1"}}
-        self.assertTrue(gate.only_base_updates({"status": "ahead", "commits": [merge, merge]}))
-        self.assertFalse(gate.only_base_updates({"status": "ahead", "commits": [merge, own]}))
-        self.assertFalse(gate.only_base_updates({"status": "diverged", "commits": [merge]}))
-        self.assertFalse(gate.only_base_updates({"status": "ahead", "commits": []}))
+        merge = {"sha": "m1", "parents": [{}, {}], "commit": {"message": "Merge branch 'master' into story/issue-1-run-2-1"}}
+        imported = {"sha": "s1", "parents": [{}], "commit": {"message": "Harness: something (#99)"}}
+        own = {"sha": "o1", "parents": [{}], "commit": {"message": "Implement issue #1"}}
+        self.assertTrue(gate.only_base_updates({"status": "ahead", "commits": [imported, merge]}, {"s1"}))
+        self.assertFalse(gate.only_base_updates({"status": "ahead", "commits": [imported, merge, own]}, {"s1"}))
+        self.assertFalse(gate.only_base_updates({"status": "ahead", "commits": [imported]}, {"s1"}))
+        self.assertFalse(gate.only_base_updates({"status": "diverged", "commits": [merge]}, set()))
+        self.assertFalse(gate.only_base_updates({"status": "ahead", "commits": []}, set()))
         pr, issue, comments, checks, files = fixtures()
         updated = dict(pr, head=dict(pr["head"], sha="c" * 40))
         self.assertIn("implementation report", gate.ready_reason(updated, issue, comments, checks, files, REPO) or "")

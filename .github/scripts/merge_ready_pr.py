@@ -134,25 +134,30 @@ def checks_green(checks: list[dict]) -> bool:
 BASE_UPDATE_MESSAGE = re.compile(r"^Merge branch '(master|main)' into ")
 
 
-def only_base_updates(comparison: dict) -> bool:
-    """True when a compare(report head...current head) contains only `gh pr update-branch` merges of master.
+def only_base_updates(comparison: dict, master_shas: set[str]) -> bool:
+    """True when compare(report head...current head) adds nothing but master: `update-branch` merges of
+    master plus the master commits they import (`master_shas`: compare(report head...master) commits).
 
-    Such merges bring in already-reviewed master commits and nothing of their own, so the implementation
+    Such updates bring in already-reviewed master commits and nothing of their own, so the implementation
     report of the earlier head still describes the story's change (update-behind-prs.yml).
     """
     commits = comparison.get("commits") or []
-    return (comparison.get("status") == "ahead" and bool(commits)
-            and all(len(c.get("parents") or []) == 2
-                    and BASE_UPDATE_MESSAGE.match((c.get("commit") or {}).get("message") or "")
-                    for c in commits))
+    merges = [c for c in commits if len(c.get("parents") or []) == 2
+              and BASE_UPDATE_MESSAGE.match((c.get("commit") or {}).get("message") or "")]
+    return (comparison.get("status") == "ahead" and bool(merges)
+            and all(c in merges or c.get("sha") in master_shas for c in commits))
 
 
 def report_head_equivalent(report_sha: str, head_sha: str) -> bool:
     try:
         comparison = api(f"compare/{report_sha}...{head_sha}")
+        on_master = api(f"compare/{report_sha}...master")
     except urllib.error.HTTPError:
         return False
-    return isinstance(comparison, dict) and only_base_updates(comparison)
+    if not isinstance(comparison, dict) or not isinstance(on_master, dict):
+        return False
+    master_shas = {c.get("sha") for c in on_master.get("commits") or []}
+    return only_base_updates(comparison, master_shas)
 
 
 def report_for_head(pr: dict, comments: list[dict], repository: str,
