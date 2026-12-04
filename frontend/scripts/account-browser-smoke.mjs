@@ -141,7 +141,7 @@ async function run() {
   /**
    * The same backend calls, but in the order the browser *issued* them and each marked once it has
    * been answered. A window over this list attributes a call to whatever the browser was doing when
-   * the call left, which is what the Bank reload step below needs.
+   * the call left.
    */
   const apiRequests = []
   const apiRequestsByRequest = new Map()
@@ -256,79 +256,8 @@ async function run() {
         `${occupiedSlots - paintedQuantities} deliberately omitted for a single held item`
     )
 
-    // An explicit reload repeats that one read and nothing else.
-    //
-    // The window is delimited by when a call was issued, not by when it was answered. The application
-    // lands on its default screen before this script clicks `nav-bank`, and that screen's
-    // `/api/crafting/profit` call can still be in flight here; its *response* would otherwise land
-    // inside the window and fail a step it has nothing to do with (STORY-SYNC-004, Follow-up Finding
-    // F002). Anything the reload itself causes is necessarily issued after the click, so no call this
-    // assertion exists to catch is excluded — only calls that were already on the wire.
-    //
-    // Such a call also gets one continuation: the shared client repeats a read once after waiting out
-    // an `ACCOUNT_DATA_STALE` refresh, and that repeat is issued inside the window although it belongs
-    // to the earlier read. One further request per in-flight path is therefore allowed for below.
-    const beforeReload = apiRequests.length
-    const inFlight = apiRequests.filter((call) => !call.answered).map((call) => call.path)
-    const inFlightOther = inFlight.filter((path) => !ICON_ROUTE.test(path))
-    const inFlightExcluded =
-      `${JSON.stringify(inFlightOther)} plus ${inFlight.length - inFlightOther.length} ` +
-      'image request(s) on the shared icon route'
-    const reloadAnswered = page.waitForResponse(
-      (response) => new URL(response.url()).pathname === '/api/account/bank',
-      { timeout: TIMEOUT_MS }
-    )
-    await page.click('[data-test="stale-refresh"]')
-    await reloadAnswered
-    await page.waitForSelector('[data-test="bank-slots"], [data-test="bank-no-slots"]', {
-      timeout: TIMEOUT_MS
-    })
-    // The reload re-reads the bank, and nothing but the bank. Two kinds of accompanying request are
-    // separated out and counted rather than treated as an unexpected call, because both belong to
-    // that same read: images on the shared icon route — re-rendered rows can bring further icons into
-    // loading distance — and the task-status polls the shared client makes while the backend reports
-    // the account data stale, after which it repeats the read once. Anything else at all is a failure.
-    const reloadCalls = apiRequests.slice(beforeReload).map((call) => call.path)
-    const reloadImages = reloadCalls.filter((path) => ICON_ROUTE.test(path))
-    const reloadPolls = reloadCalls.filter((path) => TASK_STATUS_ROUTE.test(path))
-    const continuations = new Map()
-    for (const path of inFlightOther) continuations.set(path, (continuations.get(path) ?? 0) + 1)
-    const carriedOver = []
-    const reloadOther = []
-    for (const path of reloadCalls) {
-      if (ICON_ROUTE.test(path) || TASK_STATUS_ROUTE.test(path)) continue
-      const remaining = continuations.get(path) ?? 0
-      if (remaining > 0) {
-        continuations.set(path, remaining - 1)
-        carriedOver.push(path)
-        continue
-      }
-      reloadOther.push(path)
-    }
-    // One bank read, or two when the first answered `ACCOUNT_DATA_STALE` and the client waited out the
-    // refresh the backend already had running before repeating it. A second read without a poll is not
-    // that path, and is a reload asking for the bank twice.
-    const bankReads = reloadOther.filter((path) => path === '/api/account/bank').length
-    const allowedReads = reloadPolls.length > 0 ? [1, 2] : [1]
-    if (reloadOther.length !== bankReads || !allowedReads.includes(bankReads)) {
-      throw new Error(
-        'Reloading the bank requested something other than that one read, its item images and the ' +
-          'stale-data recovery for that read.\n' +
-          `  issued by the reload: ${JSON.stringify(reloadOther)}\n` +
-          `  expected            : ${allowedReads.join(' or ')} × "/api/account/bank" and nothing else\n` +
-          `  plus ${reloadImages.length} image request(s) on the shared icon route and ` +
-          `${reloadPolls.length} task-status poll(s)\n` +
-          `  continuations of calls already on the wire: ${JSON.stringify(carriedOver)}\n` +
-          `  already in flight when the reload was clicked, so not attributed to it: ${inFlightExcluded}`
-      )
-    }
-    record(
-      'bank reload repeats only that read',
-      `${bankReads} × /api/account/bank, plus ${reloadImages.length} image request(s) on the shared ` +
-        `icon route and ${reloadPolls.length} task-status poll(s) for a refresh the backend already had ` +
-        `running; ${inFlight.length} call(s) already in flight excluded — ${inFlightExcluded}` +
-        (carriedOver.length === 0 ? '' : `; continuations of those: ${JSON.stringify(carriedOver)}`)
-    )
+    // The former "bank-reload" step (a read-only repeat of the bank read) is removed: that action no longer
+    // exists, and the title-row Refresh starts a real BANK_SYNC, which this read-only smoke must never do.
 
     // ----------------------------------------------------------- Materials
     await page.click('[data-test="nav-materials"]')
