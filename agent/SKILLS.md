@@ -123,7 +123,7 @@ same number of stories before it:
 | Date | Signal | Occurrences | Lowest step tried | Status |
 |---|---|---|---|---|
 | 2026-12-03 | Unrequested layout changes (coder copied a whole reference layout; headings moved at an untested width) | #654, #653 (owner review), 2 stories | Step 2 (Change / Must stay unchanged, PR #659) and step 3 candidate (geometry checks) | Watch: skill `ui-change-scope` only if it repeats after the rules and checks |
-| 2026-12-03 | Smoke scripts not updated after markup or text renames | #567, #582, #605, #653, #656, #663 (twice): 8 PRs, 6 stories | Step 2 (rule in `CLAUDE.md`, 2026-12-04) | Step 3 (check that greps smoke scripts for removed selectors) if the rule is broken twice |
+| 2026-12-03 | Smoke scripts not updated after markup or text renames | #567, #582, #605, #653, #656, #663 (twice): 8 PRs, 6 stories | Step 2 (rule in `CLAUDE.md`) and step 3 (`check_smoke_hooks.py` in CI, 2026-12-04) | Done; watch whether text-based checks (not hooks) still break |
 | 2026-12-03 | Long rework chains on one PR (4 rounds on #653, 3 on #654/#655, 5 on #583) | 4 PRs | Step 2 (rework cap, PR #666) | Watch |
 | 2026-12-04 | Leaving a page while work runs (KeepAlive deactivation, abandoned recovery, cached reuse) | #580, #582, #606, #615, #616: about 10 findings | Step 1 (rework directions) | Skill candidate: a section in `boundary-review` rather than a new skill; RED with #582 and #606 first |
 | 2026-12-04 | Criterion says "every"/"all" but only some places done | #578, #600, #603, #604 | Step 2 (rule in `CLAUDE.md`, 2026-12-04) | Watch |

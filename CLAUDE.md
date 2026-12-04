@@ -35,7 +35,8 @@ criterion that says "every" or "all" lists each place it covers, with evidence p
 When you change production behavior, search the existing tests for assertions of the old behavior
 (grep the changed method and its callers) and run those complete test classes, not only new ones; a
 test that asserts the old behavior is updated with a stated reason. On rework, read the context file
-named by `GW2_REWORK_CONTEXT` first. Verify each review finding against the code, the issue and the specs
+named by `GW2_REWORK_CONTEXT` first; the newest supervisor direction wins over older directions and over
+the review threads it answers. Verify each review finding against the code, the issue and the specs
 before changing anything: implement correct findings; do not implement a finding that is wrong or that
 contradicts the issue or a spec, and list it in the report under `## Rejected findings` with the reason
 (the supervisor decides). A finding that asks for more than the issue does is answered with the issue's
@@ -54,8 +55,8 @@ run `npm ci` in `frontend/` first; the run starts without it): in `backend/`
 `./mvnw test` (includes Checkstyle, Error Prone and the ArchUnit architecture rules), in
 `frontend/` `npm run lint`, `npm run type-check` and the relevant Vitest files. If a gate
 rejects your change, fix the code. When you rename or remove a selector, `data-test` id, CSS class or
-visible text, search `frontend/scripts/` for it and update every hit in the same run; the browser smoke
-scripts run only in CI, Vitest does not run them. Never edit gate configuration, the ArchUnit store or the
+visible text, search `frontend/scripts/` for it and update every hit in the same run; Vitest does not run
+the browser smoke scripts, and CI's smoke-hook check fails on a `data-test` hook they use that no longer exists. Never edit gate configuration, the ArchUnit store or the
 lint configuration yourself ([AGENTS.md](AGENTS.md#automated-quality-gates)). If a rule seems wrong,
 describe it in the report and the PR instead of working around it.
 

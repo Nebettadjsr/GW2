@@ -106,6 +106,10 @@ jobs:
           echo "$report"
           grep -q '^No unresolved links or repository paths found' <<<"$report"
 
+      - name: Smoke script hooks
+        # Every data-test hook a browser smoke script uses must exist in frontend/src (renames break them late).
+        run: python .github/scripts/check_smoke_hooks.py
+
       - name: Test workflow helpers
         run: |
           python -m unittest discover -s .github/scripts

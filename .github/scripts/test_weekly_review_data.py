@@ -1,6 +1,8 @@
 import unittest
 
-from weekly_review_data import codex_title, in_window, is_codex, is_direction
+import datetime as dt
+
+from weekly_review_data import codex_title, in_window, is_codex, is_direction, older_than_a_day
 
 
 class WeeklyReviewDataTest(unittest.TestCase):
@@ -27,6 +29,11 @@ class WeeklyReviewDataTest(unittest.TestCase):
         self.assertTrue(in_window("2026-12-05T10:00:00Z", "2026-12-04"))
         self.assertFalse(in_window("2026-12-03T23:59:59Z", "2026-12-04"))
         self.assertFalse(in_window(None, "2026-12-04"))
+
+    def test_older_than_a_day_uses_now_not_the_window(self):
+        now = dt.datetime(2026, 12, 4, 12, 0, tzinfo=dt.timezone.utc)
+        self.assertTrue(older_than_a_day("2026-12-03T11:59:00Z", now))
+        self.assertFalse(older_than_a_day("2026-12-03T12:01:00Z", now))
 
 
 if __name__ == "__main__":

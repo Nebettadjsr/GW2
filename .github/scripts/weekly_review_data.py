@@ -41,6 +41,12 @@ def in_window(timestamp: str, since: str) -> bool:
     return (timestamp or "")[:10] >= since
 
 
+def older_than_a_day(created_at: str, now: dt.datetime | None = None) -> bool:
+    """True when an ISO timestamp (2026-12-04T10:00:00Z) is more than 24 hours before now (UTC)."""
+    created = dt.datetime.fromisoformat(created_at.replace("Z", "+00:00"))
+    return (now or dt.datetime.now(dt.timezone.utc)) - created > dt.timedelta(days=1)
+
+
 def _gh(args: list[str]) -> object:
     out = subprocess.run(["gh", *args], check=True, capture_output=True, text=True, encoding="utf-8").stdout
     return json.loads(out) if out.strip() else []
@@ -77,6 +83,12 @@ def collect(repo: str, since: str) -> str:
             prio, title = codex_title(c["body"])
             findings.append(f"- #{n} {prio} `{c['path']}`: {title}")
     lines += ["", "## Codex findings", ""] + (findings or ["none"])
+
+    stale = _gh(["pr", "list", "-R", repo, "--state", "open", "--limit", "100",
+                 "--json", "number,title,headRefName,createdAt"])
+    old = [p for p in stale if not p["headRefName"].startswith("story/") and older_than_a_day(p["createdAt"])]
+    lines += ["", "## Open supervisor PRs older than a day", ""]
+    lines += [f"- #{p['number']} `{p['headRefName']}` since {p['createdAt'][:10]}: {p['title']}" for p in old] or ["none"]
 
     ci = _gh(["run", "list", "-R", repo, "--workflow", "ci.yml", "--status", "failure", "--limit", "200",
               "--created", f">={since}", "--json", "headBranch,createdAt,databaseId"])
