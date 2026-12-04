@@ -78,6 +78,13 @@ def collect(repo: str, since: str) -> str:
             findings.append(f"- #{n} {prio} `{c['path']}`: {title}")
     lines += ["", "## Codex findings", ""] + (findings or ["none"])
 
+    stale = _gh(["pr", "list", "-R", repo, "--state", "open", "--limit", "100",
+                 "--json", "number,title,headRefName,createdAt"])
+    day_ago = (dt.date.fromisoformat(since) + dt.timedelta(days=6)).isoformat()
+    old = [p for p in stale if not p["headRefName"].startswith("story/") and p["createdAt"][:10] < day_ago]
+    lines += ["", "## Open supervisor PRs older than a day", ""]
+    lines += [f"- #{p['number']} `{p['headRefName']}` since {p['createdAt'][:10]}: {p['title']}" for p in old] or ["none"]
+
     ci = _gh(["run", "list", "-R", repo, "--workflow", "ci.yml", "--status", "failure", "--limit", "200",
               "--created", f">={since}", "--json", "headBranch,createdAt,databaseId"])
     lines += ["", "## Red CI runs", ""]
