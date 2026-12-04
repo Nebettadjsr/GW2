@@ -1,6 +1,6 @@
 # Known problems
 
-Reviewed against source on 17 November 2026. This register contains current defects, risks and concrete follow-ups. Remove resolved findings when current code and verification establish closure; GitHub retains their history. [DOMAIN_SPEC](DOMAIN_SPEC.md) owns behavior and [Architecture](ARCHITECTURE.md) owns structural constraints.
+Reviewed against source on 4 December 2026. This register contains current defects, risks and concrete follow-ups. Remove resolved findings when current code and verification establish closure; GitHub retains their history. [DOMAIN_SPEC](DOMAIN_SPEC.md) owns behavior and [Architecture](ARCHITECTURE.md) owns structural constraints.
 
 The findings and opportunities below do not authorize a product-policy change or restart
 the retired capacity programme. Select any improvement through a bounded approved issue.
@@ -40,10 +40,10 @@ Evidence: `repo/CraftingGraphCache.loadForSnapshot`, `application/CraftingProfit
   still polls every five seconds in hidden tabs. Profit and the shell can separately poll
   the same task. Consider visibility pausing/coalescing without changing account epochs,
   ordering or cancellation. Inventory refresh already pauses while hidden/inactive.
-- **Consider result reuse only after observing useful repetition.**
-  `CachedCraftingProfitService` caches inputs, not results. A safe result key would need
-  all settings, account/scope, catalog/quote generations and implementation identity,
-  with bounded lifetime and memory. No useful hit rate or speedup is established.
+- **Consider longer result reuse only after observing useful repetition.**
+  `CachedCraftingProfitService` reuses identical results for at most 60 seconds
+  (`ProfitResultCache`, single-flight, bounded per account and overall). Reuse beyond that
+  window would need a measured hit rate first.
 
 ## Other open follow-ups
 

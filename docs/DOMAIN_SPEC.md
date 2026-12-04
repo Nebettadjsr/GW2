@@ -103,7 +103,7 @@ value for the craftable output quantity: section 24's gross revenue per executio
 times section 28's craftable count, including recipe output quantity. It remains
 gross market value, not received revenue. Output Revenue, Total Sell Value and
 Instant Buy / Instant Sell displays retain gross Trading Post values. In calculation
-details, Profit and Total Profit carry a small explanatory note, such as
+details, the profit line carries a small explanatory note, such as
 "after 15% TP fees". Section 25 owns the decided fee policy; separate rounded
 listing/exchange-fee and net-revenue displays are not required. All amounts come
 from the backend; no presentation layer calculates fees or profit.
@@ -217,12 +217,9 @@ section. Provide these filters:
 - Hide recipes not allowed, enabled by default.
 - Hide recipes with profit per craft <= 0, enabled by default.
 
-Place the changeable maximum displayed recipe count, initially 250, and Show all
-beside the results table title, because they directly govern how many matching
-rows that table displays. Show all removes the display limit for the full
-matching set. This placement is the confirmed Product Owner decision and
-supersedes earlier placement requirements that put these two controls inside
-the Calculation controls panel.
+The changeable maximum displayed recipe count is initially 250; Show all removes
+the display limit for the full matching set. UI_SPEC section 11 owns where these
+two controls sit.
 
 These controls do not change the underlying calculation or section 28's separate
 simulation cap. Preserve valid controls on refresh under section 2.2.1. Unknown
@@ -367,8 +364,8 @@ unit quote, as on Crafting Profit. Both order books come from the shared ten-min
 section 20.1; while one is missing the page uses the unit quote and says so in the About TP prices
 dialog, never blocking the result. The page shows no "best amount". Magic Find targets use the same selected yields, tool and TP valuation, while the
 target table distinguishes Ecto value consumed from effective cost. Salvage yields are statistical
-averages, not guaranteed drops. The shared TP price warning describes the unit-quote quantity
-limitation in section 20.
+averages, not guaranteed drops. The About TP prices dialog explains the order-book pricing and names
+where the unit quote stood in.
 
 ---
 
@@ -991,8 +988,10 @@ price levels to establish the execution price for a requested quantity. Where a 
 those quotes, its Trading Post purchase costs and sale proceeds extrapolate a unit quote across the
 quantity; the available quantity at the quoted price may be insufficient, and a large transaction may
 cross multiple price levels. Such calculation pages must disclose this limitation and advise users to
-check current prices and available quantities in-game before committing significant gold. Crafting
-Profit prices instant purchases and instant sales at order-book depth instead (section 20.1).
+check current prices and available quantities in-game before committing significant gold: Crafting
+Discovery and Mystic Forge do so with the shared Trading Post price warning. Crafting Profit and Ecto
+Salvage price instant purchases and instant sales at order-book depth instead (sections 2.3 and 20.1)
+and explain that in the About TP prices dialog.
 
 ## 20.1 Order-book depth (Crafting Profit)
 
@@ -1000,8 +999,8 @@ Theme [Order Book](archive/ideas/ORDER_BOOK.md), REQ-OB-1 to REQ-OB-9. The order
 `/v2/commerce/listings` price levels: the buy orders (highest price first) and the sell listings
 (lowest price first), each with a unit price and a quantity.
 
-- **AC-OB-1 Scope.** Depth applies to Crafting Profit rows whose total profit or profit per craft at
-  the unit quotes (sections 26-28) is positive. The profit per craft covers a plan whose first crafts
+- **AC-OB-1 Scope.** Depth applies to Crafting Profit rows with at least one craftable craft and a
+  known profit whose total profit or profit per craft at the unit quotes (sections 26-28) is positive. The profit per craft covers a plan whose first crafts
   use owned materials and are profitable while later, bought crafts make the total negative. Rows with
   neither are never priced at depth: crafts are taken owned materials first, so later crafts cost at
   least as much at the unit quotes, and depth can only lower a profit. Only instant buy (crossing sell listings) and instant
@@ -1016,7 +1015,8 @@ Theme [Order Book](archive/ideas/ORDER_BOOK.md), REQ-OB-1 to REQ-OB-9. The order
   instant-bought units are the cumulative purchases of the first k accepted crafts of the ordinary
   simulation, item by item, so owned materials are used first exactly as the plan uses them. The sold
   units are k times the output quantity (for an expected yield, the expected units of section 16
-  rounded down to whole units). Buy-versus-craft choices stay those of the unit-quote plan (no mixed
+  rounded down to whole units), minus the self-seed units reused between crafts (section 16), which
+  are not sold. Buy-versus-craft choices stay those of the unit-quote plan (no mixed
   optimization at depth).
 - **AC-OB-4 Real total.** The real total profit for k crafts is the sale proceeds (at depth for instant
   sell, at the unit quote for listing sell) less the 15% fee, less every purchase of the first k
