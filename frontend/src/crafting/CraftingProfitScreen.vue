@@ -217,9 +217,6 @@ watch(
 )
 
 const isEmptyResult = computed(() => profit.hasResult.value && profit.rows.value.length === 0)
-const isActiveRefresh = computed(
-  () => profit.isProvisional.value && profit.isRecovering.value && profit.recoveryFailure.value === null
-)
 
 /** Nothing is listed and no display filter is why: the search itself finds nothing. */
 const isFilteredEmpty = computed(
@@ -244,7 +241,10 @@ const showSummary = computed(
   () => !profit.isLoading.value && profit.requestError.value === null && !profit.isPending.value
     && !isEmptyResult.value && profit.hasResult.value
 )
-const summaryUpdating = computed(() => showSummary.value && isActiveRefresh.value)
+/** Pulses exactly when the refresh status chip does: a background refresh runs and has not failed. */
+const summaryUpdating = computed(
+  () => showSummary.value && profit.isRecovering.value && profit.recoveryFailure.value === null
+)
 
 const activeRestrictions = computed<string[]>(() => {
   const active: string[] = []

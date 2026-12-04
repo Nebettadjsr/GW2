@@ -1259,6 +1259,9 @@ describe('Crafting Profit provisional refresh workflow', () => {
       expect(exists(wrapper, 'stale-data-indicator')).toBe(true)
       expect(tableProfits(wrapper)).toEqual([CACHED_PROFIT])
       expect(exists(wrapper, 'detail-total-profit')).toBe(true)
+      // The list has final freshness, yet the chip pulses, so the last counts pulse with it.
+      expect(text(wrapper, 'summary')).toContain('1 of 1 recipe matches the filters')
+      expect(wrapper.get('[data-test="summary"]').classes()).toContain('list-limit__summary--updating')
 
       // The new list arrives; the selected row stays selected and shown.
       gate.resolve(profitResponse([refreshedRow], 'ALL', DEFAULT_SETTINGS, finalFreshness()))
@@ -1267,6 +1270,8 @@ describe('Crafting Profit provisional refresh workflow', () => {
       expect(wrapper.findAll('[data-test="profit-row"]')).toHaveLength(1)
       expect(exists(wrapper, 'detail-total-profit')).toBe(true)
       expect(exists(wrapper, 'detail-recalculated')).toBe(false)
+      expect(text(wrapper, 'summary')).toContain('1 of 1 recipe matches the filters')
+      expect(wrapper.get('[data-test="summary"]').classes()).not.toContain('list-limit__summary--updating')
     })
 
     it('showsTheRefreshingLabelWhileTheStartedRefreshRecovers', async () => {
