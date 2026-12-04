@@ -28,6 +28,11 @@ dependencies and existing PR review/CI feedback. Do not start before dependencie
 merge. Ask genuine product questions in the issue/PR with `needs-decision`;
 do not invent behavior. Use follow-ups for small nonblocking improvements
 instead of expanding scope. Missing criteria/material correctness gaps block.
+Write the smallest readable solution the criteria need (YAGNI). Before writing new code, check whether
+the codebase, the standard library or an installed dependency already does it, and reuse it; add no
+speculative options, parameters or abstractions. Smallest does not mean dense: no clever one-liners, and
+never drop validation, error handling, security, accessibility, tests or anything the issue says must stay
+unchanged to save lines.
 
 The run report must contain an `## Acceptance criteria evidence` table: one row per
 acceptance criterion with the concrete test or evidence that verifies it (or `none` and why). A
