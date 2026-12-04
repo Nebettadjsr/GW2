@@ -1,0 +1,57 @@
+# Keep auto-merge PRs current with master.
+#
+# Branch protection requires a PR branch to be up to date before it merges, so every merge leaves the
+# other open PRs BEHIND, and auto-merge then waits forever (PR #659 sat a day like that). After each push
+# to master this job merges master into every open same-repository PR that has auto-merge enabled and is
+# BEHIND (also after the merge gate, whose GITHUB_TOKEN merges start no push workflow, and hourly).
+# It uses GW2_AUTOMATION_TOKEN so the update push starts the normal CI (a GITHUB_TOKEN push would
+# not). It never merges a PR itself and skips conflicting PRs; those stay with the supervisor.
+name: Update behind PRs
+
+on:
+  push:
+    branches: [master]
+  # The merge gate merges with GITHUB_TOKEN, and such pushes start no push workflow: react to the gate too.
+  workflow_run:
+    workflows: ['Merge reviewed auto story']
+    types: [completed]
+  # Safety net for anything else that moves master without a push event.
+  schedule:
+    - cron: '17 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: update-behind-prs
+  cancel-in-progress: true
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Update BEHIND auto-merge PRs
+        env:
+          GH_TOKEN: ${{ secrets.GW2_AUTOMATION_TOKEN }}
+          REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          test -n "$GH_TOKEN" || { echo '::warning::GW2_AUTOMATION_TOKEN is not set; nothing updated.'; exit 0; }
+          # GitHub computes mergeStateStatus lazily after a push to the base branch; ask twice.
+          for attempt in 1 2 3; do
+            sleep 20
+            prs=$(gh pr list -R "$REPO" --state open --base master --limit 100 \
+              --json number,isCrossRepository,autoMergeRequest,mergeStateStatus \
+              --jq '.[] | select(.isCrossRepository | not) | select(.autoMergeRequest != null) | "\(.number) \(.mergeStateStatus)"')
+            echo "Attempt $attempt:"; echo "${prs:-no auto-merge PRs}"
+            grep -q ' UNKNOWN$' <<<"$prs" || break
+          done
+          while read -r number state; do
+            [ -n "${number:-}" ] || continue
+            if [ "$state" = "BEHIND" ]; then
+              gh pr update-branch "$number" -R "$REPO" && echo "Updated #$number" \
+                || echo "::warning::Could not update #$number; the supervisor updates it by hand."
+            fi
+          done <<<"$prs"
