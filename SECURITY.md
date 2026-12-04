@@ -18,6 +18,22 @@ Instead, contact the maintainer privately at **kontakt@gw2-crafting.de**. Includ
 
 Do not include real credentials unless they are specifically requested through an appropriate private channel.
 
+## Threat model
+
+Owner decision (2026-12-04). Security work and reviews are judged against this model:
+
+- **Guild Wars 2 API keys are not high-value secrets.** They are read-only keys for fictional game
+  data that cannot be tied to a real person or used to change anything. Do not publish them, but
+  do not add extra machinery for them either (encryption at rest, vaults, rotation, audit trails).
+- **The database is disposable.** It holds no important data and can be rebuilt; it needs no
+  protection beyond not being reachable from the internet.
+- **What matters:**
+  1. The Oracle host stays safe: only the needed ports are open, SSH is key-only, the system gets
+     security updates, and deployment credentials stay private.
+  2. Nobody can overload the site: a visitor or bot must not be able to trigger unbounded
+     expensive work (GW2 API calls, recalculations, database load), large responses or requests,
+     or many parallel jobs.
+
 ## Guild Wars 2 API keys
 
 Guild Wars 2 API keys provide read access to account data according to the permissions granted to the key. They cannot be used through the API to modify the Guild Wars 2 account, but they should still not be published in issues, pull requests, screenshots, logs, or committed files.

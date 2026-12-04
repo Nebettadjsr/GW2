@@ -155,6 +155,9 @@ are harness paths (see Scope and the harness boundary): propose a change, never 
   unverified without a sound reason or replacement evidence.
 - Flag any change that weakens a quality gate (see Automated quality gates) or extends its
   recorded violations without an approved reason in the issue.
+- Judge security against the threat model in [SECURITY.md](SECURITY.md#threat-model): do not ask
+  for extra protection of GW2 API keys or database contents; do flag new ways for a visitor to
+  trigger unbounded expensive work or to reach the host.
 - Flag new frontend calculation of authoritative domain results, direct frontend
   GW2 API calls or exposed backend secrets, except the documented Ectoplasm
   Salvage calculation.
