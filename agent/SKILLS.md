@@ -132,7 +132,7 @@ same number of stories before it:
 ## 8. Weekly review
 
 The ladder says what to do once a signal is seen; the weekly review makes sure someone looks. On the
-first supervisor prompt of each week (Monday, or the next working day):
+first supervisor prompt on Sunday morning (or the next prompt after it, if there is none on Sunday):
 
 1. Run `python .github/scripts/weekly_review_data.py --days 7`. It lists the story PRs with commits,
    Codex findings and rework directions, every Codex finding title, the red CI runs and the coder runs
