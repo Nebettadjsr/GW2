@@ -64,8 +64,8 @@ tell you which recipe is "best":
 A recipe existing in Guild Wars 2 doesn't mean it's usable yet. The tool distinguishes (§6):
 
 - recipes that exist globally in the game,
-- recipes your **account** has unlocked (an unlock is account-wide, §34 — once any character learns
-  a recipe, it counts as known for every character),
+- recipes your **account** has unlocked (`/v2/account/recipes`; Crafting Profit treats these as
+  known for every character, §34),
 - recipes a **specific character** can currently use (needs the right discipline and rating too),
 - recipes nobody has discovered yet.
 
@@ -328,15 +328,16 @@ of the following hold at once (§34–§35):
 
 ```text
 recipe is discoverable through normal ingredient discovery
-AND recipe is not already unlocked account-wide
+AND recipe is not unlocked for the account
+AND the selected character does not already know the recipe
 AND the selected character has the recipe's crafting discipline
 AND recipe.minimum_rating <= character.current_rating
 ```
 
 Recipes learned some other way (for example, vendor-sold recipe scrolls) are not eligible for the
-Discovery system and are not presented as discovery candidates (§34). Once *any* character on the
-account unlocks a recipe, it stops appearing as undiscovered for every other character too, since
-unlocks are account-wide.
+Discovery system and are not presented as discovery candidates (§34). Discovery works per character (§34,
+§35, owner decision 2026-12-03): a recipe known only by another character is still a candidate for
+the selected character, as in the game.
 
 Discovery also shows an economic comparison (resulting item value vs. materials consumed/bought),
 but a negative discovery profit does **not** make a discovery a bad idea — discovering a recipe has
@@ -372,7 +373,7 @@ same rules. Speculative paths that lose do not consume the winning path's allowa
 Quantity and money calculations are also checked for range errors. A large multiplication must
 never wrap into a negative purchase cost or a fabricated enormous profit. Such an attempt has
 the `VALUE_RANGE` diagnostic instead. These bounds limit work and arithmetic; they are distinct
-from both the 250-craft cap and the default **Show at most 250** displayed-result setting.
+from both the 250-craft cap and the default **Show 250** displayed-result setting.
 
 ## Craft count, produced quantity and requested quantity
 

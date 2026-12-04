@@ -108,6 +108,13 @@ A GitHub merge is separate from production deployment. Deploy only within the ow
 authorization, using the existing visible SSH release flow. Preserve protected host configuration; record the
 deployed revision and observed checks. Documentation-only changes do not require rebuilding the app.
 
+**Visual check around every UI deploy (owner, 2026-12-03).** Before deploying a release that changes a page,
+take production screenshots of the touched pages and their neighbours at 1024, 1280 and 1440 px with the
+owner's key; take the same set after the deploy and compare them. Every difference must be one the owner
+asked for; anything else is a regression the supervisor reports and fixes before the owner finds it. Reading
+the coder's own report is not enough: two unrequested layout changes (Discovery controls width, Bank tab
+headings below 1200 px) reached production on 2026-12-03 although all checks were green.
+
 Use the domain, account-isolation and disposable-cache rules. Do not add data preservation obligations for
 refetchable PostgreSQL data or high-sensitivity credential infrastructure for read-only GW2 keys.
 
