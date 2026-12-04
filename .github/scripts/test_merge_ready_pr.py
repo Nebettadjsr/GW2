@@ -37,6 +37,19 @@ class MergeGateTest(unittest.TestCase):
         self.assertTrue(gate.waits_for_branch_update(pr))
         self.assertIsNone(gate.rework_reason(pr, issue, comments, checks, REPO))
 
+    def test_report_of_an_earlier_head_counts_only_across_pure_master_updates(self):
+        merge = {"parents": [{}, {}], "commit": {"message": "Merge branch 'master' into story/issue-1-run-2-1"}}
+        own = {"parents": [{}], "commit": {"message": "Implement issue #1"}}
+        self.assertTrue(gate.only_base_updates({"status": "ahead", "commits": [merge, merge]}))
+        self.assertFalse(gate.only_base_updates({"status": "ahead", "commits": [merge, own]}))
+        self.assertFalse(gate.only_base_updates({"status": "diverged", "commits": [merge]}))
+        self.assertFalse(gate.only_base_updates({"status": "ahead", "commits": []}))
+        pr, issue, comments, checks, files = fixtures()
+        updated = dict(pr, head=dict(pr["head"], sha="c" * 40))
+        self.assertIn("implementation report", gate.ready_reason(updated, issue, comments, checks, files, REPO) or "")
+        self.assertNotIn("implementation report",
+                         gate.ready_reason(updated, issue, comments, checks, files, REPO, lambda sha: sha == SHA) or "")
+
     def test_current_review_failure_requeues_but_old_or_running_review_does_not(self):
         pr, issue, comments, checks, _ = fixtures()
         comments[0]["body"] = comments[0]["body"].replace('"has_any_findings": false', '"has_any_findings": true')

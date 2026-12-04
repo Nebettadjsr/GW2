@@ -14,6 +14,7 @@ import urllib.error
 import urllib.parse
 import urllib.request
 from pathlib import Path
+from typing import Callable
 
 from harness_paths import needs_supervised_merge
 
@@ -130,7 +131,33 @@ def checks_green(checks: list[dict]) -> bool:
     )
 
 
-def report_for_head(pr: dict, comments: list[dict], repository: str) -> str | None:
+BASE_UPDATE_MESSAGE = re.compile(r"^Merge branch '(master|main)' into ")
+
+
+def only_base_updates(comparison: dict) -> bool:
+    """True when a compare(report head...current head) contains only `gh pr update-branch` merges of master.
+
+    Such merges bring in already-reviewed master commits and nothing of their own, so the implementation
+    report of the earlier head still describes the story's change (update-behind-prs.yml).
+    """
+    commits = comparison.get("commits") or []
+    return (comparison.get("status") == "ahead" and bool(commits)
+            and all(len(c.get("parents") or []) == 2
+                    and BASE_UPDATE_MESSAGE.match((c.get("commit") or {}).get("message") or "")
+                    for c in commits))
+
+
+def report_head_equivalent(report_sha: str, head_sha: str) -> bool:
+    try:
+        comparison = api(f"compare/{report_sha}...{head_sha}")
+    except urllib.error.HTTPError:
+        return False
+    return isinstance(comparison, dict) and only_base_updates(comparison)
+
+
+def report_for_head(pr: dict, comments: list[dict], repository: str,
+                    equivalent: Callable[[str], bool] = lambda sha: False) -> str | None:
+    """The newest owner report for the PR head, or for an earlier head that differs only by base updates."""
     head_sha = pr["head"]["sha"]
     owner = repository.split("/", 1)[0]
     for comment in reversed(comments):
@@ -138,11 +165,11 @@ def report_for_head(pr: dict, comments: list[dict], repository: str) -> str | No
             continue
         body = comment.get("body") or ""
         marker = RUN_REPORT.search(body)
-        if marker and marker.group(1) == head_sha:
+        if marker and (marker.group(1) == head_sha or equivalent(marker.group(1))):
             return body
     body = pr.get("body") or ""
     marker = RUN_REPORT.search(body)
-    return body if marker and marker.group(1) == head_sha else None
+    return body if marker and (marker.group(1) == head_sha or equivalent(marker.group(1))) else None
 
 
 def criteria_evidence_rows(report: str) -> list[list[str]]:
@@ -166,7 +193,8 @@ def criteria_evidence_rows(report: str) -> list[list[str]]:
     return rows
 
 
-def ready_reason(pr: dict, issue: dict, comments: list[dict], checks: list[dict], files: list[dict], repository: str) -> str | None:
+def ready_reason(pr: dict, issue: dict, comments: list[dict], checks: list[dict], files: list[dict], repository: str,
+                 equivalent: Callable[[str], bool] = lambda sha: False) -> str | None:
     if pr.get("state") != "open" or pr.get("draft") or pr.get("base", {}).get("ref") != "master":
         return "PR is closed, draft, or targets another branch"
     if pr.get("base", {}).get("repo", {}).get("full_name") != repository:
@@ -193,7 +221,7 @@ def ready_reason(pr: dict, issue: dict, comments: list[dict], checks: list[dict]
     linked = ISSUE_LINK.findall(body)
     if linked != [str(number)]:
         return "PR must close exactly its linked story"
-    report = report_for_head(pr, comments, repository)
+    report = report_for_head(pr, comments, repository, equivalent)
     if not report or "## Implementation report" not in report or "Claude did not supply a run report" in report:
         return "PR lacks a Claude implementation report for this head commit"
     if not criteria_evidence_rows(report):
@@ -271,7 +299,9 @@ def main() -> None:
                 api(f"issues/{issue_number}/labels", method="POST", data={"labels": ["needs-rework"]})
             print(f"PR #{number}: {rework}; queued for the next manual Claude run")
             continue
-        reason = ready_reason(pr, issue, comments, checks, files, repository)
+        head = pr["head"]["sha"]
+        reason = ready_reason(pr, issue, comments, checks, files, repository,
+                              lambda sha, head=head: report_head_equivalent(sha, head))
         if reason:
             print(f"PR #{number}: {reason}; no merge")
             continue
