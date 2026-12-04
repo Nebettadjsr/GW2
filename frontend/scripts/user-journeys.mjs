@@ -463,19 +463,41 @@ async function forgeJourney({ page, api, origin, step }) {
     return page.evaluate(() => {
       const button = document.querySelector('[data-test="stale-refresh"]').getBoundingClientRect()
       const heading = document.querySelector('[data-page-heading]').getBoundingClientRect()
-      return { right: Math.round(button.right), inTitleRow: button.top < heading.bottom && button.bottom > heading.top }
+      return { right: Math.round(button.right), top: Math.round(button.top), inTitleRow: button.top < heading.bottom && button.bottom > heading.top }
     })
   }
-  const places = { crafting: await refreshPlace() }
-  for (const id of ['bank', 'materials', 'characters', 'discovery', 'ecto']) {
-    await go(page, id)
-    places[id] = await refreshPlace()
+  const checkPlaces = async width => {
+    await page.setViewportSize({ width, height: 900 })
+    await go(page, 'crafting')
+    const places = { crafting: await refreshPlace() }
+    // A label on one line is shorter than two of its own line heights (padding and border included).
+    const infoLabelsOneLine = async id => {
+      const buttons = await page.evaluate(() => [...document.querySelectorAll('.page-head__info .button--info')].map(button => ({
+        label: button.textContent.trim(), height: button.getBoundingClientRect().height,
+        line: parseFloat(getComputedStyle(button).lineHeight) || parseFloat(getComputedStyle(button).fontSize) * 1.2 })))
+      for (const button of buttons) {
+        assert.ok(button.height < 2 * button.line, `${id}: info button "${button.label}" wraps at ${width}px ${JSON.stringify(button)}`)
+      }
+    }
+    await infoLabelsOneLine('crafting')
+    for (const id of ['bank', 'materials', 'characters', 'discovery', 'ecto']) {
+      await go(page, id)
+      places[id] = await refreshPlace()
+      await infoLabelsOneLine(id)
+    }
+    // The Forge catalogue has no Refresh (only the detail's Back); its info label must still not wrap.
+    await go(page, 'forge')
+    await get(page, 'page-info').waitFor()
+    await infoLabelsOneLine('forge')
+    for (const [id, place] of Object.entries(places)) {
+      assert.equal(place.inTitleRow, true, `${id}: Refresh is not in the page title row at ${width}px`)
+      assert.equal(place.right, places.crafting.right, `${id}: Refresh is not at the shared x at ${width}px ${JSON.stringify(places)}`)
+      assert.equal(place.top, places.crafting.top, `${id}: Refresh is not at the shared y at ${width}px ${JSON.stringify(places)}`)
+    }
   }
-  for (const [id, place] of Object.entries(places)) {
-    assert.equal(place.inTitleRow, true, `${id}: Refresh is not in the page title row`)
-    assert.equal(place.right, places.crafting.right, `${id}: Refresh is not at the shared position ${JSON.stringify(places)}`)
-  }
-  step('title row: Refresh stands in the page title row at the same position on Crafting Profit, Bank, Materials, Characters, Discovery and Ecto at 1440px')
+  await checkPlaces(1024)
+  await checkPlaces(1440)
+  step('title row: Refresh has the same x and y on Crafting Profit, Bank, Materials, Characters, Discovery and Ecto at 1024px and 1440px; info labels never wrap')
 }
 
 /** UI_SPEC section 11 at 1024px: title, Sort by and the button group stay in one row, also with a long name and Back. */
@@ -525,6 +547,77 @@ async function titleRow1024Journey({ page, origin, step }) {
   const refreshing = await headerState()
   assert.deepEqual(refreshing, idle, `refreshing label shifted the header at 1024px ${JSON.stringify({ idle, refreshing })}`)
   step('title row at 1024px: Refresh, info place and Sort by stay beside the title on the roster and in a long-name detail with Back')
+}
+
+/** #658/#662: Profit and Discovery list geometry; Bank/Materials heading rows span exactly the grid. */
+async function layoutRestoreJourney({ page, origin, step }) {
+  await page.goto(`${origin}/#/synchronization`)
+  await connect(page, KEY_A)
+  const TOL = 2
+  const rect = async selector => page.evaluate(sel => {
+    const node = document.querySelector(sel)
+    if (!node) return null
+    const { left, right, top, bottom } = node.getBoundingClientRect()
+    return { left, right, top, bottom }
+  }, selector)
+  await mkdir(join(OUTPUT, 'layout-658'), { recursive: true })
+  const shot = async name => page.screenshot({ path: join(OUTPUT, 'layout-658', `${name}.png`), fullPage: true })
+  await page.setViewportSize({ width: 1440, height: 900 })
+  // #662: Profit and Discovery put the list and the detail panel directly below the two control boxes.
+  const GAP = 16 // var(--space-5) between the control boxes and the list split, plus tolerance below
+  const geometry = async (destination, regionTestId, tableSelector) => {
+    await go(page, destination)
+    await get(page, regionTestId).waitFor()
+    const boxes = await rect('.controls-grid'), region = await rect(`[data-test="${regionTestId}"]`)
+    const aside = await rect('.results-split__aside'), table = await rect(tableSelector)
+    const heading = await page.evaluate(sel => document.querySelector(sel)?.textContent ?? '',
+      `[data-test="${regionTestId}"] h2`)
+    assert.equal(heading, '', `${destination}: a list heading is still shown`)
+    assert.ok(Math.abs(aside.top - region.top) <= TOL, `${destination}: detail top differs from list top ${JSON.stringify({ aside, region })}`)
+    if (table) assert.ok(Math.abs(table.top - region.top) <= TOL, `${destination}: table top differs from list top ${JSON.stringify({ table, region })}`)
+    const gap = region.top - boxes.bottom
+    assert.ok(gap > 0 && gap <= 2 * GAP, `${destination}: list is not one standard gap below the boxes ${JSON.stringify({ boxes, region, gap })}`)
+    const summary = await rect('.list-limit__summary'), calc = await rect('.control-column--calculation')
+    const display = await rect('.control-column--display')
+    assert.ok(summary.bottom - summary.top >= 16, `${destination}: summary line has no reserved height ${JSON.stringify(summary)}`)
+    assert.ok(Math.abs(display.bottom - calc.bottom) <= TOL, `${destination}: the two control boxes differ in height ${JSON.stringify({ calc, display })}`)
+    return { gap }
+  }
+  const gaps = new Set()
+  for (const width of [1024, 1280, 1440]) {
+    await page.setViewportSize({ width, height: 900 })
+    const profit = await geometry('crafting', 'results-region', '[data-test="profit-table"]')
+    gaps.add(Math.round(profit.gap))
+    await shot(`profit-${width}`)
+    const discovery = await geometry('discovery', 'discovery-results-region', '.table-region')
+    gaps.add(Math.round(discovery.gap))
+    await shot(`discovery-${width}`)
+  }
+  assert.ok(gaps.size === 1, `the gap below the control boxes differs between pages/widths ${JSON.stringify([...gaps])}`)
+  step('Profit and Discovery at 1024, 1280 and 1440px: list top = detail top, one standard gap below the control boxes, no list heading')
+  await page.setViewportSize({ width: 1440, height: 900 })
+  for (const width of [1024, 1100, 1440]) {
+    await page.setViewportSize({ width, height: 900 })
+    await go(page, 'bank')
+    await get(page, 'bank-slots').first().waitFor()
+    const grid = await rect('[data-test="bank-slots"]'), title = await rect('.bank-tab__header h2')
+    const count = await rect('.bank-tab__header .meta')
+    assert.ok(Math.abs(title.left - grid.left) <= TOL, `Bank title left edge differs from the grid at ${width}px ${JSON.stringify({ title, grid })}`)
+    assert.ok(Math.abs(count.right - grid.right) <= TOL, `Bank slot count right edge differs from the grid at ${width}px ${JSON.stringify({ count, grid })}`)
+    await shot(`bank-${width}`)
+  }
+  step('Bank at 1024, 1100 and 1440px: title at the grid left edge, slot count at the grid right edge')
+  for (const width of [1024, 1280, 1440]) {
+    await page.setViewportSize({ width, height: 900 })
+    await go(page, 'materials')
+    await get(page, 'material-grid').first().waitFor()
+    const grid = await rect('[data-test="material-grid"]'), title = await rect('[data-test="material-category-name"]')
+    assert.ok(Math.abs(title.left - grid.left) <= TOL, `Materials category title left edge differs from the grid at ${width}px ${JSON.stringify({ title, grid })}`)
+    const toggle = await rect('[data-test="category-toggle"]')
+    if (toggle) assert.ok(Math.abs(toggle.right - grid.right) <= TOL, `Select all is not at the grid right edge at ${width}px ${JSON.stringify({ toggle, grid })}`)
+    await shot(`materials-${width}`)
+  }
+  step('Materials at 1024, 1280 and 1440px: category title at the grid left edge')
 }
 
 const forgeCalls = (api, path) => api.calls.filter(call => call.path === path)
@@ -715,7 +808,8 @@ export async function runUserJourneys({ recoveryOnly = false } = {}) {
     ['pending-profit-resize', pendingProfitResize], ['ecto-resize-state', ectoResizeState],
     ['help-dialog-resize', context => modalResize(context, 'help')],
     ['delete-confirmation-resize', context => modalResize(context, 'delete')], ['profit-ordinary-only', forgeJourney], ['mystic-forge', mysticForgeJourney],
-    ['title-row-1024', titleRow1024Journey, { width: 1024, height: 900 }]
+    ['title-row-1024', titleRow1024Journey, { width: 1024, height: 900 }],
+    ['layout-restore-658', layoutRestoreJourney]
   ]
   try {
     console.log(`Bundle: ${requireFreshBundle()}`)

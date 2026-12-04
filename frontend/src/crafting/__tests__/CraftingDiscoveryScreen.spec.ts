@@ -446,8 +446,8 @@ describe('CraftingDiscoveryScreen', () => {
     await wrapper.find('[data-test="discovery-search"]').setValue('Soup')
 
     expect(recipeNames(wrapper)).toEqual([lessProfitableRow.outputName])
-    expect(normalized(wrapper, '[data-test="discovery-summary"]')).toContain('Showing 1 of 1 matching recipe')
-    expect(normalized(wrapper, '[data-test="discovery-summary"]')).toContain('5 discoverable')
+    // #662: one line, matching count of calculated count; no "Showing N", no scope.
+    expect(normalized(wrapper, '[data-test="discovery-summary"]')).toBe('1 of 5 recipe matches the filters')
 
     // A recipe level is searchable; the words a state is called, and its raw code, are shown
     // nowhere, so they find nothing.
@@ -701,9 +701,7 @@ describe('CraftingDiscoveryScreen', () => {
 
     // The newest selection's answer stands; the superseded one never reaches the screen.
     expect(recipeNames(wrapper)).toEqual([profitableRow.outputName])
-    expect(normalized(wrapper, '[data-test="discovery-effective-scope"]')).toBe(
-      '· Armorsmith lvl 500 — Nbt Anch'
-    )
+    // #662: the scope is no longer repeated in a summary line; the selector shows it.
   })
 
   // --------------------------------------- page structure and icons (criteria 1 and 8)
@@ -719,14 +717,20 @@ describe('CraftingDiscoveryScreen', () => {
     // controls panel, with the search in the second — not a section of the results region.
     const calculation = wrapper.find('[data-test="discovery-calculation-controls"]')
     const display = wrapper.find('[data-test="discovery-display-controls"]')
-    const controls = wrapper.find('.discovery-controls')
-    expect(controls.exists()).toBe(true)
+    const controls = wrapper.get('.controls-panel')
     expect(controls.element.contains(calculation.element)).toBe(true)
     expect(controls.element.contains(display.element)).toBe(true)
+    expect(calculation.find('.box-title').text()).toBe('Calculation')
+    expect(display.find('.box-title').text()).toBe('Displayed results')
     expect(display.element.contains(wrapper.find('[data-test="discovery-search"]').element)).toBe(true)
-    // Like Profit's: the controls sit above the split, so the detail panel starts level with the list.
+    // #662: the list controls are the foot of Displayed results; no list heading; the list and the
+    // detail panel start directly below the two boxes.
+    expect(display.element.contains(wrapper.get('[data-test="discovery-max-displayed"]').element)).toBe(true)
+    expect(display.element.contains(wrapper.get('[data-test="discovery-show-all"]').element)).toBe(true)
+    expect(wrapper.text()).not.toContain('Discoverable recipes')
     const split = wrapper.get('.results-split').element
     expect(split.contains(controls.element)).toBe(false)
+    expect(controls.element.nextElementSibling).toBe(split)
     expect(split.contains(wrapper.get('[data-test="discovery-results-region"]').element)).toBe(true)
     expect(split.contains(wrapper.get('[data-test="discovery-detail"]').element)).toBe(true)
 

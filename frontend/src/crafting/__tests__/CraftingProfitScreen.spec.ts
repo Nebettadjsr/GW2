@@ -722,19 +722,14 @@ describe('CraftingProfitScreen', () => {
     expect(controls.find('legend').text()).toBe('Displayed results')
     expect(wrapper.find('[data-test="calculation-controls"]').find('.box-title').text())
       .toBe('Calculation')
-    // Search and filters remain in Displayed results. The maximum and checkbox sit in the
-    // center toolbar cell between the Opportunities heading and the order-book note.
+    // #662: search, filters and the list controls (Show, Show all) all live in Displayed results;
+    // there is no "Opportunities" heading row.
     expect(controls.element.contains(wrapper.find('[data-test="search"]').element)).toBe(true)
-    expect(controls.element.contains(wrapper.find('[data-test="max-displayed"]').element)).toBe(false)
-    expect(controls.element.contains(wrapper.find('[data-test="show-all"]').element)).toBe(false)
-    const toolbar = wrapper.find('.opportunities-toolbar')
-    const toolbarChildren = Array.from(toolbar.element.children)
-    expect(toolbarChildren[0]?.textContent).toContain('Opportunities')
-    expect(toolbarChildren[1]?.getAttribute('data-test')).toBe('opportunities-limit')
-    expect(toolbarChildren[1]?.contains(wrapper.find('[data-test="max-displayed"]').element)).toBe(true)
-    expect(toolbarChildren[1]?.contains(wrapper.find('[data-test="show-all"]').element)).toBe(true)
-    // Changed: Refresh and the info button moved into the page title row, so the toolbar ends with the limit controls.
-    expect(toolbarChildren).toHaveLength(2)
+    expect(controls.element.contains(wrapper.find('[data-test="max-displayed"]').element)).toBe(true)
+    expect(controls.element.contains(wrapper.find('[data-test="show-all"]').element)).toBe(true)
+    expect(controls.find('[data-test="opportunities-limit"] span').text()).toBe('Show')
+    expect(wrapper.find('.opportunities-toolbar').exists()).toBe(false)
+    expect(wrapper.text()).not.toContain('Opportunities')
 
     // The prose the correction removes: the group's own note, the row-selection/keyboard
     // instructions and the paragraph explaining the display limit.
@@ -792,15 +787,15 @@ describe('CraftingProfitScreen', () => {
     const wrapper = await openScreen(api)
 
     // Two of four match (the not-allowed and zero-count rows are filtered out); both are displayed.
-    expect(wrapper.find('[data-test="summary"]').text()).toContain(
-      'Showing 2 of 2 matching recipes · 4 calculated'
+    expect(wrapper.find('[data-test="summary"]').text().replace(/\s+/g, ' ')).toBe(
+      '2 of 4 recipes match the filters'
     )
 
     await typeMaximum(wrapper, '1')
 
-    // The compact count is the only thing that says the maximum is holding a row back.
-    expect(wrapper.find('[data-test="summary"]').text()).toContain(
-      'Showing 1 of 2 matching recipes · 4 calculated'
+    // The maximum is not part of the line: it counts matching of calculated.
+    expect(wrapper.find('[data-test="summary"]').text().replace(/\s+/g, ' ')).toBe(
+      '2 of 4 recipes match the filters'
     )
   })
 

@@ -7,7 +7,7 @@ import type { EffectiveDiscoverySettings } from '@/api/types'
 import TradingPostPriceDisclaimer from '@/items/TradingPostPriceDisclaimer.vue'
 import PageHeader from '@/shell/PageHeader.vue'
 import StaleDataStatus from '@/shell/StaleDataStatus.vue'
-import ResultsTitleRow from '@/shell/ResultsTitleRow.vue'
+import ListLimitControls from './ListLimitControls.vue'
 import DiscoveryScopeSelector from './DiscoveryScopeSelector.vue'
 import DiscoverySettingsForm from './DiscoverySettingsForm.vue'
 import DiscoveryTable from './DiscoveryTable.vue'
@@ -116,9 +116,22 @@ const emptyText = computed(() => {
 
 /** How many candidates the search keeps, and how many the backend actually calculated. */
 const matchingCount = computed(() => table.matchingRows.value.length)
-const displayedCount = computed(() => table.visibleRows.value.length)
 const maximumRejected = ref(false)
 const calculatedCount = computed(() => discovery.rows.value.length)
+
+const LIMIT_TEST_IDS = {
+  limit: 'discovery-limit',
+  max: 'discovery-max-displayed',
+  showAll: 'discovery-show-all',
+  rejected: 'discovery-max-displayed-rejected',
+  summary: 'discovery-summary'
+}
+
+/** The counts are known only while a result is shown; otherwise the line keeps its space, empty. */
+const showSummary = computed(
+  () => !discovery.isLoading.value && discovery.canCalculate.value && discovery.requestError.value === null
+    && discovery.hasResult.value && !isEmptyResult.value
+)
 
 /** What the detail region says when nothing is selected, in the results region's own situation. */
 const detailPlaceholder = computed(() => {
@@ -187,18 +200,32 @@ const refreshState = computed<'idle' | 'refreshing' | 'loading' | 'failed'>(() =
       <template v-if="discovery.hasResult.value" #info><TradingPostPriceDisclaimer /></template>
     </PageHeader>
 
-    <!-- Discovery always evaluates one craft per recipe. These are the only calculation
-         controls; search affects the displayed rows, not the backend calculation. -->
-    <section class="discovery-controls" aria-label="Discovery controls">
-      <div class="discovery-controls__top">
-        <div class="discovery-controls__scope" data-test="discovery-calculation-controls">
-          <DiscoveryScopeSelector
-            :options="discovery.scopeOptions.value"
-            :selected-id="discovery.selectedScopeId.value"
-            @select="onScopeSelected"
-          />
-        </div>
-        <div class="discovery-controls__search" data-test="discovery-display-controls">
+    <section class="controls-panel" aria-label="Discovery controls">
+      <div class="controls-grid">
+        <!-- Discovery always evaluates one craft per recipe. These are the only calculation
+             controls; search affects the displayed rows, not the backend calculation. -->
+        <section
+          class="control-column control-column--calculation"
+          aria-labelledby="discovery-calculation-heading"
+          data-test="discovery-calculation-controls"
+        >
+          <h3 id="discovery-calculation-heading" class="box-title">Calculation</h3>
+          <div class="calculation-body">
+            <DiscoveryScopeSelector
+              :options="discovery.scopeOptions.value"
+              :selected-id="discovery.selectedScopeId.value"
+              @select="onScopeSelected"
+            />
+            <DiscoverySettingsForm :settings="discovery.settings.value" @apply="onSettingsApplied" />
+          </div>
+        </section>
+
+        <section
+          class="control-column control-column--display"
+          aria-labelledby="discovery-display-heading"
+          data-test="discovery-display-controls"
+        >
+          <h3 id="discovery-display-heading" class="box-title">Displayed results</h3>
           <label class="search">
             <span>Search</span>
             <input
@@ -209,9 +236,19 @@ const refreshState = computed<'idle' | 'refreshing' | 'loading' | 'failed'>(() =
               @input="onSearchInput"
             />
           </label>
-        </div>
+          <ListLimitControls
+            :max-displayed="table.maxDisplayed.value"
+            :show-all="table.showAll.value"
+            :maximum-rejected="maximumRejected"
+            :matching-count="matchingCount"
+            :calculated-count="calculatedCount"
+            :summary-visible="showSummary"
+            :test-ids="LIMIT_TEST_IDS"
+            @max-change="onMaximumDisplayedChange"
+            @update:show-all="table.showAll.value = $event"
+          />
+        </section>
       </div>
-      <DiscoverySettingsForm :settings="discovery.settings.value" @apply="onSettingsApplied" />
 
       <p
         v-if="discovery.selectorError.value !== null"
@@ -229,46 +266,9 @@ const refreshState = computed<'idle' | 'refreshing' | 'loading' | 'failed'>(() =
     <div class="results-split">
       <section
         class="results-split__main stack"
-        aria-labelledby="discovery-results-heading"
+        aria-label="Discoverable recipes"
         data-test="discovery-results-region"
       >
-        <ResultsTitleRow class="opportunities-toolbar">
-          <template #title><h2 class="box-title" id="discovery-results-heading">Discoverable recipes</h2></template>
-
-          <div class="opportunities-toolbar__limit" data-test="discovery-limit">
-            <label class="results-limit">
-              <span>Show at most</span>
-              <input
-                type="number"
-                min="1"
-                step="1"
-                data-test="discovery-max-displayed"
-                :value="table.maxDisplayed.value"
-                :disabled="table.showAll.value"
-                @change="onMaximumDisplayedChange"
-              />
-            </label>
-            <label class="show-all">
-              <input
-                type="checkbox"
-                data-test="discovery-show-all"
-                :checked="table.showAll.value"
-                @change="table.showAll.value = ($event.target as HTMLInputElement).checked"
-              />
-              <span>Show all</span>
-            </label>
-            <p
-              v-if="maximumRejected"
-              class="notice notice--warning opportunities-toolbar__limit-error"
-              role="alert"
-              data-test="discovery-max-displayed-rejected"
-            >
-              Enter a maximum of at least 1.
-            </p>
-          </div>
-
-        </ResultsTitleRow>
-
         <p
           v-if="discovery.refreshNotice.value !== null"
           class="notice notice--warning"
@@ -318,16 +318,6 @@ const refreshState = computed<'idle' | 'refreshing' | 'loading' | 'failed'>(() =
         </p>
 
         <template v-else-if="discovery.hasResult.value">
-          <p class="meta" data-test="discovery-summary">
-            Showing {{ displayedCount }} of {{ matchingCount }} matching
-            {{ matchingCount === 1 ? 'recipe' : 'recipes' }} · {{ calculatedCount }} discoverable
-            <span v-if="discovery.effectiveScope.value !== null" data-test="discovery-effective-scope">
-              · {{ discovery.effectiveScope.value.discipline }} lvl
-              {{ discovery.effectiveScope.value.rating }} —
-              {{ discovery.effectiveScope.value.characterName }}
-            </span>
-          </p>
-
           <p v-if="isSearchEmpty" class="notice" data-test="discovery-no-matches">
             No recipe matches the current search. The calculation returned {{ calculatedCount }}
             {{ calculatedCount === 1 ? 'recipe' : 'recipes' }} and still holds all of them; change the
@@ -373,55 +363,62 @@ const refreshState = computed<'idle' | 'refreshing' | 'loading' | 'failed'>(() =
 </template>
 
 <style scoped>
-.discovery-controls {
-  margin-bottom: var(--space-5);
+/* Same two boxes, widths and box-title style as Crafting Profit. */
+.controls-panel {
   display: flex;
   flex-direction: column;
-  gap: var(--space-4);
-  min-width: 0;
-  padding: var(--space-4);
-  border: 1px solid var(--color-border);
-  border-radius: 10px;
-  background: transparent; /* Same unfilled panel treatment as Crafting Profit. */
-}
-.discovery-controls__top {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  align-items: end;
-  gap: var(--space-4);
-}
-.discovery-controls__scope, .discovery-controls__search { min-width: 0; }
-.discovery-controls__scope { text-align: left; }
-.discovery-controls__scope :deep(label) { text-align: left; }
-.search { display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-2); }
-.search input { width: 100%; box-sizing: border-box; }
-@media (max-width: 640px) {
-  .discovery-controls__top { grid-template-columns: minmax(0, 1fr); }
+  gap: var(--space-3);
 }
 
-.opportunities-toolbar h2 { margin: 0; }
-.results-limit, .show-all {
+.controls-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: var(--space-3);
+}
+
+.control-column {
+  min-width: 0;
+  padding: var(--space-3) var(--space-4);
+  border: 1px solid var(--color-border);
+  border-radius: 10px;
+}
+
+.control-column--display {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-3);
+}
+
+.control-column--display > .box-title {
+  margin-bottom: 0;
+}
+
+.calculation-body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.search {
   display: flex;
   align-items: center;
   gap: var(--space-2);
-  white-space: nowrap;
+  width: 100%;
 }
-.results-limit input { width: 5rem; }
-.opportunities-toolbar__limit {
-  flex: 1 1 auto;
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: center;
-  gap: var(--space-3);
+
+.search > span {
+  flex: 0 0 auto;
 }
-.opportunities-toolbar__limit-error {
-  flex-basis: 100%;
-  margin: 0;
-  text-align: center;
+
+.search input {
+  width: 20rem;
+  max-width: 100%;
 }
-@media (max-width: 1150px) {
-  .opportunities-toolbar__limit { justify-content: flex-start; }
-  .opportunities-toolbar__limit-error { text-align: left; }
+
+@media (max-width: 900px) {
+  .controls-grid {
+    grid-template-columns: 1fr;
   }
+}
 </style>

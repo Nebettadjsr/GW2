@@ -15,9 +15,9 @@ import CraftingProfitTable from './CraftingProfitTable.vue'
 import MaterialProtectionControl from './MaterialProtectionControl.vue'
 import ProfitRefreshStatus from './ProfitRefreshStatus.vue'
 import StaleDataStatus from '@/shell/StaleDataStatus.vue'
-import ResultsTitleRow from '@/shell/ResultsTitleRow.vue'
 import ProfitSettingsForm from './ProfitSettingsForm.vue'
 import ResultDisplayControls from './ResultDisplayControls.vue'
+import ListLimitControls from './ListLimitControls.vue'
 import ScopeSelector from './ScopeSelector.vue'
 import SelectedResultDetail from './SelectedResultDetail.vue'
 import { timerAlarm, useCraftingProfit, type RecoveryAlarm } from './useCraftingProfit'
@@ -227,10 +227,23 @@ const isFilteredEmpty = computed(
     && table.hiddenByFiltersCount.value === 0
 )
 
-const displayedCount = computed(() => table.visibleRows.value.length)
 const matchingCount = computed(() => table.matchingRows.value.length)
 const calculatedCount = computed(() => profit.rows.value.length)
 const maximumRejected = ref(false)
+
+const LIMIT_TEST_IDS = {
+  limit: 'opportunities-limit',
+  max: 'max-displayed',
+  showAll: 'show-all',
+  rejected: 'max-displayed-rejected',
+  summary: 'summary'
+}
+
+/** The counts are known only for a shown result that is not being recalculated. */
+const showSummary = computed(
+  () => !profit.isLoading.value && profit.requestError.value === null && !profit.isPending.value
+    && !isEmptyResult.value && profit.hasResult.value && !isActiveRefresh.value
+)
 
 const activeRestrictions = computed<string[]>(() => {
   const active: string[] = []
@@ -396,6 +409,19 @@ function onMaximumDisplayedChange(event: Event): void {
               </label>
             </template>
 
+            <template #list>
+              <ListLimitControls
+                :max-displayed="table.maxDisplayed.value"
+                :show-all="table.showAll.value"
+                :maximum-rejected="maximumRejected"
+                :matching-count="matchingCount"
+                :calculated-count="calculatedCount"
+                :summary-visible="showSummary"
+                :test-ids="LIMIT_TEST_IDS"
+                @max-change="onMaximumDisplayedChange"
+                @update:show-all="table.showAll.value = $event"
+              />
+            </template>
           </ResultDisplayControls>
         </section>
       </div>
@@ -412,48 +438,9 @@ function onMaximumDisplayedChange(event: Event): void {
     <div class="results-split">
       <section
         class="results-split__main stack"
-        aria-labelledby="crafting-results-heading"
+        aria-label="Crafting opportunities"
         data-test="results-region"
       >
-        <ResultsTitleRow class="opportunities-toolbar">
-          <template #title><h2 class="box-title" id="crafting-results-heading">Opportunities</h2></template>
-
-          <div class="opportunities-toolbar__limit" data-test="opportunities-limit">
-            <label class="results-limit">
-              <span>Show at most</span>
-              <input
-                type="number"
-                min="1"
-                step="1"
-                data-test="max-displayed"
-                :value="table.maxDisplayed.value"
-                :disabled="table.showAll.value"
-                @change="onMaximumDisplayedChange"
-              />
-            </label>
-
-            <label class="show-all">
-              <input
-                type="checkbox"
-                data-test="show-all"
-                :checked="table.showAll.value"
-                @change="table.showAll.value = ($event.target as HTMLInputElement).checked"
-              />
-              <span>Show all</span>
-            </label>
-
-            <p
-              v-if="maximumRejected"
-              class="notice notice--warning opportunities-toolbar__limit-error"
-              role="alert"
-              data-test="max-displayed-rejected"
-            >
-              Enter a maximum of at least 1.
-            </p>
-          </div>
-
-        </ResultsTitleRow>
-
         <p
           v-if="profit.isLoading.value"
           class="notice notice--info"
@@ -498,21 +485,6 @@ function onMaximumDisplayedChange(event: Event): void {
         </p>
 
         <template v-else-if="profit.hasResult.value">
-          <p class="meta summary" data-test="summary">
-            <template v-if="!isActiveRefresh">
-            Showing {{ displayedCount }} of {{ matchingCount }} matching
-            {{ matchingCount === 1 ? 'recipe' : 'recipes' }} ·
-            {{ calculatedCount }} calculated
-
-            <span
-              v-if="profit.effectiveScope.value !== null"
-              data-test="effective-scope"
-            >
-              · {{ [profit.effectiveScope.value.discipline ?? 'All disciplines', profit.effectiveScope.value.characterName].filter(part => part !== null).join(' / ') }}
-            </span>
-            </template>
-          </p>
-
           <p v-if="isFilteredEmpty" class="notice" data-test="no-matches">
             No recipe matches the current search and display filters. The calculation returned
             {{ calculatedCount }}
@@ -569,12 +541,6 @@ function onMaximumDisplayedChange(event: Event): void {
 </template>
 
 <style scoped>
-/* Reserves two lines so the result table never moves when the summary appears or disappears. */
-.summary {
-  min-height: 3em;
-}
-
-
 /* The heading spans both input columns; controls start together on the next row. */
 .control-column--calculation {
   display: grid;
@@ -625,38 +591,6 @@ function onMaximumDisplayedChange(event: Event): void {
 }
 
 
-.opportunities-toolbar h2 {
-  margin: 0;
-}
-
-.results-limit,
-.show-all {
-  display: flex;
-  align-items: center;
-  gap: var(--space-2);
-  white-space: nowrap;
-}
-
-.results-limit input {
-  width: 5rem;
-}
-
-.opportunities-toolbar__limit {
-  flex: 1 1 auto;
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: center;
-  gap: var(--space-3);
-}
-
-.opportunities-toolbar__limit-error {
-  flex-basis: 100%;
-  margin: 0;
-  text-align: center;
-}
-
-
 .controls-panel {
   display: flex;
   flex-direction: column;
@@ -702,14 +636,5 @@ function onMaximumDisplayedChange(event: Event): void {
   .controls-grid {
     grid-template-columns: 1fr;
   }
-
-  .opportunities-toolbar__limit {
-    justify-content: flex-start;
-  }
-
-  .opportunities-toolbar__limit-error {
-    text-align: left;
-  }
-
-  }
+}
 </style>

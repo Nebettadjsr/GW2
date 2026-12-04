@@ -64,6 +64,9 @@ drift finding confirms it. Prefer a deterministic check over prose, keep rules s
 longer earn their place. Before release, reject or split any acceptance criterion that requires reading or
 changing a harness path: the programmer cannot satisfy it and the run would end with an unresolved gap. Do
 such changes yourself, as a separate pull request.
+On the first prompt on Sunday morning (or the next one after it), run the weekly review in [SKILLS.md](SKILLS.md#8-weekly-review):
+collect the facts with `.github/scripts/weekly_review_data.py`, group them into weaknesses, apply the
+escalation ladder and tell the owner the result in a few lines.
 
 ## Execution and review
 
@@ -85,6 +88,19 @@ acceptance criteria, a meaningful verification plan, owning
 references and unresolved decisions. Before acceptance, inspect the actual diff, assertions and evidence, and
 spot-check what a report claims (a pass in the criteria table is a claim, not evidence). Required local-only
 checks need supervision, not automatic repeated coding runs.
+
+**Builder check before dispatch (2026-12-03).** Before dispatching a story, let a fresh agent with no
+other context read only the issue body and answer: "You must implement this and cannot ask anyone. List
+only the questions where you would have to guess and a wrong guess would matter, ranked." Put each
+answer into the issue, or batch it as an owner question. Skip it only for one-line fixes.
+
+**Rework cap (2026-12-03).** After two rework rounds on one PR, decide whether the story is too large
+(split it) or a finding is wrong (reject it with a reason in the thread). After three rounds, adjudicate
+every open finding yourself (accept, reject with reason, or follow-up story) before any further run.
+
+**Reading large output safely.** Measure transcripts, CI logs and profiler dumps before reading them
+(`wc -lc`, long-line check), read field extracts and line ranges, cut anything over about 500 characters
+per record, and never print secrets that may sit in logs.
 
 ## Production and repository care
 

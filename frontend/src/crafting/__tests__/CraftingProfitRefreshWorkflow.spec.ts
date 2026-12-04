@@ -347,7 +347,7 @@ describe('Crafting Profit provisional refresh workflow', () => {
       expect(tableProfits(wrapper)).toEqual([REFRESHED_PROFIT])
       expect(exists(wrapper, 'stale-data-indicator')).toBe(false)
       expect(exists(wrapper, 'refresh-failed')).toBe(false)
-      expect(text(wrapper, 'summary')).toContain('Showing 1 of 1 matching recipe')
+      expect(text(wrapper, 'summary')).toContain('1 of 1 recipe matches the filters')
       expect(clock.waiting()).toBe(0)
     })
 

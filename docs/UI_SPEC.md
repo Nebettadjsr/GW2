@@ -297,7 +297,7 @@ Owner decision, 2026-12-01. Every result list with display filters (Crafting Pro
 ## 11. Page frame, header buttons and popups (owner decisions, 2026-12-02)
 
 - **Page width.** Every page (tools, Bank, Materials, Characters, System Status) uses one shared
-  maximum content width of about 1600px with the same left edge, so the page title never jumps
+  maximum content width of 1440px (owner decision 2026-12-03; 1600px was too wide) with the same left edge, so the page title never jumps
   between pages. Bank and Materials: the title row takes that width; the item grids stay centred at
   their natural width, never pulled left (section 1).
 - **No intro sentences.** Tool pages have no introductory sentence under the title (Discovery, Mystic
@@ -331,9 +331,16 @@ Owner decision, 2026-12-01. Every result list with display filters (Crafting Pro
   refresh running, red = problem (for example an invalid key or a failed refresh). Without a key the
   icon reads "Connect". The page itself is unchanged apart from the frame rules above; its idle
   "Not started" pill is not shown (only Running / Problem / OK).
-- **Crafting Profit summary line.** The line "Showing 250 of 451 matching recipes · … · All
-  disciplines" has its height reserved from the first render, so the table does not move when it
-  appears.
+- **Crafting Profit and Crafting Discovery list controls.** The list heading ("Opportunities" /
+  "Discoverable recipes") is gone. The two boxes above the list are CALCULATION (left) and DISPLAYED
+  RESULTS (right); the list controls live at the foot of DISPLAYED RESULTS as two lines. Line 1:
+  `Show [250]  ☐ Show all`. Line 2: "451 of 3,616 recipes match the filters" (matching count of
+  calculated count; "recipe" in the singular when 1). The scope and the "Showing N" count are not
+  repeated because the controls show them. Line 2 has its height reserved from the first render and
+  keeps it while a calculation runs (text hidden, space kept). The result table and the SELECTED
+  RESULT panel start directly below the two boxes at the same top edge. Discovery's CALCULATION box
+  holds the character/discipline selector and the calculation settings; its DISPLAYED RESULTS box holds
+  Search and the two lines.
 - **Hide recipes not allowed.** The display filter gets an (i): "Recipes you can't craft yet: not
   learned, or no character has the discipline at the required level."
 - **Crafting Discovery, no character with a discipline:** "No character has a crafting discipline
