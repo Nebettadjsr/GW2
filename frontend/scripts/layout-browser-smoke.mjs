@@ -54,6 +54,16 @@ const AREAS = [
   },
   { id: 'crafting', heading: 'Crafting Profit', ready: '[data-test="profit-table"]' },
   { id: 'discovery', heading: 'Crafting Discovery', ready: '[data-test="discovery-table"]' },
+  // The Forge overview lists the public recipe catalogue; a page still showing "Loading recipes…" has
+  // no `forge-row`, so the row is the proof that the catalogue answer arrived and rendered. The
+  // destination id is `forge` but its hash route is `#/mystic-forge`.
+  {
+    id: 'forge',
+    heading: 'Mystic Forge',
+    url: '/#/mystic-forge',
+    href: '#/mystic-forge',
+    ready: '[data-test="forge-row"]'
+  },
   // The structured salvage calculation needs the TP quotes and the Luck section needs the account
   // answer, so a page that rendered only one of them is not ready. `ecto-result` is attached only
   // once the screen's metadata and quotes arrived and the effective cost was computed, which the
@@ -87,15 +97,12 @@ function areaOf(id) {
 /** The area the table, zoom, focus, contrast and reduced-motion steps are taken on. */
 const PROFIT_AREA = areaOf('crafting')
 
-const INTRO_SAMPLE = 'page intro'
 /**
- * Where the introductory sentence is measured. Crafting Profit no longer has one (DOMAIN_SPEC 2.1.1
- * removed it), so this pair is taken on an area that still renders an introduction instead of being
- * skipped on a page where the element cannot exist — see `assertMeasured`. Crafting Discovery and
- * Ecto Salvage are the two areas that still pass `intro` to `PageHeader.vue`; System Status does
- * not, which is why measuring it there measured nothing.
+ * The pair the required-pair guard is proved on. No page renders an introduction sentence any more
+ * (`PageHeader.vue`'s `intro` has no caller), so the guard is exercised on the page heading, which
+ * every page renders and which `measureContrast` must therefore always find.
  */
-const INTRO_AREA = areaOf('discovery')
+const REQUIRED_SAMPLE = 'page heading'
 
 const steps = []
 
@@ -449,7 +456,10 @@ const session = createControlledAccountSession({
     '/api/system/status', '/api/system/status/details', '/api/account/luck',
     '/api/account/bank', '/api/account/materials', '/api/account/characters'
   ],
-  publicReadRoutes: ['/api/items/metadata', '/api/items/prices'],
+  publicReadRoutes: [
+    '/api/items/metadata', '/api/items/prices', '/api/items/order-books',
+    '/api/mystic-forge/recipes', '/api/mystic-forge/menu-items'
+  ],
   publicDocumentPaths: ['/home']
 })
 
@@ -515,8 +525,38 @@ function answerApi(context) {
   if (url.pathname === '/api/items/metadata') {
     return sendJson(200, itemMetadata(requestedIds(url)))
   }
+  // Depth for the items the Ectoplasm Salvage and Mystic Forge pages price; the shape is the one the
+  // journeys' fixtures use, and a deep book keeps every amount at the unit quote.
+  if (url.pathname === '/api/items/order-books') {
+    return sendJson(200, {
+      books: requestedIds(url).map((itemId) => ({
+        itemId, state: 'READY', fresh: true,
+        sells: [{ unitPrice: 120, cumulativeQuantity: 100000 }],
+        buys: [{ unitPrice: 100, cumulativeQuantity: 100000 }]
+      }))
+    })
+  }
   if (url.pathname === '/api/items/prices') {
     return sendJson(200, itemPrices(requestedIds(url)))
+  }
+  // The Mystic Forge overview: one public recipe, so the list renders a row without any account data.
+  if (url.pathname === '/api/mystic-forge/recipes') {
+    return sendJson(200, {
+      status: 'READY',
+      source: 'controlled fixture',
+      license: 'controlled fixture',
+      recipeCount: 1,
+      referenceCount: 0,
+      recipes: [{
+        recipeId: 1, outputItemId: 19721, name: 'Glob of Ectoplasm', iconUrl: null,
+        itemType: 'CraftingMaterial', itemSubtype: null, category: 'MATERIALS', outcome: 'FIXED',
+        outputCount: 1, expectedMean: null, expectedMax: null, buyUnitCopper: 1000, sellUnitCopper: 1200,
+        sourcePage: null, sourceRevision: null, wikiUrl: null, ingredientKinds: 1
+      }]
+    })
+  }
+  if (url.pathname === '/api/mystic-forge/menu-items') {
+    return sendJson(200, { forgeItemIds: [19721], craftingItemIds: [] })
   }
   if (url.pathname === '/api/account/luck') {
     return sendJson(200, accountLuck())
@@ -674,8 +714,6 @@ async function measureContrast(page, { only = null } = {}) {
     }
 
     sample('page heading', document.querySelector('[data-page-heading]'))
-    // Only rendered on the pages that keep an introduction, so this one is measured on `INTRO_AREA`.
-    sample('page intro', document.querySelector('[data-test="page-intro"]'))
     sample('secondary text', document.querySelector('.meta'))
     sample('primary action', document.querySelector('.button--primary'))
     sample('quiet action', document.querySelector('.table-region button'))
@@ -984,11 +1022,8 @@ async function run() {
     // and a zero count), so they are switched off; it changes nothing about the styles measured.
     await showEveryRow(page)
     const profitSamples = await measureContrast(page)
-    // The introductory sentence is measured where one is still rendered, and is required there: after
-    // DOMAIN_SPEC 2.1.1 removed it from Crafting Profit this pair silently measured nothing.
-    await openArea(page, stub.origin, INTRO_AREA)
-    const samples = [...profitSamples, ...(await measureContrast(page, { only: [INTRO_SAMPLE] }))]
-    assertMeasured(samples, [INTRO_SAMPLE], `contrast on ${PROFIT_AREA.id} and ${INTRO_AREA.id}`)
+    const samples = profitSamples
+    assertMeasured(samples, [REQUIRED_SAMPLE], `contrast on ${PROFIT_AREA.id}`)
     check(samples.length >= 15, `Too few contrast samples were taken: ${samples.length}`)
     const failures = samples.filter((sample) => {
       const isLargeText = sample.fontSize >= 24 || (sample.fontSize >= 18.66 && sample.bold)
@@ -1001,34 +1036,34 @@ async function run() {
         .join('; ')}`
     )
     const worst = samples.reduce((lowest, sample) => (sample.ratio < lowest.ratio ? sample : lowest))
-    const intro = samples.find((sample) => sample.name === INTRO_SAMPLE)
+    const heading = samples.find((sample) => sample.name === REQUIRED_SAMPLE)
     record(
       `${samples.length} rendered text/background pairs meet WCAG AA`,
-      `lowest ${worst.name} at ${worst.ratio.toFixed(2)}:1; ${INTRO_SAMPLE} measured on ` +
-        `${INTRO_AREA.id} at ${intro.ratio.toFixed(2)}:1`
+      `lowest ${worst.name} at ${worst.ratio.toFixed(2)}:1; ${REQUIRED_SAMPLE} measured on ` +
+        `${PROFIT_AREA.id} at ${heading.ratio.toFixed(2)}:1`
     )
 
     // 9. The required-pair guard is what turns a vanished target into a failure. With the rendered
-    // introduction taken out of the page, the same measurement must report the pair as unmeasured
+    // page heading taken out of the page, the same measurement must report the pair as unmeasured
     // rather than return a smaller set that still satisfies the sample floor above.
-    const introRemoved = await page.evaluate(() => {
-      document.querySelector('[data-test="page-intro"]')?.remove()
-      return document.querySelector('[data-test="page-intro"]') === null
+    const headingRemoved = await page.evaluate(() => {
+      document.querySelector('[data-page-heading]')?.remove()
+      return document.querySelector('[data-page-heading]') === null
     })
-    check(introRemoved, 'The control could not remove the introduction, so it proved nothing.')
-    const control = await measureContrast(page, { only: [INTRO_SAMPLE] })
+    check(headingRemoved, 'The control could not remove the page heading, so it proved nothing.')
+    const control = await measureContrast(page, { only: [REQUIRED_SAMPLE] })
     check(
       control.length === 0,
-      `The control still measured something without the introduction: ${JSON.stringify(control)}`
+      `The control still measured something without the page heading: ${JSON.stringify(control)}`
     )
     let reported = null
     try {
-      assertMeasured(control, [INTRO_SAMPLE], 'control')
+      assertMeasured(control, [REQUIRED_SAMPLE], 'control')
     } catch (error) {
       reported = error
     }
     check(
-      reported !== null && reported.message.includes(INTRO_SAMPLE),
+      reported !== null && reported.message.includes(REQUIRED_SAMPLE),
       `A missing contrast target did not fail the check: ${reported?.message ?? 'nothing was thrown'}`
     )
     record('a missing contrast target fails the check', reported.message)
