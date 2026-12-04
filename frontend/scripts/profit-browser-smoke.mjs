@@ -793,18 +793,21 @@ async function run() {
     for (const width of [1024, 1280, 1440]) {
       await page.setViewportSize({ width, height: 900 });
       const nav = await page.$eval('[data-test="screen-nav"]', (element) => {
-        const tops = [...element.querySelectorAll("a")].map((link) =>
-          Math.round(link.getBoundingClientRect().top),
-        );
+        const links = [...element.querySelectorAll("a")];
+        const tops = links.map((link) => Math.round(link.getBoundingClientRect().top));
+        // The System Status link is styled apart from the destinations and sits 2 px higher on the
+        // same line; a wrapped link sits a whole line lower, so rows are told apart by half a link.
+        const shortest = Math.min(...links.map((link) => link.getBoundingClientRect().height));
         const header = element.closest("header").getBoundingClientRect();
         return {
           tops,
+          shortest,
           headerHeight: header.height,
           right: element.getBoundingClientRect().right,
         };
       });
       check(
-        new Set(nav.tops).size === 1 && nav.right <= width,
+        Math.max(...nav.tops) - Math.min(...nav.tops) < nav.shortest / 2 && nav.right <= width,
         `At ${width}px the top navigation wrapped or overflowed (tops ${nav.tops.join(",")}, right ${nav.right}).`,
       );
       await page.click('[data-test="scope-selector"]');
