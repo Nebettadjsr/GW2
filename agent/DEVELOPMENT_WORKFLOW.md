@@ -171,6 +171,10 @@ passed. Any other file, an unknown base or a manual dispatch runs everything.
 Commands, layers and limits are in [Test strategy](../docs/TEST_STRATEGY.md); run counts stay in CI.
 Every PR also receives the native Codex review.
 
+After every push to `master`, [`update-behind-prs.yml`](../.github/workflows/update-behind-prs.yml) merges
+master into each open auto-merge PR that is behind, with the automation token so its CI runs; conflicts
+stay with the supervisor.
+
 **Automatic merge.** [`review-merge.yml`](../.github/workflows/review-merge.yml) runs the merge gate
 (`merge_ready_pr.py`, trusted default-branch code) on CI and review events. A squash merge requires:
 
