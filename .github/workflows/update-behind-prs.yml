@@ -2,7 +2,8 @@
 #
 # Branch protection requires a PR branch to be up to date before it merges, so every merge leaves the
 # other open PRs BEHIND, and auto-merge then waits forever (PR #659 sat a day like that). After each push
-# to master this job merges master into every open same-repository PR that has auto-merge enabled and is
+# to master this job merges master into every open same-repository PR that has auto-merge enabled (or is a
+# coder story PR, which the merge gate merges) and is
 # BEHIND (also after the merge gate, whose GITHUB_TOKEN merges start no push workflow, and hourly).
 # It uses GW2_AUTOMATION_TOKEN so the update push starts the normal CI (a GITHUB_TOKEN push would
 # not). It never merges a PR itself and skips conflicting PRs; those stay with the supervisor.
@@ -43,8 +44,8 @@ jobs:
           for attempt in 1 2 3; do
             sleep 20
             prs=$(gh pr list -R "$REPO" --state open --base master --limit 100 \
-              --json number,isCrossRepository,autoMergeRequest,mergeStateStatus \
-              --jq '.[] | select(.isCrossRepository | not) | select(.autoMergeRequest != null) | "\(.number) \(.mergeStateStatus)"')
+              --json number,isCrossRepository,autoMergeRequest,headRefName,mergeStateStatus \
+              --jq '.[] | select(.isCrossRepository | not) | select(.autoMergeRequest != null or (.headRefName | startswith("story/issue-"))) | "\(.number) \(.mergeStateStatus)"')
             echo "Attempt $attempt:"; echo "${prs:-no auto-merge PRs}"
             grep -q ' UNKNOWN$' <<<"$prs" || break
           done

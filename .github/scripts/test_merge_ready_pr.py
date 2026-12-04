@@ -31,10 +31,11 @@ def fixtures():
 
 
 class MergeGateTest(unittest.TestCase):
-    def test_branch_behind_master_is_queued_for_preparation_and_fresh_checks(self):
+    def test_branch_behind_master_waits_for_a_branch_update_not_a_coding_run(self):
         pr, issue, comments, checks, _ = fixtures()
         pr["mergeable_state"] = "behind"
-        self.assertIn("current master", gate.rework_reason(pr, issue, comments, checks, REPO))
+        self.assertTrue(gate.waits_for_branch_update(pr))
+        self.assertIsNone(gate.rework_reason(pr, issue, comments, checks, REPO))
 
     def test_current_review_failure_requeues_but_old_or_running_review_does_not(self):
         pr, issue, comments, checks, _ = fixtures()

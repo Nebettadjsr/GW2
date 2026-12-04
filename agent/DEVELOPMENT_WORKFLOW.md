@@ -172,7 +172,8 @@ Commands, layers and limits are in [Test strategy](../docs/TEST_STRATEGY.md); ru
 Every PR also receives the native Codex review.
 
 After every push to `master`, [`update-behind-prs.yml`](../.github/workflows/update-behind-prs.yml) merges
-master into each open auto-merge PR that is behind, with the automation token so its CI runs; conflicts
+master into each open auto-merge or story PR that is behind, with the automation token so its CI runs
+(the merge gate waits for that instead of queueing a coding run); conflicts
 stay with the supervisor.
 
 **Automatic merge.** [`review-merge.yml`](../.github/workflows/review-merge.yml) runs the merge gate

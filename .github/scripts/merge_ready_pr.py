@@ -213,6 +213,11 @@ def ready_reason(pr: dict, issue: dict, comments: list[dict], checks: list[dict]
     return None
 
 
+def waits_for_branch_update(pr: dict) -> bool:
+    """A branch that is only behind master needs a branch update (update-behind-prs.yml), not a coding run."""
+    return pr.get("mergeable_state") == "behind"
+
+
 def rework_reason(pr: dict, issue: dict, comments: list[dict], checks: list[dict], repository: str) -> str | None:
     """Requeue established stories after definitive failure; never start Claude."""
     labels = {label["name"] for label in issue.get("labels", []) + pr.get("labels", [])}
@@ -226,8 +231,6 @@ def rework_reason(pr: dict, issue: dict, comments: list[dict], checks: list[dict
             or not pr.get("head", {}).get("ref", "").startswith(f"story/issue-{issue['number']}-run-")
             or re.search(r"^Migration status:\s*BLOCKED\b", issue.get("body") or "", re.MULTILINE)):
         return None
-    if pr.get("mergeable_state") == "behind":
-        return "story branch needs current master before the required checks can satisfy protection"
     state = review_state_for_head(comments, pr["head"]["sha"]) or {}
     if state.get("status") == "completed" and (
             state.get("has_any_findings") is True or state.get("has_unresolved_findings") is True):
@@ -259,6 +262,9 @@ def main() -> None:
         files = pages(f"pulls/{number}/files")
         checks_response = api(f"commits/{pr['head']['sha']}/check-runs?per_page=100")
         checks = checks_response.get("check_runs", [])
+        if waits_for_branch_update(pr):
+            print(f"PR #{number}: branch is behind master; update-behind-prs.yml merges master into it")
+            continue
         rework = rework_reason(pr, issue, comments, checks, repository)
         if rework:
             if "needs-rework" not in {label["name"] for label in issue.get("labels", [])}:
