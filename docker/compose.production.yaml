@@ -36,6 +36,8 @@ services:
       timeout: 3s
       retries: 30
       start_period: 5s
+    mem_limit: 2g
+    pids_limit: 512
     restart: unless-stopped
     logging: *bounded-logging
 
@@ -58,6 +60,7 @@ services:
       GW2_OPS_ORACLE_CONSOLE_URL: ${GW2_OPS_ORACLE_CONSOLE_URL:-}
       # Blank/unset: nobody is owner. Malformed nonblank: backend startup fails. No owner key needed.
       GW2_OWNER_ACCOUNT_GUID: ${GW2_OWNER_ACCOUNT_GUID:-}
+      JAVA_TOOL_OPTIONS: "-XX:MaxRAMPercentage=60"
     volumes:
       - gw2-icons:/app/data/icons
       - gw2-ops:/app/data/ops
@@ -67,6 +70,8 @@ services:
       timeout: 5s
       retries: 40
       start_period: 15s
+    mem_limit: 5g
+    pids_limit: 1024
     restart: unless-stopped
     logging: *bounded-logging
 
@@ -94,6 +99,8 @@ services:
       interval: 5s
       timeout: 5s
       retries: 20
+    mem_limit: 256m
+    pids_limit: 256
     restart: unless-stopped
     logging: *bounded-logging
 
