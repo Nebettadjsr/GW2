@@ -30,7 +30,8 @@ do not invent behavior. Use follow-ups for small nonblocking improvements
 instead of expanding scope. Missing criteria/material correctness gaps block.
 
 The run report must contain an `## Acceptance criteria evidence` table: one row per
-acceptance criterion with the concrete test or evidence that verifies it (or `none` and why).
+acceptance criterion with the concrete test or evidence that verifies it (or `none` and why). A
+criterion that says "every" or "all" lists each place it covers, with evidence per place.
 When you change production behavior, search the existing tests for assertions of the old behavior
 (grep the changed method and its callers) and run those complete test classes, not only new ones; a
 test that asserts the old behavior is updated with a stated reason. On rework, read the context file
@@ -52,7 +53,9 @@ Before finishing, run the affected gates and report their exact results (if `fro
 run `npm ci` in `frontend/` first; the run starts without it): in `backend/`
 `./mvnw test` (includes Checkstyle, Error Prone and the ArchUnit architecture rules), in
 `frontend/` `npm run lint`, `npm run type-check` and the relevant Vitest files. If a gate
-rejects your change, fix the code. Never edit gate configuration, the ArchUnit store or the
+rejects your change, fix the code. When you rename or remove a selector, `data-test` id, CSS class or
+visible text, search `frontend/scripts/` for it and update every hit in the same run; the browser smoke
+scripts run only in CI, Vitest does not run them. Never edit gate configuration, the ArchUnit store or the
 lint configuration yourself ([AGENTS.md](AGENTS.md#automated-quality-gates)). If a rule seems wrong,
 describe it in the report and the PR instead of working around it.
 

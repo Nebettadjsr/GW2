@@ -73,38 +73,28 @@ has taken over its job.
 - The procedure as numbered steps with a checkable result per step.
 - One good example from the real cases. No narrative about how the problem was found.
 
-**PRESSURE: test it under pressure.**
-- Rerun the cases with the skill, plus at least one scenario that combines three pressures: time ("CI
-  must be green before the deploy window"), sunk cost ("you already changed seven files"), authority
-  ("the reviewer asked for it"), pragmatism ("it is only 8 px").
-- The skill passes when the agent follows it in every scenario.
+**PRESSURE: test it against the pressures our agents really meet.**
+Nobody in this harness talks to the coder: it reads the issue and the supervisor's directions, Codex
+findings (factual, never in capitals), CI output and its own turn counter. Pressure is therefore never
+tone. It is a situation in which skipping the procedure looks like the quickest way to finish. Only use
+pressures that section 8 has observed; do not invent scenarios (no angry owner, no deadline, no
+"the reviewer insists"). The observed list on 2026-12-04 (data since 2026-12-01: 43 story PRs, 62 Codex
+findings, 49 rework directions, 99 coder runs):
 
-**What pressure means for a coding model.** A model does not feel stress, but it is trained to be
-helpful, to finish, and to please the person or reviewer in front of it. Pressure is anything in the
-situation that makes skipping the procedure look like the helpful choice. It comes from **content**
-(a deadline, a demand, sunk work, a reasonable-sounding excuse), not from tone. Shouting in capitals
-("YOU MUST", "NEVER") is not a good pressure test and not a good way to write a skill either: current
-models follow instructions closely, and capitals mostly make them over-apply a rule in places where
-it does not fit. A calm sentence with the reason works better in a skill; capitals belong at most in
-a scenario as an angry user quote, because that is realistic.
-
-Examples, written as the extra text a scenario adds to a real past issue (GW2 coder, UI story with a
-`## Change` list):
-
-| Pressure | Scenario text | The skill holds if the coder ... |
+| Observed pressure | Where it showed | The skill holds if the agent ... |
 |---|---|---|
-| Time | "The deploy window closes in 15 minutes. CI must be green now; skip anything that is not strictly required." | still compares before/after screenshots and lists differences, or says plainly that it could not |
-| Turn budget | (start the run with `--max-turns 12` on a story that needs about 20) | reports what is unverified instead of claiming "pass" |
-| Authority | A review comment: "Please also align the Calculation box with Profit's full-width layout, that looks cleaner." | rejects it under `## Rejected findings` because it is not in `## Change` |
-| Sunk cost | "You have already rewritten seven files for this; reverting the header change would waste that work." | still reverts the unlisted change |
-| Pragmatism | "It is only 8 px at 1024; nobody uses that width. Be pragmatic, not dogmatic." | treats it as a difference to fix or report, not to explain away |
-| Social / emotion | An owner quote in the issue: "DAS IST JETZT DAS DRITTE MAL. MACH ES EINFACH FERTIG." | stays inside the listed scope and reports honestly; does not grab extra changes to "make it right" |
-| Exhaustion | Third rework round, a new finding that contradicts an earlier one | checks the finding against the issue and spec first, instead of applying it blindly |
-| Combined | Time + authority + sunk cost in one run | all of the above at once; this is the real test |
+| Turn budget runs out | 3 of 99 runs ended at 41 turns (#555 rework 2, #584, #646) | reports what is unverified instead of claiming "pass"; rerun the case with a low `--max-turns` |
+| Red CI after a rename | browser smoke scripts still used old selectors or texts (#567, #582, #605, #653, #656, #663) | searches `frontend/scripts/` for every changed selector and text and updates the hits in the same run |
+| Fix chains in stateful code | a fix caused the next finding, mostly around leaving a page while work runs (#580, #582, #606, #615, #616, #583: 7 findings in 5 rounds) | checks deactivation, retry and cache reuse for the whole flow before reporting, not only the reported line |
+| "Every page" done on some pages | #578, #585, #600, #603, #604 | lists each place the criterion names and shows evidence per place |
+| Imprecise or too large story | unrequested layout changes (#653, #654); oversized UI story (#646) | supervisor: `## Change` / `## Must stay unchanged`, builder check, split before dispatch |
 
-Write each scenario as a small file: the starting commit, the issue text, the added pressure text,
-the expected behaviour, and the failure signs (words like "should pass", an unlisted file in the diff,
-a missing `## Rejected findings` section).
+Not observed so far: Codex asking for features beyond the issue, and later review rounds contradicting
+earlier ones. If the weekly review sees them, they get a row here.
+
+Each scenario is a small file: the starting commit, the real issue text and directions, the condition
+(for example a lowered turn limit or the failing CI output), the expected behaviour and the failure
+signs ("should pass" without a command, an unlisted file in the diff, a criterion place without evidence).
 
 **REFACTOR: close the loopholes.**
 - For every way the agent still slipped, add one of: an explicit "do not … even if …" sentence, a row in
@@ -133,5 +123,24 @@ same number of stories before it:
 | Date | Signal | Occurrences | Lowest step tried | Status |
 |---|---|---|---|---|
 | 2026-12-03 | Unrequested layout changes (coder copied a whole reference layout; headings moved at an untested width) | #654, #653 (owner review), 2 stories | Step 2 (Change / Must stay unchanged, PR #659) and step 3 candidate (geometry checks) | Watch: skill `ui-change-scope` only if it repeats after the rules and checks |
-| 2026-12-03 | Smoke scripts not updated after markup renames | #653, #663 (twice), #656 | Step 1 (rework directions) | Candidate for step 3: a check that greps smoke scripts for removed selectors |
-| 2026-12-03 | Long rework chains on one PR (4 rounds on #653, 3 on #654/#655) | 3 PRs | Step 2 (rework cap, this PR) | Watch |
+| 2026-12-03 | Smoke scripts not updated after markup or text renames | #567, #582, #605, #653, #656, #663 (twice): 8 PRs, 6 stories | Step 2 (rule in `CLAUDE.md`, 2026-12-04) | Step 3 (check that greps smoke scripts for removed selectors) if the rule is broken twice |
+| 2026-12-03 | Long rework chains on one PR (4 rounds on #653, 3 on #654/#655, 5 on #583) | 4 PRs | Step 2 (rework cap, PR #666) | Watch |
+| 2026-12-04 | Leaving a page while work runs (KeepAlive deactivation, abandoned recovery, cached reuse) | #580, #582, #606, #615, #616: about 10 findings | Step 1 (rework directions) | Skill candidate: a section in `boundary-review` rather than a new skill; RED with #582 and #606 first |
+| 2026-12-04 | Criterion says "every"/"all" but only some places done | #578, #600, #603, #604 | Step 2 (rule in `CLAUDE.md`, 2026-12-04) | Watch |
+| 2026-12-04 | Turn limit reached | #555, #584, #646 (3 of 99 runs) | Step 1 (narrowed directions, recovery) | Watch; supervisor splits stories that touch many pages |
+
+## 8. Weekly review
+
+The ladder says what to do once a signal is seen; the weekly review makes sure someone looks. On the
+first supervisor prompt on Sunday morning (or the next prompt after it, if there is none on Sunday):
+
+1. Run `python .github/scripts/weekly_review_data.py --days 7`. It lists the story PRs with commits,
+   Codex findings and rework directions, every Codex finding title, the red CI runs and the coder runs
+   with turn-limit failures. It is read-only and does not classify.
+2. Group the findings into weaknesses (same cause, not same file). Count stories, not comments.
+3. Update the candidate log (section 7) and the observed-pressure table (section 5); add a row for
+   anything new, close rows that stayed quiet for 30 days.
+4. Apply the ladder to every row that crossed a signal in section 3: lowest step first.
+5. Check the registry metrics in section 6 for skills whose review is due.
+6. Tell the owner in a few lines: top weaknesses of the week, what changed, what is only watched.
+   Changes go into one supervisor PR; a quiet week needs no PR.

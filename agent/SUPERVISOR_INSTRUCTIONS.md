@@ -64,6 +64,9 @@ drift finding confirms it. Prefer a deterministic check over prose, keep rules s
 longer earn their place. Before release, reject or split any acceptance criterion that requires reading or
 changing a harness path: the programmer cannot satisfy it and the run would end with an unresolved gap. Do
 such changes yourself, as a separate pull request.
+On the first prompt on Sunday morning (or the next one after it), run the weekly review in [SKILLS.md](SKILLS.md#8-weekly-review):
+collect the facts with `.github/scripts/weekly_review_data.py`, group them into weaknesses, apply the
+escalation ladder and tell the owner the result in a few lines.
 
 ## Execution and review
 
