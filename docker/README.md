@@ -98,3 +98,5 @@ Crawlers blocked by robots.txt cannot read the pages' noindex tags; a search eng
 a blocked URL discovered elsewhere without indexing its contents. See
 [Google's distinction between crawling and indexing](https://developers.google.com/search/docs/crawling-indexing/robots/intro).
 These directives are not access control, confidentiality or an anti-scraping guarantee.
+
+`compose.production.yaml` gives each container a fixed ceiling so that a runaway container fails and is restarted by Docker instead of taking the whole host (including SSH and nginx) down; see the threat model in [SECURITY.md](../SECURITY.md). Memory / process limits: `backend` 5 GiB / 1024 (its JVM heap is capped at 60 % of that, 3 GiB, through `JAVA_TOOL_OPTIONS=-XX:MaxRAMPercentage=60`), `postgres` 2 GiB / 512, `frontend` 256 MiB / 256.
