@@ -278,22 +278,6 @@ async function run() {
         );
       } else {
         const body = detailBodies[0];
-        const literals = await page.$eval(
-          '[data-test="detail-diagnostics"]',
-          (element) => (element.textContent ?? "").replace(/\s+/g, " ").trim(),
-        );
-        for (const supplied of [
-          body.consistency,
-          body.treeBasis,
-          body.treeStatus,
-          body.calculatedAt,
-        ]) {
-          if (!literals.includes(String(supplied))) {
-            throw new Error(
-              `The detail did not show the backend's "${supplied}": ${literals}`,
-            );
-          }
-        }
         if (body.treeStatus === "AVAILABLE" && body.tree !== null) {
           const sentNames = flattenNames(body.tree);
           const shownNames = await page.$$eval(

@@ -506,7 +506,7 @@ async function run() {
     // `CraftingDiscoveryScreen.spec.ts` "uses one selected character as both the discovery scope and
     // material source"). Step 12 checks the requests this leaves on the wire.
     const selectorCount = await page.$$eval(
-      '[data-test="discovery-scope-selector"], [data-test="discovery-inventory-selector"]',
+      '[data-test^="discovery-"][data-test$="-selector"]',
       (elements) => elements.map((element) => element.getAttribute('data-test'))
     )
     check(

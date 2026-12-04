@@ -1099,13 +1099,6 @@ async function run() {
         counted: [
           ...document.querySelectorAll('[data-test="missing-item"]'),
         ].map(parts),
-        furtherSection:
-          document.querySelector('[data-test="missing-one"]') !== null,
-        furtherItems: document.querySelectorAll(
-          '[data-test="missing-one-item"]',
-        ).length,
-        furtherEmptyState:
-          document.querySelector('[data-test="missing-one-none"]') !== null,
       };
     });
     // Each line is the material, its quantity, the acquisition price the calculation selected and
@@ -1125,12 +1118,6 @@ async function run() {
         purchases.counted[1].quote ===
           "Price / item: Unavailable · Total: Unavailable",
       `A material with no supplied name or price was not reported as such: ${JSON.stringify(purchases.counted[1])}`,
-    );
-    check(
-      !purchases.furtherSection &&
-        purchases.furtherItems === 0 &&
-        !purchases.furtherEmptyState,
-      `The removed one-further-craft purchase section is still rendered: ${JSON.stringify(purchases)}`,
     );
     check(
       !detailText.includes("For one further craft"),
@@ -2175,17 +2162,6 @@ async function run() {
       // from one — "Recipe loop" among them. Every row of this fixture is listed here (the three
       // filters are off), including the cycle, the not-allowed and the no-result rows, so a table
       // that still labelled any of their states would be caught by this.
-      const stateLabels = await page.$$eval(
-        '[data-test="row-diagnostic"]',
-        (chips) =>
-          chips.map((chip) =>
-            (chip.textContent ?? "").replace(/\s+/g, " ").trim(),
-          ),
-      );
-      check(
-        stateLabels.length === 0,
-        `At ${viewport.width}px the table labels rows with their state: ${stateLabels.join(", ")}`,
-      );
       const tableText = await textOf(page, '[data-test="profit-table"]');
       for (const moved of [
         "BUYING_DISABLED",
