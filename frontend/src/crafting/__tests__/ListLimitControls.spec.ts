@@ -36,6 +36,13 @@ describe('ListLimitControls', () => {
     expect(wrapper.get('.list-limit__summary').text().trim()).toBe('')
   })
 
+  it('marksTheCountsUpdatingOnlyWhileTheShownListIsUpdated', () => {
+    const updating = render({ summaryUpdating: true })
+    expect(updating.get('[data-test="summary"]').classes()).toContain('list-limit__summary--updating')
+    expect(updating.get('[data-test="summary"]').text()).toBe('451 of 3,616 recipes match the filters')
+    expect(render().get('[data-test="summary"]').classes()).not.toContain('list-limit__summary--updating')
+  })
+
   it('labelsTheMaximumShowAndDisablesItWhileShowAllIsOn', () => {
     const wrapper = render({ showAll: true })
     expect(wrapper.get('label').text()).toBe('Show')

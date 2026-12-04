@@ -772,6 +772,45 @@ describe('CraftingDiscoveryScreen', () => {
   })
 })
 
+describe('Match count while the list refreshes', () => {
+  it('keepsTheLastCountsPulsingWhileRefreshingThenShowsTheNewCountsStatic', async () => {
+    const api = new FakeCraftingApi()
+    const wrapper = await openScreen(api)
+    const summary = (): ReturnType<VueWrapper['get']> => wrapper.get('[data-test="discovery-summary"]')
+    const before = summary().text()
+    expect(before).toContain('recipe')
+    expect(summary().classes()).not.toContain('list-limit__summary--updating')
+
+    window.sessionStorage.setItem(STORAGE_KEY, 'KEY-A')
+    try {
+      const next = deferred<CraftingDiscoveryResponse>()
+      const admission = deferred<never>()
+      api.discoveryHandler = () => next.promise
+      await wrapper.setProps({
+        refreshApi: { startProfitDataRefresh: () => admission.promise, readTaskStatus: () => Promise.reject(new Error('down')) } as never
+      })
+      await wrapper.get('[data-test="stale-refresh"]').trigger('click')
+      expect(summary().text()).toBe(before)
+      expect(summary().classes()).toContain('list-limit__summary--updating')
+      admission.reject(new Error('down'))
+      next.resolve(echoedDiscoveryResponse({ scope: FIRST_SCOPE }))
+      await flushPromises()
+      expect(summary().classes()).not.toContain('list-limit__summary--updating')
+    } finally {
+      window.sessionStorage.removeItem(STORAGE_KEY)
+    }
+  })
+
+  it('keepsTheLineEmptyWhileNoResultIsShown', async () => {
+    const api = new FakeCraftingApi()
+    api.discoveryHandler = () => new Promise(() => {})
+    const wrapper = mount(CraftingDiscoveryScreen, { props: { api } })
+    await flushPromises()
+    expect(wrapper.find('[data-test="discovery-summary"]').exists()).toBe(false)
+    expect(wrapper.get('.list-limit__summary').text().trim()).toBe('')
+  })
+})
+
 describe('Refresh button label states', () => {
   it('shows Loading on open, Stale data refreshing on the button, and the failed state after a failure', async () => {
     const api = new FakeCraftingApi()

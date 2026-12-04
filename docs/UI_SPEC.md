@@ -337,7 +337,7 @@ Owner decision, 2026-12-01. Every result list with display filters (Crafting Pro
   `Show [250]  ☐ Show all`. Line 2: "451 of 3,616 recipes match the filters" (matching count of
   calculated count; "recipe" in the singular when 1). The scope and the "Showing N" count are not
   repeated because the controls show them. Line 2 has its height reserved from the first render and
-  keeps it while a calculation runs (text hidden, space kept). The result table and the SELECTED
+  keeps it in every state. While the shown list is recalculated or refreshed, the last counts stay and pulse with the refresh status chip's animation (no pulsing under `prefers-reduced-motion: reduce`); the new counts then show static. While no result is shown (first load, request error, empty result), the text is hidden and the space kept. The result table and the SELECTED
   RESULT panel start directly below the two boxes at the same top edge. Discovery's CALCULATION box
   holds the character/discipline selector and the calculation settings; its DISPLAYED RESULTS box holds
   Search and the two lines.
