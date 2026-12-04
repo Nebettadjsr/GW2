@@ -239,11 +239,12 @@ const LIMIT_TEST_IDS = {
   summary: 'summary'
 }
 
-/** The counts are known only for a shown result that is not being recalculated. */
+/** The counts are shown whenever a result is shown; while that list is being refreshed they are the last ones. */
 const showSummary = computed(
   () => !profit.isLoading.value && profit.requestError.value === null && !profit.isPending.value
-    && !isEmptyResult.value && profit.hasResult.value && !isActiveRefresh.value
+    && !isEmptyResult.value && profit.hasResult.value
 )
+const summaryUpdating = computed(() => showSummary.value && isActiveRefresh.value)
 
 const activeRestrictions = computed<string[]>(() => {
   const active: string[] = []
@@ -417,6 +418,7 @@ function onMaximumDisplayedChange(event: Event): void {
                 :matching-count="matchingCount"
                 :calculated-count="calculatedCount"
                 :summary-visible="showSummary"
+                :summary-updating="summaryUpdating"
                 :test-ids="LIMIT_TEST_IDS"
                 @max-change="onMaximumDisplayedChange"
                 @update:show-all="table.showAll.value = $event"

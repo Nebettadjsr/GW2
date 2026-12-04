@@ -284,7 +284,7 @@ function scriptedProfit(api: FakeCraftingApi, script: CraftingProfitResponse[]):
 }
 
 /** Active refresh with last-good rows: the chip, then the table, with no status text between. */
-function expectQuietActiveRefresh(wrapper: VueWrapper): void {
+function expectQuietActiveRefresh(wrapper: VueWrapper, listShown = true): void {
   expect(exists(wrapper, 'stale-data-chip')).toBe(true)
   expect(exists(wrapper, 'stale-status')).toBe(true)
   expect(wrapper.get('[data-test="stale-refresh"]').attributes('disabled')).toBeDefined()
@@ -296,8 +296,14 @@ function expectQuietActiveRefresh(wrapper: VueWrapper): void {
   ]) {
     expect(exists(wrapper, id)).toBe(false)
   }
-  // The summary keeps its reserved space during a refresh (so the table never moves) but shows no text.
-  expect(text(wrapper, 'summary')).toBe('')
+  // The last counts stay during a refresh and pulse (the updating state); the line never changes height.
+  if (listShown) {
+    expect(text(wrapper, 'summary')).toContain('1 of 1 recipe matches the filters')
+    expect(wrapper.get('[data-test="summary"]').classes()).toContain('list-limit__summary--updating')
+  } else {
+    // An empty result shows no counts: the line stays empty (space kept).
+    expect(text(wrapper, 'summary')).toBe('')
+  }
   expect(wrapper.find('[data-test="stale-data-indicator"]').text()).toBe('↻ Stale data – refreshing…')
 }
 
@@ -348,6 +354,7 @@ describe('Crafting Profit provisional refresh workflow', () => {
       expect(exists(wrapper, 'stale-data-indicator')).toBe(false)
       expect(exists(wrapper, 'refresh-failed')).toBe(false)
       expect(text(wrapper, 'summary')).toContain('1 of 1 recipe matches the filters')
+      expect(wrapper.get('[data-test="summary"]').classes()).not.toContain('list-limit__summary--updating')
       expect(clock.waiting()).toBe(0)
     })
 
@@ -360,7 +367,7 @@ describe('Crafting Profit provisional refresh workflow', () => {
       // indicator is the compact chip alone: no diagnostic prose is brought back for it.
       expect(text(wrapper, 'empty')).toContain('No recipe fits these settings.')
       expect(exists(wrapper, 'pending')).toBe(false)
-      expectQuietActiveRefresh(wrapper)
+      expectQuietActiveRefresh(wrapper, false)
 
       // A PENDING answer (nothing synchronized, nothing calculated) stays informative.
       const pendingApi = new FakeCraftingApi()
@@ -1139,8 +1146,8 @@ describe('Crafting Profit provisional refresh workflow', () => {
       // A provisional result is still the ordinary authoritative one: the row carries no warning of
       // its own and the states the domain reported are unchanged.
       expect(exists(wrapper, 'row-diagnostic')).toBe(false)
-      // The summary's space stays reserved during a refresh, but it shows no text (it must not move the table).
-      expect(text(wrapper, 'summary')).toBe('')
+      // The last counts stay (pulsing) during the refresh, so the line never moves the table.
+      expect(text(wrapper, 'summary')).toContain('1 of 1 recipe matches the filters')
     })
 
     it('needsNoSystemStatusVisitAndNeverCallsASynchronizationTrigger', async () => {

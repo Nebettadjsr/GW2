@@ -132,6 +132,8 @@ const showSummary = computed(
   () => !discovery.isLoading.value && discovery.canCalculate.value && discovery.requestError.value === null
     && discovery.hasResult.value && !isEmptyResult.value
 )
+/** The shown list is being refreshed: the last counts stay and pulse. */
+const summaryUpdating = computed(() => showSummary.value && discovery.isRefreshing.value)
 
 /** What the detail region says when nothing is selected, in the results region's own situation. */
 const detailPlaceholder = computed(() => {
@@ -243,6 +245,7 @@ const refreshState = computed<'idle' | 'refreshing' | 'loading' | 'failed'>(() =
             :matching-count="matchingCount"
             :calculated-count="calculatedCount"
             :summary-visible="showSummary"
+            :summary-updating="summaryUpdating"
             :test-ids="LIMIT_TEST_IDS"
             @max-change="onMaximumDisplayedChange"
             @update:show-all="table.showAll.value = $event"

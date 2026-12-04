@@ -2,7 +2,7 @@
 /**
  * The list controls of a "Displayed results" box (UI_SPEC section 11): line 1 `Show [n] ☐ Show all`,
  * line 2 "N of M recipes match the filters". Line 2 keeps its height whether or not it has text, so
- * nothing below the box moves while a calculation runs.
+ * nothing below the box moves. While the shown list is recalculated or refreshed the last counts pulse.
  */
 const props = defineProps<{
   maxDisplayed: number
@@ -10,8 +10,10 @@ const props = defineProps<{
   maximumRejected: boolean
   matchingCount: number
   calculatedCount: number
-  /** False while the counts are not known (loading, error, recalculating): the text is hidden, the space kept. */
+  /** False while the counts are not known (loading, error, no result): the text is hidden, the space kept. */
   summaryVisible: boolean
+  /** True while the shown list is recalculated or refreshed: the last counts stay and pulse like the refresh status. */
+  summaryUpdating?: boolean
   testIds: { limit: string; max: string; showAll: string; rejected: string; summary: string }
 }>()
 
@@ -61,7 +63,11 @@ function onShowAll(event: Event): void {
       Enter a maximum of at least 1.
     </p>
     <p class="meta list-limit__summary">
-      <span v-if="props.summaryVisible" :data-test="props.testIds.summary">
+      <span
+        v-if="props.summaryVisible"
+        :class="{ 'list-limit__summary--updating': props.summaryUpdating === true }"
+        :data-test="props.testIds.summary"
+      >
         {{ count(props.matchingCount) }} of {{ count(props.calculatedCount) }}
         {{ props.matchingCount === 1 ? 'recipe matches' : 'recipes match' }} the filters
       </span>
@@ -104,5 +110,22 @@ function onShowAll(event: Event): void {
   margin: 0;
   min-height: 1.25em;
   line-height: 1.25;
+}
+
+/* The same animation as the refresh status chip (StaleDataStatus `stale-pulse`). */
+.list-limit__summary--updating {
+  animation: list-limit-pulse 1.5s ease-in-out infinite;
+}
+
+@keyframes list-limit-pulse {
+  50% {
+    opacity: 0.55;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .list-limit__summary--updating {
+    animation: none;
+  }
 }
 </style>
