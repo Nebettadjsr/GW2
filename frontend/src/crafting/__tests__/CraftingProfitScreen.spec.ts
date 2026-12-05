@@ -508,7 +508,7 @@ describe('CraftingProfitScreen', () => {
 
     await selectRecipe(wrapper, priceUnavailableRow.outputName as string)
     expect(wrapper.find('[data-test="missing-all"]').text()).toContain('Charged Core')
-    expect(wrapper.find('[data-test="detail-output-quote"]').exists()).toBe(true)
+    expect(wrapper.find('[data-test="detail-output-quote"]').exists()).toBe(false)
     expect(wrapper.find('[data-test="detail-output-unavailable"]').text()).toContain('Not available on TP')
     expect(wrapper.find('[data-test="detail-output-unavailable"] a').attributes('href')).toContain('Mystic%20Curio')
   })

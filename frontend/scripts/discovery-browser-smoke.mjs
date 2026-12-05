@@ -630,11 +630,11 @@ async function run() {
     const feeNotes = await page.evaluate(() => {
       const calculation = document.querySelector('[data-test="discovery-detail-calculation"]')
       const profitTerm = [...(calculation?.querySelectorAll('dt') ?? [])].find((term) =>
-        term.querySelector('.value-note') !== null
+        term.querySelector('[data-test="discovery-detail-fee-note"]') !== null
       )
       const text = (element) => (element?.textContent ?? '').replace(/\s+/g, ' ').trim()
       return {
-        all: [...document.querySelectorAll('[data-test="discovery-detail"] .value-note')].map(text),
+        all: [...document.querySelectorAll('[data-test="discovery-detail-fee-note"]')].map(text),
         onTerm: text(profitTerm)
       }
     })

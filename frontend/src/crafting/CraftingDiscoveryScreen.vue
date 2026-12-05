@@ -371,6 +371,7 @@ const refreshState = computed<'idle' | 'refreshing' | 'loading' | 'failed'>(() =
         :row="table.selectedRow.value"
         :hidden-by-search="table.selectionHiddenBySearch.value"
         :placeholder="detailPlaceholder"
+        :price-mode="discovery.settings.value?.priceMode ?? null"
         :resolution-phase="resolution.phase.value"
         :resolution-detail="resolution.detail.value"
         :resolution-failure="resolution.failure.value"
