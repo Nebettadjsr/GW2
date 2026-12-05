@@ -357,6 +357,7 @@ describe('CraftingDiscoveryScreen', () => {
       'Own materials',
       'Bought materials',
       'All materials',
+      'Profit before TP fees',
       'Profit after 15% TP fees'
     ])
     expect(calculation).not.toContain('No. craftable Items')

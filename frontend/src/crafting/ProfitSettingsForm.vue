@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import type { EffectiveSettings } from '@/api/types'
+import ExpertModeInfo from './ExpertModeInfo.vue'
 
 const props = withDefaults(
   defineProps<{
@@ -82,6 +83,17 @@ function onAllowDailyCraftsChange(event: Event): void {
   const allowDailyCrafts = checkedValue(event)
   if (allowDailyCrafts !== null) {
     emitWith({ allowDailyCrafts })
+  }
+}
+
+const expertEnabled = computed(
+  () => props.settings !== null && props.settings.useOwnMats && props.settings.allowBuying
+)
+
+function onExpertModeChange(event: Event): void {
+  const expertMode = checkedValue(event)
+  if (expertMode !== null) {
+    emitWith({ expertMode })
   }
 }
 
@@ -263,6 +275,20 @@ function onMaxBuyCopperChange(event: Event): void {
         />
         <span>Allow daily craft</span>
       </label>
+
+      <span class="check-row" :class="{ 'check-row--disabled': !expertEnabled }">
+        <label class="check-row">
+          <input
+            type="checkbox"
+            data-test="setting-expertMode"
+            :checked="expertEnabled && settings.expertMode === true"
+            :disabled="!expertEnabled"
+            @change="onExpertModeChange"
+          />
+          <span>Expert mode</span>
+        </label>
+        <ExpertModeInfo />
+      </span>
 
     </div>
   </div>

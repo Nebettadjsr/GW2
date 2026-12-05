@@ -187,7 +187,8 @@ describe('SelectedResultDetail', () => {
       [{ ...profitableRow, blockedReason: 'SOME_STATE_ADDED_LATER' }, 'SOME_STATE_ADDED_LATER'],
       [{ ...profitableRow, blockedReason: null }, '—']
     ] as const) {
-      const detail = detailOf(row as CraftingRow)
+      // A supplied before-fee profit keeps the row's own "—" for an unknown value out of this raw-state check.
+      const detail = detailOf({ ...row, totalProfitBeforeFeeCopper: 1_000 } as CraftingRow)
       expect(detail.find('[data-test="detail-state-code"]').exists()).toBe(false)
       expect(detail.find('[data-test="detail-diagnostics"]').exists()).toBe(false)
       expect(selectedResultNormalText(detail)).not.toContain(raw)
@@ -349,6 +350,7 @@ describe('SelectedResultDetail', () => {
       'Own materials',
       'Bought materials',
       'All materials',
+      'Profit before TP fees',
       'Profit after 15% TP fees'
     ])
     const boldLabels = calculation.findAll('dt.calculation__strong').map((label) => label.text().replace(/\s+/g, ' '))
@@ -360,9 +362,11 @@ describe('SelectedResultDetail', () => {
     expect(detail.find('[data-test="detail-output-unavailable"]').exists()).toBe(false)
   })
 
-  it('showsNoProfitBeforeFeesRowUntilTheBackendSuppliesIt', () => {
+  it('showsADashInTheProfitBeforeFeesRowUntilTheBackendSuppliesIt', () => {
+    // Expert-mode story: the row is always there, grey, and never computed in the browser.
     const detail = detailOf({ ...profitableRow, totalSellValueCopper: 63_226, totalMaterialsCopper: 32_260 })
-    expect(detail.find('[data-test="detail-calculation"]').text()).not.toContain('Profit before TP fees')
+    expect(detail.find('[data-test="detail-profit-before-fee"]').text()).toBe('—')
+    expect(detail.find('[data-test="detail-profit-before-fee"]').classes()).toContain('calculation__quiet')
   })
 
   it('showsADashAndTheWikiLinkInThePriceRowOfAnUntradeableOutput', () => {

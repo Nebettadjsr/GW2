@@ -98,6 +98,7 @@ export function calculationKey(
     settings.listingBuy,
     settings.allowDailyCrafts,
     settings.allowMysticForge ?? false,
+    settings.expertMode ?? false,
     settings.materialProtectionEnabled ?? null,
     settings.protectedItemIds === undefined ? null : canonicalIds(settings.protectedItemIds),
     settings.protectedBankItemIds === undefined ? null : canonicalIds(settings.protectedBankItemIds),

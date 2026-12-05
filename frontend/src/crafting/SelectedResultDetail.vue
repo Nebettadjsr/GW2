@@ -8,6 +8,7 @@ import type {
   ResolutionNode
 } from '@/api/types'
 import ItemIcon from '@/items/ItemIcon.vue'
+import StockSaleBlock from './StockSaleBlock.vue'
 import ResearchNoteEstimatePopup from './ResearchNoteEstimatePopup.vue'
 import CraftingResolution from './CraftingResolution.vue'
 import {
@@ -346,6 +347,13 @@ function materialQuoteText(item: MissingItem): string {
           </dd>
 
           <!-- Result -->
+          <dt class="calculation__quiet" data-test="detail-profit-before-fee-label">
+            Profit before TP fees
+          </dt>
+          <dd class="numeric calculation__quiet" data-test="detail-profit-before-fee">
+            {{ formatSignedCopper(row.totalProfitBeforeFeeCopper) }}
+          </dd>
+
           <dt class="calculation__strong">
             Profit <span data-test="detail-total-profit-fee-note">after 15% TP fees</span>
             <span
@@ -366,6 +374,11 @@ function materialQuoteText(item: MissingItem): string {
             </span>
           </dd>
         </dl>
+
+        <StockSaleBlock
+          v-if="resolutionDetail?.sellFromStock && resolutionDetail.sellFromStock.items.length > 0"
+          :stock="resolutionDetail.sellFromStock"
+        />
 
         <p v-if="bookUnavailable" class="meta" data-test="order-book-unavailable">{{ ORDER_BOOK_UNAVAILABLE_NOTE }}</p>
 

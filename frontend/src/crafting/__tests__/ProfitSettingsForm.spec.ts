@@ -115,3 +115,31 @@ describe('changes', () => {
     }
   })
 })
+
+describe('Expert mode checkbox', () => {
+  const box = (wrapper: ReturnType<typeof form>) => wrapper.find('[data-test="setting-expertMode"]')
+
+  it('is disabled and unticked unless both own materials and buying are on, keeping the stored choice', () => {
+    const stored = { ...settings, expertMode: true }
+    for (const off of [{ useOwnMats: false }, { allowBuying: false }]) {
+      const wrapper = form({ settings: { ...stored, allowBuying: true, ...off } })
+      expect((box(wrapper).element as HTMLInputElement).disabled).toBe(true)
+      expect((box(wrapper).element as HTMLInputElement).checked).toBe(false)
+    }
+  })
+
+  it('is enabled, off by default, and emits expertMode when both are on', async () => {
+    const wrapper = form({ settings: { ...settings, allowBuying: true } })
+    expect((box(wrapper).element as HTMLInputElement).disabled).toBe(false)
+    expect((box(wrapper).element as HTMLInputElement).checked).toBe(false)
+    await box(wrapper).setValue(true)
+    expect(applied(wrapper)).toEqual([{ ...settings, allowBuying: true, expertMode: true }])
+  })
+
+  it('is labelled exactly "Expert mode" and is followed by an (i) button', () => {
+    const wrapper = form({ settings })
+    const row = box(wrapper).element.closest('span.check-row') as HTMLElement
+    expect(row.querySelector('label')?.textContent?.trim()).toBe('Expert mode')
+    expect(wrapper.find('[data-test="expert-mode-trigger"]').attributes('aria-label')).toBe('About Expert mode')
+  })
+})

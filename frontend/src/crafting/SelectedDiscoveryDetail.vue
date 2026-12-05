@@ -88,8 +88,10 @@ const outputQuoteUnavailable = computed(() =>
           <dd class="numeric calc-negative" data-test="discovery-detail-bought-materials">{{ formatCopper(personalRow?.buyCostCopper ?? null) }}</dd>
           <dt class="strong">All materials</dt>
           <dd class="numeric strong calc-negative" data-test="discovery-detail-all-materials">{{ formatCopper(personalRow?.totalMaterialsCopper ?? null) }}</dd>
-          <dt class="strong rule">Profit <span data-test="discovery-detail-fee-note">after 15% TP fees</span></dt>
-          <dd class="numeric strong rule">
+          <dt class="meta rule" data-test="discovery-detail-profit-before-fee-label">Profit before TP fees</dt>
+          <dd class="numeric meta rule" data-test="discovery-detail-profit-before-fee">{{ formatSignedCopper(personalRow?.totalProfitBeforeFeeCopper ?? null) }}</dd>
+          <dt class="strong">Profit <span data-test="discovery-detail-fee-note">after 15% TP fees</span></dt>
+          <dd class="numeric strong">
             <span :class="`money money--${moneyTone(personalRow?.totalProfitCopper ?? null)}`" data-test="discovery-detail-profit">
               {{ formatSignedCopper(personalRow?.totalProfitCopper ?? null) }}
             </span>

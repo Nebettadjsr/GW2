@@ -58,6 +58,8 @@ export interface CraftingRow {
   totalSellValueCopper: number | null
   /** The domain's authoritative total profit. Displayed and sorted as supplied, never recomputed. */
   totalProfitCopper: number | null
+  /** `totalProfitCopper` plus the Trading Post fee on the total sell value; null when unknown or from an older backend. */
+  totalProfitBeforeFeeCopper?: number | null
   /** Profit ÷ materials in whole percent; null when materials are 0 or the profit or materials are unknown. */
   roiPercent?: number | null
   /** Input value of all crafts: owned materials plus bought materials (Discovery: of one attempt). Null when unknown. */
@@ -191,6 +193,8 @@ export interface EffectiveSettings {
   allowDailyCrafts: boolean
   /** Mystic Forge recipes opted in (default off); absent from older backends, meaning off. */
   allowMysticForge?: boolean
+  /** Expert mode (Profit only, default off); absent from older backends, meaning off. */
+  expertMode?: boolean
   /**
    * Material Protection as the backend canonicalized it (additive: absent from older backends, in
    * which case the browser must not claim protection was enforced).
@@ -473,8 +477,23 @@ export interface ResolutionDetailView {
  * associates the response with; they assert nothing about how the root requirement was sourced.
  * `row` and `tree` are one **fresh** calculation, not a retrieval of the table's earlier result.
  */
+export interface SellFromStockItem {
+  itemId: number
+  name: string | null
+  quantity: number
+  /** The line total after the 15% TP fee. */
+  valueCopper: number
+}
+
+export interface SellFromStock {
+  items: SellFromStockItem[]
+  totalCopper: number
+}
+
 export interface CraftingProfitResolutionResponse extends ResolutionDetailView {
   calculation: ResolutionCalculation
+  /** Owned materials to sell (Expert mode); absent when none. Its total is already part of the profit. */
+  sellFromStock?: SellFromStock | null
   /** `CALCULATED` | `PENDING`, in the Profit table route's own literals. */
   status?: string
   /** The inputs this detail was calculated from, in the table route's shape. */
