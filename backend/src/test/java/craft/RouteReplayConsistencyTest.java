@@ -93,6 +93,20 @@ class RouteReplayConsistencyTest {
     }
 
     @Test
+    void defaultModeReplayOfAWorkLimitedSelectionStaysWorkLimited() {
+        Recipe root = new Recipe(1, OUT, 1, 0, "Chef", List.of(new Ingredient(MID, 1)));
+        Map<Integer, PriceQuote> tp = Map.of(OUT, new PriceQuote(1000, 1000), MID, new PriceQuote(100, 100));
+        CraftingSettings settings = new CraftingSettings(true, true, 60, false, false, false);
+        CraftingPlanner planner = new CraftingPlanner().withWorkLimit(4);
+        CraftResult row = planner.evaluateOneCoordinated(root, List.of(root), Map.of(MID, 1), Map.of(), Map.of(),
+                ROSTER, tp, settings, Set.of(1));
+        CraftResult replay = planner.evaluateLimitedCoordinated(root, List.of(root), Map.of(MID, 1), Map.of(),
+                Map.of(), ROSTER, tp, settings, Set.of(1), row.craftableCount);
+        assertEquals(BlockedReason.WORK_LIMIT, row.blockedReason);
+        assertEquals(BlockedReason.WORK_LIMIT, replay.blockedReason, "the replay keeps the selection's limit");
+    }
+
+    @Test
     void lossRowWithZeroCraftOwnedFirstKeepsThePerCraftPrefix() {
         // Output sells for 10c, the input is quoted 50c and five are owned: a loss row. With a work limit of 2 the
         // owned-first candidate accepts nothing; its zero profit must not displace the accepted per-craft crafts.

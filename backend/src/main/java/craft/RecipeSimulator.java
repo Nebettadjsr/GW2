@@ -78,7 +78,7 @@ public class RecipeSimulator {
         if (!both) {
             return timedRoute(recipe, ctx, state, SimulationRoute.PER_CRAFT);
         }
-        if (!ctx.settings.expertMode) {
+        if (!ctx.settings.expertMode && !(replaySelectedRoute && acceptedCraftLimit > 0)) {
             // DOMAIN_SPEC.md section 22: by default only plan (b), owned stock first, is planned.
             return timedRoute(recipe, ctx, state, SimulationRoute.OWNED_FIRST);
         }
