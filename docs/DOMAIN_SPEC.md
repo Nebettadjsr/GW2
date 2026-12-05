@@ -1053,7 +1053,7 @@ Theme [Order Book](archive/ideas/ORDER_BOOK.md), REQ-OB-1 to REQ-OB-9. The order
   result. While an item's order book is missing the row is calculated at the unit quotes and marked
   `LOADING`; when an order book cannot be obtained, when the item's order book is empty, or when the
   depth result cannot be priced (arithmetic range exceeded, or the accepted crafts do not match the
-  craftable count) the row keeps the unit quotes and is marked `UNAVAILABLE`. Depth-priced rows are marked `APPLIED`, rows outside AC-OB-1 `NOT_NEEDED`.
+  craftable count) the row keeps the unit quotes and is marked `UNAVAILABLE`. Depth-priced rows are marked `APPLIED`, rows outside AC-OB-1 `NOT_NEEDED`. A row with an empty or unobtainable order book is `UNAVAILABLE` even while other order books are still missing.
 - **AC-OB-11 Sorting.** Sorting by total profit, total sell value or craft count uses the reported values
   of AC-OB-9.
 

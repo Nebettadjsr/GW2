@@ -226,6 +226,41 @@ class CraftingProfitServiceOrderBookTest {
     }
 
     @Test
+    void emptyBookMakesARowUnavailableEvenWhileAnotherBookIsStillMissing() throws Exception {
+        // AC-OB-10: recipe 6 needs 106 and 206; 106 is empty, 206 is not stored yet.
+        Map<Integer, OrderBook.Stored> stored = books();
+        stored.put(106, book(106, new long[0], new int[0], new long[0], new int[0], true));
+        CraftResult unit = reload(null).get(6);
+
+        CraftResult row = reload((con, ids) -> stored).get(6);
+
+        assertEquals(OrderBookResult.State.UNAVAILABLE, row.orderBook.state());
+        assertEquals(unit.craftableCount, row.craftableCount);
+        assertEquals(unit.totalProfitCopper, row.totalProfitCopper);
+
+        stored.put(206, ingredient(206, new long[]{100}, new int[]{10}));
+        assertEquals(OrderBookResult.State.UNAVAILABLE, reload((con, ids) -> stored).get(6).orderBook.state(),
+                "the missing book arriving later cannot change the outcome");
+    }
+
+    @Test
+    void unobtainableBookMakesARowUnavailableWhileOnlyMissingBooksStayLoading() throws Exception {
+        // 106 is stored and usable, 206 is missing: LOADING, but UNAVAILABLE once retrieval has failed.
+        Map<Integer, OrderBook.Stored> stored = books();
+        stored.put(106, output(106));
+        assertEquals(OrderBookResult.State.LOADING, reload((con, ids) -> stored).get(6).orderBook.state());
+        CraftResult failed = service((con, ids) -> stored).withOrderBookRetrievalFailed(true)
+                .reload(DiscChoice.all(), SETTINGS).resultsByRecipeId().get(6);
+        assertEquals(OrderBookResult.State.UNAVAILABLE, failed.orderBook.state());
+
+        // one empty book plus one missing book after a failed retrieval is UNAVAILABLE as well
+        stored.put(106, book(106, new long[0], new int[0], new long[0], new int[0], true));
+        CraftResult mixed = service((con, ids) -> stored).withOrderBookRetrievalFailed(true)
+                .reload(DiscChoice.all(), SETTINGS).resultsByRecipeId().get(6);
+        assertEquals(OrderBookResult.State.UNAVAILABLE, mixed.orderBook.state());
+    }
+
+    @Test
     void failedRetrievalMakesAStillMissingBookUnavailableAtTheUnitQuotes() throws Exception {
         CraftingProfitService.OrderBookSource source = (con, ids) -> books();
         CraftResult unit = reload(null).get(6);
