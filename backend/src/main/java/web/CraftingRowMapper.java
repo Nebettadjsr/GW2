@@ -13,6 +13,8 @@ import web.dto.CurrencyCostsDto;
 import web.dto.MissingItemDto;
 import web.dto.TradingPostQuoteDto;
 
+import java.math.BigDecimal;
+import java.math.RoundingMode;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
@@ -128,13 +130,13 @@ final class CraftingRowMapper {
                 materials);
     }
 
-    /** Profit divided by materials in whole percent (half up); null when either is unknown or materials are 0. */
-    private static Integer roiPercent(Integer profit, Integer materials) {
+    /** Profit divided by materials in whole percent (half up, ties away from zero); null when either is unknown or materials are 0. */
+    static Integer roiPercent(Integer profit, Integer materials) {
         if (profit == null || materials == null || materials <= 0) {
             return null;
         }
-        return Math.toIntExact(Math.floorDiv(Math.addExact(Math.multiplyExact(profit.longValue(), 100L),
-                materials / 2), materials.longValue()));
+        return BigDecimal.valueOf(profit).multiply(BigDecimal.valueOf(100))
+                .divide(BigDecimal.valueOf(materials), 0, RoundingMode.HALF_UP).intValueExact();
     }
 
     /**
