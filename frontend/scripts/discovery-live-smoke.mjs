@@ -193,7 +193,7 @@ async function checkDetail(result, table, candidate) {
   const { body, request } = await successful(result)
 
   // The detail was asked for with the inputs the *table response* echoed: Discovery's one combined
-  // character/discipline scope, which is also the owned-material context, and the four settings the
+  // character/discipline scope, which is also the owned-material context, and the one setting the
   // route accepts — no second inventory character, and not the daily value the route fixes itself.
   assert.equal(request.recipeId, candidate.recipeId)
   assert.deepEqual(request.calculation.scope, {
@@ -203,12 +203,7 @@ async function checkDetail(result, table, candidate) {
   })
   assert.deepEqual(
     request.calculation.settings,
-    {
-      useOwnMats: table.settings.useOwnMats,
-      allowBuying: table.settings.allowBuying,
-      listingSell: table.settings.listingSell,
-      listingBuy: table.settings.listingBuy
-    },
+    { priceMode: table.settings.priceMode },
     'The detail request did not carry the settings the table response echoed'
   )
   assert.ok(

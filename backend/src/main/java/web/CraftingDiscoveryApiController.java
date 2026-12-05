@@ -175,7 +175,7 @@ public class CraftingDiscoveryApiController {
         CraftingDiscoveryResponse body = CraftingDiscoveryApiMapper.toResponse(effective, data);
         DiscoveryFreshnessDto freshness = admitRefresh(http, inputs);
         return ResponseEntity.ok(freshness == null ? body : new CraftingDiscoveryResponse(
-                body.scope(), body.settings(), body.rowCount(), body.rows(), freshness));
+                body.scope(), body.settings(), body.rowCount(), body.rows(), body.ownedRecipeIds(), freshness));
     }
 
     private ResponseEntity<CraftingDiscoveryResponse> pendingTable(
@@ -183,7 +183,7 @@ public class CraftingDiscoveryApiController {
             DiscoveryFreshnessDto freshness) throws SQLException {
         service.recordAuthorizedUse();
         return ResponseEntity.status(HttpStatus.ACCEPTED).body(new CraftingDiscoveryResponse(
-                effective.scope(), effective.settings(), 0, java.util.List.of(), freshness));
+                effective.scope(), effective.settings(), 0, java.util.List.of(), java.util.List.of(), freshness));
     }
 
     /**

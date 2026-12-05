@@ -38,6 +38,17 @@ final class CraftingRowMapper {
      * with its result from {@code results} (absent results become {@code resultAvailable=false}
      * rows rather than omissions).
      */
+    static List<CraftingRowDto> toMarketRows(List<Recipe> visibleRecipes,
+                                             Map<Integer, CraftResult> results,
+                                             Map<Integer, ItemRepository.ItemInfo> items,
+                                             Map<Integer, PriceQuote> tp) {
+        List<CraftingRowDto> rows = new ArrayList<>(visibleRecipes.size());
+        for (Recipe recipe : visibleRecipes) {
+            rows.add(toMarketRow(recipe, results.get(recipe.recipeId), items, tp));
+        }
+        return rows;
+    }
+
     static List<CraftingRowDto> toRows(List<Recipe> visibleRecipes,
                                        Map<Integer, CraftResult> results,
                                        Map<Integer, ItemRepository.ItemInfo> items,
@@ -75,7 +86,7 @@ final class CraftingRowMapper {
                     false, null, null, null, null, null, null, null, null, null,
                     toQuote(tp.get(recipe.outputItemId)), List.of(), List.of(),
                     ingredientNames(recipe, items),
-                    iconUrl(recipe.outputItemId, items), false, null, forgeHint(recipe, null), OrderBookDto.NOT_NEEDED);
+                    iconUrl(recipe.outputItemId, items), false, null, forgeHint(recipe, null), OrderBookDto.NOT_NEEDED, null);
         }
 
         // WORK_LIMIT with no accepted craft: the plan's costs were never established, so they are unknown (null),
@@ -107,7 +118,37 @@ final class CraftingRowMapper {
                 result.unvaluedOwnedInput,
                 toCurrencyCosts(result, items, detail),
                 forgeHint(recipe, result),
-                toOrderBook(result));
+                toOrderBook(result),
+                null);
+    }
+
+    /**
+     * Discovery's market-based projection (DOMAIN_SPEC.md 2.2.2): {@code buyCostCopper} carries Materials,
+     * {@code totalSellValueCopper} the sell value and {@code totalProfitCopper} the profit of one attempt, each
+     * null ("—") when the calculation could not establish it. An unsellable output (no price) has no sell value
+     * and no profit, never 0.
+     */
+    static CraftingRowDto toMarketRow(Recipe recipe,
+                                      CraftResult result,
+                                      Map<Integer, ItemRepository.ItemInfo> items,
+                                      Map<Integer, PriceQuote> tp) {
+        CraftingRowDto base = toRow(recipe, result, items, tp);
+        boolean priced = result != null && base.buyCostCopper() != null && !base.unvaluedOwnedInput()
+                && result.craftableCount > 0;
+        Integer materials = priced ? result.buyCostCopper : null;
+        // The sell value depends on the output quote alone; unknown ingredients only unknown Materials and Profit.
+        Integer sellValue = result != null && result.revenueCopper > 0 ? result.revenueCopper : null;
+        Integer profit = materials != null && sellValue != null && !result.profitUnknown ? result.profitCopper : null;
+        Integer roi = profit != null && materials > 0
+                ? Math.toIntExact(Math.floorDiv(Math.addExact(Math.multiplyExact(profit.longValue(), 100L),
+                        materials / 2), materials.longValue()))
+                : null;
+        return new CraftingRowDto(base.recipeId(), base.outputItemId(), base.outputName(), base.outputCount(),
+                base.disciplines(), base.minRating(), base.resultAvailable(), base.craftableCount(),
+                materials, base.matsSellValueCopper(), base.totalMatsSellValueCopper(), base.revenueCopper(),
+                profit, sellValue, profit, base.blockedReason(), base.outputPrice(), base.missingToBuy(),
+                base.missingToBuyOne(), base.ingredientNames(), base.iconUrl(), base.unvaluedOwnedInput(),
+                base.currencyCosts(), base.expectedYield(), base.orderBook(), roi);
     }
 
     private static OrderBookDto toOrderBook(CraftResult result) {

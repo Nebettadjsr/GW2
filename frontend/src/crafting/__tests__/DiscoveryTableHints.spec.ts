@@ -41,7 +41,7 @@ describe('DiscoveryTable row hints', () => {
     }
     // The missing result shows the explicit "not supplied" marker, never zero.
     const noResultCells = wrapper.findAll('[data-test="discovery-row"]').at(2)?.findAll('td').map((c) => c.text()) ?? []
-    expect(noResultCells).toEqual(['0', '—', '—', '—'])
+    expect(noResultCells).toEqual(['0', '—', '—', '—', '—'])
   })
 
   it('keepsTheIncompleteAndEstimatedHintsLikeCraftingProfit', () => {

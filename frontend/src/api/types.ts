@@ -58,6 +58,8 @@ export interface CraftingRow {
   totalSellValueCopper: number | null
   /** The domain's authoritative total profit. Displayed and sorted as supplied, never recomputed. */
   totalProfitCopper: number | null
+  /** Discovery only: profit ÷ materials in whole percent; null when materials are 0 or the profit is unknown. */
+  roiPercent?: number | null
   /** A `craft.BlockedReason` name; `NONE` when not blocked. */
   blockedReason: string | null
   outputPrice: TradingPostQuote | null
@@ -523,17 +525,17 @@ export interface DiscoveryScopeRequest {
 }
 
 /**
- * Requested Discovery settings. Exactly the five fields the route accepts.
+ * Requested Discovery settings. The one field the route accepts.
  *
  * `allowDailyCrafts` is deliberately absent: the Discovery flow fixes it, and the route maps
  * that contract rather than accepting it as an input.
  */
 export interface DiscoverySettingsRequest {
-  useOwnMats: boolean
-  allowBuying: boolean
-  listingSell: boolean
-  listingBuy: boolean
+  priceMode: DiscoveryPriceMode
 }
+
+/** One price mode for both sides: worst case (instant buy, instant sell) or best case (buy order, listing). */
+export type DiscoveryPriceMode = 'INSTANT' | 'LISTING'
 
 /** The Discovery scope the backend actually calculated with. */
 export interface EffectiveDiscoveryScope {
@@ -550,10 +552,7 @@ export interface EffectiveDiscoveryScope {
  * the value Discovery fixed, not one this client chose or may change.
  */
 export interface EffectiveDiscoverySettings {
-  useOwnMats: boolean
-  allowBuying: boolean
-  listingSell: boolean
-  listingBuy: boolean
+  priceMode: DiscoveryPriceMode
   allowDailyCrafts: boolean
 }
 
@@ -575,6 +574,8 @@ export interface CraftingDiscoveryResponse {
   rowCount: number
   /** Null on HTTP 202: the account's inputs are missing, so nothing was calculated. */
   rows: CraftingRow[] | null
+  /** Recipes the selected character can discover with owned materials, without buying (display filter). */
+  ownedRecipeIds?: number[]
   /** `PENDING` (no usable result) or `STALE` (usable result, refresh outstanding). */
   freshness?: { status: string; sources?: string[]; refresh?: string; taskId?: string } | null
 }

@@ -509,13 +509,7 @@ function answerApi(context) {
     const rows = profitRows()
     return sendJson(200, {
       scope: { discipline: 'Chef', characterName: 'A Long Character Name', rating: 500 },
-      settings: {
-        useOwnMats: true,
-        allowBuying: true,
-        listingSell: false,
-        listingBuy: false,
-        allowDailyCrafts: false
-      },
+      settings: { priceMode: 'INSTANT', allowDailyCrafts: false },
       rowCount: rows.length,
       rows
     })

@@ -272,19 +272,27 @@ class CraftingDiscoveryResolutionDetailTest {
     void aBlockedExplanationIsAvailableAndCarriesItsReasons() throws SQLException {
         var fakes = new Fakes();
         fakes.missingIds = List.of(1);
+        fakes.quotes = Map.of(100, new PriceQuote(1000, 1200));
         var service = fakes.service();
 
-        // Own materials allowed but none owned, and buying disabled: nothing can be sourced.
+        // The selected result always allows buying; with none owned and no price, nothing can be sourced.
         CraftingResolutionDetail detail =
-                service.resolveDetail(1, SCOPE, settings(true, false));
+                service.resolveDetail(1, SCOPE, settings(true, true));
 
         assertEquals(CraftingResolutionDetail.Status.AVAILABLE, detail.status(),
                 "a blocked explanation still exists and must not be reported as absent");
         assertNotNull(detail.explanation().root());
-        assertFalse(detail.explanation().root().blockedReasons().isEmpty());
+        // Buying is always allowed here, so an unpriced purchase is not "blocked by buying": the tree shows the
+        // quantity that could not be obtained instead.
+        assertTrue(anyUnobtained(detail.explanation().root()));
         // The row for the same operation says no craft completed - the two are separate facts.
         assertEquals(0, detail.row().craftableCount);
-        assertEquals(BlockedReason.BUYING_DISABLED, detail.row().blockedReason);
+        assertEquals(BlockedReason.PRICE_UNAVAILABLE, detail.row().blockedReason);
+    }
+
+    private static boolean anyUnobtained(craft.CraftTraceNode node) {
+        return !node.blockedReasons().isEmpty() || node.missingQuantity() > 0 || node.children().stream().anyMatch(
+                CraftingDiscoveryResolutionDetailTest::anyUnobtained);
     }
 
     @Test

@@ -39,6 +39,8 @@ import java.util.List;
  *                            the domain stated it
  * @param totalProfitCopper   the domain's authoritative total profit, on the same after-fee basis as
  *                            {@code profitCopper} (DOMAIN_SPEC.md 27), never recomputed here
+ * @param roiPercent          Discovery only: profit divided by materials in whole percent; null elsewhere and when
+ *                            materials are 0 or the profit is unknown
  * @param blockedReason       {@code craft.BlockedReason} name; {@code NONE} when not blocked
  * @param outputPrice         the raw trading-post quote for the output item, null when unquoted
  * @param missingToBuy        still-missing materials for {@code craftableCount} crafts
@@ -81,5 +83,6 @@ public record CraftingRowDto(int recipeId,
                              boolean unvaluedOwnedInput,
                              CurrencyCostsDto currencyCosts,
                              ExpectedYieldDto expectedYield,
-                             OrderBookDto orderBook) {
+                             OrderBookDto orderBook,
+                             Integer roiPercent) {
 }

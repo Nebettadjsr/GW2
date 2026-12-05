@@ -19,7 +19,15 @@ const props = defineProps<{
 }>()
 
 const wikiHref = computed(() => props.row === null ? null : wikiUrl(props.row.outputName))
-const purchases = computed<MissingItem[] | null>(() => props.row?.missingToBuyOne ?? null)
+/**
+ * The personal view (own materials used, missing parts bought) is the resolution response's row,
+ * not the table's market row; it is absent until that response for this recipe has arrived.
+ */
+const personalRow = computed<CraftingRow | null>(() => {
+  const detailRow = props.resolutionDetail?.row ?? null
+  return detailRow !== null && detailRow.recipeId === props.row?.recipeId ? detailRow : null
+})
+const purchases = computed<MissingItem[] | null>(() => personalRow.value?.missingToBuyOne ?? null)
 const outputQuoteUnavailable = computed(() => {
   const quote = props.row?.outputPrice
   return quote === null || quote === undefined || (quote.buyUnitCopper === null && quote.sellUnitCopper === null)
@@ -59,13 +67,13 @@ const outputQuoteUnavailable = computed(() => {
           <dt>Output sell value</dt>
           <dd class="numeric" data-test="discovery-detail-output-revenue">{{ formatCopper(row.totalSellValueCopper) }}</dd>
           <dt>Own materials</dt>
-          <dd class="numeric">{{ formatCopper(row.totalMatsSellValueCopper) }}</dd>
+          <dd class="numeric">{{ formatCopper(personalRow?.totalMatsSellValueCopper ?? null) }}</dd>
           <dt>Bought materials</dt>
-          <dd class="numeric">{{ formatCopper(row.buyCostCopper) }}</dd>
+          <dd class="numeric">{{ formatCopper(personalRow?.buyCostCopper ?? null) }}</dd>
           <dt>Profit <span class="value-note">after 15% TP fees</span></dt>
           <dd class="numeric">
-            <span :class="`money money--${moneyTone(row.totalProfitCopper)}`" data-test="discovery-detail-profit">
-              {{ formatSignedCopper(row.totalProfitCopper) }}
+            <span :class="`money money--${moneyTone(personalRow?.totalProfitCopper ?? null)}`" data-test="discovery-detail-profit">
+              {{ formatSignedCopper(personalRow?.totalProfitCopper ?? null) }}
             </span>
           </dd>
         </dl>

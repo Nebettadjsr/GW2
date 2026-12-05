@@ -696,15 +696,12 @@ export function resolutionResponse(
 
 /**
  * The Discovery route's own effective settings, deliberately different from `DEFAULT_SETTINGS` in
- * every field a test could confuse: buying is on, no cumulative budget, and the daily
+ * every field a test could confuse: the worst-case price mode, and the daily
  * value is the one Discovery fixes rather than Profit's. A screen that fell back to Profit's defaults
  * would disagree with this.
  */
 export const DISCOVERY_SETTINGS: EffectiveDiscoverySettings = {
-  useOwnMats: true,
-  allowBuying: true,
-  listingSell: false,
-  listingBuy: false,
+  priceMode: 'INSTANT',
   allowDailyCrafts: true
 }
 
@@ -732,7 +729,8 @@ export const discoveryRows: CraftingRow[] = [
  */
 export function echoedDiscoveryResponse(
   request: CraftingDiscoveryRequest,
-  rows: CraftingRow[] = discoveryRows
+  rows: CraftingRow[] = discoveryRows,
+  ownedRecipeIds: number[] = []
 ): CraftingDiscoveryResponse {
   const scope: EffectiveDiscoveryScope = {
     discipline: request.scope.discipline,
@@ -746,7 +744,8 @@ export function echoedDiscoveryResponse(
         ? DISCOVERY_SETTINGS
         : { ...request.settings, allowDailyCrafts: DISCOVERY_SETTINGS.allowDailyCrafts },
     rowCount: rows.length,
-    rows
+    rows,
+    ownedRecipeIds
   }
 }
 

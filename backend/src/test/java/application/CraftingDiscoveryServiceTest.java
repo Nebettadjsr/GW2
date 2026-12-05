@@ -218,19 +218,30 @@ class CraftingDiscoveryServiceTest {
     }
 
     @Test
-    void inventoryIsNotLoadedWhenUseOwnMatsIsFalse() throws SQLException {
+    void marketRowsNeverSeeTheInventoryAndTheOwnedPassOnlyDecidesTheFilter() throws SQLException {
         var recipeRepo = new FakeRecipeRepository();
         recipeRepo.missingIds = List.of(1);
         var invRepo = new FakeInventoryRepository();
+        invRepo.perCharacter = Map.of(200, new InventoryRepository.OwnedQuantity(9, 0));
         var planner = new RecordingCraftingPlanner();
         var service = serviceWith(recipeRepo, invRepo, new FakeTpPriceRepository(),
                 new FakeItemRepository(), List.of(RECIPE), planner);
 
-        service.reload(DiscChoice.charDiscipline("Chef", 400, "Aria"), settings(false, true));
+        service.reload(DiscChoice.charDiscipline("Chef", 400, "Aria"), settings(false, false));
 
-        assertFalse(invRepo.calledForCharacter);
-        assertTrue(planner.capturedSellable.isEmpty());
-        assertTrue(planner.capturedBound.isEmpty());
+        assertEquals(2, planner.calls.size());
+        assertEquals(Map.of(), planner.wallets.get(planner.wallets.size() - 1),
+                "market profit must value currencies independently of the wallet");
+        var market = planner.calls.get(0);
+        assertTrue(market.sellable().isEmpty() && market.bound().isEmpty(),
+                "market profit must not depend on the inventory");
+        assertFalse(market.settings().useOwnMats);
+        assertTrue(market.settings().allowBuying);
+        assertTrue(market.settings().marketValuation);
+        var owned = planner.calls.get(1);
+        assertEquals(Map.of(200, 9), owned.sellable());
+        assertTrue(owned.settings().useOwnMats);
+        assertFalse(owned.settings().allowBuying);
     }
 
     @Test
@@ -460,6 +471,16 @@ class CraftingDiscoveryServiceTest {
         Map<Integer, PriceQuote> capturedTp;
         CraftingSettings capturedSettings;
         Set<Integer> capturedAllowedRecipeIds;
+        record Call(Map<Integer, Integer> sellable, Map<Integer, Integer> bound, CraftingSettings settings) { }
+        final List<Call> calls = new java.util.ArrayList<>();
+        final List<Map<Integer, Integer>> wallets = new java.util.ArrayList<>();
+
+        /** Keeps this recording instance in the chain and notes the wallet each evaluation is configured with. */
+        @Override
+        public CraftingPlanner withWallet(Map<Integer, Integer> wallet) {
+            wallets.add(wallet);
+            return this;
+        }
 
         @Override
         public Map<Integer, CraftResult> evaluateAllSingleCraft(List<Recipe> recipes,
@@ -468,6 +489,7 @@ class CraftingDiscoveryServiceTest {
                                                       Map<Integer, PriceQuote> tp,
                                                       CraftingSettings settings,
                                                       Set<Integer> allowedRecipeIds) {
+            calls.add(new Call(sellableInventory, boundInventory, settings));
             this.capturedRecipes = recipes;
             this.capturedSellable = sellableInventory;
             this.capturedBound = boundInventory;

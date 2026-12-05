@@ -318,7 +318,8 @@ public class CraftingDiscoveryService {
             List<Recipe> allRecipes,
             Map<Integer, CraftResult> resultsByRecipeId,
             Map<Integer, ItemRepository.ItemInfo> items,
-            Map<Integer, PriceQuote> tp) {
+            Map<Integer, PriceQuote> tp,
+            Set<Integer> ownedRecipeIds) {
     }
 
     /**
@@ -335,17 +336,29 @@ public class CraftingDiscoveryService {
 
         if (!candidates.missingRecipesFound()) {
             this.lastUsableRecipeIds = Collections.emptySet();
-            return new DiscoveryData(List.of(), List.of(), Map.of(), Map.of(), Map.of());
+            return new DiscoveryData(List.of(), List.of(), Map.of(), Map.of(), Map.of(), Set.of());
         }
 
         this.lastUsableRecipeIds = candidates.usableRecipeIds();
 
         CalculationInputs inputs =
-                loadCalculationInputs(oneCraftSettings, choice.charName, candidates.allRecipes());
+                loadCalculationInputs(choice.charName, candidates.allRecipes());
 
-        Map<Integer, CraftResult> results = planner.withVendorValues(inputs.vendorValues()).withWallet(inputs.wallet()).evaluateAllSingleCraft(
-                candidates.allRecipes(), inputs.sellableInventory(), inputs.boundInventory(),
-                inputs.tp(), oneCraftSettings, candidates.usableRecipeIds());
+        // DOMAIN_SPEC.md 2.2.2: the rows are market-based and never read the inventory; owned materials only
+        // decide which recipes the "Only with owned materials" display filter keeps.
+        CraftingPlanner configured = planner.withVendorValues(inputs.vendorValues()).withWallet(inputs.wallet());
+        // An empty wallet values currency-consuming candidates the same whatever the player holds.
+        CraftingPlanner market = configured.withWallet(Map.of());
+        Map<Integer, CraftResult> results = market.evaluateAllSingleCraft(
+                candidates.allRecipes(), Map.of(), Map.of(), inputs.tp(), marketSettings(oneCraftSettings),
+                candidates.usableRecipeIds());
+        Map<Integer, CraftResult> withOwned = configured.evaluateAllSingleCraft(
+                candidates.allRecipes(), inputs.sellableInventory(), inputs.boundInventory(), inputs.tp(),
+                ownedOnlySettings(oneCraftSettings), candidates.usableRecipeIds());
+        Set<Integer> ownedRecipeIds = candidates.visibleRecipes().stream()
+                .map(r -> r.recipeId)
+                .filter(id -> withOwned.get(id) != null && withOwned.get(id).craftableCount > 0)
+                .collect(Collectors.toSet());
 
         this.lastAllRecipes = candidates.allRecipes();
         this.lastSettings = oneCraftSettings;
@@ -354,7 +367,7 @@ public class CraftingDiscoveryService {
         this.lastResultsByRecipeId = results;
 
         return new DiscoveryData(candidates.visibleRecipes(), candidates.allRecipes(),
-                results, inputs.items(), inputs.tp());
+                results, inputs.items(), inputs.tp(), ownedRecipeIds);
     }
 
     /**
@@ -387,7 +400,7 @@ public class CraftingDiscoveryService {
         }
 
         CalculationInputs inputs =
-                loadCalculationInputs(oneCraftSettings, choice.charName, candidates.allRecipes());
+                loadCalculationInputs(choice.charName, candidates.allRecipes());
 
         CraftResult row = planner.withVendorValues(inputs.vendorValues()).withWallet(inputs.wallet()).evaluateSingleCraft(
                 selected, candidates.allRecipes(), inputs.sellableInventory(),
@@ -413,9 +426,22 @@ public class CraftingDiscoveryService {
         }
     }
 
+    /** The personal view of the selected result: own materials used and buying allowed, in the chosen price mode. */
     private CraftingSettings withoutBudget(CraftingSettings settings) {
-        return new CraftingSettings(settings.useOwnMats, settings.allowBuying, 0,
+        return new CraftingSettings(true, true, 0,
                 settings.listingSell, settings.listingBuy, settings.allowDailyCrafts);
+    }
+
+    /** One price mode for both sides, no inventory, every ingredient bought or crafted (DOMAIN_SPEC.md 2.2.2). */
+    private static CraftingSettings marketSettings(CraftingSettings settings) {
+        return new CraftingSettings(false, true, 0, settings.listingSell, settings.listingBuy,
+                settings.allowDailyCrafts).withMarketValuation();
+    }
+
+    /** Owned materials only, nothing bought: decides the "Only with owned materials" filter. */
+    private static CraftingSettings ownedOnlySettings(CraftingSettings settings) {
+        return new CraftingSettings(true, false, 0, settings.listingSell, settings.listingBuy,
+                settings.allowDailyCrafts);
     }
 
     /**
@@ -515,24 +541,14 @@ public class CraftingDiscoveryService {
                 .map(String::trim).anyMatch(discipline::equalsIgnoreCase));
     }
 
-    private CalculationInputs loadCalculationInputs(CraftingSettings settings,
-                                                    String selectedCharacterName,
+    private CalculationInputs loadCalculationInputs(String selectedCharacterName,
                                                     List<Recipe> allRecipes) throws SQLException {
-        Map<Integer, Integer> sellableInv = Map.of();
-        Map<Integer, Integer> boundInv = Map.of();
-
-        if (settings.useOwnMats) {
-            Map<Integer, InventoryRepository.OwnedQuantity> owned =
-                    inputs.ownedInventory(selectedCharacterName);
-
-            Map<Integer, Integer> sellable = new HashMap<>();
-            Map<Integer, Integer> bound = new HashMap<>();
-            for (var e : owned.entrySet()) {
-                if (e.getValue().sellableQty() > 0) sellable.put(e.getKey(), e.getValue().sellableQty());
-                if (e.getValue().boundQty() > 0) bound.put(e.getKey(), e.getValue().boundQty());
-            }
-            sellableInv = sellable;
-            boundInv = bound;
+        Map<Integer, InventoryRepository.OwnedQuantity> owned = inputs.ownedInventory(selectedCharacterName);
+        Map<Integer, Integer> sellableInv = new HashMap<>();
+        Map<Integer, Integer> boundInv = new HashMap<>();
+        for (var e : owned.entrySet()) {
+            if (e.getValue().sellableQty() > 0) sellableInv.put(e.getKey(), e.getValue().sellableQty());
+            if (e.getValue().boundQty() > 0) boundInv.put(e.getKey(), e.getValue().boundQty());
         }
 
         Set<Integer> itemIds = new HashSet<>();

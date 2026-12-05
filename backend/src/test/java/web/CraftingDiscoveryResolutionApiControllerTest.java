@@ -98,17 +98,13 @@ class CraftingDiscoveryResolutionApiControllerTest {
                         {"recipeId": 5,
                          "calculation": {
                            "scope": {"discipline": "Chef", "characterName": "Aria", "rating": 400},
-                           "settings": {"useOwnMats": false, "allowBuying": false,
-                                        "listingSell": true, "listingBuy": true}}}"""))
+                           "settings": {"priceMode": "LISTING"}}}"""))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.recipeId").value(5))
                 .andExpect(jsonPath("$.calculation.scope.discipline").value("Chef"))
                 .andExpect(jsonPath("$.calculation.scope.characterName").value("Aria"))
                 .andExpect(jsonPath("$.calculation.scope.rating").value(400))
-                .andExpect(jsonPath("$.calculation.settings.useOwnMats").value(false))
-                .andExpect(jsonPath("$.calculation.settings.allowBuying").value(false))
-                .andExpect(jsonPath("$.calculation.settings.listingSell").value(true))
-                .andExpect(jsonPath("$.calculation.settings.listingBuy").value(true))
+                .andExpect(jsonPath("$.calculation.settings.priceMode").value("LISTING"))
                 // Fixed by the Discovery flow, reported explicitly, never a selectable input.
                 .andExpect(jsonPath("$.calculation.settings.allowDailyCrafts").value(true))
                 .andExpect(jsonPath("$.consistency").value("FRESH_CALCULATION"))
@@ -143,11 +139,7 @@ class CraftingDiscoveryResolutionApiControllerTest {
                          "calculation": {"scope": {"discipline": "Chef", "characterName": "Aria",
                                                    "rating": 400}}}"""))
                 .andExpect(status().isOk())
-                .andExpect(jsonPath("$.calculation.settings.useOwnMats").value(true))
-                // Discovery defaults to buying on; it has no cumulative budget.
-                .andExpect(jsonPath("$.calculation.settings.allowBuying").value(true))
-                .andExpect(jsonPath("$.calculation.settings.listingSell").value(false))
-                .andExpect(jsonPath("$.calculation.settings.listingBuy").value(false))
+                .andExpect(jsonPath("$.calculation.settings.priceMode").value("INSTANT"))
                 .andExpect(jsonPath("$.calculation.settings.allowDailyCrafts").value(true));
 
         CraftingSettings settings = factory.only().capturedSettings;
@@ -437,7 +429,7 @@ class CraftingDiscoveryResolutionApiControllerTest {
         return """
                 {"recipeId": %d,
                  "calculation": {"scope": {"discipline": "Chef", "characterName": "Aria", "rating": 400},
-                                 "settings": {"useOwnMats": true}}}""".formatted(recipeId);
+                                 "settings": {"priceMode": "INSTANT"}}}""".formatted(recipeId);
     }
 
     /** One execution of the requested recipe, its single ingredient bought. */
@@ -495,7 +487,7 @@ class CraftingDiscoveryResolutionApiControllerTest {
         @Override
         public DiscoveryData reload(DiscChoice choice, CraftingSettings settings) {
             reloadCalls++;
-            return new DiscoveryData(List.of(), List.of(), Map.of(), Map.of(), Map.of());
+            return new DiscoveryData(List.of(), List.of(), Map.of(), Map.of(), Map.of(), java.util.Set.of());
         }
 
         @Override

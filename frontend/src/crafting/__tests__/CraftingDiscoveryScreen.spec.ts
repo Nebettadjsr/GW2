@@ -6,10 +6,9 @@ import type { CraftingDiscoveryResponse } from '@/api/types'
 import CraftingDiscoveryScreen from '../CraftingDiscoveryScreen.vue'
 import DiscoveryTable from '../DiscoveryTable.vue'
 import {
-  DEFAULT_SETTINGS,
-  DISCOVERY_SETTINGS,
   FakeCraftingApi,
   deferred,
+  discoveryResolutionResponse,
   discoveryRows,
   echoedDiscoveryResponse,
   lessProfitableRow,
@@ -35,14 +34,6 @@ import { chooseScope, scopeValue } from './chooseScope'
 const FIRST_SCOPE = { discipline: 'Armorsmith', characterName: 'Nbt Anch', rating: 500 }
 const FIRST_SCOPE_ID = 'Armorsmith|500|Nbt Anch'
 const SECOND_SCOPE_ID = 'Chef|400|Sat Anat'
-
-/** Discovery's five submittable settings, as its own echo reports them. */
-const DISCOVERY_SETTINGS_REQUEST = {
-  useOwnMats: DISCOVERY_SETTINGS.useOwnMats,
-  allowBuying: DISCOVERY_SETTINGS.allowBuying,
-    listingSell: DISCOVERY_SETTINGS.listingSell,
-  listingBuy: DISCOVERY_SETTINGS.listingBuy
-}
 
 async function openScreen(api: FakeCraftingApi): Promise<VueWrapper> {
   const wrapper = mount(CraftingDiscoveryScreen, { props: { api } })
@@ -167,58 +158,82 @@ describe('CraftingDiscoveryScreen', () => {
 
     const wrapper = await openScreen(api)
 
-    // Discovery keeps its own buying default while sharing the player-facing price modes.
-    expect(isChecked(wrapper, 'discovery-setting-allowBuying')).toBe(true)
-    expect(DEFAULT_SETTINGS.allowBuying).toBe(false)
-    expect(selectValue(wrapper, 'discovery-setting-listingSell')).toBe('instant')
-    expect(selectValue(wrapper, 'discovery-setting-listingBuy')).toBe('instant')
-
+    // The default is the worst case: instant buy for ingredients, instant sell for the output.
+    expect(selectValue(wrapper, 'discovery-setting-priceMode')).toBe('INSTANT')
   })
 
-  it('offersOnlyTheFourSettingsAndNoDailyOrBudgetControl', async () => {
+  it('offersOnlyThePricesControlWithTwoOptionsAndNoDailyOrBudgetControl', async () => {
     const api = new FakeCraftingApi()
 
     const wrapper = await openScreen(api)
 
-    // Neither Profit-only setting is reachable, and the fixed daily value is not offered as a choice.
     expect(wrapper.find('[data-test="discovery-setting-allowDailyCrafts"]').exists()).toBe(false)
     const controls = wrapper
       .find('[data-test="discovery-settings-form"]')
       .findAll('input, select')
       .map((element) => element.attributes('data-test'))
-    expect(controls).toEqual([
-      'discovery-setting-useOwnMats',
-      'discovery-setting-allowBuying',
-      'discovery-setting-listingSell',
-      'discovery-setting-listingBuy'
-    ])
+    expect(controls).toEqual(['discovery-setting-priceMode'])
+    for (const removed of ['useOwnMats', 'allowBuying', 'listingSell', 'listingBuy']) {
+      expect(wrapper.find(`[data-test="discovery-setting-${removed}"]`).exists()).toBe(false)
+    }
+    const options = wrapper
+      .findAll('[data-test="discovery-setting-priceMode"] option')
+      .map((option) => option.text())
+    expect(options).toEqual(['Best case – listing', 'Worst case – instant'])
+    expect(wrapper.find('[data-test="discovery-settings-form"]').text()).toContain('Prices')
   })
 
-  it('submitsChangedSettingsAsExactlyThoseFourFields', async () => {
+  it('submitsTheChangedPriceModeAsTheOnlySettingsField', async () => {
     const api = new FakeCraftingApi()
     const wrapper = await openScreen(api)
 
-    await wrapper.find('[data-test="discovery-setting-useOwnMats"]').setValue(false)
+    await wrapper.find('[data-test="discovery-setting-priceMode"]').setValue('LISTING')
     await flushPromises()
 
-    expect(api.discoveryRequests.at(1)).toEqual({
-      scope: FIRST_SCOPE,
-      settings: { ...DISCOVERY_SETTINGS_REQUEST, useOwnMats: false }
-    })
-    // The fixed daily value is not echoed back as an input the route has no field for.
-    expect(Object.keys(api.discoveryRequests[1]?.settings ?? {})).not.toContain(
-      'allowDailyCrafts'
+    expect(api.discoveryRequests.at(1)).toEqual({ scope: FIRST_SCOPE, settings: { priceMode: 'LISTING' } })
+    expect(selectValue(wrapper, 'discovery-setting-priceMode')).toBe('LISTING')
+  })
+
+  it('filtersToOwnedMaterialsOnlyOnRequestAndCountsTheHiddenRows', async () => {
+    const api = new FakeCraftingApi()
+    api.discoveryHandler = (request) =>
+      Promise.resolve(echoedDiscoveryResponse(request, discoveryRows, [profitableRow.recipeId]))
+    const wrapper = await openScreen(api)
+
+    expect(isChecked(wrapper, 'discovery-only-owned')).toBe(false)
+    expect(recipeNames(wrapper)).toHaveLength(discoveryRows.length)
+    expect(wrapper.find('[data-test="hidden-by-filters"]').exists()).toBe(false)
+
+    await wrapper.find('[data-test="discovery-only-owned"]').setValue(true)
+    expect(recipeNames(wrapper)).toEqual([profitableRow.outputName])
+    // A display filter: the request is not repeated and no number changes.
+    expect(api.discoveryRequests).toHaveLength(1)
+    expect(cells(wrapper, 'discovery-profit')).toEqual(['+9s 0c'])
+    expect(wrapper.find('[data-test="hidden-by-filters-count"]').text()).toBe(
+      `${discoveryRows.length - 1} hidden by filters`
     )
-    expect(isChecked(wrapper, 'discovery-setting-useOwnMats')).toBe(false)
 
-    await wrapper.find('[data-test="discovery-setting-listingBuy"]').setValue('listing')
-    await flushPromises()
+    await wrapper.find('[data-test="hidden-by-filters-show"]').trigger('click')
+    expect(isChecked(wrapper, 'discovery-only-owned')).toBe(false)
+    expect(recipeNames(wrapper)).toHaveLength(discoveryRows.length)
+  })
 
-    expect(api.discoveryRequests.at(2)?.settings).toEqual({
-      ...DISCOVERY_SETTINGS_REQUEST,
-      useOwnMats: false,
-      listingBuy: true
-    })
+  it('showsDashForRoiOfUnvaluedRowsAndSortsThemAfterValuedRowsInBothDirections', async () => {
+    const api = new FakeCraftingApi()
+    withRows(api, [
+      { ...profitableRow, roiPercent: 27 },
+      { ...lossRow, roiPercent: -12 },
+      { ...lessProfitableRow, roiPercent: null },
+      { ...priceUnavailableRow, roiPercent: null, totalProfitCopper: null, totalSellValueCopper: null }
+    ])
+    const wrapper = await openScreen(api)
+
+    await wrapper.find('[data-test="discovery-sort-roiPercent"]').trigger('click')
+    expect(cells(wrapper, 'discovery-roi')).toEqual(['27 %', '-12 %', '—', '—'])
+    expect(wrapper.findAll('[data-test="discovery-roi"] .money--loss')).toHaveLength(1)
+
+    await wrapper.find('[data-test="discovery-sort-roiPercent"]').trigger('click')
+    expect(cells(wrapper, 'discovery-roi')).toEqual(['-12 %', '27 %', '—', '—'])
   })
 
   it('keepsEveryCandidateTheBackendReturnedIncludingLossesAndOffersNoProfitFilter', async () => {
@@ -252,9 +267,10 @@ describe('CraftingDiscoveryScreen', () => {
     expect(headers).toEqual([
       'Recipe',
       'Level recipe minimum',
-      'Materials to buy',
+      'Materials',
       'Sell value',
-      'Profit'
+      'Profit',
+      'ROI'
     ])
   })
 
@@ -341,6 +357,9 @@ describe('CraftingDiscoveryScreen', () => {
 
   it('showsALossWithItsSignAndBothSuppliedMaterialListsUnderTheirOwnBases', async () => {
     const api = new FakeCraftingApi()
+    // The detail's personal values come from the resolution response's row, not the market row.
+    api.discoveryResolutionHandler = (request) =>
+      Promise.resolve(discoveryResolutionResponse(request, { row: lossRow }))
     const wrapper = await openScreen(api)
 
     await selectRecipe(wrapper, lossRow.outputName as string)
@@ -567,7 +586,7 @@ describe('CraftingDiscoveryScreen', () => {
 
     await chooseScope(wrapper, 'discovery-scope-selector', SECOND_SCOPE_ID)
     await flushPromises()
-    await wrapper.find('[data-test="discovery-setting-allowBuying"]').setValue(false)
+    await wrapper.find('[data-test="discovery-setting-priceMode"]').setValue('LISTING')
     await flushPromises()
     await wrapper.find('[data-test="discovery-search"]').setValue('o')
     await wrapper.find('[data-test="discovery-sort-outputName"]').trigger('click')
@@ -579,7 +598,7 @@ describe('CraftingDiscoveryScreen', () => {
 
     expect(api.discoveryRequests.at(3)).toEqual({
       scope: { discipline: 'Chef', characterName: 'Sat Anat', rating: 400 },
-      settings: { ...DISCOVERY_SETTINGS_REQUEST, allowBuying: false }
+      settings: { priceMode: 'LISTING' }
     })
     expect(scopeValue(wrapper, 'discovery-scope-selector')).toBe(SECOND_SCOPE_ID)
     expect((wrapper.find('[data-test="discovery-search"]').element as HTMLInputElement).value).toBe('o')
@@ -615,6 +634,8 @@ describe('CraftingDiscoveryScreen', () => {
     expect(wrapper.find('[data-test="discovery-detail-profit"]').text()).toBe('+9s 0c')
 
     withRows(api, [{ ...profitableRow, totalProfitCopper: 111 }, lessProfitableRow])
+    api.discoveryResolutionHandler = (request) =>
+      Promise.resolve(discoveryResolutionResponse(request, { row: { ...profitableRow, totalProfitCopper: 111 } }))
     await wrapper.find('[data-test="stale-refresh"]').trigger('click')
     await flushPromises()
 

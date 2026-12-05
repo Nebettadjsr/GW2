@@ -82,7 +82,7 @@ class CraftingDiscoveryApiControllerTest {
         mockMvc.perform(post("/api/crafting/discovery")
                         .contentType(MediaType.APPLICATION_JSON)
                         .content("{" + FULL_SCOPE + ", \"inventoryCharacterName\": \"Borin\", " +
-                                "\"settings\": {\"useOwnMats\": true, \"allowBuying\": true}}"))
+                                "\"settings\": {\"priceMode\": \"INSTANT\"}}"))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.scope.characterName").value("Aria"))
                 .andExpect(jsonPath("$.inventoryCharacterName").doesNotExist())
@@ -104,17 +104,14 @@ class CraftingDiscoveryApiControllerTest {
                         .content("""
                                 {
                                   "scope": {"discipline": "Chef", "characterName": "Aria", "rating": 400},
-                                  "settings": {"useOwnMats": false, "allowBuying": false,
-                                               "listingSell": true, "listingBuy": true}
+                                  "settings": {"priceMode": "LISTING"}
                                 }"""))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.scope.discipline").value("Chef"))
                 .andExpect(jsonPath("$.scope.characterName").value("Aria"))
                 .andExpect(jsonPath("$.scope.rating").value(400))
-                .andExpect(jsonPath("$.settings.useOwnMats").value(false))
-                .andExpect(jsonPath("$.settings.allowBuying").value(false))
-                .andExpect(jsonPath("$.settings.listingSell").value(true))
-                .andExpect(jsonPath("$.settings.listingBuy").value(true));
+                .andExpect(jsonPath("$.settings.priceMode").value("LISTING"))
+                .andExpect(jsonPath("$.settings.useOwnMats").doesNotExist());
 
         StubDiscoveryService used = factory.only();
         // Discovery is individual-character only: always the CHAR_DISCIPLINE choice the JavaFX
@@ -128,8 +125,9 @@ class CraftingDiscoveryApiControllerTest {
         assertEquals("Aria", used.capturedInventoryCharacter);
 
         CraftingSettings settings = used.capturedSettings;
-        assertFalse(settings.useOwnMats);
-        assertFalse(settings.allowBuying);
+        // The service always receives the personal view; the market view is derived from it there.
+        assertTrue(settings.useOwnMats);
+        assertTrue(settings.allowBuying);
         assertEquals(0, settings.maxBuyCopper);
         assertTrue(settings.listingSell);
         assertTrue(settings.listingBuy);
@@ -143,11 +141,8 @@ class CraftingDiscoveryApiControllerTest {
                         .contentType(MediaType.APPLICATION_JSON)
                         .content("{" + FULL_SCOPE + "}"))
                 .andExpect(status().isOk())
-                .andExpect(jsonPath("$.settings.useOwnMats").value(true))
-                // Discovery defaults to buying enabled; Profit has separate defaults.
-                .andExpect(jsonPath("$.settings.allowBuying").value(true))
-                .andExpect(jsonPath("$.settings.listingSell").value(false))
-                .andExpect(jsonPath("$.settings.listingBuy").value(false))
+                // Default: worst case, instant prices on both sides.
+                .andExpect(jsonPath("$.settings.priceMode").value("INSTANT"))
                 // Not a request field: Discovery has always fixed it to false.
                 .andExpect(jsonPath("$.settings.allowDailyCrafts").value(true));
 
@@ -189,12 +184,14 @@ class CraftingDiscoveryApiControllerTest {
                 .andExpect(jsonPath("$.rows[0].minRating").value(275))
                 .andExpect(jsonPath("$.rows[0].resultAvailable").value(true))
                 .andExpect(jsonPath("$.rows[0].craftableCount").value(4))
+                // Market view: buyCostCopper is Materials, totalSellValueCopper the per-attempt sell value.
                 .andExpect(jsonPath("$.rows[0].buyCostCopper").value(1234))
+                .andExpect(jsonPath("$.rows[0].roiPercent").value(57))
                 .andExpect(jsonPath("$.rows[0].matsSellValueCopper").value(56))
                 .andExpect(jsonPath("$.rows[0].revenueCopper").value(7890))
                 .andExpect(jsonPath("$.rows[0].profitCopper").value(700))
-                // The domain's own total, never re-derived from count x per-craft profit.
-                .andExpect(jsonPath("$.rows[0].totalProfitCopper").value(2800))
+                // One attempt: profit is the per-craft figure, not the count-scaled total.
+                .andExpect(jsonPath("$.rows[0].totalProfitCopper").value(700))
                 .andExpect(jsonPath("$.rows[0].blockedReason").value("NONE"))
                 .andExpect(jsonPath("$.rows[0].outputPrice.buyUnitCopper").value(900))
                 .andExpect(jsonPath("$.rows[0].outputPrice.sellUnitCopper").value(1000))
@@ -479,7 +476,7 @@ class CraftingDiscoveryApiControllerTest {
             Map<Integer, CraftResult> results,
             Map<Integer, ItemRepository.ItemInfo> items,
             Map<Integer, PriceQuote> tp) {
-        return new CraftingDiscoveryService.DiscoveryData(visible, visible, results, items, tp);
+        return new CraftingDiscoveryService.DiscoveryData(visible, visible, results, items, tp, java.util.Set.of());
     }
 
     /**
@@ -490,7 +487,7 @@ class CraftingDiscoveryApiControllerTest {
         DiscChoice capturedChoice;
         CraftingSettings capturedSettings;
         String capturedInventoryCharacter;
-        DiscoveryData canned = new DiscoveryData(List.of(), List.of(), Map.of(), Map.of(), Map.of());
+        DiscoveryData canned = new DiscoveryData(List.of(), List.of(), Map.of(), Map.of(), Map.of(), java.util.Set.of());
         Exception failure;
         boolean deriveResultFromRequest;
 
@@ -530,7 +527,7 @@ class CraftingDiscoveryApiControllerTest {
             }
             return new DiscoveryData(List.of(recipe), List.of(recipe), Map.of(),
                     Map.of(recipeId, new ItemRepository.ItemInfo(recipeId, choice.charName, null)),
-                    Map.of());
+                    Map.of(), java.util.Set.of());
         }
     }
 
