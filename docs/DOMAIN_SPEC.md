@@ -1156,11 +1156,7 @@ unchanged, so its second pass repeats (a) and a tie keeps (a). When unsure the r
 `crafting.planner.candidate-b-skip` selects `off` (always run (b)), `shadow` (default: run (b) and only count the
 recipes where the rule would skip, `skippable`, and where it would have skipped although (b) was chosen,
 `violations`, which must stay 0 and counts any difference in chosen candidate or limitation status) or `on` (skip). Both counts are reported as `candSkip` in `Server-Timing` and in the
-request's INFO line. `candA` measures, without changing any result, over the recipes where both candidates ran:
-`aWon/aGainSum/aGainMax/aFewerCrafts` (recipes where (a) was selected with a strictly higher plan profit, the sum and
-maximum of that profit difference in copper, and recipes whose selected plan reports fewer crafts than (b); with the count rule this last figure is expected to be 0).
-The request also logs one INFO line `profit candA top=<id:gain>,<id:gain>,...` with the 10 recipes of the largest (a) gain
-(`recipeId:gainCopper`, largest first, ties by recipe id); it is not part of `Server-Timing`.
+request's INFO line.
 
 If an ingredient may either be crafted or purchased, the planner must select the valid acquisition path with the lowest total effective economic cost.
 

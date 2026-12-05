@@ -223,24 +223,6 @@ class CandidateBSkipEquivalenceTest {
         return new Tree(recipes, tp, Map.of(1, 1, 2, 1), Map.of(), Map.of());
     }
 
-    @Test
-    void candidateACountersReportWhereTheCheapestRouteWinsAndWhereOwnedFirstWins() {
-        CraftingSettings s = settings(0, true, true, false, Set.of());
-        // Buying intermediate 10 for 30 beats crafting it from raw 1 (worth 5,000): (a) wins recipe 2.
-        PlanCapture.SimCounts aWins = run(candidateATree(5_000, 30), s, CandidateBSkip.OFF, 0).capture().simCounts();
-        assertEquals(1, aWins.aWon());
-        // (b) consumes raw 1 (4,250 after the 15% fee) where (a) buys 10 for 30.
-        assertEquals(4_220, aWins.aGainSum());
-        assertEquals(4_220, aWins.aGainMax());
-        assertEquals(0, aWins.aFewerCrafts());
-        // Raw 1 is nearly worthless, buying 10 for 5,000 is not: (b) crafts from stock and wins.
-        PlanCapture.SimCounts bWins = run(candidateATree(1, 5_000), s, CandidateBSkip.OFF, 0).capture().simCounts();
-        assertEquals(0, bWins.aWon());
-        assertEquals(0, bWins.aGainSum());
-        assertEquals(0, bWins.aGainMax());
-        assertEquals(0, bWins.aFewerCrafts());
-    }
-
     private static CraftingSettings ownMaterials(boolean allowBuy, int budget) {
         return new CraftingSettings(true, allowBuy, budget, true, false, false).withExpertMode(true);
     }
@@ -263,25 +245,27 @@ class CandidateBSkipEquivalenceTest {
     void ownedFirstWinsWithMoreCraftsEvenWhenPerCraftHasMoreProfit() {
         // Max buy 60 buys two intermediates (a): 2 crafts, high profit as raw 1 stays unsold. (b) crafts 5 from stock.
         Tree t = stockTree(8_000);
-        PlanCapture capture = run(t, ownMaterials(true, 60), CandidateBSkip.OFF, 0).capture();
         CraftResult buying = finalRow(t, ownMaterials(true, 60));
         CraftResult noBuy = finalRow(t, ownMaterials(false, 60));
         assertEquals(5, noBuy.craftableCount);
         assertTrue(buying.craftableCount >= 5, "(b) is selected: the stock allows 5 crafts, got " + buying.craftableCount);
-        assertEquals(0, capture.simCounts().aWon(), "(a) with fewer crafts is not selected");
-        assertEquals(0, capture.simCounts().aFewerCrafts());
-        assertEquals(0, capture.simCounts().aTop().size());
+        // Pinned result of the selected plan: 6 crafts; the lower-profit alternatives would not equal it.
+        assertEquals(6, buying.craftableCount);
+        assertEquals(16_964, buying.totalProfitCopper);
+        assertEquals(32, buying.buyCostCopper);
     }
 
     @Test
     void perCraftStaysSelectedWithTheSameCraftsAndMoreProfit() {
         // Max buy is high enough for (a) to buy every intermediate: same crafts as (b), (a) has the higher profit.
         Tree t = stockTree(5_000);
-        PlanCapture.SimCounts counts = run(t, ownMaterials(true, 10_000), CandidateBSkip.OFF, 0).capture().simCounts();
         // (a) and (b) both buy beyond the 5 owned crafts, so they reach the same count, which is at least the stock's.
-        assertTrue(finalRow(t, ownMaterials(true, 10_000)).craftableCount >= 5);
-        assertEquals(1, counts.aWon());
-        assertEquals(List.of("2:" + counts.aGainMax()), counts.aTop());
+        CraftResult r = finalRow(t, ownMaterials(true, 10_000));
+        assertTrue(r.craftableCount >= 5);
+        // The per-craft plan buys the intermediates for 31 each and keeps the owned raw 1 unsold: higher profit.
+        assertEquals(250, r.craftableCount);
+        assertEquals(2_117_001, r.totalProfitCopper);
+        assertEquals(31, r.materialPurchaseCosts.get(10).unitPriceCopper());
     }
 
     @Test
@@ -292,7 +276,6 @@ class CandidateBSkipEquivalenceTest {
             for (int budget : new int[] {0, 300, 3_000, 200_000}) {
                 Outcome buying = run(t, ownMaterials(true, budget), CandidateBSkip.SHADOW, 0);
                 Outcome noBuy = run(t, ownMaterials(false, budget), CandidateBSkip.SHADOW, 0);
-                assertEquals(0, buying.capture().simCounts().aFewerCrafts(), "seed " + seed + " budget " + budget);
                 for (Map.Entry<Integer, String> row : buying.rows().entrySet()) {
                     int withBuying = Integer.parseInt(row.getValue().split("\\|")[0]);
                     int without = Integer.parseInt(noBuy.rows().get(row.getKey()).split("\\|")[0]);
@@ -322,18 +305,6 @@ class CandidateBSkipEquivalenceTest {
             }
         }
         assertTrue(compared > 500, "compared " + compared);
-    }
-
-    @Test
-    void topGainsAreBoundedSortedByGainThenRecipeIdAndFormatTheLogLine() {
-        PlanCapture capture = new PlanCapture(Set.of(), r -> false);
-        for (int id = 1; id <= 15; id++) capture.candidateAWon(100 - id, id % 3 == 0 ? 50 : 10 * id);
-        List<String> top = capture.topGains();
-        assertEquals(10, top.size());
-        assertEquals(List.of("86:140", "87:130", "89:110", "90:100", "92:80", "93:70", "85:50", "88:50", "91:50", "94:50"),
-                top);
-        assertEquals("profit candA top=86:140,87:130", PlanCapture.topGainsLogLine(List.of("86:140", "87:130")));
-        assertEquals(top, capture.simCounts().aTop());
     }
 
     @Test

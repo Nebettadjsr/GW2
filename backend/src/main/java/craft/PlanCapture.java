@@ -1,12 +1,8 @@
 package craft;
 
-import java.util.ArrayList;
-import java.util.Comparator;
-import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
-import java.util.concurrent.atomic.LongAccumulator;
 import java.util.concurrent.atomic.LongAdder;
 import java.util.function.Predicate;
 
@@ -33,21 +29,7 @@ public final class PlanCapture {
     private final LongAdder nanosB = new LongAdder();
     private final LongAdder skippable = new LongAdder();
     private final LongAdder violations = new LongAdder();
-    private final LongAdder aWon = new LongAdder();
-    private final LongAdder aGainSum = new LongAdder();
-    private final LongAccumulator aGainMax = new LongAccumulator(Math::max, 0);
-    private final LongAdder aFewerCrafts = new LongAdder();
     private final CandidateBSkip skipMode;
-    /** The {@link #TOP_GAINS} recipes with the largest (a) gain, best first; guarded by itself. */
-    private final List<GainEntry> topGains = new ArrayList<>();
-
-    private static final int TOP_GAINS = 10;
-    private static final Comparator<GainEntry> BEST_FIRST =
-            Comparator.comparingLong(GainEntry::gain).reversed().thenComparingInt(GainEntry::recipeId);
-
-    private record GainEntry(int recipeId, long gain) {
-    }
-
     /** @param rowIds rows whose crafts may be captured; @param eligible decides on the finished row result */
     public PlanCapture(Set<Integer> rowIds, Predicate<CraftResult> eligible) {
         this(rowIds, eligible, CandidateBSkip.OFF);
@@ -92,35 +74,6 @@ public final class PlanCapture {
         if (ownedFirstChosen) won.increment();
     }
 
-    /** Candidate (a) was selected and its total profit exceeds (b)'s by {@code gain} copper (positive). */
-    void candidateAWon(int recipeId, long gain) {
-        aWon.increment();
-        aGainSum.add(gain);
-        aGainMax.accumulate(gain);
-        synchronized (topGains) {
-            topGains.add(new GainEntry(recipeId, gain));
-            topGains.sort(BEST_FIRST);
-            if (topGains.size() > TOP_GAINS) topGains.remove(TOP_GAINS);
-        }
-    }
-
-    /** The recipes with the largest (a) gain as {@code recipeId:gainCopper}, largest gain first, ties by recipe id. */
-    public List<String> topGains() {
-        synchronized (topGains) {
-            return topGains.stream().map(e -> e.recipeId() + ":" + e.gain()).toList();
-        }
-    }
-
-    /** The INFO line text for {@link #topGains}: {@code profit candA top=<id:gain>,<id:gain>,...}. */
-    public static String topGainsLogLine(List<String> top) {
-        return "profit candA top=" + String.join(",", top);
-    }
-
-    /** The selected plan reports fewer accepted crafts than candidate (b). */
-    void selectedHasFewerCraftsThanB() {
-        aFewerCrafts.increment();
-    }
-
     /** One full-plan simulation of candidate (a) (per-craft) or (b) (owned-first) and its wall time on this thread. */
     void simulated(boolean ownedFirst, long nanos) {
         if (ownedFirst) {
@@ -161,18 +114,16 @@ public final class PlanCapture {
     /** Simulation counts and summed candidate wall times of this pass (per-thread sums add up across threads). */
     public SimCounts simCounts() {
         return new SimCounts(simsA.sum(), simsB.sum(), retries.sum(), nanosA.sum(), nanosB.sum(),
-                skippable.sum(), violations.sum(), aWon.sum(), aGainSum.sum(), aGainMax.get(), aFewerCrafts.sum(), topGains());
+                skippable.sum(), violations.sum());
     }
 
     /**
      * Candidate (a)/(b) simulations, Max buy retry resolutions and the summed wall time (ns) of (a) and (b)
-     * across recipes, plus the profit candidate (a) adds where it wins (copper) and the recipes whose selected plan
-     * has fewer crafts than (b). Counts and durations only.
+     * across recipes. Counts and durations only.
      */
     public record SimCounts(long simsA, long simsB, long retries, long nanosA, long nanosB,
-                           long skippable, long violations,
-                           long aWon, long aGainSum, long aGainMax, long aFewerCrafts, List<String> aTop) {
-        public static final SimCounts NONE = new SimCounts(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, List.of());
+                           long skippable, long violations) {
+        public static final SimCounts NONE = new SimCounts(0, 0, 0, 0, 0, 0, 0);
 
         public long total() {
             return simsA + simsB + retries;
