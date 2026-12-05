@@ -542,6 +542,8 @@ function onMaximumDisplayedChange(event: Event): void {
   </div>
 </template>
 
+<style scoped src="./resultScreenControls.css"></style>
+
 <style scoped>
 /* The heading spans both input columns; controls start together on the next row. */
 .control-column--calculation {
@@ -593,50 +595,8 @@ function onMaximumDisplayedChange(event: Event): void {
 }
 
 
-.controls-panel {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-3);
-}
-
-.controls-grid {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  gap: var(--space-3);
-}
-
-.control-column {
-  min-width: 0;
-  padding: var(--space-3) var(--space-4);
-
-  border: 1px solid var(--color-border);
-  border-radius: 10px;
-}
-
 .control-column--display {
   display: flex;
   align-items: flex-start;
-}
-
-.search {
-  display: flex;
-  align-items: center;
-  gap: var(--space-2);
-  width: 100%;
-}
-
-.search > span {
-  flex: 0 0 auto;
-}
-
-.search input {
-  width: 20rem;
-  max-width: 100%;
-}
-
-@media (max-width: 900px) {
-  .controls-grid {
-    grid-template-columns: 1fr;
-  }
 }
 </style>

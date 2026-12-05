@@ -296,7 +296,7 @@ describe('CraftingDiscoveryScreen', () => {
       '22s 22c',
       '—'
     ])
-    expect(cells(wrapper, 'discovery-buy-cost')).toEqual(['—', '80s 0c', '90c', '2s 50c', '—'])
+    expect(cells(wrapper, 'discovery-materials')).toEqual(['—', '1g 8s 0c', '2s 10c', '8s 50c', '—'])
     // One attempt per candidate; the backend's one-attempt profit stays signed.
     expect(cells(wrapper, 'discovery-profit')).toEqual(['—', '-10s 0c', '+6s 0c', '+9s 0c', '—'])
     expect(wrapper.find('[data-test="discovery-craftable"]').exists()).toBe(false)

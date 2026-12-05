@@ -81,7 +81,7 @@ function open(event: MouseEvent, id: DestinationId): void {
             <ol class="howto__steps">
               <li><strong>Untick “Use own materials”, tick “Allow buying”.</strong></li>
               <li><strong>Set “Max buy” to what you can spend.</strong></li>
-              <li><strong>Sort by “Total profit” and open the top recipe.</strong></li>
+              <li><strong>Sort by “Profit” and open the top recipe.</strong></li>
             </ol>
             <ul class="howto__notes">
               <li>Profit is after the Trading Post’s fees.</li>

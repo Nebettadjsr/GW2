@@ -256,10 +256,15 @@ separate browser calculation described below:
 
 - **Crafting Profit** subtracts it from output revenue when computing profit:
   `profit_per_craft = output_revenue - 15% of output_revenue - purchased_material_cost - opportunity_cost`.
-  Profit per craft and total profit are both after the fee.
+  Profit is after the fee.
+- The Crafting Profit table shows **Materials | Sell value | Profit | ROI**, all for every craft the row
+  counts. **Materials** is what the crafts really use: your owned materials at the value Profit
+  charges for them plus the materials you buy (the detail shows the two parts). **ROI** is Profit
+  divided by Materials in whole percent, so it tells which craft makes the best use of your gold;
+  it shows "—" when Materials is 0 or something is unknown.
 - Every **displayed price stays gross** — the item sell price, Output Revenue, Total Sell Value and
   the Instant Buy / Instant Sell quotes are the raw Trading Post numbers, with nothing deducted. So
-  Total Sell Value minus costs will not equal Total Profit; the difference is the fee.
+  Sell value minus Materials will not equal Profit; the difference is the fee.
 - **Ectoplasm Salvage** deducts the same 15% once, from the **expected gross value of the Crystalline
   Dust one ecto recovers**, before computing net cost per ecto and cost per 1000 Luck (§46–§47):
   `expected_gross_recovered = selected gross Dust price × expected Dust per ecto`, then

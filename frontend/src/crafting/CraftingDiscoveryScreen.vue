@@ -380,27 +380,9 @@ const refreshState = computed<'idle' | 'refreshing' | 'loading' | 'failed'>(() =
   </div>
 </template>
 
+<style scoped src="./resultScreenControls.css"></style>
+
 <style scoped>
-/* Same two boxes, widths and box-title style as Crafting Profit. */
-.controls-panel {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-3);
-}
-
-.controls-grid {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  gap: var(--space-3);
-}
-
-.control-column {
-  min-width: 0;
-  padding: var(--space-3) var(--space-4);
-  border: 1px solid var(--color-border);
-  border-radius: 10px;
-}
-
 .control-column--display {
   display: flex;
   flex-direction: column;
@@ -410,6 +392,7 @@ const refreshState = computed<'idle' | 'refreshing' | 'loading' | 'failed'>(() =
 
 .control-column--display > .box-title {
   margin-bottom: 0;
+  gap: var(--space-2);
 }
 
 .calculation-body {
@@ -422,27 +405,5 @@ const refreshState = computed<'idle' | 'refreshing' | 'loading' | 'failed'>(() =
   display: flex;
   align-items: center;
   gap: var(--space-2);
-}
-
-.search {
-  display: flex;
-  align-items: center;
-  gap: var(--space-2);
-  width: 100%;
-}
-
-.search > span {
-  flex: 0 0 auto;
-}
-
-.search input {
-  width: 20rem;
-  max-width: 100%;
-}
-
-@media (max-width: 900px) {
-  .controls-grid {
-    grid-template-columns: 1fr;
-  }
 }
 </style>

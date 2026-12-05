@@ -62,12 +62,29 @@ describe('useProfitTableView', () => {
     expect(idsOf(view)).toEqual([profitableRow.recipeId, lessProfitableRow.recipeId, lossRow.recipeId])
   })
 
-  it('sortsByTheSuppliedOwnMaterialsValueOnItsOwnPerCraftBasis', () => {
+  it('sortsByTheSuppliedMaterialsValueOfAllCrafts', () => {
     const view = viewOf([lessProfitableRow, lossRow, profitableRow])
 
-    view.toggleSort('matsSellValueCopper')
+    view.toggleSort('totalMaterialsCopper')
 
-    // 700, 120, 40 - each row's own per-craft figure, never multiplied up into a total.
+    // 10800, 850, 210 - the supplied all-crafts input value of each row.
+    expect(idsOf(view)).toEqual([lossRow.recipeId, profitableRow.recipeId, lessProfitableRow.recipeId])
+  })
+
+  it('opensOnProfitHighestFirstAndSortsByRoiWithUnknownRoiLastInBothDirections', () => {
+    const view = viewOf([
+      { ...lessProfitableRow, roiPercent: null },
+      { ...lossRow, roiPercent: -9 },
+      { ...profitableRow, roiPercent: 106 }
+    ])
+    expect(view.sortKey.value).toBe('totalProfitCopper')
+    expect(view.sortDirection.value).toBe('desc')
+
+    view.toggleSort('roiPercent')
+    expect(view.sortDirection.value).toBe('desc')
+    expect(idsOf(view)).toEqual([profitableRow.recipeId, lossRow.recipeId, lessProfitableRow.recipeId])
+
+    view.toggleSort('roiPercent')
     expect(idsOf(view)).toEqual([lossRow.recipeId, profitableRow.recipeId, lessProfitableRow.recipeId])
   })
 

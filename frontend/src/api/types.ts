@@ -58,8 +58,10 @@ export interface CraftingRow {
   totalSellValueCopper: number | null
   /** The domain's authoritative total profit. Displayed and sorted as supplied, never recomputed. */
   totalProfitCopper: number | null
-  /** Discovery only: profit ÷ materials in whole percent; null when materials are 0 or the profit is unknown. */
+  /** Profit ÷ materials in whole percent; null when materials are 0 or the profit or materials are unknown. */
   roiPercent?: number | null
+  /** Input value of all crafts: owned materials plus bought materials (Discovery: of one attempt). Null when unknown. */
+  totalMaterialsCopper?: number | null
   /** A `craft.BlockedReason` name; `NONE` when not blocked. */
   blockedReason: string | null
   outputPrice: TradingPostQuote | null

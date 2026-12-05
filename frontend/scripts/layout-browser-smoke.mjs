@@ -147,7 +147,7 @@ function money(copper) {
  * A row set wide enough to need the table's own horizontal scrolling, with real null cases.
  *
  * `totalSellValueCopper` and `totalMatsSellValueCopper` are supplied here because both tables render
- * the first of them — `CraftingProfitTable.vue` as "Total sell value", `DiscoveryTable.vue` as "Sell
+ * the first of them — `CraftingProfitTable.vue` as "Sell value", `DiscoveryTable.vue` as "Sell
  * value" — and an omitted field left those cells showing the "not supplied" marker, so the money
  * presentation of the widest column was never on screen to be laid out or measured.
  *
@@ -175,6 +175,7 @@ function profitRows() {
     buyCostCopper: 98_765,
     matsSellValueCopper: 4_321,
     totalMatsSellValueCopper: 51_852,
+    totalMaterialsCopper: 150_617,
     revenueCopper: 111_110,
     totalSellValueCopper: 1_284_509,
     resultAvailable: true,
@@ -213,7 +214,8 @@ function profitRows() {
       blockedReason: 'BUYING_DISABLED',
       craftableCount: 0,
       totalSellValueCopper: 0,
-      totalMatsSellValueCopper: 0
+      totalMatsSellValueCopper: 0,
+      totalMaterialsCopper: 0
     }),
     // A missing *ingredient* price: the output is still quoted, so the two totals stay supplied
     // while the profit figures do not.
@@ -238,6 +240,7 @@ function profitRows() {
       buyCostCopper: null,
       matsSellValueCopper: null,
       totalMatsSellValueCopper: null,
+      totalMaterialsCopper: null,
       revenueCopper: null,
       profitCopper: null,
       totalSellValueCopper: null,
@@ -262,6 +265,7 @@ const RESULT_DERIVED_ROW_FIELDS = [
   'buyCostCopper',
   'matsSellValueCopper',
   'totalMatsSellValueCopper',
+  'totalMaterialsCopper',
   'revenueCopper',
   'profitCopper',
   'totalSellValueCopper',
@@ -922,18 +926,17 @@ async function run() {
     )
     const profitColumn = checkSuppliedColumn(
       profitCells,
-      '"Total sell value"',
+      '"Sell value"',
       PROFIT_AREA.id,
       'totalSellValueCopper'
     )
-    // The per-craft owned-material column of the same rows, which is where the row with no result
-    // used to print the available row's 43s 21c: with every result-derived field now null it has to
-    // read the missing marker, and this is the cell that says so on screen.
+    // The Materials column of the same rows: the row with no result must read the missing marker
+    // rather than another row's amount, and this is the cell that says so on screen.
     const ownMaterialsColumn = checkSuppliedColumn(
-      await moneyColumn(page, 'profit-row', 'own-materials'),
-      '"Own materials"',
+      await moneyColumn(page, 'profit-row', 'materials'),
+      '"Materials"',
       PROFIT_AREA.id,
-      'matsSellValueCopper'
+      'totalMaterialsCopper'
     )
     // The same rows under Discovery's own column heading, on the area that renders them.
     const discoveryArea = areaOf('discovery')
@@ -946,8 +949,8 @@ async function run() {
     )
     record(
       'both tables show the supplied total sell value, and no result means no amount',
-      `${PROFIT_AREA.id} "Total sell value": ${profitColumn}; ` +
-        `${PROFIT_AREA.id} "Own materials": ${ownMaterialsColumn}; ` +
+      `${PROFIT_AREA.id} "Sell value": ${profitColumn}; ` +
+        `${PROFIT_AREA.id} "Materials": ${ownMaterialsColumn}; ` +
         `${discoveryArea.id} "Sell value": ${discoveryColumn}`
     )
 

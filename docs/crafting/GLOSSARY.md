@@ -143,11 +143,11 @@ Enable **Exclude set-aside items** in Crafting Profit. With 300 in that selected
 50 remain usable. Set-aside quantities save automatically for this account in this browser. See
 [Setting aside materials](README.md#setting-aside-materials).
 
-**Why is Total Sell Value minus my costs more than the Total Profit shown?**
+**Why is Sell value minus my Materials more than the Profit shown?**
 Because the 15% Trading Post selling fee is deducted from profit only (`DOMAIN_SPEC.md` §25,
 decision UD-011). Every displayed price — item sell price, Output Revenue, Total Sell Value, Instant
 Buy / Instant Sell — stays gross, so the gap between them is the fee. The calculation details label
-Profit and Total Profit "after 15% TP fees" for that reason. See
+Profit "after 15% TP fees" for that reason. See
 [Selling fees](README.md#selling-fees-the-15-deducted-from-profit).
 
 **Why does Crafting Discovery use one character for both eligibility and inventory?**

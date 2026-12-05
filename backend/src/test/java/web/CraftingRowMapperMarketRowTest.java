@@ -104,4 +104,13 @@ class CraftingRowMapperMarketRowTest {
         assertNull(row.totalProfitCopper());
         assertNull(row.roiPercent());
     }
+
+    @Test
+    void roiRoundsTiesHalfUpAwayFromZero() {
+        assertEquals(1, CraftingRowMapper.roiPercent(1, 200));
+        assertEquals(-1, CraftingRowMapper.roiPercent(-1, 200));
+        assertEquals(-2, CraftingRowMapper.roiPercent(-3, 200));
+        assertEquals(2, CraftingRowMapper.roiPercent(3, 200));
+        assertEquals(0, CraftingRowMapper.roiPercent(0, 200));
+    }
 }

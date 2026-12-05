@@ -13,6 +13,8 @@ import web.dto.CurrencyCostsDto;
 import web.dto.MissingItemDto;
 import web.dto.TradingPostQuoteDto;
 
+import java.math.BigDecimal;
+import java.math.RoundingMode;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
@@ -86,13 +88,18 @@ final class CraftingRowMapper {
                     false, null, null, null, null, null, null, null, null, null,
                     toQuote(tp.get(recipe.outputItemId)), List.of(), List.of(),
                     ingredientNames(recipe, items),
-                    iconUrl(recipe.outputItemId, items), false, null, forgeHint(recipe, null), OrderBookDto.NOT_NEEDED, null);
+                    iconUrl(recipe.outputItemId, items), false, null, forgeHint(recipe, null), OrderBookDto.NOT_NEEDED, null, null);
         }
 
         // WORK_LIMIT with no accepted craft: the plan's costs were never established, so they are unknown (null),
         // not zero. The output quote and revenue stay; any fully accepted prefix keeps its exact figures.
         boolean unknownEconomics = result.blockedReason == craft.BlockedReason.WORK_LIMIT && result.craftableCount == 0;
         boolean profitUnknown = result.profitUnknown;
+        // DOMAIN_SPEC.md 25: the inputs of the total profit - owned value, bought cost and any estimated notes.
+        Integer materials = unknownEconomics || profitUnknown ? null
+                : Math.toIntExact((long) result.totalMatsSellValueCopper + result.buyCostCopper
+                        + result.estimatedNotesCostTotalCopper);
+        Integer profit = unknownEconomics || profitUnknown ? null : result.totalProfitCopper;
         return new CraftingRowDto(
                 recipe.recipeId,
                 recipe.outputItemId,
@@ -119,7 +126,17 @@ final class CraftingRowMapper {
                 toCurrencyCosts(result, items, detail),
                 forgeHint(recipe, result),
                 toOrderBook(result),
-                null);
+                roiPercent(profit, materials),
+                materials);
+    }
+
+    /** Profit divided by materials in whole percent (half up, ties away from zero); null when either is unknown or materials are 0. */
+    static Integer roiPercent(Integer profit, Integer materials) {
+        if (profit == null || materials == null || materials <= 0) {
+            return null;
+        }
+        return BigDecimal.valueOf(profit).multiply(BigDecimal.valueOf(100))
+                .divide(BigDecimal.valueOf(materials), 0, RoundingMode.HALF_UP).intValueExact();
     }
 
     /**
@@ -139,16 +156,12 @@ final class CraftingRowMapper {
         // The sell value depends on the output quote alone; unknown ingredients only unknown Materials and Profit.
         Integer sellValue = result != null && result.revenueCopper > 0 ? result.revenueCopper : null;
         Integer profit = materials != null && sellValue != null && !result.profitUnknown ? result.profitCopper : null;
-        Integer roi = profit != null && materials > 0
-                ? Math.toIntExact(Math.floorDiv(Math.addExact(Math.multiplyExact(profit.longValue(), 100L),
-                        materials / 2), materials.longValue()))
-                : null;
         return new CraftingRowDto(base.recipeId(), base.outputItemId(), base.outputName(), base.outputCount(),
                 base.disciplines(), base.minRating(), base.resultAvailable(), base.craftableCount(),
                 materials, base.matsSellValueCopper(), base.totalMatsSellValueCopper(), base.revenueCopper(),
                 profit, sellValue, profit, base.blockedReason(), base.outputPrice(), base.missingToBuy(),
                 base.missingToBuyOne(), base.ingredientNames(), base.iconUrl(), base.unvaluedOwnedInput(),
-                base.currencyCosts(), base.expectedYield(), base.orderBook(), roi);
+                base.currencyCosts(), base.expectedYield(), base.orderBook(), roiPercent(profit, materials), materials);
     }
 
     private static OrderBookDto toOrderBook(CraftResult result) {

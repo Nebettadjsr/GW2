@@ -345,6 +345,19 @@ Owner decision, 2026-12-01. Every result list with display filters (Crafting Pro
   for "N hidden by filters" / "Show them") and the two lines. The Discovery table's columns are
   Recipe | Level | Materials | Sell value | Profit | ROI; ROI is a whole percent ("27 %"), negative in the
   loss colour of Profit, and a value of "—" sorts after every valued row in both directions.
+- **Shared result-list table (owner decision, 2026-12-05).** Crafting Profit and Crafting Discovery
+  build their tables from the same parts (`MarketTableHead`, `MarketRecipeCell`, `MarketMoneyCells`,
+  `marketTable.ts`, `marketTable.css`), so both end in the same four money columns **Materials | Sell
+  value | Profit | ROI**, with the same number format, the same loss colour for a negative Profit or
+  ROI, and the same sorting: a row with no value ("—") sorts after every valued row in both
+  directions, and numeric columns open highest first. Only the leading columns differ. **Crafting
+  Profit's table columns** are Recipe | Disciplines | Craftable | Materials | Sell value | Profit | ROI.
+  Materials, Sell value and Profit carry the note "all crafts"; every amount counts all crafts. The
+  former "Own materials (cost, per craft)" and "Profit (per craft)" columns are gone, "Total sell
+  value" is "Sell value" and "Total profit" is "Profit". ROI is Profit ÷ Materials as a whole percent
+  ("106 %"), "—" when Materials is 0 or a value is unknown. The default sort is Profit, highest first.
+  The SELECTED RESULT calculation list shows Own materials and Bought materials (all crafts) and, below
+  them, Materials, their sum.
 - **Hide recipes not allowed.** The display filter gets an (i): "Recipes you can't craft yet: not
   learned, or no character has the discipline at the required level."
 - **Crafting Discovery, no character with a discipline:** "No character has a crafting discipline

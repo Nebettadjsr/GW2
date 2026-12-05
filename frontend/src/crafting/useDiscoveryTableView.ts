@@ -1,5 +1,7 @@
-import { computed, ref, watch, type ComputedRef, type Ref } from 'vue'
+import { computed, ref, type ComputedRef, type Ref } from 'vue'
 import type { CraftingRow } from '@/api/types'
+import { useMarketListState } from './useMarketListState'
+import { compareRows, matchesSearch, type MoneySortKey, type SortDirection } from './marketTable'
 
 /**
  * Search, sort and selection over the Discovery candidates the backend returned.
@@ -22,12 +24,9 @@ export type DiscoverySortKey =
   | 'outputName'
   /** The recipe's own required level, which `web.dto.CraftingRowDto` carries as `minRating`. */
   | 'minRating'
-  | 'buyCostCopper'
-  | 'totalSellValueCopper'
-  | 'totalProfitCopper'
-  | 'roiPercent'
+  | MoneySortKey
 
-export type SortDirection = 'asc' | 'desc'
+export type { SortDirection }
 
 export const INITIAL_MAX_DISPLAYED = 250
 export const MIN_MAX_DISPLAYED = 1
@@ -65,9 +64,11 @@ export function useDiscoveryTableView(
   ownedRecipeIds: Ref<ReadonlySet<number>> = ref(new Set())
 ): DiscoveryTableView {
   const searchText = ref('')
-  const sortKey = ref<DiscoverySortKey>('minRating')
-  const sortDirection = ref<SortDirection>('desc')
-  const selectedRecipeId = ref<number | null>(null)
+  const { sortKey, sortDirection, selectedRecipeId, selectedRow, toggleSort, select } = useMarketListState<DiscoverySortKey>(
+    rows,
+    'minRating',
+    'desc'
+  )
   const maxDisplayed = ref(INITIAL_MAX_DISPLAYED)
   const showAll = ref(false)
   const onlyOwned = ref(false)
@@ -100,40 +101,10 @@ export function useDiscoveryTableView(
     return true
   }
 
-  /**
-   * Read from the current rows rather than copied when the row was clicked, so a replacement
-   * calculation cannot leave an earlier answer's numbers on screen under the newer result.
-   */
-  const selectedRow = computed<CraftingRow | null>(() =>
-    selectedRecipeId.value === null
-      ? null
-      : (rows.value.find((row) => row.recipeId === selectedRecipeId.value) ?? null)
-  )
-
   const selectionHiddenBySearch = computed<boolean>(() => {
     if (selectedRow.value === null) return false
     return !matchingRows.value.some((row) => row.recipeId === selectedRecipeId.value)
   })
-
-  // A recipe the newest result set no longer contains stops being selected, rather than lying
-  // dormant and silently reappearing if some later calculation happens to contain it again.
-  watch(rows, (current) => {
-    if (selectedRecipeId.value === null) return
-    if (!current.some((row) => row.recipeId === selectedRecipeId.value)) selectedRecipeId.value = null
-  })
-
-  function toggleSort(key: DiscoverySortKey): void {
-    if (sortKey.value === key) {
-      sortDirection.value = sortDirection.value === 'asc' ? 'desc' : 'asc'
-      return
-    }
-    sortKey.value = key
-    sortDirection.value = defaultDirectionFor(key)
-  }
-
-  function select(recipeId: number): void {
-    selectedRecipeId.value = recipeId
-  }
 
   return {
     searchText,
@@ -153,57 +124,4 @@ export function useDiscoveryTableView(
     toggleSort,
     select
   }
-}
-
-function matchesSearch(row: CraftingRow, searchText: string): boolean {
-  const needle = searchText.trim().toLowerCase()
-  if (needle === '') return true
-
-  // Only values a user can see: the state words and the raw blocked-reason code are shown nowhere.
-  return [
-    row.outputName ?? '',
-    ...(row.ingredientNames ?? []),
-    row.disciplines,
-    String(row.recipeId),
-    String(row.outputItemId),
-    String(row.minRating)
-  ]
-    .join(' ')
-    .toLowerCase()
-    .includes(needle)
-}
-
-/**
- * Orders by one supplied value. A row the backend could not calculate has no value for the money and
- * count keys and sorts last in either direction rather than being treated as zero
- * (`DOMAIN_SPEC.md` 21); the recipe id breaks every tie, so the order is stable.
- */
-function compareRows(
-  left: CraftingRow,
-  right: CraftingRow,
-  key: DiscoverySortKey,
-  direction: SortDirection
-): number {
-  const leftValue = sortValue(left, key)
-  const rightValue = sortValue(right, key)
-
-  if (leftValue === null && rightValue === null) return left.recipeId - right.recipeId
-  if (leftValue === null) return 1
-  if (rightValue === null) return -1
-
-  const ordering =
-    typeof leftValue === 'string' && typeof rightValue === 'string'
-      ? leftValue.localeCompare(rightValue)
-      : Number(leftValue) - Number(rightValue)
-
-  if (ordering !== 0) return direction === 'asc' ? ordering : -ordering
-  return left.recipeId - right.recipeId
-}
-
-function sortValue(row: CraftingRow, key: DiscoverySortKey): string | number | null {
-  return key === 'outputName' ? row.outputName : (row[key] ?? null)
-}
-
-function defaultDirectionFor(key: DiscoverySortKey): SortDirection {
-  return key === 'outputName' ? 'asc' : 'desc'
 }

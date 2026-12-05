@@ -16,7 +16,7 @@ const applied = (o: Partial<OrderBookInfo>): OrderBookInfo => ({
 
 function table(rows: CraftingRow[]) {
   return mount(CraftingProfitTable, {
-    props: { rows, sortKey: 'profitCopper', sortDirection: 'desc', selectedRecipeId: null }
+    props: { rows, sortKey: 'totalProfitCopper', sortDirection: 'desc', selectedRecipeId: null }
   })
 }
 

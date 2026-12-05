@@ -141,7 +141,7 @@ async function checkList(table) {
       name: row.querySelector('.recipe-name').textContent.trim(),
       recipeId: Number.parseInt(row.dataset.recipeId, 10),
       level: row.querySelector('[data-test="discovery-level"]').textContent.trim(),
-      buyCost: row.querySelector('[data-test="discovery-buy-cost"]').textContent.trim(),
+      materials: row.querySelector('[data-test="discovery-materials"]').textContent.trim(),
       sellValue: row.querySelector('[data-test="discovery-sell-value"]').textContent.trim(),
       profit: row.querySelector('[data-test="discovery-profit"]').textContent.trim()
     }))
@@ -157,7 +157,7 @@ async function checkList(table) {
       name: row.outputName ?? `Item #${row.outputItemId}`,
       recipeId: row.recipeId,
       level: String(row.minRating),
-      buyCost: money(row.buyCostCopper),
+      materials: money(row.totalMaterialsCopper),
       sellValue: money(row.totalSellValueCopper),
       profit: signedMoney(row.totalProfitCopper)
     }))

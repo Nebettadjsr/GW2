@@ -357,17 +357,55 @@ describe('CraftingProfitScreen', () => {
     expect(totalProfits(wrapper).slice(0, 2)).toEqual(['+9s 0c', '+6s 0c'])
   })
 
-  it('displaysTheSuppliedTotalSellValueAndOwnMaterialsValueWithoutWorkingEitherOut', async () => {
+  it('displaysTheSuppliedTotalSellValueAndMaterialsWithoutWorkingEitherOut', async () => {
     const api = new FakeCraftingApi()
 
     const wrapper = await openScreen(api)
 
     // 5 x 380 would be 19s 0c and 3 x 500 would be 15s 0c; the backend supplied 2222 and 1777.
     expect(totalSellValues(wrapper).slice(0, 2)).toEqual(['22s 22c', '17s 77c'])
-    // The own-materials figure is the supplied per-craft one, never scaled by the craftable count.
+    // Materials is the supplied all-crafts input value (owned 600 + bought 250), never 5 x 120 or a browser sum.
     expect(
-      wrapper.findAll('[data-test="own-materials"]').slice(0, 2).map((cell) => cell.text())
-    ).toEqual(['1s 20c', '40c'])
+      wrapper.findAll('[data-test="materials"]').slice(0, 2).map((cell) => cell.text())
+    ).toEqual(['8s 50c', '2s 10c'])
+  })
+
+  it('showsRoiInWholePercentWithTheLossToneAndDashWhereMaterialsOrProfitAreUnknown', async () => {
+    const api = new FakeCraftingApi()
+    api.profitHandler = () =>
+      Promise.resolve(
+        profitResponse([
+          profitableRow,
+          { ...lossRow, totalProfitCopper: -1_000, roiPercent: -9 },
+          { ...lessProfitableRow, totalMaterialsCopper: 0, roiPercent: null }
+        ])
+      )
+
+    const wrapper = await openScreenListingEveryRow(api)
+
+    // Default order is Profit, highest first: 900, 600, -1000.
+    expect(wrapper.findAll('[data-test="roi"]').map((cell) => cell.text())).toEqual(['106 %', '—', '-9 %'])
+    expect(wrapper.findAll('[data-test="roi"] .money--loss')).toHaveLength(1)
+  })
+
+  it('sortsByRoiWithUnknownRoiAfterValuedRowsInBothDirections', async () => {
+    const api = new FakeCraftingApi()
+    api.profitHandler = () =>
+      Promise.resolve(
+        profitResponse([
+          { ...profitableRow, roiPercent: 27 },
+          { ...lossRow, roiPercent: -12 },
+          { ...lessProfitableRow, roiPercent: null }
+        ])
+      )
+
+    const wrapper = await openScreenListingEveryRow(api)
+    const roi = () => wrapper.findAll('[data-test="roi"]').map((cell) => cell.text())
+
+    await wrapper.find('[data-test="sort-roiPercent"]').trigger('click')
+    expect(roi()).toEqual(['27 %', '-12 %', '—'])
+    await wrapper.find('[data-test="sort-roiPercent"]').trigger('click')
+    expect(roi()).toEqual(['-12 %', '27 %', '—'])
   })
 
   it('sortsByTheSuppliedTotalSellValueWhenThatColumnIsChosen', async () => {
@@ -451,15 +489,15 @@ describe('CraftingProfitScreen', () => {
       .findAll('[data-test="profit-table"] thead th')
       .map((th) => th.text().replace(/\s+/g, ' '))
     // DOMAIN_SPEC 2.1.1's required comparison content, with each money column stating whether it is
-    // per craft or a total, and no general State column among them.
+    // all-crafts basis, and no general State column among them.
     expect(headers).toEqual([
       'Recipe',
       'Disciplines',
       'Craftable crafts',
-      'Own materials cost, per craft',
-      'Profit per craft',
-      'Total sell value all crafts',
-      'Total profit all crafts▼'
+      'Materials all crafts',
+      'Sell value all crafts',
+      'Profit all crafts▼',
+      'ROI'
     ])
     expect(headers.some((header) => header.startsWith('State'))).toBe(false)
 
