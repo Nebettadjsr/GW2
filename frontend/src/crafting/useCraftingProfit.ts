@@ -459,7 +459,10 @@ export function useCraftingProfit(
   function apply(response: CraftingProfitResponse): void {
     freshness.value = response.freshness ?? null
     effectiveScope.value = response.scope
-    settings.value = response.settings
+    // A disabled Expert mode is not sent, so the backend echoes it off: keep the stored choice.
+    const keepExpert = settings.value?.expertMode === true && response.settings.expertMode !== true
+      && !(response.settings.useOwnMats && response.settings.allowBuying)
+    settings.value = keepExpert ? { ...response.settings, expertMode: true } : response.settings
     lastAppliedSettings = response.settings
     if (captureDefaults) {
       defaultCalculation = calculationPart(response.settings)

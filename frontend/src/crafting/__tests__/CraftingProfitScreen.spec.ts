@@ -200,6 +200,12 @@ describe('CraftingProfitScreen', () => {
     await afterSettingsDebounce()
     expect(api.profitRequests.at(-1)?.settings?.expertMode).toBeUndefined()
     expect((box().element as HTMLInputElement).checked).toBe(false)
+
+    // The backend echo (expert off) must not erase the stored choice: re-enabling restores it.
+    await wrapper.find('[data-test="setting-allowBuying"]').setValue(true)
+    await afterSettingsDebounce()
+    expect((box().element as HTMLInputElement).checked).toBe(true)
+    expect(api.profitRequests.at(-1)?.settings?.expertMode).toBe(true)
   })
 
   it('keepsAnExplicitDailyCraftChoiceThroughTheRequestAndEffectiveSettingsEcho', async () => {
