@@ -241,6 +241,82 @@ class CandidateBSkipEquivalenceTest {
         assertEquals(0, bWins.aFewerCrafts());
     }
 
+    private static CraftingSettings ownMaterials(boolean allowBuy, int budget) {
+        return new CraftingSettings(true, allowBuy, budget, true, false, false);
+    }
+
+    private static CraftResult finalRow(Tree t, CraftingSettings s) {
+        CraftingPlanner planner = new CraftingPlanner();
+        Set<Integer> allowed = new HashSet<>();
+        t.recipes().forEach(r -> allowed.add(r.recipeId));
+        return planner.evaluateAllCoordinated(t.recipes(), t.owned(), t.accountBound(), t.characterBound(), ROSTER,
+                t.tp(), s, allowed, new PlanCapture(Set.of(), r -> false)).get(2);
+    }
+
+    /** As {@link #candidateATree} with 5 units of raw 1 and 2 owned and raw 1 worth 8,000. */
+    private static Tree stockTree(int rawSell) {
+        Tree base = candidateATree(rawSell, 30);
+        return new Tree(base.recipes(), base.tp(), Map.of(1, 5, 2, 5), Map.of(), Map.of());
+    }
+
+    @Test
+    void ownedFirstWinsWithMoreCraftsEvenWhenPerCraftHasMoreProfit() {
+        // Max buy 60 buys two intermediates (a): 2 crafts, high profit as raw 1 stays unsold. (b) crafts 5 from stock.
+        Tree t = stockTree(8_000);
+        PlanCapture capture = run(t, ownMaterials(true, 60), CandidateBSkip.OFF, 0).capture();
+        CraftResult buying = finalRow(t, ownMaterials(true, 60));
+        CraftResult noBuy = finalRow(t, ownMaterials(false, 60));
+        assertEquals(5, noBuy.craftableCount);
+        assertTrue(buying.craftableCount >= 5, "(b) is selected: the stock allows 5 crafts, got " + buying.craftableCount);
+        assertEquals(0, capture.simCounts().aWon(), "(a) with fewer crafts is not selected");
+        assertEquals(0, capture.simCounts().aFewerCrafts());
+        assertEquals(0, capture.simCounts().aTop().size());
+    }
+
+    @Test
+    void perCraftStaysSelectedWithTheSameCraftsAndMoreProfit() {
+        // Max buy is high enough for (a) to buy every intermediate: same crafts as (b), (a) has the higher profit.
+        Tree t = stockTree(5_000);
+        PlanCapture.SimCounts counts = run(t, ownMaterials(true, 10_000), CandidateBSkip.OFF, 0).capture().simCounts();
+        // (a) and (b) both buy beyond the 5 owned crafts, so they reach the same count, which is at least the stock's.
+        assertTrue(finalRow(t, ownMaterials(true, 10_000)).craftableCount >= 5);
+        assertEquals(1, counts.aWon());
+        assertEquals(List.of("2:" + counts.aGainMax()), counts.aTop());
+    }
+
+    @Test
+    void buyingNeverShowsFewerCraftsThanOwnedStockWithoutBuying() {
+        long compared = 0;
+        for (long seed = 11_000; seed < 11_150; seed++) {
+            Tree t = generate(seed, 25, 70, 40);
+            for (int budget : new int[] {0, 300, 3_000, 200_000}) {
+                Outcome buying = run(t, ownMaterials(true, budget), CandidateBSkip.SHADOW, 0);
+                Outcome noBuy = run(t, ownMaterials(false, budget), CandidateBSkip.SHADOW, 0);
+                assertEquals(0, buying.capture().simCounts().aFewerCrafts(), "seed " + seed + " budget " + budget);
+                for (Map.Entry<Integer, String> row : buying.rows().entrySet()) {
+                    int withBuying = Integer.parseInt(row.getValue().split("\\|")[0]);
+                    int without = Integer.parseInt(noBuy.rows().get(row.getKey()).split("\\|")[0]);
+                    assertTrue(withBuying >= without,
+                            "recipe " + row.getKey() + " seed " + seed + " budget " + budget + ": " + withBuying + " < " + without);
+                    compared++;
+                }
+            }
+        }
+        assertTrue(compared > 1_000, "compared " + compared);
+    }
+
+    @Test
+    void topGainsAreBoundedSortedByGainThenRecipeIdAndFormatTheLogLine() {
+        PlanCapture capture = new PlanCapture(Set.of(), r -> false);
+        for (int id = 1; id <= 15; id++) capture.candidateAWon(100 - id, id % 3 == 0 ? 50 : 10 * id);
+        List<String> top = capture.topGains();
+        assertEquals(10, top.size());
+        assertEquals(List.of("86:140", "87:130", "89:110", "90:100", "92:80", "93:70", "85:50", "88:50", "91:50", "94:50"),
+                top);
+        assertEquals("profit candA top=86:140,87:130", PlanCapture.topGainsLogLine(List.of("86:140", "87:130")));
+        assertEquals(top, capture.simCounts().aTop());
+    }
+
     @Test
     void parsesTheConfigurationValues() {
         assertEquals(CandidateBSkip.SHADOW, CandidateBSkip.parse(null));

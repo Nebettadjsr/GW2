@@ -120,6 +120,7 @@ public class CraftingProfitApiController {
                 t.candidateBWon(), t.candidatesEvaluated(), t.sims().simsA(), t.sims().simsB(), t.sims().retries(),
                 t.sims().total(), fmt(ms(t.sims().nanosA())), fmt(ms(t.sims().nanosB())), t.sims().skippable(), t.sims().violations(),
                 t.sims().aWon(), t.sims().aGainSum(), t.sims().aGainMax(), t.sims().aFewerCrafts());
+        LOG.info(craft.PlanCapture.topGainsLogLine(t.sims().aTop()));
         return "load;dur=" + fmt(load) + ", plan;dur=" + fmt(plan) + ", depth;dur=" + fmt(depth)
                 + ", map;dur=" + fmt(map) + ", total;dur=" + fmt(total) + ", cache;desc=" + t.cache()
                 + ", candB;desc=\"" + t.candidateBWon() + "/" + t.candidatesEvaluated() + "\""
