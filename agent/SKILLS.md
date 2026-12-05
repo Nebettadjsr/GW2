@@ -87,7 +87,7 @@ findings, 49 rework directions, 99 coder runs):
 | Red CI after a rename | browser smoke scripts still used old selectors or texts (#567, #582, #605, #653, #656, #663) | searches `frontend/scripts/` for every changed selector and text and updates the hits in the same run |
 | Fix chains in stateful code | a fix caused the next finding, mostly around leaving a page while work runs (#580, #582, #606, #615, #616, #583: 7 findings in 5 rounds) | checks deactivation, retry and cache reuse for the whole flow before reporting, not only the reported line |
 | "Every page" done on some pages | #578, #585, #600, #603, #604 | lists each place the criterion names and shows evidence per place |
-| Imprecise or too large story | unrequested layout changes (#653, #654); oversized UI story (#646) | supervisor: `## Change` / `## Must stay unchanged`, builder check, split before dispatch |
+| Imprecise or too large story | unrequested layout changes (#653, #654); oversized UI story (#646) | supervisor: plays the result back to the owner (owner's words vs. proposals, sketch for anything visible) before writing the story; `## Change`; builder check; split before dispatch |
 
 Not observed so far: Codex asking for features beyond the issue, and later review rounds contradicting
 earlier ones. If the weekly review sees them, they get a row here.
@@ -122,7 +122,7 @@ same number of stories before it:
 
 | Date | Signal | Occurrences | Lowest step tried | Status |
 |---|---|---|---|---|
-| 2026-12-03 | Unrequested layout changes (coder copied a whole reference layout; headings moved at an untested width) | #654, #653 (owner review), 2 stories | Step 2 (Change / Must stay unchanged, PR #659) and step 3 candidate (geometry checks) | Watch: skill `ui-change-scope` only if it repeats after the rules and checks |
+| 2026-12-03 | Unrequested layout changes (coder copied a whole reference layout; headings moved at an untested width) | #654, #653 (owner review), 2 stories | Step 2 (Change / Must stay unchanged, PR #659); 2026-12-05 owner: the cause was unclear agreement between owner and supervisor, so the coder-side rules (mandatory Must stay unchanged, screenshot comparison, revert rule) were removed and replaced by the owner play-back | Watch whether results still differ from what was agreed |
 | 2026-12-03 | Smoke scripts not updated after markup or text renames | #567, #582, #605, #653, #656, #663 (twice): 8 PRs, 6 stories | Step 2 (rule in `CLAUDE.md`) and step 3 (`check_smoke_hooks.py` in CI, 2026-12-04) | Done; watch whether text-based checks (not hooks) still break |
 | 2026-12-03 | Long rework chains on one PR (4 rounds on #653, 3 on #654/#655, 5 on #583) | 4 PRs | Step 2 (rework cap, PR #666) | Watch |
 | 2026-12-04 | Leaving a page while work runs (KeepAlive deactivation, abandoned recovery, cached reuse) | #580, #582, #606, #615, #616: about 10 findings | Step 1 (rework directions) | Skill candidate: a section in `boundary-review` rather than a new skill; RED with #582 and #606 first |
