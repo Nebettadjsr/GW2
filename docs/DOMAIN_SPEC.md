@@ -1311,6 +1311,11 @@ subtracted part of section 25, so for every Crafting Profit row
 Profit = Sell value - 15% fee - Materials
 ```
 
+The row also carries `totalProfitBeforeFeeCopper`, the profit before the 15% Trading Post fee
+(Crafting Profit rows and the Discovery detail's personal row; `null` whenever `totalProfitCopper`
+is `null` and on Discovery market-table rows). It is `totalProfitCopper` plus the fee on the total
+sell value, so `totalProfitCopper` = `totalProfitBeforeFeeCopper` − fee.
+
 and Profit equals the former "Total profit". In Crafting Discovery, Materials is the market value
 of the ingredients of one attempt (section 2.2.2).
 
