@@ -135,7 +135,10 @@ public class RecipeSimulator {
             state.rollbackTo(mark);
             state.applyDelta(effectA);
         }
-        if (candidateCounts != null) candidateCounts.candidatesCompared(selected == ownedFirst);
+        if (candidateCounts != null) {
+            candidateCounts.candidatesCompared(selected == ownedFirst);
+            countCandidateAGain(recipe, ctx, selected, result, ownedFirst);
+        }
         // The work counter is shared by both candidates: a refusal in either leaves the root's exploration
         // incomplete (DOMAIN_SPEC.md section 30), whichever candidate won. The accepted prefix is kept.
         boolean statusChanged = state.isWorkExhausted() && selected.getBlockedReason() != BlockedReason.WORK_LIMIT;
@@ -230,6 +233,19 @@ public class RecipeSimulator {
 
     private static boolean hasOwned(int itemId, PlanState s) {
         return s.hasOwned(itemId);
+    }
+
+    /** Measures what candidate (a) adds over (b) (copper) and where the selection shows fewer crafts; changes nothing. */
+    private void countCandidateAGain(Recipe recipe, PlannerContext ctx, RecipeSimulationResult selected,
+                                     RecipeSimulationResult perCraft, RecipeSimulationResult ownedFirst) {
+        if (selected.getCraftCount() < ownedFirst.getCraftCount()) candidateCounts.selectedHasFewerCraftsThanB();
+        if (selected != perCraft) return;
+        try {
+            long gain = planProfit(recipe, ctx, perCraft) - planProfit(recipe, ctx, ownedFirst);
+            if (gain > 0) candidateCounts.candidateAWon(gain);
+        } catch (ArithmeticException outOfRange) {
+            // a profit that is not computable is not counted
+        }
     }
 
     /**
