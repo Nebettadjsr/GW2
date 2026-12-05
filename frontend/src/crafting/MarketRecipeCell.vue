@@ -30,7 +30,7 @@ defineEmits<{ select: [recipeId: number] }>()
     <button
       type="button"
       class="recipe-select"
-      :data-test="`${testPrefix}select-row`"
+      :data-test="testPrefix === '' ? 'select-row' : 'discovery-select-row'"
       :aria-current="selected ? 'true' : undefined"
       @click="$emit('select', recipeId)"
     >
@@ -48,13 +48,13 @@ defineEmits<{ select: [recipeId: number] }>()
         <span
           v-if="estimated"
           class="estimated-hint"
-          :data-test="`${testPrefix}estimated-hint`"
+          :data-test="testPrefix === '' ? 'estimated-hint' : 'discovery-estimated-hint'"
           :title="estimatedTitle"
         >≈ est.</span>
         <span
           v-if="incomplete"
           class="estimated-hint"
-          :data-test="`${testPrefix}incomplete-hint`"
+          :data-test="testPrefix === '' ? 'incomplete-hint' : 'discovery-incomplete-hint'"
           :title="incompleteTitle"
         >Incomplete</span>
       </span>
