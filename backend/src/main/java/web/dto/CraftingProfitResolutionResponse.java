@@ -33,6 +33,9 @@ package web.dto;
  *                     size. {@code FIRST_BLOCKED_ATTEMPT} when the row counted no craft: the tree
  *                     preserves one rejected attempt and its concrete blockers. When no result
  *                     tree exists, the selected-result basis remains the contract value.
+ * @param sellFromStock owned sellable materials to sell because the selected plan leaves them unused
+ *                     (Expert mode, candidate (a) selected); absent otherwise. Its total is already part of
+ *                     the profit
  * @param tree         the root requirement, or null only when {@code treeStatus} is
  *                     {@code RESULT_UNAVAILABLE}; an unavailable result is never a fabricated empty
  *                     tree
@@ -46,7 +49,16 @@ public record CraftingProfitResolutionResponse(int recipeId,
                                                CraftingRowDto row,
                                                String treeStatus,
                                                String treeBasis,
-                                               ResolutionNodeDto tree) {
+                                               ResolutionNodeDto tree,
+                                               SellFromStockDto sellFromStock) {
+
+    /** Owned materials to sell, highest value first; {@code totalCopper} is the sum of the items' values. */
+    public record SellFromStockDto(java.util.List<SellFromStockItemDto> items, long totalCopper) {
+    }
+
+    /** {@code valueCopper} is the line total: quantity at the instant-sell price less the 15% fee. */
+    public record SellFromStockItemDto(int itemId, String name, int quantity, long valueCopper) {
+    }
 
     /** A completed detail calculation over usable cached inputs. */
     public static final String STATUS_CALCULATED = "CALCULATED";

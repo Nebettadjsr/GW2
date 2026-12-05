@@ -7,6 +7,7 @@ import craft.BlockedReason;
 import craft.CraftTraceNode;
 import craft.ResolutionState;
 import repo.ItemRepository;
+import web.dto.CraftingProfitResolutionResponse;
 import web.dto.CraftingRowDto;
 import web.dto.ResolutionNodeDto;
 
@@ -161,6 +162,18 @@ final class CraftingResolutionMapper {
      */
     static CraftingRowDto toRow(CraftingResolutionDetail detail) {
         return CraftingRowMapper.toRow(detail.recipe(), detail.row(), detail.items(), detail.quotes(), true);
+    }
+
+    /** The owned materials to sell, or null (absent) when the selected plan leaves none unused. */
+    static CraftingProfitResolutionResponse.SellFromStockDto toSellFromStock(CraftingResolutionDetail detail) {
+        if (detail.sellFromStock().items().isEmpty()) return null;
+        List<CraftingProfitResolutionResponse.SellFromStockItemDto> items = detail.sellFromStock().items().stream()
+                .map(i -> {
+                    ItemRepository.ItemInfo info = detail.items().get(i.itemId());
+                    return new CraftingProfitResolutionResponse.SellFromStockItemDto(
+                            i.itemId(), info == null ? null : info.name, i.quantity(), i.valueCopper());
+                }).toList();
+        return new CraftingProfitResolutionResponse.SellFromStockDto(items, detail.sellFromStock().totalCopper());
     }
 
     /**

@@ -132,6 +132,81 @@ public final class SingleCraftExplainer {
                 Math.max(1, countedCrafts), workLimit, true);
     }
 
+    /**
+     * The owned sellable stock candidate (a) leaves unused against candidate (b) for the row's {@code countedCrafts}
+     * (DOMAIN_SPEC.md section 22), or {@link StockSale#NONE} unless Expert mode is on and (a) is the selected plan.
+     * Both candidates are replayed from the same initial pools; only the sellable pool counts, and an item without a
+     * Trading Post sell price cannot be sold.
+     */
+    public StockSale sellFromStock(
+            Recipe recipe,
+            List<Recipe> recipes,
+            Map<Integer, Integer> sellableInventory,
+            Map<Integer, Integer> accountBoundInventory,
+            Map<String, Map<Integer, Integer>> characterBoundInventory,
+            List<CharacterCraftingProfile> roster,
+            Map<Integer, PriceQuote> tp,
+            CraftingSettings settings,
+            Set<Integer> allowedRecipeIds,
+            int countedCrafts
+    ) {
+        if (countedCrafts <= 0 || !settings.expertMode || !settings.useOwnMats || !settings.allowBuying) {
+            return StockSale.NONE;
+        }
+        PlannerContext ctx = new PlannerContext(
+                CraftingPlanner.buildRecipesByOutput(recipes), tp, settings, allowedRecipeIds, roster)
+                .withVendorValues(vendorValues).withWallet(wallet);
+        RecipeSimulationResult selection = new RecipeSimulator(new CraftingResolver(), 0, false)
+                .simulateOnState(recipe, ctx, freshState(sellableInventory, accountBoundInventory,
+                        characterBoundInventory));
+        if (selection.getRoute() != SimulationRoute.PER_CRAFT) return StockSale.NONE;
+
+        boolean workLimited = selection.getBlockedReason() == BlockedReason.WORK_LIMIT;
+        Map<Integer, Integer> consumedByB = consumedSellable(recipe, ctx, SimulationRoute.OWNED_FIRST, workLimited,
+                countedCrafts, sellableInventory, accountBoundInventory, characterBoundInventory);
+        Map<Integer, Integer> consumedByA = consumedSellable(recipe, ctx, SimulationRoute.PER_CRAFT, workLimited,
+                countedCrafts, sellableInventory, accountBoundInventory, characterBoundInventory);
+
+        CraftingResolver valuerResolver = new CraftingResolver();
+        OwnedValuer valuer = valuerResolver.ownedValuer(ctx);
+        List<StockSale.Item> items = new ArrayList<>();
+        long total = 0;
+        for (Map.Entry<Integer, Integer> e : consumedByB.entrySet()) {
+            int unused = e.getValue() - consumedByA.getOrDefault(e.getKey(), 0);
+            if (unused <= 0 || valuerResolver.resolveDirectSellUnit(e.getKey(), tp, settings) <= 0) continue;
+            long value = valuer.value(e.getKey(), unused, 0).copper();
+            items.add(new StockSale.Item(e.getKey(), unused, value));
+            total = Math.addExact(total, value);
+        }
+        items.sort(java.util.Comparator.comparingLong(StockSale.Item::valueCopper).reversed()
+                .thenComparingInt(StockSale.Item::itemId));
+        return new StockSale(items, total);
+    }
+
+    private PlanState freshState(Map<Integer, Integer> sellable, Map<Integer, Integer> accountBound,
+                                 Map<String, Map<Integer, Integer>> characterBound) {
+        PlanState state = new PlanState(sellable, accountBound, characterBound);
+        state.resetWork(workLimit);
+        return state;
+    }
+
+    /** Sellable units a replay of {@code route} limited to {@code crafts} takes from the pool (before minus after). */
+    private Map<Integer, Integer> consumedSellable(Recipe recipe, PlannerContext ctx, SimulationRoute route,
+                                                   boolean workLimited, int crafts,
+                                                   Map<Integer, Integer> sellable, Map<Integer, Integer> accountBound,
+                                                   Map<String, Map<Integer, Integer>> characterBound) {
+        PlanState state = freshState(sellable, accountBound, characterBound);
+        Map<Integer, Integer> before = state.inventorySnapshot();
+        RecipeSimulator.replay(new CraftingResolver(), crafts, route, workLimited).simulateOnState(recipe, ctx, state);
+        Map<Integer, Integer> after = state.inventorySnapshot();
+        Map<Integer, Integer> consumed = new java.util.HashMap<>();
+        before.forEach((item, qty) -> {
+            int used = qty - after.getOrDefault(item, 0);
+            if (used > 0) consumed.put(item, used);
+        });
+        return consumed;
+    }
+
     private SingleCraftExplanation explain(Recipe recipe, PlannerContext ctx, PlanState initialState,
                                            int acceptedCraftLimit, int limit,
                                            boolean replayFullPlan) {
