@@ -249,6 +249,10 @@ class CandidateBSkipEquivalenceTest {
         CraftResult noBuy = finalRow(t, ownMaterials(false, 60));
         assertEquals(5, noBuy.craftableCount);
         assertTrue(buying.craftableCount >= 5, "(b) is selected: the stock allows 5 crafts, got " + buying.craftableCount);
+        // Pinned result of the selected plan: 6 crafts; the lower-profit alternatives would not equal it.
+        assertEquals(6, buying.craftableCount);
+        assertEquals(16_964, buying.totalProfitCopper);
+        assertEquals(32, buying.buyCostCopper);
     }
 
     @Test
@@ -256,7 +260,12 @@ class CandidateBSkipEquivalenceTest {
         // Max buy is high enough for (a) to buy every intermediate: same crafts as (b), (a) has the higher profit.
         Tree t = stockTree(5_000);
         // (a) and (b) both buy beyond the 5 owned crafts, so they reach the same count, which is at least the stock's.
-        assertTrue(finalRow(t, ownMaterials(true, 10_000)).craftableCount >= 5);
+        CraftResult r = finalRow(t, ownMaterials(true, 10_000));
+        assertTrue(r.craftableCount >= 5);
+        // The per-craft plan buys the intermediates for 31 each and keeps the owned raw 1 unsold: higher profit.
+        assertEquals(250, r.craftableCount);
+        assertEquals(2_117_001, r.totalProfitCopper);
+        assertEquals(31, r.materialPurchaseCosts.get(10).unitPriceCopper());
     }
 
     @Test
