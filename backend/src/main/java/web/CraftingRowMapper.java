@@ -6,6 +6,7 @@ import craft.PriceQuote;
 import craft.Recipe;
 import craft.MaterialPurchaseCost;
 import repo.ItemRepository;
+import tradingpost.TradingPostFeePolicy;
 import web.dto.CraftingRowDto;
 import web.dto.OrderBookDto;
 import web.dto.ExpectedYieldDto;
@@ -85,7 +86,7 @@ final class CraftingRowMapper {
             return new CraftingRowDto(
                     recipe.recipeId, recipe.outputItemId, itemName(recipe.outputItemId, items),
                     recipe.outputCount, recipe.disciplinesText, recipe.minRating,
-                    false, null, null, null, null, null, null, null, null, null,
+                    false, null, null, null, null, null, null, null, null, null, null,
                     toQuote(tp.get(recipe.outputItemId)), List.of(), List.of(),
                     ingredientNames(recipe, items),
                     iconUrl(recipe.outputItemId, items), false, null, forgeHint(recipe, null), OrderBookDto.NOT_NEEDED, null, null);
@@ -115,7 +116,8 @@ final class CraftingRowMapper {
                 result.revenueCopper,
                 unknownEconomics || profitUnknown ? null : result.profitCopper,
                 unknownEconomics ? null : result.totalSellValueCopper,
-                unknownEconomics || profitUnknown ? null : result.totalProfitCopper,
+                profit,
+                profitBeforeFee(result, profit),
                 result.blockedReason == null ? null : result.blockedReason.name(),
                 toQuote(tp.get(recipe.outputItemId)),
                 toMissing(result.missingToBuy, result.materialPurchaseCosts, items, tp),
@@ -128,6 +130,14 @@ final class CraftingRowMapper {
                 toOrderBook(result),
                 roiPercent(profit, materials),
                 materials);
+    }
+
+    /** Profit plus the Trading Post fee on the total sell value (DOMAIN_SPEC.md 25); null when the profit is unknown. */
+    private static Integer profitBeforeFee(CraftResult result, Integer profit) {
+        if (profit == null) {
+            return null;
+        }
+        return Math.toIntExact(Math.addExact((long) profit, TradingPostFeePolicy.feeOn(result.totalSellValueCopper)));
     }
 
     /** Profit divided by materials in whole percent (half up, ties away from zero); null when either is unknown or materials are 0. */
@@ -159,7 +169,7 @@ final class CraftingRowMapper {
         return new CraftingRowDto(base.recipeId(), base.outputItemId(), base.outputName(), base.outputCount(),
                 base.disciplines(), base.minRating(), base.resultAvailable(), base.craftableCount(),
                 materials, base.matsSellValueCopper(), base.totalMatsSellValueCopper(), base.revenueCopper(),
-                profit, sellValue, profit, base.blockedReason(), base.outputPrice(), base.missingToBuy(),
+                profit, sellValue, profit, null, base.blockedReason(), base.outputPrice(), base.missingToBuy(),
                 base.missingToBuyOne(), base.ingredientNames(), base.iconUrl(), base.unvaluedOwnedInput(),
                 base.currencyCosts(), base.expectedYield(), base.orderBook(), roiPercent(profit, materials), materials);
     }
