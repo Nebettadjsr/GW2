@@ -29,7 +29,7 @@ describe('Market tables layout', () => {
     expect(hint.exists()).toBe(true)
     expect(cell.find('.money-line [data-test="unvalued-owned-input"]').exists()).toBe(false)
     expect(cell.element.children[0]!.classList.contains('money-line')).toBe(true)
-    expect(css).toMatch(/\.market-table td > \.unvalued-note\s*\{[^}]*display:\s*block/)
+    expect(css).toMatch(/\.market-table td > \.unvalued-note\s*\{[^}]*display:\s*block;[^}]*white-space:\s*normal/)
   })
 
   it('keepsTheProfitAmountAndItsMarkersInOneNowrapGroup', () => {
