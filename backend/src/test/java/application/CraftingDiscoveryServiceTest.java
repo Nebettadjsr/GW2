@@ -230,6 +230,8 @@ class CraftingDiscoveryServiceTest {
         service.reload(DiscChoice.charDiscipline("Chef", 400, "Aria"), settings(false, false));
 
         assertEquals(2, planner.calls.size());
+        assertEquals(Map.of(), planner.wallets.get(planner.wallets.size() - 1),
+                "market profit must value currencies independently of the wallet");
         var market = planner.calls.get(0);
         assertTrue(market.sellable().isEmpty() && market.bound().isEmpty(),
                 "market profit must not depend on the inventory");
@@ -471,6 +473,14 @@ class CraftingDiscoveryServiceTest {
         Set<Integer> capturedAllowedRecipeIds;
         record Call(Map<Integer, Integer> sellable, Map<Integer, Integer> bound, CraftingSettings settings) { }
         final List<Call> calls = new java.util.ArrayList<>();
+        final List<Map<Integer, Integer>> wallets = new java.util.ArrayList<>();
+
+        /** Keeps this recording instance in the chain and notes the wallet each evaluation is configured with. */
+        @Override
+        public CraftingPlanner withWallet(Map<Integer, Integer> wallet) {
+            wallets.add(wallet);
+            return this;
+        }
 
         @Override
         public Map<Integer, CraftResult> evaluateAllSingleCraft(List<Recipe> recipes,

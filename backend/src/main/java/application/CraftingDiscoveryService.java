@@ -347,7 +347,9 @@ public class CraftingDiscoveryService {
         // DOMAIN_SPEC.md 2.2.2: the rows are market-based and never read the inventory; owned materials only
         // decide which recipes the "Only with owned materials" display filter keeps.
         CraftingPlanner configured = planner.withVendorValues(inputs.vendorValues()).withWallet(inputs.wallet());
-        Map<Integer, CraftResult> results = configured.evaluateAllSingleCraft(
+        // An empty wallet values currency-consuming candidates the same whatever the player holds.
+        CraftingPlanner market = configured.withWallet(Map.of());
+        Map<Integer, CraftResult> results = market.evaluateAllSingleCraft(
                 candidates.allRecipes(), Map.of(), Map.of(), inputs.tp(), marketSettings(oneCraftSettings),
                 candidates.usableRecipeIds());
         Map<Integer, CraftResult> withOwned = configured.evaluateAllSingleCraft(

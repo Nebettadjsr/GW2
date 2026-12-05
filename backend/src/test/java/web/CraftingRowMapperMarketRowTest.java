@@ -91,6 +91,7 @@ class CraftingRowMapperMarketRowTest {
         assertNull(row.buyCostCopper());
         assertNull(row.totalProfitCopper());
         assertNull(row.roiPercent());
+        assertEquals(1_000, row.totalSellValueCopper());         // the output quote alone decides Sell value
     }
 
     @Test

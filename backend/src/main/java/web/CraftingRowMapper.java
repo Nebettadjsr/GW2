@@ -136,7 +136,8 @@ final class CraftingRowMapper {
         boolean priced = result != null && base.buyCostCopper() != null && !base.unvaluedOwnedInput()
                 && result.craftableCount > 0;
         Integer materials = priced ? result.buyCostCopper : null;
-        Integer sellValue = priced && result.revenueCopper > 0 ? result.revenueCopper : null;
+        // The sell value depends on the output quote alone; unknown ingredients only unknown Materials and Profit.
+        Integer sellValue = result != null && result.revenueCopper > 0 ? result.revenueCopper : null;
         Integer profit = materials != null && sellValue != null && !result.profitUnknown ? result.profitCopper : null;
         Integer roi = profit != null && materials > 0
                 ? Math.toIntExact(Math.floorDiv(Math.addExact(Math.multiplyExact(profit.longValue(), 100L),
