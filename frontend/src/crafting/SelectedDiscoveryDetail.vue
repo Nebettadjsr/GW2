@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed } from 'vue'
-import type { CraftingDiscoveryResolutionResponse, CraftingRow, MissingItem } from '@/api/types'
+import type { CraftingDiscoveryResolutionResponse, CraftingRow, DiscoveryPriceMode, MissingItem } from '@/api/types'
 import ItemIcon from '@/items/ItemIcon.vue'
 import CraftingResolution from './CraftingResolution.vue'
 import { formatCopper, formatSignedCopper, moneyTone, NO_VALUE } from './formatCopper'
@@ -12,6 +12,8 @@ const props = defineProps<{
   row: CraftingRow | null
   hiddenBySearch: boolean
   placeholder: string
+  /** The page's Prices setting: INSTANT (worst case) or LISTING (best case). */
+  priceMode: DiscoveryPriceMode | null
   resolutionPhase: ResolutionPhase
   resolutionDetail: CraftingDiscoveryResolutionResponse | null
   resolutionFailure: string | null
@@ -28,10 +30,15 @@ const personalRow = computed<CraftingRow | null>(() => {
   return detailRow !== null && detailRow.recipeId === props.row?.recipeId ? detailRow : null
 })
 const purchases = computed<MissingItem[] | null>(() => personalRow.value?.missingToBuyOne ?? null)
-const outputQuoteUnavailable = computed(() => {
-  const quote = props.row?.outputPrice
-  return quote === null || quote === undefined || (quote.buyUnitCopper === null && quote.sellUnitCopper === null)
-})
+const quote = computed(() => personalRow.value?.outputPrice ?? null)
+const listingMode = computed(() => props.priceMode === 'LISTING')
+const priceLabel = computed(() => `Price 1 item (${listingMode.value ? 'Listing sell' : 'Instant sell'})`)
+/** The quote's value for the page's Prices setting; Instant sell is the quote's buy side, Listing sell its sell side. */
+const unitPrice = computed(() => (listingMode.value ? quote.value?.sellUnitCopper : quote.value?.buyUnitCopper) ?? null)
+/** Only a loaded personal row without any quote is untradeable; while loading the value is just missing. */
+const outputQuoteUnavailable = computed(() =>
+  personalRow.value !== null && quote.value?.buyUnitCopper == null && quote.value?.sellUnitCopper == null
+)
 
 </script>
 
@@ -64,30 +71,29 @@ const outputQuoteUnavailable = computed(() => {
       <section class="detail__section" aria-labelledby="discovery-calculation-heading">
         <h3 class="sub-title" id="discovery-calculation-heading">Calculation</h3>
         <dl class="detail-values" data-test="discovery-detail-calculation">
-          <dt>Output sell value</dt>
-          <dd class="numeric" data-test="discovery-detail-output-revenue">{{ formatCopper(row.totalSellValueCopper) }}</dd>
-          <dt>Own materials</dt>
-          <dd class="numeric">{{ formatCopper(personalRow?.totalMatsSellValueCopper ?? null) }}</dd>
+          <dt class="info">{{ priceLabel }}</dt>
+          <dd class="numeric info" data-test="discovery-detail-unit-price">
+            <span v-if="outputQuoteUnavailable" data-test="discovery-detail-output-unavailable">
+              {{ NO_VALUE }}
+              <a v-if="wikiHref !== null" :href="wikiHref" target="_blank" rel="noopener noreferrer">Not available on TP<span class="visually-hidden"> (GW2 Wiki: {{ recipeLabel(row) }})</span></a>
+              <template v-else>Not available on TP</template>
+            </span>
+            <template v-else>{{ formatCopper(unitPrice) }}</template>
+          </dd>
+          <dt class="rule strong">Total sell value</dt>
+          <dd class="numeric rule strong"><span class="calc-positive" data-test="discovery-detail-output-revenue">{{ formatCopper(personalRow?.totalSellValueCopper ?? null) }}</span></dd>
+          <dt class="rule">Own materials</dt>
+          <dd class="numeric rule calc-negative" data-test="discovery-detail-own-materials">{{ formatCopper(personalRow?.totalMatsSellValueCopper ?? null) }}</dd>
           <dt>Bought materials</dt>
-          <dd class="numeric">{{ formatCopper(personalRow?.buyCostCopper ?? null) }}</dd>
-          <dt>Profit <span class="value-note">after 15% TP fees</span></dt>
-          <dd class="numeric">
+          <dd class="numeric calc-negative" data-test="discovery-detail-bought-materials">{{ formatCopper(personalRow?.buyCostCopper ?? null) }}</dd>
+          <dt class="strong">All materials</dt>
+          <dd class="numeric strong calc-negative" data-test="discovery-detail-all-materials">{{ formatCopper(personalRow?.totalMaterialsCopper ?? null) }}</dd>
+          <dt class="strong rule">Profit <span data-test="discovery-detail-fee-note">after 15% TP fees</span></dt>
+          <dd class="numeric strong rule">
             <span :class="`money money--${moneyTone(personalRow?.totalProfitCopper ?? null)}`" data-test="discovery-detail-profit">
               {{ formatSignedCopper(personalRow?.totalProfitCopper ?? null) }}
             </span>
           </dd>
-        </dl>
-      </section>
-
-      <section class="detail__section" aria-labelledby="discovery-price-heading">
-        <h3 class="sub-title" id="discovery-price-heading">Trading Post price / item</h3>
-        <p v-if="outputQuoteUnavailable" class="meta" data-test="discovery-detail-output-unavailable">
-          <strong>Not available on TP</strong> · {{ NO_VALUE }}
-          <a v-if="wikiHref !== null" :href="wikiHref" target="_blank" rel="noopener noreferrer">GW2 Wiki: {{ recipeLabel(row) }}</a>
-        </p>
-        <dl v-if="row.outputPrice !== null && (row.outputPrice.buyUnitCopper !== null || row.outputPrice.sellUnitCopper !== null)" class="detail-values" data-test="discovery-detail-output-quote">
-          <dt>Instant sell</dt><dd class="numeric">{{ formatCopper(row.outputPrice.buyUnitCopper) }}</dd>
-          <dt>Listing sell</dt><dd class="numeric">{{ formatCopper(row.outputPrice.sellUnitCopper) }}</dd>
         </dl>
       </section>
 
@@ -121,7 +127,15 @@ const outputQuoteUnavailable = computed(() => {
 .detail__heading { display: flex; align-items: center; gap: var(--space-2); }
 .detail__name { font-size: var(--text-lg); overflow-wrap: anywhere; }
 .detail__section { display: flex; flex-direction: column; gap: var(--space-2); padding-top: var(--space-3); border-top: 1px solid var(--color-border); }
-.value-note { display: block; color: var(--color-muted); font-size: var(--text-sm); font-weight: 400; }
+.detail-values { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--space-2) var(--space-3); margin: 0; align-items: baseline; }
+.detail-values dt, .detail-values dd { margin: 0; white-space: nowrap; }
+.detail-values dd a { margin-left: var(--space-2); font-size: var(--text-sm); }
+.detail-values .rule { padding-top: var(--space-2); border-top: 1px solid var(--color-border); }
+.detail-values .strong { font-weight: 700; }
+.detail-values .info, .detail-values .quiet { color: var(--color-muted); }
+.detail-values .quiet { font-size: var(--text-sm); }
+.calc-positive { color: var(--color-success, #6fdc9a); }
+.calc-negative { color: var(--color-danger, #ff7b72); }
 .material-list { display: flex; flex-direction: column; gap: var(--space-2); margin: 0; padding: 0; list-style: none; font-size: var(--text-sm); }
 .material-list li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--space-1) var(--space-3); }
 .material-name { display: flex; align-items: center; gap: var(--space-2); overflow-wrap: anywhere; }

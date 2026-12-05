@@ -975,7 +975,6 @@ async function run() {
       page,
       '[data-test="detail-calculation"]',
     );
-    const quoteText = await textOf(page, '[data-test="detail-output-quote"]');
     const labelRegions = [
       // `listingSell: false` in the echoed settings, so the price basis is named as the instant sell.
       [
@@ -987,14 +986,9 @@ async function run() {
           "Total sell value",
           "Own materials",
           "Bought materials",
-          "Materials",
-          "Profit",
+          "All materials",
+          "Profit after 15% TP fees",
         ],
-      ],
-      [
-        "the Trading Post quote",
-        quoteText,
-        ["Trading Post price / item", "Instant sell", "Listing sell"],
       ],
       [
         "the detail",
@@ -1041,12 +1035,13 @@ async function run() {
         text(document.querySelector(`[data-test="${test}"]`));
       return {
         totalNote: value("detail-total-profit-fee-note"),
-        allNotes: [...document.querySelectorAll(".value-note")].map(text),
+        allNotes: [
+          ...document.querySelectorAll('[data-test="detail-total-profit-fee-note"]'),
+        ].map(text),
         totalProfit: value("detail-total-profit"),
         totalSellValue: value("detail-total-sell-value"),
         ownMaterials: value("detail-own-material-cost"),
         buyCost: value("detail-buy-cost"),
-        quote: value("detail-output-quote"),
       };
     });
     check(
@@ -1064,16 +1059,13 @@ async function run() {
     check(
       fees.totalSellValue === "148g 14s 1c" &&
         fees.ownMaterials === "5g 18s 52c" &&
-        fees.buyCost === "9g 87s 65c" &&
-        fees.quote.includes("12g 0s 0c") &&
-        fees.quote.includes("13g 0s 0c"),
+        fees.buyCost === "9g 87s 65c",
       `A gross value was altered by the page: ${JSON.stringify(fees)}`,
     );
     check(
       !fees.totalSellValue.includes("TP fees") &&
         !fees.ownMaterials.includes("TP fees") &&
-        !fees.buyCost.includes("TP fees") &&
-        !fees.quote.includes("TP fees"),
+        !fees.buyCost.includes("TP fees"),
       "A gross value was labelled as being after fees.",
     );
     record(
@@ -1217,9 +1209,8 @@ async function run() {
     // The concise label carries the basis now; the paragraph that used to explain it is gone, and
     // the item count stays with the crafting values (DOMAIN_SPEC 2.1.1). 12 crafts of 1 item each.
     check(
-      (await textOf(page, '[data-test="detail-quote-heading"]')) ===
-        "Trading Post price / item",
-      "The Trading Post quote does not carry the concise per-item label.",
+      !(await page.locator('[data-test="selected-detail"]').innerText()).includes('Trading Post price / item'),
+      "The removed Trading Post price / item section is still on screen.",
     );
     check(
       (await page.$('[data-test="detail-quote-basis"]')) === null,

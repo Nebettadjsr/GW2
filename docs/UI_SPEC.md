@@ -361,8 +361,15 @@ Owner decision, 2026-12-01. Every result list with display filters (Crafting Pro
   Disciplines cell lists each discipline on its own line, without a comma ("Mystic Forge" is one line).
   The "⚠ unvalued material" hint sits below the Materials amount in the same cell and may wrap; an
   amount and its "≈"/"*" markers stay on one line. Discovery's Level header carries no note.
-  The SELECTED RESULT calculation list shows Own materials and Bought materials (all crafts) and, below
-  them, Materials, their sum.
+  The SELECTED RESULT "Calculation" box (Crafting Profit and Crafting Discovery; owner decision
+  2026-12-05) reads, in this order: "Price 1 item (Instant sell)" (or "(Listing sell)"), "No. craftable
+  Items" (Profit only; a Discovery result is one craft), a rule, "Total sell value" (green, bold), a
+  rule, "Own materials", "Bought materials" (red), "All materials" (red, bold; the sum), a rule,
+  and "Profit after 15% TP fees" (bold, green or red by sign). Research Notes rows, the estimate
+  and warnings keep their place. An output without a Trading Post price shows "—" and a "Not available
+  on TP" wiki link in the Price row. There is no separate "Trading Post price / item" section. Discovery
+  takes every figure from its personal resolution row, its price label and value from the page's Prices
+  setting (Worst case: Instant sell, Best case: Listing sell), and shows "—" while that row loads.
 - **Hide recipes not allowed.** The display filter gets an (i): "Recipes you can't craft yet: not
   learned, or no character has the discipline at the required level."
 - **Crafting Discovery, no character with a discipline:** "No character has a crafting discipline

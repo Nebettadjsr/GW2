@@ -107,7 +107,8 @@ describe('CraftingDiscoveryScreen', () => {
     expect(wrapper.find('[data-test="discovery-detail-totals"]').exists()).toBe(false)
     expect(wrapper.find('[data-test="discovery-detail-calculation"]').exists()).toBe(true)
     expect(wrapper.find('[data-test="discovery-detail-output-quantity"]').exists()).toBe(false)
-    expect(wrapper.find('[data-test="discovery-detail-output-revenue"]').text()).toBe('6s 0c')
+    // The box reads the personal resolution row (profitableRow: 22s 22c), never the market row's 6s 0c.
+    expect(wrapper.find('[data-test="discovery-detail-output-revenue"]').text()).toBe('22s 22c')
     expect(wrapper.find('[data-test="discovery-detail-profit"]').exists()).toBe(true)
     expect(wrapper.text()).not.toContain('Crafts possible')
     expect(wrapper.text()).not.toContain('FOR ALL')
@@ -323,6 +324,8 @@ describe('CraftingDiscoveryScreen', () => {
     }
     expect(normalized(wrapper, '[data-test="discovery-table"]')).not.toContain('PRICE_UNAVAILABLE')
 
+    api.discoveryResolutionHandler = (request) =>
+      Promise.resolve(discoveryResolutionResponse(request, { row: priceUnavailableRow }))
     await selectRecipe(wrapper, priceUnavailableRow.outputName as string)
     expect(wrapper.find('[data-test="discovery-detail-status"]').exists()).toBe(false)
     expect(wrapper.find('[data-test="discovery-detail-state-code"]').exists()).toBe(false)
@@ -347,12 +350,45 @@ describe('CraftingDiscoveryScreen', () => {
     await selectRecipe(wrapper, profitableRow.outputName as string)
 
     expect(wrapper.find('[data-test="discovery-detail-profit"]').text()).toBe('+9s 0c')
-    expect(wrapper.find('[data-test="discovery-detail-calculation"]').text()).toContain('Output sell value')
-    expect(wrapper.find('[data-test="discovery-detail-calculation"]').text()).toContain('after 15% TP fees')
-    const quote = wrapper.find('[data-test="discovery-detail-output-quote"]')
-    expect(quote.findAll('dd').map((value) => value.text())).toEqual(['3s 60c', '4s 20c'])
+    const calculation = normalized(wrapper, '[data-test="discovery-detail-calculation"]')
+    expect(wrapper.findAll('[data-test="discovery-detail-calculation"] dt').map((label) => label.text().replace(/\s+/g, ' '))).toEqual([
+      'Price 1 item (Instant sell)',
+      'Total sell value',
+      'Own materials',
+      'Bought materials',
+      'All materials',
+      'Profit after 15% TP fees'
+    ])
+    expect(calculation).not.toContain('No. craftable Items')
+    expect(wrapper.find('[data-test="discovery-detail-fee-note"]').text()).toBe('after 15% TP fees')
+    // Instant sell is the quote's 3s 60c.
+    expect(wrapper.find('[data-test="discovery-detail-unit-price"]').text()).toBe('3s 60c')
+    expect(wrapper.find('[data-test="discovery-detail-output-revenue"]').text()).toBe('22s 22c')
+    expect(wrapper.find('[data-test="discovery-detail-all-materials"]').text()).toBe('8s 50c')
+    expect(wrapper.text()).not.toContain('Trading Post price / item')
+    expect(wrapper.find('[data-test="discovery-detail-output-quote"]').exists()).toBe(false)
     expect(wrapper.find('[data-test="tree-node"][data-path="0.0"]').find('[data-test="node-wiki"]').attributes('href')).toContain('Copper%20Ore')
     expect(wrapper.find('[data-test="tree-node"][data-path="0.0"]').find('[data-test="node-sourcing"]').text()).toContain('From stock \u00d72')
+  })
+
+  it('namesTheListingSellPriceForBestCaseAndKeepsTheSpaceWhileTheDetailLoads', async () => {
+    const api = new FakeCraftingApi()
+    const wrapper = await openScreen(api)
+    await wrapper.find('[data-test="discovery-setting-priceMode"]').setValue('LISTING')
+    await flushPromises()
+    api.discoveryResolutionHandler = () => new Promise(() => {})
+    await selectRecipe(wrapper, profitableRow.outputName as string)
+
+    // Still loading: every personal figure is missing ("—"), the labels keep their place.
+    expect(wrapper.find('[data-test="discovery-detail-calculation"] dt').text()).toBe('Price 1 item (Listing sell)')
+    expect(wrapper.find('[data-test="discovery-detail-unit-price"]').text()).toBe('—')
+    expect(wrapper.find('[data-test="discovery-detail-output-revenue"]').text()).toBe('—')
+    expect(wrapper.find('[data-test="discovery-detail-output-unavailable"]').exists()).toBe(false)
+
+    api.discoveryResolutionHandler = (request) => Promise.resolve(discoveryResolutionResponse(request))
+    await selectRecipe(wrapper, lessProfitableRow.outputName as string)
+    await selectRecipe(wrapper, profitableRow.outputName as string)
+    expect(wrapper.find('[data-test="discovery-detail-unit-price"]').text()).toBe('4s 20c')
   })
 
   it('showsALossWithItsSignAndBothSuppliedMaterialListsUnderTheirOwnBases', async () => {

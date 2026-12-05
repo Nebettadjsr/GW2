@@ -136,13 +136,12 @@ describe('SelectedResultDetail', () => {
 
     // Total profit carries the fee note; this compact view does not repeat per-craft profit.
     expect(detail.find('[data-test="detail-total-profit-fee-note"]').text()).toBe('after 15% TP fees')
-    expect(detail.findAll('.value-note')).toHaveLength(1)
+    expect(detail.findAll('[data-test="detail-total-profit-fee-note"]')).toHaveLength(1)
 
     // The gross values keep their own labels with no note: output revenue, the total sell value and
     // the market quotes are the backend's gross figures and are never described as net of a fee.
     expect(detail.find('[data-test="detail-total-sell-value"]').text()).toBe('22s 22c')
-    expect(detail.find('[data-test="detail-quote-heading"]').text()).toBe('Trading Post price / item')
-    expect(detail.find('[data-test="detail-output-quote"]').text()).not.toContain('TP fees')
+    expect(detail.find('[data-test="detail-calculation"]').text()).not.toContain('Profit before TP fees after')
 
     // The profits themselves are still the supplied values; the note describes them, it does not
     // license this component to deduct anything of its own.
@@ -210,7 +209,7 @@ describe('SelectedResultDetail', () => {
     expect(detail.find('[data-test="detail-buy-cost"]').text()).toBe('—')
     expect(detail.find('[data-test="detail-total-profit"]').classes()).toContain('money--none')
     expect(detail.find('[data-test="detail-state-code"]').exists()).toBe(false)
-    expect(detail.find('[data-test="detail-output-quote"]').text()).toContain('No quote supplied')
+    expect(detail.find('[data-test="detail-output-unavailable"]').text()).toContain('—')
   })
 
   it('keepsMaterialPriceInformationWhileRowStateIsTechnicalOnly', () => {
@@ -339,21 +338,40 @@ describe('SelectedResultDetail', () => {
     expect(buyCost.text()).toBe('2s 50c')
   })
 
-  it('namesTheTradingPostQuoteWithTheConciseItemLabel', () => {
-    // The recipe produces 2 per craft, so per item and per craft are a distinction worth keeping —
-    // the label carries it, and the output quantity stays with the crafting values (DOMAIN_SPEC
-    // 2.1.1), instead of a paragraph explaining both.
-    const detail = detailOf(lessProfitableRow)
+  it('showsTheCalculationRowsInOrderWithBoldTotalsAndNoTradingPostSection', () => {
+    const detail = detailOf(lessProfitableRow, null, DEFAULT_SETTINGS)
+    const calculation = detail.find('[data-test="detail-calculation"]')
 
-    expect(detail.find('[data-test="detail-quote-heading"]').text()).toBe('Trading Post price / item')
-    const quote = detail.find('[data-test="detail-output-quote"]').text()
-      expect(quote).not.toContain('Instant buy')
-    expect(quote).toContain('4s 70c')
-    expect(quote).toContain('Instant sell')
-    expect(detail.find('[data-test="detail-quote-basis"]').exists()).toBe(false)
+    expect(calculation.findAll('dt').map((label) => label.text().replace(/\s+/g, ' '))).toEqual([
+      'Price 1 item (Instant sell)',
+      'No. craftable Items',
+      'Total sell value',
+      'Own materials',
+      'Bought materials',
+      'All materials',
+      'Profit after 15% TP fees'
+    ])
+    const boldLabels = calculation.findAll('dt.calculation__strong').map((label) => label.text().replace(/\s+/g, ' '))
+    expect(boldLabels).toEqual(['Total sell value', 'All materials', 'Profit after 15% TP fees'])
+    expect(calculation.findAll('dd.calculation__strong')).toHaveLength(3)
+    expect(detail.text()).not.toContain('Trading Post price / item')
+    expect(detail.find('[data-test="detail-output-quote"]').exists()).toBe(false)
+    expect(detail.find('[data-test="detail-quote-heading"]').exists()).toBe(false)
+    expect(detail.find('[data-test="detail-output-unavailable"]').exists()).toBe(false)
+  })
 
-    expect(detail.find('[data-test="detail-calculation"]').text()).toContain('Items')
-    expect(detail.find('[data-test="detail-calculation"]').text()).toContain('6')
+  it('showsNoProfitBeforeFeesRowUntilTheBackendSuppliesIt', () => {
+    const detail = detailOf({ ...profitableRow, totalSellValueCopper: 63_226, totalMaterialsCopper: 32_260 })
+    expect(detail.find('[data-test="detail-calculation"]').text()).not.toContain('Profit before TP fees')
+  })
+
+  it('showsADashAndTheWikiLinkInThePriceRowOfAnUntradeableOutput', () => {
+    const detail = detailOf(priceUnavailableRow)
+    const price = detail.find('[data-test="detail-output-unavailable"]')
+
+    expect(price.text()).toContain('—')
+    expect(price.text()).toContain('Not available on TP')
+    expect(price.find('a').attributes('href')).toContain('Mystic%20Curio')
   })
 
   it('linksToTheWikiOnlyWhenTheBackendNamedTheItem', () => {

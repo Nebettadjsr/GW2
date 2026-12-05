@@ -254,7 +254,12 @@ function materialQuoteText(item: MissingItem): string {
             Price {{ calculationSellPriceLabel }}
           </dt>
           <dd class="numeric calculation__info">
-            {{ formatCopper(row.revenueCopper) }}
+            <span v-if="outputQuoteUnavailable" data-test="detail-output-unavailable">
+              {{ NO_VALUE }}
+              <a v-if="wikiHref !== null" :href="wikiHref" target="_blank" rel="noopener noreferrer">Not available on TP<span class="visually-hidden"> (GW2 Wiki: {{ recipeLabel(row) }})</span></a>
+              <template v-else>Not available on TP</template>
+            </span>
+            <template v-else>{{ formatCopper(row.revenueCopper) }}</template>
           </dd>
 
           <dt class="calculation__info">
@@ -267,10 +272,10 @@ function materialQuoteText(item: MissingItem): string {
           <dd v-if="stopReason !== null" class="calculation__reason" data-test="order-book-stop-reason">{{ stopReason }}</dd>
 
           <!-- Revenue -->
-          <dt class="calculation__subtotal">
+          <dt class="calculation__subtotal calculation__strong">
             Total sell value
           </dt>
-          <dd class="numeric calculation__subtotal">
+          <dd class="numeric calculation__subtotal calculation__strong">
             <span
               class="calc-positive"
               data-test="detail-total-sell-value"
@@ -280,10 +285,10 @@ function materialQuoteText(item: MissingItem): string {
           </dd>
 
           <!-- Costs -->
-          <dt>
+          <dt class="calculation__subtotal">
             Own materials
           </dt>
-          <dd class="numeric">
+          <dd class="numeric calculation__subtotal">
             <span
               v-if="row.totalMatsSellValueCopper !== null"
               class="calc-negative"
@@ -330,25 +335,19 @@ function materialQuoteText(item: MissingItem): string {
             </span>
           </dd>
 
-          <!-- Materials = Own materials + Bought materials (+ estimated notes): the table's Materials column. -->
-          <dt class="calculation__subtotal">
-            Materials
+          <!-- All materials = Own materials + Bought materials (+ estimated notes): the table's Materials column. -->
+          <dt class="calculation__strong">
+            All materials
           </dt>
-          <dd class="numeric calculation__subtotal">
+          <dd class="numeric calculation__strong">
             <span class="calc-negative" data-test="detail-materials">
               {{ formatCopper(row.totalMaterialsCopper) }}
             </span>
           </dd>
 
           <!-- Result -->
-          <dt class="calculation__result">
-            Profit
-            <span
-              class="value-note"
-              data-test="detail-total-profit-fee-note"
-            >
-              after 15% TP fees
-            </span>
+          <dt class="calculation__strong">
+            Profit <span data-test="detail-total-profit-fee-note">after 15% TP fees</span>
             <span
               v-if="row.currencyCosts && row.currencyCosts.costs.length && row.currencyCosts.goldMarginIsConditional"
               class="value-note"
@@ -358,7 +357,7 @@ function materialQuoteText(item: MissingItem): string {
             </span>
           </dt>
 
-          <dd class="numeric calculation__result">
+          <dd class="numeric calculation__strong">
             <span
               :class="`money money--${moneyTone(row.totalProfitCopper)}`"
               data-test="detail-total-profit"
@@ -393,37 +392,6 @@ function materialQuoteText(item: MissingItem): string {
         >
           No craft is currently possible; figures describe one hypothetical craft.
         </p>
-
-        <!-- TP prices -->
-        <div
-          class="tp-prices"
-          data-test="detail-output-quote"
-        >
-          <h4 class="tp-prices__heading" data-test="detail-quote-heading">
-            Trading Post price / item
-          </h4>
-
-          <p
-            v-if="outputQuoteUnavailable"
-            class="meta"
-            data-test="detail-output-unavailable"
-          >
-            <strong>Not available on TP</strong> · No quote supplied
-            <a v-if="wikiHref !== null" :href="wikiHref" target="_blank" rel="noopener noreferrer">GW2 Wiki: {{ recipeLabel(row) }}</a>
-          </p>
-
-          <dl v-if="row.outputPrice !== null && (row.outputPrice.buyUnitCopper !== null || row.outputPrice.sellUnitCopper !== null)" class="tp-prices__values">
-            <dt>Instant sell</dt>
-            <dd class="numeric">
-              {{ formatCopper(row.outputPrice.buyUnitCopper) }}
-            </dd>
-
-            <dt>Listing sell</dt>
-            <dd class="numeric">
-              {{ formatCopper(row.outputPrice.sellUnitCopper) }}
-            </dd>
-          </dl>
-        </div>
       </section>
 
       <!-- Crafting resolution -->
@@ -590,17 +558,25 @@ function materialQuoteText(item: MissingItem): string {
   color: var(--color-muted);
 }
 
-/* First accounting result. */
+/* A group of the accounting list starts under a rule. */
 .calculation__subtotal {
   padding-top: var(--space-2);
   border-top: 1px solid var(--color-border);
 }
 
-/* Final accounting result. */
-.calculation__result {
-  padding-top: var(--space-2);
-  border-top: 1px solid var(--color-border);
-  font-weight: 600;
+.calculation__strong {
+  font-weight: 700;
+}
+
+/* Profit before fees is a stepping stone, so it is smaller and grey. */
+.calculation__quiet {
+  color: var(--color-muted);
+  font-size: var(--text-sm);
+}
+
+.calculation dd a {
+  margin-left: var(--space-2);
+  font-size: var(--text-sm);
 }
 
 .value-note {
@@ -620,41 +596,6 @@ function materialQuoteText(item: MissingItem): string {
 
 .calc-negative {
   color: var(--color-danger, #ff7b72);
-}
-
-/* TP prices */
-
-.tp-prices {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-2);
-  padding-top: var(--space-3);
-  border-top: 1px solid var(--color-border);
-}
-
-.tp-prices__heading {
-  margin: 0;
-  color: var(--color-muted);
-  font-size: var(--text-sm);
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
-}
-
-.tp-prices__values {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  gap: var(--space-2) var(--space-3);
-  margin: 0;
-}
-
-.tp-prices__values dt,
-.tp-prices__values dd {
-  margin: 0;
-}
-
-.tp-prices__values dd {
-  white-space: nowrap;
 }
 
 /* Shopping list */
