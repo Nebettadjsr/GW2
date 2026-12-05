@@ -49,6 +49,8 @@ export interface CraftingDiscoveryState {
   selectedScopeId: Ref<string | null>
   settings: Ref<EffectiveDiscoverySettings | null>
   rows: Ref<readonly CraftingRow[]>
+  /** Recipe ids the selected character can discover with owned materials alone (the display filter). */
+  ownedRecipeIds: Ref<ReadonlySet<number>>
   effectiveScope: Ref<EffectiveDiscoveryScope | null>
   isLoading: Ref<boolean>
   /** True while `refreshNow()` runs (account refresh, polling, recalculation). */
@@ -81,6 +83,7 @@ export function useCraftingDiscovery(
   const selectedScopeId = ref<string | null>(null)
   const settings = ref<EffectiveDiscoverySettings | null>(null)
   const rows = shallowRef<readonly CraftingRow[]>([])
+  const ownedRecipeIds = shallowRef<ReadonlySet<number>>(new Set())
   const effectiveScope = ref<EffectiveDiscoveryScope | null>(null)
   const isLoading = ref(false)
   const isRefreshing = ref(false)
@@ -345,6 +348,7 @@ export function useCraftingDiscovery(
       return
     }
     rows.value = response.rows
+    ownedRecipeIds.value = new Set(response.ownedRecipeIds ?? [])
     hasResult.value = true
     requestError.value = null
   }
@@ -361,6 +365,7 @@ export function useCraftingDiscovery(
     selectedScopeId,
     settings,
     rows,
+    ownedRecipeIds,
     effectiveScope,
     isLoading,
     isRefreshing,
@@ -409,19 +414,14 @@ export function useCraftingDiscovery(
 }
 
 /**
- * The four settings the Discovery route accepts, taken from its own echo.
+ * The setting the Discovery route accepts, taken from its own echo.
  *
  * `allowDailyCrafts` is dropped on purpose: Discovery fixes it and does not accept it as an
  * input, so echoing it back would send the route a field it does not have. No Profit-only setting is
  * reachable from here at all — this client cannot build one.
  */
 export function settingsRequestOf(settings: EffectiveDiscoverySettings): DiscoverySettingsRequest {
-  return {
-    useOwnMats: settings.useOwnMats,
-    allowBuying: settings.allowBuying,
-    listingSell: settings.listingSell,
-    listingBuy: settings.listingBuy
-  }
+  return { priceMode: settings.priceMode }
 }
 
 /** The backend's own signal that a refresh is needed which this keyless read could not admit. */

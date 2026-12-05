@@ -2,8 +2,9 @@
 import { computed } from 'vue'
 import type { CraftingRow } from '@/api/types'
 import ItemIcon from '@/items/ItemIcon.vue'
-import { formatCopper, formatSignedCopper, moneyTone } from './formatCopper'
+import { formatCopper, formatPercent, formatSignedCopper, moneyTone } from './formatCopper'
 import { estimatedHint, incompleteNote, isWorkLimited, recipeLabel } from './recipeLabel'
+import { DISCOVERY_COLUMNS } from './discoveryColumns'
 import type { DiscoverySortKey, SortDirection } from './useDiscoveryTableView'
 
 /**
@@ -48,6 +49,8 @@ const displayRows = computed(() =>
     sellValue: formatCopper(row.totalSellValueCopper),
     profit: formatSignedCopper(row.totalProfitCopper),
     profitTone: moneyTone(row.totalProfitCopper),
+    roi: formatPercent(row.roiPercent),
+    roiTone: moneyTone(row.roiPercent),
     estimated: row.expectedYield?.estimated === true,
     estimatedTitle: estimatedHint(row),
     incomplete: isWorkLimited(row),
@@ -55,21 +58,8 @@ const displayRows = computed(() =>
   }))
 )
 
-interface Column {
-  key: DiscoverySortKey
-  label: string
-  /** A qualifier for the recipe level. */
-  note?: string
-  numeric: boolean
-}
-
-const columns: Column[] = [
-  { key: 'outputName', label: 'Recipe', numeric: false },
-  { key: 'minRating', label: 'Level', note: 'recipe minimum', numeric: true },
-  { key: 'buyCostCopper', label: 'Materials to buy', numeric: true },
-  { key: 'totalSellValueCopper', label: 'Sell value', numeric: true },
-  { key: 'totalProfitCopper', label: 'Profit', numeric: true }
-]
+const columns = DISCOVERY_COLUMNS
+type Column = (typeof columns)[number]
 
 function ariaSort(
   column: Column,
@@ -184,6 +174,9 @@ function onRowClick(event: MouseEvent, recipeId: number): void {
         </td>
         <td class="numeric" data-test="discovery-profit">
           <span :class="`money money--${row.profitTone}`">{{ row.profit }}</span>
+        </td>
+        <td class="numeric" data-test="discovery-roi">
+          <span :class="`money money--${row.roiTone}`">{{ row.roi }}</span>
         </td>
       </tr>
     </tbody>

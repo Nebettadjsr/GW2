@@ -281,10 +281,16 @@ class CraftingDiscoveryResolutionDetailTest {
         assertEquals(CraftingResolutionDetail.Status.AVAILABLE, detail.status(),
                 "a blocked explanation still exists and must not be reported as absent");
         assertNotNull(detail.explanation().root());
-        assertFalse(detail.explanation().root().blockedReasons().isEmpty());
+        // Buying is always allowed here, so the unpriced purchase is blocked on the ingredient below the root.
+        assertTrue(anyBlockedReason(detail.explanation().root()));
         // The row for the same operation says no craft completed - the two are separate facts.
         assertEquals(0, detail.row().craftableCount);
         assertEquals(BlockedReason.PRICE_UNAVAILABLE, detail.row().blockedReason);
+    }
+
+    private static boolean anyBlockedReason(craft.CraftTraceNode node) {
+        return !node.blockedReasons().isEmpty() || !node.states().isEmpty() || node.children().stream().anyMatch(
+                CraftingDiscoveryResolutionDetailTest::anyBlockedReason);
     }
 
     @Test

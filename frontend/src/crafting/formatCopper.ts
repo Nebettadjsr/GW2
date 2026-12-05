@@ -52,3 +52,8 @@ export function moneyTone(copper: number | null | undefined): MoneyTone {
   if (copper === null || copper === undefined || copper === 0) return 'none'
   return copper > 0 ? 'gain' : 'loss'
 }
+
+/** A whole percent such as `27 %`, signed only when negative; a value the backend did not supply stays the missing marker. */
+export function formatPercent(percent: number | null | undefined): string {
+  return percent === null || percent === undefined ? NO_VALUE : `${percent} %`
+}

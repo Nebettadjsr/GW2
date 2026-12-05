@@ -62,10 +62,7 @@ export function discoveryCalculationKey(inputs: DiscoveryCalculationInputs | nul
     scope.discipline,
     scope.characterName,
     scope.rating,
-    settings.useOwnMats,
-    settings.allowBuying,
-    settings.listingSell,
-    settings.listingBuy,
+    settings.priceMode,
     settings.allowDailyCrafts
   ])
 }

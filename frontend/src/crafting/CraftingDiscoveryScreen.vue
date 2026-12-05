@@ -7,6 +7,7 @@ import type { EffectiveDiscoverySettings } from '@/api/types'
 import TradingPostPriceDisclaimer from '@/items/TradingPostPriceDisclaimer.vue'
 import PageHeader from '@/shell/PageHeader.vue'
 import StaleDataStatus from '@/shell/StaleDataStatus.vue'
+import HiddenByFilters from '@/shell/HiddenByFilters.vue'
 import ListLimitControls from './ListLimitControls.vue'
 import DiscoveryScopeSelector from './DiscoveryScopeSelector.vue'
 import DiscoverySettingsForm from './DiscoverySettingsForm.vue'
@@ -34,7 +35,7 @@ const discovery = useCraftingDiscovery(props.api, {
   hasKey: hasStoredKey
 })
 const ingredientRecipeIds = ref<ReadonlySet<number>>(new Set())
-const table = useDiscoveryTableView(discovery.rows, ingredientRecipeIds)
+const table = useDiscoveryTableView(discovery.rows, ingredientRecipeIds, discovery.ownedRecipeIds)
 useIngredientSearch(props.api, table.searchText, ingredientRecipeIds)
 const resolution = useDiscoveryResolution(props.api)
 
@@ -166,6 +167,10 @@ function onSort(key: DiscoverySortKey): void {
   table.toggleSort(key)
 }
 
+function onOnlyOwnedChange(event: Event): void {
+  if (event.target instanceof HTMLInputElement) table.onlyOwned.value = event.target.checked
+}
+
 function onSelect(recipeId: number): void {
   table.select(recipeId)
 }
@@ -237,6 +242,15 @@ const refreshState = computed<'idle' | 'refreshing' | 'loading' | 'failed'>(() =
               :value="table.searchText.value"
               @input="onSearchInput"
             />
+          </label>
+          <label class="check-row">
+            <input
+              type="checkbox"
+              data-test="discovery-only-owned"
+              :checked="table.onlyOwned.value"
+              @change="onOnlyOwnedChange"
+            />
+            <span>Only with owned materials</span>
           </label>
           <ListLimitControls
             :max-displayed="table.maxDisplayed.value"
@@ -343,6 +357,7 @@ const refreshState = computed<'idle' | 'refreshing' | 'loading' | 'failed'>(() =
               @select="onSelect"
             />
           </div>
+          <HiddenByFilters :count="table.hiddenByFiltersCount.value" @show="table.showHiddenByFilters()" />
         </template>
       </section>
 
@@ -401,6 +416,12 @@ const refreshState = computed<'idle' | 'refreshing' | 'loading' | 'failed'>(() =
   display: flex;
   flex-direction: column;
   gap: var(--space-3);
+}
+
+.check-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
 }
 
 .search {

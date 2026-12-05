@@ -53,11 +53,7 @@ const DAILY_FIXED = true
 
 /** Discovery's own echoed defaults — deliberately not Crafting Profit's. */
 const DEFAULT_SETTINGS = {
-  useOwnMats: true,
-  allowBuying: true,
-  maxBuyCopper: 200_000,
-  listingSell: false,
-  listingBuy: false,
+  priceMode: 'INSTANT',
   allowDailyCrafts: DAILY_FIXED
 }
 

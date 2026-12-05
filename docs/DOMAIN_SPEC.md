@@ -307,24 +307,44 @@ that cannot be learned through normal ingredient-combination discovery, includin
 vendor/scroll-only recipes. The browser must not reimplement these rules.
 
 Discovery evaluates exactly one discovery attempt for each candidate using the
-selected character for discipline, eligibility and owned inventory. There is no
-independent inventory-character selection, cumulative purchase budget, or
-craftable-count concept. One attempt may produce multiple output items; use the
+selected character for discipline and eligibility. There is no independent
+inventory-character selection, cumulative purchase budget, or craftable-count
+concept. One attempt may produce multiple output items; use the
 recipe's output quantity when valuing its result.
 
-Show item/recipe name, recipe level, materials-to-buy cost, output sell value and
-profit for the one attempt from authoritative backend values. Offer sorting by
-recipe level, materials-to-buy cost, output sell value and profit, plus
-search/filtering to narrow the list.
+Discovery answers "is this recipe profitable in principle?", independent of what
+the player owns (owner decision 2026-12-05). The table shows, in this order:
+recipe name, recipe level, Materials, Sell value, Profit and ROI for the one
+attempt from authoritative backend values. Offer sorting by each of these
+columns, plus search/filtering to narrow the list. ROI is Profit divided by
+Materials in whole percent; it is "—" when Materials is 0 or Profit is "—".
+Rows whose sort value is "—" sort after every row with a value, in both
+directions.
+
+The calculation has one price setting, "Prices", for both sides: "Worst case –
+instant" (default) values ingredients at the instant-buy price and the output at
+the instant-sell price; "Best case – listing" values ingredients at the buy-order
+price and the output at the listing price. Profit = output value x output count
+- 15 % TP fee - Materials, and never depends on the inventory. Materials is the
+market value of all ingredients of one attempt in the selected mode; an
+ingredient that cannot be traded counts at its crafting cost (same mode, same
+rule, recursively) when every part below it has a price, otherwise Materials and
+Profit are "—". An output that cannot be sold (account bound or no Trading Post
+price) has "—" for Sell value and Profit, never 0.
 Keep leveling relevance separate from profitability per sections 37-38; do not
 invent an XP/profit score or make negative profit a discovery exclusion rule.
 Preserve valid scope, search and sort selections on refresh under section 2.2.1.
 
-Reuse applicable owned-material, buying and Trading Post price-mode controls.
-There is no Discovery budget control; this does not change Crafting Profit's
-max-buy behavior. Use the selected character as the sole inventory context.
+The CALCULATION box offers only "Character / discipline" and "Prices"; there is
+no own-materials, buying, sell-price, buy-price or budget control (this does not
+change Crafting Profit). The DISPLAYED RESULTS box has the display filter "Only
+with owned materials" (default off): it keeps only recipes the selected character
+can discover with owned materials without buying, changes no number and counts as
+a display filter. The selected character is the sole inventory context of that
+filter and of the selected-result detail.
 Selection uses recipe identity, not table position. Where supported by supplied
-data, details show recipe information, material requirements, owned/missing
+data, details show the personal view (own materials used, buying allowed, costs in
+the selected price mode): recipe information, material requirements, owned/missing
 quantities, buy requirements/costs, the resolution tree, shopping/material lists
 and the same actionable item statuses as Crafting Profit. Follow the fresh-detail
 consistency contract in ARCHITECTURE.md; do not derive missing economics.
@@ -1430,7 +1450,11 @@ from:
 materials that must be purchased
 ```
 
-The displayed cash requirement should represent the additional money necessary under the selected settings.
+In the Discovery table, "Materials" is the market value of all ingredients of one
+attempt in the selected price mode and does not depend on what is owned
+(section 2.2.2). The owned/missing split and the cash requirement belong to the
+selected-result detail: its to-buy cost is the additional money necessary with
+own materials used and buying allowed, in the selected price mode.
 
 Owned materials may still have economic opportunity cost.
 
@@ -1453,6 +1477,12 @@ unlock recipe + gain crafting progress/XP
 Therefore a negative immediate crafting profit does not make a discovery invalid.
 
 Profit is informational rather than an eligibility rule.
+
+The table's profit is market-based and inventory-independent (section 2.2.2):
+output value x output count - 15 % TP fee - Materials, with one price mode for
+both sides. An untradeable ingredient counts at its crafting cost when every part
+below it has a price, otherwise the profit is unknown ("—"); an unsellable output
+has no sell value and no profit ("—"), never 0.
 
 Any Trading Post sale revenue in this profit comparison follows section 25.
 
