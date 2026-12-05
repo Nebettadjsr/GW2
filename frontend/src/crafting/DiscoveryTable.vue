@@ -45,7 +45,7 @@ const displayRows = computed(() =>
 
 const columns: MarketColumn<DiscoverySortKey>[] = [
   { key: 'outputName', label: 'Recipe', numeric: false },
-  { key: 'minRating', label: 'Level', note: 'recipe minimum', numeric: true },
+  { key: 'minRating', label: 'Level', numeric: true },
   ...moneyColumns()
 ]
 

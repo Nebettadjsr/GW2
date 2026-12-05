@@ -44,7 +44,7 @@ const displayRows = computed(() =>
     outputItemId: row.outputItemId,
     iconUrl: row.iconUrl,
     name: recipeLabel(row),
-    disciplines: sourceLabel(row),
+    disciplines: sourceLabel(row).split(/,\s*/).filter((part) => part !== ''),
     forge: isForgeRow(row),
     estimated: row.expectedYield?.estimated === true,
     estimatedTitle: estimatedHint(row),
@@ -122,7 +122,9 @@ function onRowClick(event: MouseEvent, recipeId: number): void {
           :incomplete-title="row.incompleteTitle"
           @select="emit('select', $event)"
         />
-        <td>{{ row.disciplines }}</td>
+        <td>
+          <span v-for="discipline in row.disciplines" :key="discipline" class="discipline">{{ discipline }}</span>
+        </td>
         <td class="numeric" data-test="craftable-count">
           <span class="craft-count">{{ row.craftable }}</span>
           <!-- The space is reserved in every row, so the marker appearing or going never shifts the list. -->

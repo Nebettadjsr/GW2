@@ -266,7 +266,7 @@ describe('CraftingDiscoveryScreen', () => {
       .map((th) => th.text().replace(/[▲▼]/g, '').replace(/\s+/g, ' ').trim())
     expect(headers).toEqual([
       'Recipe',
-      'Level recipe minimum',
+      'Level',
       'Materials',
       'Sell value',
       'Profit',
