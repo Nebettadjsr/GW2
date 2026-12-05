@@ -359,16 +359,18 @@ public class CraftingProfitService {
                 books.put(item, toDomainBook(s.book()));
             }
             if (loading || unavailable) {
-                // A missing book keeps the row loading until retrieval has failed; otherwise it is unavailable.
-                craft.OrderBookResult.State state = loading && !orderBookRetrievalFailed
-                        ? craft.OrderBookResult.State.LOADING : craft.OrderBookResult.State.UNAVAILABLE;
+                // An empty book makes the row unavailable at once (AC-OB-10); a missing book only keeps it
+                // loading until retrieval has failed.
+                boolean missingBookFailed = loading && orderBookRetrievalFailed;
+                craft.OrderBookResult.State state = unavailable || missingBookFailed
+                        ? craft.OrderBookResult.State.UNAVAILABLE : craft.OrderBookResult.State.LOADING;
                 out.put(id, unit.withOrderBook(new craft.OrderBookResult(state, null, ids, version)));
                 if (state == craft.OrderBookResult.State.UNAVAILABLE) {
                     if (!emptyItems.isEmpty()) {
                         tally.noListingsRows++;
                         tally.noListings.addAll(emptyItems);
                     }
-                    if (!missingItems.isEmpty()) {
+                    if (missingBookFailed) {
                         tally.retrievalFailedRows++;
                         tally.retrievalFailed.addAll(missingItems);
                     }
