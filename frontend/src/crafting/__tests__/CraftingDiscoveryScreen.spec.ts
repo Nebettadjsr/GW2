@@ -8,6 +8,7 @@ import DiscoveryTable from '../DiscoveryTable.vue'
 import {
   FakeCraftingApi,
   deferred,
+  discoveryResolutionResponse,
   discoveryRows,
   echoedDiscoveryResponse,
   lessProfitableRow,
@@ -356,6 +357,9 @@ describe('CraftingDiscoveryScreen', () => {
 
   it('showsALossWithItsSignAndBothSuppliedMaterialListsUnderTheirOwnBases', async () => {
     const api = new FakeCraftingApi()
+    // The detail's personal values come from the resolution response's row, not the market row.
+    api.discoveryResolutionHandler = (request) =>
+      Promise.resolve(discoveryResolutionResponse(request, { row: lossRow }))
     const wrapper = await openScreen(api)
 
     await selectRecipe(wrapper, lossRow.outputName as string)
@@ -630,6 +634,8 @@ describe('CraftingDiscoveryScreen', () => {
     expect(wrapper.find('[data-test="discovery-detail-profit"]').text()).toBe('+9s 0c')
 
     withRows(api, [{ ...profitableRow, totalProfitCopper: 111 }, lessProfitableRow])
+    api.discoveryResolutionHandler = (request) =>
+      Promise.resolve(discoveryResolutionResponse(request, { row: { ...profitableRow, totalProfitCopper: 111 } }))
     await wrapper.find('[data-test="stale-refresh"]').trigger('click')
     await flushPromises()
 
