@@ -4,9 +4,6 @@ package web.dto;
 public record CraftingDiscoveryRequest(ScopeDto scope, SettingsDto settings) {
     public record ScopeDto(String discipline, String characterName, Integer rating) { }
 
-    /** Discovery evaluates one attempt and therefore has no cumulative max-buy budget. */
-    public record SettingsDto(Boolean useOwnMats,
-                              Boolean allowBuying,
-                              Boolean listingSell,
-                              Boolean listingBuy) { }
+    /** Discovery has one price mode for both sides: {@code INSTANT} (worst case) or {@code LISTING} (best case). */
+    public record SettingsDto(String priceMode) { }
 }

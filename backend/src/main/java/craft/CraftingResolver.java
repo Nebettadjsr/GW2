@@ -281,7 +281,9 @@ public class CraftingResolver {
         //    craft is not the candidate finally chosen (this used to run on a full copy of state).
         CandidateEval craftEval = null;
         int craftMark = state.mark();
-        ResolvedNeed craftNeed = tryCraft(itemId, remaining, ctx, state, parentDiscipline);
+        // Market valuation: a quoted ingredient is worth its market price, so crafting is only the fallback.
+        boolean marketQuoted = buyEval != null && ctx.settings.marketValuation;
+        ResolvedNeed craftNeed = marketQuoted ? null : tryCraft(itemId, remaining, ctx, state, parentDiscipline);
         if (craftNeed != null) {
             craftEval = new CandidateEval(craftNeed);
         } else {

@@ -15,6 +15,11 @@ public class CraftingSettings {
     public final boolean allowDailyCrafts;
     /** Owner opt-in (default off): Mystic Forge recipes, roots and nested routes, join the calculation. */
     public final boolean allowMysticForge;
+    /**
+     * Discovery market valuation (DOMAIN_SPEC.md 2.2.2): an ingredient with a Trading Post price in the
+     * selected mode is valued at that price; crafting cost is used only for an ingredient with none.
+     */
+    public final boolean marketValuation;
 
     /** Material Protection (DOMAIN_SPEC.md): item IDs whose pre-existing owned copies are unavailable. */
     public final boolean materialProtectionEnabled;
@@ -110,6 +115,24 @@ public class CraftingSettings {
                             boolean allowMysticForge,
                             Map<String, Map<Integer, Integer>> protectedCharacterQuantities,
                             List<CharacterAllocation> protectedCharacterAllocations) {
+        this(useOwnMats, allowBuy, maxBuyCopper, listingSell, listingBuy, allowDailyCrafts,
+                materialProtectionEnabled, protectedItemIds, protectedBankItemIds, protectedMaterialItemIds,
+                protectedBankQuantities, protectedMaterialQuantities, protectedBankAllocations, allowMysticForge,
+                protectedCharacterQuantities, protectedCharacterAllocations, false);
+    }
+
+    public CraftingSettings(boolean useOwnMats, boolean allowBuy, int maxBuyCopper,
+                            boolean listingSell, boolean listingBuy, boolean allowDailyCrafts,
+                            boolean materialProtectionEnabled, Collection<Integer> protectedItemIds,
+                            Collection<Integer> protectedBankItemIds, Collection<Integer> protectedMaterialItemIds,
+                            Map<Integer, Integer> protectedBankQuantities,
+                            Map<Integer, Integer> protectedMaterialQuantities,
+                            List<BankAllocation> protectedBankAllocations,
+                            boolean allowMysticForge,
+                            Map<String, Map<Integer, Integer>> protectedCharacterQuantities,
+                            List<CharacterAllocation> protectedCharacterAllocations,
+                            boolean marketValuation) {
+        this.marketValuation = marketValuation;
         this.protectedCharacterQuantities = canonicalCharacterQuantities(protectedCharacterQuantities);
         this.protectedCharacterAllocations = protectedCharacterAllocations == null ? List.of()
                 : List.copyOf(protectedCharacterAllocations);
@@ -174,7 +197,7 @@ public class CraftingSettings {
         return new CraftingSettings(useOwnMats, false, 0, listingSell, listingBuy, allowDailyCrafts,
                 materialProtectionEnabled, protectedItemIds, protectedBankItemIds, protectedMaterialItemIds,
                 protectedBankQuantities, protectedMaterialQuantities, protectedBankAllocations, allowMysticForge,
-                protectedCharacterQuantities, protectedCharacterAllocations);
+                protectedCharacterQuantities, protectedCharacterAllocations, marketValuation);
     }
 
     /** Crafting Profit is ordinary crafting only: a stale Forge opt-in never survives this boundary. */
@@ -187,7 +210,14 @@ public class CraftingSettings {
         return new CraftingSettings(useOwnMats, allowBuying, maxBuyCopper, listingSell, listingBuy, allowDailyCrafts,
                 materialProtectionEnabled, protectedItemIds, protectedBankItemIds, protectedMaterialItemIds,
                 protectedBankQuantities, protectedMaterialQuantities, protectedBankAllocations, allow,
-                protectedCharacterQuantities, protectedCharacterAllocations);
+                protectedCharacterQuantities, protectedCharacterAllocations, marketValuation);
     }
 
+    /** Same settings valued by market price (see {@link #marketValuation}); everything else is preserved. */
+    public CraftingSettings withMarketValuation() {
+        return new CraftingSettings(useOwnMats, allowBuying, maxBuyCopper, listingSell, listingBuy, allowDailyCrafts,
+                materialProtectionEnabled, protectedItemIds, protectedBankItemIds, protectedMaterialItemIds,
+                protectedBankQuantities, protectedMaterialQuantities, protectedBankAllocations, allowMysticForge,
+                protectedCharacterQuantities, protectedCharacterAllocations, true);
+    }
 }

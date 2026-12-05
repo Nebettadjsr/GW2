@@ -339,8 +339,12 @@ Owner decision, 2026-12-01. Every result list with display filters (Crafting Pro
   repeated because the controls show them. Line 2 has its height reserved from the first render and
   keeps it in every state. While the shown list is recalculated or refreshed, the last counts stay and pulse with the refresh status chip's animation (no pulsing under `prefers-reduced-motion: reduce`); the new counts then show static. While no result is shown (first load, request error, empty result), the text is hidden and the space kept. The result table and the SELECTED
   RESULT panel start directly below the two boxes at the same top edge. Discovery's CALCULATION box
-  holds the character/discipline selector and the calculation settings; its DISPLAYED RESULTS box holds
-  Search and the two lines.
+  holds the "Character / discipline" selector and one "Prices" dropdown with exactly two options,
+  "Best case – listing" and "Worst case – instant" (default); its DISPLAYED RESULTS box holds
+  Search, the checkbox "Only with owned materials" (unchecked by default; a display filter that counts
+  for "N hidden by filters" / "Show them") and the two lines. The Discovery table's columns are
+  Recipe | Level | Materials | Sell value | Profit | ROI; ROI is a whole percent ("27 %"), negative in the
+  loss colour of Profit, and a value of "—" sorts after every valued row in both directions.
 - **Hide recipes not allowed.** The display filter gets an (i): "Recipes you can't craft yet: not
   learned, or no character has the discipline at the required level."
 - **Crafting Discovery, no character with a discipline:** "No character has a crafting discipline

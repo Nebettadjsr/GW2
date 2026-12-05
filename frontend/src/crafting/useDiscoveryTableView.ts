@@ -25,6 +25,7 @@ export type DiscoverySortKey =
   | 'buyCostCopper'
   | 'totalSellValueCopper'
   | 'totalProfitCopper'
+  | 'roiPercent'
 
 export type SortDirection = 'asc' | 'desc'
 
@@ -41,6 +42,10 @@ export interface DiscoveryTableView {
   visibleRows: ComputedRef<CraftingRow[]>
   maxDisplayed: Ref<number>
   showAll: Ref<boolean>
+  onlyOwned: Ref<boolean>
+  /** Search matches the "Only with owned materials" filter holds back. */
+  hiddenByFiltersCount: ComputedRef<number>
+  showHiddenByFilters(): void
   setMaxDisplayed(value: number): boolean
 
   /** The selected recipe's identity — never a row number, which sorting and searching would move. */
@@ -56,7 +61,8 @@ export interface DiscoveryTableView {
 
 export function useDiscoveryTableView(
   rows: Ref<readonly CraftingRow[]>,
-  recursiveMatchIds: Ref<ReadonlySet<number>> = ref(new Set())
+  recursiveMatchIds: Ref<ReadonlySet<number>> = ref(new Set()),
+  ownedRecipeIds: Ref<ReadonlySet<number>> = ref(new Set())
 ): DiscoveryTableView {
   const searchText = ref('')
   const sortKey = ref<DiscoverySortKey>('minRating')
@@ -64,17 +70,29 @@ export function useDiscoveryTableView(
   const selectedRecipeId = ref<number | null>(null)
   const maxDisplayed = ref(INITIAL_MAX_DISPLAYED)
   const showAll = ref(false)
+  const onlyOwned = ref(false)
 
+  const searchedRows = computed<CraftingRow[]>(() =>
+    rows.value.filter((row) => matchesSearch(row, searchText.value) || recursiveMatchIds.value.has(row.recipeId))
+  )
+
+  /** "Only with owned materials" is a display filter: it removes rows from the list and changes no number. */
   const matchingRows = computed<CraftingRow[]>(() => {
-    const matching = rows.value.filter((row) =>
-      matchesSearch(row, searchText.value) || recursiveMatchIds.value.has(row.recipeId)
-    )
+    const matching = onlyOwned.value
+      ? searchedRows.value.filter((row) => ownedRecipeIds.value.has(row.recipeId))
+      : [...searchedRows.value]
     return matching.sort((left, right) => compareRows(left, right, sortKey.value, sortDirection.value))
   })
 
   const visibleRows = computed<CraftingRow[]>(() =>
     showAll.value ? matchingRows.value : matchingRows.value.slice(0, maxDisplayed.value)
   )
+
+  const hiddenByFiltersCount = computed(() => searchedRows.value.length - matchingRows.value.length)
+
+  function showHiddenByFilters(): void {
+    onlyOwned.value = false
+  }
 
   function setMaxDisplayed(value: number): boolean {
     if (!Number.isFinite(value) || !Number.isInteger(value) || value < MIN_MAX_DISPLAYED) return false
@@ -125,6 +143,9 @@ export function useDiscoveryTableView(
     visibleRows,
     maxDisplayed,
     showAll,
+    onlyOwned,
+    hiddenByFiltersCount,
+    showHiddenByFilters,
     setMaxDisplayed,
     selectedRecipeId,
     selectedRow,
@@ -180,7 +201,7 @@ function compareRows(
 }
 
 function sortValue(row: CraftingRow, key: DiscoverySortKey): string | number | null {
-  return key === 'outputName' ? row.outputName : row[key]
+  return key === 'outputName' ? row.outputName : (row[key] ?? null)
 }
 
 function defaultDirectionFor(key: DiscoverySortKey): SortDirection {

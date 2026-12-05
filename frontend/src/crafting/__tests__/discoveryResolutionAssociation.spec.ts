@@ -15,12 +15,7 @@ describe('Discovery resolution request association', () => {
     const request = api.discoveryResolutionRequests[0]
     expect(request?.calculation.scope.characterName).toBe('Nbt Anch')
     expect(request?.calculation).not.toHaveProperty('inventoryCharacterName')
-    expect(request?.calculation.settings).toEqual({
-      useOwnMats: true,
-      allowBuying: true,
-      listingSell: false,
-      listingBuy: false
-    })
+    expect(request?.calculation.settings).toEqual({ priceMode: 'INSTANT' })
     expect(wrapper.find('[data-test="discovery-inventory-selector"]').exists()).toBe(false)
   })
 
@@ -63,7 +58,7 @@ describe('Discovery resolution request association', () => {
     const api = new FakeCraftingApi()
     api.discoveryHandler = (request) => Promise.resolve({
       scope: { discipline: request.scope.discipline, characterName: request.scope.characterName, rating: request.scope.rating },
-      settings: { useOwnMats: true, allowBuying: false, listingSell: false, listingBuy: false, allowDailyCrafts: true },
+      settings: { priceMode: 'INSTANT', allowDailyCrafts: true },
       rowCount: 1,
       rows: [{ ...profitableRow, blockedReason: 'BUYING_DISABLED', craftableCount: 0 }]
     })

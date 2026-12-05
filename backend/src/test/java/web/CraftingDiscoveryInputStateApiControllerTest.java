@@ -192,7 +192,7 @@ class CraftingDiscoveryInputStateApiControllerTest {
         public DiscoveryData reload(DiscChoice choice, CraftingSettings settings) throws SQLException {
             beforeCalculation.run();
             reloads++;
-            return new DiscoveryData(List.of(), List.of(), Map.of(), Map.of(), Map.of());
+            return new DiscoveryData(List.of(), List.of(), Map.of(), Map.of(), Map.of(), java.util.Set.of());
         }
 
         @Override

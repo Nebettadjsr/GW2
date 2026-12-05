@@ -32,7 +32,7 @@ contrast a rule (for example, Trading Post fees); it is not covered end-to-end h
 - **Crafting Profit** — "Of everything I could craft right now, what's actually worth crafting?"
   Scans recipes you (or your account) could use and reports how many times you could craft each
   one and what profit that would produce.
-- **Crafting Discovery** — "Which recipes could this character discover, and what would one discovery attempt cost and return?" Discovery evaluates one attempt per recipe; it is about *learning* recipes, not maximizing craft count or applying a cumulative buy budget.
+- **Crafting Discovery** — "Which recipes could this character discover, and what would one discovery attempt cost and return?" Discovery evaluates one attempt per recipe at market prices, independent of what you own; it is about *learning* recipes, not maximizing craft count or applying a cumulative buy budget.
 - **Ectoplasm Salvage** — a separate, small calculator for the economics of salvaging Globs of
   Ectoplasm for Luck. Not part of the shared crafting engine described here.
 
@@ -339,8 +339,14 @@ Discovery system and are not presented as discovery candidates (§34). Discovery
 §35, owner decision 2026-12-03): a recipe known only by another character is still a candidate for
 the selected character, as in the game.
 
-Discovery also shows an economic comparison (resulting item value vs. materials consumed/bought),
-but a negative discovery profit does **not** make a discovery a bad idea — discovering a recipe has
+Discovery also shows a market-based comparison: the output's value minus the market value of all
+ingredients (**Materials**) in one price mode, the **Prices** setting ("Worst case – instant" or
+"Best case – listing"). It does not depend on your inventory, so it has no "use own materials" or
+"allow buying" setting. An ingredient that cannot be traded counts at its crafting cost; an output
+that cannot be sold shows "—". **ROI** is profit divided by Materials in whole percent. The
+**Only with owned materials** checkbox only hides recipes you could not discover from owned
+materials without buying; the selected result's detail keeps the personal view (owned, missing, to
+buy). But a negative discovery profit does **not** make a discovery a bad idea — discovering a recipe has
 real value beyond immediate profit (crafting rating progress), so profit here is informational,
 not an eligibility filter (§37).
 
