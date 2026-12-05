@@ -31,7 +31,7 @@ class RouteReplayConsistencyTest {
         Set<Integer> allowed = Set.of(1, 2);
         Map<Integer, PriceQuote> tp = Map.of(OUT, new PriceQuote(10, 10), MID, new PriceQuote(60, 60),
                 RAW, new PriceQuote(50, 50));
-        CraftingSettings settings = new CraftingSettings(true, true, 600, false, false, false);
+        CraftingSettings settings = new CraftingSettings(true, true, 600, false, false, false).withExpertMode(true);
         Map<Integer, Integer> owned = Map.of(RAW, 6);
 
         CraftResult row = new CraftingPlanner().evaluateOneCoordinated(root, recipes, owned, Map.of(), Map.of(),
@@ -53,7 +53,7 @@ class RouteReplayConsistencyTest {
         Set<Integer> allowed = Set.of(1, 2);
         Map<Integer, PriceQuote> tp = Map.of(OUT, new PriceQuote(1000, 1000), MID, new PriceQuote(60, 60),
                 RAW, new PriceQuote(50, 50));
-        CraftingSettings settings = new CraftingSettings(true, true, 600, false, false, false);
+        CraftingSettings settings = new CraftingSettings(true, true, 600, false, false, false).withExpertMode(true);
         Map<Integer, Integer> owned = Map.of(RAW, 5);
 
         CraftResult row = new CraftingPlanner().evaluateSingleCraft(root, recipes, owned, Map.of(), tp, settings, allowed);
@@ -70,7 +70,7 @@ class RouteReplayConsistencyTest {
         // candidate, which must still mark the returned result limited.
         Recipe root = new Recipe(1, OUT, 1, 0, "Chef", List.of(new Ingredient(RAW, 1)));
         Map<Integer, PriceQuote> tp = Map.of(OUT, new PriceQuote(1000, 1000));
-        CraftingSettings settings = new CraftingSettings(true, true, 100_000, false, false, false);
+        CraftingSettings settings = new CraftingSettings(true, true, 100_000, false, false, false).withExpertMode(true);
         CraftResult row = new CraftingPlanner().withWorkLimit(2).evaluateOneCoordinated(root, List.of(root),
                 Map.of(RAW, 5), Map.of(), Map.of(), ROSTER, tp, settings, Set.of(1));
         assertEquals(BlockedReason.WORK_LIMIT, row.blockedReason);
@@ -82,7 +82,7 @@ class RouteReplayConsistencyTest {
         // Root consumes one MID; one MID is owned, MID is bought at 100c, budget 60c, work limit 4.
         Recipe root = new Recipe(1, OUT, 1, 0, "Chef", List.of(new Ingredient(MID, 1)));
         Map<Integer, PriceQuote> tp = Map.of(OUT, new PriceQuote(1000, 1000), MID, new PriceQuote(100, 100));
-        CraftingSettings settings = new CraftingSettings(true, true, 60, false, false, false);
+        CraftingSettings settings = new CraftingSettings(true, true, 60, false, false, false).withExpertMode(true);
         CraftingPlanner planner = new CraftingPlanner().withWorkLimit(4);
         CraftResult row = planner.evaluateOneCoordinated(root, List.of(root), Map.of(MID, 1), Map.of(), Map.of(),
                 ROSTER, tp, settings, Set.of(1));
@@ -93,12 +93,26 @@ class RouteReplayConsistencyTest {
     }
 
     @Test
+    void defaultModeReplayOfAWorkLimitedSelectionStaysWorkLimited() {
+        Recipe root = new Recipe(1, OUT, 1, 0, "Chef", List.of(new Ingredient(MID, 1)));
+        Map<Integer, PriceQuote> tp = Map.of(OUT, new PriceQuote(1000, 1000), MID, new PriceQuote(100, 100));
+        CraftingSettings settings = new CraftingSettings(true, true, 60, false, false, false);
+        CraftingPlanner planner = new CraftingPlanner().withWorkLimit(4);
+        CraftResult row = planner.evaluateOneCoordinated(root, List.of(root), Map.of(MID, 1), Map.of(), Map.of(),
+                ROSTER, tp, settings, Set.of(1));
+        CraftResult replay = planner.evaluateLimitedCoordinated(root, List.of(root), Map.of(MID, 1), Map.of(),
+                Map.of(), ROSTER, tp, settings, Set.of(1), row.craftableCount);
+        assertEquals(BlockedReason.WORK_LIMIT, row.blockedReason);
+        assertEquals(BlockedReason.WORK_LIMIT, replay.blockedReason, "the replay keeps the selection's limit");
+    }
+
+    @Test
     void lossRowWithZeroCraftOwnedFirstKeepsThePerCraftPrefix() {
         // Output sells for 10c, the input is quoted 50c and five are owned: a loss row. With a work limit of 2 the
         // owned-first candidate accepts nothing; its zero profit must not displace the accepted per-craft crafts.
         Recipe root = new Recipe(1, OUT, 1, 0, "Chef", List.of(new Ingredient(RAW, 1)));
         Map<Integer, PriceQuote> tp = Map.of(OUT, new PriceQuote(10, 10), RAW, new PriceQuote(50, 50));
-        CraftingSettings settings = new CraftingSettings(true, true, 100_000, false, false, false);
+        CraftingSettings settings = new CraftingSettings(true, true, 100_000, false, false, false).withExpertMode(true);
         CraftResult row = new CraftingPlanner().withWorkLimit(2).evaluateOneCoordinated(root, List.of(root),
                 Map.of(RAW, 5), Map.of(), Map.of(), ROSTER, tp, settings, Set.of(1));
         assertTrue(row.craftableCount >= 1, "accepted crafts are not discarded for a zero-craft candidate");
@@ -109,7 +123,7 @@ class RouteReplayConsistencyTest {
     void lossRowKeepsItsNegativeTotalInsteadOfZeroCrafts() {
         Recipe root = new Recipe(1, OUT, 1, 0, "Chef", List.of(new Ingredient(RAW, 1)));
         Map<Integer, PriceQuote> tp = Map.of(OUT, new PriceQuote(10, 10), RAW, new PriceQuote(50, 50));
-        CraftingSettings settings = new CraftingSettings(true, true, 100_000, false, false, false);
+        CraftingSettings settings = new CraftingSettings(true, true, 100_000, false, false, false).withExpertMode(true);
         CraftResult row = new CraftingPlanner().evaluateOneCoordinated(root, List.of(root), Map.of(RAW, 5),
                 Map.of(), Map.of(), ROSTER, tp, settings, Set.of(1));
         assertTrue(row.craftableCount > 0, "a loss row still shows what can be made");

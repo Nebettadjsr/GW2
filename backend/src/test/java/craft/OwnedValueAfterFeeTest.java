@@ -16,7 +16,7 @@ class OwnedValueAfterFeeTest {
     private static final int MID = 200;
     private static final int RAW = 300;
     private static final CraftingSettings OWN_ONLY = new CraftingSettings(true, false, 0, false, false, false);
-    private static final CraftingSettings OWN_AND_BUY = new CraftingSettings(true, true, 100_000, false, false, false);
+    private static final CraftingSettings OWN_AND_BUY = new CraftingSettings(true, true, 100_000, false, false, false).withExpertMode(true);
 
     private static ResolvedNeed resolveOwned(int quote, int units) {
         Recipe root = recipe(1, OUT, List.of(ingredient(RAW, units)));

@@ -15,7 +15,7 @@ class CraftVsBuySurplusValuationTest {
     private static final int OUT = 100;
     private static final int MID = 200;
     private static final int RAW = 300;
-    private static final CraftingSettings OWN_AND_BUY = new CraftingSettings(true, true, 100_000, false, false, false);
+    private static final CraftingSettings OWN_AND_BUY = new CraftingSettings(true, true, 100_000, false, false, false).withExpertMode(true);
 
     /** MID is made 5 per craft from 5 owned RAW (quote 50 -> 212 after the 15% fee (250 - 38) per batch). */
     private static PlannerContext ctx(Recipe root, Recipe mid, int midBuy, int rootSell) {

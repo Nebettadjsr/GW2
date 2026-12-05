@@ -426,10 +426,11 @@ public class CraftingDiscoveryService {
         }
     }
 
-    /** The personal view of the selected result: own materials used and buying allowed, in the chosen price mode. */
+    /** The personal view of the selected result: own materials used and buying allowed, in the chosen price mode.
+     * Discovery keeps comparing both plans (DOMAIN_SPEC.md section 22): Expert mode applies to Crafting Profit only. */
     private CraftingSettings withoutBudget(CraftingSettings settings) {
         return new CraftingSettings(true, true, 0,
-                settings.listingSell, settings.listingBuy, settings.allowDailyCrafts);
+                settings.listingSell, settings.listingBuy, settings.allowDailyCrafts).withExpertMode(true);
     }
 
     /** One price mode for both sides, no inventory, every ingredient bought or crafted (DOMAIN_SPEC.md 2.2.2). */

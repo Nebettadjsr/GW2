@@ -50,6 +50,7 @@ public record CraftingProfitRequest(ScopeDto scope, SettingsDto settings) {
                               Object protectedBankAllocations,
                               Boolean allowMysticForge,
                               java.util.Map<?, ?> protectedCharacterQuantities,
-                              Object protectedCharacterAllocations) {
+                              Object protectedCharacterAllocations,
+                              Boolean expertMode) {
     }
 }

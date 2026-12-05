@@ -144,7 +144,7 @@ class CraftingPlannerCurrencyRequirementTest {
 
     // ---- Unpriced-currency routes never win a fully valued ranking (issue #372) ----
 
-    private static final CraftingSettings BUYING = new CraftingSettings(true, true, 0, false, false, true);
+    private static final CraftingSettings BUYING = new CraftingSettings(true, true, 0, false, false, true).withExpertMode(true);
 
     private static CraftResult run(List<Recipe> recipes, Map<Integer, Integer> stock, Map<Integer, PriceQuote> tp,
                                    CraftingSettings settings, Map<Integer, Integer> wallet) {

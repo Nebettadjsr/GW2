@@ -20,6 +20,11 @@ public class CraftingSettings {
      * selected mode is valued at that price; crafting cost is used only for an ingredient with none.
      */
     public final boolean marketValuation;
+    /**
+     * Expert mode (DOMAIN_SPEC.md section 22, default off): with own materials and buying both on, the cheapest
+     * route per craft (plan a) also competes with owned stock first (plan b). Off plans owned stock first only.
+     */
+    public final boolean expertMode;
 
     /** Material Protection (DOMAIN_SPEC.md): item IDs whose pre-existing owned copies are unavailable. */
     public final boolean materialProtectionEnabled;
@@ -132,6 +137,25 @@ public class CraftingSettings {
                             Map<String, Map<Integer, Integer>> protectedCharacterQuantities,
                             List<CharacterAllocation> protectedCharacterAllocations,
                             boolean marketValuation) {
+        this(useOwnMats, allowBuy, maxBuyCopper, listingSell, listingBuy, allowDailyCrafts,
+                materialProtectionEnabled, protectedItemIds, protectedBankItemIds, protectedMaterialItemIds,
+                protectedBankQuantities, protectedMaterialQuantities, protectedBankAllocations, allowMysticForge,
+                protectedCharacterQuantities, protectedCharacterAllocations, marketValuation, false);
+    }
+
+    public CraftingSettings(boolean useOwnMats, boolean allowBuy, int maxBuyCopper,
+                            boolean listingSell, boolean listingBuy, boolean allowDailyCrafts,
+                            boolean materialProtectionEnabled, Collection<Integer> protectedItemIds,
+                            Collection<Integer> protectedBankItemIds, Collection<Integer> protectedMaterialItemIds,
+                            Map<Integer, Integer> protectedBankQuantities,
+                            Map<Integer, Integer> protectedMaterialQuantities,
+                            List<BankAllocation> protectedBankAllocations,
+                            boolean allowMysticForge,
+                            Map<String, Map<Integer, Integer>> protectedCharacterQuantities,
+                            List<CharacterAllocation> protectedCharacterAllocations,
+                            boolean marketValuation,
+                            boolean expertMode) {
+        this.expertMode = expertMode;
         this.marketValuation = marketValuation;
         this.protectedCharacterQuantities = canonicalCharacterQuantities(protectedCharacterQuantities);
         this.protectedCharacterAllocations = protectedCharacterAllocations == null ? List.of()
@@ -197,7 +221,7 @@ public class CraftingSettings {
         return new CraftingSettings(useOwnMats, false, 0, listingSell, listingBuy, allowDailyCrafts,
                 materialProtectionEnabled, protectedItemIds, protectedBankItemIds, protectedMaterialItemIds,
                 protectedBankQuantities, protectedMaterialQuantities, protectedBankAllocations, allowMysticForge,
-                protectedCharacterQuantities, protectedCharacterAllocations, marketValuation);
+                protectedCharacterQuantities, protectedCharacterAllocations, marketValuation, expertMode);
     }
 
     /** Crafting Profit is ordinary crafting only: a stale Forge opt-in never survives this boundary. */
@@ -210,7 +234,7 @@ public class CraftingSettings {
         return new CraftingSettings(useOwnMats, allowBuying, maxBuyCopper, listingSell, listingBuy, allowDailyCrafts,
                 materialProtectionEnabled, protectedItemIds, protectedBankItemIds, protectedMaterialItemIds,
                 protectedBankQuantities, protectedMaterialQuantities, protectedBankAllocations, allow,
-                protectedCharacterQuantities, protectedCharacterAllocations, marketValuation);
+                protectedCharacterQuantities, protectedCharacterAllocations, marketValuation, expertMode);
     }
 
     /** Same settings valued by market price (see {@link #marketValuation}); everything else is preserved. */
@@ -218,6 +242,14 @@ public class CraftingSettings {
         return new CraftingSettings(useOwnMats, allowBuying, maxBuyCopper, listingSell, listingBuy, allowDailyCrafts,
                 materialProtectionEnabled, protectedItemIds, protectedBankItemIds, protectedMaterialItemIds,
                 protectedBankQuantities, protectedMaterialQuantities, protectedBankAllocations, allowMysticForge,
-                protectedCharacterQuantities, protectedCharacterAllocations, true);
+                protectedCharacterQuantities, protectedCharacterAllocations, true, expertMode);
+    }
+
+    /** Same settings with Expert mode set; everything else is preserved. */
+    public CraftingSettings withExpertMode(boolean expert) {
+        return new CraftingSettings(useOwnMats, allowBuying, maxBuyCopper, listingSell, listingBuy, allowDailyCrafts,
+                materialProtectionEnabled, protectedItemIds, protectedBankItemIds, protectedMaterialItemIds,
+                protectedBankQuantities, protectedMaterialQuantities, protectedBankAllocations, allowMysticForge,
+                protectedCharacterQuantities, protectedCharacterAllocations, marketValuation, expert);
     }
 }

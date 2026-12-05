@@ -1119,7 +1119,15 @@ Profit calculations requiring that purchase are therefore incomplete or invalid.
 
 # 22. Choosing Between Craft and Buy
 
-**Plan-level choice (owner decision, 2026-12-01).** With Use own materials and Allow buying both on,
+**Expert mode (owner decision, 2026-12-05).** Crafting Profit has the calculation setting `expertMode`
+(boolean, default `false`; a request without it means `false`; it is echoed with the other settings and is part of
+the calculation's cache key). By default, with Use own materials and Allow buying both on, only plan (b) below, owned
+stock first, is planned and plan (a) is not simulated, so the craft count always matches what the game allows. With
+`expertMode` on, plans (a) and (b) are both planned and compared with the rules below. `expertMode` has no effect
+unless both Use own materials and Allow buying are on. Crafting Discovery sends no `expertMode` and keeps comparing
+both plans.
+
+**Plan-level choice (owner decision, 2026-12-01; Expert mode only for Crafting Profit).** With Use own materials and Allow buying both on,
 the planner builds two candidate plans for the recipe from the same starting state: (a) every craft
 takes the route with the lowest effective cost, so an intermediate crafted from owned materials
 (effective 80) loses to buying it (60); (b) owned materials first, the crafts possible without
