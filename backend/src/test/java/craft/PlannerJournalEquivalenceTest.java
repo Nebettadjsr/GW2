@@ -92,7 +92,7 @@ class PlannerJournalEquivalenceTest {
         for (long seed = 25_000; seed < 25_024; seed++) {
             Data d = generate(seed, 30, 80, new int[] {10, 30, 55}[(int) (seed % 3)]);
             CraftingSettings s = new CraftingSettings(true, true, seed % 2 == 0 ? 0 : 5_000, false, false,
-                    seed % 4 == 0, false, Set.of(), Set.of(), Set.of());
+                    seed % 4 == 0, false, Set.of(), Set.of(), Set.of()).withExpertMode(true);
             CraftingPlanner planner = new CraftingPlanner();
             if (work > 0) planner = planner.withWorkLimit(work);
             Set<Integer> allowed = new HashSet<>();

@@ -351,7 +351,7 @@ public class CachedCraftingProfitService {
                 : choice.kind + "/" + choice.discipline + "/" + choice.charName + "/" + choice.rating);
         m.append("|own=").append(s.useOwnMats).append("|buy=").append(s.allowBuying).append("|max=").append(s.maxBuyCopper)
                 .append("|lsell=").append(s.listingSell).append("|lbuy=").append(s.listingBuy)
-                .append("|daily=").append(s.allowDailyCrafts).append("|forge=").append(s.allowMysticForge)
+                .append("|daily=").append(s.allowDailyCrafts).append("|forge=").append(s.allowMysticForge).append("|expert=").append(s.expertMode)
                 .append("|prot=").append(s.materialProtectionEnabled)
                 .append("|ids=").append(new java.util.TreeSet<>(s.protectedItemIds))
                 .append("|bankIds=").append(new java.util.TreeSet<>(s.protectedBankItemIds))

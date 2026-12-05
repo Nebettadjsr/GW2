@@ -62,6 +62,7 @@ public record CraftingProfitResponse(String status,
                                        List<craft.BankAllocation> protectedBankAllocations,
                                        boolean allowMysticForge,
                                        java.util.Map<String, java.util.Map<Integer, Integer>> protectedCharacterQuantities,
-                                       List<craft.CharacterAllocation> protectedCharacterAllocations) {
+                                       List<craft.CharacterAllocation> protectedCharacterAllocations,
+                                       boolean expertMode) {
     }
 }
