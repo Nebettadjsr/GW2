@@ -12,7 +12,7 @@ import java.util.List;
  */
 public record StockSale(List<Item> items, long totalCopper) {
 
-    /** @param valueCopper the line total: quantity at the instant-sell price less the 15% fee */
+    /** @param valueCopper the line total: quantity valued like "Own materials" (sell price of the selected sell mode, less the 15% fee) */
     public record Item(int itemId, int quantity, long valueCopper) { }
 
     public static final StockSale NONE = new StockSale(List.of(), 0);

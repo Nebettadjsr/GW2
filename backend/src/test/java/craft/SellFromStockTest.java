@@ -60,6 +60,16 @@ class SellFromStockTest {
     }
 
     @Test
+    void valuesStockAtTheListingSellPriceWhenListingSellIsOn() {
+        CraftingSettings listing = new CraftingSettings(true, true, 100_000, true, false, false).withExpertMode(true);
+        Map<Integer, PriceQuote> tp = Map.of(OUT, quote(1000, 1000), MID, quote(60, 60), RAW, quote(40, 50));
+        StockSale instant = sell(EXPERT, Map.of(RAW, 5), Map.of(), 5, tp);
+        assertEquals(170, instant.totalCopper(), "instant sell = bid 40: 200 less the 15% fee");
+        StockSale sale = sell(listing, Map.of(RAW, 5), Map.of(), 5, tp);
+        assertEquals(List.of(new StockSale.Item(RAW, 5, 212)), sale.items(), "listing sell = ask 50: 250 less the fee");
+    }
+
+    @Test
     void isEmptyWithoutExpertMode() {
         assertTrue(sell(EXPERT.withExpertMode(false), Map.of(RAW, 5), Map.of(), 5, TP).items().isEmpty());
     }

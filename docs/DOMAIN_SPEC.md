@@ -1208,9 +1208,9 @@ lists the owned materials plan (a) leaves unused that plan (b) would have consum
 knows what to sell instead. Both plans are replayed from the same starting pools, limited to the row's craft count; the
 quantity of an item is what (b) takes from the sellable pool minus what (a) takes, only when positive (owned
 intermediates count too). Each item has `itemId`, `name`, `quantity` and `valueCopper`, the line total of the quantity
-at the instant-sell price less the 15% fee (the "Own materials" value, section 11); `totalCopper` is the sum, and items
+valued like "Own materials" (section 11: the sell price of the selected Sell price mode, Instant sell = bid, Listing sell = ask, less the 15% fee); `totalCopper` is the sum, and items
 are sorted by value, highest first. Only sellable stock counts: bound materials cannot be sold and never appear, and an
-item without a sell price is left out. The total is already part of the profit, because owned materials are valued at
+item without a price in that mode is left out. The total is already part of the profit, because owned materials are valued at
 their sell value, so leaving them unused is what makes (a) cheaper; it is not added again. A zero-craft or blocked plan
 has no list.
 

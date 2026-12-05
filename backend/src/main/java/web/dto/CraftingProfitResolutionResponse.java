@@ -56,7 +56,7 @@ public record CraftingProfitResolutionResponse(int recipeId,
     public record SellFromStockDto(java.util.List<SellFromStockItemDto> items, long totalCopper) {
     }
 
-    /** {@code valueCopper} is the line total: quantity at the instant-sell price less the 15% fee. */
+    /** {@code valueCopper} is the line total: quantity valued like "Own materials" (sell price of the selected sell mode, less the 15% fee). */
     public record SellFromStockItemDto(int itemId, String name, int quantity, long valueCopper) {
     }
 
