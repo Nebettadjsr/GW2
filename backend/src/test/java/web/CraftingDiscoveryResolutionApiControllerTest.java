@@ -280,6 +280,8 @@ class CraftingDiscoveryResolutionApiControllerTest {
                 .andExpect(jsonPath("$.row.totalSellValueCopper").value(9999))
                 .andExpect(jsonPath("$.row.profitCopper").value(700))
                 .andExpect(jsonPath("$.row.totalProfitCopper").value(2800))
+                // 2800 + 15 % fee on 9999 (1500)
+                .andExpect(jsonPath("$.row.totalProfitBeforeFeeCopper").value(4300))
                 .andExpect(jsonPath("$.row.matsSellValueCopper").value(56))
                 .andExpect(jsonPath("$.row.buyCostCopper").value(1234));
 
@@ -294,6 +296,7 @@ class CraftingDiscoveryResolutionApiControllerTest {
                 .andExpect(jsonPath("$.row.revenueCopper").doesNotExist())
                 .andExpect(jsonPath("$.row.profitCopper").doesNotExist())
                 .andExpect(jsonPath("$.row.totalProfitCopper").doesNotExist())
+                .andExpect(jsonPath("$.row.totalProfitBeforeFeeCopper").doesNotExist())
                 .andExpect(jsonPath("$.row.totalSellValueCopper").doesNotExist());
     }
 
