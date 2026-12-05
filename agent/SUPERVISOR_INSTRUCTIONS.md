@@ -100,7 +100,9 @@ that result into it. A draft discussed while the owner is still talking is not d
 **Builder check before dispatch (2026-12-03).** Before dispatching a story, let a fresh agent with no
 other context read only the issue body and answer: "You must implement this and cannot ask anyone. List
 only the questions where you would have to guess and a wrong guess would matter, ranked." Put each
-answer into the issue, or batch it as an owner question. Skip it only for one-line fixes.
+answer into the issue, or batch it as an owner question. Also ask it to list the files it would change: a
+story that needs both backend and frontend is split (backend first), and one with more than about 15 files
+is cut smaller. Skip the check only for one-line fixes.
 
 **Rework cap (2026-12-03).** After two rework rounds on one PR, decide whether the story is too large
 (split it) or a finding is wrong (reject it with a reason in the thread). After three rounds, adjudicate
