@@ -357,16 +357,14 @@ describe('CraftingDiscoveryScreen', () => {
       'Own materials',
       'Bought materials',
       'All materials',
-      'Profit before TP fees',
       'Profit after 15% TP fees'
     ])
     expect(calculation).not.toContain('No. craftable Items')
     expect(wrapper.find('[data-test="discovery-detail-fee-note"]').text()).toBe('after 15% TP fees')
-    // Instant sell is the quote's 3s 60c; 22s 22c total sell value - 8s 50c all materials = +13s 72c.
+    // Instant sell is the quote's 3s 60c.
     expect(wrapper.find('[data-test="discovery-detail-unit-price"]').text()).toBe('3s 60c')
     expect(wrapper.find('[data-test="discovery-detail-output-revenue"]').text()).toBe('22s 22c')
     expect(wrapper.find('[data-test="discovery-detail-all-materials"]').text()).toBe('8s 50c')
-    expect(wrapper.find('[data-test="discovery-detail-profit-before-fees"]').text()).toBe('+13s 72c')
     expect(wrapper.text()).not.toContain('Trading Post price / item')
     expect(wrapper.find('[data-test="discovery-detail-output-quote"]').exists()).toBe(false)
     expect(wrapper.find('[data-test="tree-node"][data-path="0.0"]').find('[data-test="node-wiki"]').attributes('href')).toContain('Copper%20Ore')
@@ -385,7 +383,6 @@ describe('CraftingDiscoveryScreen', () => {
     expect(wrapper.find('[data-test="discovery-detail-calculation"] dt').text()).toBe('Price 1 item (Listing sell)')
     expect(wrapper.find('[data-test="discovery-detail-unit-price"]').text()).toBe('—')
     expect(wrapper.find('[data-test="discovery-detail-output-revenue"]').text()).toBe('—')
-    expect(wrapper.find('[data-test="discovery-detail-profit-before-fees"]').text()).toBe('—')
     expect(wrapper.find('[data-test="discovery-detail-output-unavailable"]').exists()).toBe(false)
 
     api.discoveryResolutionHandler = (request) => Promise.resolve(discoveryResolutionResponse(request))

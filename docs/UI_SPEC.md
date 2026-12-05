@@ -365,8 +365,7 @@ Owner decision, 2026-12-01. Every result list with display filters (Crafting Pro
   2026-12-05) reads, in this order: "Price 1 item (Instant sell)" (or "(Listing sell)"), "No. craftable
   Items" (Profit only; a Discovery result is one craft), a rule, "Total sell value" (green, bold), a
   rule, "Own materials", "Bought materials" (red), "All materials" (red, bold; the sum), a rule,
-  "Profit before TP fees" (smaller, grey, signed: Total sell value minus All materials, computed in the
-  panel) and "Profit after 15% TP fees" (bold, green or red by sign). Research Notes rows, the estimate
+  and "Profit after 15% TP fees" (bold, green or red by sign). Research Notes rows, the estimate
   and warnings keep their place. An output without a Trading Post price shows "—" and a "Not available
   on TP" wiki link in the Price row. There is no separate "Trading Post price / item" section. Discovery
   takes every figure from its personal resolution row, its price label and value from the page's Prices

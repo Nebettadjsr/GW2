@@ -987,7 +987,6 @@ async function run() {
           "Own materials",
           "Bought materials",
           "All materials",
-          "Profit before TP fees",
           "Profit after 15% TP fees",
         ],
       ],

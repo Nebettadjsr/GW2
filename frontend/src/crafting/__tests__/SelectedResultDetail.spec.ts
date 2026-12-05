@@ -137,7 +137,6 @@ describe('SelectedResultDetail', () => {
     // Total profit carries the fee note; this compact view does not repeat per-craft profit.
     expect(detail.find('[data-test="detail-total-profit-fee-note"]').text()).toBe('after 15% TP fees')
     expect(detail.findAll('[data-test="detail-total-profit-fee-note"]')).toHaveLength(1)
-    expect(detail.find('[data-test="detail-profit-before-fees"]').text()).toBe('+13s 72c')
 
     // The gross values keep their own labels with no note: output revenue, the total sell value and
     // the market quotes are the backend's gross figures and are never described as net of a fee.
@@ -210,7 +209,6 @@ describe('SelectedResultDetail', () => {
     expect(detail.find('[data-test="detail-buy-cost"]').text()).toBe('—')
     expect(detail.find('[data-test="detail-total-profit"]').classes()).toContain('money--none')
     expect(detail.find('[data-test="detail-state-code"]').exists()).toBe(false)
-    expect(detail.find('[data-test="detail-profit-before-fees"]').text()).toBe('—')
     expect(detail.find('[data-test="detail-output-unavailable"]').text()).toContain('—')
   })
 
@@ -351,7 +349,6 @@ describe('SelectedResultDetail', () => {
       'Own materials',
       'Bought materials',
       'All materials',
-      'Profit before TP fees',
       'Profit after 15% TP fees'
     ])
     const boldLabels = calculation.findAll('dt.calculation__strong').map((label) => label.text().replace(/\s+/g, ' '))
@@ -363,12 +360,9 @@ describe('SelectedResultDetail', () => {
     expect(detail.find('[data-test="detail-output-unavailable"]').exists()).toBe(false)
   })
 
-  it('computesProfitBeforeFeesAsTotalSellValueMinusAllMaterialsKeepingTheSign', () => {
-    const gain = detailOf({ ...profitableRow, totalSellValueCopper: 63_226, totalMaterialsCopper: 32_260 })
-    expect(gain.find('[data-test="detail-profit-before-fees"]').text()).toBe('+3g 9s 66c')
-
-    const loss = detailOf({ ...profitableRow, totalSellValueCopper: 1_000, totalMaterialsCopper: 1_500 })
-    expect(loss.find('[data-test="detail-profit-before-fees"]').text()).toBe('-5s 0c')
+  it('showsNoProfitBeforeFeesRowUntilTheBackendSuppliesIt', () => {
+    const detail = detailOf({ ...profitableRow, totalSellValueCopper: 63_226, totalMaterialsCopper: 32_260 })
+    expect(detail.find('[data-test="detail-calculation"]').text()).not.toContain('Profit before TP fees')
   })
 
   it('showsADashAndTheWikiLinkInThePriceRowOfAnUntradeableOutput', () => {

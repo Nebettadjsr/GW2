@@ -83,13 +83,6 @@ const missingForAllCrafts = computed<MissingItem[] | null>(
   () => props.row?.missingToBuy ?? null
 )
 
-/** Total sell value minus all materials, from the panel's own values; keeps its sign, null when either is missing. */
-const profitBeforeFeesCopper = computed(() => {
-  const row = props.row
-  if (row === null || row.totalSellValueCopper == null || row.totalMaterialsCopper == null) return null
-  return row.totalSellValueCopper - row.totalMaterialsCopper
-})
-
 const outputQuoteUnavailable = computed(() => {
   const quote = props.row?.outputPrice
   return quote === null || quote === undefined || (quote.buyUnitCopper === null && quote.sellUnitCopper === null)
@@ -353,15 +346,6 @@ function materialQuoteText(item: MissingItem): string {
           </dd>
 
           <!-- Result -->
-          <dt class="calculation__subtotal calculation__quiet">
-            Profit before TP fees
-          </dt>
-          <dd class="numeric calculation__subtotal calculation__quiet">
-            <span data-test="detail-profit-before-fees">
-              {{ formatSignedCopper(profitBeforeFeesCopper) }}
-            </span>
-          </dd>
-
           <dt class="calculation__strong">
             Profit <span data-test="detail-total-profit-fee-note">after 15% TP fees</span>
             <span

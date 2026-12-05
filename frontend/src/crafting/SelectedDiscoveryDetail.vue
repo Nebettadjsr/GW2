@@ -39,12 +39,6 @@ const unitPrice = computed(() => (listingMode.value ? quote.value?.sellUnitCoppe
 const outputQuoteUnavailable = computed(() =>
   personalRow.value !== null && quote.value?.buyUnitCopper == null && quote.value?.sellUnitCopper == null
 )
-/** Total sell value minus all materials, both from the personal row; keeps its sign. */
-const profitBeforeFeesCopper = computed(() => {
-  const sell = personalRow.value?.totalSellValueCopper ?? null
-  const materials = personalRow.value?.totalMaterialsCopper ?? null
-  return sell === null || materials === null ? null : sell - materials
-})
 
 </script>
 
@@ -94,10 +88,8 @@ const profitBeforeFeesCopper = computed(() => {
           <dd class="numeric calc-negative" data-test="discovery-detail-bought-materials">{{ formatCopper(personalRow?.buyCostCopper ?? null) }}</dd>
           <dt class="strong">All materials</dt>
           <dd class="numeric strong calc-negative" data-test="discovery-detail-all-materials">{{ formatCopper(personalRow?.totalMaterialsCopper ?? null) }}</dd>
-          <dt class="rule quiet">Profit before TP fees</dt>
-          <dd class="numeric rule quiet" data-test="discovery-detail-profit-before-fees">{{ formatSignedCopper(profitBeforeFeesCopper) }}</dd>
-          <dt class="strong">Profit <span data-test="discovery-detail-fee-note">after 15% TP fees</span></dt>
-          <dd class="numeric strong">
+          <dt class="strong rule">Profit <span data-test="discovery-detail-fee-note">after 15% TP fees</span></dt>
+          <dd class="numeric strong rule">
             <span :class="`money money--${moneyTone(personalRow?.totalProfitCopper ?? null)}`" data-test="discovery-detail-profit">
               {{ formatSignedCopper(personalRow?.totalProfitCopper ?? null) }}
             </span>
