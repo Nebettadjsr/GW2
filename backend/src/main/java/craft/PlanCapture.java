@@ -3,6 +3,7 @@ package craft;
 import java.util.Map;
 import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
+import java.util.concurrent.atomic.LongAccumulator;
 import java.util.concurrent.atomic.LongAdder;
 import java.util.function.Predicate;
 
@@ -29,6 +30,10 @@ public final class PlanCapture {
     private final LongAdder nanosB = new LongAdder();
     private final LongAdder skippable = new LongAdder();
     private final LongAdder violations = new LongAdder();
+    private final LongAdder aWon = new LongAdder();
+    private final LongAdder aGainSum = new LongAdder();
+    private final LongAccumulator aGainMax = new LongAccumulator(Math::max, 0);
+    private final LongAdder aFewerCrafts = new LongAdder();
     private final CandidateBSkip skipMode;
 
     /** @param rowIds rows whose crafts may be captured; @param eligible decides on the finished row result */
@@ -75,6 +80,18 @@ public final class PlanCapture {
         if (ownedFirstChosen) won.increment();
     }
 
+    /** Candidate (a) was selected and its total profit exceeds (b)'s by {@code gain} copper (positive). */
+    void candidateAWon(long gain) {
+        aWon.increment();
+        aGainSum.add(gain);
+        aGainMax.accumulate(gain);
+    }
+
+    /** The selected plan reports fewer accepted crafts than candidate (b). */
+    void selectedHasFewerCraftsThanB() {
+        aFewerCrafts.increment();
+    }
+
     /** One full-plan simulation of candidate (a) (per-craft) or (b) (owned-first) and its wall time on this thread. */
     void simulated(boolean ownedFirst, long nanos) {
         if (ownedFirst) {
@@ -115,16 +132,18 @@ public final class PlanCapture {
     /** Simulation counts and summed candidate wall times of this pass (per-thread sums add up across threads). */
     public SimCounts simCounts() {
         return new SimCounts(simsA.sum(), simsB.sum(), retries.sum(), nanosA.sum(), nanosB.sum(),
-                skippable.sum(), violations.sum());
+                skippable.sum(), violations.sum(), aWon.sum(), aGainSum.sum(), aGainMax.get(), aFewerCrafts.sum());
     }
 
     /**
      * Candidate (a)/(b) simulations, Max buy retry resolutions and the summed wall time (ns) of (a) and (b)
-     * across recipes. Counts and durations only.
+     * across recipes, plus the profit candidate (a) adds where it wins (copper) and the recipes whose selected plan
+     * has fewer crafts than (b). Counts and durations only.
      */
     public record SimCounts(long simsA, long simsB, long retries, long nanosA, long nanosB,
-                           long skippable, long violations) {
-        public static final SimCounts NONE = new SimCounts(0, 0, 0, 0, 0, 0, 0);
+                           long skippable, long violations,
+                           long aWon, long aGainSum, long aGainMax, long aFewerCrafts) {
+        public static final SimCounts NONE = new SimCounts(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 
         public long total() {
             return simsA + simsB + retries;

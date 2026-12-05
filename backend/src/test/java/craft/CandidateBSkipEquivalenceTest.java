@@ -213,6 +213,34 @@ class CandidateBSkipEquivalenceTest {
         assertTrue(off.rows().get(recipes.size()).contains("WORK_LIMIT"), "the full path reports the work limit");
     }
 
+    /** Intermediate 10 (recipe 1) from owned raw 1; final recipe 2 needs it plus raw 2. Raw 1 and 2 are owned once; raw 1 sells for {@code rawSell}. */
+    private static Tree candidateATree(int rawSell, int intermediateBuy) {
+        List<Recipe> recipes = List.of(
+                new Recipe(1, 10, 1, 0, "Artificer", List.of(new Ingredient(1, 1))),
+                new Recipe(2, 20, 1, 0, "Artificer", List.of(new Ingredient(10, 1), new Ingredient(2, 1))));
+        Map<Integer, PriceQuote> tp = Map.of(1, new PriceQuote(rawSell, rawSell), 2, new PriceQuote(1, 1),
+                10, new PriceQuote(intermediateBuy, intermediateBuy + 1), 20, new PriceQuote(10_000, 10_000));
+        return new Tree(recipes, tp, Map.of(1, 1, 2, 1), Map.of(), Map.of());
+    }
+
+    @Test
+    void candidateACountersReportWhereTheCheapestRouteWinsAndWhereOwnedFirstWins() {
+        CraftingSettings s = settings(0, true, true, false, Set.of());
+        // Buying intermediate 10 for 30 beats crafting it from raw 1 (worth 5,000): (a) wins recipe 2.
+        PlanCapture.SimCounts aWins = run(candidateATree(5_000, 30), s, CandidateBSkip.OFF, 0).capture().simCounts();
+        assertEquals(1, aWins.aWon());
+        // (b) consumes raw 1 (4,250 after the 15% fee) where (a) buys 10 for 30.
+        assertEquals(4_220, aWins.aGainSum());
+        assertEquals(4_220, aWins.aGainMax());
+        assertEquals(0, aWins.aFewerCrafts());
+        // Raw 1 is nearly worthless, buying 10 for 5,000 is not: (b) crafts from stock and wins.
+        PlanCapture.SimCounts bWins = run(candidateATree(1, 5_000), s, CandidateBSkip.OFF, 0).capture().simCounts();
+        assertEquals(0, bWins.aWon());
+        assertEquals(0, bWins.aGainSum());
+        assertEquals(0, bWins.aGainMax());
+        assertEquals(0, bWins.aFewerCrafts());
+    }
+
     @Test
     void parsesTheConfigurationValues() {
         assertEquals(CandidateBSkip.SHADOW, CandidateBSkip.parse(null));

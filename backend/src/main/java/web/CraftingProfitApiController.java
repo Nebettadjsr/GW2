@@ -115,16 +115,19 @@ public class CraftingProfitApiController {
         long end = System.nanoTime();
         double load = ms(t.loadNanos()), plan = ms(t.planNanos()), depth = ms(t.depthNanos());
         double map = ms(end - mapStart), total = ms(end - start);
-        LOG.info("profit request load={}ms plan={}ms depth={}ms map={}ms total={}ms cache={} rows={} depthEligible={} candBWon={} candEvaluated={} sims={}/{}/{} simsTotal={} planA={}ms planB={}ms candSkip={}/{}",
+        LOG.info("profit request load={}ms plan={}ms depth={}ms map={}ms total={}ms cache={} rows={} depthEligible={} candBWon={} candEvaluated={} sims={}/{}/{} simsTotal={} planA={}ms planB={}ms candSkip={}/{} candA={}/{}/{}/{}",
                 fmt(load), fmt(plan), fmt(depth), fmt(map), fmt(total), t.cache(), rows, t.depthEligible(),
                 t.candidateBWon(), t.candidatesEvaluated(), t.sims().simsA(), t.sims().simsB(), t.sims().retries(),
-                t.sims().total(), fmt(ms(t.sims().nanosA())), fmt(ms(t.sims().nanosB())), t.sims().skippable(), t.sims().violations());
+                t.sims().total(), fmt(ms(t.sims().nanosA())), fmt(ms(t.sims().nanosB())), t.sims().skippable(), t.sims().violations(),
+                t.sims().aWon(), t.sims().aGainSum(), t.sims().aGainMax(), t.sims().aFewerCrafts());
         return "load;dur=" + fmt(load) + ", plan;dur=" + fmt(plan) + ", depth;dur=" + fmt(depth)
                 + ", map;dur=" + fmt(map) + ", total;dur=" + fmt(total) + ", cache;desc=" + t.cache()
                 + ", candB;desc=\"" + t.candidateBWon() + "/" + t.candidatesEvaluated() + "\""
                 + ", planA;dur=" + fmt(ms(t.sims().nanosA())) + ", planB;dur=" + fmt(ms(t.sims().nanosB()))
                 + ", sims;desc=\"" + t.sims().simsA() + "/" + t.sims().simsB() + "/" + t.sims().retries() + "\""
-                + ", candSkip;desc=\"" + t.sims().skippable() + "/" + t.sims().violations() + "\"";
+                + ", candSkip;desc=\"" + t.sims().skippable() + "/" + t.sims().violations() + "\""
+                + ", candA;desc=\"" + t.sims().aWon() + "/" + t.sims().aGainSum() + "/" + t.sims().aGainMax() + "/"
+                + t.sims().aFewerCrafts() + "\"";
     }
 
     private static double ms(long nanos) {
