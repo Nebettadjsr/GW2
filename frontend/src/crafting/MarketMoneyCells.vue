@@ -13,15 +13,17 @@ defineProps<{
 
 <template>
   <td class="numeric" :data-test="ids.materials">
-    <span class="money money--cost">{{ money.materials }}</span>
+    <span class="money-line"><span class="money money--cost">{{ money.materials }}</span></span>
     <slot name="materials" />
   </td>
   <td class="numeric" :data-test="ids.sellValue">
     <span class="money">{{ money.sellValue }}</span>
   </td>
   <td class="numeric" :data-test="ids.profit">
-    <span :class="`money money--${money.profitTone}`">{{ money.profit }}</span>
-    <slot name="profit" />
+    <span class="money-line">
+      <span :class="`money money--${money.profitTone}`">{{ money.profit }}</span>
+      <slot name="profit" />
+    </span>
   </td>
   <td class="numeric" :data-test="ids.roi">
     <span :class="`money money--${money.roiTone}`">{{ money.roi }}</span>

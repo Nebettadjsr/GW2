@@ -51,8 +51,24 @@
   text-transform: lowercase;
 }
 
-.market-table .numeric .column-label {
-  align-items: flex-end;
+/* Every header and value is left-aligned, numbers included; `numeric` stays a marker class. */
+.market-table thead button {
+  justify-content: flex-start;
+}
+
+.market-table .discipline {
+  display: block;
+}
+
+/* An amount and its "≈"/"*" markers never break apart; only the hint below may wrap. */
+.market-table .money-line {
+  white-space: nowrap;
+}
+
+/* The td inherits nowrap; the hint opts back in to wrapping. */
+.market-table td > .unvalued-note {
+  display: block;
+  white-space: normal;
 }
 
 .market-table .unvalued-note {

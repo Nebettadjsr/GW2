@@ -356,6 +356,11 @@ Owner decision, 2026-12-01. Every result list with display filters (Crafting Pro
   former "Own materials (cost, per craft)" and "Profit (per craft)" columns are gone, "Total sell
   value" is "Sell value" and "Total profit" is "Profit". ROI is Profit ÷ Materials as a whole percent
   ("106 %"), "—" when Materials is 0 or a value is unknown. The default sort is Profit, highest first.
+  **Alignment and stacking (2026-12-05):** in both tables every header and every value is
+  left-aligned, numbers included; a longer entry makes its row taller, never its column wider. Profit's
+  Disciplines cell lists each discipline on its own line, without a comma ("Mystic Forge" is one line).
+  The "⚠ unvalued material" hint sits below the Materials amount in the same cell and may wrap; an
+  amount and its "≈"/"*" markers stay on one line. Discovery's Level header carries no note.
   The SELECTED RESULT calculation list shows Own materials and Bought materials (all crafts) and, below
   them, Materials, their sum.
 - **Hide recipes not allowed.** The display filter gets an (i): "Recipes you can't craft yet: not
