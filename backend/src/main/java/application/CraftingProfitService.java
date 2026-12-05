@@ -316,8 +316,14 @@ public class CraftingProfitService {
                 inputs.accountBoundInventory(), inputs.characterBoundInventory(), inputs.roster(),
                 inputs.tp(), settings, candidates.allowedRecipeIds(), row.craftableCount);
 
+        craft.StockSale sellFromStock = zeroDepthPlan ? craft.StockSale.NONE
+                : new SingleCraftExplainer(inputs.vendorValues()).withWallet(inputs.wallet()).sellFromStock(
+                selected, candidates.allRecipes(), inputs.sellableInventory(),
+                inputs.accountBoundInventory(), inputs.characterBoundInventory(), inputs.roster(),
+                inputs.tp(), settings, candidates.allowedRecipeIds(), row.craftableCount);
+
         return CraftingResolutionDetail.of(
-                recipeId, selected, row, explanation, inputs.items(), inputs.tp());
+                recipeId, selected, row, explanation, inputs.items(), inputs.tp(), sellFromStock);
     }
 
     /**

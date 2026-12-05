@@ -181,7 +181,7 @@ public class CraftingProfitApiController {
                     outcome.consistency(),
                     CalculationFreshnessMapper.toDto(outcome.freshness()),
                     CraftingResolutionMapper.calculatedAt(),
-                    null, null, null, null));
+                    null, null, null, null, null));
         }
 
         CraftingResolutionDetail detail = CraftingResolutionMapper.requireInCalculation(outcome.detail());
@@ -196,7 +196,8 @@ public class CraftingProfitApiController {
                 CraftingResolutionMapper.toRow(detail),
                 CraftingResolutionMapper.treeStatus(detail),
                 CraftingResolutionMapper.profitTreeBasis(detail),
-                CraftingResolutionMapper.toTree(detail)));
+                CraftingResolutionMapper.toTree(detail),
+                CraftingResolutionMapper.toSellFromStock(detail)));
     }
 
     /**

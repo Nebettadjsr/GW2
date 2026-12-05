@@ -5,6 +5,7 @@ import craft.CraftTraceNode;
 import craft.PriceQuote;
 import craft.Recipe;
 import craft.SingleCraftExplanation;
+import craft.StockSale;
 import repo.ItemRepository;
 
 import java.util.HashMap;
@@ -41,6 +42,7 @@ import java.util.Set;
  * @param explanation the domain explanation, or null in that same case.
  * @param items       the item metadata this operation captured, unfiltered.
  * @param quotes      the Trading Post quotes this operation captured, unfiltered.
+ * @param sellFromStock owned stock to sell because the selected plan leaves it unused (Profit, Expert mode only).
  */
 public record CraftingResolutionDetail(
         int recipeId,
@@ -51,8 +53,20 @@ public record CraftingResolutionDetail(
         Map<Integer, ItemRepository.ItemInfo> items,
         Map<Integer, PriceQuote> quotes,
         Set<Integer> knownUsableRecipeIds,
-        Set<Integer> discoverableRecipeIds
+        Set<Integer> discoverableRecipeIds,
+        StockSale sellFromStock
 ) {
+
+    /** Constructor for callers without owned stock to sell. */
+    public CraftingResolutionDetail(int recipeId, Status status, Recipe recipe, CraftResult row,
+                                    SingleCraftExplanation explanation,
+                                    Map<Integer, ItemRepository.ItemInfo> items,
+                                    Map<Integer, PriceQuote> quotes,
+                                    Set<Integer> knownUsableRecipeIds,
+                                    Set<Integer> discoverableRecipeIds) {
+        this(recipeId, status, recipe, row, explanation, items, quotes, knownUsableRecipeIds,
+                discoverableRecipeIds, StockSale.NONE);
+    }
 
     /** Compatibility constructor for Profit and callers that do not carry Discovery knowledge data. */
     public CraftingResolutionDetail(int recipeId, Status status, Recipe recipe, CraftResult row,
@@ -76,6 +90,7 @@ public record CraftingResolutionDetail(
         quotes = Map.copyOf(quotes);
         knownUsableRecipeIds = Set.copyOf(knownUsableRecipeIds);
         discoverableRecipeIds = Set.copyOf(discoverableRecipeIds);
+        sellFromStock = sellFromStock == null ? StockSale.NONE : sellFromStock;
     }
 
     static CraftingResolutionDetail recipeNotInCalculation(int recipeId) {
@@ -89,6 +104,16 @@ public record CraftingResolutionDetail(
                                        SingleCraftExplanation explanation,
                                        Map<Integer, ItemRepository.ItemInfo> capturedItems,
                                        Map<Integer, PriceQuote> capturedQuotes) {
+        return of(recipeId, recipe, row, explanation, capturedItems, capturedQuotes, StockSale.NONE);
+    }
+
+    static CraftingResolutionDetail of(int recipeId,
+                                       Recipe recipe,
+                                       CraftResult row,
+                                       SingleCraftExplanation explanation,
+                                       Map<Integer, ItemRepository.ItemInfo> capturedItems,
+                                       Map<Integer, PriceQuote> capturedQuotes,
+                                       StockSale sellFromStock) {
         return new CraftingResolutionDetail(
                 recipeId,
                 explanation.available() ? Status.AVAILABLE : Status.RESULT_UNAVAILABLE,
@@ -96,7 +121,8 @@ public record CraftingResolutionDetail(
                 row,
                 explanation,
                 capturedItems,
-                capturedQuotes);
+                capturedQuotes,
+                Set.of(), Set.of(), sellFromStock);
     }
 
     static CraftingResolutionDetail ofDiscovery(int recipeId,

@@ -1202,6 +1202,18 @@ Cash purchase cost must still be tracked separately because it is needed for:
 - user-facing cost breakdowns,
 - explaining how much additional gold must actually be spent.
 
+**Owned materials to sell (owner decision, 2026-12-05; Expert mode only).** The Crafting Profit resolution response
+carries `sellFromStock` when `expertMode` is on and plan (a) was selected for the recipe; otherwise it is absent. It
+lists the owned materials plan (a) leaves unused that plan (b) would have consumed for the same crafts, so the owner
+knows what to sell instead. Both plans are replayed from the same starting pools, limited to the row's craft count; the
+quantity of an item is what (b) takes from the sellable pool minus what (a) takes, only when positive (owned
+intermediates count too). Each item has `itemId`, `name`, `quantity` and `valueCopper`, the line total of the quantity
+valued like "Own materials" (section 11: the sell price of the selected Sell price mode, Instant sell = bid, Listing sell = ask, less the 15% fee); `totalCopper` is the sum, and items
+are sorted by value, highest first. Only sellable stock counts: bound materials cannot be sold and never appear, and an
+item without a price in that mode is left out. The total is already part of the profit, because owned materials are valued at
+their sell value, so leaving them unused is what makes (a) cheaper; it is not added again. A zero-craft or blocked plan
+has no list.
+
 
 # 23. Effective Economic Cost
 
