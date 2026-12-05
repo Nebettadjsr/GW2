@@ -162,7 +162,7 @@ describe('Research Note estimate in the overview', () => {
     const wrapper = mount(CraftingProfitTable, {
       props: {
         rows: [{ ...profitableRow, totalProfitCopper: 5000, currencyCosts: { ...currencyCosts, estimate: { ...estimate, variants: [] } } }] as never,
-        sortKey: 'profitCopper', sortDirection: 'desc', selectedRecipeId: null
+        sortKey: 'totalProfitCopper', sortDirection: 'desc', selectedRecipeId: null
       }
     })
     expect(wrapper.find('[data-test="currency-estimated"]').text()).toBe('≈')

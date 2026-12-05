@@ -104,6 +104,16 @@ describe('SelectedResultDetail', () => {
     expect(detail.text()).not.toContain('For one craft')
   })
 
+  it('splitsTheSuppliedMaterialsIntoOwnAndBoughtForAllCrafts', () => {
+    const detail = detailOf(profitableRow)
+
+    // Owned 600 + bought 250 = the table's Materials 850, each as the backend supplied it.
+    expect(detail.find('[data-test="detail-own-material-cost"]').text()).toBe('6s 0c')
+    expect(detail.find('[data-test="detail-buy-cost"]').text()).toBe('2s 50c')
+    expect(detail.find('[data-test="detail-materials"]').text()).toBe('8s 50c')
+    expect(detailOf(noResultRow).find('[data-test="detail-materials"]').text()).toBe('—')
+  })
+
   it('rendersTheSuppliedTotalRatherThanCountTimesPerCraftProfit', () => {
     // 5 crafts at 100 copper each would be 5s 0c; the backend supplied 900, and 900 is what shows.
     const detail = detailOf(profitableRow)

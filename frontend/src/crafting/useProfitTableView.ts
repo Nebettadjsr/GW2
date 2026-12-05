@@ -1,5 +1,7 @@
-import { computed, ref, watch, type ComputedRef, type Ref } from 'vue'
+import { computed, ref, type ComputedRef, type Ref } from 'vue'
 import type { CraftingRow } from '@/api/types'
+import { useMarketListState } from './useMarketListState'
+import { compareRows, matchesSearch, type MoneySortKey, type SortDirection } from './marketTable'
 
 /**
  * Search, display filters, sort, display limit and selection over the rows the backend returned.
@@ -25,12 +27,9 @@ export type SortKey =
   | 'outputName'
   | 'disciplines'
   | 'craftableCount'
-  | 'matsSellValueCopper'
-  | 'profitCopper'
-  | 'totalSellValueCopper'
-  | 'totalProfitCopper'
+  | MoneySortKey
 
-export type SortDirection = 'asc' | 'desc'
+export type { SortDirection }
 
 /** Why a selected recipe is not among the displayed rows; null when it is, or nothing is selected. */
 export type SelectionHiddenReason = 'filtered' | 'limited' | null
@@ -89,9 +88,11 @@ export function useProfitTableView(
   recursiveMatchIds: Ref<ReadonlySet<number>> = ref(new Set())
 ): ProfitTableView {
   const searchText = ref('')
-  const sortKey = ref<SortKey>('totalProfitCopper')
-  const sortDirection = ref<SortDirection>('desc')
-  const selectedRecipeId = ref<number | null>(null)
+  const { sortKey, sortDirection, selectedRecipeId, selectedRow, toggleSort, select } = useMarketListState<SortKey>(
+    rows,
+    'totalProfitCopper',
+    'desc'
+  )
 
   const hideZeroCraftable = ref(true)
   const hideNotAllowed = ref(true)
@@ -170,17 +171,6 @@ export function useProfitTableView(
   }
 
   /**
-   * Read from the current rows rather than copied when the row was clicked, so a replacement
-   * calculation cannot leave an earlier answer's numbers on screen under the newer result. A
-   * superseded response never reaches `rows` at all, so it cannot reach the detail either.
-   */
-  const selectedRow = computed<CraftingRow | null>(() =>
-    selectedRecipeId.value === null
-      ? null
-      : (rows.value.find((row) => row.recipeId === selectedRecipeId.value) ?? null)
-  )
-
-  /**
    * A selected recipe the display controls hide keeps its identity and its detail; the screen says
    * it is outside the displayed list instead of silently pairing the detail with another row. Only
    * a result set that no longer contains the recipe clears the selection (the watcher below).
@@ -191,26 +181,6 @@ export function useProfitTableView(
     if (visibleRows.value.some((row) => row.recipeId === recipeId)) return null
     return matchingRows.value.some((row) => row.recipeId === recipeId) ? 'limited' : 'filtered'
   })
-
-  // A recipe the newest result set no longer contains stops being selected, rather than lying
-  // dormant and silently reappearing if some later calculation happens to contain it again.
-  watch(rows, (current) => {
-    if (selectedRecipeId.value === null) return
-    if (!current.some((row) => row.recipeId === selectedRecipeId.value)) selectedRecipeId.value = null
-  })
-
-  function toggleSort(key: SortKey): void {
-    if (sortKey.value === key) {
-      sortDirection.value = sortDirection.value === 'asc' ? 'desc' : 'asc'
-      return
-    }
-    sortKey.value = key
-    sortDirection.value = defaultDirectionFor(key)
-  }
-
-  function select(recipeId: number): void {
-    selectedRecipeId.value = recipeId
-  }
 
   function setMaxDisplayed(value: number): boolean {
     if (!Number.isFinite(value)) return false
@@ -242,55 +212,4 @@ export function useProfitTableView(
     select,
     setMaxDisplayed
   }
-}
-
-function matchesSearch(row: CraftingRow, searchText: string): boolean {
-  const needle = searchText.trim().toLowerCase()
-  if (needle === '') return true
-
-  // Only values a user can see: the raw blocked-reason code is shown nowhere.
-  return [
-    row.outputName ?? '',
-    ...(row.ingredientNames ?? []),
-    row.disciplines,
-    String(row.recipeId),
-    String(row.outputItemId),
-    String(row.minRating)
-  ]
-    .join(' ')
-    .toLowerCase()
-    .includes(needle)
-}
-
-function compareRows(left: CraftingRow, right: CraftingRow, key: SortKey, direction: SortDirection): number {
-  const leftValue = sortValue(left, key)
-  const rightValue = sortValue(right, key)
-
-  // Rows without a backend value stay at the bottom in both directions.
-  if (leftValue === null && rightValue === null) return left.recipeId - right.recipeId
-  if (leftValue === null) return 1
-  if (rightValue === null) return -1
-
-  const ordering =
-    typeof leftValue === 'string' && typeof rightValue === 'string'
-      ? leftValue.localeCompare(rightValue)
-      : Number(leftValue) - Number(rightValue)
-
-  if (ordering !== 0) return direction === 'asc' ? ordering : -ordering
-  return left.recipeId - right.recipeId
-}
-
-function sortValue(row: CraftingRow, key: SortKey): string | number | null {
-  switch (key) {
-    case 'outputName':
-      return row.outputName
-    case 'disciplines':
-      return row.disciplines
-    default:
-      return row[key]
-  }
-}
-
-function defaultDirectionFor(key: SortKey): SortDirection {
-  return key === 'outputName' || key === 'disciplines' ? 'asc' : 'desc'
 }

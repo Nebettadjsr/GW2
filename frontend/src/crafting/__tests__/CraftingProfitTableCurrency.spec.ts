@@ -6,7 +6,7 @@ import { profitableRow } from './fixtures'
 describe('CraftingProfitTable currency rows', () => {
   const mountRows = (rows: unknown[]) =>
     mount(CraftingProfitTable, {
-      props: { rows: rows as never, sortKey: 'profitCopper', sortDirection: 'desc', selectedRecipeId: null }
+      props: { rows: rows as never, sortKey: 'totalProfitCopper', sortDirection: 'desc', selectedRecipeId: null }
     })
 
   it('marks the total with a small star, no "+ Research Notes" text, and keeps normal profit colors', () => {

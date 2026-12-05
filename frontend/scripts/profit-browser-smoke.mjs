@@ -987,6 +987,7 @@ async function run() {
           "Total sell value",
           "Own materials",
           "Bought materials",
+          "Materials",
           "Profit",
         ],
       ],
@@ -2124,10 +2125,10 @@ async function run() {
       const required = [
         "Recipe",
         "Craftable",
-        "Own materials",
+        "Materials",
+        "Sell value",
         "Profit",
-        "Total sell value",
-        "Total profit",
+        "ROI",
       ];
       for (const heading of required) {
         check(

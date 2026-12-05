@@ -250,4 +250,29 @@ class OwnedMaterialCostRowRegressionTest {
         assertEquals(2, result.totalMatsSellValueCopper);
         assertEquals(4248, result.totalProfitCopper);
     }
+
+    @Test
+    void materialsAreTheOwnedValuePlusTheBoughtCostAndTheProfitIsSellValueLessFeeAndMaterials() throws Exception {
+        CraftingRowDto row = row(Map.of(MATERIAL, 2), Map.of(), SETTINGS);
+
+        // Hand-calculated: 2 owned x 40c = 80c, 68c after the 15% fee; 1 unit bought at 50c.
+        assertEquals(1, row.craftableCount());
+        assertEquals(68, row.totalMatsSellValueCopper());
+        assertEquals(50, row.buyCostCopper());
+        assertEquals(118, row.totalMaterialsCopper());
+        // 1000 sell value - 150 fee - 118 materials; ROI = 732 / 118 = 620.3 -> 620 %.
+        assertEquals(1000, row.totalSellValueCopper());
+        assertEquals(732, row.totalProfitCopper());
+        assertEquals(620, row.roiPercent());
+    }
+
+    @Test
+    void roiIsUnknownWhenNoCraftNeedsAnyMaterial() throws Exception {
+        CraftingRowDto row = row(Map.of(), Map.of(), new CraftingSettings(true, false, 0, false, false, false));
+
+        // Nothing is craftable, so there are no materials to divide by: unknown, never 0 or infinite.
+        assertEquals(0, row.craftableCount());
+        assertEquals(0, row.totalMaterialsCopper());
+        assertEquals(null, row.roiPercent());
+    }
 }

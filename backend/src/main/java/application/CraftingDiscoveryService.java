@@ -589,24 +589,7 @@ public class CraftingDiscoveryService {
 
         Node lazyTree = buildTreeForRecipeId(recipeId);
 
-        CraftResult enriched = new CraftResult(
-                cr.outputItemId,
-                cr.discipline,
-                cr.craftableCount,
-                cr.missingToBuy,
-                cr.missingToBuyOne,
-                cr.buyCostCopper,
-                cr.matsSellValueCopper,
-                cr.revenueCopper,
-                cr.profitCopper,
-                cr.totalProfitCopper,
-                cr.totalSellValueCopper,
-                lazyTree,
-                cr.blockedReason,
-                cr.totalMatsSellValueCopper,
-                cr.materialPurchaseCosts,
-                cr.materialPurchaseCostsOne
-        );
+        CraftResult enriched = cr.withTree(lazyTree);
 
         Map<Integer, CraftResult> copy = new HashMap<>(lastResultsByRecipeId);
         copy.put(recipeId, enriched);

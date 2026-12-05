@@ -1,0 +1,140 @@
+/* The look both lists share (Crafting Profit and Crafting Discovery); each table root carries `market-table`. */
+.market-table {
+  border-collapse: collapse;
+  /* Sized by its content, not stretched: the region around it owns the available width. */
+  min-width: 100%;
+  font-size: var(--text-sm);
+}
+
+.market-table th,
+.market-table td {
+  border-bottom: 1px solid var(--color-border);
+  padding: var(--space-2) var(--space-3);
+  text-align: left;
+  vertical-align: top;
+}
+
+/* Not `position: sticky`: the enclosing region is the horizontal scroll container, so a sticky header has nothing to stick to. */
+.market-table thead th {
+  background: var(--color-raised);
+  white-space: nowrap;
+}
+
+.market-table thead button {
+  align-items: flex-start;
+  gap: var(--space-2);
+  min-height: 0;
+  padding: 0;
+  border: none;
+  border-radius: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-weight: 600;
+}
+
+.market-table thead button:hover {
+  border: none;
+  color: var(--color-secondary);
+}
+
+.market-table .column-label {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: inherit;
+}
+
+.market-table .column-note {
+  color: var(--color-muted);
+  font-size: var(--text-sm);
+  font-weight: 400;
+  text-transform: lowercase;
+}
+
+.market-table .numeric .column-label {
+  align-items: flex-end;
+}
+
+.market-table .unvalued-note {
+  color: var(--warning, #b26a00);
+  font-size: 0.8em;
+}
+
+/* The whole row selects, so the whole row says so to a pointer. The keyboard route is the button. */
+.market-table tbody tr {
+  cursor: pointer;
+}
+
+.market-table tbody tr:hover {
+  background: var(--color-raised);
+}
+
+.market-table .recipe {
+  font-weight: 400;
+}
+
+.market-table .recipe-select {
+  width: 100%;
+  justify-content: flex-start;
+  gap: var(--space-2);
+  min-height: 0;
+  padding: var(--space-1) var(--space-2);
+  border-color: transparent;
+  background: none;
+  text-align: left;
+}
+
+/* Row hover is the pointer cue; the name button gets no box of its own (keyboard focus keeps the global outline). */
+.market-table .recipe-select:hover:not(:disabled) {
+  border-color: transparent;
+}
+
+.market-table .recipe-marker {
+  width: 0.75rem;
+  color: var(--color-highlight);
+}
+
+.market-table .recipe-text {
+  display: flex;
+  flex-direction: column;
+}
+
+.market-table .recipe-name {
+  font-weight: 600;
+}
+
+.market-table .estimated-hint {
+  color: var(--color-muted);
+  font-size: var(--text-sm);
+  margin-left: 0.25rem;
+}
+
+.market-table .recipe-ids {
+  color: var(--color-muted);
+  font-size: var(--text-sm);
+}
+
+/* Selection is a surface, a border, a marker glyph and `aria-current` - never color alone. */
+.market-table tr.selected {
+  background: var(--color-raised);
+}
+
+.market-table tr.selected th,
+.market-table tr.selected td {
+  border-bottom-color: var(--color-highlight);
+}
+
+.market-table .craft-count {
+  display: inline-block;
+  /* Reserved for the longer "8 of 250" form so rows do not shift. */
+  min-width: 9ch;
+}
+
+.market-table .book-marker {
+  display: block;
+  /* One line of height reserved whether or not the marker shows. */
+  min-height: 1.4em;
+  color: var(--color-muted);
+  font-size: var(--text-sm);
+  white-space: nowrap;
+}

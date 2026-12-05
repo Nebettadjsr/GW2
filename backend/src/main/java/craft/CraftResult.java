@@ -203,11 +203,20 @@ public class CraftResult {
         return out;
     }
 
+    /** A copy of this result carrying {@code lazyTree}; every other value, including the order-book outcome, is unchanged. */
+    public CraftResult withTree(Node lazyTree) {
+        return copyWith(craftableCount, buyCostCopper, totalSellValueCopper, totalProfitCopper, lazyTree);
+    }
+
     private CraftResult copyWith(int count, int buyCost, int totalSellValue, int totalProfit) {
+        return copyWith(count, buyCost, totalSellValue, totalProfit, tree);
+    }
+
+    private CraftResult copyWith(int count, int buyCost, int totalSellValue, int totalProfit, Node newTree) {
         boolean zero = count == 0 && craftableCount != 0;
         CraftResult c = new CraftResult(outputItemId, discipline, count, zero ? Map.of() : missingToBuy,
                 missingToBuyOne, buyCost, matsSellValueCopper, revenueCopper, profitCopper, totalProfit,
-                totalSellValue, tree, blockedReason, zero ? 0 : totalMatsSellValueCopper,
+                totalSellValue, newTree, blockedReason, zero ? 0 : totalMatsSellValueCopper,
                 zero ? Map.of() : materialPurchaseCosts, materialPurchaseCostsOne);
         c.unvaluedOwnedInput = unvaluedOwnedInput;
         c.currencyPerCraft = currencyPerCraft;

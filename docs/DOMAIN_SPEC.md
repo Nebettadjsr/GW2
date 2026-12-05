@@ -95,10 +95,11 @@ Recipes may consume currencies (for example 30 Research Notes for Piece of Drago
 For the human-facing names used for Trading Post quote sides and crafting values, see the canonical [Crafting Glossary](crafting/GLOSSARY.md). This specification remains authoritative for their domain meaning; the glossary explains how those concepts appear in the interface.
 
 The web view must preserve useful information hierarchy and interactions. The
-comparison table must include recipe/item, craftable
-count, own materials value, profit per craft, total sell value and total profit.
-Label each monetary value's per-craft or total basis; keep secondary diagnostics
-in selected-result details. Total sell value is the applicable Trading Post sell
+comparison table must include recipe/item, disciplines, craftable
+count and the money columns Materials, Sell value, Profit and ROI, all on the
+all-crafts basis (see section 25.2); the per-craft own materials value and per-craft
+profit are not table columns. Label each monetary value's basis; keep secondary
+diagnostics in selected-result details. Total sell value is the applicable Trading Post sell
 value for the craftable output quantity: section 24's gross revenue per execution
 times section 28's craftable count, including recipe output quantity. It remains
 gross market value, not received revenue. Output Revenue, Total Sell Value and
@@ -1267,6 +1268,25 @@ primitive, including unverified rounding direction. That historical calculation
 does not define application profitability after resolved UD-011. Do not impose
 its separately rounded component/minimum fees on section 25's 15% model, or
 describe an inferred rounding direction as verified game behavior.
+
+## 25.2 Materials and ROI
+
+**Materials** is the true input value of all crafts a row counts: the owned materials at the
+value section 25's profit already charges for them (the total owned-material value) plus the
+bought materials at their buy cost, plus the estimated Research Note value where section 2.1.0
+applies. The backend supplies it (`totalMaterialsCopper`); the browser never adds it up. It is the
+subtracted part of section 25, so for every Crafting Profit row
+
+```text
+Profit = Sell value - 15% fee - Materials
+```
+
+and Profit equals the former "Total profit". In Crafting Discovery, Materials is the market value
+of the ingredients of one attempt (section 2.2.2).
+
+**ROI** = Profit / Materials, as a whole percent (rounded half up). ROI is unknown ("—") when
+Materials is 0, or when Materials or Profit is unknown; it is never 0 or infinite. A negative ROI is
+shown like a negative Profit.
 
 ---
 

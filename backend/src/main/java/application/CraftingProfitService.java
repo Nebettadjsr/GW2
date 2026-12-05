@@ -824,43 +824,7 @@ public class CraftingProfitService {
 
         Node lazyTree = buildTreeForRecipeId(recipeId);
 
-        CraftResult enriched = new CraftResult(
-                cr.outputItemId,
-                cr.discipline,
-                cr.craftableCount,
-                cr.missingToBuy,
-                cr.missingToBuyOne,
-                cr.buyCostCopper,
-                cr.matsSellValueCopper,
-                cr.revenueCopper,
-                cr.profitCopper,
-                cr.totalProfitCopper,
-                cr.totalSellValueCopper,
-                lazyTree,
-                cr.blockedReason,
-                cr.totalMatsSellValueCopper,
-                cr.materialPurchaseCosts,
-                cr.materialPurchaseCostsOne
-        );
-        enriched.unvaluedOwnedInput = cr.unvaluedOwnedInput;
-        enriched.currencyPerCraft = cr.currencyPerCraft;
-        enriched.currencyTotal = cr.currencyTotal;
-        enriched.walletState = cr.walletState;
-        enriched.unpricedCurrency = cr.unpricedCurrency;
-        enriched.unpricedCurrencyIds = cr.unpricedCurrencyIds;
-        enriched.estimatedNotesPerCraft = cr.estimatedNotesPerCraft;
-        enriched.estimatedNotesTotal = cr.estimatedNotesTotal;
-        enriched.estimatedNotesCostPerCraftCopper = cr.estimatedNotesCostPerCraftCopper;
-        enriched.estimatedNotesCostTotalCopper = cr.estimatedNotesCostTotalCopper;
-        enriched.noteEstimate = cr.noteEstimate;
-        enriched.economicsFromHypotheticalCraft = cr.economicsFromHypotheticalCraft;
-        enriched.profitUnknown = cr.profitUnknown;
-        enriched.expectedYield = cr.expectedYield;
-        enriched.estimated = cr.estimated;
-        enriched.expectedSellableUnitsTotal = cr.expectedSellableUnitsTotal;
-        enriched.guaranteedSellableUnitsTotal = cr.guaranteedSellableUnitsTotal;
-        enriched.reusedSeedUnits = cr.reusedSeedUnits;
-        enriched.orderBook = cr.orderBook;
+        CraftResult enriched = cr.withTree(lazyTree);
 
         Map<Integer, CraftResult> copy = new HashMap<>(lastResultsByRecipeId);
         copy.put(recipeId, enriched);

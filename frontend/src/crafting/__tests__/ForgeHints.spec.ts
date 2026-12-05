@@ -56,7 +56,7 @@ describe('work-limited rows', () => {
     const note = detail(row).find('[data-test="detail-incomplete"]').text()
     expect(note).toContain('profit is unknown')
     expect(note.length).toBeLessThan(160)
-    expect(table([row]).find('[data-test="profit-per-craft"]').text()).not.toMatch(/^0/)
+    expect(table([row]).find('[data-test="total-profit"]').text()).not.toMatch(/^0/)
   })
 
   it('ordinaryRowsHaveNoIncompleteHint', () => {

@@ -330,6 +330,16 @@ function materialQuoteText(item: MissingItem): string {
             </span>
           </dd>
 
+          <!-- Materials = Own materials + Bought materials (+ estimated notes): the table's Materials column. -->
+          <dt class="calculation__subtotal">
+            Materials
+          </dt>
+          <dd class="numeric calculation__subtotal">
+            <span class="calc-negative" data-test="detail-materials">
+              {{ formatCopper(row.totalMaterialsCopper) }}
+            </span>
+          </dd>
+
           <!-- Result -->
           <dt class="calculation__result">
             Profit
