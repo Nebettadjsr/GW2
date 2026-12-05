@@ -72,6 +72,8 @@ public class CachedCraftingProfitService {
     private final Clock clock;
     private final Duration accountMaxAge;
     private final ProfitResultCache<CachedProfit> results;
+    /** Planning stage of provisional answers, so the follow-up after order books arrive only prices depth. */
+    private final ProfitResultCache<CraftingProfitService.Planned> plans;
     private ScopedAccountRefreshCoordinator scopedRefresh;
     private CharacterRoster roster;
 
@@ -154,6 +156,7 @@ public class CachedCraftingProfitService {
         this.clock = clock;
         this.accountMaxAge = accountMaxAge;
         this.results = new ProfitResultCache<>(clock);
+        this.plans = new ProfitResultCache<>(clock, ProfitResultCache.MAX_TTL, 1, 50);
     }
 
     /**
@@ -260,9 +263,17 @@ public class CachedCraftingProfitService {
                     cacheState = "hit";
                 } else if (claim.leader()) {
                     cacheState = "miss";
+                    ProfitResultCache.Claim<CraftingProfitService.Planned> planClaim = plans.claim(key);
+                    CraftingProfitService.Planned planned = planClaim.hit();
                     try {
                         CraftingProfitService calc = profitServices.apply(session).withOrderBookRetrievalFailed(booksFailed);
-                        data = calc.reload(choice, settings);
+                        if (planned != null) {
+                            // Same inputs as a provisional answer just given: only the depth step is repeated.
+                            data = calc.reloadDepth(planned, settings);
+                        } else {
+                            data = calc.reload(choice, settings);
+                            planned = calc.lastPlanned();
+                        }
                         CraftingProfitService.StageTimes st = calc.lastStageTimes();
                         calcPlan = st.planNanos();
                         calcDepth = st.depthNanos();
@@ -273,10 +284,14 @@ public class CachedCraftingProfitService {
                         captured = withOrderBooks(session, captured, data.resultsByRecipeId().values().stream()
                                 .map(r -> r.orderBook));
                     } catch (Throwable failure) {
+                        if (planClaim.leader()) plans.fail(key, planClaim, failure);
                         results.fail(key, claim, failure);
                         throw failure;
                     }
-                    results.complete(key, claim, new CachedProfit(data, captured), cacheable(captured));
+                    boolean finalAnswer = cacheable(captured);
+                    if (planClaim.leader()) plans.complete(key, planClaim, planned, !finalAnswer && planned != null);
+                    else if (finalAnswer) plans.discard(key);
+                    results.complete(key, claim, new CachedProfit(data, captured), finalAnswer);
                 }
             }
         }
@@ -360,6 +375,7 @@ public class CachedCraftingProfitService {
     /** Drops every cached table result of a deleted account (deletion cleanup). */
     public void forgetAccount(AccountScope scope) {
         results.invalidateAccount(scope.id().toString());
+        plans.invalidateAccount(scope.id().toString());
     }
 
     /** One account's resolution detail (STORY-APP-015).

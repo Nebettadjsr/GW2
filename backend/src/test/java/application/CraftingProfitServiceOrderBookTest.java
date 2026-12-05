@@ -314,6 +314,37 @@ class CraftingProfitServiceOrderBookTest {
 
     // ---------- fixtures ----------
 
+    @Test
+    void depthOnlyFollowUpOfAProvisionalPlanGivesTheRowsOfAFullRecalculation() throws Exception {
+        // First answer: no books stored yet, every eligible row is LOADING. Then the books arrive.
+        CraftingProfitService first = service((con, ids) -> Map.of());
+        first.reload(DiscChoice.all(), SETTINGS);
+        CraftingProfitService.Planned planned = first.lastPlanned();
+        assertTrue(first.lastStageTimes().planNanos() > 0);
+
+        CraftingProfitService followUp = service((con, ids) -> books());
+        Map<Integer, CraftResult> depthOnly = followUp.reloadDepth(planned, SETTINGS).resultsByRecipeId();
+        Map<Integer, CraftResult> full = reload((con, ids) -> books());
+
+        assertEquals(full.keySet(), depthOnly.keySet());
+        for (Integer id : full.keySet()) {
+            CraftResult a = full.get(id);
+            CraftResult b = depthOnly.get(id);
+            assertEquals(a.orderBook == null, b.orderBook == null, "block of recipe " + id);
+            if (a.orderBook != null) {
+                assertEquals(a.orderBook.state(), b.orderBook.state(), "state of recipe " + id);
+                assertEquals(a.orderBook.booksVersion(), b.orderBook.booksVersion(), "books of recipe " + id);
+            }
+            assertEquals(a.craftableCount, b.craftableCount, "count of recipe " + id);
+            assertEquals(a.totalProfitCopper, b.totalProfitCopper, "profit of recipe " + id);
+            assertEquals(a.buyCostCopper, b.buyCostCopper, "cost of recipe " + id);
+            assertEquals(a.missingToBuy, b.missingToBuy, "shopping list of recipe " + id);
+        }
+        assertEquals(OrderBookResult.State.APPLIED, depthOnly.get(1).orderBook.state());
+        assertEquals(0, followUp.lastStageTimes().planNanos(), "the follow-up plans nothing");
+        assertNull(followUp.lastPlanned());
+    }
+
     private static CraftingProfitService service(CraftingProfitService.OrderBookSource source) {
         CraftingProfitService svc = new CraftingProfitService(new Recipes(), new Inventory(), new Quotes(),
                 new Items(), new Characters(), new FixedGraphCache(), new CraftingPlanner(), session());

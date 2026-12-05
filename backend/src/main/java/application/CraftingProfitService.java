@@ -193,6 +193,21 @@ public class CraftingProfitService {
         return r != null && r.craftableCount > 0 && !r.profitUnknown && (r.totalProfitCopper > 0 || r.profitCopper > 0);
     }
 
+    /**
+     * The finished planning stage of a calculation: candidates, loaded inputs, the unit-quote rows and the accepted
+     * crafts kept for depth. Everything the order-book (depth) step needs besides the books themselves, so a
+     * provisional answer's follow-up can price the rows at depth without planning again.
+     */
+    record Planned(Candidates candidates, CalculationInputs inputs, Map<Integer, CraftResult> unitResults,
+                   Set<Integer> visibleIds, Map<Integer, CraftingPlanner.AcceptedCrafts> captured) { }
+
+    private Planned lastPlanned;
+
+    /** The planning stage of the most recent {@link #reload}, or null after {@link #reloadDepth}. */
+    Planned lastPlanned() {
+        return lastPlanned;
+    }
+
     public ProfitData reload(DiscChoice choice, CraftingSettings settings) throws SQLException {
         settings = CraftingSettings.ordinaryOnly(settings);
         long t0 = System.nanoTime();
@@ -215,19 +230,44 @@ public class CraftingProfitService {
         this.lastCandidatesEvaluated = capture.candidatesEvaluated();
         this.lastCandidateBWon = capture.candidateBWon();
         this.lastSimCounts = capture.simCounts();
-        resultsByRecipeId = applyDepth(candidates, inputs, settings, resultsByRecipeId, visibleIds,
-                capture.captured());
+        Planned planned = new Planned(candidates, inputs, resultsByRecipeId, visibleIds, capture.captured());
+        ProfitData data = priceAtDepth(planned, settings);
         long t3 = System.nanoTime();
         this.lastLoadNanos = t1 - t0;
         this.lastPlanNanos = t2 - t1;
         this.lastDepthNanos = t3 - t2;
+        this.lastPlanned = planned;
+        return data;
+    }
 
+    /**
+     * Prices the rows of an earlier planning stage at depth of the books in this snapshot, without loading or
+     * planning again. The rows equal those of {@link #reload} for the same inputs and books.
+     */
+    public ProfitData reloadDepth(Planned planned, CraftingSettings settings) throws SQLException {
+        settings = CraftingSettings.ordinaryOnly(settings);
+        long t0 = System.nanoTime();
+        ProfitData data = priceAtDepth(planned, settings);
+        this.lastLoadNanos = 0;
+        this.lastPlanNanos = 0;
+        this.lastDepthNanos = System.nanoTime() - t0;
+        this.lastCandidatesEvaluated = 0;
+        this.lastCandidateBWon = 0;
+        this.lastSimCounts = PlanCapture.SimCounts.NONE;
+        this.lastPlanned = null;
+        return data;
+    }
+
+    private ProfitData priceAtDepth(Planned planned, CraftingSettings settings) throws SQLException {
+        Candidates candidates = planned.candidates();
+        CalculationInputs inputs = planned.inputs();
+        Map<Integer, CraftResult> resultsByRecipeId = applyDepth(candidates, inputs, settings,
+                planned.unitResults(), planned.visibleIds(), planned.captured());
         this.lastAllRecipes = candidates.allRecipes();
         this.lastSettings = settings;
         this.lastAllowedRecipeIds = candidates.allowedRecipeIds();
         this.lastTp = inputs.tp();
         this.lastResultsByRecipeId = resultsByRecipeId;
-
         return new ProfitData(candidates.visibleRecipes(), candidates.allRecipes(),
                 resultsByRecipeId, inputs.items(), inputs.tp());
     }
@@ -441,7 +481,7 @@ public class CraftingProfitService {
      * The recipes this operation may show and resolve through. Request-local: an instance belongs
      * to the one reload()/resolveDetail() call that loaded it.
      */
-    private record Candidates(List<Recipe> visibleRecipes,
+    record Candidates(List<Recipe> visibleRecipes,
                               List<Recipe> allRecipes,
                               Set<Integer> allowedRecipeIds) {
 
@@ -630,7 +670,7 @@ public class CraftingProfitService {
      * The roster, inventory pools, quotes and item metadata captured for one operation. Both the
      * table calculation and one row's fresh detail use one captured set of inputs.
      */
-    private record CalculationInputs(List<CharacterCraftingProfile> roster,
+    record CalculationInputs(List<CharacterCraftingProfile> roster,
                                      Map<Integer, Integer> sellableInventory,
                                      Map<Integer, Integer> accountBoundInventory,
                                      Map<String, Map<Integer, Integer>> characterBoundInventory,
