@@ -1124,8 +1124,13 @@ takes the route with the lowest effective cost, so an intermediate crafted from 
 (effective 80) loses to buying it (60); (b) owned materials first, the crafts possible without
 purchases before any purchase. A plan with accepted crafts is kept over one without, even when its
 total is lower, so a loss row still shows what can be made (AC-OB-5); a plan that spends an unpriced
-currency never beats a fully valued one (section 2.1.0). Otherwise the plan with the higher total profit
-for its reported craft count is kept; a tie keeps (a). Per-craft
+currency never beats a fully valued one (section 2.1.0). Then, **when (b) reports more crafts than (a), (b)
+wins, before the unpriced-currency rule and whatever the profit** (owner rule, 2026-12-05: if the materials are in
+stock, Crafting Profit never shows fewer craftable items than the player's stock allows; a player who can craft 100
+in the game and sees 5 takes the app for broken, and (a) can buy an intermediate and then run into Max buy).
+Otherwise the plan with the higher total profit for its reported craft count is kept; a tie keeps (a). Known
+exception: with a `WORK_LIMIT` result (section 30) the row may still show fewer crafts than without buying, because (a)
+uses part of the shared work budget first; the row is marked as limited. Per-craft
 greedy choice cannot know future consumption of a batch's surplus, which §17 gives no credit after
 the plan ends, so the comparison is made on whole plans. Owned stock of the very item a requirement
 asks for is still used before buying that item, as today.
@@ -1144,7 +1149,9 @@ recipes where the rule would skip, `skippable`, and where it would have skipped 
 `violations`, which must stay 0 and counts any difference in chosen candidate or limitation status) or `on` (skip). Both counts are reported as `candSkip` in `Server-Timing` and in the
 request's INFO line. `candA` measures, without changing any result, over the recipes where both candidates ran:
 `aWon/aGainSum/aGainMax/aFewerCrafts` (recipes where (a) was selected with a strictly higher plan profit, the sum and
-maximum of that profit difference in copper, and recipes whose selected plan reports fewer crafts than (b)).
+maximum of that profit difference in copper, and recipes whose selected plan reports fewer crafts than (b); with the count rule this last figure is expected to be 0).
+The request also logs one INFO line `profit candA top=<id:gain>,<id:gain>,...` with the 10 recipes of the largest (a) gain
+(`recipeId:gainCopper`, largest first, ties by recipe id); it is not part of `Server-Timing`.
 
 If an ingredient may either be crafted or purchased, the planner must select the valid acquisition path with the lowest total effective economic cost.
 

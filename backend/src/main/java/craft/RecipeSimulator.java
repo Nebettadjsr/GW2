@@ -242,7 +242,7 @@ public class RecipeSimulator {
         if (selected != perCraft) return;
         try {
             long gain = planProfit(recipe, ctx, perCraft) - planProfit(recipe, ctx, ownedFirst);
-            if (gain > 0) candidateCounts.candidateAWon(gain);
+            if (gain > 0) candidateCounts.candidateAWon(recipe.recipeId, gain);
         } catch (ArithmeticException outOfRange) {
             // a profit that is not computable is not counted
         }
@@ -250,14 +250,17 @@ public class RecipeSimulator {
 
     /**
      * A candidate without accepted crafts never displaces one with crafts, whatever the reason (work limit, budget,
-     * missing price): a loss row keeps showing what can be made. With crafts on both sides the higher total profit
-     * wins; a tie keeps the per-craft plan.
+     * missing price): a loss row keeps showing what can be made. Then the plan with more crafts wins, so owned stock
+     * never shows fewer crafts than it allows. With equal crafts the higher total profit wins; a tie keeps the
+     * per-craft plan.
      */
     private static boolean ownedFirstWins(Recipe recipe, PlannerContext ctx, RecipeSimulationResult ownedFirst,
                                           RecipeSimulationResult perCraft) {
         boolean ownedHas = ownedFirst.getCraftCount() > 0;
         boolean perCraftHas = perCraft.getCraftCount() > 0;
         if (ownedHas != perCraftHas) return ownedHas;
+        // DOMAIN_SPEC.md section 22 (owner rule): owned stock never shows fewer crafts than it allows.
+        if (ownedFirst.getCraftCount() > perCraft.getCraftCount()) return true;
         // DOMAIN_SPEC.md section 2.1.0: an unpriced-currency plan never wins against a fully valued one.
         if (ownedFirst.spendsUnpricedCurrency() != perCraft.spendsUnpricedCurrency()) {
             return !ownedFirst.spendsUnpricedCurrency();

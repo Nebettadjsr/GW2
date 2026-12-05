@@ -1,5 +1,8 @@
 package craft;
 
+import java.util.ArrayList;
+import java.util.Comparator;
+import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
@@ -35,6 +38,15 @@ public final class PlanCapture {
     private final LongAccumulator aGainMax = new LongAccumulator(Math::max, 0);
     private final LongAdder aFewerCrafts = new LongAdder();
     private final CandidateBSkip skipMode;
+    /** The {@link #TOP_GAINS} recipes with the largest (a) gain, best first; guarded by itself. */
+    private final List<GainEntry> topGains = new ArrayList<>();
+
+    private static final int TOP_GAINS = 10;
+    private static final Comparator<GainEntry> BEST_FIRST =
+            Comparator.comparingLong(GainEntry::gain).reversed().thenComparingInt(GainEntry::recipeId);
+
+    private record GainEntry(int recipeId, long gain) {
+    }
 
     /** @param rowIds rows whose crafts may be captured; @param eligible decides on the finished row result */
     public PlanCapture(Set<Integer> rowIds, Predicate<CraftResult> eligible) {
@@ -81,10 +93,27 @@ public final class PlanCapture {
     }
 
     /** Candidate (a) was selected and its total profit exceeds (b)'s by {@code gain} copper (positive). */
-    void candidateAWon(long gain) {
+    void candidateAWon(int recipeId, long gain) {
         aWon.increment();
         aGainSum.add(gain);
         aGainMax.accumulate(gain);
+        synchronized (topGains) {
+            topGains.add(new GainEntry(recipeId, gain));
+            topGains.sort(BEST_FIRST);
+            if (topGains.size() > TOP_GAINS) topGains.remove(TOP_GAINS);
+        }
+    }
+
+    /** The recipes with the largest (a) gain as {@code recipeId:gainCopper}, largest gain first, ties by recipe id. */
+    public List<String> topGains() {
+        synchronized (topGains) {
+            return topGains.stream().map(e -> e.recipeId() + ":" + e.gain()).toList();
+        }
+    }
+
+    /** The INFO line text for {@link #topGains}: {@code profit candA top=<id:gain>,<id:gain>,...}. */
+    public static String topGainsLogLine(List<String> top) {
+        return "profit candA top=" + String.join(",", top);
     }
 
     /** The selected plan reports fewer accepted crafts than candidate (b). */
@@ -132,7 +161,7 @@ public final class PlanCapture {
     /** Simulation counts and summed candidate wall times of this pass (per-thread sums add up across threads). */
     public SimCounts simCounts() {
         return new SimCounts(simsA.sum(), simsB.sum(), retries.sum(), nanosA.sum(), nanosB.sum(),
-                skippable.sum(), violations.sum(), aWon.sum(), aGainSum.sum(), aGainMax.get(), aFewerCrafts.sum());
+                skippable.sum(), violations.sum(), aWon.sum(), aGainSum.sum(), aGainMax.get(), aFewerCrafts.sum(), topGains());
     }
 
     /**
@@ -142,8 +171,8 @@ public final class PlanCapture {
      */
     public record SimCounts(long simsA, long simsB, long retries, long nanosA, long nanosB,
                            long skippable, long violations,
-                           long aWon, long aGainSum, long aGainMax, long aFewerCrafts) {
-        public static final SimCounts NONE = new SimCounts(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
+                           long aWon, long aGainSum, long aGainMax, long aFewerCrafts, List<String> aTop) {
+        public static final SimCounts NONE = new SimCounts(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, List.of());
 
         public long total() {
             return simsA + simsB + retries;
