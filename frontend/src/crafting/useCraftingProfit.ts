@@ -237,7 +237,9 @@ export function useCraftingProfit(
   function calculationPart(value: EffectiveSettings | null): string | null {
     if (value === null) return null
     const { useOwnMats, allowBuying, maxBuyCopper, listingSell, listingBuy, allowDailyCrafts } = value
-    return JSON.stringify([useOwnMats, allowBuying, maxBuyCopper, listingSell, listingBuy, allowDailyCrafts])
+    return JSON.stringify([
+      useOwnMats, allowBuying, maxBuyCopper, listingSell, listingBuy, allowDailyCrafts, value.expertMode ?? false
+    ])
   }
   /** False while a kept-alive host is deactivated: edits made offscreen must not calculate. */
   let active = true
@@ -689,6 +691,13 @@ export function useCraftingProfit(
       request.settings = { ...settings.value }
       // Profit is ordinary crafting only: never send the retired Forge flag, even from stale echoes.
       delete request.settings.allowMysticForge
+      // A disabled Expert mode keeps its stored choice but is never sent, so it costs no cache miss.
+      // Off is the backend default, so only an effective Expert mode is sent.
+      if (settings.value.expertMode && settings.value.useOwnMats && settings.value.allowBuying) {
+        request.settings.expertMode = true
+      } else {
+        delete request.settings.expertMode
+      }
       if (context !== null) {
         request.settings.materialProtectionEnabled = context.enabled
         request.settings.protectedItemIds = []

@@ -181,6 +181,27 @@ describe('CraftingProfitScreen', () => {
     })
   })
 
+  it('sendsExpertModeOnlyWhileOwnMaterialsAndBuyingAreBothOn', async () => {
+    const api = new FakeCraftingApi()
+    const wrapper = await openScreen(api)
+    const box = () => wrapper.find('[data-test="setting-expertMode"]')
+
+    expect((box().element as HTMLInputElement).disabled).toBe(true)
+    await wrapper.find('[data-test="setting-allowBuying"]').setValue(true)
+    await afterSettingsDebounce()
+    expect((box().element as HTMLInputElement).disabled).toBe(false)
+
+    await box().setValue(true)
+    await afterSettingsDebounce()
+    expect(api.profitRequests.at(-1)?.settings?.expertMode).toBe(true)
+
+    // Disabling a prerequisite keeps the stored choice but never sends it.
+    await wrapper.find('[data-test="setting-allowBuying"]').setValue(false)
+    await afterSettingsDebounce()
+    expect(api.profitRequests.at(-1)?.settings?.expertMode).toBeUndefined()
+    expect((box().element as HTMLInputElement).checked).toBe(false)
+  })
+
   it('keepsAnExplicitDailyCraftChoiceThroughTheRequestAndEffectiveSettingsEcho', async () => {
     const api = new FakeCraftingApi()
     const wrapper = await openScreen(api)
