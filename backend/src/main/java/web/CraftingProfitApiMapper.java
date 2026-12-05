@@ -117,7 +117,8 @@ final class CraftingProfitApiMapper {
                 orDefault(settings == null ? null : settings.materialProtectionEnabled(), false),
                 globalAll, bankAll, materialAll, bankQty, materialQty, bankAllocations,
                 false, // Profit is ordinary crafting only; a stale Forge request flag is ignored
-                charQty, charAllocations);
+                charQty, charAllocations,
+                orDefault(settings == null ? null : settings.expertMode(), false));
     }
 
     private static final String FIELD_BANK_ALLOCATIONS = "protectedBankAllocations";
@@ -352,7 +353,8 @@ final class CraftingProfitApiMapper {
                     settings.protectedItemIds(), settings.protectedBankItemIds(), settings.protectedMaterialItemIds(),
                     settings.protectedBankQuantities(), settings.protectedMaterialQuantities(),
                     settings.protectedBankAllocations(), false,
-                    settings.protectedCharacterQuantities(), settings.protectedCharacterAllocations());
+                    settings.protectedCharacterQuantities(), settings.protectedCharacterAllocations(),
+                    false, settings.expertMode());
         }
     }
 

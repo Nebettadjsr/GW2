@@ -165,7 +165,7 @@ class DepthPlanReuseEquivalenceTest {
                         boolean sellListing = listing == 1;
                         boolean buyListing = listing == 2;
                         for (int budget : new int[] {0, 3_000, 200_000}) {
-                            CraftingSettings s = new CraftingSettings(own == 1, buy == 1, budget, sellListing, buyListing, daily == 1);
+                            CraftingSettings s = new CraftingSettings(own == 1, buy == 1, budget, sellListing, buyListing, daily == 1).withExpertMode(true);
                             int[] r = compare(generate(seed++, 40, 90), s, 0);
                             compared += r[0];
                             evaluated += r[2];
@@ -182,7 +182,7 @@ class DepthPlanReuseEquivalenceTest {
 
     @Test
     void exhaustedWorkBudgetKeepsTheSelectedPlanLimitForTheReplay() {
-        CraftingSettings s = new CraftingSettings(true, true, 200_000, false, false, false);
+        CraftingSettings s = new CraftingSettings(true, true, 200_000, false, false, false).withExpertMode(true);
         int compared = 0;
         for (int i = 0; i < 6; i++) {
             compared += compare(generate(9_000 + i, 30, 80), s, 25 + 10 * i)[0];
@@ -201,7 +201,7 @@ class DepthPlanReuseEquivalenceTest {
         assertEquals(0, none.candidatesEvaluated(), "no buying: candidate (b) is never evaluated");
         PlanCapture both = new PlanCapture(Set.of(), r -> false);
         new CraftingPlanner().evaluateAllCoordinated(tree.recipes(), tree.owned(), Map.of(), Map.of(), ROSTER, tree.tp(),
-                new CraftingSettings(true, true, 200_000, false, false, false), allowed, both);
+                new CraftingSettings(true, true, 200_000, false, false, false).withExpertMode(true), allowed, both);
         assertEquals(tree.recipes().size(), both.candidatesEvaluated(), "every recipe compares (a) and (b)");
         assertTrue(both.candidateBWon() <= both.candidatesEvaluated());
     }
@@ -221,11 +221,25 @@ class DepthPlanReuseEquivalenceTest {
 
         PlanCapture both = new PlanCapture(Set.of(), r -> false);
         new CraftingPlanner().evaluateAllCoordinated(tree.recipes(), tree.owned(), Map.of(), Map.of(), ROSTER, tree.tp(),
-                new CraftingSettings(true, true, 200_000, false, false, false), allowed, both);
+                new CraftingSettings(true, true, 200_000, false, false, false).withExpertMode(true), allowed, both);
         PlanCapture.SimCounts c = both.simCounts();
         assertEquals(tree.recipes().size(), c.simsA());
         assertEquals(tree.recipes().size(), c.simsB());
         assertEquals(c.simsA() + c.simsB() + c.retries(), c.total());
         assertTrue(c.nanosA() > 0 && c.nanosB() > 0, "candidate wall times are summed");
+    }
+
+    @Test
+    void withoutExpertModeOnlyCandidateBIsSimulated() {
+        Tree tree = generate(77, 40, 90);
+        Set<Integer> allowed = new HashSet<>();
+        tree.recipes().forEach(r -> allowed.add(r.recipeId));
+        PlanCapture capture = new PlanCapture(Set.of(), r -> false);
+        new CraftingPlanner().evaluateAllCoordinated(tree.recipes(), tree.owned(), Map.of(), Map.of(), ROSTER, tree.tp(),
+                new CraftingSettings(true, true, 200_000, false, false, false), allowed, capture);
+        PlanCapture.SimCounts c = capture.simCounts();
+        assertEquals(0, c.simsA(), "candidate (a) is not simulated");
+        assertEquals(tree.recipes().size(), c.simsB(), "candidate (b) runs once per recipe");
+        assertEquals(0, capture.candidatesEvaluated());
     }
 }

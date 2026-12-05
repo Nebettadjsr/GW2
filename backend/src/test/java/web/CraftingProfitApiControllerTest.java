@@ -95,9 +95,11 @@ class CraftingProfitApiControllerTest {
                 .andExpect(jsonPath("$.settings.maxBuyCopper").value(10000))
                 .andExpect(jsonPath("$.settings.listingSell").value(false))
                 .andExpect(jsonPath("$.settings.listingBuy").value(false))
-                .andExpect(jsonPath("$.settings.allowDailyCrafts").value(false));
+                .andExpect(jsonPath("$.settings.allowDailyCrafts").value(false))
+                .andExpect(jsonPath("$.settings.expertMode").value(false));
 
         StubProfitService used = factory.only();
+        assertFalse(used.capturedSettings.expertMode);
         assertEquals(DiscChoice.Kind.ALL, used.capturedChoice.kind);
         CraftingSettings settings = used.capturedSettings;
         assertTrue(settings.useOwnMats);
@@ -253,6 +255,18 @@ class CraftingProfitApiControllerTest {
         assertTrue(settings.listingSell);
         assertTrue(settings.listingBuy);
         assertTrue(settings.allowDailyCrafts);
+    }
+
+    @Test
+    void expertModeIsAcceptedReachesRuntimeAndIsEchoed() throws Exception {
+        factory.next(service -> service.canned = profitData(List.of(), Map.of(), Map.of(), Map.of()));
+
+        mockMvc.perform(post("/api/crafting/profit").contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"settings\": {\"expertMode\": true}}"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.settings.expertMode").value(true));
+
+        assertTrue(factory.only().capturedSettings.expertMode);
     }
 
     @Test

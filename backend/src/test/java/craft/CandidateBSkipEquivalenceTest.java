@@ -96,7 +96,7 @@ class CandidateBSkipEquivalenceTest {
 
     private static CraftingSettings settings(int budget, boolean sell, boolean buy, boolean daily, Set<Integer> setAside) {
         return new CraftingSettings(true, true, budget, sell, buy, daily, !setAside.isEmpty(), setAside,
-                Set.of(), Set.of());
+                Set.of(), Set.of()).withExpertMode(true);
     }
 
     @Test
@@ -242,7 +242,7 @@ class CandidateBSkipEquivalenceTest {
     }
 
     private static CraftingSettings ownMaterials(boolean allowBuy, int budget) {
-        return new CraftingSettings(true, allowBuy, budget, true, false, false);
+        return new CraftingSettings(true, allowBuy, budget, true, false, false).withExpertMode(true);
     }
 
     private static CraftResult finalRow(Tree t, CraftingSettings s) {
@@ -303,6 +303,25 @@ class CandidateBSkipEquivalenceTest {
             }
         }
         assertTrue(compared > 1_000, "compared " + compared);
+    }
+
+    @Test
+    void defaultOwnedFirstNeverShowsFewerCraftsThanOwnedStockWithoutBuying() {
+        long compared = 0;
+        for (long seed = 11_000; seed < 11_060; seed++) {
+            Tree t = generate(seed, 25, 70, 40);
+            for (int budget : new int[] {0, 300, 3_000, 200_000}) {
+                Outcome buying = run(t, ownMaterials(true, budget).withExpertMode(false), CandidateBSkip.SHADOW, 0);
+                Outcome noBuy = run(t, ownMaterials(false, budget), CandidateBSkip.SHADOW, 0);
+                for (Map.Entry<Integer, String> row : buying.rows().entrySet()) {
+                    int withBuying = Integer.parseInt(row.getValue().split("\\|")[0]);
+                    int without = Integer.parseInt(noBuy.rows().get(row.getKey()).split("\\|")[0]);
+                    assertTrue(withBuying >= without, "recipe " + row.getKey() + " seed " + seed + " budget " + budget);
+                    compared++;
+                }
+            }
+        }
+        assertTrue(compared > 500, "compared " + compared);
     }
 
     @Test
