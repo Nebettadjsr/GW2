@@ -1,3 +1,4 @@
+import { forgetSelectorOptions } from './craftingApi'
 import { API_BASE_PATH, ApiRequestError, getJson, postJson } from './http'
 import type { PriceRefreshVariant, SyncTaskAccepted, SyncTaskStatus } from './types'
 
@@ -61,7 +62,10 @@ export const syncApi: SyncApi = {
   },
 
   async readTaskStatus(statusUrl: string): Promise<SyncTaskStatus> {
-    return getJson<SyncTaskStatus>(backendPathOf(statusUrl))
+    const status = await getJson<SyncTaskStatus>(backendPathOf(statusUrl))
+    // A finished task may have added characters or disciplines the cached selector answer lacks.
+    if (status.state === 'SUCCEEDED' || status.state === 'FAILED') forgetSelectorOptions()
+    return status
   }
 }
 

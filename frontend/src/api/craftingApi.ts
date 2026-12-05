@@ -1,3 +1,4 @@
+import { connection } from './accountSession'
 import { getJson, postJson } from './http'
 import type {
   CraftingDiscoveryRequest,
@@ -38,17 +39,54 @@ export interface CraftingApi {
   ): Promise<CraftingDiscoveryResolutionResponse>
 }
 
+/** One selector answer (or the request still producing it) and what it is valid for. */
+interface SelectorEntry {
+  accountGeneration: number
+  epoch: number
+  request: Promise<SelectorOptions>
+}
+
+let selectorEntry: SelectorEntry | null = null
+/** Bumped by every finished sync, so an answer requested before it is never reused. */
+let selectorEpoch = 0
+
+/**
+ * Drops the stored selector answer. Called when a sync or refresh task finishes, because it may have
+ * added characters or disciplines.
+ */
+export function forgetSelectorOptions(): void {
+  selectorEpoch += 1
+  selectorEntry = null
+}
+
+async function requestSelectorOptions(): Promise<SelectorOptions> {
+  const loaded = await getJson<SelectorOptions>('/crafting/selector-options')
+  if (loaded.characterOptions === null || loaded.characterOptions === undefined) {
+    return { ...loaded, characterOptions: [], characterOptionCount: 0, pending: true }
+  }
+  return loaded
+}
+
 export const craftingApi: CraftingApi = {
   /**
+   * Concurrent calls share one request; its answer is reused while the connected account is the same,
+   * the answer was not `pending` and no sync has finished since. A failed request is never kept.
+   *
    * HTTP 202 means the characters were never synchronized: the body carries no character list. That is
    * reported as `pending` with an empty list, so it can never read as "this account has no characters".
    */
-  async loadSelectorOptions(): Promise<SelectorOptions> {
-    const loaded = await getJson<SelectorOptions>('/crafting/selector-options')
-    if (loaded.characterOptions === null || loaded.characterOptions === undefined) {
-      return { ...loaded, characterOptions: [], characterOptionCount: 0, pending: true }
+  loadSelectorOptions(): Promise<SelectorOptions> {
+    const accountGeneration = connection.generation
+    if (selectorEntry?.accountGeneration === accountGeneration && selectorEntry.epoch === selectorEpoch) {
+      return selectorEntry.request
     }
-    return loaded
+    const entry: SelectorEntry = { accountGeneration, epoch: selectorEpoch, request: requestSelectorOptions() }
+    selectorEntry = entry
+    const discard = () => {
+      if (selectorEntry === entry) selectorEntry = null
+    }
+    entry.request.then((loaded) => { if (loaded.pending) discard() }, discard)
+    return entry.request
   },
 
   /** An empty `request` asks the backend for its own documented default scope and settings. */
