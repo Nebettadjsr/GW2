@@ -263,6 +263,12 @@ class ScopedCalculationHttpParityTest {
 
     /** Returns {positive results, rows with missing materials, missing entries with a purchase price, entries without one}. */
     private static int[] assertRows(String label, List<Recipe> visible, Map<Integer, CraftResult> results, JsonNode rows) {
+        return assertRows(label, visible, results, rows, false);
+    }
+
+    /** {@code marketRows}: Discovery rows carry the inventory-independent market figures (DOMAIN_SPEC 2.2.2). */
+    private static int[] assertRows(String label, List<Recipe> visible, Map<Integer, CraftResult> results, JsonNode rows,
+                                    boolean marketRows) {
         assertTrue(!visible.isEmpty(), label + ": no rows to compare");
         assertEquals(visible.size(), rows.size(), label + ": the API dropped or added rows");
         int[] stats = new int[4];
@@ -270,7 +276,7 @@ class ScopedCalculationHttpParityTest {
             Recipe recipe = visible.get(i);
             assertEquals(recipe.recipeId, rows.get(i).path("recipeId").asInt(), label + " row " + i + ": recipe id/order");
             CraftResult expected = results.get(recipe.recipeId);
-            assertRow(label + " row " + i + " (recipe " + recipe.recipeId + ")", recipe, expected, rows.get(i), stats);
+            assertRow(label + " row " + i + " (recipe " + recipe.recipeId + ")", recipe, expected, rows.get(i), stats, marketRows);
         }
         assertTrue(stats[0] > 0, label + ": every compared row was zero - the comparison would be vacuous");
         return stats;
@@ -368,6 +374,11 @@ class ScopedCalculationHttpParityTest {
      * ingredient names come from the loaded fixture; numbers come from the authoritative scoped domain result.
      */
     private static void assertRow(String where, Recipe recipe, CraftResult expected, JsonNode row, int[] stats) {
+        assertRow(where, recipe, expected, row, stats, false);
+    }
+
+    private static void assertRow(String where, Recipe recipe, CraftResult expected, JsonNode row, int[] stats,
+                                  boolean marketRows) {
         assertTrue(row != null && row.isObject(), where + ": row object expected");
         assertEquals(recipe.recipeId, requireInt(row, "recipeId", where), where + ": recipeId");
         ObjectNode fr = fixtureRow("recipes", "recipe_id", recipe.recipeId);
@@ -401,13 +412,13 @@ class ScopedCalculationHttpParityTest {
         }
         assertEquals(true, requireBool(row, "resultAvailable", where), where + ": resultAvailable");
         assertEquals(Integer.valueOf(expected.craftableCount), nullableInt(row, "craftableCount", where), where + ": craftableCount");
-        assertEquals(Integer.valueOf(expected.buyCostCopper), nullableInt(row, "buyCostCopper", where), where + ": buyCostCopper");
+        if (!marketRows) assertEquals(Integer.valueOf(expected.buyCostCopper), nullableInt(row, "buyCostCopper", where), where + ": buyCostCopper");
         assertEquals(Integer.valueOf(expected.matsSellValueCopper), nullableInt(row, "matsSellValueCopper", where), where + ": matsSellValueCopper");
         assertEquals(Integer.valueOf(expected.totalMatsSellValueCopper), nullableInt(row, "totalMatsSellValueCopper", where), where + ": totalMatsSellValueCopper");
         assertEquals(Integer.valueOf(expected.revenueCopper), nullableInt(row, "revenueCopper", where), where + ": revenueCopper");
-        assertEquals(Integer.valueOf(expected.profitCopper), nullableInt(row, "profitCopper", where), where + ": profitCopper");
-        assertEquals(Integer.valueOf(expected.totalSellValueCopper), nullableInt(row, "totalSellValueCopper", where), where + ": totalSellValueCopper");
-        assertEquals(Integer.valueOf(expected.totalProfitCopper), nullableInt(row, "totalProfitCopper", where), where + ": totalProfitCopper");
+        if (!marketRows) assertEquals(Integer.valueOf(expected.profitCopper), nullableInt(row, "profitCopper", where), where + ": profitCopper");
+        if (!marketRows) assertEquals(Integer.valueOf(expected.totalSellValueCopper), nullableInt(row, "totalSellValueCopper", where), where + ": totalSellValueCopper");
+        if (!marketRows) assertEquals(Integer.valueOf(expected.totalProfitCopper), nullableInt(row, "totalProfitCopper", where), where + ": totalProfitCopper");
         assertEquals(expected.blockedReason == null ? null : expected.blockedReason.name(), nullableText(row, "blockedReason", where), where + ": blockedReason");
         assertEquals(expected.unvaluedOwnedInput, requireBool(row, "unvaluedOwnedInput", where), where + ": unvaluedOwnedInput");
         assertMissing(where + " missingToBuy", expected.missingToBuy, expected.materialPurchaseCosts, row.get("missingToBuy"), stats);
@@ -459,7 +470,7 @@ class ScopedCalculationHttpParityTest {
     void discoveryTableMatchesTheScopedCalculationForTheSelectedCharacterPerAccount() throws Exception {
         Principal a = new Principal(SyntheticFixtures.A);
         Principal b = new Principal(SyntheticFixtures.B);
-        String listing = ", \"settings\": {\"listingSell\": true, \"listingBuy\": true}";
+        String listing = ", \"settings\": {\"priceMode\": \"LISTING\"}";
 
         for (Object[] c : new Object[][] {{a, "Aria", 400}, {b, "Cato", 200}}) {
             Principal p = (Principal) c[0];
@@ -471,7 +482,7 @@ class ScopedCalculationHttpParityTest {
                 JsonNode body = p.ok("/api/crafting/discovery", "{" + discoveryScope(name, rating) + variant[0] + "}");
                 var data = discovery(p).reload(choice, (CraftingSettings) variant[1]);
                 assertRows(who + (variant[0].toString().isEmpty() ? " defaults" : " listing prices"),
-                        data.visibleRecipes(), data.resultsByRecipeId(), body.path("rows"));
+                        data.visibleRecipes(), data.resultsByRecipeId(), body.path("rows"), true);
                 assertEquals(data.visibleRecipes().size(), body.path("rowCount").asInt(), who + ": rowCount");
             }
         }
