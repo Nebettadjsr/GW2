@@ -1210,8 +1210,7 @@ async function run() {
     // The concise label carries the basis now; the paragraph that used to explain it is gone, and
     // the item count stays with the crafting values (DOMAIN_SPEC 2.1.1). 12 crafts of 1 item each.
     check(
-      (await page.$('[data-test="detail-quote-heading"]')) === null &&
-        (await page.$('[data-test="detail-output-quote"]')) === null,
+      !(await page.locator('[data-test="selected-detail"]').innerText()).includes('Trading Post price / item'),
       "The removed Trading Post price / item section is still on screen.",
     );
     check(
