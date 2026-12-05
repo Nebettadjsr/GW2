@@ -1236,7 +1236,7 @@ buying, Max buy, listing buy/sell, daily, set-aside exclusion with its item IDs 
 request inside the lifetime is answered without recalculating; each response still gets its own request id and
 freshness description. While a calculation runs, an identical request waits for it and receives the same
 result; a failure reaches all waiters and is never stored. Provisional answers (stale or missing inputs,
-uncovered order books) are not stored. Any account refresh, set-aside change or price snapshot change changes
+uncovered order books) are not stored. The planning stage of such an answer is kept for the same 60 seconds under the same key, so the identical follow-up after the order books arrive only prices the rows at depth and does not plan again; its rows equal those of a full recalculation. Any account refresh, set-aside change or price snapshot change changes
 the fingerprint, and deleting the account's data removes its entries. The cache holds at most 2 entries per
 account and 300 overall (least recently used first).
 

@@ -27,6 +27,7 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNotEquals;
 import static org.junit.jupiter.api.Assertions.assertNull;
+import static org.junit.jupiter.api.Assertions.assertSame;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /**
@@ -540,6 +541,47 @@ class CachedCraftingProfitServiceTest {
     }
 
     @Test
+    void identicalFollowUpAfterAProvisionalAnswerPricesDepthWithoutPlanningAgain() throws Exception {
+        allSourcesAt(FRESH_AT);
+        CraftResult loading = RESULT.withOrderBook(craft.OrderBookResult.loading(Set.of(206)));
+        profitServices.canned = new CraftingProfitService.ProfitData(
+                List.of(RECIPE), List.of(RECIPE), Map.of(RECIPE.recipeId, loading), Map.of(), Map.of());
+        CachedCraftingProfitService service = service();
+        service.orderBookCoverageReader = ids -> new CalculationFreshness.PriceCoverage(1, 0, 0, 1, null, null, false, "none");
+        var provisional = service.profit(SCOPE, DiscChoice.all(), settings());
+        assertTrue(provisional.freshness().provisional());
+
+        // The books arrive: the identical request now prices depth from the kept planning stage.
+        CraftResult priced = RESULT.withOrderBook(craft.OrderBookResult.loading(Set.of(206)).withBooksVersion("books-1"));
+        profitServices.canned = new CraftingProfitService.ProfitData(
+                List.of(RECIPE), List.of(RECIPE), Map.of(RECIPE.recipeId, priced), Map.of(), Map.of());
+        service.orderBookCoverageReader = ids -> new CalculationFreshness.PriceCoverage(1, 1, 0, 0, null, null, true, "books-1");
+        var followUp = service.profit(SCOPE, DiscChoice.all(), settings());
+
+        assertEquals(1, profitServices.fullReloads, "the planning ran once");
+        assertEquals(1, profitServices.depthReloads, "the follow-up only priced depth");
+        assertEquals("miss", followUp.timings().cache());
+        assertEquals(0, followUp.timings().planNanos());
+        assertSame(priced, followUp.data().resultsByRecipeId().get(RECIPE.recipeId));
+
+        // A final answer is stored by the ordinary 60 s rules and needs no further work.
+        service.profit(SCOPE, DiscChoice.all(), settings());
+        assertEquals(1, profitServices.fullReloads);
+        assertEquals(1, profitServices.depthReloads);
+    }
+
+    @Test
+    void aProvisionalAnswerOfAnotherRequestKeepsNoPlanForThisOne() throws Exception {
+        allSourcesAt(FRESH_AT);
+        CachedCraftingProfitService service = service();
+        service.orderBookCoverageReader = ids -> new CalculationFreshness.PriceCoverage(1, 0, 0, 1, null, null, false, "none");
+        service.profit(SCOPE, DiscChoice.all(), settings());
+        service.profit(AccountScope.of("50000000-0000-0000-0000-000000000006"), DiscChoice.all(), settings());
+        assertEquals(2, profitServices.fullReloads, "another account never reuses a plan");
+        assertEquals(0, profitServices.depthReloads);
+    }
+
+    @Test
     void timingsReportMissThenHitWithoutChangingTheResult() throws Exception {
         allSourcesAt(FRESH_AT);
         CachedCraftingProfitService service = service();
@@ -773,6 +815,8 @@ class CachedCraftingProfitServiceTest {
         /** The row a detail response recomputes from its own generation. */
         CraftResult cannedRow = RESULT;
         Runnable onReload;
+        int fullReloads;
+        int depthReloads;
 
         @Override
         public CraftingProfitService apply(ProfitInputSession session) {
@@ -781,6 +825,18 @@ class CachedCraftingProfitServiceTest {
                 @Override
                 public ProfitData reload(DiscChoice choice, CraftingSettings settings) {
                     if (onReload != null) onReload.run();
+                    fullReloads++;
+                    return canned;
+                }
+
+                @Override
+                Planned lastPlanned() {
+                    return new Planned(null, null, Map.of(), Set.of(), Map.of());
+                }
+
+                @Override
+                public ProfitData reloadDepth(Planned planned, CraftingSettings settings) {
+                    depthReloads++;
                     return canned;
                 }
 
