@@ -89,6 +89,14 @@ references and unresolved decisions. Before acceptance, inspect the actual diff,
 spot-check what a report claims (a pass in the criteria table is a claim, not evidence). Required local-only
 checks need supervision, not automatic repeated coding runs.
 
+**Agree with the owner before writing a story (owner, 2026-12-05).** Unclear results come from unclear
+agreement between owner and supervisor, not from the coder. For every task, UI or not, play the result back
+to the owner before writing the story: what the owner said is marked as theirs; anything the supervisor
+fills in is marked as a proposal with its reason; end with "what is wrong or missing?". Anything the player
+will look at gets a sketch: a text layout in the chat, or for larger changes a local visual copy the owner
+and supervisor finish together. Write the story only after the owner says it is complete, and put exactly
+that result into it. A draft discussed while the owner is still talking is not dispatched.
+
 **Builder check before dispatch (2026-12-03).** Before dispatching a story, let a fresh agent with no
 other context read only the issue body and answer: "You must implement this and cannot ask anyone. List
 only the questions where you would have to guess and a wrong guess would matter, ranked." Put each
@@ -108,12 +116,8 @@ A GitHub merge is separate from production deployment. Deploy only within the ow
 authorization, using the existing visible SSH release flow. Preserve protected host configuration; record the
 deployed revision and observed checks. Documentation-only changes do not require rebuilding the app.
 
-**Visual check around every UI deploy (owner, 2026-12-03).** Before deploying a release that changes a page,
-take production screenshots of the touched pages and their neighbours at 1024, 1280 and 1440 px with the
-owner's key; take the same set after the deploy and compare them. Every difference must be one the owner
-asked for; anything else is a regression the supervisor reports and fixes before the owner finds it. Reading
-the coder's own report is not enough: two unrequested layout changes (Discovery controls width, Bank tab
-headings below 1200 px) reached production on 2026-12-03 although all checks were green.
+**Look at a changed page after its deploy.** After deploying a release that changes a page, open that page on
+production once and compare it with the agreed result; report anything that differs.
 
 Use the domain, account-isolation and disposable-cache rules. Do not add data preservation obligations for
 refetchable PostgreSQL data or high-sensitivity credential infrastructure for read-only GW2 keys.

@@ -62,14 +62,12 @@ before releasing one bounded, dependency-complete issue. A story states goal, co
 dependencies, acceptance criteria and a meaningful verification plan. Genuine product or budget choices
 use `needs-decision`. A draft proposal does not authorize implementation.
 
-**UI stories change only what the owner asked for (owner, 2026-12-03).** A story that touches a page has a
-`## Change` section naming exactly the elements that change, and a `## Must stay unchanged` section naming
-the neighbouring elements on the same pages that the change could move (boxes, widths, headings, buttons).
-A reference page ("like Crafting Profit") is cited for one property only, never as a template for the whole
-layout. The coder compares before/after screenshots of every touched page at 1024, 1280 and 1440 px in the
-stubbed browser journeys and lists every visible difference in the report; a difference not under `Change`
-is reverted, not explained. Stories are cut per page group so one run can finish (a run that touched seven
-pages hit the 40-turn limit on 2026-12-03).
+**A story is the result owner and supervisor agreed on (owner, 2026-12-05).** Before writing a story,
+the supervisor plays the result back to the owner (see the supervisor contract) until the owner says it is
+complete. The story then has a `## Change` section naming exactly that result. A `## Must stay unchanged`
+section is added only for a risk named in that conversation. A reference page ("like Crafting Profit") is
+cited for one property only, never as a template for the whole layout. Stories are cut per page group so
+one run can finish (a run that touched seven pages hit the 40-turn limit on 2026-12-03).
 
 The selector (`select_claude_story.py`) requires a title such as `STORY-WEB-123: Describe the outcome`.
 List prerequisite story IDs under `## Dependencies`; keep unrelated prose under another heading. A bare
