@@ -25,10 +25,9 @@ final class CraftingDiscoveryApiMapper {
      * Defaults for settings omitted by the browser. Discovery has no cumulative purchase budget;
      * the internal planner setting is zero, which means unlimited for this single attempt.
      */
-    static final boolean DEFAULT_USE_OWN_MATS = true;          // "use mats from Bank" checked
-    static final boolean DEFAULT_ALLOW_BUYING = true;          // "buy missing mats" checked
-    static final boolean DEFAULT_LISTING_SELL = false;         // instant sell
-    static final boolean DEFAULT_LISTING_BUY = false;          // instant buy
+    static final String INSTANT = "INSTANT";                   // worst case: instant buy, instant sell
+    static final String LISTING = "LISTING";                   // best case: buy order, sell listing
+    static final String DEFAULT_PRICE_MODE = INSTANT;
 
     /** Not a request field: Discovery preserves its existing behavior of allowing daily crafts. */
     static final boolean FIXED_ALLOW_DAILY_CRAFTS = true;
@@ -73,12 +72,12 @@ final class CraftingDiscoveryApiMapper {
     private static CraftingDiscoveryResponse.EffectiveSettingsDto toEffectiveSettings(
             CraftingDiscoveryRequest.SettingsDto settings) {
 
+        String mode = settings == null ? null : trimToNull(settings.priceMode());
+        if (mode != null && !INSTANT.equals(mode) && !LISTING.equals(mode)) {
+            throw new ApiValidationException("settings.priceMode must be INSTANT or LISTING");
+        }
         return new CraftingDiscoveryResponse.EffectiveSettingsDto(
-                orDefault(settings == null ? null : settings.useOwnMats(), DEFAULT_USE_OWN_MATS),
-                orDefault(settings == null ? null : settings.allowBuying(), DEFAULT_ALLOW_BUYING),
-                orDefault(settings == null ? null : settings.listingSell(), DEFAULT_LISTING_SELL),
-                orDefault(settings == null ? null : settings.listingBuy(), DEFAULT_LISTING_BUY),
-                FIXED_ALLOW_DAILY_CRAFTS);
+                mode == null ? DEFAULT_PRICE_MODE : mode, FIXED_ALLOW_DAILY_CRAFTS);
     }
 
     /** A validated request, in both its transport form (echoed back) and its application form. */
@@ -93,14 +92,10 @@ final class CraftingDiscoveryApiMapper {
             return DiscChoice.charDiscipline(scope.discipline(), scope.rating(), scope.characterName());
         }
 
+        /** The personal view's settings (own materials, buying allowed); the service derives the market view. */
         CraftingSettings toCraftingSettings() {
-            return new CraftingSettings(
-                    settings.useOwnMats(),
-                    settings.allowBuying(),
-                    0,
-                    settings.listingSell(),
-                    settings.listingBuy(),
-                    settings.allowDailyCrafts());
+            boolean listing = LISTING.equals(settings.priceMode());
+            return new CraftingSettings(true, true, 0, listing, listing, settings.allowDailyCrafts());
         }
     }
 
@@ -112,10 +107,11 @@ final class CraftingDiscoveryApiMapper {
      */
     static CraftingDiscoveryResponse toResponse(Effective effective,
                                                 CraftingDiscoveryService.DiscoveryData data) {
-        List<CraftingRowDto> rows = CraftingRowMapper.toRows(
+        List<CraftingRowDto> rows = CraftingRowMapper.toMarketRows(
                 data.visibleRecipes(), data.resultsByRecipeId(), data.items(), data.tp());
 
-        return new CraftingDiscoveryResponse(effective.scope(), effective.settings(), rows.size(), rows);
+        return new CraftingDiscoveryResponse(effective.scope(), effective.settings(), rows.size(), rows,
+                data.ownedRecipeIds().stream().sorted().toList());
     }
 
     private static String requirePresent(String value, String field) {
@@ -123,10 +119,6 @@ final class CraftingDiscoveryApiMapper {
             throw new ApiValidationException(field + " is required");
         }
         return value;
-    }
-
-    private static boolean orDefault(Boolean value, boolean fallback) {
-        return value == null ? fallback : value;
     }
 
     private static String trimToNull(String value) {

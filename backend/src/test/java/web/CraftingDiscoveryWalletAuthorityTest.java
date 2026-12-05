@@ -32,7 +32,7 @@ class CraftingDiscoveryWalletAuthorityTest {
             AccountGrant.CHARACTERS, AccountGrant.UNLOCKS);
     private static final String BODY = """
             {"scope": {"discipline": "Chef", "characterName": "Aria", "rating": 400},
-             "settings": {"useOwnMats": true, "allowBuying": false}}""";
+             "settings": {"priceMode": "INSTANT"}}""";
 
     private final List<Boolean> boundWalletAuthority = new ArrayList<>();
     private int reloads;
@@ -49,7 +49,7 @@ class CraftingDiscoveryWalletAuthorityTest {
         @Override public void recordAuthorizedUse() { }
         @Override public DiscoveryData reload(DiscChoice choice, CraftingSettings settings) {
             reloads++;
-            return new DiscoveryData(List.of(), List.of(), Map.of(), Map.of(), Map.of());
+            return new DiscoveryData(List.of(), List.of(), Map.of(), Map.of(), Map.of(), java.util.Set.of());
         }
     }
 

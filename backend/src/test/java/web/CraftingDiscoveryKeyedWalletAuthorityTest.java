@@ -85,7 +85,7 @@ class CraftingDiscoveryKeyedWalletAuthorityTest {
         @Override public void verifySelectedCharacter(DiscChoice choice) { }
         @Override public void recordAuthorizedUse() { }
         @Override public DiscoveryData reload(DiscChoice choice, CraftingSettings settings) {
-            return new DiscoveryData(List.of(), List.of(), Map.of(), Map.of(), Map.of());
+            return new DiscoveryData(List.of(), List.of(), Map.of(), Map.of(), Map.of(), java.util.Set.of());
         }
         @Override public application.CraftingResolutionDetail resolveDetail(int id, DiscChoice c, CraftingSettings s) {
             return null;

@@ -274,9 +274,9 @@ class CraftingDiscoveryResolutionDetailTest {
         fakes.missingIds = List.of(1);
         var service = fakes.service();
 
-        // Own materials allowed but none owned, and buying disabled: nothing can be sourced.
+        // The selected result always allows buying; with none owned and no price, nothing can be sourced.
         CraftingResolutionDetail detail =
-                service.resolveDetail(1, SCOPE, settings(true, false));
+                service.resolveDetail(1, SCOPE, settings(true, true));
 
         assertEquals(CraftingResolutionDetail.Status.AVAILABLE, detail.status(),
                 "a blocked explanation still exists and must not be reported as absent");
@@ -284,7 +284,7 @@ class CraftingDiscoveryResolutionDetailTest {
         assertFalse(detail.explanation().root().blockedReasons().isEmpty());
         // The row for the same operation says no craft completed - the two are separate facts.
         assertEquals(0, detail.row().craftableCount);
-        assertEquals(BlockedReason.BUYING_DISABLED, detail.row().blockedReason);
+        assertEquals(BlockedReason.PRICE_UNAVAILABLE, detail.row().blockedReason);
     }
 
     @Test
