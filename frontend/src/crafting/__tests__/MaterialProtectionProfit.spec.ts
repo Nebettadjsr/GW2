@@ -205,7 +205,7 @@ describe('Crafting Profit material protection', () => {
       'Use own materials',
       'Allow buying',
       expect.stringContaining('Exclude set-aside items'),
-      'Allow daily craft',
+      'Craft time-gated items',
       'Expert mode'
     ])
     const toggle = w.find('[data-test="protection-toggle"]')

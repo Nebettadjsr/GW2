@@ -144,15 +144,30 @@ describe('Expert mode checkbox', () => {
   })
 })
 
+describe('time-gated items checkbox', () => {
+  it('has the exact label and an (i) hint outside the label', () => {
+    const wrapper = form({ settings })
+    const row = wrapper.find('[data-test="setting-allowDailyCrafts"]').element.closest('span.check-row') as HTMLElement
+    expect(row.querySelector('label')?.textContent?.trim()).toBe('Craft time-gated items')
+    const hint = wrapper.find('[data-test="daily-craft-info"]')
+    expect(row.contains(hint.element)).toBe(true)
+    expect(row.querySelector('label')?.contains(hint.element)).toBe(false)
+    expect(hint.find('button').attributes('aria-label')).toBe('About time-gated items')
+    expect(hint.text()).toContain(
+      'Some materials can be crafted only once a day. Ticked: they are crafted as often as needed.'
+    )
+  })
+})
+
 describe('checkbox order', () => {
-  it('renders Use own materials, Allow buying, the slot, Allow daily craft, Expert mode in that order', () => {
+  it('renders Use own materials, Allow buying, the slot, Craft time-gated items, Expert mode in that order', () => {
     const wrapper = mount(ProfitSettingsForm, {
       props: { settings, layoutPart: 'checks' },
       slots: { 'after-allow-buying': '<span data-test="slot-row">Exclude set-aside items</span>' }
     })
     const order = Array.from((wrapper.element as HTMLElement).querySelectorAll<HTMLElement>('[data-test]'))
       .map((el) => el.getAttribute('data-test'))
-      .filter((t: string | null) => t !== 'settings-form' && t !== null && !t.startsWith('expert-mode-'))
+      .filter((t: string | null) => t !== 'settings-form' && t !== null && !t.startsWith('expert-mode-') && !t.startsWith('daily-craft-info'))
     expect(order).toEqual([
       'setting-useOwnMats',
       'setting-allowBuying',
