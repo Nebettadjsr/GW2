@@ -31,8 +31,8 @@ class SingleCraftExplainerSemanticsTest {
     private static final int SECOND_INTERMEDIATE_ITEM = 101;
     private static final int RAW_ITEM = 200;
 
-    /** Charged Quartz Crystal - a daily-limited output (DOMAIN_SPEC.md section 31). */
-    private static final int DAILY_ITEM = 43772;
+    /** Spool of Silk Weaving Thread - a time-gated output (DOMAIN_SPEC.md section 32). */
+    private static final int DAILY_ITEM = 46740; // Spool of Silk Weaving Thread
 
     private final SingleCraftExplainer explainer = new SingleCraftExplainer();
 
@@ -379,7 +379,7 @@ class SingleCraftExplainerSemanticsTest {
     }
 
     @Test
-    void shouldReportTheDailyLimitOfARepeatedDailyCraft() {
+    void shouldCraftARepeatedDailyCraftAsOftenAsNeededWhenDailyCraftsAreAllowed() {
         Recipe root = recipe(1, FINAL_ITEM, List.of(ingredient(DAILY_ITEM, 2)));
         Recipe daily = recipe(2, DAILY_ITEM, List.of(ingredient(RAW_ITEM, 1)));
 
@@ -389,7 +389,7 @@ class SingleCraftExplainerSemanticsTest {
                 Map.of(RAW_ITEM, 5),
                 Map.of(),
                 Map.of(RAW_ITEM, quote(3, 4)),
-                settings(true, false, 0),
+                new CraftingSettings(true, false, 0, false, false, true),
                 Set.of(1, 2));
 
         assertTrue(explanation.available());
@@ -397,13 +397,28 @@ class SingleCraftExplainerSemanticsTest {
         CraftTraceNode dailyNode = single(explanation.root());
         assertEquals(DAILY_ITEM, dailyNode.itemId());
         assertEquals(2, dailyNode.requestedQuantity());
+        assertEquals(0, dailyNode.missingQuantity());
+        assertTrue(dailyNode.blockedReasons().isEmpty());
+        assertFalse(dailyNode.states().contains(ResolutionState.DAILY_LIMIT));
+        assertEquals(Integer.valueOf(2), dailyNode.recipeId());
+        assertEquals(2, dailyNode.craftCount());
+        assertEquals(2, dailyNode.producedQuantity());
+    }
+
+    @Test
+    void shouldReportTheDailyLimitOfADailyCraftWhenDailyCraftsAreOff() {
+        Recipe root = recipe(1, FINAL_ITEM, List.of(ingredient(DAILY_ITEM, 2)));
+        Recipe daily = recipe(2, DAILY_ITEM, List.of(ingredient(RAW_ITEM, 1)));
+
+        SingleCraftExplanation explanation = explainer.explainIndividual(
+                root, List.of(root, daily), Map.of(RAW_ITEM, 5), Map.of(),
+                Map.of(RAW_ITEM, quote(3, 4)), settings(true, false, 0), Set.of(1, 2));
+
+        CraftTraceNode dailyNode = single(explanation.root());
         assertEquals(2, dailyNode.missingQuantity());
         assertTrue(dailyNode.blockedReasons().contains(BlockedReason.DAILY_LIMIT));
         assertTrue(dailyNode.states().contains(ResolutionState.DAILY_LIMIT));
-        assertEquals(Integer.valueOf(2), dailyNode.recipeId());
-        assertEquals(0, dailyNode.craftCount(), "the rolled-back attempt contributed nothing");
-        assertEquals(0, dailyNode.producedQuantity());
-        assertNull(dailyNode.effectiveCostCopper());
+        assertEquals(0, dailyNode.craftCount());
     }
 
     @Test

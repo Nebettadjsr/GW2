@@ -56,13 +56,13 @@ The enum defines **thirteen values in total: `NONE` plus twelve reasons a path m
 
 **UI:** Do not expose this generic resolver label in normal details. Show actual sources and quantities, and retain the raw code in backend/API diagnostics.
 
-### `DAILY_LIMIT` — Daily crafting allowance reached or unavailable
+### `DAILY_LIMIT` — Daily crafting switched off
 
-**Meaning:** A required crafting step or quantity cannot be produced under the applicable daily limit.
+**Meaning:** A required crafting step or quantity is a time-gated craft and daily crafting is switched off.
 
-**Typical scenario:** The path needs more daily-gated output than the permitted daily crafting operations can provide. Owned materials that already exist remain usable independently of whether additional daily crafting is allowed.
+**Typical scenario:** The path needs a daily-gated output while `allowDailyCrafts` is off; with it on, such outputs are crafted as often as needed. Owned materials that already exist remain usable independently of whether additional daily crafting is allowed.
 
-**Developer check:** Inspect the daily-gated intermediate and the configured daily-crafting permission. The application does not track whether the player has already consumed today's in-game allowance (`DOMAIN_SPEC.md`, DQ-005); this code describes the planner's modeled restriction, not a verified account cooldown.
+**Developer check:** Inspect the daily-gated intermediate and the configured daily-crafting permission. The application does not track whether the player has already consumed today's in-game allowance (`DOMAIN_SPEC.md`, DQ-005); this code describes the planner's setting, not a verified account cooldown.
 
 **UI:** Do not expose the generic daily-limit label in normal details. Preserve actual source quantities and the raw code in backend/API diagnostics; earlier completed crafts remain valid.
 
@@ -187,7 +187,7 @@ Keep numeric `null` values distinct from real zero values. This is especially im
 | --- | --- | --- |
 | `BLOCKED` | Some or all of this requirement could not be supplied | Keep the raw code in backend/API diagnostics; show actual source quantities |
 | `PRICE_UNAVAILABLE` | A required purchase has no usable TP quote | Normal detail says “Not available on TP”; unknown price remains distinct from `0c` |
-| `DAILY_LIMIT` | A requirement cannot be fully met under the modeled daily allowance | Keep the raw code in backend/API diagnostics; preserve completed-source quantities |
+| `DAILY_LIMIT` | A time-gated craft was not performed because daily crafts are off | Keep the raw code in backend/API diagnostics; preserve completed-source quantities |
 | `UNVALUED_NONTRADEABLE` | Owned non-tradeable material was assigned zero economic value because no crafting cost or vendor value could be established | Preserve the supplied `0c` valuation and raw code; do not call it acquired for free |
 
 A node can also say **how** the supplied portion was obtained: `INVENTORY` (“From stock”), `CRAFT` (“Crafted”), or `BUY` (“Bought”). A requirement can have multiple acquisition methods, and a partially supplied node can still have a warning for the missing remainder.

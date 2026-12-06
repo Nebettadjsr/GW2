@@ -64,7 +64,7 @@ class SingleCraftExplainerIsolationTest {
     }
 
     @Test
-    void shouldNotCarryTheDailyAllowanceIntoTheNextExplanation() {
+    void shouldGiveRepeatedExplanationsOfADailyCraftTheSameResult() {
         Recipe root = recipe(1, FINAL_ITEM, List.of(ingredient(DAILY_ITEM, 1)));
         Recipe daily = recipe(2, DAILY_ITEM, List.of(ingredient(RAW_ITEM, 1)));
 
@@ -76,7 +76,7 @@ class SingleCraftExplainerIsolationTest {
                 Map.of(RAW_ITEM, quote(3, 4)), settings(true, false, 0), Set.of(1, 2));
 
         assertEquals(1, first.root().children().get(0).craftCount());
-        assertEquals(first, second, "the second explanation must start from a fresh daily state");
+        assertEquals(first, second, "the second explanation must not depend on the first");
     }
 
     @Test

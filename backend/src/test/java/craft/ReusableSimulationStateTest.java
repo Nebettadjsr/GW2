@@ -15,7 +15,6 @@ class ReusableSimulationStateTest {
         state.consumeInventoryWithBinding(1, 7, "A");
         state.consumeInventoryWithBinding(2, 4, "A");
         state.consumeInventoryWithBinding(3, 6, "A");
-        state.setDailyLeft(46742, 0);
         state.beginVisiting(100);
         state.addBuyCost(37);
         state.addSurplus(50, 6);
@@ -25,7 +24,6 @@ class ReusableSimulationStateTest {
         assertEquals(Map.of(1, 12), state.inventorySnapshot());
         assertEquals(Map.of(2, 5), state.boundInventorySnapshot());
         assertEquals(Map.of("A", Map.of(3, 9)), state.characterBoundSnapshot());
-        assertTrue(state.dailyLeftSnapshot().isEmpty());
         assertTrue(state.visitingSnapshot().isEmpty());
         assertEquals(0, state.buyCostCopper);
         assertEquals(0, state.consumedSellableQuantity(1));
@@ -55,7 +53,6 @@ class ReusableSimulationStateTest {
             @Override public ResolveResult resolveOneCraft(Recipe recipe, PlannerContext ctx, PlanState state) {
                 state.consumeInventory(3, 1);
                 state.addSurplus(6, 2);
-                state.setDailyLeft(46742, 0);
                 throw new IllegalStateException("test resolution failure");
             }
         };
@@ -64,11 +61,10 @@ class ReusableSimulationStateTest {
                     .simulateOnState(root, context(Map.of(), Map.of(), defaultSettings(), Set.of(1)), scratch));
         } finally { scratch.rollbackTo(0); }
         assertEquals(Map.of(3, 5), scratch.inventorySnapshot());
-        assertTrue(scratch.dailyLeftSnapshot().isEmpty());
         assertEquals(0, scratch.consumeSurplus(6, 10));
     }
 
-    @Test void matchesFreshStateAcrossSettingsAlternativeRecipesCyclesBindingAndDailyLimits() {
+    @Test void matchesFreshStateAcrossSettingsAlternativeRecipesCyclesBindingAndDailyCrafts() {
         for (int seed = 0; seed < 40; seed++) {
             Fixture f = fixture(seed);
             for (int settings = 0; settings < 8; settings++) {
