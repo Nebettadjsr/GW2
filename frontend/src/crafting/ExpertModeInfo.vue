@@ -80,6 +80,10 @@ const messageId = `${useId()}-message`
 }
 
 .expert-info__example {
+  display: grid;
+  grid-template-columns: auto 1fr auto auto;
+  column-gap: var(--space-3);
+  row-gap: var(--space-1);
   margin: var(--space-3) 0;
   padding: var(--space-2) var(--space-3);
   background: var(--color-bg);
@@ -87,15 +91,13 @@ const messageId = `${useId()}-message`
 }
 
 .expert-info__example .expert-info__line {
+  grid-column: 1 / -1;
   margin: var(--space-1) 0;
 }
 
+/* Rows have no box of their own: their four cells join the one shared grid so all columns line up. */
 .expert-info__row {
-  display: grid;
-  grid-template-columns: auto auto auto auto;
-  justify-content: start;
-  column-gap: var(--space-3);
-  margin: var(--space-1) 0;
+  display: contents;
 }
 
 .expert-info__row > span:nth-child(1) {

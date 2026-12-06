@@ -33,6 +33,13 @@ describe('ExpertModeInfo popup', () => {
     expect(sell).toEqual(['sell logs', '30 × 40c − 15% fee', '=', '+10s 20c'])
   })
 
+  it('puts every calculation row in the one example grid so the columns line up', () => {
+    const grid = wrapper.get('[data-test="expert-mode-example"]')
+    for (const test of ['expert-mode-craft', 'expert-mode-buy-only', 'expert-mode-sell', 'expert-mode-buy', 'expert-mode-total']) {
+      expect(row(test).element.parentElement).toBe(grid.element)
+    }
+  })
+
   it('shows the lone (i) without a border: shared class, glyph in an aria-hidden span', () => {
     const trigger = wrapper.get('[data-test="expert-mode-trigger"]')
     expect(trigger.classes()).toContain('button--info-lone')
