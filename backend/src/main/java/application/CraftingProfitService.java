@@ -684,7 +684,7 @@ public class CraftingProfitService {
         if (root.categories.isEmpty()) return pathIds;
         Set<Integer> all = new HashSet<>(pathIds);
         for (craft.CategoryRequirement c : root.categories) {
-            all.addAll(craft.CategoryRules.candidates(c.name(), ownedItemFacts(con, inv).values(), root.outputItemId));
+            all.addAll(craft.CategoryRules.candidates(c.name(), ownedItemFacts(con, inv).values(), root));
         }
         return all;
     }

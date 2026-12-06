@@ -12,7 +12,7 @@ def row(slots, forge=1, out=500, qty=1):
     printouts = {"Has mystic forge id": [forge], "Has output game id": [out], "Has output quantity": [qty],
                  "Has ingredient with id": [
                      {"Has ingredient index": {"item": [i]}, "Has ingredient quantity": {"item": [q]},
-                      "Has ingredient id": {"item": [iid]}, "Has ingredient name": {"item": [{"fulltext": n}]}}
+                      "Has ingredient id": {"item": [] if iid is None else [iid]}, "Has ingredient name": {"item": [{"fulltext": n}]}}
                      for i, (q, iid, n) in enumerate(slots, 1)]}
     return {"printouts": printouts}
 
@@ -103,6 +103,39 @@ class Classification(unittest.TestCase):
             tpl = self.PLAIN.replace("}}", "|output item id = %s\n}}" % ids)
             self.assertEqual(self.build(tpl)["excludedByReason"],
                              {"random item output ids are not distinct positive numbers": 1}, ids)
+
+    def cat(self, slots, tpl):
+        return g.build({"query": {"results": {"P": row(slots)}}},
+                       {"P": {"revision": 9, "templates": [{"text": tpl, "sectionRandom": False}]}}, FACTS, "a", "b")[0]
+
+    def test_category_slots_are_recognised_and_repeated_names_add_up(self):
+        slots = [(1, 11, "Glob of Ectoplasm"), (1, None, "Charm (ingredient)"), (1, None, "Charm (ingredient)"),
+                 (1, None, "Exotic staff")]
+        tpl = template(["1 Glob of Ectoplasm", "1 Charm (ingredient)", "1 Charm (ingredient)", "1 Exotic staff"])
+        rec = self.cat(slots, tpl)["recipes"][0]
+        self.assertEqual(rec["ingredients"], [[11, 1]])
+        self.assertEqual(rec["categoryIngredients"], [
+            {"name": "Charm (ingredient)", "count": 2, "wikiPage": "Charm (ingredient)"},
+            {"name": "Exotic staff", "count": 1, "wikiPage": "Exotic staff"}])
+
+    def test_unknown_id_less_name_stays_excluded(self):
+        slots = [(1, 11, "Glob of Ectoplasm"), (1, None, "Ascended banana"), (1, 13, "A"), (1, 14, "B")]
+        cat = self.cat(slots, template(["1 Glob of Ectoplasm", "1 Ascended banana", "1 A", "1 B"]))
+        self.assertEqual(cat["coverage"]["excludedByReason"], {"ingredient slot missing index/quantity/id/name": 1})
+
+    def test_three_charm_rows_become_one_random_recipe(self):
+        slots = [(3, None, "Charm (ingredient)"), (1, 11, "A"), (1, 12, "B"), (1, 13, "C")]
+        names = ["3 Charm (ingredient)", "1 A", "1 B", "1 C"]
+        rows = {"P%d" % n: row(slots, forge=n, out=900 + n) for n in (5, 3, 4)}
+        raw = {"query": {"results": rows}}
+        pages = {k: {"revision": 9, "templates": [{"text": template(names), "sectionRandom": True}]} for k in rows}
+        cat, _ = g.build(raw, pages, FACTS, "a", "b")
+        self.assertEqual(len(cat["recipes"]), 1)
+        rec = cat["recipes"][0]
+        self.assertEqual((rec["forgeId"], rec["outputKind"]), (3, "RANDOM_ITEM"))
+        self.assertEqual(rec["outputs"], [{"itemId": 903}, {"itemId": 904}, {"itemId": 905}])
+        self.assertEqual(rec["categoryIngredients"], [{"name": "Charm (ingredient)", "count": 3, "wikiPage": "Charm (ingredient)"}])
+        self.assertEqual(cat["coverage"]["excludedByReason"], {"same random recipe as forge id 3": 2})
 
     def test_ask_ingredient_is_matched_by_item_id(self):
         ask = "{{#ask:[[Has context::Item]][[Has game id::14]]|link=none}}"
