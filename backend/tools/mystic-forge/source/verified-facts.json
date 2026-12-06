@@ -22,7 +22,8 @@
     "recipeRows": 2569,
     "parentPages": 1859,
     "rawRecipesSha256": "8f832224ba020bbb0adde12b9e99eb233a13c1577678d3329740e0b2efac7b8d",
-    "pageTemplatesSha256": "200559adcf041be72a6661decd36b35d2278ae668c90d2f5431364569f193683"
+    "pageTemplatesSha256": "2d721804a800f917d6d666419e19d6f5dc5ef306eb0af5480d7777dc12c06197",
+    "nameIdsSha256": "74fbb5bfe421b37db829198ec6621b71fcb765f2673007d9aa7cbf4a07b58635"
   },
   "proofSemantics": "Template text contains only Recipe facts extracted from comment-stripped source with balanced template capture; each template carries sectionRandom, the RANDOM_WORDS test over the prose of its own page section (other recipe templates excluded). Randomness is classified per template, never per page. Match source templates to SMW slots/quantities; unknown or ambiguous matches stay unsupported. Empty source fields, duplicate slot indices or nonpositive ingredient IDs are not valid facts."
 }
