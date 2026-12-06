@@ -380,7 +380,10 @@ Owner decision, 2026-12-01. Every result list with display filters (Crafting Pro
   such a node shows "⚠" right after the item name and "?" for both "Value per item" and "Total value for
   N items". An amount and its "≈"/"*" markers stay on one line. Discovery's Level header carries no note.
   The SELECTED RESULT "Calculation" box (Crafting Profit and Crafting Discovery; owner decision
-  2026-12-05) reads, in this order: "Price 1 item (Instant sell)" (or "(Listing sell)"), "No. craftable
+  2026-12-05) reads, in this order: Crafting Profit: "Average instant sell ⓘ" (or "Average listing sell ⓘ",
+  "Average sell ⓘ" before settings are known) with the average sell price per item, so average × count = total can be
+  checked by eye; "—" when unknown; the lone (i) opens the "About TP prices" dialog (same component and text as the page
+  title row). Crafting Discovery: "Price 1 item (Instant sell)" (or "(Listing sell)"). Then "No. craftable
   Items" (Profit only; a Discovery result is one craft), a rule, "Total sell value" (green, bold), a
   rule, "Own materials", "Bought materials" (red), "All materials" (red, bold; the sum), a rule,
   and "Profit after 15% TP fees" (bold, green or red by sign). Directly above it both panels show "Profit before TP fees" (smaller, grey, signed, "—" when the

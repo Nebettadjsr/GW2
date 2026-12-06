@@ -71,6 +71,8 @@ describe('count and reason in the selected result (AC-OB-UI-3)', () => {
   it('shows no order-book label on the three totals', () => {
     const w = detail(withBook(applied({})))
     expect(w.find('[data-test="detail-order-book-label"]').exists()).toBe(false)
+    // The closed About TP prices dialog (reached from the average sell (i)) explains the order book; it is not a label.
+    w.findAll('dialog').forEach((dialog) => dialog.element.remove())
     expect(w.text().toLowerCase()).not.toContain('order book')
   })
 

@@ -231,7 +231,7 @@ through concise labels and grouping: remove permanent row-selection/keyboard
 instructions, the paragraph explaining display filters, and the dynamic paragraph
 explaining the display limit. A compact displayed/matching count may remain.
 Column headings must communicate per-craft versus total values. The selected result's
-Calculation box names the price basis in its first row ("Price 1 item (Instant sell)") instead of
+Calculation box names the price basis in its first row (Crafting Profit: "Average instant sell"; Discovery: "Price 1 item (Instant sell)") instead of
 generic unit-price explanatory prose, with no separate Trading Post price section;
 keep output quantity with recipe/crafting information. Preserve keyboard selection,
 accessibility semantics, errors and necessary recipe-specific domain information.
