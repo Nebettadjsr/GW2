@@ -54,6 +54,7 @@ class MysticForgeExpectedYieldTest {
         assertEquals(19, res.guaranteedSellableUnitsTotal);
         // fee 15% of 3684 = 552.6 -> 553 once on the total; margin 3684 - 553 - 1300 = 1831
         assertEquals(1831, res.totalProfitCopper);
+        assertEquals(553, res.totalFeeCopper, "expected yield: the fee is charged once on the total");
         assertTrue(res.estimated);
         assertEquals(new BigDecimal("18.92"), res.expectedYield.mean());
         // per craft expected revenue floor(18.92*100)=1892; first batch also paid the 100c seed:
