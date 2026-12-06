@@ -284,8 +284,10 @@ prices" instead; the word "order book" appears nowhere on the page.
   gold "About TP prices" button of AC-OB-UI-2 replaces it. Discovery, Mystic Forge and Ecto Salvage keep
   their warning text inside the dialog, but their button also reads "About TP prices" in the info-button
   style and sits in the results title row (section 11).
-- **AC-OB-UI-6 How-to.** The Crafting Profit card side note reads: "Real TP prices: Crafting Profit plans
-  only as many crafts as stay profitable."
+- **AC-OB-UI-6 How-to.** Owner decision 2026-12-06: the gold chapter has no order-book side note any more;
+  it lists three ways to use Crafting Profit (only own materials, own materials plus buying, only buying),
+  the settings box as a small picture, and the sort hint "Sell value / Profit / ROI". The old best-offer
+  note stays gone.
 - **AC-OB-UI-7 Profit filter.** The display filter is labelled "Hide profit ≤ 0" and hides a row whose
   profit per craft **or** total profit is 0 or less (the active-filter text reads "hiding a profit of 0 or
   less"). So a loss row is listed only when the player turns the filter off; the filter is never bypassed.

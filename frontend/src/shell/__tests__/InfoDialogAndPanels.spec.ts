@@ -150,7 +150,7 @@ describe('equipment stats options panel', () => {
 
 describe('screenshot lightbox', () => {
   it.each([
-    ['HowToShot', () => mount(HowToShot, { attachTo: document.body, props: { name: 'profit-quick-gold' } })],
+    ['HowToShot', () => mount(HowToShot, { attachTo: document.body, props: { name: 'profit-gold-now' } })],
     ['GuideScreenshot', () => mount(GuideScreenshot, { attachTo: document.body, props: { name: 'gold-crafting' } })]
   ])('%s opens an in-page dialog named by the alt text instead of a link to a new tab', async (_name, make) => {
     const w = make()
