@@ -1,5 +1,7 @@
 package craft;
 
+import tradingpost.TradingPostFeePolicy;
+
 import java.util.Map;
 import java.util.Set;
 
@@ -190,6 +192,12 @@ public class CraftResult {
      */
     public boolean includesStockSale;
 
+    /**
+     * The Trading Post fee the planner deducted from {@code totalProfitCopper}: per execution for fixed outputs, once
+     * on the total for expected yields and for order-book depth rows. 0 when nothing was sold. Set after construction.
+     */
+    public int totalFeeCopper;
+
     /** Order-book outcome of this row (DOMAIN_SPEC.md 20.1); null = the row was never considered (not needed). */
     public OrderBookResult orderBook;
 
@@ -209,6 +217,7 @@ public class CraftResult {
         CraftResult out = base.copyWith(plan.plannedCount(), Math.toIntExact(plan.totalBuyCost()),
                 Math.toIntExact(plan.totalSellValue()), Math.toIntExact(plan.totalProfit()));
         out.orderBook = OrderBookResult.applied(plan, itemIds);
+        out.totalFeeCopper = plan.totalSellValue() > 0 ? Math.toIntExact(TradingPostFeePolicy.feeOn(plan.totalSellValue())) : 0;
         return out;
     }
 
@@ -248,6 +257,7 @@ public class CraftResult {
         c.orderBook = orderBook;
         c.route = route;
         c.includesStockSale = includesStockSale;
+        c.totalFeeCopper = totalFeeCopper;
         return c;
     }
 }
