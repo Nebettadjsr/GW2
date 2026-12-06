@@ -3,9 +3,9 @@ import { describe, expect, it } from 'vitest'
 import HowToUse from '../HowToUse.vue'
 
 describe('How-to Crafting Profit card (AC-OB-UI-6)', () => {
-  it('replaces the best-offer side note with the real-prices text', () => {
+  // Owner decision 2026-12-06: the real-prices side note was dropped from the gold chapter; the best-offer note stays gone.
+  it('never shows the old best-offer side note', () => {
     const text = mount(HowToUse).text().replace(/\s+/g, ' ')
-    expect(text).toContain('Real TP prices: Crafting Profit plans only as many crafts as stay profitable.')
     expect(text).not.toContain('Prices are the best offer only')
   })
 })
