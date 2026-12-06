@@ -267,9 +267,29 @@ public class CraftingProfitService {
         this.lastSettings = settings;
         this.lastAllowedRecipeIds = candidates.allowedRecipeIds();
         this.lastTp = inputs.tp();
+        markStockSales(candidates, inputs, settings, resultsByRecipeId);
         this.lastResultsByRecipeId = resultsByRecipeId;
         return new ProfitData(candidates.visibleRecipes(), candidates.allRecipes(),
                 resultsByRecipeId, inputs.items(), inputs.tp());
+    }
+
+    /**
+     * Sets {@link CraftResult#includesStockSale} on the visible rows. Only Expert mode runs the check, and only for a
+     * row whose selected plan is the per-craft one (the plan that can leave owned materials unused); it is the same
+     * check the detail uses, for the row's reported (depth-planned) count.
+     */
+    private void markStockSales(Candidates candidates, CalculationInputs inputs, CraftingSettings settings,
+                                Map<Integer, CraftResult> results) {
+        if (!settings.expertMode) return;
+        candidates.visibleRecipes().parallelStream().forEach(recipe -> {
+            CraftResult row = results.get(recipe.recipeId);
+            if (row == null || row.route != craft.SimulationRoute.PER_CRAFT || row.craftableCount <= 0) return;
+            row.includesStockSale = !new SingleCraftExplainer(inputs.vendorValues()).withWallet(inputs.wallet())
+                    .sellFromStock(recipe, candidates.allRecipes(), inputs.sellableInventory(),
+                            inputs.accountBoundInventory(), inputs.characterBoundInventory(), inputs.roster(),
+                            inputs.tp(), settings, candidates.allowedRecipeIds(), row.craftableCount)
+                    .items().isEmpty();
+        });
     }
 
     /**

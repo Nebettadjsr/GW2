@@ -1217,6 +1217,11 @@ item without a price in that mode is left out. The total is already part of the 
 their sell value, so leaving them unused is what makes (a) cheaper; it is not added again. A zero-craft or blocked plan
 has no list.
 
+Every Crafting Profit row also carries `includesStockSale` (boolean): true exactly when `expertMode` is on and the
+row's selected plan is plan (a) and leaves owned materials to sell, i.e. the row's detail returns a non-empty
+`sellFromStock` for the row's reported craft count. It is false in every other case: Expert mode off (the check is
+not run), a zero-craft row, and every Discovery row.
+
 
 # 23. Effective Economic Cost
 

@@ -181,6 +181,15 @@ public class CraftResult {
         this.tree = tree;
     }
 
+    /** The plan the planner selected for this row; null when none was recorded (results not built by the planner). */
+    public SimulationRoute route;
+
+    /**
+     * True only in Expert mode when the selected plan leaves owned sellable materials unused, so the row's detail
+     * returns a non-empty {@code sellFromStock}. Set by the Profit service after depth pricing; false otherwise.
+     */
+    public boolean includesStockSale;
+
     /** Order-book outcome of this row (DOMAIN_SPEC.md 20.1); null = the row was never considered (not needed). */
     public OrderBookResult orderBook;
 
@@ -237,6 +246,8 @@ public class CraftResult {
         c.guaranteedSellableUnitsTotal = guaranteedSellableUnitsTotal;
         c.reusedSeedUnits = reusedSeedUnits;
         c.orderBook = orderBook;
+        c.route = route;
+        c.includesStockSale = includesStockSale;
         return c;
     }
 }

@@ -89,7 +89,7 @@ final class CraftingRowMapper {
                     false, null, null, null, null, null, null, null, null, null, null,
                     toQuote(tp.get(recipe.outputItemId)), List.of(), List.of(),
                     ingredientNames(recipe, items),
-                    iconUrl(recipe.outputItemId, items), false, null, forgeHint(recipe, null), OrderBookDto.NOT_NEEDED, null, null, outputTradeable(recipe.outputItemId, items));
+                    iconUrl(recipe.outputItemId, items), false, null, forgeHint(recipe, null), OrderBookDto.NOT_NEEDED, null, null, outputTradeable(recipe.outputItemId, items), false);
         }
 
         // WORK_LIMIT with no accepted craft: the plan's costs were never established, so they are unknown (null),
@@ -130,7 +130,8 @@ final class CraftingRowMapper {
                 toOrderBook(result),
                 roiPercent(profit, materials),
                 materials,
-                outputTradeable(recipe.outputItemId, items));
+                outputTradeable(recipe.outputItemId, items),
+                result.includesStockSale);
     }
 
     /** Profit plus the Trading Post fee on the total sell value (DOMAIN_SPEC.md 25); null when the profit is unknown. */
@@ -173,7 +174,7 @@ final class CraftingRowMapper {
                 profit, sellValue, profit, null, base.blockedReason(), base.outputPrice(), base.missingToBuy(),
                 base.missingToBuyOne(), base.ingredientNames(), base.iconUrl(), base.unvaluedOwnedInput(),
                 base.currencyCosts(), base.expectedYield(), base.orderBook(), roiPercent(profit, materials), materials,
-                base.outputTradeable());
+                base.outputTradeable(), false);
     }
 
     private static OrderBookDto toOrderBook(CraftResult result) {

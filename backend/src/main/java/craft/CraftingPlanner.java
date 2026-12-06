@@ -494,6 +494,7 @@ public class CraftingPlanner {
                 purchaseCostsOne
         );
         result.unvaluedOwnedInput = sim.hasUnvaluedOwnedInput();
+        result.route = sim.getRoute();
         if (expected) {
             result.expectedYield = recipe.expectedYield;
             result.expectedSellableUnitsTotal = expectedUnits;
