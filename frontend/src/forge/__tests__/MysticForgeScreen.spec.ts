@@ -1,7 +1,7 @@
 import { flushPromises, mount } from '@vue/test-utils'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import type { MysticForgeApi } from '@/api/mysticForgeApi'
-import type { ForgeCatalogue, ForgeCraftingStep, ForgeNode, ForgeRecipePart, ForgeProject, ForgeRecipeRow } from '@/api/types'
+import type { ForgeBaseIngredient, ForgeCatalogue, ForgeCraftingStep, ForgeNode, ForgeRecipePart, ForgeProject, ForgeRecipeRow } from '@/api/types'
 import { destinationForHash, DESTINATIONS } from '@/shell/destinations'
 import MysticForgeScreen from '../MysticForgeScreen.vue'
 import { formatCopper } from '@/crafting/formatCopper'
@@ -1305,6 +1305,77 @@ describe('lifecycle races, labels and reference-only Clover', () => {
     expect(call).toBe(3)
     expect(projectCalls[2]).toEqual({ recipeId: projectCalls[0]!.recipeId, target: projectCalls[0]!.target, settings: projectCalls[0]!.settings })
     expect(w.find('[data-test="forge-error"]').exists()).toBe(false)
+    w.unmount()
+  })
+})
+
+describe('random output quantities', () => {
+  const unknownRow = row({ recipeId: -6, outputItemId: 105, name: 'Mystery Dust', itemType: 'CraftingMaterial', itemSubtype: null, category: 'MATERIALS', outcome: 'UNKNOWN_QUANTITY', outputCount: 3, buyUnitCopper: null, sellUnitCopper: null })
+  async function open(o: Partial<ForgeProject>) {
+    const api: MysticForgeApi = {
+      async loadCatalogue() { return { ...catalogue, recipes: [...catalogue.recipes, unknownRow] } },
+      loadProject(id, target) { return Promise.resolve(project(target, { recipeId: id, ...o })) }
+    }
+    const w = mount(MysticForgeScreen, { props: { api }, attachTo: document.body })
+    await flushPromises()
+    return w
+  }
+  const tile = (w: Awaited<ReturnType<typeof open>>, id: number) => w.get(`[data-recipe-id="${id}"]`)
+  async function openDetail(w: Awaited<ReturnType<typeof open>>, id: number) {
+    await tile(w, id).trigger('click')
+    await flushPromises()
+    await vi.advanceTimersByTimeAsync(TARGET_DEBOUNCE_MS + 10)
+    await flushPromises()
+  }
+
+  it('tiles: EXPECTED shows the mean with the warning, UNKNOWN_QUANTITY a question mark, FIXED neither', async () => {
+    const w = await open({})
+    const expected = tile(w, -4)
+    expect(expected.get('[data-test="forge-row-quantity"]').text()).toContain('≈18.92 per batch')
+    expect(expected.get('[data-test="random-quantity-note"]').attributes('title')).toBe('Random output quantity')
+    expect(expected.find('[data-test="random-quantity-note"]').attributes('tabindex')).toBeUndefined()
+    expect(tile(w, -6).get('[data-test="forge-row-quantity"]').text()).toContain('? per batch')
+    expect(tile(w, -6).find('[data-test="random-quantity-note"]').exists()).toBe(true)
+    expect(tile(w, -1).find('[data-test="forge-row-quantity"]').exists()).toBe(false)
+    expect(tile(w, -1).find('[data-test="random-quantity-note"]').exists()).toBe(false)
+    w.unmount()
+  })
+
+  it('EXPECTED detail shows the range, the mean and the warning', async () => {
+    const w = await open({ recipeId: -4, outcome: 'EXPECTED' })
+    await openDetail(w, -4)
+    const text = w.get('[data-test="forge-yield"]').text()
+    expect(text).toContain('10–40')
+    expect(text).toMatch(/18[.,]92 expected/)
+    expect(w.get('[data-test="forge-yield"] [title="Random output quantity"]').text()).toBe('⚠')
+    w.unmount()
+  })
+
+  it('UNKNOWN_QUANTITY detail shows ? with a wiki link and no proceeds, margin or guaranteed output', async () => {
+    const w = await open({ outcome: 'UNKNOWN_QUANTITY', guaranteedOutput: 3, economics: null,
+      wikiUrl: 'https://wiki.guildwars2.com/wiki/Recipe_Page',
+      baseIngredients: [{ item: item(7, 'Mystic Coin'), quantity: 1 } as ForgeBaseIngredient] })
+    await openDetail(w, -6)
+    const yieldLines = w.get('[data-test="forge-yield"]')
+    expect(yieldLines.get('[data-test="forge-unknown-quantity"]').text()).toContain('?')
+    const link = yieldLines.get('a')
+    expect(link.text()).toBe('Wiki')
+    expect(link.attributes('href')).toBe('https://wiki.guildwars2.com/wiki/Recipe_Page')
+    expect(link.attributes('target')).toBe('_blank')
+    expect(link.attributes('rel')).toBe('noopener')
+    expect(yieldLines.find('[title="Random output quantity"]').exists()).toBe(true)
+    expect(w.find('[data-test="forge-margin"]').exists()).toBe(false)
+    expect(w.find('[data-test="forge-output"]').exists()).toBe(false)
+    expect(w.get('[data-test="forge-summary"]').text()).not.toMatch(/proceeds|fees|margin/i)
+    expect(w.text()).toContain('Mystic Coin')
+    w.unmount()
+  })
+
+  it('UNKNOWN_QUANTITY detail without a project wiki URL shows ? and no link', async () => {
+    const w = await open({ outcome: 'UNKNOWN_QUANTITY', economics: null, wikiUrl: null })
+    await openDetail(w, -6)
+    expect(w.get('[data-test="forge-unknown-quantity"]').text()).toContain('?')
+    expect(w.find('[data-test="forge-yield"] a').exists()).toBe(false)
     w.unmount()
   })
 })
