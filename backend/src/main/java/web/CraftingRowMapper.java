@@ -89,7 +89,7 @@ final class CraftingRowMapper {
                     false, null, null, null, null, null, null, null, null, null, null,
                     toQuote(tp.get(recipe.outputItemId)), List.of(), List.of(),
                     ingredientNames(recipe, items),
-                    iconUrl(recipe.outputItemId, items), false, null, forgeHint(recipe, null), OrderBookDto.NOT_NEEDED, null, null);
+                    iconUrl(recipe.outputItemId, items), false, null, forgeHint(recipe, null), OrderBookDto.NOT_NEEDED, null, null, outputTradeable(recipe.outputItemId, items));
         }
 
         // WORK_LIMIT with no accepted craft: the plan's costs were never established, so they are unknown (null),
@@ -129,7 +129,8 @@ final class CraftingRowMapper {
                 forgeHint(recipe, result),
                 toOrderBook(result),
                 roiPercent(profit, materials),
-                materials);
+                materials,
+                outputTradeable(recipe.outputItemId, items));
     }
 
     /** Profit plus the Trading Post fee on the total sell value (DOMAIN_SPEC.md 25); null when the profit is unknown. */
@@ -171,7 +172,8 @@ final class CraftingRowMapper {
                 materials, base.matsSellValueCopper(), base.totalMatsSellValueCopper(), base.revenueCopper(),
                 profit, sellValue, profit, null, base.blockedReason(), base.outputPrice(), base.missingToBuy(),
                 base.missingToBuyOne(), base.ingredientNames(), base.iconUrl(), base.unvaluedOwnedInput(),
-                base.currencyCosts(), base.expectedYield(), base.orderBook(), roiPercent(profit, materials), materials);
+                base.currencyCosts(), base.expectedYield(), base.orderBook(), roiPercent(profit, materials), materials,
+                base.outputTradeable());
     }
 
     private static OrderBookDto toOrderBook(CraftResult result) {
@@ -314,6 +316,11 @@ final class CraftingRowMapper {
      * already carried. Null when the item is not in that set or its
      * metadata is absent or unacceptable - no lookup, no request and no calculation happens here.
      */
+    private static boolean outputTradeable(int itemId, Map<Integer, ItemRepository.ItemInfo> items) {
+        ItemRepository.ItemInfo info = items.get(itemId);
+        return info == null || !Boolean.TRUE.equals(info.accountBound);
+    }
+
     private static String iconUrl(int itemId, Map<Integer, ItemRepository.ItemInfo> items) {
         ItemRepository.ItemInfo info = items.get(itemId);
         return info == null ? null : ItemIconUrls.iconUrlFor(itemId, info.iconUrl);

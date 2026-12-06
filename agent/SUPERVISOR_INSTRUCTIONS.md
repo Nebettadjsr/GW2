@@ -104,6 +104,27 @@ answer into the issue, or batch it as an owner question. Also ask it to list the
 story that needs both backend and frontend is split (backend first), and one with more than about 15 files
 is cut smaller. Skip the check only for one-line fixes.
 
+**Checklist per story (owner, 2026-12-06).** Most supervisor slips were forgotten known steps, not missing
+knowledge. Copy this template per story into the local, untracked file `target/supervision/checklists/issue-N.md`
+(never on GitHub, so the coder does not read it as an order), tick a step only when it is really done, and
+delete the file after deploy and acceptance. When a manual step keeps repeating because automation is
+impossible or not worth it, add it here instead of relying on memory.
+
+```
+[ ] Played back, owner said complete
+[ ] One layer only (backend or frontend); dependencies set
+[ ] Builder check done, answers in the story
+[ ] Dispatched + watcher running
+[ ] PR body has "Closes #N"
+[ ] Run report: "Local-only checks still needed: none" / "Unresolved gaps: none"
+[ ] UI story: manual smoke run
+[ ] Code review read and judged
+[ ] Rework: direction as a NEW review comment; needs-rework removed only after the new commit
+[ ] Not BEHIND, CI green, merged
+[ ] Deployed; owner checkout synced; post-deploy steps done
+[ ] Checked on production / shown to the owner
+```
+
 **Rework cap (2026-12-03).** After two rework rounds on one PR, decide whether the story is too large
 (split it) or a finding is wrong (reject it with a reason in the thread). After three rounds, adjudicate
 every open finding yourself (accept, reject with reason, or follow-up story) before any further run.
