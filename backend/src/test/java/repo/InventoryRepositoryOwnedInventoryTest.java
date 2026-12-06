@@ -108,4 +108,28 @@ class InventoryRepositoryOwnedInventoryTest {
 
         assertEquals(15, owned.get(itemId));
     }
+
+    @Test
+    void equippedGearIsNeverOwned_butTheSameItemInABagIs() throws Exception {
+        String acc = "'10000000-0000-0000-0000-00000000000a'";
+        try (Statement st = con.createStatement()) {
+            st.execute("INSERT INTO characters (account_id, character_id, name) VALUES (" + acc + ", 1, 'Wearer')");
+            st.execute("INSERT INTO character_items (account_id, character_id, location, equipment_slot, item_id, count) VALUES (" + acc + ", 1, 'EQUIPMENT', 'Helm', 200, 1)");
+            st.execute("INSERT INTO character_items (account_id, character_id, location, bag_index, slot_index, item_id, count) VALUES (" + acc + ", 1, 'BAG', 0, 0, 300, 2)");
+            st.execute("INSERT INTO character_items (account_id, character_id, location, equipment_slot, item_id, count) VALUES (" + acc + ", 1, 'EQUIPMENT', 'Ring1', 300, 1)");
+        }
+        var repository = new InventoryRepository();
+
+        Map<Integer, Integer> owned = repository.loadOwnedInventory(con, A);
+        assertEquals(null, owned.get(200), "equipment only: not owned (Profit, Discovery, Forge pool)");
+        assertEquals(2, owned.get(300), "bag copy still owned, the equipped copy is not added");
+
+        var carried = repository.loadOwnedInventoryForCharacters(con, A, Set.of("Wearer"), Set.of(), Set.of());
+        assertEquals(null, carried.sellable().get(200), "per-character carried stock excludes equipment");
+        assertEquals(2, carried.sellable().get(300));
+
+        var locations = repository.loadItemLocations(con, A, Set.of(200, 300));
+        assertEquals(null, locations.get(200), "equipment is not a place to find an item");
+        assertEquals(List.of("Wearer"), locations.get(300));
+    }
 }

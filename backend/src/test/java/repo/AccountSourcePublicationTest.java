@@ -455,7 +455,7 @@ class AccountSourcePublicationTest {
                     s.accountId(), rating);
             update(c, "INSERT INTO character_recipes (account_id, character_id, recipe_id) VALUES (?, 41, 7319)",
                     s.accountId());
-            update(c, "INSERT INTO character_items (account_id, character_id, location, bag_index, slot_index, item_id, count) VALUES (?, 41, 'bag', 0, 0, 100, ?)",
+            update(c, "INSERT INTO character_items (account_id, character_id, location, bag_index, slot_index, item_id, count) VALUES (?, 41, 'BAG', 0, 0, 100, ?)",
                     s.accountId(), bag);
         });
     }
