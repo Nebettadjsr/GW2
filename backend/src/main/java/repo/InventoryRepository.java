@@ -34,7 +34,7 @@ public class InventoryRepository {
             """
             SELECT item_id, count, binding, bound_to
             FROM character_items
-            WHERE account_id = ? AND item_id IS NOT NULL
+            WHERE account_id = ? AND item_id IS NOT NULL AND location = 'BAG'
             """
     };
 
@@ -57,14 +57,14 @@ public class InventoryRepository {
                         ELSE ci.bag_index * 100000 + ci.slot_index END END AS position
             FROM character_items ci
             JOIN characters c ON c.account_id = ci.account_id AND c.character_id = ci.character_id
-            WHERE ci.account_id = ? AND ci.item_id IS NOT NULL
+            WHERE ci.account_id = ? AND ci.item_id IS NOT NULL AND ci.location = 'BAG'
             """;
 
     /**
      * One account's total owned quantity per item, binding deliberately not filtered.
      *
-     * <p>The pool is material storage plus bank plus every character's bags and equipment
-     * (DOMAIN_SPEC.md DQ-006), with the owning account on each of the three reads. Summing them
+     * <p>The pool is material storage plus bank plus every character's bags, never
+     * equipped gear (DOMAIN_SPEC.md DQ-006), with the owning account on each of the three reads. Summing them
      * without that scope would mix two accounts' quantities into one number.
      */
     public Map<Integer, Integer> loadOwnedInventory(Connection con, model.AccountScope scope) throws SQLException {
@@ -90,7 +90,7 @@ public class InventoryRepository {
                     SELECT i.item_id, c.name AS location, 2 AS location_order
                     FROM character_items i
                     JOIN characters c ON c.account_id = i.account_id AND c.character_id = i.character_id
-                    WHERE i.account_id = ? AND i.count > 0
+                    WHERE i.account_id = ? AND i.count > 0 AND i.location = 'BAG'
                 ) places
                 WHERE item_id = ANY (?)
                 ORDER BY location_order, location, item_id

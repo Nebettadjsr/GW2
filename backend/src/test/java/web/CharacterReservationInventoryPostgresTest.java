@@ -46,7 +46,7 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 /**
  * STORY-MAT-008: character inventory stack reservations against the real inventory SQL in a disposable schema.
  * Aria: bag 0 (capacity 20) slot 0 = 100 tradeable; bag 1 slot 0 = 50 account-bound (in-game position 20); one
- * equipped copy (5). Bran: bag 0 slot 3 = 70. Bank 30, Materials 40.
+ * equipped copy (5, never owned). Bran: bag 0 slot 3 = 70. Bank 30, Materials 40.
  */
 class CharacterReservationInventoryPostgresTest {
     private static final ObjectMapper JSON = new ObjectMapper();
@@ -112,7 +112,7 @@ class CharacterReservationInventoryPostgresTest {
     @Test
     void noCharacterReservationLeavesEveryCountUntouched() throws Exception {
         var inv = load(Map.of(), List.of());
-        assertEquals(245, sellable(inv));
+        assertEquals(240, sellable(inv));
         assertEquals(50, accountBound(inv));
     }
 
@@ -121,7 +121,7 @@ class CharacterReservationInventoryPostgresTest {
         execute("DELETE FROM character_bag_layout_publication", "DELETE FROM character_bags");
         var inv = load(Map.of("Aria", Map.of(200, 50)), List.of());
         // Both stacks sit at slot 0 of different bags: the 50 come from bag 0 only, not from each.
-        assertEquals(245 - 50, sellable(inv));
+        assertEquals(240 - 50, sellable(inv));
         assertEquals(50, accountBound(inv));
     }
 
@@ -129,7 +129,7 @@ class CharacterReservationInventoryPostgresTest {
     void targetWithoutMatchingHintsIsTakenInAscendingInGameOrderFromThatCharacterOnly() throws Exception {
         var inv = load(Map.of("Aria", Map.of(200, 120)), List.of());
         // 100 from bag 0 slot 0 (position 0), then 20 from the account-bound stack at position 20.
-        assertEquals(245 - 100, sellable(inv), "Bran, Bank, Materials and the equipped copy keep their counts");
+        assertEquals(240 - 100, sellable(inv), "Bran, Bank, Materials keep their counts; the equipped copy is not owned");
         assertEquals(30, accountBound(inv));
     }
 
@@ -139,7 +139,7 @@ class CharacterReservationInventoryPostgresTest {
                 new CharacterAllocation("Aria", 0, 200, 0, 100, null, null),
                 new CharacterAllocation("Aria", 20, 200, 50, 50, "Account", null));
         var inv = load(Map.of("Aria", Map.of(200, 50)), hints);
-        assertEquals(245, sellable(inv));
+        assertEquals(240, sellable(inv));
         assertEquals(0, accountBound(inv));
     }
 
@@ -149,21 +149,21 @@ class CharacterReservationInventoryPostgresTest {
                 new CharacterAllocation("Aria", 0, 200, 0, 90, null, null),   // the stack held 90 when observed
                 new CharacterAllocation("Aria", 20, 200, 50, 50, "Account", null));
         var inv = load(Map.of("Aria", Map.of(200, 50)), staleHints);
-        assertEquals(245 - 50, sellable(inv));
+        assertEquals(240 - 50, sellable(inv));
         assertEquals(50, accountBound(inv));
     }
 
     @Test
     void targetAboveStockReservesAllBagStacksButNotEquipmentOtherCharactersBankOrMaterials() throws Exception {
         var inv = load(Map.of("Aria", Map.of(200, 5000)), List.of());
-        assertEquals(70 + 5 + 30 + 40, sellable(inv));
+        assertEquals(70 + 30 + 40, sellable(inv));
         assertEquals(0, accountBound(inv));
     }
 
     @Test
     void twoCharactersReserveTheSameItemIndependently() throws Exception {
         var inv = load(Map.of("Aria", Map.of(200, 30), "Bran", Map.of(200, 20)), List.of());
-        assertEquals(245 - 50, sellable(inv));
+        assertEquals(240 - 50, sellable(inv));
         assertEquals(50, accountBound(inv));
     }
 
@@ -171,7 +171,7 @@ class CharacterReservationInventoryPostgresTest {
     void hintsOfOneCharacterNeverApplyToAnother() throws Exception {
         var hintsForBran = List.of(new CharacterAllocation("Bran", 0, 200, 50, 50, "Account", null));
         var inv = load(Map.of("Aria", Map.of(200, 50)), hintsForBran);
-        assertEquals(245 - 50, sellable(inv), "Aria has no hints of her own, so slot order applies");
+        assertEquals(240 - 50, sellable(inv), "Aria has no hints of her own, so slot order applies");
     }
 
     @Test
@@ -191,7 +191,7 @@ class CharacterReservationInventoryPostgresTest {
         JsonNode changed = calculate(false, other);
 
         int owned = craftable(baseline);
-        assertEquals(225, owned, "100 + 50 + 70 + 5 equipped");
+        assertEquals(220, owned, "100 + 50 + 70; the equipped copy is not owned");
         assertEquals(owned - 120, craftable(table), "120 reserved units of Aria's bag are not owned stock");
         assertEquals(table.get("rows").get(0), detail.get("row"), "detail uses the same effective reservations");
         assertEquals(owned - 120, detail.get("tree").get("children").get(0).get("inventoryQuantity").asInt());
@@ -199,7 +199,7 @@ class CharacterReservationInventoryPostgresTest {
         assertEquals(owned - 20, craftable(changed));
         assertNotEquals(table.get("settings"), changed.get("settings"), "requests differing only in character reservations differ");
         assertEquals(craftable(baseline), craftable(calculate(false, disabled)), "disabled protection changes nothing");
-        assertEquals(70 + 5 + 150, new InventoryRepository().loadOwnedInventory(admin, A).get(200),
+        assertEquals(70 + 150, new InventoryRepository().loadOwnedInventory(admin, A).get(200),
                 "cached inventory is never edited");
     }
 

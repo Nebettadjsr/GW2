@@ -542,7 +542,7 @@ The pool includes items from:
 
 - account material storage,
 - account bank,
-- all character inventories.
+- all character bags (equipped gear is never part of the pool).
 
 Conceptually:
 
@@ -556,7 +556,7 @@ bank(item)
 character_inventories(item)
 ```
 
-All character inventories are included in the logical material pool whenever owned materials are enabled.
+All character bags are included in the logical material pool (equipment is not) whenever owned materials are enabled.
 
 The purpose of this pool is economic analysis.
 
@@ -2054,7 +2054,7 @@ The application does not track whether the account has already used the current 
 
 ## DQ-006 — Character inventory scope
 
-All character inventories are included in the logical owned-material pool.
+All character bags are included in the logical owned-material pool. Equipped gear is never an owned material (owner decision 2026-12-06); an equipped item must be unequipped into a bag to count, including a Mystic Forge precursor.
 
 **Status:** DECIDED
 

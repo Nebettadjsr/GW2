@@ -323,7 +323,7 @@ public final class CalculationInputVersions {
 
     /** Separates the account/quote part of a calculation id from its order-book part. */
     /** Generation of the valuation rules folded into every inputs identity. */
-    public static final int CALCULATION_RULES_VERSION = 3;
+    public static final int CALCULATION_RULES_VERSION = 4;
 
     public static final char ORDER_BOOK_SEPARATOR = '.';
 
