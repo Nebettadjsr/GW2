@@ -32,7 +32,8 @@ class Aliases(unittest.TestCase):
 
     def build(self, rows, templates):
         raw = {"query": {"results": rows}}
-        return g.build(raw, {"P": {"revision": 9, "templates": templates}}, FACTS, "a", "b")[0]
+        entries = [t if isinstance(t, dict) else {"text": t, "sectionRandom": False} for t in templates]
+        return g.build(raw, {"P": {"revision": 9, "templates": entries}}, FACTS, "a", "b")[0]
 
     def test_verified_redirect_alias_matches_its_source_template(self):
         tpl = template(["1 Globs of Ectoplasm", "1 Obsidian Shards", "1 A", "1 B"])
@@ -63,6 +64,51 @@ class Aliases(unittest.TestCase):
         with self.assertRaises(SystemExit):
             g.load_aliases(f.name)
         os.unlink(f.name)
+
+
+class Classification(unittest.TestCase):
+    def setUp(self):
+        g.ALIASES.clear()
+
+    def build(self, tpl, section_random=False):
+        entry = {"text": tpl, "sectionRandom": section_random}
+        raw = {"query": {"results": {"P": row(SLOTS)}}}
+        return g.build(raw, {"P": {"revision": 9, "templates": [entry]}}, FACTS, "a", "b")[0]["coverage"]
+
+    PLAIN = template(["1 Glob of Ectoplasm", "1 Obsidian Shard", "1 A", "1 B"])
+
+    def test_random_in_section_prose_next_to_a_fixed_template_is_unknown_quantity(self):
+        cov = self.build(self.PLAIN, section_random=True)
+        self.assertEqual(cov["includedRecipes"], 0)
+        self.assertEqual(cov["excludedByReason"], {"random quantity without numbers (story pending)": 1})
+
+    def test_fixed_template_without_section_randomness_is_included(self):
+        self.assertEqual(self.build(self.PLAIN)["includedRecipes"], 1)
+
+    def test_several_output_ids_is_a_random_item(self):
+        tpl = self.PLAIN.replace("}}", "|output item id = 500, 501\n}}")
+        self.assertEqual(self.build(tpl)["excludedByReason"], {"random item output (story pending)": 1})
+
+    def test_ask_ingredient_is_matched_by_item_id(self):
+        ask = "{{#ask:[[Has context::Item]][[Has game id::14]]|link=none}}"
+        self.assertEqual(self.build(template(["1 Glob of Ectoplasm", "1 Obsidian Shard", "1 A", "1 " + ask]))
+                         ["includedRecipes"], 1)
+
+    def test_ask_ingredient_with_a_wrong_id_or_quantity_is_not_matched(self):
+        for ask, n in (("[[Has game id::15]]", 1), ("[[Has game id::14]]", 2)):
+            tpl = template(["1 Glob of Ectoplasm", "1 Obsidian Shard", "1 A", "%d {{#ask:[[Has context::Item]]%s|link=none}}" % (n, ask)])
+            self.assertEqual(self.build(tpl)["excludedByReason"], {"no unique matching source template": 1})
+
+    def test_section_randomness_is_computed_per_template_section(self):
+        t = template(["1 A", "1 B", "1 C", "1 D"])
+        text = ("== Fixed ==\nCombine them.\n" + t + "\n== Other ==\nA random reward.\n" + t + "\n"
+                "== Same ==\nChance of a gift. " + t + "\n" + t + "\n<!-- random -->")
+        flags = [e["sectionRandom"] for e in g.strip_templates(text)]
+        self.assertEqual(flags, [False, True, True, True])
+
+    def test_other_recipe_templates_text_is_not_section_prose(self):
+        t = template(["1 A", "1 B", "1 C", "1 D"]).replace("}}", "|note = random\n}}")
+        self.assertEqual([e["sectionRandom"] for e in g.strip_templates("== H ==\n" + t + "\n" + t)], [False, False])
 
 
 def page(title, content="x", **extra):
@@ -126,7 +172,7 @@ class Refresh(unittest.TestCase):
         orig = (g.capture_pages, g.stage_and_replace, g.build)
         def cap(titles, fetch=None, pause=None):
             calls["capture"] += 1
-            return {t: {"revision": 1, "templates": [], "randomMentioned": False} for t in titles}
+            return {t: {"revision": 1, "templates": []} for t in titles}
         def rep(items):
             calls["replace"] += 1
         g.capture_pages, g.stage_and_replace = cap, rep

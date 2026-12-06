@@ -2,7 +2,7 @@
 """Regenerates backend/src/main/resources/mystic-forge/catalog.json from captured GW2 Wiki data.
 
 Offline (default, used by maintainers and CI): reads source/raw-recipes.json.gz (SMW rows for
-[[Has recipe source::Mystic forge]]), source/page-templates.json.gz (comment-stripped {{recipe}} templates per
+[[Has recipe source::Mystic forge]]), source/page-templates.json.gz (comment-stripped {{recipe}} templates with sectionRandom per
 parent page) and source/verified-facts.json (promotion means) and writes the bundled catalog.
   python3 backend/tools/mystic-forge/generate_catalog.py            # write catalog.json
   python3 backend/tools/mystic-forge/generate_catalog.py --check    # fail if catalog.json is stale
@@ -75,8 +75,15 @@ def canonical(name):
     return ALIASES.get(name, name)
 
 
+ASK_ID = re.compile(r"\{\{\s*#ask:[^{}]*\[\[\s*Has game id::\s*(\d+)\s*\]\][^{}]*\}\}", re.I)
+
+
 def parse_ingredient(text):
+    """(quantity, lowercase name) or, for the `{{#ask:...[[Has game id::N]]...}}` shape, (quantity, N as int)."""
     m = re.fullmatch(r"(\d+)\s+(.+)", text or "")
+    ask = m and ASK_ID.fullmatch(m.group(2).strip())
+    if ask:
+        return int(m.group(1)), int(ask.group(1))
     # "Name|Display" piped links name the page before the pipe; only a verified redirect alias is mapped to its target.
     return (int(m.group(1)), canonical(m.group(2).split("|")[0].strip().lower())) if m else None
 
@@ -125,11 +132,10 @@ def yield_category(f, seed_name, slots, qty, upper):
     return None
 
 
-def reviewed_fixed_output(recipe, facts):
-    """A page-wide randomness warning can be cleared only for the exact reviewed recipe and revision."""
-    fields = ("forgeId", "page", "revision", "outputItemId", "outputCount", "ingredients")
-    return any(all(review.get(key) == recipe[key] for key in fields)
-               for review in facts.get("fixedOutputReviews", []))
+def matches_slot(ingredient, slot):
+    """A named ingredient matches the SMW slot by quantity and name, an #ask ingredient by quantity and item id."""
+    qty, ref = ingredient
+    return qty == slot[0] and ref == (slot[1] if isinstance(ref, int) else slot[2])
 
 
 def build(raw, pages, facts, rawsha, tplsha):
@@ -168,27 +174,29 @@ def build(raw, pages, facts, rawsha, tplsha):
             drop("no source page templates captured")
             continue
         matches = []
-        for tpl in info["templates"]:
+        for entry in info["templates"]:
+            tpl = entry["text"]
             f = fields(tpl)
             if f.get("source", "").lower() not in SOURCES:
                 continue
             ing = [parse_ingredient(f.get("ingredient%d" % i)) for i in range(1, 5)]
             if any(i is None for i in ing):
                 continue
-            if any(ing[i - 1] != (slots[i][0], slots[i][2]) for i in range(1, 5)):
+            if not all(matches_slot(ing[i - 1], slots[i]) for i in range(1, 5)):
                 continue
             tq = f.get("quantity", "1")
             if not re.fullmatch(r"\d+", tq) or int(tq) != qty:
                 continue
-            if "output item id" in f and f["output item id"] != str(out):
+            if "output item id" in f and str(out) not in re.split(r"\s*,\s*", f["output item id"]):
                 continue
-            matches.append((tpl, f))
+            matches.append((entry, f))
         if len(matches) != 1:
             drop("no unique matching source template" if not matches else "ambiguous source templates")
             continue
-        tpl, f = matches[0]
-        if RANDOM_WORDS.search(f.get("name", "")) or RANDOM_WORDS.search(tpl):
-            drop("source template marks the output random/average/alternative")
+        entry, f = matches[0]
+        tpl = entry["text"]
+        if "," in f.get("output item id", ""):
+            drop("random item output (story pending)")
             continue
         rec = {"forgeId": forge, "page": key, "revision": info["revision"], "outputItemId": out,
                "outputCount": qty, "ingredients": None, "_tpl": tpl}
@@ -207,8 +215,8 @@ def build(raw, pages, facts, rawsha, tplsha):
                 drop("random output without a verified mean for its category")
                 continue
             rec["yield"] = {"category": cat, "mean": means[cat], "min": qty, "max": int(up)}
-        elif info.get("randomMentioned") and not reviewed_fixed_output(rec, facts):
-            drop("page mentions random outcomes and the template has no verified fixed output")
+        elif entry["sectionRandom"] or RANDOM_WORDS.search(f.get("name", "")) or RANDOM_WORDS.search(tpl):
+            drop("random quantity without numbers (story pending)")
             continue
         candidates.append(rec)
     byid = defaultdict(list)
@@ -256,11 +264,12 @@ def build(raw, pages, facts, rawsha, tplsha):
 
 
 def fetch_json(params, tries=3, timeout=30):
-    url = API + "?" + urllib.parse.urlencode(params)
+    # POST: the wiki's load balancer answers 403 to GET URLs longer than about 2,000 characters (50-title batches).
+    body = urllib.parse.urlencode(params).encode()
     last = None
     for attempt in range(tries):
         try:
-            req = urllib.request.Request(url, headers={"User-Agent": "gw2-forge-catalog-tool/1"})
+            req = urllib.request.Request(API, data=body, headers={"User-Agent": "gw2-forge-catalog-tool/1"})
             with urllib.request.urlopen(req, timeout=timeout) as r:
                 return json.loads(r.read())
         except Exception as e:  # network/HTTP/JSON failures are retried, then abort the refresh
@@ -269,8 +278,31 @@ def fetch_json(params, tries=3, timeout=30):
     raise SystemExit("refresh aborted, nothing written: %s" % last)
 
 
+HEADING = re.compile(r"^=+[^=\n].*=+[ \t]*$", re.M)
+
+
 def strip_templates(text):
+    """[{"text": template, "sectionRandom": bool}] per {{recipe}} template of the comment-stripped page text.
+
+    sectionRandom: RANDOM_WORDS occur in the prose of the template's section (nearest heading before it to the next
+    heading), with every {{recipe}} template removed from that prose and all other text kept."""
     text = re.sub(r"<!--.*?-->", "", text, flags=re.S)
+    spans = recipe_spans(text)
+    heads = [(m.start(), m.end()) for m in HEADING.finditer(text)]
+    result = []
+    for start, end in spans:
+        lo = max([e for h, e in heads if h < start], default=0)
+        hi = min([h for h, _ in heads if h >= end], default=len(text))
+        prose, pos = [], lo
+        for s, e in spans:
+            if lo <= s and e <= hi:
+                prose.append(text[pos:s]); pos = e
+        prose.append(text[pos:hi])
+        result.append({"text": text[start:end], "sectionRandom": bool(RANDOM_WORDS.search("".join(prose)))})
+    return result
+
+
+def recipe_spans(text):
     out, i = [], 0
     while True:
         m = re.compile(r"\{\{\s*recipe\b", re.I).search(text, i)
@@ -288,7 +320,7 @@ def strip_templates(text):
                 j += 1
         if depth != 0:
             raise SystemExit("refresh aborted: unbalanced template")
-        out.append(text[m.start():j]); i = j
+        out.append((m.start(), j)); i = j
 
 
 def map_batch(requested, response):
@@ -351,8 +383,7 @@ def capture_pages(titles, fetch=fetch_json, pause=time.sleep):
         for title, (resolved, p) in mapped.items():
             rev = p["revisions"][0]
             text = rev["slots"]["main"]["*"]
-            pages[title] = {"revision": rev["revid"], "templates": strip_templates(text),
-                            "randomMentioned": bool(re.search(r"random", re.sub(r"<!--.*?-->", "", text, flags=re.S), re.I))}
+            pages[title] = {"revision": rev["revid"], "templates": strip_templates(text)}
             if resolved != title:
                 pages[title]["resolvedTitle"] = resolved
         pause(1)
@@ -444,6 +475,17 @@ def compact_json(cat):
     return (body[:-2] + ',\n "recipes": [\n' + lines + "\n ]\n}\n").encode()
 
 
+def print_excluded(exreasons):
+    """Excluded rows grouped by reason with their page names (stdout only)."""
+    grouped = defaultdict(list)
+    for key, reason in exreasons:
+        grouped[reason].append(key)
+    for reason, keys in sorted(grouped.items()):
+        print("\nEXCLUDED %d: %s" % (len(keys), reason))
+        for key in sorted(keys):
+            print("  " + key)
+
+
 pages_meta = {}
 
 
@@ -463,7 +505,8 @@ def main():
     raw = json.load(gzip.open(os.path.join(SRC, "raw-recipes.json.gz")))
     tpl = json.load(gzip.open(os.path.join(SRC, "page-templates.json.gz")))
     pages_meta["retrievedUtc"] = tpl["retrievedUtc"]
-    cat, _ = build(raw, tpl["pages"], facts, facts["capture"]["rawRecipesSha256"], facts["capture"]["pageTemplatesSha256"])
+    cat, exreasons = build(raw, tpl["pages"], facts, facts["capture"]["rawRecipesSha256"],
+                           facts["capture"]["pageTemplatesSha256"])
     data = compact_json(cat)
     json.loads(data)  # the compact form must stay valid JSON
     if a.check:
@@ -475,6 +518,7 @@ def main():
     else:
         atomic_write(OUT, data)
         print(json.dumps(cat["coverage"], indent=1))
+        print_excluded(exreasons)
 
 
 if __name__ == "__main__":
