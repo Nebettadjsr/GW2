@@ -86,7 +86,7 @@ final class CraftingRowMapper {
             return new CraftingRowDto(
                     recipe.recipeId, recipe.outputItemId, itemName(recipe.outputItemId, items),
                     recipe.outputCount, recipe.disciplinesText, recipe.minRating,
-                    false, null, null, null, null, null, null, null, null, null, null,
+                    false, null, null, null, null, null, null, null, null, null, null, null,
                     toQuote(tp.get(recipe.outputItemId)), List.of(), List.of(),
                     ingredientNames(recipe, items),
                     iconUrl(recipe.outputItemId, items), false, null, forgeHint(recipe, null), OrderBookDto.NOT_NEEDED, null, null, outputTradeable(recipe.outputItemId, items), false);
@@ -116,6 +116,7 @@ final class CraftingRowMapper {
                 result.revenueCopper,
                 unknownEconomics || profitUnknown ? null : result.profitCopper,
                 unknownEconomics ? null : result.totalSellValueCopper,
+                unknownEconomics ? null : averageSellUnitCopper(recipe, result),
                 profit,
                 profitBeforeFee(result, profit),
                 result.blockedReason == null ? null : result.blockedReason.name(),
@@ -132,6 +133,20 @@ final class CraftingRowMapper {
                 materials,
                 outputTradeable(recipe.outputItemId, items),
                 result.includesStockSale);
+    }
+
+    /**
+     * The total sell value divided by the output items sold for the counted crafts (craftable crafts times the
+     * output count; a Mystic Forge row divides by its expected sellable units), rounded half up to the copper.
+     * Null when there is no sell value or no counted item.
+     */
+    static Integer averageSellUnitCopper(Recipe recipe, CraftResult result) {
+        BigDecimal items = result.expectedSellableUnitsTotal != null ? result.expectedSellableUnitsTotal
+                : BigDecimal.valueOf((long) result.craftableCount * recipe.outputCount);
+        if (result.totalSellValueCopper <= 0 || items.signum() <= 0) {
+            return null;
+        }
+        return BigDecimal.valueOf(result.totalSellValueCopper).divide(items, 0, RoundingMode.HALF_UP).intValueExact();
     }
 
     /** Profit plus the Trading Post fee on the total sell value (DOMAIN_SPEC.md 25); null when the profit is unknown. */
@@ -171,7 +186,7 @@ final class CraftingRowMapper {
         return new CraftingRowDto(base.recipeId(), base.outputItemId(), base.outputName(), base.outputCount(),
                 base.disciplines(), base.minRating(), base.resultAvailable(), base.craftableCount(),
                 materials, base.matsSellValueCopper(), base.totalMatsSellValueCopper(), base.revenueCopper(),
-                profit, sellValue, profit, null, base.blockedReason(), base.outputPrice(), base.missingToBuy(),
+                profit, sellValue, null, profit, null, base.blockedReason(), base.outputPrice(), base.missingToBuy(),
                 base.missingToBuyOne(), base.ingredientNames(), base.iconUrl(), base.unvaluedOwnedInput(),
                 base.currencyCosts(), base.expectedYield(), base.orderBook(), roiPercent(profit, materials), materials,
                 base.outputTradeable(), false);

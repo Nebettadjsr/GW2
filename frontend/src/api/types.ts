@@ -56,6 +56,8 @@ export interface CraftingRow {
    * `revenueCopper × craftableCount`.
    */
   totalSellValueCopper: number | null
+  /** `totalSellValueCopper` per output item sold, rounded to the copper; null when unknown. Supplied by the backend. */
+  averageSellUnitCopper?: number | null
   /** The domain's authoritative total profit. Displayed and sorted as supplied, never recomputed. */
   totalProfitCopper: number | null
   /** `totalProfitCopper` plus the Trading Post fee on the total sell value; null when unknown or from an older backend. */
