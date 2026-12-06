@@ -280,6 +280,38 @@ class MysticForgeCatalogLoaderTest {
                 of(rec("1", OUTPUTS.formatted("[{\"itemId\":10},{\"itemId\":11}]"))).fingerprint());
     }
 
+    private static final String SCEPTER = "{\"name\":\"Ascended scepter\",\"count\":1,\"wikiPage\":\"Ascended scepter\"}";
+
+    private static MysticForgeCatalog withCategories(String categories) throws Exception {
+        return of(rec("1", ",\"categoryIngredients\":" + categories));
+    }
+
+    @Test
+    void validCategoryIngredientIsKeptAndPartOfTheFingerprint() throws Exception {
+        MysticForgeCatalog c = withCategories("[" + SCEPTER + "]");
+        Recipe r = c.recipes().getFirst();
+        assertEquals(1, c.recipes().size());
+        assertEquals(List.of(new craft.CategoryRequirement("Ascended scepter", 1, "Ascended scepter")), r.categories);
+        assertEquals("https://wiki.guildwars2.com/wiki/Ascended_scepter", r.categories.getFirst().wikiUrl());
+        assertEquals(2, r.ingredients.size(), "category ingredients stay out of the [id, count] pairs");
+        assertNotEquals(of(rec("1", "")).fingerprint(), c.fingerprint());
+        assertTrue(of(rec("1", "")).recipes().getFirst().categories.isEmpty());
+    }
+
+    @Test
+    void invalidCategoryIngredientsRejectTheRecipeWithACountedReason() throws Exception {
+        for (var bad : java.util.Map.of(
+                "unknown rule", "{\"name\":\"Ascended banana\",\"count\":1,\"wikiPage\":\"x\"}",
+                "empty name", "{\"name\":\" \",\"count\":1,\"wikiPage\":\"x\"}",
+                "nonpositive count", "{\"name\":\"Relic\",\"count\":0,\"wikiPage\":\"Relic\"}").entrySet()) {
+            MysticForgeCatalog c = withCategories("[" + bad.getValue() + "]");
+            assertTrue(c.recipes().isEmpty(), bad.getKey());
+            assertEquals(1, c.coverage().excludedByReason().entrySet().stream()
+                    .filter(e -> e.getKey().startsWith("rejected at load: category ingredient") && e.getKey().contains(bad.getKey()))
+                    .mapToInt(java.util.Map.Entry::getValue).sum(), bad.getKey());
+        }
+    }
+
     private static MysticForgeCatalog of(String... recipes) throws Exception {
         return of(String.join(",", recipes));
     }

@@ -590,7 +590,7 @@ public class CraftingProfitService {
         InventoryRepository.CoordinatedInventory inv =
                 invRepo.loadOwnedInventoryForCharacters(session.connection(), session.scope(), Set.of(), true);
         Set<Integer> all = new java.util.TreeSet<>(path);
-        all.addAll(ownedValuationClosure(forgeProducers(), path, inv));
+        all.addAll(ownedValuationClosure(forgeProducers(), withCategoryMatches(session.connection(), recipeId, path, inv), inv));
         return all;
     }
 
@@ -630,9 +630,10 @@ public class CraftingProfitService {
         craft.ForgeProjectPlanner.Inventory inventory = new craft.ForgeProjectPlanner.Inventory(
                 inv.sellable(), inv.accountBound(), inv.characterBound());
         craft.OwnedValuer valuer = null;
-        if (settings.valueOwn()) valuer = forgeOwnedValuer(con, producers, pathIds, inv);
+        if (settings.valueOwn()) valuer = forgeOwnedValuer(con, producers, withCategoryMatches(root, con, pathIds, inv), inv);
         craft.ForgeProjectPlanner.Context context = new craft.ForgeProjectPlanner.Context(
-                buildCoordinatedRoster(null), recipeRepo.loadKnownRecipeIds(con, session.scope()), valuer);
+                buildCoordinatedRoster(null), recipeRepo.loadKnownRecipeIds(con, session.scope()), valuer,
+                root.categories.isEmpty() ? Map.of() : ownedItemFacts(con, inv));
 
         Map<Integer, Long> wallet = null;
         if (session.walletAuthorized()) {
@@ -675,6 +676,37 @@ public class CraftingProfitService {
         return new ForgeProjectData(project, ref != null || unknownQuantity || randomItem, batchTarget, target, items, tp,
                 wallet != null, locations, recipeTree, materialProgress, root.ingredients, unknownQuantity, meanSource,
                 wikiUrl, root.possibleOutputs);
+    }
+
+    /** The path ids plus the owned items the root's category ingredients can consume, so they are valued and quoted too. */
+    private Set<Integer> withCategoryMatches(Recipe root, Connection con, Set<Integer> pathIds,
+                                             InventoryRepository.CoordinatedInventory inv) throws SQLException {
+        if (root.categories.isEmpty()) return pathIds;
+        Set<Integer> all = new HashSet<>(pathIds);
+        for (craft.CategoryRequirement c : root.categories) {
+            all.addAll(craft.CategoryRules.candidates(c.name(), ownedItemFacts(con, inv).values(), root.outputItemId));
+        }
+        return all;
+    }
+
+    private Set<Integer> withCategoryMatches(Connection con, int recipeId, Set<Integer> pathIds,
+                                             InventoryRepository.CoordinatedInventory inv) throws SQLException {
+        craft.ForgeReferenceRecipes.Reference ref = craft.ForgeReferenceRecipes.byId(recipeId);
+        Recipe root = ref != null ? ref.asPlanningTarget()
+                : MysticForgeCatalogLoader.bundled().recipes().stream().filter(r -> r.recipeId == recipeId).findFirst().orElse(null);
+        return withCategoryMatches(root, con, pathIds, inv);
+    }
+
+    /** Cached metadata of every owned item, for matching category ingredients such as "Ascended scepter". */
+    private Map<Integer, craft.CategoryRules.ItemFacts> ownedItemFacts(Connection con,
+                                                                         InventoryRepository.CoordinatedInventory inv) throws SQLException {
+        Set<Integer> owned = new HashSet<>(inv.sellable().keySet());
+        owned.addAll(inv.accountBound().keySet());
+        inv.characterBound().values().forEach(m -> owned.addAll(m.keySet()));
+        Map<Integer, craft.CategoryRules.ItemFacts> facts = new HashMap<>();
+        itemRepo.loadItems(con, owned).forEach((id, i) -> facts.put(id,
+                new craft.CategoryRules.ItemFacts(id, i.type, i.subtype, i.rarity, i.vendorValue)));
+        return facts;
     }
 
     private static void collectRecipeItems(craft.ForgeProjectPlanner.RecipePart part, Set<Integer> ids) {

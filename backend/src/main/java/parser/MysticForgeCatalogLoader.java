@@ -2,6 +2,8 @@ package parser;
 
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
+import craft.CategoryRequirement;
+import craft.CategoryRules;
 import craft.ExpectedYield;
 import craft.Ingredient;
 import craft.MysticForgeCatalog;
@@ -138,7 +140,11 @@ public final class MysticForgeCatalogLoader {
         if (!r.path("page").isTextual() || r.path("page").textValue().isBlank()) return "missing source page";
         if (!r.path("revision").isIntegralNumber() || r.path("revision").longValue() <= 0) return "missing source revision";
         JsonNode ing = r.path("ingredients");
-        if (!ing.isArray() || ing.isEmpty()) return "no ingredients";
+        JsonNode categories = r.get("categoryIngredients");
+        String categoryProblem = categoriesProblem(categories);
+        if (categoryProblem != null) return categoryProblem;
+        boolean hasCategories = categories != null && !categories.isEmpty();
+        if (!ing.isArray() || ing.isEmpty() && !hasCategories) return "no ingredients";
         Set<Integer> items = new HashSet<>();
         for (JsonNode i : ing) {
             if (!i.isArray() || i.size() != 2 || !posInt(i.get(0)) || !posInt(i.get(1))) return "ingredient is not [positive id, positive count]";
@@ -177,6 +183,22 @@ public final class MysticForgeCatalogLoader {
         return null;
     }
 
+    /** Reason the optional category ingredients ({@code [{"name", "count", "wikiPage"}]}) are invalid, or null. */
+    private static String categoriesProblem(JsonNode categories) {
+        if (categories == null) return null;
+        if (!categories.isArray()) return "malformed category ingredients";
+        Set<String> names = new HashSet<>();
+        for (JsonNode c : categories) {
+            if (!c.isObject()) return "category ingredient is not an object";
+            if (!c.path("name").isTextual() || c.path("name").textValue().isBlank()) return "category ingredient has an empty name";
+            if (!posInt(c.path("count"))) return "category ingredient has a nonpositive count";
+            if (!c.path("wikiPage").isTextual() || c.path("wikiPage").textValue().isBlank()) return "category ingredient has no wiki page";
+            if (!CategoryRules.isKnown(c.path("name").textValue())) return "category ingredient has an unknown rule";
+            if (!names.add(c.path("name").textValue().trim().toLowerCase(java.util.Locale.ROOT))) return "repeated category ingredient";
+        }
+        return null;
+    }
+
     /** Reason the possible outputs of a random item are invalid, or null. */
     private static String outputsProblem(JsonNode outputs, int outputItemId) {
         if (outputs == null || !outputs.isArray() || outputs.size() < 2) return "random item has fewer than two outputs";
@@ -199,6 +221,15 @@ public final class MysticForgeCatalogLoader {
     }
 
     private static Recipe toRecipe(JsonNode r) {
+        List<CategoryRequirement> categories = new ArrayList<>();
+        for (JsonNode c : r.path("categoryIngredients")) {
+            categories.add(new CategoryRequirement(c.path("name").textValue().trim(), c.path("count").intValue(),
+                    c.path("wikiPage").textValue()));
+        }
+        return baseRecipe(r).withCategories(categories);
+    }
+
+    private static Recipe baseRecipe(JsonNode r) {
         List<Ingredient> ingredients = new ArrayList<>();
         for (JsonNode i : r.path("ingredients")) ingredients.add(new Ingredient(i.get(0).intValue(), i.get(1).intValue()));
         int id = MysticForgeCatalogParser.recipeIdFor(r.path("forgeId").intValue());

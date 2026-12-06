@@ -58,6 +58,15 @@ public final class ForgeProjectPlanner {
     public record VendorPurchase(int itemId, long purchases, long units, long copper,
                                  List<CurrencyLine> currencies, String hint) { }
 
+    /** An owned item a category ingredient consumed. */
+    public record ConsumedItem(int itemId, long quantity) { }
+
+    /**
+     * A category ingredient line: {@code needed} units of any matching item, {@code owned} of them covered by the
+     * listed owned items (lowest vendor value, then item id), {@code missing} left unpriced and never bought.
+     */
+    public record CategoryLine(String name, long needed, String wikiUrl, long owned, List<ConsumedItem> consumed, long missing) { }
+
     /** {@code owned}/{@code missing} are null when the wallet is unknown (never defaulted to zero). */
     public record CurrencyLine(int currencyId, long needed, Long owned, Long missing) { }
     // For Research Notes, {@code missing} is the demand still uncovered AFTER planned Note production (notes.shortfall is the pre-production deficit).
@@ -83,8 +92,12 @@ public final class ForgeProjectPlanner {
     }
 
     /** Roster ratings and known recipe ids ({@code knownRecipeIds} null = unknown, never "none known"). */
-    public record Context(List<CharacterCraftingProfile> roster, Set<Integer> knownRecipeIds, OwnedValuer valuer) {
+    public record Context(List<CharacterCraftingProfile> roster, Set<Integer> knownRecipeIds, OwnedValuer valuer,
+                          Map<Integer, CategoryRules.ItemFacts> itemFacts) {
         public static final Context NONE = new Context(List.of(), null, null);
+        public Context(List<CharacterCraftingProfile> roster, Set<Integer> knownRecipeIds, OwnedValuer valuer) {
+            this(roster, knownRecipeIds, valuer, Map.of());
+        }
         public Context(List<CharacterCraftingProfile> roster, Set<Integer> knownRecipeIds) { this(roster, knownRecipeIds, null); }
     }
 
@@ -137,7 +150,18 @@ public final class ForgeProjectPlanner {
                           Seed seed, Economics economics, Notes notes,
                           List<VendorPurchase> vendorPurchases, ForgeSettings settings, OwnValue ownValue,
                           CloverEstimate clover, long rootOwned,
-                          Node noteScheduling) { }
+                          Node noteScheduling, List<CategoryLine> categories) {
+        public Project(int recipeId, int outputItemId, long batches, long guaranteedOutput,
+                       List<CraftStep> steps, List<ItemLine> items, List<CurrencyLine> currencies,
+                       Node tree, long knownCopper, List<Integer> unpricedItemIds, boolean complete, String incompleteReason,
+                       Seed seed, Economics economics, Notes notes,
+                       List<VendorPurchase> vendorPurchases, ForgeSettings settings, OwnValue ownValue,
+                       CloverEstimate clover, long rootOwned, Node noteScheduling) {
+            this(recipeId, outputItemId, batches, guaranteedOutput, steps, items, currencies, tree, knownCopper,
+                    unpricedItemIds, complete, incompleteReason, seed, economics, notes, vendorPurchases, settings,
+                    ownValue, clover, rootOwned, noteScheduling, List.of());
+        }
+    }
 
     public static final int MYSTIC_CLOVER = 19675;
     public static final int CLOVER_PERCENT = 31;
@@ -160,7 +184,7 @@ public final class ForgeProjectPlanner {
         for (Recipe r : sorted) {
             if (r.outputItemId == CurrencyProduction.PEER_REVIEWED_RESEARCH_ITEM_ID
                     && ResearchNoteEstimate.VARIANT_RECIPE_IDS.contains(r.recipeId)) noteRecipes.put(r.recipeId, r);
-            if (r.outputCount <= 0) continue;
+            if (r.outputCount <= 0 || !r.categories.isEmpty()) continue; // a category recipe is never a producer
             // Unknown quantities and midpoint estimates are listed, never relied on: not a producer of anything.
             if (r.unknownQuantity || r.isRandomItem() || r.hasExpectedYield() && r.expectedYield.meanSource() == ExpectedYield.MeanSource.MIDPOINT) continue;
             // Random outcomes never feed a guaranteed plan, except a verified self-seeded promotion whose
@@ -272,13 +296,18 @@ public final class ForgeProjectPlanner {
     }
 
     /** Forge step: Bank stock of every owner plus carried stock of the ONE character holding most ingredients. */
-    static String assignForge(PlanState state, Recipe r) {
+    static String assignForge(PlanState state, Recipe r, Map<Integer, CategoryRules.ItemFacts> itemFacts) {
         String best = null;
         long bestScore = 0;
         for (String key : state.sortedOwnerKeys()) {
             if (key.startsWith(PlanState.BANK_PREFIX)) continue;
             long score = 0;
             for (Ingredient i : r.ingredients) score += state.carriedQuantity(key, i.itemId);
+            for (CategoryRequirement c : r.categories) {
+                for (int itemId : CategoryRules.candidates(c.name(), itemFacts.values(), r.outputItemId)) {
+                    score += state.carriedQuantity(key, itemId);
+                }
+            }
             if (score > bestScore) { best = key; bestScore = score; }
         }
         return PlanState.forgeAssignee(best);
@@ -377,7 +406,7 @@ public final class ForgeProjectPlanner {
                 Set<Integer> next = new HashSet<>(path);
                 next.add(recipe.recipeId);
                 String stepAssignee = !includeProgress || boughtDaily ? null
-                        : recipe.isMysticForge() ? assignForge(available, recipe)
+                        : recipe.isMysticForge() ? assignForge(available, recipe, ctx.itemFacts())
                         : recipe.source == RecipeSource.ORDINARY ? assignOrdinary(available, ctx, recipe) : null;
                 for (Ingredient ingredient : recipe.ingredients) {
                     children.add(recipePart(ingredient.itemId, mul(ingredient.count, crafts), null, depth + 1,
@@ -600,7 +629,7 @@ public final class ForgeProjectPlanner {
         CloverEstimate clover = run.cloverMissing > 0 ? new CloverEstimate(run.cloverMissing, run.cloverAttempts, CLOVER_PERCENT) : null;
         return new Project(target.recipeId, target.outputItemId, batches, out, List.copyOf(run.steps), items, currencies,
                 tree, copper, unpriced, run.reason == null, run.reason, seed, econ, notes, List.copyOf(vendorPurchases),
-                settings, ownValue, clover, rootOwnedOut, noteScheduling);
+                settings, ownValue, clover, rootOwnedOut, noteScheduling, List.copyOf(run.categoryLines));
     }
 
     /** Items the Note production subtree draws on (its own produced items excluded). */
@@ -871,7 +900,7 @@ public final class ForgeProjectPlanner {
             fee = gross > 0 ? tradingpost.TradingPostFeePolicy.feeOn(gross) : 0L;
             net = gross - fee;
         }
-        boolean full = unpricedInputs.isEmpty();
+        boolean full = unpricedInputs.isEmpty() && r.categories.isEmpty(); // a category ingredient has no price
         List<CurrencyLine> lines = new ArrayList<>();
         currency.forEach((id, n) -> lines.add(new CurrencyLine(id, n, null, null)));
         return new Economics(bid == null ? null : (int) Math.min(Integer.MAX_VALUE, bid), gross, fee, net, shopping,
@@ -893,6 +922,7 @@ public final class ForgeProjectPlanner {
         final Map<Integer, CraftStep> stepByRecipe = new TreeMap<>();
         final Map<Integer, Recipe> vendorRecipes = new TreeMap<>();
         final List<CraftStep> steps = new ArrayList<>();
+        final List<CategoryLine> categoryLines = new ArrayList<>();
         long vendorCopper;
         Recipe noteProducer;
         Node noteNode;
@@ -938,7 +968,7 @@ public final class ForgeProjectPlanner {
          * A Forge step may use Bank stock of every owner plus the carried stock of ONE character: the one holding the
          * most relevant ingredients (deterministic, ties by name). Carried stock of different owners is never pooled.
          */
-        String forgeAssignee(Recipe r) { return assignForge(state, r); }
+        String forgeAssignee(Recipe r) { return assignForge(state, r, ctx.itemFacts()); }
 
         List<Node> craft(Recipe r, long crafts, int depth, Set<Integer> path) {
             return craft(r, crafts, depth, path, r.isMysticForge() ? forgeAssignee(r) : null);
@@ -963,6 +993,7 @@ public final class ForgeProjectPlanner {
                     Node n = need(i.itemId, qty, depth + 1, path, assignee, seed);
                     if (n != null) kids.add(n);
                 }
+                for (CategoryRequirement c : r.categories) categoryLines.add(category(r, c, crafts, assignee));
                 path.remove(r.recipeId);
                 steps.removeIf(s -> s.recipeId() == r.recipeId);
                 long total = add(stepByRecipe.containsKey(r.recipeId) ? stepByRecipe.get(r.recipeId).crafts() : 0L, crafts);
@@ -975,6 +1006,23 @@ public final class ForgeProjectPlanner {
                 if (promotion) promotionDepth--;
             }
             return kids;
+        }
+
+        /** Owned matching items first (shared binding rules), the rest stays an unpriced requirement, never bought. */
+        CategoryLine category(Recipe r, CategoryRequirement c, long crafts, String assignee) {
+            long needed = mul((long) c.count(), crafts);
+            long taken = 0;
+            List<ConsumedItem> consumed = new ArrayList<>();
+            for (int itemId : CategoryRules.candidates(c.name(), ctx.itemFacts().values(), r.outputItemId)) {
+                if (taken >= needed) break;
+                long use = consume(itemId, needed - taken, assignee);
+                if (use <= 0) continue;
+                demand.merge(itemId, use, ForgeProjectPlanner::add);
+                fromOwned.merge(itemId, use, ForgeProjectPlanner::add);
+                consumed.add(new ConsumedItem(itemId, use));
+                taken += use;
+            }
+            return new CategoryLine(c.name(), needed, c.wikiUrl(), taken, List.copyOf(consumed), needed - taken);
         }
 
         /** Full batches must beat buying the shortfall; expected surplus is never guaranteed project stock. */
