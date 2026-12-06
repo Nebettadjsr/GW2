@@ -105,6 +105,31 @@ class CraftingProfitResolutionDetailTest {
     }
 
     @Test
+    void profitRowIncludesStockSaleExactlyWhenExpertDetailSellsFromStock() throws SQLException {
+        // Buying the intermediate (60) beats spending the owned RAW, so plan (a) leaves the 5 owned RAW to be sold.
+        Recipe root = new Recipe(11, 600, 1, 0, "Artificer", List.of(new Ingredient(700, 1)));
+        Recipe mid = new Recipe(12, 700, 1, 0, "Artificer", List.of(new Ingredient(800, 5)));
+        var fakes = new Fakes();
+        fakes.graph = List.of(root, mid);
+        fakes.visible = List.of(root, mid);
+        fakes.characters = List.of(new CharacterRepository.DiscRow("Aria", "Artificer", 500, true));
+        fakes.sellable = Map.of(800, 5);
+        fakes.quotes = Map.of(600, new PriceQuote(1000, 1000), 700, new PriceQuote(60, 60),
+                800, new PriceQuote(50, 50));
+        var service = fakes.service();
+        CraftingSettings expert = new CraftingSettings(true, true, 100_000, false, false, false).withExpertMode(true);
+
+        CraftingProfitService.ProfitData expertRows = service.reload(DiscChoice.all(), expert);
+        CraftingResolutionDetail detail = service.resolveDetail(11, DiscChoice.all(), expert);
+        CraftingProfitService.ProfitData ordinaryRows = service.reload(DiscChoice.all(), expert.withExpertMode(false));
+
+        assertFalse(detail.sellFromStock().items().isEmpty(), "precondition: the detail sells owned stock");
+        assertTrue(expertRows.resultsByRecipeId().get(11).includesStockSale);
+        assertTrue(detail.row().includesStockSale, "the detail row agrees with the table row");
+        assertFalse(ordinaryRows.resultsByRecipeId().get(11).includesStockSale, "Expert mode off is never true");
+    }
+
+    @Test
     void explainsEveryCountedCraftWithRealOutputAndRecursiveInputQuantitiesAndCosts() throws SQLException {
         Recipe target = new Recipe(31, 301, 2, 0, "Artificer", List.of(new Ingredient(401, 1)));
         Recipe intermediate = new Recipe(41, 401, 1, 0, "Artificer", List.of(new Ingredient(501, 5)));

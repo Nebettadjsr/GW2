@@ -66,6 +66,8 @@ export interface CraftingRow {
   totalMaterialsCopper?: number | null
   /** false when the output is account bound and cannot be sold on the Trading Post (sell value unknown). */
   outputTradeable?: boolean
+  /** true when Expert mode is on and the row's plan sells owned materials (detail `sellFromStock` is non-empty). */
+  includesStockSale?: boolean
   /** A `craft.BlockedReason` name; `NONE` when not blocked. */
   blockedReason: string | null
   outputPrice: TradingPostQuote | null

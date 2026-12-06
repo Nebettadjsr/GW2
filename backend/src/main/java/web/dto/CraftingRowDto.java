@@ -68,6 +68,9 @@ import java.util.List;
  * @param currencyCosts       null for item-only recipes. Otherwise the exact per-craft/total currency spending,
  *                            the wallet state and the conditional-gold-margin facts; currency is never valued
  *                            as zero and {@code profitCopper} is then explicitly before these costs
+ * @param includesStockSale true exactly when Expert mode is on and the row's selected plan sells owned materials
+ *                            (the plan whose detail returns a non-empty {@code sellFromStock}); false otherwise,
+ *                            always on Discovery rows
  */
 public record CraftingRowDto(int recipeId,
                              int outputItemId,
@@ -97,5 +100,6 @@ public record CraftingRowDto(int recipeId,
                              OrderBookDto orderBook,
                              Integer roiPercent,
                              Integer totalMaterialsCopper,
-                             boolean outputTradeable) {
+                             boolean outputTradeable,
+                             boolean includesStockSale) {
 }
