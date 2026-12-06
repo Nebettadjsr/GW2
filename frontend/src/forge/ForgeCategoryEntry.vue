@@ -2,14 +2,15 @@
 import { computed } from 'vue'
 import type { ForgeCategoryLine } from '@/api/types'
 
-const props = defineProps<{ line: ForgeCategoryLine; showProgress: boolean }>()
+const props = defineProps<{ line: ForgeCategoryLine; showProgress: boolean; quantity?: number | null }>()
+const shownQuantity = computed(() => props.quantity === undefined ? props.line.needed : props.quantity)
 const percent = computed(() => Math.min(100, Math.floor(props.line.owned * 100 / props.line.needed)))
 const progressLabel = computed(() => `${props.line.owned} of ${props.line.needed} owned`)
 </script>
 
 <template>
   <div class="category-entry" :style="showProgress ? { '--progress': `${percent}%` } : undefined" data-test="forge-category-line">
-    <span class="numeric category-quantity">{{ line.needed.toLocaleString() }}</span>
+    <span class="numeric category-quantity">{{ shownQuantity?.toLocaleString() }}</span>
     <span class="category-name"><a :href="line.wikiUrl" target="_blank" rel="noopener noreferrer">{{ line.name }}</a> (any)</span>
     <small class="muted" data-test="forge-category-price">?</small>
     <small v-if="showProgress" class="category-progress" role="progressbar" :aria-label="`${line.name} owned`" :aria-valuenow="percent"

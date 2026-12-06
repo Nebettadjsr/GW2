@@ -56,6 +56,10 @@ useDismissOnOutside(reductionHelp, reductionRoot, (reason) => {
 })
 const owned = computed(() => [...(props.project?.ownedItems ?? [])]
   .sort((a, b) => (a.item.name ?? '').localeCompare(b.item.name ?? '')))
+function perBatch(needed: number): number | null {
+  const batches = props.project?.batches ?? 1
+  return batches > 0 && needed % batches === 0 ? needed / batches : null
+}
 const missingCategories = computed(() => props.project?.categories?.filter(line => line.missing > 0) ?? [])
 const shopping = computed(() => {
   const merchantSteps = new Set<number>()
@@ -91,7 +95,7 @@ function noteEstimate(notes: ForgeNotes): NoteEstimate {
           <a v-if="ingredient.item.wikiUrl" :href="ingredient.item.wikiUrl" target="_blank" rel="noopener noreferrer">{{ ingredient.item.name ?? `Item ${ingredient.item.itemId}` }}</a>
           <span v-else>{{ ingredient.item.name ?? `Item ${ingredient.item.itemId}` }}</span>
         </li>
-        <li v-for="line in project?.categories ?? []" :key="`category-${line.name}`" data-test="forge-base-category"><ForgeCategoryEntry :line="line" :show-progress="false" /></li>
+        <li v-for="line in project?.categories ?? []" :key="`category-${line.name}`" class="base-category" data-test="forge-base-category"><ForgeCategoryEntry :line="line" :quantity="perBatch(line.needed)" :show-progress="false" /></li>
       </ul>
     </section>
     <section class="project-box settings-box" data-test="forge-settings">
@@ -290,6 +294,7 @@ function noteEstimate(notes: ForgeNotes): NoteEstimate {
 .base-recipe-box { grid-area: base; }
 .base-recipe { display: grid; gap: var(--space-2); list-style: none; padding: 0; margin: 0; font-size: var(--text-sm); }
 .base-recipe li { display: grid; grid-template-columns: 3ch 24px minmax(0, 1fr); align-items: center; gap: var(--space-2); }
+.base-recipe li.base-category { display: block; }
 .base-recipe .numeric { text-align: right; }
 .base-recipe a, .base-recipe li > span:last-child { min-width: 0; overflow-wrap: anywhere; }
 .costs-box { grid-area: costs; }
