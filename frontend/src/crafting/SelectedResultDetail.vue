@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { UNVALUED_MATERIAL_NOTE } from './unvaluedMaterial'
 import { computed, provide } from 'vue'
 import type {
   CraftingProfitResolutionResponse,
@@ -387,8 +388,7 @@ function materialQuoteText(item: MissingItem): string {
           class="value-note"
           data-test="detail-unvalued-owned-input"
         >
-          An owned material has no Trading Post, crafting or vendor value, so it is counted as 0
-          rather than free. This profit is not reliable.
+          {{ UNVALUED_MATERIAL_NOTE }}
         </p>
 
         <p

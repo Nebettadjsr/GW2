@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { UNVALUED_MATERIAL_NOTE } from './unvaluedMaterial'
 import { computed } from 'vue'
 import type { CraftingDiscoveryResolutionResponse, CraftingRow, DiscoveryPriceMode, MissingItem } from '@/api/types'
 import ItemIcon from '@/items/ItemIcon.vue'
@@ -97,6 +98,8 @@ const outputQuoteUnavailable = computed(() =>
             </span>
           </dd>
         </dl>
+        <p v-if="row.unvaluedOwnedInput || personalRow?.unvaluedOwnedInput" class="value-note"
+          data-test="discovery-detail-unvalued-owned-input">{{ UNVALUED_MATERIAL_NOTE }}</p>
       </section>
 
       <section class="detail__section" aria-labelledby="discovery-tree-heading">

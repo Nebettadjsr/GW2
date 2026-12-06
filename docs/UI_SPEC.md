@@ -359,8 +359,11 @@ Owner decision, 2026-12-01. Every result list with display filters (Crafting Pro
   **Alignment and stacking (2026-12-05):** in both tables every header and every value is
   left-aligned, numbers included; a longer entry makes its row taller, never its column wider. Profit's
   Disciplines cell lists each discipline on its own line, without a comma ("Mystic Forge" is one line).
-  The "⚠ unvalued material" hint sits below the Materials amount in the same cell and may wrap; an
-  amount and its "≈"/"*" markers stay on one line. Discovery's Level header carries no note.
+  An unvalued material shows only a small warning-colored "⚠" directly after the Materials amount on the
+  same line (hover/focus text "A material has no TP Price"; Discovery shows "— ⚠"). The detail note
+  under "Profit after 15% TP fees" reads "A material has no TP Price (⚠ below)". In the resolution tree
+  such a node shows "⚠" right after the item name and "?" for both "Value per item" and "Total value for
+  N items". An amount and its "≈"/"*" markers stay on one line. Discovery's Level header carries no note.
   The SELECTED RESULT "Calculation" box (Crafting Profit and Crafting Discovery; owner decision
   2026-12-05) reads, in this order: "Price 1 item (Instant sell)" (or "(Listing sell)"), "No. craftable
   Items" (Profit only; a Discovery result is one craft), a rule, "Total sell value" (green, bold), a
