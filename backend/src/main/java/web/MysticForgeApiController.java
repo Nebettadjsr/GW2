@@ -410,7 +410,7 @@ public class MysticForgeApiController {
                     "VENDOR", v.purchases(), costs, v.hint()));
         }
         p.unpricedItemIds().forEach(id -> unpriced.add(item(id, info)));
-        List<CategoryLineDto> categories = p.categories().stream().map(c -> new CategoryLineDto(c.name(), c.needed(), c.wikiUrl(), null,
+        List<CategoryLineDto> categories = p.categories().stream().map(c -> new CategoryLineDto(c.name(), c.needed(), c.perBatch(), c.wikiUrl(), null,
                 c.owned(), c.consumed().stream().map(k -> new ConsumedItemDto(item(k.itemId(), info), k.quantity())).toList(),
                 c.missing())).toList();
         List<CurrencyDto> cur = new ArrayList<>();

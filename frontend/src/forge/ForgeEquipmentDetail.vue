@@ -56,10 +56,6 @@ useDismissOnOutside(reductionHelp, reductionRoot, (reason) => {
 })
 const owned = computed(() => [...(props.project?.ownedItems ?? [])]
   .sort((a, b) => (a.item.name ?? '').localeCompare(b.item.name ?? '')))
-function perBatch(needed: number): number | null {
-  const batches = props.project?.batches ?? 1
-  return batches > 0 && needed % batches === 0 ? needed / batches : null
-}
 const missingCategories = computed(() => props.project?.categories?.filter(line => line.missing > 0) ?? [])
 const shopping = computed(() => {
   const merchantSteps = new Set<number>()
@@ -95,7 +91,7 @@ function noteEstimate(notes: ForgeNotes): NoteEstimate {
           <a v-if="ingredient.item.wikiUrl" :href="ingredient.item.wikiUrl" target="_blank" rel="noopener noreferrer">{{ ingredient.item.name ?? `Item ${ingredient.item.itemId}` }}</a>
           <span v-else>{{ ingredient.item.name ?? `Item ${ingredient.item.itemId}` }}</span>
         </li>
-        <li v-for="line in project?.categories ?? []" :key="`category-${line.name}`" class="base-category" data-test="forge-base-category"><ForgeCategoryEntry :line="line" :quantity="perBatch(line.needed)" :show-progress="false" /></li>
+        <li v-for="line in project?.categories ?? []" :key="`category-${line.name}`" class="base-category" data-test="forge-base-category"><ForgeCategoryEntry :line="line" :quantity="line.perBatch" :show-progress="false" /></li>
       </ul>
     </section>
     <section class="project-box settings-box" data-test="forge-settings">

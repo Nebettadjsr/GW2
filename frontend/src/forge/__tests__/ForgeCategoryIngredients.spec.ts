@@ -12,7 +12,7 @@ const part = (it: ForgeItem, children: ForgeRecipePart[] = []): ForgeRecipePart 
   acquired: 0, progressPercent: 0, coveredByParent: false
 })
 const category = (o: Partial<ForgeCategoryLine> = {}): ForgeCategoryLine => ({
-  name: 'Ascended scepter', needed: 1, wikiUrl: 'https://wiki.guildwars2.com/wiki/Ascended_scepter', priceCopper: null,
+  name: 'Ascended scepter', needed: 1, perBatch: 1, wikiUrl: 'https://wiki.guildwars2.com/wiki/Ascended_scepter', priceCopper: null,
   owned: 0, consumed: [], missing: 1, ...o
 })
 const settings: ForgeSettings = { priceMode: 'INSTANT_BUY', useOwn: false, valueOwn: false, daily: 'CRAFT', promotions: false, reduce: 'NO' }
@@ -83,12 +83,10 @@ describe('forge category ingredients in the base recipe of a batch recipe', () =
   it('shows one batch of the category in the base recipe when planning ten batches', () => {
     const out = item(1, 'Mystic Facet')
     const project = { recipeId: -1, output: out, guaranteedOutput: 10, batches: 10, settings, shopping: [], currencies: [], unpricedItems: [], notes: null, economics: null,
-      seed: null, recipeTree: null, ownedItems: [], categories: [category({ needed: 10, missing: 10 })], materialProgress: null, baseIngredients: [], craftingSteps: [] } as unknown as ForgeProject
+      seed: null, recipeTree: null, ownedItems: [], categories: [category({ needed: 10, perBatch: 1, missing: 10 })], materialProgress: null, baseIngredients: [], craftingSteps: [] } as unknown as ForgeProject
     const row = { recipeId: -1, outputItemId: 1, name: 'Mystic Facet', category: 'MATERIALS', outcome: 'EXPECTED' } as ForgeRecipeRow
     const w = mount(ForgeEquipmentDetail, { props: { row, project, settings } })
     expect(w.get('[data-test="forge-base-category"]').text()).toMatch(/^1\s*Ascended scepter \(any\)/)
-    const indivisible = { ...project, batches: 4 } as ForgeProject
-    const w2 = mount(ForgeEquipmentDetail, { props: { row, project: indivisible, settings } })
-    expect(w2.get('[data-test="forge-base-category"]').text()).toMatch(/^Ascended scepter \(any\)/)
+    expect(w.get('[data-test="forge-shopping-category"] strong').text()).toBe('10')
   })
 })
