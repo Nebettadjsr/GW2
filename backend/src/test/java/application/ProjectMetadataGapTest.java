@@ -51,9 +51,9 @@ class ProjectMetadataGapTest {
     @Test
     void detectsMissingOrIncompleteIngredientRowsAndIgnoresCompleteOnes() throws Exception {
         var reader = new CalculationInputVersions.DatabasePriceCoverageReader();
-        exec("INSERT INTO items (item_id,name,type,rarity,vendor_value,icon_url,no_mystic_forge) VALUES"
-                + " (19745,'Gossamer Scrap','CraftingMaterial','Basic',1,'" + ICON + "',false),"
-                + " (19748,NULL,'CraftingMaterial','Basic',1,'" + ICON + "',false)");
+        exec("INSERT INTO items (item_id,name,type,rarity,vendor_value,icon_url,no_mystic_forge,account_bound) VALUES"
+                + " (19745,'Gossamer Scrap','CraftingMaterial','Basic',1,'" + ICON + "',false,false),"
+                + " (19748,NULL,'CraftingMaterial','Basic',1,'" + ICON + "',false,false)");
 
         assertEquals(Set.of(19748, 20796), IconSync.incompleteIds(con, Set.of(19745, 19748, 20796, -3, 0)));
         assertTrue(reader.metadataIncomplete(con, Set.of(19745, 19748)), "incomplete row");

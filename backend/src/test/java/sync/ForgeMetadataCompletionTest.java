@@ -58,8 +58,8 @@ class ForgeMetadataCompletionTest {
     @Test
     void absentForgeIdsAreCompletedEvenWhenQuotedFreshOrNontradeable_andTheCompleteOneIsNotRefetched() throws Exception {
         // 19976 complete already; 19721 has a fresh quote but no items row; 20796 is a non-tradeable Stone, no row
-        exec("INSERT INTO items (item_id, name, type, rarity, vendor_value, icon_url, no_mystic_forge) VALUES"
-                + " (19976, 'Done', 'Trophy', 'Fine', 1, 'https://render.guildwars2.com/file/AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA/1.png', false)");
+        exec("INSERT INTO items (item_id, name, type, rarity, vendor_value, icon_url, no_mystic_forge, account_bound) VALUES"
+                + " (19976, 'Done', 'Trophy', 'Fine', 1, 'https://render.guildwars2.com/file/AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA/1.png', false, false)");
         Set<Integer> failed = IconSync.completeMissingMetadata(Set.of(19976, 19721, 20796, -5, 0), this::upstream);
         assertTrue(failed.isEmpty());
         assertEquals(List.of(List.of(19721, 20796)), calls, "one batched call, only the incomplete ids, no non-positive ids");
@@ -102,9 +102,9 @@ class ForgeMetadataCompletionTest {
         }
         // a Weapon row complete except its subtype is retried; a non-gear row never needs one
         String icon = "https://render.guildwars2.com/file/AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA/1.png";
-        exec("INSERT INTO items (item_id, name, type, rarity, vendor_value, icon_url, no_mystic_forge) VALUES"
-                + " (30001, 'Bow', 'Weapon', 'Rare', 1, '" + icon + "', false),"
-                + " (30002, 'Mat', 'CraftingMaterial', 'Fine', 1, '" + icon + "', false)");
+        exec("INSERT INTO items (item_id, name, type, rarity, vendor_value, icon_url, no_mystic_forge, account_bound) VALUES"
+                + " (30001, 'Bow', 'Weapon', 'Rare', 1, '" + icon + "', false, false),"
+                + " (30002, 'Mat', 'CraftingMaterial', 'Fine', 1, '" + icon + "', false, false)");
         IconSync.ItemMetadataSource source = ids -> {
             calls.add(new ArrayList<>(new TreeSet<>(ids)));
             ArrayNode out = JSON.createArrayNode();
