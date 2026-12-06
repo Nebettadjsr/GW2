@@ -65,12 +65,6 @@
   white-space: nowrap;
 }
 
-/* The td inherits nowrap; the hint opts back in to wrapping. */
-.market-table td > .unvalued-note {
-  display: block;
-  white-space: normal;
-}
-
 .market-table .unvalued-note {
   color: var(--warning, #b26a00);
   font-size: 0.8em;

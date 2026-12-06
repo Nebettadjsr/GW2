@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import type { CraftingRow } from '@/api/types'
+import { UNVALUED_MATERIAL_HINT } from './unvaluedMaterial'
 import MarketMoneyCells from './MarketMoneyCells.vue'
 import MarketRecipeCell from './MarketRecipeCell.vue'
 import MarketTableHead from './MarketTableHead.vue'
@@ -136,8 +137,9 @@ function onRowClick(event: MouseEvent, recipeId: number): void {
               v-if="row.unvalued"
               class="unvalued-note"
               data-test="unvalued-owned-input"
-              title="An owned material has no Trading Post, crafting or vendor value; it is counted as 0, not free. Profit is not reliable."
-            > ⚠ unvalued material</span>
+              :title="UNVALUED_MATERIAL_HINT"
+              tabindex="0"
+            >⚠</span>
           </template>
           <template #profit>
             <span
