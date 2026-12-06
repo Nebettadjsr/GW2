@@ -321,7 +321,12 @@ Owner decision, 2026-12-01. Every result list with display filters (Crafting Pro
   `.button--refresh` look. Info buttons (About TP prices, About setting aside, Page mechanics) have the
   same height, a thin border and gold text that never takes the action colour. They open a dialog and
   change nothing.
-- **Popups.** Every dialog, (i) hover/focus panel and info panel closes on Escape and on a click
+  A **lone (i)** (an (i) button with no text beside the glyph: Expert mode, "includes selling from your
+  stock", the hover hint such as "Hide recipes not allowed" and Ecto Salvage, "Exclude set-aside items")
+  has one look everywhere (`.button--info-lone`): only the gold ⓘ glyph, no border, no background, no box.
+  The focus ring shows on keyboard focus only (`:focus-visible`), never after a mouse click. Buttons with
+  text keep the thin border.
+ Every dialog, (i) hover/focus panel and info panel closes on Escape and on a click
   outside it (on the page or on the dimmed backdrop); focus returns to its trigger. A click inside
   never closes it. Dialogs that confirm a destructive action keep their own rules (section 6).
 - **Account icon.** System Status leaves the tab row. At the right end of the top navigation, a person
