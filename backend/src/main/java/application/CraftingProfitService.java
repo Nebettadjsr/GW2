@@ -342,6 +342,7 @@ public class CraftingProfitService {
                 inputs.accountBoundInventory(), inputs.characterBoundInventory(), inputs.roster(),
                 inputs.tp(), settings, candidates.allowedRecipeIds(), row.craftableCount);
 
+        row.includesStockSale = settings.expertMode && !sellFromStock.items().isEmpty();
         return CraftingResolutionDetail.of(
                 recipeId, selected, row, explanation, inputs.items(), inputs.tp(), sellFromStock);
     }

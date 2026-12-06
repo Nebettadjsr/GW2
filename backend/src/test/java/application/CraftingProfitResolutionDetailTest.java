@@ -125,6 +125,7 @@ class CraftingProfitResolutionDetailTest {
 
         assertFalse(detail.sellFromStock().items().isEmpty(), "precondition: the detail sells owned stock");
         assertTrue(expertRows.resultsByRecipeId().get(11).includesStockSale);
+        assertTrue(detail.row().includesStockSale, "the detail row agrees with the table row");
         assertFalse(ordinaryRows.resultsByRecipeId().get(11).includesStockSale, "Expert mode off is never true");
     }
 
