@@ -28,6 +28,7 @@ const comparison = computed(() => props.project?.comparison ?? null)
 const materialDetail = computed(() => props.row.category === 'MATERIALS')
 const batchTarget = computed(() => props.row.outcome !== 'FIXED')
 const referenceOnly = computed(() => props.row.outcome === 'REFERENCE_RANDOM')
+const unknownQuantity = computed(() => props.row.outcome === 'UNKNOWN_QUANTITY')
 const baseIngredients = ref<ForgeBaseIngredient[]>([])
 // Keep the selected recipe visible while a quantity or account-setting change recalculates its plan.
 watch(() => props.project?.baseIngredients, ingredients => {
@@ -121,8 +122,12 @@ function noteEstimate(notes: ForgeNotes): NoteEstimate {
       <section class="project-box costs-box" data-test="forge-summary">
         <h3 class="sub-title">Costs &amp; comparison</h3>
         <dl v-if="batchTarget" class="cost-lines yield-lines" data-test="forge-yield">
-          <template v-if="!referenceOnly">
-            <dt>Output per batch<small>variable yield</small></dt><dd class="numeric">{{ row.outputCount }}–{{ row.expectedMax ?? '?' }}<small>≈{{ row.expectedMean ? amount(row.expectedMean) : '?' }} expected</small></dd>
+          <template v-if="unknownQuantity">
+            <dt>Output per batch<small>variable yield</small></dt>
+            <dd class="numeric" data-test="forge-unknown-quantity">?<small><a v-if="project.wikiUrl" :href="project.wikiUrl" target="_blank" rel="noopener" data-test="forge-wiki-link">Wiki</a> <span class="random-quantity-note" title="Random output quantity" tabindex="0">⚠</span></small></dd>
+          </template>
+          <template v-else-if="!referenceOnly">
+            <dt>Output per batch<small>variable yield</small></dt><dd class="numeric">{{ row.outputCount }}–{{ row.expectedMax ?? '?' }}<small>≈{{ row.expectedMean ? amount(row.expectedMean) : '?' }} expected <span class="random-quantity-note" title="Random output quantity" tabindex="0">⚠</span></small></dd>
             <template v-if="project.seed">
               <dt>Expected net output<small>after seed reuse</small></dt><dd class="numeric" data-test="forge-expected-output">≈{{ amount(project.seed.netExpectedOutput) }}</dd>
             </template>
@@ -141,7 +146,7 @@ function noteEstimate(notes: ForgeNotes): NoteEstimate {
           <dt class="cost-total">{{ economics?.conditional || !project.settings.valueOwn ? 'Conditional margin' : 'Profit' }}<small>after 15% TP fees{{ project.settings.valueOwn ? '' : ' · excludes own-material value' }}</small></dt>
           <dd class="cost-total numeric" data-test="forge-margin" :class="{ 'money--gain': economics?.marginCopper != null && economics.marginCopper >= 0, 'money--loss': economics?.marginCopper != null && economics.marginCopper < 0 }">{{ signed(economics?.marginCopper ?? null) }}</dd>
           </template>
-          <template v-else-if="!referenceOnly && economics">
+          <template v-else-if="!referenceOnly && !unknownQuantity && economics">
             <dt class="cost-separator">Estimated sale proceeds<small>whole batch plan</small></dt><dd class="cost-separator money--gain numeric">{{ money(economics.expectedGrossProceedsCopper) }}</dd>
             <dt>Trading Post fees</dt><dd class="money--loss numeric">{{ money(economics.feeCopper) }}</dd>
             <dt>Estimated net proceeds</dt><dd class="money--gain numeric">{{ money(economics.expectedNetProceedsCopper) }}</dd>
@@ -150,7 +155,7 @@ function noteEstimate(notes: ForgeNotes): NoteEstimate {
           </template>
         </dl>
         <p v-if="project.clover" class="muted" data-test="forge-clover-estimate">Estimated: {{ project.clover.attempts }} Mystic Forge attempts for {{ project.clover.missing }} missing Clovers (about {{ project.clover.percent }}% each); not guaranteed.</p>
-        <p v-if="project.guaranteedOutput !== null && !referenceOnly" class="output-note" data-test="forge-output">{{ batchTarget ? 'Guaranteed net output' : 'Guaranteed output' }}: {{ project.guaranteedOutput.toLocaleString() }}</p>
+        <p v-if="project.guaranteedOutput !== null && !referenceOnly && !unknownQuantity" class="output-note" data-test="forge-output">{{ batchTarget ? 'Guaranteed net output' : 'Guaranteed output' }}: {{ project.guaranteedOutput.toLocaleString() }}</p>
         <p v-if="project.seed" class="output-note" data-test="forge-seed">Seed: {{ project.seed.externalSeedUnits.toLocaleString() }} supplied · {{ project.seed.reusedSeedUnits.toLocaleString() }} reused</p>
         <details v-if="project.notes" class="notes-detail" data-test="forge-notes">
           <summary>Research Notes · {{ project.notes.needed }} needed</summary>
@@ -231,6 +236,7 @@ function noteEstimate(notes: ForgeNotes): NoteEstimate {
 </template>
 
 <style scoped>
+.random-quantity-note { color: var(--warning, #b26a00); font-size: 0.8em; }
 /* Rearrange the named areas here while pairing; each box owns its contents independently. */
 .equipment-grid {
   display: grid;
