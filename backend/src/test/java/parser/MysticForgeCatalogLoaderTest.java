@@ -223,16 +223,17 @@ class MysticForgeCatalogLoaderTest {
     private static final String OUTPUTS = ",\"outputKind\":\"RANDOM_ITEM\",\"outputs\":%s";
 
     @Test
-    void bundledCatalogListsTheTwoPrototypeFractalCapacitorsAsRandomItems() {
+    void bundledCatalogListsTheCapacitorsCharmsAndSymbolsAsRandomItems() {
         MysticForgeCatalog c = MysticForgeCatalogLoader.bundled();
         List<Recipe> random = c.recipes().stream().filter(Recipe::isRandomItem).toList();
-        assertEquals(2, random.size());
-        assertEquals(2, c.coverage().includedRecipes() - c.coverage().fixedOutput() - c.coverage().expectedYield()
+        // two Prototype Fractal Capacitors plus the random Charm and Symbol recipes (STORY-CRAFT-436)
+        assertEquals(4, random.size());
+        assertEquals(4, c.coverage().includedRecipes() - c.coverage().fixedOutput() - c.coverage().expectedYield()
                 - c.recipes().stream().filter(r -> r.unknownQuantity).count());
         assertEquals(List.of(37029, 37025, 37028, 37027), random.getFirst().possibleOutputs);
         assertEquals(37029, random.getFirst().outputItemId);
         assertTrue(c.itemIds().containsAll(random.getFirst().possibleOutputs));
-        assertTrue(MysticForgeCatalogLoader.referencedItemIds().containsAll(random.getLast().possibleOutputs));
+        assertTrue(MysticForgeCatalogLoader.referencedItemIds().containsAll(random.get(1).possibleOutputs));
     }
 
     @Test

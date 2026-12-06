@@ -67,6 +67,16 @@ class CategoryIngredientTest {
         assertEquals(List.of(503, 500), CategoryRules.candidates("Ascended scepter", all, 499));
     }
 
+    @Test
+    void randomItemRecipeMayConsumeItsOwnOutputCharmButAFixedRecipeNeverItsOutput() {
+        List<CategoryRules.ItemFacts> charms = List.of(facts(89103, "CraftingMaterial", null, "Exotic", 0),
+                facts(89258, "CraftingMaterial", null, "Exotic", 0), facts(89216, "CraftingMaterial", null, "Exotic", 0));
+        Recipe random = Recipe.forgeRandomItem(-1, 89103, 1, List.of(89103, 89258, 89216), List.of(new Ingredient(ORE, 1)));
+        Recipe fixed = new Recipe(-2, 89103, 1, 0, "", List.of(new Ingredient(ORE, 1)), List.of(), RecipeSource.MYSTIC_FORGE);
+        assertEquals(List.of(89103, 89216, 89258), CategoryRules.candidates("Charm (ingredient)", charms, random));
+        assertEquals(List.of(89216, 89258), CategoryRules.candidates("Charm (ingredient)", charms, fixed));
+    }
+
     // ---- planning ----
 
     private final Recipe antonina = new Recipe(-7, OUTPUT, 1, 0, "", List.of(new Ingredient(ORE, 2)), List.of(),

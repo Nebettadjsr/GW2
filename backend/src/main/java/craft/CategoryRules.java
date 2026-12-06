@@ -59,6 +59,11 @@ public final class CategoryRules {
                 .map(ItemFacts::itemId).toList();
     }
 
+    /** Candidates for a recipe's category ingredient; a random-item recipe may consume any of its own possible outputs. */
+    public static List<Integer> candidates(String name, Collection<ItemFacts> items, Recipe recipe) {
+        return candidates(name, items, recipe.isRandomItem() ? -1 : recipe.outputItemId);
+    }
+
     private static String key(String name) {
         return name == null ? "" : name.trim().toLowerCase(Locale.ROOT);
     }
