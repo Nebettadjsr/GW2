@@ -7,8 +7,8 @@ import InfoDialog from '@/shell/InfoDialog.vue'
  * Scraps example; Ecto Salvage the Ecto example of UI_SPEC section 12 plus an optional note when it had to
  * use the unit quote.
  */
-const props = withDefaults(defineProps<{ example?: 'crafting' | 'ecto'; notes?: string[] }>(), {
-  example: 'crafting', notes: () => []
+const props = withDefaults(defineProps<{ example?: 'crafting' | 'ecto'; notes?: string[]; lone?: boolean; testId?: string }>(), {
+  example: 'crafting', notes: () => [], lone: false, testId: 'tp-about'
 })
 const messageId = `${useId()}-message`
 
@@ -25,7 +25,20 @@ const ecto = props.example === 'ecto'
 </script>
 
 <template>
-  <InfoDialog test-id="tp-about" trigger-label="About TP prices" heading="About TP prices" :described-by="messageId">
+  <InfoDialog :test-id="props.testId" trigger-label="About TP prices" heading="About TP prices" :described-by="messageId">
+    <template v-if="props.lone" #trigger="{ open, dialogId }">
+      <button
+        type="button"
+        class="button--info-lone"
+        aria-haspopup="dialog"
+        aria-label="About TP prices"
+        :aria-controls="dialogId"
+        :data-test="`${props.testId}-trigger`"
+        @click="open"
+      >
+        <span aria-hidden="true">ⓘ</span>
+      </button>
+    </template>
     <p :id="messageId">
       Our calculations use the Trading Post order book: every price and how many items are offered at it.
     </p>

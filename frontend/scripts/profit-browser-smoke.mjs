@@ -981,7 +981,7 @@ async function run() {
         "the calculation list",
         calculationText,
         [
-          "Price 1 item (Instant sell)",
+          "Average instant sell",
           "No. craftable Items",
           "Total sell value",
           "Own materials",

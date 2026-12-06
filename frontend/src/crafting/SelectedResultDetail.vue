@@ -9,6 +9,7 @@ import type {
   ResolutionNode
 } from '@/api/types'
 import ItemIcon from '@/items/ItemIcon.vue'
+import AboutTradingPostPrices from '@/items/AboutTradingPostPrices.vue'
 import StockSaleBlock from './StockSaleBlock.vue'
 import ResearchNoteEstimatePopup from './ResearchNoteEstimatePopup.vue'
 import CraftingResolution from './CraftingResolution.vue'
@@ -92,19 +93,13 @@ const outputQuoteUnavailable = computed(() => {
   return quote === null || quote === undefined || (quote.buyUnitCopper === null && quote.sellUnitCopper === null)
 })
 
-/*
- * Name the price basis used for the calculation.
- *
- * EffectiveSettings echoes the sell-price mode as the boolean `listingSell`.
- * Keep the fallback deliberately generic in case there is no accepted
- * settings response yet.
- */
-const calculationSellPriceLabel = computed(() => {
+/** Names the sell price mode of the average per item; generic until the settings are known. */
+const averageSellLabel = computed(() => {
   const settings = props.settings
 
-  if (settings === null) return '1 item sell price'
+  if (settings === null) return 'Average sell'
 
-  return settings.listingSell ? '1 item (Listing sell)' : '1 item (Instant sell)'
+  return settings.listingSell ? 'Average listing sell' : 'Average instant sell'
 })
 
 /** Confirmed effective settings: the detail's own calculation when present, else the table's echo. */
@@ -255,7 +250,8 @@ function materialQuoteText(item: MissingItem): string {
         <dl class="calculation" data-test="detail-calculation">
           <!-- Informational -->
           <dt class="calculation__info">
-            Price {{ calculationSellPriceLabel }}
+            {{ averageSellLabel }}
+            <AboutTradingPostPrices lone test-id="detail-average-sell-info" />
           </dt>
           <dd class="numeric calculation__info">
             <span v-if="outputQuoteUnavailable" data-test="detail-output-unavailable">
@@ -263,7 +259,7 @@ function materialQuoteText(item: MissingItem): string {
               <a v-if="wikiHref !== null" :href="wikiHref" target="_blank" rel="noopener noreferrer">Not available on TP<span class="visually-hidden"> (GW2 Wiki: {{ recipeLabel(row) }})</span></a>
               <template v-else>Not available on TP</template>
             </span>
-            <template v-else>{{ formatCopper(row.revenueCopper) }}</template>
+            <template v-else>{{ row.averageSellUnitCopper == null ? NO_VALUE : formatCopper(row.averageSellUnitCopper) }}</template>
           </dd>
 
           <dt class="calculation__info">
@@ -552,6 +548,11 @@ function materialQuoteText(item: MissingItem): string {
 .calculation dt,
 .calculation dd {
   margin: 0;
+}
+
+.calculation dt .info-dialog {
+  display: inline-flex;
+  vertical-align: middle;
 }
 
 .calculation dd {

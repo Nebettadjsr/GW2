@@ -1,5 +1,5 @@
-import { mount } from '@vue/test-utils'
-import { describe, expect, it } from 'vitest'
+import { mount, type DOMWrapper } from '@vue/test-utils'
+import { describe, expect, it, vi } from 'vitest'
 import type { CraftingProfitResolutionResponse, CraftingRow, EffectiveSettings } from '@/api/types'
 import SelectedResultDetail from '../SelectedResultDetail.vue'
 import type { SelectionHiddenReason } from '../useProfitTableView'
@@ -90,10 +90,10 @@ describe('SelectedResultDetail', () => {
   })
 
   it('labelsTheCalculatedItemsAndSuppliedEconomicTotals', () => {
-    const detail = detailOf(profitableRow)
+    const detail = detailOf({ ...profitableRow, averageSellUnitCopper: 380 })
 
     const calculation = detail.find('[data-test="detail-calculation"]').text()
-    expect(calculation).toContain('1 item sell price')
+    expect(calculation).toContain('Average sell')
     expect(calculation).toContain('3s 80c')
     expect(calculation).toContain('Items')
     expect(calculation).toContain('5')
@@ -188,7 +188,7 @@ describe('SelectedResultDetail', () => {
       [{ ...profitableRow, blockedReason: null }, '—']
     ] as const) {
       // A supplied before-fee profit keeps the row's own "—" for an unknown value out of this raw-state check.
-      const detail = detailOf({ ...row, totalProfitBeforeFeeCopper: 1_000 } as CraftingRow)
+      const detail = detailOf({ ...row, totalProfitBeforeFeeCopper: 1_000, averageSellUnitCopper: 444 } as CraftingRow)
       expect(detail.find('[data-test="detail-state-code"]').exists()).toBe(false)
       expect(detail.find('[data-test="detail-diagnostics"]').exists()).toBe(false)
       expect(selectedResultNormalText(detail)).not.toContain(raw)
@@ -343,8 +343,15 @@ describe('SelectedResultDetail', () => {
     const detail = detailOf(lessProfitableRow, null, DEFAULT_SETTINGS)
     const calculation = detail.find('[data-test="detail-calculation"]')
 
-    expect(calculation.findAll('dt').map((label) => label.text().replace(/\s+/g, ' '))).toEqual([
-      'Price 1 item (Instant sell)',
+    // The first label's dialog text is not a label: only its visible text and the lone (i) are compared.
+    const labelText = (label: DOMWrapper<Element>) => {
+      const copy = label.element.cloneNode(true) as Element
+      const hasInfo = copy.querySelector('.info-dialog') !== null
+      copy.querySelector('.info-dialog')?.remove()
+      return copy.textContent!.replace(/\s+/g, ' ').trim() + (hasInfo ? ' ⓘ' : '')
+    }
+    expect(calculation.findAll('dt').map(labelText)).toEqual([
+      'Average instant sell ⓘ',
       'No. craftable Items',
       'Total sell value',
       'Own materials',
@@ -505,5 +512,37 @@ describe('currency costs (issue 372)', () => {
     const wrapper = detailOf(profitableRow)
     expect(wrapper.find('[data-test="detail-currency-cost"]').exists()).toBe(false)
     expect(wrapper.find('[data-test="detail-currency-exclusion"]').exists()).toBe(false)
+  })
+
+  it('showsTheAverageSellPriceLabelPerSellModeAndOpensTheAboutTpPricesDialog', async () => {
+    const row = { ...lessProfitableRow, averageSellUnitCopper: 930 + 13 }
+    const first = (settings: EffectiveSettings | null) => {
+      const detail = detailOf(row, null, settings)
+      const dt = detail.find('[data-test="detail-calculation"] dt')
+      return { detail, label: `${(dt.element.firstChild?.textContent ?? '').trim()} ⓘ`, value: detail.find('[data-test="detail-calculation"] dd').text() }
+    }
+
+    expect(first(DEFAULT_SETTINGS).label).toBe('Average instant sell ⓘ')
+    expect(first({ ...DEFAULT_SETTINGS, listingSell: true }).label).toBe('Average listing sell ⓘ')
+    expect(first(null).label).toBe('Average sell ⓘ')
+    expect(first(DEFAULT_SETTINGS).value).toBe('9s 43c')
+    expect(first(DEFAULT_SETTINGS).detail.find('[data-test="tp-about-trigger"]').exists()).toBe(false)
+
+    const missing = detailOf({ ...lessProfitableRow, averageSellUnitCopper: null }, null, DEFAULT_SETTINGS)
+    expect(missing.find('[data-test="detail-calculation"] dd').text()).toBe('—')
+
+    const wrapper = mount(SelectedResultDetail, {
+      attachTo: document.body,
+      props: { row, hiddenReason: null, settings: DEFAULT_SETTINGS, placeholder: '', ...NO_RESOLUTION }
+    })
+    const trigger = wrapper.get('[data-test="detail-average-sell-info-trigger"]')
+    expect(trigger.classes()).toContain('button--info-lone')
+    expect(trigger.attributes('aria-label')).toBe('About TP prices')
+    const dialog = wrapper.get('[data-test="detail-average-sell-info-dialog"]').element as HTMLDialogElement
+    dialog.showModal = vi.fn()
+    await trigger.trigger('click')
+    expect(dialog.showModal).toHaveBeenCalled()
+    expect(dialog.textContent).toContain('order book')
+    wrapper.unmount()
   })
 })
