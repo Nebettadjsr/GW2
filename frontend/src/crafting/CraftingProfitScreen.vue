@@ -11,6 +11,7 @@ import HiddenByFilters from '@/shell/HiddenByFilters.vue'
 import { pendingProfitSearch, takeProfitSearch } from '@/materials/profitSearchIntent'
 import { useMaterialProtection } from '@/materials/materialProtectionState'
 import AboutTradingPostPrices from '@/items/AboutTradingPostPrices.vue'
+import DetailsForNerds from '@/shell/DetailsForNerds.vue'
 import CraftingProfitTable from './CraftingProfitTable.vue'
 import MaterialProtectionControl from './MaterialProtectionControl.vue'
 import ProfitRefreshStatus from './ProfitRefreshStatus.vue'
@@ -338,7 +339,10 @@ function onMaximumDisplayedChange(event: Event): void {
       <template #buttons>
         <StaleDataStatus :state="staleState" :has-data="profit.hasResult.value" @refresh="onRefresh" />
       </template>
-      <template v-if="profit.hasResult.value" #info><AboutTradingPostPrices /></template>
+      <template #info>
+        <AboutTradingPostPrices v-if="profit.hasResult.value" />
+        <DetailsForNerds page="profit" />
+      </template>
     </PageHeader>
 
     <!-- The backend's freshness detail lines appear only while this page has some. -->

@@ -5,6 +5,7 @@ import { craftingApi, type CraftingApi } from '@/api/craftingApi'
 import { syncApi, type SyncApi } from '@/api/syncApi'
 import type { EffectiveDiscoverySettings } from '@/api/types'
 import TradingPostPriceDisclaimer from '@/items/TradingPostPriceDisclaimer.vue'
+import DetailsForNerds from '@/shell/DetailsForNerds.vue'
 import PageHeader from '@/shell/PageHeader.vue'
 import StaleDataStatus from '@/shell/StaleDataStatus.vue'
 import HiddenByFilters from '@/shell/HiddenByFilters.vue'
@@ -204,7 +205,10 @@ const refreshState = computed<'idle' | 'refreshing' | 'loading' | 'failed'>(() =
       <template #buttons>
         <StaleDataStatus :state="refreshState" :has-data="discovery.hasResult.value" @refresh="onRefresh" />
       </template>
-      <template v-if="discovery.hasResult.value" #info><TradingPostPriceDisclaimer /></template>
+      <template #info>
+        <TradingPostPriceDisclaimer v-if="discovery.hasResult.value" />
+        <DetailsForNerds page="discovery" />
+      </template>
     </PageHeader>
 
     <section class="controls-panel" aria-label="Discovery controls">

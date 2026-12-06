@@ -114,6 +114,20 @@ describe('CraftingDiscoveryScreen', () => {
     expect(wrapper.text()).not.toContain('FOR ALL')
   })
 
+  it('shows Details for nerds right of the TP price disclaimer with the Crafting Discovery keywords in order', async () => {
+    const wrapper = await openScreen(new FakeCraftingApi())
+    const info = wrapper.get('[data-test="page-info"]')
+    const triggers = [...info.element.querySelectorAll('.button--info')].map((e) => e.getAttribute('data-test'))
+    expect(triggers.at(-1)).toBe('nerds-trigger')
+    expect(info.get('[data-test="nerds-trigger"]').text()).toContain('Details for nerds')
+    const dialog = wrapper.get('[data-test="nerds-dialog"]')
+    expect(dialog.get('h2').text()).toBe('Details for nerds · Crafting Discovery')
+    const keywords = dialog.findAll('.nerds__keyword').map((k) => k.text())
+    expect(keywords[0]).toBe('Candidates')
+    expect(keywords.at(-1)).toBe('Data age')
+    expect(dialog.find('[data-test="nerds-close"]').exists()).toBe(true)
+  })
+
   it('offers the shared TP quantity warning with calculated recipe values', async () => {
     const wrapper = await openScreen(new FakeCraftingApi())
 

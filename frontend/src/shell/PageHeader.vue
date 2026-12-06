@@ -61,11 +61,16 @@ defineExpose({ focusHeading: (options?: FocusOptions) => headingEl.value?.focus(
 /* The fixed info place: Refresh stands at the same position on every page, whatever info buttons follow it. */
 .page-head__info { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: var(--space-2); }
 .page-head__info :deep(.button--info) { white-space: nowrap; }
-@media (min-width: 700px) {
-  .page-head__info { width: 11rem; flex-wrap: nowrap; }
+/* Below 700px (the tool canvas then scrolls sideways): two labelled buttons stack, so Refresh stays near the right edge. */
+@media (max-width: 699.98px) {
+  .page-head__info { flex-direction: column; align-items: flex-end; }
 }
-/* 1024px and up: wide enough for the longest label ("About setting aside" next to one more button); labels never wrap. */
+/* 700px and up: a fixed place; two labelled buttons stack inside it, labels never wrap. */
+@media (min-width: 700px) {
+  .page-head__info { width: 11rem; flex-wrap: wrap; }
+}
+/* 1024px and up: wide enough for two labelled buttons ("About TP prices" and "Details for nerds") side by side. */
 @media (min-width: 1024px) {
-  .page-head__info { width: 14rem; }
+  .page-head__info { width: 22rem; flex-wrap: nowrap; }
 }
 </style>

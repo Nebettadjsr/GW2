@@ -7,6 +7,7 @@ import { formatCopper } from '@/crafting/formatCopper'
 import InfoHint from '@/shell/InfoHint.vue'
 import ItemIcon from '@/items/ItemIcon.vue'
 import AboutTradingPostPrices from '@/items/AboutTradingPostPrices.vue'
+import DetailsForNerds from '@/shell/DetailsForNerds.vue'
 import { depthState, priceAlongLevels, type BookAnswer, type BookLevel } from './orderBookPricing'
 import PageHeader from '@/shell/PageHeader.vue'
 import StaleDataStatus from '@/shell/StaleDataStatus.vue'
@@ -645,7 +646,10 @@ onBeforeUnmount(() => {
       <template #buttons>
         <StaleDataStatus :state="tpRefreshing ? 'refreshing' : 'idle'" :has-data="true" @refresh="refreshTradingPostPrices" />
       </template>
-      <template #info><AboutTradingPostPrices example="ecto" :notes="depthNotes" /></template>
+      <template #info>
+        <AboutTradingPostPrices example="ecto" :notes="depthNotes" />
+        <DetailsForNerds page="ecto" />
+      </template>
     </PageHeader>
 
     <p v-if="tpRefreshError" class="notice notice--warning" role="alert">

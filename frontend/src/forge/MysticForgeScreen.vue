@@ -10,6 +10,7 @@ import { itemRarityColor } from '@/items/itemRarity'
 import ResultsTitleRow from '@/shell/ResultsTitleRow.vue'
 import TradingPostPriceDisclaimer from '@/items/TradingPostPriceDisclaimer.vue'
 import PageHeader from '@/shell/PageHeader.vue'
+import DetailsForNerds from '@/shell/DetailsForNerds.vue'
 import HiddenByFilters from '@/shell/HiddenByFilters.vue'
 import ResearchNoteEstimatePopup from '@/crafting/ResearchNoteEstimatePopup.vue'
 import MysticForgeNode from './MysticForgeNode.vue'
@@ -100,7 +101,10 @@ async function back(): Promise<void> {
       <template #buttons>
         <button v-if="detail" type="button" class="button--refresh" data-test="forge-back" @click="back()">← All Mystic Forge recipes</button>
       </template>
-      <template #info><TradingPostPriceDisclaimer /></template>
+      <template #info>
+        <TradingPostPriceDisclaimer />
+        <DetailsForNerds page="forge" />
+      </template>
     </PageHeader>
     <p v-if="f.preferencesUnavailable.value" role="status" class="forge-note" data-test="forge-preferences-unavailable">Settings are kept for this visit; browser storage is unavailable.</p>
 
