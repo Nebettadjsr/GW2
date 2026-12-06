@@ -43,6 +43,7 @@ class AccountDataDeletionSchemaTest {
             st.execute("INSERT INTO account_registry (account_id) VALUES ('" + A + "'), ('" + B + "')");
             for (UUID id : new UUID[] {A, B}) {
                 st.execute("INSERT INTO account_bank (account_id, slot, item_id, count) VALUES ('" + id + "', 1, 19721, 2)");
+                st.execute("INSERT INTO account_shared_inventory (account_id, slot, item_id, count) VALUES ('" + id + "', 1, 19721, 2)");
                 st.execute("INSERT INTO account_materials (account_id, item_id, count) VALUES ('" + id + "', 19721, 5)");
                 st.execute("INSERT INTO account_recipes (account_id, recipe_id) VALUES ('" + id + "', 7319)");
                 st.execute("INSERT INTO account_luck (account_id, consumed_luck) VALUES ('" + id + "', 10)");

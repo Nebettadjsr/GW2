@@ -61,9 +61,10 @@ public final class AccountSync {
             throws Exception {
         requireCredentialOwner(scope, fetcher);
         List<BankSlot> rows = parseBankSlots(fetcher.get("https://api.guildwars2.com/v2/account/bank"));
-        metadata.repair(rows.stream().map(BankSlot::itemId).toList());
+        List<BankSlot> shared = parseBankSlots(fetcher.get("https://api.guildwars2.com/v2/account/inventory"));
+        metadata.repair(java.util.stream.Stream.concat(rows.stream(), shared.stream()).map(BankSlot::itemId).toList());
         try (Connection con = Db.open()) {
-            publishBank(con, scope, rows, java.time.Clock.systemUTC());
+            publishBank(con, scope, rows, shared, java.time.Clock.systemUTC());
         }
     }
 
@@ -72,8 +73,20 @@ public final class AccountSync {
                                                                model.AccountScope scope,
                                                                List<BankSlot> rows,
                                                                java.time.Clock clock) throws Exception {
+        return publishBank(con, scope, rows, List.of(), clock);
+    }
+
+    /** Publishes bank and shared inventory slots in one BANK generation. */
+    static repo.AccountSourcePublication.Published publishBank(Connection con,
+                                                               model.AccountScope scope,
+                                                               List<BankSlot> rows,
+                                                               List<BankSlot> sharedRows,
+                                                               java.time.Clock clock) throws Exception {
         return publication(clock).publish(con, scope, AccountSyncStateRepository.BANK,
-                (tx, owner, runTs) -> upsertScopedAccountBank(tx, owner, rows, runTs));
+                (tx, owner, runTs) -> {
+                    upsertScopedAccountBank(tx, owner, rows, "account_bank", runTs);
+                    upsertScopedAccountBank(tx, owner, sharedRows, "account_shared_inventory", runTs);
+                });
     }
 
     /** Fetches and publishes one account's material storage; see {@link #syncAccountBank(model.AccountScope, AuthFetcher)}. */
@@ -196,9 +209,9 @@ public final class AccountSync {
     }
 
     private static void upsertScopedAccountBank(Connection con, model.AccountScope scope,
-                                                List<BankSlot> rows, Timestamp runTs) throws SQLException {
+                                                List<BankSlot> rows, String table, Timestamp runTs) throws SQLException {
         try (PreparedStatement ps = con.prepareStatement("""
-                INSERT INTO account_bank
+                INSERT INTO %s
                   (account_id, slot, item_id, count, binding, bound_to, charges, stats_id, stats_attrs, fetched_at)
                 VALUES
                   (?, ?, ?, ?, ?, ?, ?, ?, ?::jsonb, ?)
@@ -211,7 +224,7 @@ public final class AccountSync {
                   stats_id    = EXCLUDED.stats_id,
                   stats_attrs = EXCLUDED.stats_attrs::jsonb,
                   fetched_at  = EXCLUDED.fetched_at
-                """)) {
+                """.formatted(table))) {
             for (BankSlot row : rows) {
                 ps.setObject(1, scope.accountId());
                 ps.setInt(2, row.slot());
@@ -227,7 +240,7 @@ public final class AccountSync {
             }
             ps.executeBatch();
         }
-        deleteStale(con, scope, "account_bank", runTs);
+        deleteStale(con, scope, table, runTs);
     }
 
     private static void upsertScopedAccountMaterials(Connection con, model.AccountScope scope,

@@ -74,6 +74,7 @@ class ScopedFetchOwnershipTest {
         return url -> {
             if (url.endsWith("/v2/account")) return JSON.readTree("{\"id\":\"" + accountId + "\"}");
             if (url.endsWith("/v2/account/bank")) return JSON.readTree("[{\"id\":99,\"count\":5}]");
+            if (url.endsWith("/v2/account/inventory")) return JSON.readTree("[]");
             if (url.endsWith("/v2/account/materials")) {
                 return JSON.readTree("[{\"id\":99,\"category\":5,\"count\":5}]");
             }
@@ -147,6 +148,7 @@ class ScopedFetchOwnershipTest {
         AccountSync.AuthFetcher verifiedA = url -> {
             authenticatedCalls.add(url);
             if (url.endsWith("/v2/account/bank")) return JSON.readTree(payload.get());
+            if (url.endsWith("/v2/account/inventory")) return JSON.readTree("[]");
             if (url.endsWith("/v2/account")) return JSON.readTree("{\"id\":\"" + A + "\"}");
             throw new AssertionError("unexpected account endpoint " + url);
         };
@@ -187,7 +189,8 @@ class ScopedFetchOwnershipTest {
         assertFalse(recovered.getFirst().protectionSelectable(), "explicit NoMysticForge completes the shared eligibility fact");
         assertEquals(3, states.read(admin, scopeA, repo.AccountSyncStateRepository.BANK).orElseThrow().generation());
         assertEquals(List.of(List.of(99), List.of(100), List.of(100)), metadataCalls);
-        assertEquals(java.util.Collections.nCopies(3, List.of("https://api.guildwars2.com/v2/account", "https://api.guildwars2.com/v2/account/bank"))
+        assertEquals(java.util.Collections.nCopies(3, List.of("https://api.guildwars2.com/v2/account", "https://api.guildwars2.com/v2/account/bank",
+                "https://api.guildwars2.com/v2/account/inventory"))
                 .stream().flatMap(List::stream).toList(), authenticatedCalls);
         assertEquals(bankB, bank.loadBankSlots(admin, scopeB));
         assertEquals(stateB, states.read(admin, scopeB, repo.AccountSyncStateRepository.BANK).orElseThrow());

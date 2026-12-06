@@ -170,7 +170,7 @@ class AccountAccessServiceKeyedOperationTest {
         var sessions = new AccountSessions(Clock.fixed(NOW, ZoneOffset.UTC), 4);
         var narrowGrants = sessions.establish(proof("account-a", withoutProgression));
         var narrowUrls = sessions.establish(new AccountProof("account-a", full,
-                Set.of("/v2/account", "/v2/account/bank", "/v2/account/materials",
+                Set.of("/v2/account", "/v2/account/bank", "/v2/account/inventory", "/v2/account/materials",
                         "/v2/account/recipes", "/v2/characters"), null));
         var calls = new java.util.concurrent.atomic.AtomicInteger();
         var service = new AccountAccessService(key -> {

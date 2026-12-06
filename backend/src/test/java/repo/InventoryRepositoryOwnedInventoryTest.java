@@ -110,6 +110,22 @@ class InventoryRepositoryOwnedInventoryTest {
     }
 
     @Test
+    void sharedInventorySlotsCountAsOwned_andNullSlotsAreSkipped() throws Exception {
+        String acc = "'10000000-0000-0000-0000-00000000000a'";
+        try (Statement st = con.createStatement()) {
+            st.execute("INSERT INTO account_bank (account_id, slot, item_id, count) VALUES (" + acc + ", 0, 500, 3)");
+            st.execute("INSERT INTO account_shared_inventory (account_id, slot, item_id, count, binding) VALUES (" + acc + ", 0, 500, 4, 'Account')");
+            st.execute("INSERT INTO account_shared_inventory (account_id, slot) VALUES (" + acc + ", 1)");
+        }
+        var repository = new InventoryRepository();
+        assertEquals(7, repository.loadOwnedInventory(con, A).get(500));
+        assertEquals(List.of("Bank", "Shared slots"), repository.loadItemLocations(con, A, Set.of(500)).get(500));
+        var inventory = repository.loadOwnedInventoryForCharacters(con, A, Set.of(), Set.of(), Set.of());
+        assertEquals(3, inventory.sellable().get(500), "the tradeable bank copies");
+        assertEquals(4, inventory.accountBound().get(500), "account-bound shared copies are usable by every character");
+    }
+
+    @Test
     void equippedGearIsNeverOwned_butTheSameItemInABagIs() throws Exception {
         String acc = "'10000000-0000-0000-0000-00000000000a'";
         try (Statement st = con.createStatement()) {
