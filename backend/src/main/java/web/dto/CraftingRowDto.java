@@ -37,6 +37,11 @@ import java.util.List;
  *                            from {@code craft.CraftResult}; never recomputed here from revenue and
  *                            count, so a value that disagrees with that product is still reported as
  *                            the domain stated it
+ * @param averageSellUnitCopper {@code totalSellValueCopper} divided by the output items sold for the counted
+ *                            crafts ({@code craftableCount} times {@code outputCount}; a Mystic Forge row
+ *                            divides by its expected sellable units), rounded half up to the copper, in the same
+ *                            price mode as the total. Null when the total is null or 0 or no item is counted;
+ *                            null on Discovery market-table rows
  * @param totalProfitCopper   the domain's authoritative total profit, on the same after-fee basis as
  *                            {@code profitCopper} (DOMAIN_SPEC.md 27), never recomputed here
  * @param totalProfitBeforeFeeCopper {@code totalProfitCopper} plus the Trading Post fee on
@@ -86,6 +91,7 @@ public record CraftingRowDto(int recipeId,
                              Integer revenueCopper,
                              Integer profitCopper,
                              Integer totalSellValueCopper,
+                             Integer averageSellUnitCopper,
                              Integer totalProfitCopper,
                              Integer totalProfitBeforeFeeCopper,
                              String blockedReason,
