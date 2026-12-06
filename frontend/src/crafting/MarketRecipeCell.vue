@@ -27,6 +27,7 @@ defineEmits<{ select: [recipeId: number] }>()
 
 <template>
   <th scope="row" class="recipe">
+    <div class="recipe-line">
     <button
       type="button"
       class="recipe-select"
@@ -60,5 +61,8 @@ defineEmits<{ select: [recipeId: number] }>()
       </span>
       <span v-if="selected" class="visually-hidden">Selected</span>
     </button>
+    <!-- Optional hint after the name button (a nested button is invalid); Discovery passes nothing. -->
+    <slot name="after-name" />
+    </div>
   </th>
 </template>

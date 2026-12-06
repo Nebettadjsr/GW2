@@ -2,6 +2,7 @@
 import { computed } from 'vue'
 import type { CraftingRow } from '@/api/types'
 import { UNVALUED_MATERIAL_HINT } from './unvaluedMaterial'
+import InfoHint from '@/shell/InfoHint.vue'
 import MarketMoneyCells from './MarketMoneyCells.vue'
 import MarketRecipeCell from './MarketRecipeCell.vue'
 import MarketTableHead from './MarketTableHead.vue'
@@ -49,6 +50,7 @@ const displayRows = computed(() =>
     forge: isForgeRow(row),
     estimated: row.expectedYield?.estimated === true,
     estimatedTitle: estimatedHint(row),
+    stockSale: row.includesStockSale === true,
     incomplete: isWorkLimited(row),
     incompleteTitle: incompleteNote(row) ?? '',
     craftable: craftCountText(row),
@@ -122,7 +124,18 @@ function onRowClick(event: MouseEvent, recipeId: number): void {
           :incomplete="row.incomplete"
           :incomplete-title="row.incompleteTitle"
           @select="emit('select', $event)"
-        />
+        >
+          <template v-if="row.stockSale" #after-name>
+            <!-- Stops the click so neither the (i) nor its panel text selects the row. -->
+            <span class="stock-sale-hint" @click.stop>
+              <InfoHint
+                label="About selling owned materials"
+                text="More profit by selling some of your materials"
+                data-test="stock-sale-info"
+              />
+            </span>
+          </template>
+        </MarketRecipeCell>
         <td>
           <span v-for="discipline in row.disciplines" :key="discipline" class="discipline">{{ discipline }}</span>
         </td>
