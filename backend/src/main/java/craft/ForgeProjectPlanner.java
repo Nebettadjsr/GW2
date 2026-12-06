@@ -162,7 +162,7 @@ public final class ForgeProjectPlanner {
                     && ResearchNoteEstimate.VARIANT_RECIPE_IDS.contains(r.recipeId)) noteRecipes.put(r.recipeId, r);
             if (r.outputCount <= 0) continue;
             // Unknown quantities and midpoint estimates are listed, never relied on: not a producer of anything.
-            if (r.unknownQuantity || r.hasExpectedYield() && r.expectedYield.meanSource() == ExpectedYield.MeanSource.MIDPOINT) continue;
+            if (r.unknownQuantity || r.isRandomItem() || r.hasExpectedYield() && r.expectedYield.meanSource() == ExpectedYield.MeanSource.MIDPOINT) continue;
             // Random outcomes never feed a guaranteed plan, except a verified self-seeded promotion whose
             // guaranteed MINIMUM (net of the reused seed) is the only stock it ever claims.
             if (r.hasExpectedYield() && !CraftingResolver.isPromotion(r)) continue;
@@ -419,6 +419,7 @@ public final class ForgeProjectPlanner {
         Set<Integer> seen = new HashSet<>();
         queue.add(target);
         ids.add(target.outputItemId);
+        ids.addAll(target.possibleOutputs);
         while (!queue.isEmpty() && seen.size() <= MAX_NODES) {
             Recipe r = queue.poll();
             if (!seen.add(r.recipeId)) continue;
@@ -560,7 +561,7 @@ public final class ForgeProjectPlanner {
                 econ = economics(target, batches, seed, prices, copper, settings);
             } catch (ArithmeticException e) { seed = null; econ = null; run.stop("quantity exceeds the supported range"); }
         }
-        if (target.unknownQuantity) out = -1; // nothing is guaranteed, not even the known minimum
+        if (target.unknownQuantity || target.isRandomItem()) out = -1; // nothing is guaranteed, not even the known minimum
         if (run.cloverMissing > 0) out = -1; // random Clovers never guarantee downstream completion
         if (run.reason != null) out = -1; // a stopped run (including late economics overflow) promises no guaranteed output
         OwnValue ownValue = null;

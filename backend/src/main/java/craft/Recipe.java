@@ -25,6 +25,11 @@ public class Recipe {
      * known minimum, nothing is guaranteed or estimated, and it is never a producer. Has no {@link #expectedYield}.
      */
     public final boolean unknownQuantity;
+    /**
+     * A Mystic Forge recipe that makes one of several items (in the wiki template's order, {@link #outputItemId}
+     * among them); empty otherwise. Nothing is guaranteed or priced and it is never a producer.
+     */
+    public final List<Integer> possibleOutputs;
     /** Fixed vendor cash (copper) per purchased batch for a {@link RecipeSource#VENDOR} acquisition; otherwise 0. */
     public final int vendorCopper;
 
@@ -40,7 +45,7 @@ public class Recipe {
 
     public Recipe(int recipeId, int outputItemId, int outputCount, int minRating, String disciplinesText,
                   List<Ingredient> ingredients, List<CurrencyRequirement> currencies, RecipeSource source) {
-        this(recipeId, outputItemId, outputCount, minRating, disciplinesText, ingredients, currencies, source, null, 0, false);
+        this(recipeId, outputItemId, outputCount, minRating, disciplinesText, ingredients, currencies, source, null, 0, false, List.of());
     }
 
     /**
@@ -51,27 +56,44 @@ public class Recipe {
         if (recipeId >= 0 || batch <= 0 || copper < 0 || (copper == 0 && currencies.isEmpty())) {
             throw new IllegalArgumentException("invalid vendor acquisition");
         }
-        return new Recipe(recipeId, itemId, batch, 0, "", List.of(), currencies, RecipeSource.VENDOR, null, copper, false);
+        return new Recipe(recipeId, itemId, batch, 0, "", List.of(), currencies, RecipeSource.VENDOR, null, copper, false, List.of());
     }
 
     /** A Mystic Forge recipe with a verified variable output; {@code outputCount} becomes the guaranteed minimum. */
     public static Recipe forgeWithExpectedYield(int recipeId, int outputItemId, ExpectedYield yield,
                                                 List<Ingredient> ingredients) {
         return new Recipe(recipeId, outputItemId, yield.min(), 0, "", ingredients, List.of(),
-                RecipeSource.MYSTIC_FORGE, yield, 0, false);
+                RecipeSource.MYSTIC_FORGE, yield, 0, false, List.of());
     }
 
     /** A Mystic Forge recipe of unknown output quantity; {@code knownMinimum} is the wiki's lower quantity. */
     public static Recipe forgeUnknownQuantity(int recipeId, int outputItemId, int knownMinimum,
                                               List<Ingredient> ingredients) {
         return new Recipe(recipeId, outputItemId, knownMinimum, 0, "", ingredients, List.of(),
-                RecipeSource.MYSTIC_FORGE, null, 0, true);
+                RecipeSource.MYSTIC_FORGE, null, 0, true, List.of());
+    }
+
+    /** A Mystic Forge recipe that makes one of several items; {@code possibleOutputs} holds at least two distinct ids. */
+    public static Recipe forgeRandomItem(int recipeId, int outputItemId, int outputCount, List<Integer> possibleOutputs,
+                                         List<Ingredient> ingredients) {
+        if (possibleOutputs.size() < 2 || possibleOutputs.stream().distinct().count() != possibleOutputs.size()
+                || !possibleOutputs.contains(outputItemId)) {
+            throw new IllegalArgumentException("a random item has at least two distinct possible outputs including its output");
+        }
+        return new Recipe(recipeId, outputItemId, outputCount, 0, "", ingredients, List.of(),
+                RecipeSource.MYSTIC_FORGE, null, 0, false, possibleOutputs);
+    }
+
+    public boolean isRandomItem() {
+        return !possibleOutputs.isEmpty();
     }
 
     private Recipe(int recipeId, int outputItemId, int outputCount, int minRating, String disciplinesText,
                   List<Ingredient> ingredients, List<CurrencyRequirement> currencies, RecipeSource source,
-                  ExpectedYield expectedYield, int vendorCopper, boolean unknownQuantity) {
+                  ExpectedYield expectedYield, int vendorCopper, boolean unknownQuantity,
+                  List<Integer> possibleOutputs) {
         this.vendorCopper = vendorCopper;
+        this.possibleOutputs = List.copyOf(possibleOutputs);
         this.unknownQuantity = unknownQuantity;
         if (expectedYield != null && (source != RecipeSource.MYSTIC_FORGE || outputCount != expectedYield.min())) {
             throw new IllegalArgumentException("expected yield is only for Mystic Forge recipes with outputCount == min");

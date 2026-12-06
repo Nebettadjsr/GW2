@@ -962,7 +962,7 @@ export interface CharacterInventoryResponse {
 }
 
 /* ---- Mystic Forge (web.dto.MysticForgeDtos); backend values only, no frontend domain arithmetic. ---- */
-export type ForgeOutcome = 'FIXED' | 'EXPECTED' | 'REFERENCE_RANDOM' | 'UNKNOWN_QUANTITY'
+export type ForgeOutcome = 'FIXED' | 'EXPECTED' | 'REFERENCE_RANDOM' | 'UNKNOWN_QUANTITY' | 'RANDOM_ITEM'
 
 export interface ForgeRecipeRow {
   recipeId: number
@@ -994,6 +994,8 @@ export interface ForgeRecipeRow {
   ingredientIds?: number[]
   /** WIKI (verified mean) or MIDPOINT (estimate of min..max); only for outcome EXPECTED. */
   meanSource?: 'WIKI' | 'MIDPOINT' | null
+  /** The items a RANDOM_ITEM recipe can make (no prices or chances yet); empty otherwise. */
+  possibleOutputs?: ForgeItem[]
 }
 
 /** Public item-menu membership: item ids in a Mystic Forge recipe / in an ordinary crafting recipe. */

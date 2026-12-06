@@ -535,7 +535,17 @@ public class CraftingProfitService {
                                    craft.ForgeProjectPlanner.RecipePart recipeTree,
                                    craft.ForgeMaterialProgress.Progress materialProgress,
                                    List<Ingredient> baseIngredients, boolean unknownQuantity, String meanSource,
-                                   String wikiUrl) {
+                                   String wikiUrl, List<Integer> possibleOutputs) {
+        public ForgeProjectData(craft.ForgeProjectPlanner.Project project, boolean referenceOnly, boolean batchTarget,
+                                long requestedTarget, Map<Integer, ItemRepository.ItemInfo> items,
+                                Map<Integer, PriceQuote> tp, boolean walletKnown, Map<Integer, List<String>> ownedLocations,
+                                craft.ForgeProjectPlanner.RecipePart recipeTree,
+                                craft.ForgeMaterialProgress.Progress materialProgress, List<Ingredient> baseIngredients,
+                                boolean unknownQuantity, String meanSource, String wikiUrl) {
+            this(project, referenceOnly, batchTarget, requestedTarget, items, tp, walletKnown, ownedLocations, recipeTree,
+                    materialProgress, baseIngredients, unknownQuantity, meanSource, wikiUrl, List.of());
+        }
+
         public ForgeProjectData(craft.ForgeProjectPlanner.Project project, boolean referenceOnly, boolean batchTarget,
                                 long requestedTarget, Map<Integer, ItemRepository.ItemInfo> items,
                                 Map<Integer, PriceQuote> tp, boolean walletKnown, Map<Integer, List<String>> ownedLocations,
@@ -631,7 +641,8 @@ public class CraftingProfitService {
         }
 
         boolean unknownQuantity = root.unknownQuantity;
-        boolean batchTarget = ref != null || root.hasExpectedYield() || unknownQuantity;
+        boolean randomItem = root.isRandomItem();
+        boolean batchTarget = ref != null || root.hasExpectedYield() || unknownQuantity || randomItem;
         long planQuantity = ref != null ? ref.estimatedBatchesForOutput(target)
                 : root.hasExpectedYield() ? root.expectedYield.estimatedBatchesForOutput(target, root.selfSeedUnits()) : target;
         craft.ForgeProjectPlanner.Project project = planner.plan(root, planQuantity, batchTarget, inventory, context, wallet, tp, settings);
@@ -642,6 +653,7 @@ public class CraftingProfitService {
         Set<Integer> shown = new HashSet<>();
         if (recipeTree != null) collectRecipeItems(recipeTree, shown);
         shown.add(root.outputItemId);
+        shown.addAll(root.possibleOutputs);
         for (Ingredient i : root.ingredients) shown.add(i.itemId);
         project.items().forEach(l -> shown.add(l.itemId()));
         project.steps().forEach(st -> shown.add(st.outputItemId()));
@@ -660,8 +672,9 @@ public class CraftingProfitService {
                 : "https://wiki.guildwars2.com/wiki/" + java.net.URLEncoder.encode(
                         provenance.page().split("#")[0].replace(' ', '_'), java.nio.charset.StandardCharsets.UTF_8);
         String meanSource = root.hasExpectedYield() ? root.expectedYield.meanSource().name() : null;
-        return new ForgeProjectData(project, ref != null || unknownQuantity, batchTarget, target, items, tp, wallet != null,
-                locations, recipeTree, materialProgress, root.ingredients, unknownQuantity, meanSource, wikiUrl);
+        return new ForgeProjectData(project, ref != null || unknownQuantity || randomItem, batchTarget, target, items, tp,
+                wallet != null, locations, recipeTree, materialProgress, root.ingredients, unknownQuantity, meanSource,
+                wikiUrl, root.possibleOutputs);
     }
 
     private static void collectRecipeItems(craft.ForgeProjectPlanner.RecipePart part, Set<Integer> ids) {

@@ -31,6 +31,7 @@ SMW_QUERY = ("[[Has recipe source::Mystic forge]]|?Has output quantity|?Has outp
 PAGE = 50
 CLOVER_ID = 19675  # the three Mystic Clover rows are covered by the backend's ForgeReferenceRecipes
 UNKNOWN = "UNKNOWN_QUANTITY"
+RANDOM_ITEM = "RANDOM_ITEM"
 STONE = "philosopher's stone"
 LOWER_DUSTS = {"pile of shimmering dust", "pile of radiant dust", "pile of luminous dust", "pile of incandescent dust"}
 T6_DUST = "pile of crystalline dust"
@@ -206,16 +207,23 @@ def build(raw, pages, facts, rawsha, tplsha):
             continue
         entry, f = matches[0]
         tpl = entry["text"]
+        outputs = []
         if "," in f.get("output item id", ""):
-            drop("random item output (story pending)")
-            continue
+            parts = re.split(r"\s*,\s*", f["output item id"].strip())
+            if not all(x.isdigit() and int(x) > 0 for x in parts) or len(set(parts)) != len(parts):
+                drop("random item output ids are not distinct positive numbers")
+                continue
+            outputs = [int(x) for x in parts]
         rec = {"forgeId": forge, "page": key, "revision": info["revision"], "outputItemId": out,
                "outputCount": qty, "ingredients": None, "_tpl": tpl}
         agg = {}
         for i in (1, 2, 3, 4):
             agg[slots[i][1]] = agg.get(slots[i][1], 0) + slots[i][0]
         rec["ingredients"] = [[k, v] for k, v in agg.items()]
-        if "upper quantity" in f:
+        if outputs:
+            rec["outputKind"] = RANDOM_ITEM
+            rec["outputs"] = [{"itemId": i} for i in outputs]
+        elif "upper quantity" in f:
             up = f["upper quantity"]
             if not re.fullmatch(r"\d+", up) or int(up) <= qty:
                 rec["outputKind"] = UNKNOWN  # outputCount stays the known minimum
@@ -249,6 +257,7 @@ def build(raw, pages, facts, rawsha, tplsha):
     recipes.sort(key=lambda r: r["forgeId"])
     ey = sum(1 for r in recipes if "yield" in r)
     unknown = sum(1 for r in recipes if r.get("outputKind") == UNKNOWN)
+    random_item = sum(1 for r in recipes if r.get("outputKind") == RANDOM_ITEM)
     cats = Counter(r["yield"]["category"] for r in recipes if r.get("yield", {}).get("meanSource") == "WIKI")
     sources = Counter(r["yield"]["meanSource"] for r in recipes if "yield" in r)
     cat = {
@@ -263,13 +272,13 @@ def build(raw, pages, facts, rawsha, tplsha):
                        "(see mystic-forge/NOTICE.md); Guild Wars 2 game assets remain (c) ArenaNet.",
         },
         "coverage": {
-            "sourceRows": len(results), "includedRecipes": len(recipes), "fixedOutput": len(recipes) - ey - unknown,
-            "unknownQuantity": unknown, "expectedYieldByMeanSource": dict(sorted(sources.items())),
+            "sourceRows": len(results), "includedRecipes": len(recipes), "fixedOutput": len(recipes) - ey - unknown - random_item,
+            "unknownQuantity": unknown, "randomItem": random_item, "expectedYieldByMeanSource": dict(sorted(sources.items())),
             "expectedYield": ey, "expectedYieldByCategory": dict(sorted(cats.items())),
             "excludedRows": len(results) - len(recipes),
             "excludedByReason": dict(sorted(excluded.items())),
             "rowsMissingNewFields": excluded["source row lacks wiki forge id / output id / ingredient ids (older or custom page)"],
-            "note": "Lists every wiki recipe the generator can identify; uncertain ones are marked: a random quantity without a verified mean carries its midpoint (meanSource MIDPOINT), one without numbers is UNKNOWN_QUANTITY.",
+            "note": "Lists every wiki recipe the generator can identify; uncertain ones are marked: a random quantity without a verified mean carries its midpoint (meanSource MIDPOINT), one without numbers is UNKNOWN_QUANTITY, several possible output items are RANDOM_ITEM.",
         },
         "recipes": recipes,
     }
