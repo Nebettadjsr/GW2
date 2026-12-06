@@ -488,6 +488,21 @@ button:disabled {
   background: var(--color-surface);
 }
 
+/* A lone (i): the info button with no text beside the glyph. Only the gold ⓘ, no border, background or box, in
+   every place (UI_SPEC section 11). The focus ring is the global `:focus-visible` rule, so it shows on keyboard
+   focus only; this class sets no outline. */
+.button--info-lone,
+.button--info-lone:hover:not(:disabled),
+.button--info-lone:active:not(:disabled) {
+  min-height: 0;
+  padding: 0 var(--space-1);
+  border: 0;
+  background: none;
+  color: var(--color-highlight);
+  font-size: var(--text-sm);
+  line-height: 1;
+}
+
 input,
 select {
   min-height: 2.5rem;

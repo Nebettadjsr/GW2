@@ -16,7 +16,7 @@ const messageId = `${useId()}-message`
     <template #trigger="{ open, dialogId }">
       <button
         type="button"
-        class="button--info expert-info__trigger"
+        class="button--info-lone expert-info__trigger"
         aria-haspopup="dialog"
         aria-label="About Expert mode"
         :aria-controls="dialogId"
@@ -35,27 +35,37 @@ const messageId = `${useId()}-message`
       <p class="expert-info__line">Example: you need 10 Elder Wood Planks</p>
 
       <p class="expert-info__line">Craft from your logs</p>
-      <p class="expert-info__line expert-info__row expert-info__muted" data-test="expert-mode-craft">
-        <span>&nbsp;&nbsp;30 logs sell for&nbsp; 30 × 40c − 15% fee&nbsp; =</span>
+      <p class="expert-info__row expert-info__muted" data-test="expert-mode-craft">
+        <span>30 logs sell for</span>
+        <span>30 × 40c − 15% fee</span>
+        <span>=</span>
         <span>10s 20c</span>
       </p>
       <p class="expert-info__line">Planks on the Trading Post</p>
-      <p class="expert-info__line expert-info__row expert-info__muted" data-test="expert-mode-buy-only">
-        <span>&nbsp;&nbsp;10 planks cost&nbsp; 10 × 80c&nbsp; =</span>
+      <p class="expert-info__row expert-info__muted" data-test="expert-mode-buy-only">
+        <span>10 planks cost</span>
+        <span>10 × 80c</span>
+        <span>=</span>
         <span>8s 0c</span>
       </p>
 
-      <p class="expert-info__line expert-info__bridge">Sell your logs, buy the planks</p>
-      <p class="expert-info__line expert-info__row expert-info__gain" data-test="expert-mode-sell">
-        <span>&nbsp;&nbsp;sell logs&nbsp; 30 × 40c − 15% fee&nbsp; =</span>
+      <p class="expert-info__line">Sell your logs, buy the planks</p>
+      <p class="expert-info__row expert-info__gain" data-test="expert-mode-sell">
+        <span>sell logs</span>
+        <span>30 × 40c − 15% fee</span>
+        <span>=</span>
         <span>+10s 20c</span>
       </p>
-      <p class="expert-info__line expert-info__row expert-info__loss" data-test="expert-mode-buy">
-        <span>&nbsp;&nbsp;buy planks&nbsp; −10 × 80c&nbsp; =</span>
+      <p class="expert-info__row expert-info__loss" data-test="expert-mode-buy">
+        <span>buy planks</span>
+        <span>−10 × 80c</span>
+        <span>=</span>
         <span>−8s 0c</span>
       </p>
-      <p class="expert-info__line expert-info__row expert-info__gain expert-info__total" data-test="expert-mode-total">
-        <span>&nbsp;</span>
+      <p class="expert-info__row expert-info__gain expert-info__total" data-test="expert-mode-total">
+        <span></span>
+        <span></span>
+        <span></span>
         <span>+2s 20c</span>
       </p>
     </div>
@@ -66,12 +76,14 @@ const messageId = `${useId()}-message`
 
 <style scoped>
 .expert-info__trigger {
-  min-height: 0;
   margin-left: var(--space-2);
-  padding: 0 var(--space-1);
 }
 
 .expert-info__example {
+  display: grid;
+  grid-template-columns: auto 1fr auto auto;
+  column-gap: var(--space-3);
+  row-gap: var(--space-1);
   margin: var(--space-3) 0;
   padding: var(--space-2) var(--space-3);
   background: var(--color-bg);
@@ -79,26 +91,27 @@ const messageId = `${useId()}-message`
 }
 
 .expert-info__example .expert-info__line {
+  grid-column: 1 / -1;
   margin: var(--space-1) 0;
 }
 
+/* Rows have no box of their own: their four cells join the one shared grid so all columns line up. */
 .expert-info__row {
-  display: flex;
-  justify-content: space-between;
-  gap: var(--space-3);
+  display: contents;
 }
 
-.expert-info__row > span:last-child {
+.expert-info__row > span:nth-child(1) {
+  padding-left: var(--space-3);
+}
+
+.expert-info__row > span:nth-child(2),
+.expert-info__row > span:nth-child(4) {
   text-align: right;
   white-space: nowrap;
 }
 
 .expert-info__muted {
   color: var(--color-muted);
-}
-
-.expert-info__bridge {
-  font-style: italic;
 }
 
 .expert-info__gain {

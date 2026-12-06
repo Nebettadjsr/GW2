@@ -94,13 +94,13 @@ function onToggle(event: Event): void {
         <button
           ref="infoButton"
           type="button"
-          class="protection__info-button"
+          class="button--info-lone"
           data-test="protection-info-button"
           aria-label="About set-aside items"
           :aria-expanded="infoOpen"
           aria-controls="protection-info-panel"
         >
-          i
+          <span aria-hidden="true">ⓘ</span>
         </button>
         <span
           v-show="infoOpen"
@@ -148,19 +148,6 @@ function onToggle(event: Event): void {
 .protection__row { display: flex; align-items: center; gap: var(--space-2); }
 .protection__toggle { display: flex; align-items: center; gap: var(--space-2); }
 .protection__info { position: relative; display: inline-flex; }
-.protection__info-button {
-  box-sizing: border-box;
-  width: 1.25rem;
-  height: 1.25rem;
-  min-width: 1.25rem;
-  min-height: 0;
-  flex: 0 0 1.25rem;
-  padding: 0;
-  border-radius: 50%;
-  font-size: 0.75rem;
-  line-height: 1;
-  font-style: italic;
-}
 /* The panel touches the icon (padding, not margin) so the pointer can travel into it without closing it. */
 .protection__panel {
   position: absolute;
