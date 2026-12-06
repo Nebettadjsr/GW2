@@ -5,7 +5,7 @@ import type { ForgeBaseIngredient, ForgeCatalogue, ForgeCraftingStep, ForgeNode,
 import { destinationForHash, DESTINATIONS } from '@/shell/destinations'
 import MysticForgeScreen from '../MysticForgeScreen.vue'
 import { formatCopper } from '@/crafting/formatCopper'
-import { parseTarget, searchText, TARGET_DEBOUNCE_MS } from '../useMysticForge'
+import { matchesQuery, parseTarget, searchText, TARGET_DEBOUNCE_MS } from '../useMysticForge'
 
 // Literal, independent fixture values (not derived from production code).
 const row = (o: Partial<ForgeRecipeRow>): ForgeRecipeRow => ({
@@ -1376,6 +1376,72 @@ describe('random output quantities', () => {
     await openDetail(w, -6)
     expect(w.get('[data-test="forge-unknown-quantity"]').text()).toContain('?')
     expect(w.find('[data-test="forge-yield"] a').exists()).toBe(false)
+    w.unmount()
+  })
+})
+
+describe('random item outputs', () => {
+  const randomRow = row({ recipeId: -7, outputItemId: 106, name: 'Prototype Capacitor', itemType: 'Trinket', itemSubtype: null, category: 'OTHER', outcome: 'RANDOM_ITEM', outputCount: 1, buyUnitCopper: null, sellUnitCopper: null,
+    possibleOutputs: [item(9001, 'Zephyr Charm'), item(9002, 'Obsidian Charm')] })
+  async function open(o: Partial<ForgeProject> = {}) {
+    const api: MysticForgeApi = {
+      async loadCatalogue() { return { ...catalogue, recipes: [...catalogue.recipes, randomRow] } },
+      loadProject(id, target) { return Promise.resolve(project(target, { recipeId: id, ...o })) }
+    }
+    const w = mount(MysticForgeScreen, { props: { api }, attachTo: document.body })
+    await flushPromises()
+    return w
+  }
+
+  it('tile shows "One of several items" with the warning and no prices', async () => {
+    const w = await open()
+    const tile = w.get('[data-recipe-id="-7"]')
+    expect(tile.get('[data-test="forge-row-random-item"]').text()).toContain('One of several items')
+    const note = tile.get('[data-test="random-quantity-note"]')
+    expect(note.attributes('title')).toBe('Random output')
+    expect(note.attributes('tabindex')).toBeUndefined()
+    expect(tile.find('[data-test="forge-row-prices"]').exists()).toBe(false)
+    expect(tile.find('a').exists()).toBe(false)
+    w.unmount()
+  })
+
+  it('detail lists every possible output with its wiki link, ? and the project Wiki link, and no economics', async () => {
+    const w = await open({ outcome: 'RANDOM_ITEM', guaranteedOutput: 1, economics: null, wikiUrl: 'https://wiki.guildwars2.com/wiki/Recipe_Page' })
+    await w.get('[data-recipe-id="-7"]').trigger('click')
+    await flushPromises()
+    await vi.advanceTimersByTimeAsync(TARGET_DEBOUNCE_MS + 10)
+    await flushPromises()
+    const lines = w.get('[data-test="forge-yield"]')
+    expect(lines.get('[data-test="forge-random-item"]').text()).toContain('One of several items')
+    expect(lines.get('[title="Random output"]').attributes('tabindex')).toBe('0')
+    const outputs = lines.findAll('[data-test="forge-possible-output"]')
+    expect(outputs.map(o => o.text())).toEqual(['Zephyr Charm', 'Obsidian Charm'])
+    expect(outputs[0]!.get('a').attributes('href')).toBe('https://wiki.guildwars2.com/wiki/Zephyr Charm')
+    expect(outputs[0]!.get('a').attributes('target')).toBe('_blank')
+    expect(lines.get('[data-test="forge-unknown-quantity"]').text()).toContain('?')
+    expect(lines.get('[data-test="forge-wiki-link"]').attributes('href')).toBe('https://wiki.guildwars2.com/wiki/Recipe_Page')
+    expect(w.find('[data-test="forge-margin"]').exists()).toBe(false)
+    expect(w.find('[data-test="forge-output"]').exists()).toBe(false)
+    expect(w.get('[data-test="forge-summary"]').text()).not.toMatch(/proceeds|fees|margin/i)
+    w.unmount()
+  })
+
+  it('search finds the row by a possible output id and name, and leaves other searches unchanged', async () => {
+    expect(matchesQuery(randomRow, ['9001'])).toBe(true)
+    expect(matchesQuery(randomRow, ['9999'])).toBe(false)
+    expect(matchesQuery(randomRow, ['obsidian'])).toBe(true)
+    expect(matchesQuery(catalogue.recipes[0]!, ['9001'])).toBe(false)
+    expect(matchesQuery(catalogue.recipes[0]!, ['obsidian'])).toBe(false)
+    const w = await open()
+    const search = w.get('[data-test="forge-search"]')
+    await search.setValue('zephyr')
+    await vi.advanceTimersByTimeAsync(500)
+    await flushPromises()
+    expect(w.findAll('[data-test="forge-row"]').map(r => r.attributes('data-recipe-id'))).toEqual(['-7'])
+    await search.setValue('9002')
+    await vi.advanceTimersByTimeAsync(500)
+    await flushPromises()
+    expect(w.findAll('[data-test="forge-row"]').map(r => r.attributes('data-recipe-id'))).toEqual(['-7'])
     w.unmount()
   })
 })

@@ -133,6 +133,7 @@ async function back(): Promise<void> {
                 <span class="forge-row__main">
                   <strong :data-rarity="r.rarity" :style="{ color: itemRarityColor(r.rarity) }" :title="r.name ?? `Item ${r.outputItemId}`">{{ r.name ?? `Item ${r.outputItemId}` }}</strong>
                   <span class="forge-row__note" :title="recipeNote(r)" data-test="forge-row-note">{{ recipeNote(r) }}</span>
+                  <span v-if="r.outcome === 'RANDOM_ITEM'" class="forge-row__quantity" data-test="forge-row-random-item">One of several items <span class="random-quantity-note" data-test="random-quantity-note" title="Random output">⚠</span></span>
                   <span v-if="r.outcome === 'EXPECTED' || r.outcome === 'UNKNOWN_QUANTITY'" class="forge-row__quantity" data-test="forge-row-quantity">{{ r.outcome === 'EXPECTED' ? `≈${r.expectedMean ?? '?'}` : '?' }} per batch <span class="random-quantity-note" data-test="random-quantity-note" title="Random output quantity">⚠</span></span>
                 </span>
               </span>
