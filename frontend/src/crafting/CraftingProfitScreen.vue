@@ -380,7 +380,7 @@ function onMaximumDisplayedChange(event: Event): void {
                 layout-part="checks"
                 @apply="onSettingsApplied"
               >
-                <template #after-own-materials>
+                <template #after-allow-buying>
                   <MaterialProtectionControl />
                 </template>
               </ProfitSettingsForm>

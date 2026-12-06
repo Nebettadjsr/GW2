@@ -143,3 +143,22 @@ describe('Expert mode checkbox', () => {
     expect(wrapper.find('[data-test="expert-mode-trigger"]').attributes('aria-label')).toBe('About Expert mode')
   })
 })
+
+describe('checkbox order', () => {
+  it('renders Use own materials, Allow buying, the slot, Allow daily craft, Expert mode in that order', () => {
+    const wrapper = mount(ProfitSettingsForm, {
+      props: { settings, layoutPart: 'checks' },
+      slots: { 'after-allow-buying': '<span data-test="slot-row">Exclude set-aside items</span>' }
+    })
+    const order = Array.from((wrapper.element as HTMLElement).querySelectorAll<HTMLElement>('[data-test]'))
+      .map((el) => el.getAttribute('data-test'))
+      .filter((t: string | null) => t !== 'settings-form' && t !== null && !t.startsWith('expert-mode-'))
+    expect(order).toEqual([
+      'setting-useOwnMats',
+      'setting-allowBuying',
+      'slot-row',
+      'setting-allowDailyCrafts',
+      'setting-expertMode'
+    ])
+  })
+})
