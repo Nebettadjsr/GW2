@@ -21,7 +21,7 @@ public final class MysticForgeDtos {
                             List<Item> possibleOutputs, List<String> categoryIngredients) { }
 
     /** A category ingredient line: any owned item of the kind counts; never priced or bought. */
-    public record CategoryLineDto(String name, long needed, String wikiUrl, Long priceCopper, long owned,
+    public record CategoryLineDto(String name, long needed, long perBatch, String wikiUrl, Long priceCopper, long owned,
                                   List<ConsumedItemDto> consumed, long missing) { }
 
     public record ConsumedItemDto(Item item, long count) { }
