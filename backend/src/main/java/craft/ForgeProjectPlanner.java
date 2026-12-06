@@ -304,7 +304,7 @@ public final class ForgeProjectPlanner {
             long score = 0;
             for (Ingredient i : r.ingredients) score += state.carriedQuantity(key, i.itemId);
             for (CategoryRequirement c : r.categories) {
-                for (int itemId : CategoryRules.candidates(c.name(), itemFacts.values(), r)) {
+                for (int itemId : CategoryRules.candidates(c, itemFacts.values(), r)) {
                     score += state.carriedQuantity(key, itemId);
                 }
             }
@@ -1013,7 +1013,7 @@ public final class ForgeProjectPlanner {
             long needed = mul((long) c.count(), crafts);
             long taken = 0;
             List<ConsumedItem> consumed = new ArrayList<>();
-            for (int itemId : CategoryRules.candidates(c.name(), ctx.itemFacts().values(), r)) {
+            for (int itemId : CategoryRules.candidates(c, ctx.itemFacts().values(), r)) {
                 if (taken >= needed) break;
                 long use = consume(itemId, needed - taken, assignee);
                 if (use <= 0) continue;
