@@ -65,7 +65,7 @@ public final class ForgeProjectPlanner {
      * A category ingredient line: {@code needed} units of any matching item, {@code owned} of them covered by the
      * listed owned items (lowest vendor value, then item id), {@code missing} left unpriced and never bought.
      */
-    public record CategoryLine(String name, long needed, String wikiUrl, long owned, List<ConsumedItem> consumed, long missing) { }
+    public record CategoryLine(String name, long needed, long perBatch, String wikiUrl, long owned, List<ConsumedItem> consumed, long missing) { }
 
     /** {@code owned}/{@code missing} are null when the wallet is unknown (never defaulted to zero). */
     public record CurrencyLine(int currencyId, long needed, Long owned, Long missing) { }
@@ -1022,7 +1022,7 @@ public final class ForgeProjectPlanner {
                 consumed.add(new ConsumedItem(itemId, use));
                 taken += use;
             }
-            return new CategoryLine(c.name(), needed, c.wikiUrl(), taken, List.copyOf(consumed), needed - taken);
+            return new CategoryLine(c.name(), needed, c.count(), c.wikiUrl(), taken, List.copyOf(consumed), needed - taken);
         }
 
         /** Full batches must beat buying the shortfall; expected surplus is never guaranteed project stock. */

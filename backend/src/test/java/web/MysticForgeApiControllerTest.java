@@ -304,6 +304,24 @@ class MysticForgeApiControllerTest {
     }
 
     @Test
+    void categoryLinePerBatchIsTheCatalogueCountWhileNeededCoversAllBatches() {
+        Recipe materials = new Recipe(-8, 30000, 1, 0, "", List.of(new craft.Ingredient(3000, 2)), List.of(),
+                craft.RecipeSource.MYSTIC_FORGE)
+                .withCategories(List.of(new craft.CategoryRequirement("Ascended scepter", 1, "Ascended scepter")));
+        var context = new craft.ForgeProjectPlanner.Context(List.of(), null, null, Map.of());
+        Map<Integer, PriceQuote> tp = Map.of(3000, new PriceQuote(1, 5));
+        var project = new craft.ForgeProjectPlanner(List.of(materials)).plan(materials, 10, true,
+                craft.ForgeProjectPlanner.Inventory.shared(Map.of()), context, null, tp, craft.ForgeSettings.DEFAULT);
+
+        var dto = MysticForgeApiController.toProject(
+                new CraftingProfitService.ForgeProjectData(project, false, true, 10, new HashMap<>(), tp, true), null);
+
+        var line = dto.categories().getFirst();
+        assertEquals(1, line.perBatch());
+        assertEquals(10, line.needed());
+    }
+
+    @Test
     void categoryLineCarriesNameCountWikiUrlAndNoPrice() {
         Recipe antonina = new Recipe(-7, 30000, 1, 0, "", List.of(new craft.Ingredient(3000, 2)), List.of(),
                 craft.RecipeSource.MYSTIC_FORGE)
@@ -324,6 +342,7 @@ class MysticForgeApiControllerTest {
         var line = dto.categories().getFirst();
         assertEquals("Ascended scepter", line.name());
         assertEquals(2, line.needed());
+        assertEquals(2, line.perBatch());
         assertEquals("https://wiki.guildwars2.com/wiki/Ascended_scepter", line.wikiUrl());
         assertNull(line.priceCopper());
         assertEquals(1, line.owned());

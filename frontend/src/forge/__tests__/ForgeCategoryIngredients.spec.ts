@@ -12,7 +12,7 @@ const part = (it: ForgeItem, children: ForgeRecipePart[] = []): ForgeRecipePart 
   acquired: 0, progressPercent: 0, coveredByParent: false
 })
 const category = (o: Partial<ForgeCategoryLine> = {}): ForgeCategoryLine => ({
-  name: 'Ascended scepter', needed: 1, wikiUrl: 'https://wiki.guildwars2.com/wiki/Ascended_scepter', priceCopper: null,
+  name: 'Ascended scepter', needed: 1, perBatch: 1, wikiUrl: 'https://wiki.guildwars2.com/wiki/Ascended_scepter', priceCopper: null,
   owned: 0, consumed: [], missing: 1, ...o
 })
 const settings: ForgeSettings = { priceMode: 'INSTANT_BUY', useOwn: false, valueOwn: false, daily: 'CRAFT', promotions: false, reduce: 'NO' }

@@ -1165,6 +1165,8 @@ export interface ForgeShoppingLine {
 export interface ForgeCategoryLine {
   name: string
   needed: number
+  /** The recipe's category count for one batch; `needed` covers all batches. */
+  perBatch: number
   wikiUrl: string
   priceCopper: number | null
   owned: number
