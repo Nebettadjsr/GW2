@@ -46,4 +46,9 @@ class ForgeRandomItemPlannerTest {
         assertThrows(IllegalArgumentException.class, () -> Recipe.forgeRandomItem(-1, OUT, 1, List.of(OUT, OUT), in));
         assertThrows(IllegalArgumentException.class, () -> Recipe.forgeRandomItem(-1, OUT, 1, List.of(OTHER, B), in));
     }
+
+    @Test
+    void pathItemIdsIncludePossibleOutputsSoTheirMetadataIsRepaired() {
+        assertEquals(java.util.Set.of(OUT, OTHER, A, B), new ForgeProjectPlanner(List.of(RANDOM)).pathItemIds(RANDOM));
+    }
 }

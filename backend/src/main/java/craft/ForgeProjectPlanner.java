@@ -419,6 +419,7 @@ public final class ForgeProjectPlanner {
         Set<Integer> seen = new HashSet<>();
         queue.add(target);
         ids.add(target.outputItemId);
+        ids.addAll(target.possibleOutputs);
         while (!queue.isEmpty() && seen.size() <= MAX_NODES) {
             Recipe r = queue.poll();
             if (!seen.add(r.recipeId)) continue;
