@@ -89,6 +89,9 @@ def main() -> int:
         print(f"Missing data-test hook: {entry}")
     if failing:
         print("A smoke script uses a hook that frontend/src no longer has. Update the script in the same change.")
+        print("Recognised in frontend/src: the hook as a quoted literal, or a template inside a bound data-test attribute"
+              " with a fixed prefix (`sort-${key}`) or suffix (`${prefix}-list`). A name built only from variables"
+              " (`${prefix}${key}`) is not recognised: spell the hook out or keep a fixed prefix/suffix.")
         return 1
     print(f"All data-test hooks used by frontend/scripts exist in frontend/src ({len(missing)} allowed exceptions).")
     return 0
