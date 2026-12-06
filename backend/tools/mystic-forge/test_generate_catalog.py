@@ -316,6 +316,95 @@ class Infusion(unittest.TestCase):
             g.resolve_names(["a"], fetch=lambda p: {}, pause=lambda s: None)
 
 
+class InfusionBuild(unittest.TestCase):
+    NAMES = {"Chak Egg Sac": [1], "Mystic Crystal": [2], "Glob of Coagulated Mists Essence": [3], "Mighty 9 Agony Infusion": [4],
+             "Precise 9 Agony Infusion": [5], "Mystic Coin": [6], "Leaf Fossil": [7], "Twin": [8, 9],
+             "Mini Gold Terrier Pup": [500], "Mini Silver Terrier Pup": [501], "Unidentified Dye": [502]}
+
+    def setUp(self):
+        g.ALIASES.clear()
+
+    @staticmethod
+    def table(name, ingredients, rows):
+        body = "".join("{{Infusion craft table row | ingredient = %s | item id = %d | stat = S}}\n" % r for r in rows)
+        head = "".join("| ingredient%d = %s\n" % (i, x) for i, x in enumerate(ingredients, 1))
+        return "{{Infusion craft table\n| name = %s\n%s| {{Infusion craft table group\n| value = 1\n| %s}}\n}}" % (name, head, body)
+
+    def build(self, pages, raw=None):
+        raw = {"query": {"results": raw or {}}}
+        return g.build(raw, pages, FACTS, "a", "b", self.NAMES)[0]
+
+    def test_two_row_table_gives_two_recipes_with_outputs_and_ingredients(self):
+        t = self.table("Chak Infusion", ["1 Chak Egg Sac", "5 Mystic Crystal", "1 Glob of Coagulated Mists Essence"],
+                       [("1 Mighty 9 Agony Infusion", 10), ("1 Precise 9 Agony Infusion", 11)])
+        cat = self.build({"Chak Infusion": {"revision": 7, "templates": [], "infusionTables": [t]}})
+        self.assertEqual([(r["outputItemId"], r["outputCount"], r["ingredients"], r["revision"], r["page"]) for r in cat["recipes"]], [
+            (10, 1, [[1, 1], [2, 5], [3, 1], [4, 1]], 7, "Chak Infusion#infusion table 1 row 1"),
+            (11, 1, [[1, 1], [2, 5], [3, 1], [5, 1]], 7, "Chak Infusion#infusion table 1 row 2")])
+        self.assertTrue(all("categoryIngredients" not in r and "outputKind" not in r for r in cat["recipes"]))
+
+    def test_stat_change_table_has_a_same_name_ingredient(self):
+        t = self.table("Chak Infusion", ["1 Chak Infusion", "5 Mystic Coin", "1 Leaf Fossil"], [("150 Leaf Fossil", 10)])
+        rec = self.build({"P": {"revision": 7, "templates": [], "infusionTables": [t]}})["recipes"][0]
+        self.assertEqual(rec["categoryIngredients"], [{"name": "Chak Infusion", "count": 1, "wikiPage": "Chak Infusion", "rule": "SAME_NAME"}])
+        self.assertEqual(rec["ingredients"], [[6, 5], [7, 151]])
+
+    def test_ambiguous_or_unresolved_names_exclude_only_that_row(self):
+        t = self.table("T", ["1 Chak Egg Sac", "1 Mystic Crystal", "1 Leaf Fossil"],
+                       [("1 Twin", 10), ("1 Nowhere", 11), ("1 Mighty 9 Agony Infusion", 12)])
+        cat = self.build({"P": {"revision": 7, "templates": [], "infusionTables": [t]}})
+        self.assertEqual([r["outputItemId"] for r in cat["recipes"]], [12])
+        self.assertEqual(cat["coverage"]["excludedByReason"], {"infusion ingredient name is unresolved or ambiguous": 2})
+
+    def test_verified_alias_is_used_for_the_lookup(self):
+        g.ALIASES["mystic coins"] = "mystic coin"
+        t = self.table("T", ["1 Chak Egg Sac", "5 Mystic Coins", "1 Leaf Fossil"], [("1 Leaf Fossil", 10)])
+        self.assertEqual(len(self.build({"P": {"revision": 7, "templates": [], "infusionTables": [t]}})["recipes"]), 1)
+
+    def test_synthetic_ids_are_stable_unique_and_clear_of_reserved_ranges(self):
+        t = self.table("T", ["1 Chak Egg Sac", "1 Mystic Crystal", "1 Leaf Fossil"], [("1 Mighty 9 Agony Infusion", 10)])
+        pages = {"P": {"revision": 7, "templates": [], "infusionTables": [t, t.replace("name = T", "name = U")]}}
+        ids = [r["forgeId"] for r in self.build(pages)["recipes"]]
+        self.assertEqual(ids, [1200000010, 1201000010])
+        self.assertEqual(ids, [r["forgeId"] for r in self.build(pages)["recipes"]])
+        self.assertTrue(all(i > 1_100_000_000 + 1_000_000 and i < 2**31 for i in ids))
+
+    def test_clashing_synthetic_id_excludes_every_copy(self):
+        t = self.table("T", ["1 Chak Egg Sac", "1 Mystic Crystal", "1 Leaf Fossil"], [("1 Mighty 9 Agony Infusion", 10)] * 2)
+        cat = self.build({"P": {"revision": 7, "templates": [], "infusionTables": [t]}})
+        self.assertEqual(cat["recipes"], [])
+        self.assertEqual(cat["coverage"]["excludedByReason"], {"duplicate wiki forge id": 2})
+
+    def test_smw_ct_rows_are_replaced_not_double_counted(self):
+        t = self.table("T", ["1 Chak Egg Sac", "1 Mystic Crystal", "1 Leaf Fossil"], [("1 Mighty 9 Agony Infusion", 10)])
+        ct = {"printouts": {"Has mystic forge id": [], "Has output game id": [], "Has output quantity": [1], "Has ingredient with id": []}}
+        cat = self.build({"P": {"revision": 7, "templates": [], "infusionTables": [t]}}, {"P#recipe ct1": ct})
+        self.assertEqual(cat["coverage"]["includedRecipes"], 1)
+        self.assertEqual((cat["coverage"]["excludedRows"], cat["coverage"]["rowsMissingNewFields"]), (0, 0))
+
+    def plain(self, page, out_names):
+        slots = [(1, 502 + i, n) for i, n in enumerate(out_names)]
+        raw = {page + "#recipe1": row(slots)}
+        raw[page + "#recipe1"]["printouts"]["Has mystic forge id"] = []
+        raw[page + "#recipe1"]["printouts"]["Has output game id"] = []
+        tpl = template(["1 %s" % n for _, _, n in slots])
+        return self.build({page: {"revision": 3, "templates": [{"text": tpl, "sectionRandom": False}]}}, raw)
+
+    def test_plain_terrier_row_takes_the_page_item_id_and_smw_ingredients(self):
+        cat = self.plain("Mini Gold Terrier Pup", ["Mini Silver Terrier Pup", "A", "B", "C"])
+        self.assertEqual([(r["outputItemId"], r["forgeId"], r["ingredients"]) for r in cat["recipes"]],
+                         [(500, 1202000500, [[502, 1], [503, 1], [504, 1], [505, 1]])])
+
+    def test_plain_row_page_without_a_single_id_stays_excluded(self):
+        cat = self.plain("Jormag Left Eye Infusion", ["A", "B", "C", "D"])
+        self.assertEqual(cat["coverage"]["excludedByReason"], {"plain row page has no single resolved item id": 1})
+
+    def test_generic_pages_stay_excluded_with_their_reason(self):
+        raw = {"Ring#recipe1": {"printouts": {"Has mystic forge id": [], "Has output game id": [], "Has ingredient with id": []}}}
+        cat = self.build({}, raw)
+        self.assertEqual(cat["coverage"]["excludedByReason"], {"generic wiki page, no single output": 1})
+
+
 class Pins(unittest.TestCase):
     def test_pinned_hashes_match_the_committed_capture_and_a_mismatch_aborts(self):
         import json
