@@ -183,7 +183,7 @@ public final class MysticForgeCatalogLoader {
         return null;
     }
 
-    /** Reason the optional category ingredients ({@code [{"name", "count", "wikiPage"}]}) are invalid, or null. */
+    /** Reason the optional category ingredients ({@code [{"name", "count", "wikiPage", optional "rule"}]}) are invalid, or null. */
     private static String categoriesProblem(JsonNode categories) {
         if (categories == null) return null;
         if (!categories.isArray()) return "malformed category ingredients";
@@ -193,7 +193,11 @@ public final class MysticForgeCatalogLoader {
             if (!c.path("name").isTextual() || c.path("name").textValue().isBlank()) return "category ingredient has an empty name";
             if (!posInt(c.path("count"))) return "category ingredient has a nonpositive count";
             if (!c.path("wikiPage").isTextual() || c.path("wikiPage").textValue().isBlank()) return "category ingredient has no wiki page";
-            if (!CategoryRules.isKnown(c.path("name").textValue())) return "category ingredient has an unknown rule";
+            JsonNode rule = c.get("rule");
+            if (rule != null && !(rule.isTextual() && CategoryRequirement.SAME_NAME.equals(rule.textValue()))) {
+                return "category ingredient has an unknown rule";
+            }
+            if (rule == null && !CategoryRules.isKnown(c.path("name").textValue())) return "category ingredient has an unknown rule";
             if (!names.add(c.path("name").textValue().trim().toLowerCase(java.util.Locale.ROOT))) return "repeated category ingredient";
         }
         return null;
@@ -224,7 +228,7 @@ public final class MysticForgeCatalogLoader {
         List<CategoryRequirement> categories = new ArrayList<>();
         for (JsonNode c : r.path("categoryIngredients")) {
             categories.add(new CategoryRequirement(c.path("name").textValue().trim(), c.path("count").intValue(),
-                    c.path("wikiPage").textValue()));
+                    c.path("wikiPage").textValue(), c.path("rule").textValue()));
         }
         return baseRecipe(r).withCategories(categories);
     }

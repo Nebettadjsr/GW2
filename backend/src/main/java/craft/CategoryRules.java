@@ -14,7 +14,7 @@ import java.util.Set;
 public final class CategoryRules {
 
     /** The cached metadata the rules read, plus the vendor value that orders consumption. */
-    public record ItemFacts(int itemId, String type, String subtype, String rarity, int vendorValue) { }
+    public record ItemFacts(int itemId, String name, String type, String subtype, String rarity, int vendorValue) { }
 
     /** Wiki weapon names (lower case) to the API weapon subtype. */
     private static final Map<String, String> WEAPONS = Map.ofEntries(
@@ -42,6 +42,11 @@ public final class CategoryRules {
         return EXPLICIT.containsKey(key) || "relic".equals(key) || weapon(key) != null;
     }
 
+    public static boolean matches(CategoryRequirement requirement, ItemFacts item) {
+        if (requirement.isSameName()) return requirement.name().equals(item.name());
+        return matches(requirement.name(), item);
+    }
+
     public static boolean matches(String name, ItemFacts item) {
         String key = key(name);
         Set<Integer> ids = EXPLICIT.get(key);
@@ -53,15 +58,15 @@ public final class CategoryRules {
     }
 
     /** Matching items in consumption order: lowest vendor value, then item id; the recipe's own output is never offered. */
-    public static List<Integer> candidates(String name, Collection<ItemFacts> items, int excludedItemId) {
-        return items.stream().filter(i -> i.itemId() != excludedItemId && matches(name, i))
+    public static List<Integer> candidates(CategoryRequirement requirement, Collection<ItemFacts> items, int excludedItemId) {
+        return items.stream().filter(i -> i.itemId() != excludedItemId && matches(requirement, i))
                 .sorted(Comparator.comparingInt(ItemFacts::vendorValue).thenComparingInt(ItemFacts::itemId))
                 .map(ItemFacts::itemId).toList();
     }
 
     /** Candidates for a recipe's category ingredient; a random-item recipe may consume any of its own possible outputs. */
-    public static List<Integer> candidates(String name, Collection<ItemFacts> items, Recipe recipe) {
-        return candidates(name, items, recipe.isRandomItem() ? -1 : recipe.outputItemId);
+    public static List<Integer> candidates(CategoryRequirement requirement, Collection<ItemFacts> items, Recipe recipe) {
+        return candidates(requirement, items, recipe.isRandomItem() ? -1 : recipe.outputItemId);
     }
 
     private static String key(String name) {

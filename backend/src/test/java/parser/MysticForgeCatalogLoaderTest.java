@@ -303,6 +303,7 @@ class MysticForgeCatalogLoaderTest {
     void invalidCategoryIngredientsRejectTheRecipeWithACountedReason() throws Exception {
         for (var bad : java.util.Map.of(
                 "unknown rule", "{\"name\":\"Ascended banana\",\"count\":1,\"wikiPage\":\"x\"}",
+                "has an unknown rule", "{\"name\":\"Chak Infusion\",\"count\":1,\"wikiPage\":\"x\",\"rule\":\"SAME_NAMES\"}",
                 "empty name", "{\"name\":\" \",\"count\":1,\"wikiPage\":\"x\"}",
                 "nonpositive count", "{\"name\":\"Relic\",\"count\":0,\"wikiPage\":\"Relic\"}").entrySet()) {
             MysticForgeCatalog c = withCategories("[" + bad.getValue() + "]");
@@ -311,6 +312,16 @@ class MysticForgeCatalogLoaderTest {
                     .filter(e -> e.getKey().startsWith("rejected at load: category ingredient") && e.getKey().contains(bad.getKey()))
                     .mapToInt(java.util.Map.Entry::getValue).sum(), bad.getKey());
         }
+    }
+
+    @Test
+    void sameNameRuleIsKeptForAnyNameAndPartOfTheFingerprint() throws Exception {
+        String chak = "{\"name\":\"Chak Infusion\",\"count\":1,\"wikiPage\":\"Chak Infusion\",\"rule\":\"SAME_NAME\"}";
+        MysticForgeCatalog c = withCategories("[" + chak + "]");
+        assertEquals(List.of(new craft.CategoryRequirement("Chak Infusion", 1, "Chak Infusion", "SAME_NAME")),
+                c.recipes().getFirst().categories);
+        assertNotEquals(withCategories("[" + chak.replace(",\"rule\":\"SAME_NAME\"", "").replace("Chak Infusion", "Relic") + "]").fingerprint(),
+                withCategories("[" + chak.replace("Chak Infusion", "Relic") + "]").fingerprint());
     }
 
     private static MysticForgeCatalog of(String... recipes) throws Exception {
