@@ -296,13 +296,18 @@ public final class ForgeProjectPlanner {
     }
 
     /** Forge step: Bank stock of every owner plus carried stock of the ONE character holding most ingredients. */
-    static String assignForge(PlanState state, Recipe r) {
+    static String assignForge(PlanState state, Recipe r, Map<Integer, CategoryRules.ItemFacts> itemFacts) {
         String best = null;
         long bestScore = 0;
         for (String key : state.sortedOwnerKeys()) {
             if (key.startsWith(PlanState.BANK_PREFIX)) continue;
             long score = 0;
             for (Ingredient i : r.ingredients) score += state.carriedQuantity(key, i.itemId);
+            for (CategoryRequirement c : r.categories) {
+                for (int itemId : CategoryRules.candidates(c.name(), itemFacts.values(), r.outputItemId)) {
+                    score += state.carriedQuantity(key, itemId);
+                }
+            }
             if (score > bestScore) { best = key; bestScore = score; }
         }
         return PlanState.forgeAssignee(best);
@@ -401,7 +406,7 @@ public final class ForgeProjectPlanner {
                 Set<Integer> next = new HashSet<>(path);
                 next.add(recipe.recipeId);
                 String stepAssignee = !includeProgress || boughtDaily ? null
-                        : recipe.isMysticForge() ? assignForge(available, recipe)
+                        : recipe.isMysticForge() ? assignForge(available, recipe, ctx.itemFacts())
                         : recipe.source == RecipeSource.ORDINARY ? assignOrdinary(available, ctx, recipe) : null;
                 for (Ingredient ingredient : recipe.ingredients) {
                     children.add(recipePart(ingredient.itemId, mul(ingredient.count, crafts), null, depth + 1,
@@ -963,7 +968,7 @@ public final class ForgeProjectPlanner {
          * A Forge step may use Bank stock of every owner plus the carried stock of ONE character: the one holding the
          * most relevant ingredients (deterministic, ties by name). Carried stock of different owners is never pooled.
          */
-        String forgeAssignee(Recipe r) { return assignForge(state, r); }
+        String forgeAssignee(Recipe r) { return assignForge(state, r, ctx.itemFacts()); }
 
         List<Node> craft(Recipe r, long crafts, int depth, Set<Integer> path) {
             return craft(r, crafts, depth, path, r.isMysticForge() ? forgeAssignee(r) : null);

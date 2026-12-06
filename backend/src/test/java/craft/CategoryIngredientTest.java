@@ -101,6 +101,16 @@ class CategoryIngredientTest {
     }
 
     @Test
+    void aCharacterCarryingOnlyAMatchingItemIsTheForgeAssignee() {
+        var inventory = new ForgeProjectPlanner.Inventory(Map.of(ORE, 2), Map.of(), Map.of("Aria", Map.of(500, 1)));
+        var context = new ForgeProjectPlanner.Context(List.of(), null, null, Map.of(500, ASCENDED_SCEPTER));
+        var project = planner.plan(antonina, 1, false, inventory, context, null,
+                Map.of(ORE, new PriceQuote(1, 5)), USE_OWN);
+        assertEquals(1, project.categories().getFirst().owned(), "the carried soulbound scepter is usable by its carrier");
+        assertEquals(0, project.categories().getFirst().missing());
+    }
+
+    @Test
     void theLowestVendorValueIsConsumedFirst() {
         var project = plan(Map.of(500, 1L, 503, 1L, ORE, 2L), USE_OWN);
         assertEquals(List.of(new ForgeProjectPlanner.ConsumedItem(503, 1)), project.categories().getFirst().consumed());

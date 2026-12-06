@@ -159,7 +159,7 @@ public final class ForgeMaterialProgress {
             if (path.contains(recipe.recipeId)) return new Coverage(ownedFraction, false, false, true);
             long crafts = clover ? Math.ceilDiv(ForgeProjectPlanner.mul(missing, 100L), ForgeProjectPlanner.CLOVER_PERCENT)
                     : Math.ceilDiv(missing, (long) recipe.outputCount);
-            String stepAssignee = recipe.isMysticForge() ? ForgeProjectPlanner.assignForge(state, recipe)
+            String stepAssignee = recipe.isMysticForge() ? ForgeProjectPlanner.assignForge(state, recipe, ctx.itemFacts())
                     : recipe.source == RecipeSource.ORDINARY ? ForgeProjectPlanner.assignOrdinary(state, ctx, recipe) : null;
             Set<Integer> next = new HashSet<>(path);
             next.add(recipe.recipeId);
@@ -212,7 +212,7 @@ public final class ForgeMaterialProgress {
             surplus.put(itemId, savedSurplus);
             surplusCredit.put(itemId, savedCredit);
             if (covered || ++visited > ForgeProjectPlanner.MAX_NODES || depth >= ForgeProjectPlanner.MAX_DEPTH) return null;
-            String forge = ForgeProjectPlanner.assignForge(state, recipe);
+            String forge = ForgeProjectPlanner.assignForge(state, recipe, ctx.itemFacts());
             int seed = recipe.selfSeedUnits();
             // The plan's own seed strategy decides: owned seed diverted first, or owned units goal-first and the seed acquired.
             int diverted = ownedSeed && state.consumeInventoryWithBinding(itemId, seed, forge).total() >= seed ? seed : 0;
