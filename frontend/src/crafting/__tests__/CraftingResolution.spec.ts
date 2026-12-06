@@ -328,7 +328,8 @@ describe('CraftingResolution', () => {
       const region = ready({ tree: blockedTree })
 
       // A known zero remains distinct from a missing valuation; resolver codes stay out of the UI.
-      expect(valueLines(region, '0.1')).toEqual(['Value per item: 0c', 'Total value for 2 items: 0c'])
+      // Changed (issue 729): an unvalued node (UNVALUED_NONTRADEABLE) now shows "?" instead of 0c.
+      expect(valueLines(region, '0.1')).toEqual(['Value per item: ?', 'Total value for 2 items: ?'])
       expect(valueLines(region, '0.0')).toEqual(['Value per item: —', 'Total value for 4 items: —'])
       expect(ownFacts(region, '0.0', 'node-player-status')[0]).toContain('Not available on TP')
       expect(region.find('[data-test="node-technical-details"]').exists()).toBe(false)

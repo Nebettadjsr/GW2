@@ -22,14 +22,22 @@ describe('Market tables layout', () => {
     expect(cell.textContent).not.toContain(',')
   })
 
-  it('placesTheUnvaluedHintInTheMaterialsCellAfterTheAmountGroup', () => {
+  // Changed: the unvalued hint is now a short inline "⚠" inside .money-line, not a block below it.
+  it('placesTheUnvaluedMarkInlineAfterTheMaterialsAmountWithHoverText', () => {
     const wrapper = profitTable([{ ...profitableRow, unvaluedOwnedInput: true }])
-    const cell = wrapper.find('[data-test="materials"]')
-    const hint = cell.find('[data-test="unvalued-owned-input"]')
-    expect(hint.exists()).toBe(true)
-    expect(cell.find('.money-line [data-test="unvalued-owned-input"]').exists()).toBe(false)
-    expect(cell.element.children[0]!.classList.contains('money-line')).toBe(true)
-    expect(css).toMatch(/\.market-table td > \.unvalued-note\s*\{[^}]*display:\s*block;[^}]*white-space:\s*normal/)
+    const hint = wrapper.find('[data-test="materials"] .money-line [data-test="unvalued-owned-input"]')
+    expect(hint.text()).toBe('⚠')
+    expect(hint.attributes('title')).toBe('A material has no TP Price')
+    expect(css).not.toMatch(/td > \.unvalued-note/)
+  })
+
+  it('placesTheUnvaluedMarkInlineAfterTheDiscoveryMaterialsAmountWithHoverText', () => {
+    const wrapper = mount(DiscoveryTable, {
+      props: { rows: [{ ...profitableRow, unvaluedOwnedInput: true }], sortKey: 'outputName', sortDirection: 'asc', selectedRecipeId: null }
+    })
+    const hint = wrapper.find('[data-test="discovery-materials"] .money-line [data-test="discovery-unvalued-owned-input"]')
+    expect(hint.text()).toBe('⚠')
+    expect(hint.attributes('title')).toBe('A material has no TP Price')
   })
 
   it('keepsTheProfitAmountAndItsMarkersInOneNowrapGroup', () => {
