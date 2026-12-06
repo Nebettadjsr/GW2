@@ -321,14 +321,14 @@ Owner decision, 2026-12-01. Every result list with display filters (Crafting Pro
   info button (Bank, Materials, Characters, Crafting Profit, Crafting Discovery, Mystic Forge, Ecto
   Salvage) has one title row: the page title on the left, the buttons on the right **in the same row**,
   never below it or elsewhere on the page. From the right edge: a **fixed-width info place** holding
-  the page's info buttons (About TP prices, About setting aside, later Page mechanics), sized for the
+  the page's info buttons (About TP prices, About setting aside, Details for nerds), sized for the
   widest set any page uses and reserved even when a page has none; a small gap; **Refresh**; then
   **Back** where the page has one. So Refresh stands at exactly the same position on every page,
   whatever info button follows it. The stale/loading label of section 4 sits left of these buttons in
   its reserved place. Nothing in the row shifts when a label appears. Characters' Refresh moves from
   below the sort selector into this row.
 - **Action vs. info buttons.** Back and Refresh are actions: the existing thick yellow-bordered
-  `.button--refresh` look. Info buttons (About TP prices, About setting aside, Page mechanics) have the
+  `.button--refresh` look. Info buttons (About TP prices, About setting aside, Details for nerds) have the
   same height, a thin border and gold text that never takes the action colour. They open a dialog and
   change nothing.
   A **lone (i)** (an (i) button with no text beside the glyph: Expert mode, "includes selling from your
@@ -408,11 +408,18 @@ Owner decision, 2026-12-01. Every result list with display filters (Crafting Pro
   yet." (replaces the longer text).
 - **Ecto Salvage.** The paragraphs "Already own the Ectos? …" and "Ectos are rounded up …" move behind
   an (i) beside the price choice and beside the Luck table respectively.
-- **Page mechanics.** Crafting Profit, Crafting Discovery, Mystic Forge and Ecto Salvage get an info
-  button **Page mechanics** that opens a wide (about 600–700px), tall (up to 80% of the window),
-  scrolling dialog: a long list of bold keywords, each with one to three terse technical bullets,
-  covering every rule the page's calculation applies. The texts come from DOMAIN_SPEC and the code and
-  are owner-reviewed per page before they ship; the nightly drift check compares them with the code.
+- **Details for nerds.** Crafting Profit, Crafting Discovery, Mystic Forge and Ecto Salvage get a
+  labelled info button **Details for nerds** (`.button--info`, accessible name "Details for nerds";
+  hooks `nerds-trigger`, `nerds-dialog`, `nerds-close`). It stands in the title row's info place
+  directly right of the page's existing info button (About TP prices, or the TP price disclaimer on
+  Discovery and Forge) and shows always, also before a result exists, so nothing shifts when the TP
+  button appears. The info place is 22rem wide from 700px up on every page alike. The button opens the
+  shared `InfoDialog`: dimmed backdrop, as tall as the window minus a small margin with the content
+  scrolling inside, 686px wide (10 Bank tiles of 60px with 4px gaps plus padding), never wider than the
+  window. Heading "Details for nerds · <page name>"; ONE column; each keyword is a bold line followed by
+  its bullets as a list; Close at the bottom. The texts live in `shell/nerdsTexts.ts`, are
+  owner-reviewed per page and cover every rule the page's calculation applies; the nightly drift check
+  compares them with the code.
 
 ## 12. Owner decisions of 2026-12-03
 

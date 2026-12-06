@@ -205,6 +205,20 @@ describe('EctoSalvageScreen', () => {
     expect(open.find('[data-test="tp-about-dialog"]').text()).not.toContain('CHECK IN-GAME PRICE')
   })
 
+  it('shows Details for nerds right of the About TP prices button with the Ecto Salvage keywords in order', async () => {
+    const open = await openScreen()
+    const info = open.get('[data-test="page-info"]')
+    const triggers = [...info.element.querySelectorAll('.button--info')].map((e) => e.getAttribute('data-test'))
+    expect(triggers.at(-1)).toBe('nerds-trigger')
+    expect(info.get('[data-test="nerds-trigger"]').text()).toContain('Details for nerds')
+    const dialog = open.get('[data-test="nerds-dialog"]')
+    expect(dialog.get('h2').text()).toBe('Details for nerds · Ecto Salvage')
+    const keywords = dialog.findAll('.nerds__keyword').map((k) => k.text())
+    expect(keywords[0]).toBe('Calculated in your browser')
+    expect(keywords.at(-1)).toBe('Data age')
+    expect(dialog.find('[data-test="nerds-close"]').exists()).toBe(true)
+  })
+
   it('refreshes only Ecto and Dust prices without reloading metadata or account Luck', async () => {
     const open = await openScreen()
     pricesAnswer = {

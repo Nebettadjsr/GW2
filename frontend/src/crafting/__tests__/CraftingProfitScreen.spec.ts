@@ -97,6 +97,20 @@ function isChecked(wrapper: VueWrapper, test: string): boolean {
 }
 
 describe('CraftingProfitScreen', () => {
+  it('shows Details for nerds right of the About TP prices button with the Crafting Profit keywords in order', async () => {
+    const wrapper = await openScreen(new FakeCraftingApi())
+    const info = wrapper.get('[data-test="page-info"]')
+    const triggers = [...info.element.querySelectorAll('.button--info')].map((e) => e.getAttribute('data-test'))
+    expect(triggers.at(-1)).toBe('nerds-trigger')
+    expect(info.get('[data-test="nerds-trigger"]').text()).toContain('Details for nerds')
+    const dialog = wrapper.get('[data-test="nerds-dialog"]')
+    expect(dialog.get('h2').text()).toBe('Details for nerds · Crafting Profit')
+    const keywords = dialog.findAll('.nerds__keyword').map((k) => k.text())
+    expect(keywords[0]).toBe('Recipes')
+    expect(keywords.at(-1)).toBe('Data age')
+    expect(dialog.find('[data-test="nerds-close"]').exists()).toBe(true)
+  })
+
   // Changed: the list note was replaced by the gold "About TP prices" button (UI_SPEC AC-OB-UI-2, AC-OB-UI-5).
   it('shows the About TP prices button instead of the red warning or a note', async () => {
     const wrapper = await openScreen(new FakeCraftingApi())

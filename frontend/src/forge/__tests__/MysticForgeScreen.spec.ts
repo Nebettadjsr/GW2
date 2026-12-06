@@ -81,6 +81,19 @@ async function mounted(manual = false) {
 }
 
 describe('navigation and helpers', () => {
+  it('shows Details for nerds right of the TP price disclaimer with the Mystic Forge keywords in order', async () => {
+    const w = await mounted()
+    const info = w.get('[data-test="page-info"]')
+    const triggers = [...info.element.querySelectorAll('.button--info')].map((e) => e.getAttribute('data-test'))
+    expect(triggers).toEqual(['tp-price-disclaimer-trigger', 'nerds-trigger'])
+    const dialog = w.get('[data-test="nerds-dialog"]')
+    expect(dialog.get('h2').text()).toBe('Details for nerds · Mystic Forge')
+    const keywords = dialog.findAll('.nerds__keyword').map((k) => k.text())
+    expect(keywords[0]).toBe('Recipe list')
+    expect(keywords.at(-1)).toBe('Data age')
+    w.unmount()
+  })
+
   it('places Mystic Forge between Crafting Discovery and Ecto Salvage', () => {
     const ids = DESTINATIONS.map((d) => d.id)
     expect(ids.indexOf('forge')).toBe(ids.indexOf('discovery') + 1)
@@ -226,7 +239,8 @@ describe('Mystic Forge overview', () => {
     await search.setValue('Gift of Battle')
     expect(w.findAll('[data-test="forge-row"]').map((r) => r.text())).toEqual([
       expect.stringContaining('Gift Coat'), expect.stringContaining('Sunrise Longbow')])
-    expect(w.text()).not.toContain('Mystic Coin')
+    // Changed: the page now also holds the Details for nerds text, which mentions Mystic Coin; check the recipe rows only.
+    expect(w.findAll('[data-test="forge-row"]').map((r) => r.text()).join(' ')).not.toContain('Mystic Coin')
     await search.setValue('mystic coin')
     expect(w.findAll('[data-test="forge-row"]')).toHaveLength(1)
     await search.setValue('unicorn tears')
