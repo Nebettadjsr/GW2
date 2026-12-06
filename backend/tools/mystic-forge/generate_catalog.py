@@ -95,22 +95,37 @@ def one_int(v):
     return v[0] if isinstance(v, list) and len(v) == 1 and type(v[0]) is int else None
 
 
+# Mirrors CategoryRules in the backend: the id-less ingredient names that the Java side knows how to match.
+RARITIES = {"basic", "fine", "masterwork", "rare", "exotic", "ascended", "legendary"}
+WEAPONS = {"axe", "dagger", "focus", "greatsword", "hammer", "harpoon gun", "longbow", "mace", "pistol", "rifle",
+           "scepter", "shield", "shortbow", "spear", "staff", "sword", "torch", "trident", "warhorn"}
+RANDOM_GROUPS = {"charm (ingredient)", "symbol (ingredient)"}  # one random recipe per group, see random_groups()
+
+
+def is_category_name(lower):
+    rarity, _, weapon = lower.partition(" ")
+    return lower in RANDOM_GROUPS or lower == "relic" or (rarity in RARITIES and weapon in WEAPONS)
+
+
 def smw_slots(printouts):
-    """{index: (qty, id, lowername)} or a reason string. Exactly the four unique indices 1..4 are required."""
+    """{index: (qty, id, lowername, name)} or a reason string. Exactly the four unique indices 1..4 are required.
+    A slot with a name and no id whose name fits a category rule has id None (a category ingredient)."""
     slots = {}
     for rec in printouts.get("Has ingredient with id", []):
         idx = one_int(rec.get("Has ingredient index", {}).get("item"))
         qty = one_int(rec.get("Has ingredient quantity", {}).get("item"))
-        iid = one_int(rec.get("Has ingredient id", {}).get("item"))
+        raw_id = rec.get("Has ingredient id", {}).get("item")
+        iid = one_int(raw_id)
         names = rec.get("Has ingredient name", {}).get("item", [])
         name = names[0].get("fulltext") if len(names) == 1 and isinstance(names[0], dict) else None
-        if idx is None or qty is None or iid is None or not name:
+        category = iid is None and raw_id == [] and bool(name) and is_category_name(canonical(name.strip().lower()))
+        if idx is None or qty is None or (iid is None and not category) or not name:
             return "ingredient slot missing index/quantity/id/name"
         if idx in slots:
             return "duplicate ingredient slot index %d" % idx
-        if qty <= 0 or iid <= 0:
+        if qty <= 0 or (iid is not None and iid <= 0):
             return "nonpositive ingredient quantity or id"
-        slots[idx] = (qty, iid, canonical(name.strip().lower()))
+        slots[idx] = (qty, iid, canonical(name.strip().lower()), name.strip())
     if sorted(slots) != [1, 2, 3, 4]:
         return "ingredient slot indices are not exactly 1..4"
     return slots
@@ -144,7 +159,34 @@ def midpoint(low, high):
 def matches_slot(ingredient, slot):
     """A named ingredient matches the SMW slot by quantity and name, an #ask ingredient by quantity and item id."""
     qty, ref = ingredient
-    return qty == slot[0] and ref == (slot[1] if isinstance(ref, int) else slot[2])
+    return qty == slot[0] and ref == (slot[1] if isinstance(ref, int) and slot[1] is not None else slot[2])
+
+
+def random_groups(candidates, excluded, exreasons):
+    """Three Charm (or Symbol) rows are one random recipe on the wiki: 3 of the category + a Philosopher's Stone make
+    one random item of the group. The row with the lowest forge id keeps it (outputs = the group's output items); the
+    others are excluded as "same random recipe as forge id N"."""
+    groups = defaultdict(list)
+    for r in candidates:
+        cats = r.get("categoryIngredients", [])
+        if len(cats) == 1 and cats[0]["name"].lower() in RANDOM_GROUPS:
+            groups[(cats[0]["name"].lower(), json.dumps(r["ingredients"]), cats[0]["count"], r["outputCount"])].append(r)
+    dropped = set()
+    for rows in groups.values():
+        rows.sort(key=lambda r: r["forgeId"])
+        outs = list(dict.fromkeys(r["outputItemId"] for r in rows))
+        if len(outs) < 2:
+            continue
+        keep = rows[0]
+        keep["outputKind"] = RANDOM_ITEM
+        keep["outputs"] = [{"itemId": o} for o in outs]
+        keep.pop("yield", None)
+        for r in rows[1:]:
+            reason = "same random recipe as forge id %d" % keep["forgeId"]
+            excluded[reason] += 1
+            exreasons.append((r["page"], reason))
+            dropped.add(id(r))
+    return [r for r in candidates if id(r) not in dropped]
 
 
 def build(raw, pages, facts, rawsha, tplsha):
@@ -217,9 +259,17 @@ def build(raw, pages, facts, rawsha, tplsha):
         rec = {"forgeId": forge, "page": key, "revision": info["revision"], "outputItemId": out,
                "outputCount": qty, "ingredients": None, "_tpl": tpl}
         agg = {}
+        categories = {}
         for i in (1, 2, 3, 4):
-            agg[slots[i][1]] = agg.get(slots[i][1], 0) + slots[i][0]
+            qty_i, id_i, lower_i, name_i = slots[i]
+            if id_i is None:
+                entry_c = categories.setdefault(lower_i, {"name": name_i, "count": 0, "wikiPage": name_i})
+                entry_c["count"] += qty_i
+            else:
+                agg[id_i] = agg.get(id_i, 0) + qty_i
         rec["ingredients"] = [[k, v] for k, v in agg.items()]
+        if categories:
+            rec["categoryIngredients"] = list(categories.values())
         if outputs:
             rec["outputKind"] = RANDOM_ITEM
             rec["outputs"] = [{"itemId": i} for i in outputs]
@@ -237,6 +287,7 @@ def build(raw, pages, facts, rawsha, tplsha):
         elif entry["sectionRandom"] or RANDOM_WORDS.search(f.get("name", "")) or RANDOM_WORDS.search(tpl):
             rec["outputKind"] = UNKNOWN
         candidates.append(rec)
+    candidates = random_groups(candidates, excluded, exreasons)
     byid = defaultdict(list)
     for r in candidates:
         byid[r["forgeId"]].append(r)
