@@ -289,6 +289,16 @@ prices" instead; the word "order book" appears nowhere on the page.
 - **AC-OB-UI-7 Profit filter.** The display filter is labelled "Hide profit ≤ 0" and hides a row whose
   profit per craft **or** total profit is 0 or less (the active-filter text reads "hiding a profit of 0 or
   less"). So a loss row is listed only when the player turns the filter off; the filter is never bypassed.
+- **AC-OB-UI-8 Not tradeable output (owner decision, 2026-12-06).** A row with `outputTradeable === false`
+  shows an unknown value, not a loss, in Crafting Profit and Crafting Discovery. List: Sell value "?", ROI
+  "?", Profit as the amount without minus sign in muted grey followed by a "*" whose hover/focus text is
+  "Item not tradeable". Discovery has no amount for these rows, so there Sell value, Profit and ROI all show
+  "?" (Profit with the "*"). Sorting by Profit, ROI or Sell value places these rows as if their value were
+  just above 0: between the gains and the rows with 0 or a loss, in both directions, never at the bottom.
+  "Hide profit ≤ 0" does not hide them. Detail: Total sell value "?"; "Profit before TP fees" and "Profit
+  after 15% TP fees" show the amount without minus sign in grey followed by " *" (Discovery: "? *"), and one
+  line "* Item not tradeable" follows the calculation. The crafting tree and "Materials still to buy" are
+  unchanged. Tradeable rows are unchanged.
 
 ## 10. Result lists: hidden by filters
 

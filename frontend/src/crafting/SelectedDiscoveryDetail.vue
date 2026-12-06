@@ -7,6 +7,7 @@ import CraftingResolution from './CraftingResolution.vue'
 import { formatCopper, formatSignedCopper, moneyTone, NO_VALUE } from './formatCopper'
 import { materialLabel, recipeLabel, wikiUrl } from './recipeLabel'
 import { formatStackQuantity } from './formatStackQuantity'
+import { NOT_TRADEABLE_NOTE, NOT_TRADEABLE_VALUE } from './marketTable'
 import type { ResolutionPhase } from './useResolutionDetail'
 
 const props = defineProps<{
@@ -82,7 +83,7 @@ const outputQuoteUnavailable = computed(() =>
             <template v-else>{{ formatCopper(unitPrice) }}</template>
           </dd>
           <dt class="rule strong">Total sell value</dt>
-          <dd class="numeric rule strong"><span class="calc-positive" data-test="discovery-detail-output-revenue">{{ formatCopper(personalRow?.totalSellValueCopper ?? null) }}</span></dd>
+          <dd class="numeric rule strong"><span class="calc-positive" data-test="discovery-detail-output-revenue">{{ row.outputTradeable === false ? NOT_TRADEABLE_VALUE : formatCopper(personalRow?.totalSellValueCopper ?? null) }}</span></dd>
           <dt class="rule">Own materials</dt>
           <dd class="numeric rule calc-negative" data-test="discovery-detail-own-materials">{{ formatCopper(personalRow?.totalMatsSellValueCopper ?? null) }}</dd>
           <dt>Bought materials</dt>
@@ -90,14 +91,15 @@ const outputQuoteUnavailable = computed(() =>
           <dt class="strong">All materials</dt>
           <dd class="numeric strong calc-negative" data-test="discovery-detail-all-materials">{{ formatCopper(personalRow?.totalMaterialsCopper ?? null) }}</dd>
           <dt class="meta rule" data-test="discovery-detail-profit-before-fee-label">Profit before TP fees</dt>
-          <dd class="numeric meta rule" data-test="discovery-detail-profit-before-fee">{{ formatSignedCopper(personalRow?.totalProfitBeforeFeeCopper ?? null) }}</dd>
+          <dd class="numeric meta rule" data-test="discovery-detail-profit-before-fee">{{ row.outputTradeable === false ? `${NOT_TRADEABLE_VALUE} *` : formatSignedCopper(personalRow?.totalProfitBeforeFeeCopper ?? null) }}</dd>
           <dt class="strong">Profit <span data-test="discovery-detail-fee-note">after 15% TP fees</span></dt>
           <dd class="numeric strong">
-            <span :class="`money money--${moneyTone(personalRow?.totalProfitCopper ?? null)}`" data-test="discovery-detail-profit">
-              {{ formatSignedCopper(personalRow?.totalProfitCopper ?? null) }}
+            <span :class="row.outputTradeable === false ? 'money money--none not-tradeable-amount' : `money money--${moneyTone(personalRow?.totalProfitCopper ?? null)}`" data-test="discovery-detail-profit">
+              {{ row.outputTradeable === false ? `${NOT_TRADEABLE_VALUE} *` : formatSignedCopper(personalRow?.totalProfitCopper ?? null) }}
             </span>
           </dd>
         </dl>
+        <p v-if="row.outputTradeable === false" class="meta" data-test="discovery-detail-not-tradeable-note">* {{ NOT_TRADEABLE_NOTE }}</p>
         <p v-if="row.unvaluedOwnedInput || personalRow?.unvaluedOwnedInput" class="value-note"
           data-test="discovery-detail-unvalued-owned-input">{{ UNVALUED_MATERIAL_NOTE }}</p>
       </section>
@@ -127,6 +129,7 @@ const outputQuoteUnavailable = computed(() =>
 </template>
 
 <style scoped>
+.not-tradeable-amount { color: var(--color-muted); }
 .detail { display: flex; flex-direction: column; gap: var(--space-4); }
 .detail > * + * { margin-top: 0; }
 .detail__heading { display: flex; align-items: center; gap: var(--space-2); }

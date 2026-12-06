@@ -1,5 +1,5 @@
 import type { CraftingRow } from '@/api/types'
-import { formatCopper, formatPercent, formatSignedCopper, moneyTone, type MoneyTone } from './formatCopper'
+import { NO_VALUE, formatCopper, formatPercent, formatSignedCopper, moneyTone, type MoneyTone } from './formatCopper'
 
 /**
  * What the Crafting Profit and Crafting Discovery lists share: the four money columns
@@ -37,17 +37,47 @@ export interface MoneyDisplay {
   profitTone: MoneyTone
   roi: string
   roiTone: MoneyTone
+  /** True for an output that cannot be sold: sell value and ROI are unknown ("?"), profit is marked "*". */
+  notTradeable: boolean
 }
 
-export function moneyDisplay(row: CraftingRow): MoneyDisplay {
+export const NOT_TRADEABLE_VALUE = '?'
+export const NOT_TRADEABLE_NOTE = 'Item not tradeable'
+
+export function isNotTradeable(row: CraftingRow): boolean {
+  return row.outputTradeable === false
+}
+
+/**
+ * A not tradeable output has an unknown value, not a loss: "?" for sell value and ROI, and the profit
+ * amount without its minus sign. `showProfitAmount` is false where the list has no amount (Discovery).
+ */
+export function moneyDisplay(row: CraftingRow, showProfitAmount = true): MoneyDisplay {
+  if (isNotTradeable(row)) {
+    return {
+      materials: formatCopper(row.totalMaterialsCopper),
+      sellValue: NOT_TRADEABLE_VALUE,
+      profit: showProfitAmount ? unsignedCopper(row.totalProfitCopper) : NOT_TRADEABLE_VALUE,
+      profitTone: 'none',
+      roi: NOT_TRADEABLE_VALUE,
+      roiTone: 'none',
+      notTradeable: true
+    }
+  }
   return {
     materials: formatCopper(row.totalMaterialsCopper),
     sellValue: formatCopper(row.totalSellValueCopper),
     profit: formatSignedCopper(row.totalProfitCopper),
     profitTone: moneyTone(row.totalProfitCopper),
     roi: formatPercent(row.roiPercent),
-    roiTone: moneyTone(row.roiPercent)
+    roiTone: moneyTone(row.roiPercent),
+    notTradeable: false
   }
+}
+
+/** The amount of a copper value without its sign; "—" when unknown. */
+export function unsignedCopper(copper: number | null | undefined): string {
+  return copper == null ? NO_VALUE : formatCopper(Math.abs(copper))
 }
 
 /** Output names that more than one row carries; only those rows show their recipe id. */
@@ -88,7 +118,12 @@ export function matchesSearch(row: CraftingRow, searchText: string): boolean {
     .includes(needle)
 }
 
+/** Keys whose value is unknown for a not tradeable output; such rows sort as if just above 0. */
+const NOT_TRADEABLE_SORT_KEYS: readonly string[] = ['totalSellValueCopper', 'totalProfitCopper', 'roiPercent']
+const NOT_TRADEABLE_SORT_VALUE = 0.5
+
 function sortValue(row: CraftingRow, key: string): string | number | null {
+  if (isNotTradeable(row) && NOT_TRADEABLE_SORT_KEYS.includes(key)) return NOT_TRADEABLE_SORT_VALUE
   const value = (row as unknown as Record<string, string | number | null | undefined>)[key]
   return value ?? null
 }

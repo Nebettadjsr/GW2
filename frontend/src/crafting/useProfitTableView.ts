@@ -1,7 +1,7 @@
 import { computed, ref, type ComputedRef, type Ref } from 'vue'
 import type { CraftingRow } from '@/api/types'
 import { useMarketListState } from './useMarketListState'
-import { compareRows, matchesSearch, type MoneySortKey, type SortDirection } from './marketTable'
+import { compareRows, isNotTradeable, matchesSearch, type MoneySortKey, type SortDirection } from './marketTable'
 
 /**
  * Search, display filters, sort, display limit and selection over the rows the backend returned.
@@ -160,6 +160,7 @@ export function useProfitTableView(
   }
 
   function isNonPositiveProfit(row: CraftingRow): boolean {
+    if (isNotTradeable(row)) return false
     return isNonPositive(row.profitCopper) || isNonPositive(row.totalProfitCopper)
   }
 
