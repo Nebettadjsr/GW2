@@ -133,6 +133,7 @@ async function back(): Promise<void> {
                 <span class="forge-row__main">
                   <strong :data-rarity="r.rarity" :style="{ color: itemRarityColor(r.rarity) }" :title="r.name ?? `Item ${r.outputItemId}`">{{ r.name ?? `Item ${r.outputItemId}` }}</strong>
                   <span class="forge-row__note" :title="recipeNote(r)" data-test="forge-row-note">{{ recipeNote(r) }}</span>
+                  <span v-if="r.outcome === 'EXPECTED' || r.outcome === 'UNKNOWN_QUANTITY'" class="forge-row__quantity" data-test="forge-row-quantity">{{ r.outcome === 'EXPECTED' ? `≈${r.expectedMean ?? '?'}` : '?' }} per batch <span class="random-quantity-note" data-test="random-quantity-note" title="Random output quantity">⚠</span></span>
                 </span>
               </span>
               <span v-if="r.outcome !== 'REFERENCE_RANDOM' && (r.buyUnitCopper != null || r.sellUnitCopper != null)" class="forge-row__prices" aria-label="Trading Post prices" data-test="forge-row-prices">
@@ -297,6 +298,8 @@ async function back(): Promise<void> {
 .forge-row:hover { border-color: var(--color-secondary); background: color-mix(in srgb, var(--color-raised) 94%, var(--color-secondary)); }
 .forge-row__header { display: grid; grid-template-columns: 48px minmax(0, 1fr); align-items: start; gap: var(--space-3); min-width: 0; }
 .forge-row__main { display: flex; flex-direction: column; gap: var(--space-1); min-width: 0; }
+.forge-row__quantity { color: var(--color-muted); font-size: var(--text-sm); line-height: 1.4; }
+.random-quantity-note { color: var(--warning, #b26a00); font-size: 0.8em; }
 .forge-row__main strong { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; overflow-wrap: anywhere; line-height: 1.35; }
 .forge-row__note { color: var(--color-muted); font-size: var(--text-sm); line-height: 1.4; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
 .forge-row__prices { display: flex; flex-direction: column; gap: var(--space-1); margin-top: auto; padding-top: var(--space-2); border-top: 1px solid var(--color-border); font-size: var(--text-sm); }
