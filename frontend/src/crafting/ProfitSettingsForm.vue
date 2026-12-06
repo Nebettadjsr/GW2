@@ -254,8 +254,6 @@ function onMaxBuyCopperChange(event: Event): void {
         <span>Use own materials</span>
       </label>
 
-      <slot name="after-own-materials" />
-
       <label class="check-row">
         <input
           type="checkbox"
@@ -265,6 +263,8 @@ function onMaxBuyCopperChange(event: Event): void {
         />
         <span>Allow buying</span>
       </label>
+
+      <slot name="after-allow-buying" />
 
       <label class="check-row">
         <input
@@ -377,10 +377,6 @@ function onMaxBuyCopperChange(event: Event): void {
 
 .check-row--disabled {
   color: var(--color-muted);
-}
-
-.settings__checks > .check-row:first-child {
-  min-height: 2.5rem;
 }
 
 @media (max-width: 700px) {

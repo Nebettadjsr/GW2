@@ -197,14 +197,14 @@ describe('Crafting Profit material protection', () => {
     expect(useMaterialProtection().state.activation).toBe(false)
   })
 
-  it('places the checkbox between Use own materials and Allow buying, unchecked by default', async () => {
+  it('places the checkbox directly under Allow buying, unchecked by default', async () => {
     const w = await open(api())
     const column = w.find('.settings__checks')
     const labels = column.findAll('label').map((l) => l.text())
     expect(labels).toEqual([
       'Use own materials',
-      expect.stringContaining('Exclude set-aside items'),
       'Allow buying',
+      expect.stringContaining('Exclude set-aside items'),
       'Allow daily craft',
       'Expert mode'
     ])
