@@ -160,7 +160,7 @@ Keep brand and semantic roles separate even where hues are related: a crimson pr
 
 **Type scale (owner rule, 2 Dec 2026).** One site-wide scale defined once in shared tokens/classes: page title (H1), box title (small caps), sub-title inside a box, body text, notes (small, muted). Pages do not set their own font sizes or title styles.
 
-**Action vs. info buttons (owner rule, 2 Dec 2026).** Action buttons (Refresh, Back and other page actions) use the thick yellow-bordered refresh look. Info buttons, which only open an explanation and change nothing (About TP prices, About setting aside, Page mechanics), have the same height, a thin border and gold text, and sit after the actions with a small gap. Every popup, dialog and (i) panel closes on Escape and on a click outside it.
+**Action vs. info buttons (owner rule, 2 Dec 2026).** Action buttons (Refresh, Back and other page actions) use the thick yellow-bordered refresh look. Info buttons, which only open an explanation and change nothing (About TP prices, About setting aside, Details for nerds), have the same height, a thin border and gold text, and sit after the actions with a small gap. Every popup, dialog and (i) panel closes on Escape and on a click outside it.
 
 Use a readable sans-serif body face with robust system fallbacks. A restrained fantasy-inspired display face may distinguish page titles or the site identity; keep it out of numeric tables and forms. Limit font families and weights. Body and input text should normally be around 16px, with a clear heading scale and comfortable line height; do not shrink the whole interface to fit mobile. Use tabular numerals and aligned monetary values. Long item names must wrap or have an accessible way to reveal the full name.
 
