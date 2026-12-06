@@ -41,6 +41,7 @@ export function matchesQuery(row: ForgeRecipeRow, words: readonly string[]): boo
   if (words.length === 1 && /^-?\d+$/.test(words[0]!)) {
     const id = Number(words[0])
     return row.outputItemId === id || row.recipeId === id || (row.ingredientIds ?? []).includes(id)
+      || (row.possibleOutputs ?? []).some((item) => item.itemId === id)
   }
   return words.every((w) => searchText(row).includes(w))
 }
@@ -50,7 +51,7 @@ export function searchText(row: ForgeRecipeRow): string {
   return [row.name, row.outputItemId, row.recipeId, row.itemType, row.itemSubtype,
     row.itemSubtype ? forgeSubtypeLabel(row.itemSubtype) : null, row.category, row.rarity, row.weightClass,
     row.materialTier ? `T${row.materialTier}` : null,
-    row.category === 'OTHER' ? otherTypeLabel(otherType(row)) : null, ...(row.ingredientNames ?? [])]
+    row.category === 'OTHER' ? otherTypeLabel(otherType(row)) : null, ...(row.ingredientNames ?? []), ...(row.possibleOutputs ?? []).map((item) => item.name)]
     .filter((part) => part !== null && part !== undefined).join(' ').toLowerCase()
 }
 
