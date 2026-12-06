@@ -264,11 +264,12 @@ def build(raw, pages, facts, rawsha, tplsha):
 
 
 def fetch_json(params, tries=3, timeout=30):
-    url = API + "?" + urllib.parse.urlencode(params)
+    # POST: the wiki's load balancer answers 403 to GET URLs longer than about 2,000 characters (50-title batches).
+    body = urllib.parse.urlencode(params).encode()
     last = None
     for attempt in range(tries):
         try:
-            req = urllib.request.Request(url, headers={"User-Agent": "gw2-forge-catalog-tool/1"})
+            req = urllib.request.Request(API, data=body, headers={"User-Agent": "gw2-forge-catalog-tool/1"})
             with urllib.request.urlopen(req, timeout=timeout) as r:
                 return json.loads(r.read())
         except Exception as e:  # network/HTTP/JSON failures are retried, then abort the refresh

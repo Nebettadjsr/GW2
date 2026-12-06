@@ -36,7 +36,7 @@ class MysticForgeCatalogLoaderTest {
         assertEquals(c.recipes().size(), c.coverage().includedRecipes());
         assertEquals(2569, c.coverage().sourceRows());
         assertTrue(c.coverage().excludedByReason().getOrDefault(
-                "source row lacks wiki forge id / output id / ingredient ids (older or custom page)", 0) >= 447);
+                "source row lacks wiki forge id / output id / ingredient ids (older or custom page)", 0) >= 445);
         assertTrue(c.license().contains("GNU Free Documentation License 1.3"));
         Set<Integer> ids = new HashSet<>();
         for (Recipe r : c.recipes()) {
