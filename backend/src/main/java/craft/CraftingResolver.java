@@ -402,10 +402,8 @@ public class CraftingResolver {
         }
         Recipe recipe = fixedRecipe;
 
-        boolean isDaily = DailyCrafts.isDailyOutput(itemId);
-
-        // Daily outputs may be crafted only when the independent daily-crafts setting permits it.
-        if (isDaily && !ctx.settings.allowDailyCrafts) {
+        // Time-gated outputs are crafted only when the daily-crafts setting is on; then without a limit.
+        if (DailyCrafts.isDailyOutput(itemId) && !ctx.settings.allowDailyCrafts) {
             return blockedNeed(itemId, qtyRequested, BlockedReason.DAILY_LIMIT, recipe, null);
         }
 
@@ -606,8 +604,6 @@ public class CraftingResolver {
             return blockedNeed(itemId, qtyRequested, BlockedReason.CYCLE_DETECTED, recipe, assignedCharacter);
         }
 
-        boolean isDaily = DailyCrafts.isDailyOutput(itemId);
-
         state.beginVisiting(itemId);
 
         ResolvedNeed craftResult = new ResolvedNeed(itemId, qtyRequested);
@@ -624,29 +620,13 @@ public class CraftingResolver {
             // Net guaranteed output of t batches = t*min - (t-1)*seed; fractional mean is never stock.
             boolean promotion = isPromotion(recipe);
             int seedUnits = promotion ? recipe.selfSeedUnits() : 0;
-            int timesNeeded;
+            int times;
             if (promotion) {
                 int gain = recipe.outputCount - seedUnits;
-                timesNeeded = qtyRequested <= recipe.outputCount ? 1
+                times = qtyRequested <= recipe.outputCount ? 1
                         : 1 + ceilDiv(qtyRequested - recipe.outputCount, gain);
             } else {
-                timesNeeded = ceilDiv(qtyRequested, recipe.outputCount);
-            }
-            int times = timesNeeded;
-
-            // At most one daily craft operation is available in this planning state.
-            if (isDaily) {
-                int left = state.dailyLeft(itemId, 1);
-                times = Math.min(timesNeeded, left);
-
-                if (times <= 0) {
-                    craftResult.setQtyBlocked(qtyRequested);
-                    craftResult.setBlockedReason(BlockedReason.DAILY_LIMIT);
-                    craftResult.determineMode();
-                    return craftResult;
-                }
-
-                state.setDailyLeft(itemId, left - times);
+                times = ceilDiv(qtyRequested, recipe.outputCount);
             }
 
             int produced = Math.multiplyExact(times, recipe.outputCount);
@@ -793,11 +773,6 @@ public class CraftingResolver {
 
             if (tracing) {
                 craftResult.traceForWrite().setCraft(times, produced);
-            }
-
-            if (qtySatisfied < qtyRequested) {
-                craftResult.setQtyBlocked(qtyRequested - qtySatisfied);
-                craftResult.setBlockedReason(BlockedReason.DAILY_LIMIT);
             }
 
             craftResult.determineMode();

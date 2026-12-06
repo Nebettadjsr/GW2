@@ -24,7 +24,6 @@ class PlanStateJournalTest {
                 new HashMap<>(Map.of(300, 7)),
                 Map.of("Hero", new HashMap<>(Map.of(400, 3))));
         state.addBuyCost(41);
-        state.setDailyLeft(600, 1);
         return state;
     }
 
@@ -33,7 +32,6 @@ class PlanStateJournalTest {
                 + " bound=" + new java.util.TreeMap<>(s.boundInventorySnapshot())
                 + " charBound=" + new java.util.TreeMap<>(s.characterBoundSnapshot())
                 + " visiting=" + new java.util.TreeSet<>(s.visitingSnapshot())
-                + " daily=" + new java.util.TreeMap<>(s.dailyLeftSnapshot())
                 + " buyCost=" + s.buyCostCopper;
     }
 
@@ -48,7 +46,6 @@ class PlanStateJournalTest {
         state.consumeInventoryWithBinding(300, 7, "Hero");   // account-bound pool, emptied
         state.consumeInventoryWithBinding(400, 2, "Hero");   // character-bound pool
         state.addBuyCost(1000);
-        state.setDailyLeft(600, 0);
         state.beginVisiting(700);
 
         assertFalse(before.equals(snapshot(state)), "the speculative changes should be visible first");

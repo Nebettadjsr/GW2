@@ -13,7 +13,7 @@ public enum ResolutionState {
     /** A required purchase has no usable Trading Post price; it is not a free item. */
     PRICE_UNAVAILABLE,
 
-    /** A daily-limited craft could not be repeated within the day's allowance. */
+    /** A time-gated craft was not allowed because daily crafts are switched off. */
     DAILY_LIMIT,
 
     /**

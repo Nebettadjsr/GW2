@@ -289,7 +289,7 @@ silently-completed calculation. The same principle extends to every reason a cra
 |---|---|
 | `NO_RECIPE` | No valid recipe is available for this item under the current settings. |
 | `BUYING_DISABLED` | A shortfall exists and buying is turned off, so it can't be filled. |
-| `DAILY_LIMIT` | This daily/time-gated craft is disabled or its one available operation has been used. |
+| `DAILY_LIMIT` | This daily/time-gated craft is not performed because daily crafts are off. |
 | `CYCLE_DETECTED` | Resolving this item's ingredients looped back on itself; that path stops rather than recursing forever (§15). |
 | `PRICE_UNAVAILABLE` | A required purchase has no usable Trading Post price. |
 | `RECIPE_NOT_ALLOWED` | The only recipe(s) found aren't allowed in this analysis (wrong discipline/character/context, §29). |
@@ -318,9 +318,9 @@ mechanic. The tool intentionally does **not** track whether you've already used 
 on a given item (§31, decision DQ-005): daily craft state simply isn't part of what gets
 synchronized from the account.
 
-The `allowDailyCrafts` setting controls only daily crafting. When on, the planner may execute one
-daily/time-gated craft operation per output item in a planning state, then continue crafting its
-parents. A recipe's output batch may contain more than one item. When off, those recipes are not
+The `allowDailyCrafts` setting controls only daily crafting. When on, the planner crafts
+daily/time-gated outputs as often as the other settings allow, with no per-plan limit, and continues
+crafting their parents. When off, those recipes are not
 executed. Owned daily items remain usable when `useOwnMats` is on, and Trading Post purchases
 remain controlled solely by `allowBuying`; daily-craft selection never turns buying on. See
 [`DOMAIN_SPEC.md` §32–§33](../DOMAIN_SPEC.md#32-daily-craft-strategy).

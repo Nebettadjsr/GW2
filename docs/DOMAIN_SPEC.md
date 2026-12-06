@@ -1427,10 +1427,14 @@ Daily crafting state is therefore not part of the account model.
 # 32. Daily Craft Strategy
 
 `allowDailyCrafts` controls only whether the planner may execute an available daily/time-gated
-craft. It does not enable buying. An enabled daily craft may be performed at most once per output
-item in one planning state; the recipe's full output batch is produced. Normal parent and higher-
-level crafting then continues. Any further required tradable materials can be bought only when
-`allowBuying` is enabled.
+craft. It does not enable buying. The setting is all or nothing: when it is true, a time-gated output
+is resolved like any other craftable output, crafted as often as the other settings (owned
+materials, buying, budget, material and work bounds) allow, with no per-plan limit on craft
+operations (a recipe needing two Spools of Silk Weaving Thread crafts both). Normal parent and
+higher-level crafting then continues. Any further required tradable materials can be bought only
+when `allowBuying` is enabled. Discovery always runs with daily crafts on, so its time-gated
+intermediates are crafted as often as needed too. Mystic Forge uses its own `DailyMode`, which this
+rule does not change.
 
 When `allowDailyCrafts` is false, the planner does not execute a daily/time-gated recipe. It may
 still consume an already-owned daily item when `useOwnMats` is true, or buy the requirement when
@@ -1665,7 +1669,7 @@ contract fields. Their meanings are:
 | `NONE` | No blocking reason was reported. It does not itself promise that any craft was counted; `craftableCount` carries that information. |
 | `NO_RECIPE` | A required item had no usable recipe path. |
 | `BUYING_DISABLED` | A required item could not be bought because buying was disabled. Other allowed acquisition paths are independent. |
-| `DAILY_LIMIT` | A required daily/time-gated craft or amount could not be performed under the applicable daily allowance. Already available daily materials and successful crafts remain valid. |
+| `DAILY_LIMIT` | A required daily/time-gated craft was not performed because `allowDailyCrafts` is off. Already available daily materials and successful crafts remain valid. |
 | `CYCLE_DETECTED` | The attempted recipe dependency path depends on an item/recipe already active in that path. |
 | `PRICE_UNAVAILABLE` | A required purchase quote was missing or unusable. A missing price is not a zero price. |
 | `RECIPE_NOT_ALLOWED` | A recipe was rejected by recipe/allowed-set restrictions or coordinated character eligibility. |
@@ -1693,8 +1697,8 @@ are owned, surplus-reused, crafted or purchased. Each candidate recipe has indep
 and a speculative alternative that is abandoned releases its demand. Multiplication, ceiling
 division and accumulated demand are validated before stock is consumed, a price applied or a
 requirement descended into; the first excess ends that attempt at once. An excess rejects the whole
-affected root attempt (never a truncated recipe) and rolls back inventory, surplus, daily
-allowances, costs and demand; a valid alternative recipe or direct purchase that fits is still
+affected root attempt (never a truncated recipe) and rolls back inventory, surplus,
+costs and demand; a valid alternative recipe or direct purchase that fits is still
 preferred. Profit keeps earlier fully accepted batches as a smaller valid plan, the failed next
 attempt adding nothing (the 250-craft maximum is unchanged); Discovery, being one attempt, is
 blocked entirely. Independently, every copper product, sum, comparison, revenue, fee and profit is
@@ -2018,8 +2022,9 @@ Prefer a valid recipe from the same crafting discipline as the parent recipe. If
 
 ## DQ-004 — Daily crafts
 
-`allowDailyCrafts` independently controls whether one available daily craft operation may be
-performed per output item in a planning state. When disabled, daily outputs are not crafted.
+`allowDailyCrafts` independently controls whether time-gated outputs are crafted at all: on means
+as often as the other settings allow (no per-plan limit), off means never. When disabled, daily
+outputs are not crafted.
 Owned stock remains governed only by `useOwnMats`, and Trading Post purchases remain governed only
 by `allowBuying`.
 
