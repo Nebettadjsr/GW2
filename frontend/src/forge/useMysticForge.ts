@@ -51,7 +51,7 @@ export function searchText(row: ForgeRecipeRow): string {
   return [row.name, row.outputItemId, row.recipeId, row.itemType, row.itemSubtype,
     row.itemSubtype ? forgeSubtypeLabel(row.itemSubtype) : null, row.category, row.rarity, row.weightClass,
     row.materialTier ? `T${row.materialTier}` : null,
-    row.category === 'OTHER' ? otherTypeLabel(otherType(row)) : null, ...(row.ingredientNames ?? []), ...(row.possibleOutputs ?? []).map((item) => item.name)]
+    row.category === 'OTHER' ? otherTypeLabel(otherType(row)) : null, ...(row.ingredientNames ?? []), ...(row.categoryIngredients ?? []), ...(row.possibleOutputs ?? []).map((item) => item.name)]
     .filter((part) => part !== null && part !== undefined).join(' ').toLowerCase()
 }
 

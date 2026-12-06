@@ -1,10 +1,11 @@
 <script setup lang="ts">
 import { computed } from 'vue'
-import type { ForgeRecipePart } from '@/api/types'
+import type { ForgeCategoryLine, ForgeRecipePart } from '@/api/types'
 import { formatCopper } from '@/crafting/formatCopper'
+import ForgeCategoryEntry from './ForgeCategoryEntry.vue'
 import ForgeRecipeItem from './ForgeRecipeItem.vue'
 
-const props = defineProps<{ tree: ForgeRecipePart; showProgress: boolean }>()
+const props = defineProps<{ tree: ForgeRecipePart; showProgress: boolean; categories?: ForgeCategoryLine[] }>()
 
 interface RecipeRow {
   key: string
@@ -30,6 +31,8 @@ const rows = computed(() => {
   return result
 })
 
+const lastKey = computed(() => rows.value[rows.value.length - 1]?.key)
+
 function name(node: ForgeRecipePart): string {
   return node.item.name ?? `Item ${node.item.itemId}`
 }
@@ -52,10 +55,13 @@ function name(node: ForgeRecipePart): string {
           </template>
         </td>
         <td class="recipe-materials">
-          <ul v-if="row.materials.length" class="material-list">
+          <ul v-if="row.materials.length || (row.key === lastKey && categories?.length)" class="material-list">
             <li v-for="(material, index) in row.materials" :key="`${material.item.itemId}-${index}`">
               <ForgeRecipeItem :part="material" :show-progress="showProgress" />
             </li>
+            <template v-if="row.key === lastKey">
+              <li v-for="line in categories" :key="`category-${line.name}`"><ForgeCategoryEntry :line="line" :show-progress="showProgress" /></li>
+            </template>
           </ul>
           <div v-if="row.primary && (row.primary.currencies.length || row.primary.copper !== null)" class="material-list">
             <ForgeRecipeItem v-for="currency in row.primary.currencies" :key="currency.currencyId" :part="currency" :show-progress="showProgress" />
