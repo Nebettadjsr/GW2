@@ -432,7 +432,7 @@ def build(raw, pages, facts, rawsha, tplsha, name_ids=None):
             "excludedRows": sum(excluded.values()),
             "excludedByReason": dict(sorted(excluded.items())),
             "rowsMissingNewFields": excluded["source row lacks wiki forge id / output id / ingredient ids (older or custom page)"],
-            "note": "Lists every wiki recipe the generator can identify; uncertain ones are marked: a random quantity without a verified mean carries its midpoint (meanSource MIDPOINT), one without numbers is UNKNOWN_QUANTITY, several possible output items are RANDOM_ITEM.",
+            "note": "Lists every wiki Mystic Forge recipe the generator can identify; uncertain ones are marked: a random quantity without a verified mean carries its midpoint (meanSource MIDPOINT), one without numbers is UNKNOWN_QUANTITY, several possible output items are RANDOM_ITEM.",
         },
         "recipes": recipes,
     }
