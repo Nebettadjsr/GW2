@@ -39,7 +39,7 @@ public final class MysticForgeCatalog {
 
     public MysticForgeCatalog(List<Recipe> recipes, int excludedCount, String source) {
         this(recipes, Map.of(), new Coverage(recipes.size() + excludedCount, recipes.size(),
-                (int) recipes.stream().filter(r -> !r.hasExpectedYield()).count(),
+                (int) recipes.stream().filter(r -> !r.hasExpectedYield() && !r.unknownQuantity).count(),
                 (int) recipes.stream().filter(Recipe::hasExpectedYield).count(),
                 excludedCount == 0 ? Map.of() : Map.of("unspecified", excludedCount)), source, "", STATUS_OK);
     }
@@ -87,15 +87,16 @@ public final class MysticForgeCatalog {
     public String fingerprint() { return fingerprint; }
 
     private String computeFingerprint() {
-        StringBuilder sb = new StringBuilder("forge-catalog-v2|").append(status).append('|').append(source);
+        StringBuilder sb = new StringBuilder("forge-catalog-v3|").append(status).append('|').append(source);
         Map<Integer, Recipe> sorted = new TreeMap<>();
         for (Recipe r : recipes) sorted.put(r.recipeId, r);
         for (Recipe r : sorted.values()) {
             sb.append("\nR").append(r.recipeId).append(':').append(r.outputItemId).append('x').append(r.outputCount);
             if (r.expectedYield != null) {
-                sb.append(" Y").append(r.expectedYield.mean().stripTrailingZeros().toPlainString())
+                sb.append(' ').append(r.expectedYield.meanSource()).append(" Y").append(r.expectedYield.mean().stripTrailingZeros().toPlainString())
                         .append('/').append(r.expectedYield.min()).append('/').append(r.expectedYield.max());
             }
+            if (r.unknownQuantity) sb.append(" UNKNOWN_QUANTITY");
             for (Ingredient i : r.ingredients) sb.append(" I").append(i.itemId).append('x').append(i.count);
             for (CurrencyRequirement c : r.currencies) sb.append(" C").append(c);
             Provenance p = provenance.get(r.recipeId);

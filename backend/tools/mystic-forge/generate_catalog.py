@@ -29,6 +29,8 @@ API = "https://wiki.guildwars2.com/api.php"
 SMW_QUERY = ("[[Has recipe source::Mystic forge]]|?Has output quantity|?Has output game id|?Has ingredient with id"
              "|?Has mystic forge id|?Has canonical name|limit=50")
 PAGE = 50
+CLOVER_ID = 19675  # the three Mystic Clover rows are covered by the backend's ForgeReferenceRecipes
+UNKNOWN = "UNKNOWN_QUANTITY"
 STONE = "philosopher's stone"
 LOWER_DUSTS = {"pile of shimmering dust", "pile of radiant dust", "pile of luminous dust", "pile of incandescent dust"}
 T6_DUST = "pile of crystalline dust"
@@ -132,6 +134,12 @@ def yield_category(f, seed_name, slots, qty, upper):
     return None
 
 
+def midpoint(low, high):
+    """(low+high)/2 as an exact decimal string: "4", "8.5"."""
+    total = low + high
+    return str(total // 2) if total % 2 == 0 else "%d.5" % (total // 2)
+
+
 def matches_slot(ingredient, slot):
     """A named ingredient matches the SMW slot by quantity and name, an #ask ingredient by quantity and item id."""
     qty, ref = ingredient
@@ -154,6 +162,9 @@ def build(raw, pages, facts, rawsha, tplsha):
 
         forge = one_int(pr.get("Has mystic forge id"))
         out = one_int(pr.get("Has output game id"))
+        if out == CLOVER_ID:
+            drop("covered by the Mystic Clover reference")
+            continue
         if forge is None or out is None or not pr.get("Has ingredient with id"):
             drop("source row lacks wiki forge id / output id / ingredient ids (older or custom page)")
             continue
@@ -207,17 +218,16 @@ def build(raw, pages, facts, rawsha, tplsha):
         if "upper quantity" in f:
             up = f["upper quantity"]
             if not re.fullmatch(r"\d+", up) or int(up) <= qty:
-                drop("random output with unparseable upper quantity")
-                continue
-            seed = key.split("#")[0].lower()
-            cat = yield_category(f, seed, slots, qty, int(up))
-            if cat is None or cat not in means:
-                drop("random output without a verified mean for its category")
-                continue
-            rec["yield"] = {"category": cat, "mean": means[cat], "min": qty, "max": int(up)}
+                rec["outputKind"] = UNKNOWN  # outputCount stays the known minimum
+            else:
+                seed = key.split("#")[0].lower()
+                cat = yield_category(f, seed, slots, qty, int(up))
+                if cat is not None and cat in means:
+                    rec["yield"] = {"category": cat, "mean": means[cat], "meanSource": "WIKI", "min": qty, "max": int(up)}
+                else:
+                    rec["yield"] = {"mean": midpoint(qty, int(up)), "meanSource": "MIDPOINT", "min": qty, "max": int(up)}
         elif entry["sectionRandom"] or RANDOM_WORDS.search(f.get("name", "")) or RANDOM_WORDS.search(tpl):
-            drop("random quantity without numbers (story pending)")
-            continue
+            rec["outputKind"] = UNKNOWN
         candidates.append(rec)
     byid = defaultdict(list)
     for r in candidates:
@@ -238,9 +248,11 @@ def build(raw, pages, facts, rawsha, tplsha):
             recipes.append(r)
     recipes.sort(key=lambda r: r["forgeId"])
     ey = sum(1 for r in recipes if "yield" in r)
-    cats = Counter(r["yield"]["category"] for r in recipes if "yield" in r)
+    unknown = sum(1 for r in recipes if r.get("outputKind") == UNKNOWN)
+    cats = Counter(r["yield"]["category"] for r in recipes if r.get("yield", {}).get("meanSource") == "WIKI")
+    sources = Counter(r["yield"]["meanSource"] for r in recipes if "yield" in r)
     cat = {
-        "schemaVersion": 1,
+        "schemaVersion": 2,
         "source": {
             "name": "Guild Wars 2 Wiki, Semantic MediaWiki [[Has recipe source::Mystic forge]] + {{recipe}} templates",
             "url": "https://wiki.guildwars2.com/",
@@ -251,12 +263,13 @@ def build(raw, pages, facts, rawsha, tplsha):
                        "(see mystic-forge/NOTICE.md); Guild Wars 2 game assets remain (c) ArenaNet.",
         },
         "coverage": {
-            "sourceRows": len(results), "includedRecipes": len(recipes), "fixedOutput": len(recipes) - ey,
+            "sourceRows": len(results), "includedRecipes": len(recipes), "fixedOutput": len(recipes) - ey - unknown,
+            "unknownQuantity": unknown, "expectedYieldByMeanSource": dict(sorted(sources.items())),
             "expectedYield": ey, "expectedYieldByCategory": dict(sorted(cats.items())),
             "excludedRows": len(results) - len(recipes),
             "excludedByReason": dict(sorted(excluded.items())),
             "rowsMissingNewFields": excluded["source row lacks wiki forge id / output id / ingredient ids (older or custom page)"],
-            "note": "Coverage is the strictly verified subset only; it is not every possible Mystic Forge recipe.",
+            "note": "Lists every wiki recipe the generator can identify; uncertain ones are marked: a random quantity without a verified mean carries its midpoint (meanSource MIDPOINT), one without numbers is UNKNOWN_QUANTITY.",
         },
         "recipes": recipes,
     }
