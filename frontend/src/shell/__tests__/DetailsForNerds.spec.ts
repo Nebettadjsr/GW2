@@ -23,4 +23,14 @@ describe('DetailsForNerds', () => {
     expect(trigger.text()).toContain('Details for nerds')
     expect(wrapper.get('[data-test="nerds-dialog"]').attributes('style')).toContain('min(686px, calc(100% - 2 * var(--space-4)))')
   })
+
+  it('opens with focus on the heading, not on the Close button at the bottom', async () => {
+    const wrapper = mount(DetailsForNerds, { props: { page: 'ecto' }, attachTo: document.body })
+    const dialog = wrapper.get('[data-test="nerds-dialog"]').element as HTMLDialogElement
+    dialog.showModal = () => { dialog.setAttribute('open', '') }
+    await wrapper.get('[data-test="nerds-trigger"]').trigger('click')
+    expect(document.activeElement).toBe(wrapper.get('h2').element)
+    expect(document.activeElement?.textContent).toBe('Details for nerds · Ecto Salvage')
+    wrapper.unmount()
+  })
 })

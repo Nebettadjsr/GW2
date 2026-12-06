@@ -413,10 +413,10 @@ Owner decision, 2026-12-01. Every result list with display filters (Crafting Pro
   hooks `nerds-trigger`, `nerds-dialog`, `nerds-close`). It stands in the title row's info place
   directly right of the page's existing info button (About TP prices, or the TP price disclaimer on
   Discovery and Forge) and shows always, also before a result exists, so nothing shifts when the TP
-  button appears. The info place is 22rem wide from 700px up on every page alike. The button opens the
+  button appears. The info place is 22rem wide from 1024px up on every page alike (below that, 11rem from 700px, and the two buttons stack inside it), so every action stays reachable at 390px. The button opens the
   shared `InfoDialog`: dimmed backdrop, as tall as the window minus a small margin with the content
   scrolling inside, 686px wide (10 Bank tiles of 60px with 4px gaps plus padding), never wider than the
-  window. Heading "Details for nerds · <page name>"; ONE column; each keyword is a bold line followed by
+  window. It opens with focus on its heading, so a long dialog starts at the top. Heading "Details for nerds · <page name>"; ONE column; each keyword is a bold line followed by
   its bullets as a list; Close at the bottom. The texts live in `shell/nerdsTexts.ts`, are
   owner-reviewed per page and cover every rule the page's calculation applies; the nightly drift check
   compares them with the code.

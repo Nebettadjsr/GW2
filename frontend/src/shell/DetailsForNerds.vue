@@ -22,6 +22,7 @@ const PAGE_NAMES: Record<NerdsPage, string> = {
     trigger-label="Details for nerds"
     :heading="`Details for nerds · ${PAGE_NAMES[props.page]}`"
     width="686px"
+    focus-heading
   >
     <section v-for="entry in nerdsTexts[props.page]" :key="entry.keyword" class="nerds__entry">
       <p class="nerds__keyword">{{ entry.keyword }}</p>

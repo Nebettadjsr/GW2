@@ -23,13 +23,16 @@ const props = withDefaults(
     width?: string
     /** Hides the Close button (a lightbox closes through the backdrop, Escape and its own button). */
     hideClose?: boolean
+    /** Opens with keyboard focus on the heading, so a long dialog starts at its top instead of at the Close button. */
+    focusHeading?: boolean
   }>(),
-  { triggerAriaLabel: undefined, describedBy: undefined, tone: 'gold', width: '32rem', hideClose: false }
+  { triggerAriaLabel: undefined, describedBy: undefined, tone: 'gold', width: '32rem', hideClose: false, focusHeading: false }
 )
 
 const dialogId = useId()
 const headingId = `${dialogId}-heading`
 const dialog = ref<HTMLDialogElement | null>(null)
+const headingEl = ref<HTMLElement | null>(null)
 
 /** The element that opened the dialog (the info button or a custom trigger); focus returns to it. */
 let opener: HTMLElement | null = null
@@ -38,6 +41,7 @@ function open(event?: Event): void {
   const origin = event?.currentTarget ?? document.activeElement
   opener = origin instanceof HTMLElement ? origin : null
   dialog.value?.showModal()
+  if (props.focusHeading) headingEl.value?.focus()
 }
 
 function close(): void {
@@ -85,7 +89,7 @@ defineExpose({ open, close })
       @click="onBackdrop"
       @keydown.esc.prevent="close"
     >
-      <h2 :id="headingId" class="info-dialog__heading">{{ props.heading }}</h2>
+      <h2 :id="headingId" ref="headingEl" tabindex="-1" class="info-dialog__heading">{{ props.heading }}</h2>
       <slot />
       <button v-if="!props.hideClose" type="button" :data-test="`${props.testId}-close`" @click="close">Close</button>
     </dialog>
