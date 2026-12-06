@@ -480,7 +480,7 @@ def capture_pages(titles, fetch=fetch_json, pause=time.sleep):
 
 TABLE_INGREDIENT = re.compile(r"\|\s*ingredient\d*\s*=\s*\d+\s+([^|\n{}\[\]<>]+)")
 NAME_PAGES = re.compile(r"Terrier Pup|Eye Infusion$")  # plain rows: Mini Terrier Pups, Jormag/Primordus Left/Right Eye
-NAME_BATCH = 50
+NAME_BATCH = 15  # SMW rejects disjunctions over 16 conditions ("restrictions on query size")
 
 
 def names_to_resolve(pages):

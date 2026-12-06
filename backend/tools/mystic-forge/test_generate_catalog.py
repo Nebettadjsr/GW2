@@ -311,7 +311,7 @@ class Infusion(unittest.TestCase):
         calls = []
         g.resolve_names(["n%d" % i for i in range(120)],
                         fetch=lambda p: calls.append(p) or {"query": {"results": {}}}, pause=lambda s: None)
-        self.assertEqual(len(calls), 3)
+        self.assertEqual(len(calls), -(-120 // g.NAME_BATCH))  # batches of NAME_BATCH (SMW limit)
         with self.assertRaises(SystemExit):
             g.resolve_names(["a"], fetch=lambda p: {}, pause=lambda s: None)
 

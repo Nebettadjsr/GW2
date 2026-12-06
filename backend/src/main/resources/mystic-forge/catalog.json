@@ -3,9 +3,9 @@
  "source": {
   "name": "Guild Wars 2 Wiki, Semantic MediaWiki [[Has recipe source::Mystic forge]] + {{recipe}} templates",
   "url": "https://wiki.guildwars2.com/",
-  "retrievedUtc": "2026-12-06T17:14:54Z",
+  "retrievedUtc": "2026-12-06T21:55:08Z",
   "rawRecipesSha256": "8f832224ba020bbb0adde12b9e99eb233a13c1577678d3329740e0b2efac7b8d",
-  "pageTemplatesSha256": "200559adcf041be72a6661decd36b35d2278ae668c90d2f5431364569f193683",
+  "pageTemplatesSha256": "2d721804a800f917d6d666419e19d6f5dc5ef306eb0af5480d7777dc12c06197",
   "promotionMeansSource": "https://wiki.guildwars2.com/wiki/Mystic_Forge/Material_Promotion",
   "promotionMeansRevision": 3203734,
   "license": "Text/data contributed to the GW2 Wiki: GNU Free Documentation License 1.3 (see mystic-forge/NOTICE.md); Guild Wars 2 game assets remain (c) ArenaNet."
