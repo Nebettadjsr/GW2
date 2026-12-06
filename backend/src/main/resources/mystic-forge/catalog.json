@@ -38,7 +38,7 @@
    "same random recipe as forge id 8910301": 2
   },
   "rowsMissingNewFields": 0,
-  "note": "Lists every wiki recipe the generator can identify; uncertain ones are marked: a random quantity without a verified mean carries its midpoint (meanSource MIDPOINT), one without numbers is UNKNOWN_QUANTITY, several possible output items are RANDOM_ITEM."
+  "note": "Lists every wiki Mystic Forge recipe the generator can identify; uncertain ones are marked: a random quantity without a verified mean carries its midpoint (meanSource MIDPOINT), one without numbers is UNKNOWN_QUANTITY, several possible output items are RANDOM_ITEM."
  },
  "recipes": [
  {"forgeId":963801,"page":"Recipe: Tray of Banana Cream Pies#recipe1","revision":2776767,"outputItemId":9638,"outputCount":1,"ingredients":[[19663,6],[19976,17],[20799,9],[12230,1]]},
