@@ -9,14 +9,16 @@ public final class MysticForgeDtos {
     /**
      * outcome: FIXED (guaranteed output), EXPECTED (output varies around a mean; meanSource WIKI = verified, MIDPOINT =
      * estimate of min..max), UNKNOWN_QUANTITY (random quantity without numbers: outputCount is only the known minimum,
-     * no mean/max/price is claimed), REFERENCE_RANDOM (no yield claimed). meanSource is null unless EXPECTED.
+     * no mean/max/price is claimed), RANDOM_ITEM (one of several items: possibleOutputs lists them, no price or
+     * value is claimed), REFERENCE_RANDOM (no yield claimed). meanSource is null unless EXPECTED.
      */
     public record RecipeRow(int recipeId, int outputItemId, String name, String iconUrl, String itemType,
                             String itemSubtype, String category, String outcome, int outputCount,
                             String expectedMean, Integer expectedMax, Integer buyUnitCopper, Integer sellUnitCopper,
                             String sourcePage, Long sourceRevision, String wikiUrl, int ingredientKinds,
                             String rarity, String weightClass, String pathLabel, Integer materialTier,
-                            List<String> ingredientNames, List<Integer> ingredientIds, String meanSource) { }
+                            List<String> ingredientNames, List<Integer> ingredientIds, String meanSource,
+                            List<Item> possibleOutputs) { }
 
     /** Item-menu membership: item ids that occur in a Mystic Forge recipe / in an ordinary crafting recipe. */
     public record MenuItemSets(List<Integer> forgeItemIds, List<Integer> craftingItemIds) { }
@@ -127,5 +129,6 @@ public final class MysticForgeDtos {
                           SettingsDto settings, OwnValueDto ownValue, CloverEstimateDto clover, long rootOwned,
                           ComparisonDto comparison, List<OwnedItemDto> ownedItems, RecipePartDto recipeTree,
                           MaterialProgressDto materialProgress, List<BaseIngredientDto> baseIngredients,
-                          List<CraftingStepDto> craftingSteps, String meanSource, String wikiUrl) { }
+                          List<CraftingStepDto> craftingSteps, String meanSource, String wikiUrl,
+                          List<Item> possibleOutputs) { }
 }

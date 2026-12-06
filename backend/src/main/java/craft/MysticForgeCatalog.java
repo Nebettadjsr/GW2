@@ -39,7 +39,7 @@ public final class MysticForgeCatalog {
 
     public MysticForgeCatalog(List<Recipe> recipes, int excludedCount, String source) {
         this(recipes, Map.of(), new Coverage(recipes.size() + excludedCount, recipes.size(),
-                (int) recipes.stream().filter(r -> !r.hasExpectedYield() && !r.unknownQuantity).count(),
+                (int) recipes.stream().filter(r -> !r.hasExpectedYield() && !r.unknownQuantity && !r.isRandomItem()).count(),
                 (int) recipes.stream().filter(Recipe::hasExpectedYield).count(),
                 excludedCount == 0 ? Map.of() : Map.of("unspecified", excludedCount)), source, "", STATUS_OK);
     }
@@ -72,6 +72,7 @@ public final class MysticForgeCatalog {
         java.util.TreeSet<Integer> ids = new java.util.TreeSet<>();
         for (Recipe r : recipes) {
             if (r.outputItemId > 0) ids.add(r.outputItemId);
+            for (int id : r.possibleOutputs) if (id > 0) ids.add(id);
             for (Ingredient i : r.ingredients) if (i.itemId > 0) ids.add(i.itemId);
         }
         return ids;
@@ -97,6 +98,7 @@ public final class MysticForgeCatalog {
                         .append('/').append(r.expectedYield.min()).append('/').append(r.expectedYield.max());
             }
             if (r.unknownQuantity) sb.append(" UNKNOWN_QUANTITY");
+            if (r.isRandomItem()) sb.append(" RANDOM_ITEM").append(r.possibleOutputs);
             for (Ingredient i : r.ingredients) sb.append(" I").append(i.itemId).append('x').append(i.count);
             for (CurrencyRequirement c : r.currencies) sb.append(" C").append(c);
             Provenance p = provenance.get(r.recipeId);

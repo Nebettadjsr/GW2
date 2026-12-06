@@ -12,9 +12,10 @@
  },
  "coverage": {
   "sourceRows": 2569,
-  "includedRecipes": 2105,
+  "includedRecipes": 2107,
   "fixedOutput": 1943,
   "unknownQuantity": 52,
+  "randomItem": 2,
   "expectedYieldByMeanSource": {
    "MIDPOINT": 32,
    "WIKI": 78
@@ -26,16 +27,15 @@
    "fineLowerTiers": 28,
    "fineTierFiveToSix": 7
   },
-  "excludedRows": 464,
+  "excludedRows": 462,
   "excludedByReason": {
    "covered by the Mystic Clover reference": 3,
    "ingredient slot missing index/quantity/id/name": 13,
    "no unique matching source template": 1,
-   "random item output (story pending)": 2,
    "source row lacks wiki forge id / output id / ingredient ids (older or custom page)": 445
   },
   "rowsMissingNewFields": 445,
-  "note": "Lists every wiki recipe the generator can identify; uncertain ones are marked: a random quantity without a verified mean carries its midpoint (meanSource MIDPOINT), one without numbers is UNKNOWN_QUANTITY."
+  "note": "Lists every wiki recipe the generator can identify; uncertain ones are marked: a random quantity without a verified mean carries its midpoint (meanSource MIDPOINT), one without numbers is UNKNOWN_QUANTITY, several possible output items are RANDOM_ITEM."
  },
  "recipes": [
  {"forgeId":963801,"page":"Recipe: Tray of Banana Cream Pies#recipe1","revision":2776767,"outputItemId":9638,"outputCount":1,"ingredients":[[19663,6],[19976,17],[20799,9],[12230,1]]},
@@ -893,6 +893,8 @@
  {"forgeId":3701601,"page":"Tome of the Rubicon (Infused)#recipe1","revision":2595794,"outputItemId":37016,"outputCount":1,"ingredients":[[38023,1],[37070,1],[19721,250],[37007,1]]},
  {"forgeId":3701701,"page":"Bowyer's Delight (Infused)#recipe1","revision":2155269,"outputItemId":37017,"outputCount":1,"ingredients":[[38023,1],[37070,1],[19721,250],[37006,1]]},
  {"forgeId":3701901,"page":"Quiver of Swift Flight (Infused)#recipe1","revision":2155273,"outputItemId":37019,"outputCount":1,"ingredients":[[38023,1],[37070,1],[19721,250],[37008,1]]},
+ {"forgeId":3702901,"page":"Prototype Fractal Capacitor (Ascended)#recipe1","revision":3153021,"outputItemId":37029,"outputCount":1,"ingredients":[[38014,1],[37070,1],[20799,40],[37050,1]],"outputKind":"RANDOM_ITEM","outputs":[{"itemId":37029},{"itemId":37025},{"itemId":37028},{"itemId":37027}]},
+ {"forgeId":3705902,"page":"Prototype Fractal Capacitor (Ascended)#recipe2","revision":3153021,"outputItemId":37059,"outputCount":1,"ingredients":[[38014,1],[37070,1],[20796,240],[37050,1]],"outputKind":"RANDOM_ITEM","outputs":[{"itemId":37059},{"itemId":37055},{"itemId":37058},{"itemId":37057}]},
  {"forgeId":3709601,"page":"Crystalline Band (Infused)#recipe1","revision":2700836,"outputItemId":37096,"outputCount":1,"ingredients":[[37075,1],[38024,1],[38023,3],[38014,5]]},
  {"forgeId":3709701,"page":"Ouroboros Loop (Infused)#recipe1","revision":2701071,"outputItemId":37097,"outputCount":1,"ingredients":[[37085,1],[38024,1],[38023,3],[38014,5]]},
  {"forgeId":3709801,"page":"Royal Signet of Doric (Infused)#recipe1","revision":3120720,"outputItemId":37098,"outputCount":1,"ingredients":[[37076,1],[38024,1],[38023,3],[38014,5]]},

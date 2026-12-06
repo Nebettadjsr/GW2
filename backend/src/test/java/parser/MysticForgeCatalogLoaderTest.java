@@ -98,7 +98,8 @@ class MysticForgeCatalogLoaderTest {
         List<Recipe> unknown = c.recipes().stream().filter(r -> r.unknownQuantity).toList();
         assertTrue(unknown.size() > 40, "the 53 numberless rows are listed: " + unknown.size());
         unknown.forEach(r -> assertNull(r.expectedYield));
-        assertEquals(c.coverage().includedRecipes(), c.coverage().fixedOutput() + c.coverage().expectedYield() + unknown.size());
+        assertEquals(c.coverage().includedRecipes(), c.coverage().fixedOutput() + c.coverage().expectedYield() + unknown.size()
+                + c.recipes().stream().filter(Recipe::isRandomItem).count());
         Recipe blade = byOutputPage(c, "Blade Shard#recipe1");
         assertTrue(blade.unknownQuantity);
         assertEquals(10, blade.outputCount);
@@ -217,6 +218,66 @@ class MysticForgeCatalogLoaderTest {
         assertNotEquals(of(rec("1", y)).fingerprint(),
                 of(rec("1", y.replace("MIDPOINT", "WIKI").replace("\"mean\"", "\"category\":\"x\",\"mean\""))).fingerprint());
         assertNotEquals(of(rec("1", "")).fingerprint(), of(rec("1", ",\"outputKind\":\"UNKNOWN_QUANTITY\"")).fingerprint());
+    }
+
+    private static final String OUTPUTS = ",\"outputKind\":\"RANDOM_ITEM\",\"outputs\":%s";
+
+    @Test
+    void bundledCatalogListsTheTwoPrototypeFractalCapacitorsAsRandomItems() {
+        MysticForgeCatalog c = MysticForgeCatalogLoader.bundled();
+        List<Recipe> random = c.recipes().stream().filter(Recipe::isRandomItem).toList();
+        assertEquals(2, random.size());
+        assertEquals(2, c.coverage().includedRecipes() - c.coverage().fixedOutput() - c.coverage().expectedYield()
+                - c.recipes().stream().filter(r -> r.unknownQuantity).count());
+        assertEquals(List.of(37029, 37025, 37028, 37027), random.getFirst().possibleOutputs);
+        assertEquals(37029, random.getFirst().outputItemId);
+        assertTrue(c.itemIds().containsAll(random.getFirst().possibleOutputs));
+        assertTrue(MysticForgeCatalogLoader.referencedItemIds().containsAll(random.getLast().possibleOutputs));
+    }
+
+    @Test
+    void validRandomItemIsAcceptedWithOrWithoutChancesAndIsNotFixedOutput() throws Exception {
+        MysticForgeCatalog c = of(
+                rec("1", OUTPUTS.formatted("[{\"itemId\":10},{\"itemId\":11}]")),
+                rec("2", OUTPUTS.formatted("[{\"itemId\":12,\"chance\":\"0.25\"},{\"itemId\":10,\"chance\":\"1\"}]")));
+        assertEquals(2, c.recipes().size());
+        assertEquals(List.of(10, 11), c.recipes().get(0).possibleOutputs);
+        assertTrue(c.recipes().get(0).isRandomItem());
+        assertFalse(c.recipes().get(0).hasExpectedYield());
+        assertEquals(0, c.coverage().fixedOutput());
+        assertTrue(c.itemIds().containsAll(List.of(10, 11, 12)));
+    }
+
+    @Test
+    void invalidRandomItemsAreRejectedWithCountedReasons() throws Exception {
+        String yield = ",\"yield\":{\"mean\":\"1\",\"meanSource\":\"MIDPOINT\",\"min\":1,\"max\":1}";
+        MysticForgeCatalog c = of(String.join(",",
+                rec("1", OUTPUTS.formatted("[{\"itemId\":10}]")),
+                rec("2", OUTPUTS.formatted("[{\"itemId\":10},{\"itemId\":10}]")),
+                rec("3", OUTPUTS.formatted("[{\"itemId\":11},{\"itemId\":12}]")),
+                rec("4", OUTPUTS.formatted("[{\"itemId\":10,\"chance\":\"1.5\"},{\"itemId\":11}]")),
+                rec("5", OUTPUTS.formatted("[{\"itemId\":10,\"chance\":0.5},{\"itemId\":11}]")),
+                rec("6", OUTPUTS.formatted("[{\"itemId\":10,\"chance\":\"0\"},{\"itemId\":11}]")),
+                rec("7", OUTPUTS.formatted("[{\"itemId\":10},{\"itemId\":11}]") + yield),
+                rec("8", ",\"outputs\":[{\"itemId\":10},{\"itemId\":11}]"),
+                rec("9", OUTPUTS.formatted("[{\"itemId\":10},{\"itemId\":-1}]"))));
+        assertTrue(c.recipes().isEmpty());
+        var by = c.coverage().excludedByReason();
+        assertEquals(1, by.get("rejected at load: random item has fewer than two outputs"));
+        assertEquals(1, by.get("rejected at load: random item has duplicate outputs"));
+        assertEquals(1, by.get("rejected at load: random item outputs lack the output item"));
+        assertEquals(3, by.get("rejected at load: random item output has a bad chance"));
+        assertEquals(1, by.get("rejected at load: random-item recipe has a yield"));
+        assertEquals(1, by.get("rejected at load: outputs on a recipe that is not a random item"));
+        assertEquals(1, by.get("rejected at load: random item output is not an object with a positive itemId"));
+    }
+
+    @Test
+    void fingerprintCoversTheRandomItemOutputs() throws Exception {
+        assertNotEquals(of(rec("1", OUTPUTS.formatted("[{\"itemId\":10},{\"itemId\":11}]"))).fingerprint(),
+                of(rec("1", OUTPUTS.formatted("[{\"itemId\":10},{\"itemId\":12}]"))).fingerprint());
+        assertNotEquals(of(rec("1", "")).fingerprint(),
+                of(rec("1", OUTPUTS.formatted("[{\"itemId\":10},{\"itemId\":11}]"))).fingerprint());
     }
 
     private static MysticForgeCatalog of(String... recipes) throws Exception {

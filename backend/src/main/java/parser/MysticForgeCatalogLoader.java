@@ -33,6 +33,7 @@ public final class MysticForgeCatalogLoader {
     public static final String RESOURCE = "/mystic-forge/catalog.json";
     private static final System.Logger LOG = System.getLogger(MysticForgeCatalogLoader.class.getName());
     private static final String UNKNOWN_QUANTITY = "UNKNOWN_QUANTITY";
+    private static final String RANDOM_ITEM = "RANDOM_ITEM";
     private static final Pattern DECIMAL = Pattern.compile("\\d{1,6}(\\.\\d{1,6})?");
 
     private static final MysticForgeCatalog BUNDLED = load(RESOURCE);
@@ -52,6 +53,7 @@ public final class MysticForgeCatalogLoader {
         all.addAll(craft.VendorAcquisitions.recipes());
         for (craft.Recipe r : all) {
             ids.add(r.outputItemId);
+            ids.addAll(r.possibleOutputs);
             for (craft.Ingredient i : r.ingredients) ids.add(i.itemId);
         }
         for (var ref : craft.ForgeReferenceRecipes.all()) {
@@ -109,7 +111,7 @@ public final class MysticForgeCatalogLoader {
             LOG.log(System.Logger.Level.WARNING, "Mystic Forge catalog rejected recipes at load: " + rejected);
         }
         int expected = (int) out.stream().filter(Recipe::hasExpectedYield).count();
-        int fixed = (int) out.stream().filter(x -> !x.hasExpectedYield() && !x.unknownQuantity).count();
+        int fixed = (int) out.stream().filter(x -> !x.hasExpectedYield() && !x.unknownQuantity && !x.isRandomItem()).count();
         int sourceRows = cov.path("sourceRows").isInt() ? cov.path("sourceRows").intValue() : out.size();
         var coverage = new MysticForgeCatalog.Coverage(sourceRows, out.size(), fixed, expected, excluded);
         JsonNode src = root.path("source");
@@ -145,9 +147,17 @@ public final class MysticForgeCatalogLoader {
         JsonNode kind = r.get("outputKind");
         if (kind != null && !kind.isTextual()) return "malformed outputKind";
         boolean unknown = kind != null && UNKNOWN_QUANTITY.equals(kind.textValue());
-        if (kind != null && !unknown && !"FIXED".equals(kind.textValue())) return "unknown outputKind";
+        boolean randomItem = kind != null && RANDOM_ITEM.equals(kind.textValue());
+        if (kind != null && !unknown && !randomItem && !"FIXED".equals(kind.textValue())) return "unknown outputKind";
         JsonNode y = r.get("yield");
         if (unknown && y != null) return "unknown-quantity recipe has a yield";
+        if (randomItem && y != null) return "random-item recipe has a yield";
+        if (randomItem) {
+            String outputsProblem = outputsProblem(r.get("outputs"), r.path("outputItemId").intValue());
+            if (outputsProblem != null) return outputsProblem;
+        } else if (r.has("outputs")) {
+            return "outputs on a recipe that is not a random item";
+        }
         if (y != null) {
             if (!y.isObject() || !y.path("mean").isTextual() || !DECIMAL.matcher(y.path("mean").textValue()).matches()
                     || !posInt(y.path("min")) || !posInt(y.path("max"))) {
@@ -167,6 +177,27 @@ public final class MysticForgeCatalogLoader {
         return null;
     }
 
+    /** Reason the possible outputs of a random item are invalid, or null. */
+    private static String outputsProblem(JsonNode outputs, int outputItemId) {
+        if (outputs == null || !outputs.isArray() || outputs.size() < 2) return "random item has fewer than two outputs";
+        Set<Integer> ids = new HashSet<>();
+        for (JsonNode o : outputs) {
+            if (!o.isObject() || !posInt(o.path("itemId"))) return "random item output is not an object with a positive itemId";
+            if (!ids.add(o.path("itemId").intValue())) return "random item has duplicate outputs";
+            JsonNode chance = o.get("chance");
+            if (chance != null && !validChance(chance)) return "random item output has a bad chance";
+        }
+        if (!ids.contains(outputItemId)) return "random item outputs lack the output item";
+        return null;
+    }
+
+    /** A decimal string in (0, 1]. */
+    private static boolean validChance(JsonNode chance) {
+        if (!chance.isTextual() || !DECIMAL.matcher(chance.textValue()).matches()) return false;
+        BigDecimal value = new BigDecimal(chance.textValue());
+        return value.signum() > 0 && value.compareTo(BigDecimal.ONE) <= 0;
+    }
+
     private static Recipe toRecipe(JsonNode r) {
         List<Ingredient> ingredients = new ArrayList<>();
         for (JsonNode i : r.path("ingredients")) ingredients.add(new Ingredient(i.get(0).intValue(), i.get(1).intValue()));
@@ -177,6 +208,11 @@ public final class MysticForgeCatalogLoader {
                     new ExpectedYield(new BigDecimal(y.path("mean").textValue()), y.path("min").intValue(),
                             y.path("max").intValue(), meanSource(y)),
                     ingredients);
+        }
+        if (RANDOM_ITEM.equals(r.path("outputKind").textValue())) {
+            List<Integer> outputs = new ArrayList<>();
+            for (JsonNode o : r.path("outputs")) outputs.add(o.path("itemId").intValue());
+            return Recipe.forgeRandomItem(id, r.path("outputItemId").intValue(), r.path("outputCount").intValue(), outputs, ingredients);
         }
         if (UNKNOWN_QUANTITY.equals(r.path("outputKind").textValue())) {
             return Recipe.forgeUnknownQuantity(id, r.path("outputItemId").intValue(), r.path("outputCount").intValue(), ingredients);

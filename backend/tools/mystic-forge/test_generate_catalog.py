@@ -88,7 +88,21 @@ class Classification(unittest.TestCase):
 
     def test_several_output_ids_is_a_random_item(self):
         tpl = self.PLAIN.replace("}}", "|output item id = 500, 501\n}}")
-        self.assertEqual(self.build(tpl)["excludedByReason"], {"random item output (story pending)": 1})
+        cat = g.build({"query": {"results": {"P": row(SLOTS)}}},
+                      {"P": {"revision": 9, "templates": [{"text": tpl, "sectionRandom": False}]}}, FACTS, "a", "b")[0]
+        rec = cat["recipes"][0]
+        self.assertEqual(rec["outputKind"], "RANDOM_ITEM")
+        self.assertEqual(rec["outputs"], [{"itemId": 500}, {"itemId": 501}])
+        self.assertEqual(rec["outputItemId"], 500)
+        self.assertNotIn("yield", rec)
+        cov = cat["coverage"]
+        self.assertEqual((cov["randomItem"], cov["fixedOutput"], cov["excludedByReason"]), (1, 0, {}))
+
+    def test_repeated_or_malformed_output_ids_stay_excluded(self):
+        for ids in ("500, 500", "500, abc"):
+            tpl = self.PLAIN.replace("}}", "|output item id = %s\n}}" % ids)
+            self.assertEqual(self.build(tpl)["excludedByReason"],
+                             {"random item output ids are not distinct positive numbers": 1}, ids)
 
     def test_ask_ingredient_is_matched_by_item_id(self):
         ask = "{{#ask:[[Has context::Item]][[Has game id::14]]|link=none}}"
