@@ -375,10 +375,21 @@ def strip_templates(text):
     return result
 
 
-def recipe_spans(text):
+RECIPE_OPEN = re.compile(r"\{\{\s*recipe\b", re.I)
+# the outer table only: its nested "Infusion craft table group" / "... row" templates are inside its balanced span
+INFUSION_OPEN = re.compile(r"\{\{\s*infusion craft table(?=\s*[|}])", re.I)
+
+
+def infusion_tables(text):
+    """Every balanced, comment-stripped {{Infusion craft table}} template of the page text."""
+    text = re.sub(r"<!--.*?-->", "", text, flags=re.S)
+    return [text[a:b] for a, b in recipe_spans(text, INFUSION_OPEN)]
+
+
+def recipe_spans(text, opener=RECIPE_OPEN):
     out, i = [], 0
     while True:
-        m = re.compile(r"\{\{\s*recipe\b", re.I).search(text, i)
+        m = opener.search(text, i)
         if not m:
             return out
         depth, j = 0, m.start()
@@ -456,13 +467,57 @@ def capture_pages(titles, fetch=fetch_json, pause=time.sleep):
         for title, (resolved, p) in mapped.items():
             rev = p["revisions"][0]
             text = rev["slots"]["main"]["*"]
-            pages[title] = {"revision": rev["revid"], "templates": strip_templates(text)}
+            pages[title] = {"revision": rev["revid"], "templates": strip_templates(text),
+                            "infusionTables": infusion_tables(text)}
             if resolved != title:
                 pages[title]["resolvedTitle"] = resolved
+        print("captured pages %d/%d" % (len(pages), len(titles)), flush=True)
         pause(1)
     if set(pages) != set(titles):
         raise SystemExit("refresh aborted, nothing written: page coverage is not exact")
     return pages
+
+
+TABLE_INGREDIENT = re.compile(r"\|\s*ingredient\d*\s*=\s*\d+\s+([^|\n{}\[\]<>]+)")
+NAME_PAGES = re.compile(r"Terrier Pup|Eye Infusion$")  # plain rows: Mini Terrier Pups, Jormag/Primordus Left/Right Eye
+NAME_BATCH = 50
+
+
+def names_to_resolve(pages):
+    """Ingredient names of every infusion craft table and of the Mini Terrier Pup / Eye recipe templates, plus those
+    plain-row page titles themselves (their page item id), sorted."""
+    names = set()
+    for title, page in pages.items():
+        texts = list(page.get("infusionTables", []))
+        if NAME_PAGES.search(title):
+            names.add(title)
+            texts += [t["text"] for t in page["templates"]]
+        for text in texts:
+            names.update(m.group(1).strip() for m in TABLE_INGREDIENT.finditer(text))
+    return sorted(names)
+
+
+def resolve_names(names, fetch=fetch_json, pause=time.sleep):
+    """{page title: sorted ids} through SMW `Has game id` by page title (POST, batched); only non-empty ids are kept
+    and every id is kept when SMW returns several. A name not returned or without an id is simply absent."""
+    found = {}
+    for s in range(0, len(names), NAME_BATCH):
+        batch = names[s:s + NAME_BATCH]
+        j = fetch({"action": "ask", "format": "json",
+                   "query": "||".join("[[%s]]" % n for n in batch) + "|?Has game id|limit=%d" % NAME_BATCH})
+        results = j.get("query", {}).get("results") if isinstance(j, dict) else None
+        if not isinstance(results, (dict, list)):
+            raise SystemExit("refresh aborted, nothing written: malformed name batch at %d" % s)
+        for entry in results.values() if isinstance(results, dict) else results:
+            ids = sorted({int(v) for v in entry.get("printouts", {}).get("Has game id", [])
+                          if isinstance(v, (int, str)) and str(v).isdigit()})
+            title = entry.get("fulltext")
+            if ids and isinstance(title, str):
+                found[title] = ids
+        print("resolved names %d/%d" % (min(s + NAME_BATCH, len(names)), len(names)), flush=True)
+        pause(1)
+    by_lower = {t.lower(): ids for t, ids in found.items()}
+    return {n: by_lower[n.lower()] for n in names if n.lower() in by_lower}
 
 
 def collect_listing(fetch=fetch_json, pause=time.sleep):
@@ -490,11 +545,13 @@ def refresh(fetch=fetch_json, pause=time.sleep):
     results = collect_listing(fetch, pause)
     titles = sorted({k.split("#")[0] for k in results})
     pages = capture_pages(titles, fetch, pause)
+    name_ids = resolve_names(names_to_resolve(pages), fetch, pause)
     now = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
     raw_bytes = gzip.compress(json.dumps({"query": {"results": results}}).encode(), mtime=0)
     tpl_bytes = gzip.compress(json.dumps(
         {"source": "https://wiki.guildwars2.com/", "license": "GW2 Wiki contributors, GFDL 1.3; ArenaNet game data retains its rights",
          "retrievedUtc": now, "pages": pages}).encode(), mtime=0)
+    names_bytes = gzip.compress(json.dumps({"retrievedUtc": now, "ids": name_ids}, sort_keys=True).encode(), mtime=0)
     # Build and validate completely (dry run of the real generator) before ANY file is replaced.
     with open(os.path.join(SRC, "verified-facts.json"), encoding="utf-8") as f:
         facts = json.load(f)
@@ -502,10 +559,12 @@ def refresh(fetch=fetch_json, pause=time.sleep):
     build(json.loads(gzip.decompress(raw_bytes)), pages, facts, hashlib.sha256(raw_bytes).hexdigest(),
           hashlib.sha256(tpl_bytes).hexdigest())
     stage_and_replace([(os.path.join(SRC, "raw-recipes.json.gz"), raw_bytes),
-                       (os.path.join(SRC, "page-templates.json.gz"), tpl_bytes)])
+                       (os.path.join(SRC, "page-templates.json.gz"), tpl_bytes),
+                       (os.path.join(SRC, "name-ids.json.gz"), names_bytes)])
     print("refreshed %d rows / %d pages (catalog.json NOT regenerated, verified-facts.json NOT edited)" % (len(results), len(pages)))
     print("rawRecipesSha256     %s" % hashlib.sha256(raw_bytes).hexdigest())
     print("pageTemplatesSha256  %s" % hashlib.sha256(tpl_bytes).hexdigest())
+    print("nameIdsSha256        %s (%d names with ids)" % (hashlib.sha256(names_bytes).hexdigest(), len(name_ids)))
     print("REVIEW STEP: re-verify the promotion means / vendor facts and capture counts in verified-facts.json against the\n"
           "new data, update its \"capture\" hashes deliberately, then run this tool without --refresh and commit the diff.")
 
@@ -532,7 +591,10 @@ def stage_and_replace(items):
 def verify_pins(facts):
     """Both captured gzip files must equal the hashes pinned in verified-facts.json; never bless fresh hashes."""
     cap = facts["capture"]
-    for name, key in (("raw-recipes.json.gz", "rawRecipesSha256"), ("page-templates.json.gz", "pageTemplatesSha256")):
+    pins = [("raw-recipes.json.gz", "rawRecipesSha256"), ("page-templates.json.gz", "pageTemplatesSha256")]
+    if "nameIdsSha256" in cap:  # optional until the first refresh of the name capture is pinned
+        pins.append(("name-ids.json.gz", "nameIdsSha256"))
+    for name, key in pins:
         actual = sha256(os.path.join(SRC, name))
         if actual != cap.get(key):
             sys.exit("%s hash %s does not match pinned %s (%s): stale/changed capture; review it and update "

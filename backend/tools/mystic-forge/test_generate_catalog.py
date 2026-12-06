@@ -253,6 +253,69 @@ class Batches(unittest.TestCase):
         self.assertEqual(sorted(pages), ["A", "B"])
 
 
+INFUSION_PAGE = """Intro
+<!-- {{Infusion craft table | ingredient1 = 1 Hidden}} -->
+{{Infusion craft table
+| name = Chak Infusion
+| ingredient1 = 1 Chak Egg Sac
+| ingredient2 = 5 Mystic Crystal
+| {{Infusion craft table group
+  | value = 10000
+  | {{Infusion craft table row | ingredient = 1 Mighty 9 Agony Infusion | item id = 81825 | stat = Power }}
+  | {{Infusion craft table row | ingredient = 1 Precise 9 Agony Infusion | item id = 81825 | stat = Precision }}
+  }}
+}}
+{{Infusion craft table
+| name = Second
+| ingredient1 = 1 Second Item
+}}
+"""
+
+
+class Infusion(unittest.TestCase):
+    def test_tables_are_captured_balanced_complete_and_comment_stripped(self):
+        tables = g.infusion_tables(INFUSION_PAGE)
+        self.assertEqual(len(tables), 2)
+        self.assertTrue(tables[0].startswith("{{Infusion craft table\n| name = Chak Infusion"))
+        self.assertTrue(tables[0].endswith("}}\n}}"))
+        self.assertEqual(tables[0].count("{{"), tables[0].count("}}"))
+        self.assertEqual(tables[0].count("Infusion craft table row"), 2)
+        self.assertNotIn("Hidden", "".join(tables))
+
+    def test_unbalanced_table_aborts(self):
+        with self.assertRaises(SystemExit):
+            g.infusion_tables("{{Infusion craft table | name = x")
+
+    def test_names_come_from_tables_and_plain_row_pages(self):
+        pages = {"Chak Infusion": {"templates": [], "infusionTables": g.infusion_tables(INFUSION_PAGE)},
+                 "Mini Gold Terrier Pup": {"templates": [{"text": "{{Recipe\n| ingredient1 = 15 Unidentified Dye\n}}"}]},
+                 "Other": {"templates": [{"text": "{{recipe\n| ingredient1 = 1 Ignored\n}}"}]}}
+        self.assertEqual(g.names_to_resolve(pages), sorted([
+            "Chak Egg Sac", "Mystic Crystal", "Mighty 9 Agony Infusion", "Precise 9 Agony Infusion", "Second Item",
+            "Mini Gold Terrier Pup", "Unidentified Dye"]))
+
+    def test_name_resolution_keeps_only_non_empty_ids_and_all_ids(self):
+        def entry(title, ids):
+            return {"fulltext": title, "printouts": {"Has game id": ids}}
+        seen = []
+        def fetch(params):
+            seen.append(params)
+            return {"query": {"results": {
+                "A": entry("A", [7]), "B": entry("B", []), "C": entry("C", [9, 3]), "unrequested-empty": entry("X", [])}}}
+        got = g.resolve_names(["A", "B", "C", "D"], fetch=fetch, pause=lambda s: None)
+        self.assertEqual(got, {"A": [7], "C": [3, 9]})
+        self.assertEqual(len(seen), 1)
+        self.assertIn("[[A]]||[[B]]||[[C]]||[[D]]", seen[0]["query"])
+
+    def test_name_resolution_batches_and_rejects_malformed_responses(self):
+        calls = []
+        g.resolve_names(["n%d" % i for i in range(120)],
+                        fetch=lambda p: calls.append(p) or {"query": {"results": {}}}, pause=lambda s: None)
+        self.assertEqual(len(calls), 3)
+        with self.assertRaises(SystemExit):
+            g.resolve_names(["a"], fetch=lambda p: {}, pause=lambda s: None)
+
+
 class Pins(unittest.TestCase):
     def test_pinned_hashes_match_the_committed_capture_and_a_mismatch_aborts(self):
         import json
@@ -261,6 +324,22 @@ class Pins(unittest.TestCase):
         facts["capture"]["rawRecipesSha256"] = "0" * 64
         with self.assertRaises(SystemExit):
             g.verify_pins(facts)
+
+    def test_name_ids_pin_is_optional_but_enforced_once_present(self):
+        import json
+        facts = json.load(open(os.path.join(g.SRC, "verified-facts.json")))
+        facts["capture"]["nameIdsSha256"] = "0" * 64
+        orig = g.SRC
+        with tempfile.TemporaryDirectory() as d:
+            for n in ("raw-recipes.json.gz", "page-templates.json.gz"):
+                open(os.path.join(d, n), "wb").write(open(os.path.join(orig, n), "rb").read())
+            open(os.path.join(d, "name-ids.json.gz"), "wb").write(b"x")
+            g.SRC = d
+            try:
+                with self.assertRaises(SystemExit):
+                    g.verify_pins(facts)
+            finally:
+                g.SRC = orig
 
     def test_failed_staging_leaves_existing_files_untouched(self):
         with tempfile.TemporaryDirectory() as d:
