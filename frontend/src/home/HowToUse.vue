@@ -254,6 +254,7 @@ function open(event: MouseEvent, id: DestinationId): void {
 .howto__compare h4 { margin: 0; }
 .howto__pair { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: var(--space-5); align-items: start; }
 @media (max-width: 48rem) {
-  .howto__overview, .howto__pair { grid-template-columns: minmax(0, 1fr); }
+  .howto__overview, .howto__pair, .howto__compare, .howto__article-heading--go { grid-template-columns: minmax(0, 1fr); }
+  .howto__article-heading--go .howto__go { justify-self: start; }
 }
 </style>
