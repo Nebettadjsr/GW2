@@ -64,6 +64,8 @@ export interface CraftingRow {
   roiPercent?: number | null
   /** Input value of all crafts: owned materials plus bought materials (Discovery: of one attempt). Null when unknown. */
   totalMaterialsCopper?: number | null
+  /** false when the output is account bound and cannot be sold on the Trading Post (sell value unknown). */
+  outputTradeable?: boolean
   /** A `craft.BlockedReason` name; `NONE` when not blocked. */
   blockedReason: string | null
   outputPrice: TradingPostQuote | null

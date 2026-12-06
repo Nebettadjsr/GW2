@@ -91,10 +91,10 @@ class AccountItemMetadataRepairTest {
         assertTrue(IconSync.repairMissingMetadata(con, Arrays.asList(null, null), ids -> {
             throw new AssertionError("empty wanted input must not fetch");
         }).isEmpty());
-        exec("INSERT INTO items (item_id,name,type,rarity,vendor_value,icon_url,no_mystic_forge) VALUES"
-                + " (10,'Warm item','Trophy','Fine',12,'" + ICON + "',false),"
-                + " (11,'Retained name','Trophy','Fine',5,'" + ICON + "',NULL),"
-                + " (16,'Bad stored source','Trophy','Fine',12,'https://example.invalid/icon.png',false)");
+        exec("INSERT INTO items (item_id,name,type,rarity,vendor_value,icon_url,no_mystic_forge,account_bound) VALUES"
+                + " (10,'Warm item','Trophy','Fine',12,'" + ICON + "',false,false),"
+                + " (11,'Retained name','Trophy','Fine',5,'" + ICON + "',NULL,false),"
+                + " (16,'Bad stored source','Trophy','Fine',12,'https://example.invalid/icon.png',false,false)");
         var input = Arrays.asList(16, 10, 11, 12, 13, 14, 15, 11, null);
 
         Set<Integer> failed = IconSync.repairMissingMetadata(con, input, ids -> {

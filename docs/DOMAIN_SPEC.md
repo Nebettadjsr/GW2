@@ -333,6 +333,13 @@ ingredient that cannot be traded counts at its crafting cost (same mode, same
 rule, recursively) when every part below it has a price, otherwise Materials and
 Profit are "—". An output that cannot be sold (account bound or no Trading Post
 price) has "—" for Sell value and Profit, never 0.
+Every Profit and Discovery row carries `outputTradeable`: false when the output
+item has the GW2 flag AccountBound or SoulbindOnAcquire (it cannot be listed on the
+Trading Post, so its sell value is unknown, not 0), true otherwise. A tradeable item
+that merely has no listing right now, an item whose flags are not fetched yet
+(`items.account_bound` NULL) and an unknown item stay true. NoSell is not read. The
+flag changes no money value. Existing item rows count as incomplete metadata until
+`account_bound` is set, so the ordinary metadata repair refetches them once.
 Keep leveling relevance separate from profitability per sections 37-38; do not
 invent an XP/profit score or make negative profit a discovery exclusion rule.
 Preserve valid scope, search and sort selections on refresh under section 2.2.1.

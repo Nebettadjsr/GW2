@@ -24,4 +24,13 @@ class ItemCraftingFlagsTest {
         assertNull(ItemParser.parse(json.readTree("{\"id\":1,\"flags\":false}")).noMysticForge());
         assertNull(ItemParser.parse(json.readTree("{\"id\":1,\"flags\":[\"NoMysticForge\",7]}")).noMysticForge());
     }
+
+    @Test
+    void accountBoundAndSoulbindOnAcquireAreNotTradeableButNoSellIsNotBinding() throws Exception {
+        assertEquals(true, ItemParser.parse(json.readTree("{\"id\":1,\"flags\":[\"AccountBound\"]}")).accountBound());
+        assertEquals(true, ItemParser.parse(json.readTree("{\"id\":1,\"flags\":[\"SoulbindOnAcquire\"]}")).accountBound());
+        assertEquals(false, ItemParser.parse(json.readTree("{\"id\":1,\"flags\":[\"NoSell\"]}")).accountBound());
+        assertEquals(false, ItemParser.parse(json.readTree("{\"id\":1,\"flags\":[]}")).accountBound());
+        assertNull(ItemParser.parse(json.readTree("{\"id\":1}")).accountBound());
+    }
 }
