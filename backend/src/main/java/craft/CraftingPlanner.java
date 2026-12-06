@@ -495,6 +495,7 @@ public class CraftingPlanner {
         );
         result.unvaluedOwnedInput = sim.hasUnvaluedOwnedInput();
         result.route = sim.getRoute();
+        result.totalFeeCopper = Math.toIntExact(totalFee);
         if (expected) {
             result.expectedYield = recipe.expectedYield;
             result.expectedSellableUnitsTotal = expectedUnits;
