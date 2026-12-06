@@ -5,6 +5,7 @@ import MarketMoneyCells from './MarketMoneyCells.vue'
 import MarketRecipeCell from './MarketRecipeCell.vue'
 import MarketTableHead from './MarketTableHead.vue'
 import { isRowClick, moneyColumns, moneyDisplay, sharedRecipeNames, type MarketColumn } from './marketTable'
+import { UNVALUED_MATERIAL_HINT } from './unvaluedMaterial'
 import { estimatedHint, incompleteNote, isWorkLimited, recipeLabel } from './recipeLabel'
 import type { DiscoverySortKey, SortDirection } from './useDiscoveryTableView'
 
@@ -39,7 +40,8 @@ const displayRows = computed(() =>
     estimated: row.expectedYield?.estimated === true,
     estimatedTitle: estimatedHint(row),
     incomplete: isWorkLimited(row),
-    incompleteTitle: incompleteNote(row) ?? ''
+    incompleteTitle: incompleteNote(row) ?? '',
+    unvalued: row.unvaluedOwnedInput === true
   }))
 )
 
@@ -105,7 +107,17 @@ function onRowClick(event: MouseEvent, recipeId: number): void {
           @select="emit('select', $event)"
         />
         <td class="numeric" data-test="discovery-level">{{ row.level }}</td>
-        <MarketMoneyCells :money="row.money" :ids="MONEY_IDS" />
+        <MarketMoneyCells :money="row.money" :ids="MONEY_IDS">
+          <template #materials>
+            <span
+              v-if="row.unvalued"
+              class="unvalued-note"
+              data-test="discovery-unvalued-owned-input"
+              :title="UNVALUED_MATERIAL_HINT"
+              tabindex="0"
+            >⚠</span>
+          </template>
+        </MarketMoneyCells>
       </tr>
     </tbody>
   </table>

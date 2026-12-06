@@ -13,8 +13,10 @@ defineProps<{
 
 <template>
   <td class="numeric" :data-test="ids.materials">
-    <span class="money-line"><span class="money money--cost">{{ money.materials }}</span></span>
-    <slot name="materials" />
+    <span class="money-line">
+      <span class="money money--cost">{{ money.materials }}</span>
+      <slot name="materials" />
+    </span>
   </td>
   <td class="numeric" :data-test="ids.sellValue">
     <span class="money">{{ money.sellValue }}</span>
