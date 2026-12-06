@@ -394,6 +394,11 @@ Owner decision, 2026-12-01. Every result list with display filters (Crafting Pro
   on TP" wiki link in the Price row. There is no separate "Trading Post price / item" section. Discovery
   takes every figure from its personal resolution row, its price label and value from the page's Prices
   setting (Worst case: Instant sell, Best case: Listing sell), and shows "—" while that row loads.
+- **Stock-sale marker.** In the Crafting Profit table, behind the recipe name of every row with
+  `includesStockSale === true` (Expert mode), a lone (i) shows on hover and keyboard focus exactly
+  "More profit by selling some of your materials". It sits inline after the name button inside the
+  name cell without changing row height or column widths; clicking it does not select the row.
+  Discovery has none.
 - **Hide recipes not allowed.** The display filter gets an (i): "Recipes you can't craft yet: not
   learned, or no character has the discipline at the required level."
 - **Crafting Discovery, no character with a discipline:** "No character has a crafting discipline
