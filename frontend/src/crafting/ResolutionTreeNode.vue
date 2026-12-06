@@ -2,6 +2,7 @@
 import { computed, inject } from 'vue'
 import type { ResolutionCurrency, ResolutionNode } from '@/api/types'
 import ItemIcon from '@/items/ItemIcon.vue'
+import { UNVALUED_MATERIAL_HINT } from './unvaluedMaterial'
 import { formatCopper } from './formatCopper'
 import {
   keepTargetNote,
@@ -32,6 +33,7 @@ const props = defineProps<{
   showRecipeKnowledge?: boolean
 }>()
 
+const unvalued = computed(() => props.node.states.includes('UNVALUED_NONTRADEABLE'))
 const label = computed(() => nodeLabel(props.node))
 const resolutionSettings = inject(RESOLUTION_SETTINGS_KEY, null)
 const keepNote = computed(() => keepTargetNote(resolutionSettings?.value, props.node.itemId))
@@ -117,6 +119,7 @@ const childSummary = computed(() => {
         <a v-if="wikiHref !== null" class="node__name" :href="wikiHref" target="_blank"
           rel="noopener noreferrer" data-test="node-wiki"><span data-test="node-name">{{ label }}</span></a>
         <span v-else class="node__name" data-test="node-name">{{ label }}</span>
+        <span v-if="unvalued" class="unvalued-note" data-test="node-unvalued" :title="UNVALUED_MATERIAL_HINT">⚠</span>
         <span v-if="showRecipeKnowledge && node.recipeKnowledge === 'KNOWN'"
           class="status status--success recipe-knowledge" data-test="recipe-knowledge">Known</span>
         <span v-else-if="showRecipeKnowledge && node.recipeKnowledge === 'TO_DISCOVER'"
@@ -162,9 +165,9 @@ const childSummary = computed(() => {
       (`DOMAIN_SPEC.md` 2.1.1). Cash and opportunity breakdowns remain in API diagnostics.
     -->
     <p class="node__value" data-test="node-value">
-      <span class="node__value-part" data-test="node-unit-value">Value per item: <span class="node__value-amount">{{ unitText }}</span></span>
+      <span class="node__value-part" data-test="node-unit-value">Value per item: <span class="node__value-amount">{{ unvalued ? '?' : unitText }}</span></span>
       <span class="node__value-part" data-test="node-total-value">Total value for {{ node.requestedQuantity }}
-        {{ node.requestedQuantity === 1 ? 'item' : 'items' }}: <span class="node__value-amount">{{ formatCopper(node.effectiveCostCopper) }}</span></span>
+        {{ node.requestedQuantity === 1 ? 'item' : 'items' }}: <span class="node__value-amount">{{ unvalued ? '?' : formatCopper(node.effectiveCostCopper) }}</span></span>
     </p>
 
     <details v-if="childCount > 0 || currencies.length > 0" class="node__children" data-test="node-children">
@@ -246,6 +249,8 @@ const childSummary = computed(() => {
 .node__value-amount { white-space: nowrap; }
 
 .node__identity a { color: inherit; text-decoration: underline; text-decoration-color: var(--color-muted); }
+
+.unvalued-note { color: var(--warning, #b26a00); }
 
 .recipe-knowledge { padding: 0 var(--space-2); font-size: var(--text-sm); }
 
