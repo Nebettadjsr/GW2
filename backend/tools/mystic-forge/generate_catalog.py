@@ -189,7 +189,98 @@ def random_groups(candidates, excluded, exreasons):
     return [r for r in candidates if id(r) not in dropped]
 
 
-def build(raw, pages, facts, rawsha, tplsha):
+INFUSION_ROW = re.compile(r"\{\{\s*infusion craft table row\s*\|([^{}]*)\}\}", re.I)
+INFUSION_CT = re.compile(r"#recipe ct\d+$")
+INFUSION_ID_BASE = 1_200_000_000  # above the vendor (1.0e9..1.0e9+200k) and reference (1.1e9+) ids, below the 32-bit limit
+INFUSION_ID_STRIDE = 1_000_000    # per table position on the page (0 = creation, 1 = stat change); item ids stay below it
+GENERIC_PAGES = {"ascended armor", "ascended weapon", "ring", "charm (ingredient)", "gold fractal weapons"}
+GENERIC_REASON = "generic wiki page, no single output"
+NO_ITEM_REASON = "plain row page has no single resolved item id"
+PLAIN_ROW_PAGES = re.compile(r"Terrier Pup|Eye Infusion$")
+
+
+def infusion_forge_id(table_index, output_id):
+    """Stable synthetic forge id of an infusion table row (these rows have no wiki forge id)."""
+    return INFUSION_ID_BASE + table_index * INFUSION_ID_STRIDE + output_id
+
+
+def name_lookup(name_ids):
+    """Lowercase name -> id list; names go through canonical() (verified aliases) before the lookup."""
+    return {k.lower(): v for k, v in name_ids.items()}
+
+
+def table_ingredient(text, table_name, lookup):
+    """('item', id, count) / ('same', name, count) for "N Name", or a reason string. A name equal to the table's own name is a
+    SAME_NAME category; any other name needs exactly one id."""
+    m = re.fullmatch(r"(\d+)\s+(.+?)\s*", text or "")
+    if not m or int(m.group(1)) <= 0:
+        return "infusion ingredient is not 'N name'"
+    count, name = int(m.group(1)), m.group(2)
+    if name.lower() == table_name.lower():
+        return ("same", name, count)
+    ids = lookup.get(canonical(name.lower()), [])
+    if len(ids) != 1 or ids[0] <= 0:
+        return "infusion ingredient name is unresolved or ambiguous"
+    return ("item", ids[0], count)
+
+
+def infusion_recipes(pages, lookup, excluded, exreasons):
+    """One recipe per {{Infusion craft table row}}: output = the row's item id (count 1), ingredients = ingredient1..3 of the
+    table + the row's ingredient. A row with an unresolved or ambiguous name stays excluded with a counted reason."""
+    recipes = []
+    for page in sorted(pages):
+        info = pages[page]
+        for t_index, table in enumerate(info.get("infusionTables", [])):
+            tf = fields(table)
+            table_name = tf.get("name", "")
+            unknown = bool(RANDOM_WORDS.search(table))
+            for r_index, rm in enumerate(INFUSION_ROW.finditer(table), 1):
+                rf = {k.strip().lower(): v.strip() for k, _, v in (p.partition("=") for p in rm.group(1).split("|"))}
+                key = "%s#infusion table %d row %d" % (page, t_index + 1, r_index)
+                texts = [tf.get("ingredient%d" % i) for i in (1, 2, 3)] + [rf.get("ingredient")]
+                parsed = [table_ingredient(x, table_name, lookup) for x in texts]
+                out = int(rf["item id"]) if re.fullmatch(r"\d+", rf.get("item id", "")) else 0
+                reason = next((p for p in parsed if isinstance(p, str)), None)
+                if reason is None and (out <= 0 or out >= INFUSION_ID_STRIDE or not table_name):
+                    reason = "infusion row has no valid item id or table name"
+                if reason is not None:
+                    excluded[reason] += 1
+                    exreasons.append((key, reason))
+                    continue
+                agg, cats = {}, {}
+                for kind, ref, count in parsed:
+                    if kind == "item":
+                        agg[ref] = agg.get(ref, 0) + count
+                    else:
+                        cats.setdefault(ref.lower(), {"name": ref, "count": 0, "wikiPage": ref, "rule": "SAME_NAME"})["count"] += count
+                rec = {"forgeId": infusion_forge_id(t_index, out), "page": key, "revision": info["revision"],
+                       "outputItemId": out, "outputCount": 1, "ingredients": [[k, v] for k, v in agg.items()]}
+                if cats:
+                    rec["categoryIngredients"] = list(cats.values())
+                if unknown:
+                    rec["outputKind"] = UNKNOWN
+                recipes.append(rec)
+    return recipes
+
+
+def unique_infusion(recipes, infusion, excluded, exreasons):
+    """Adds the infusion recipes; a synthetic id that any other recipe already uses (or repeated) excludes all its copies."""
+    count = Counter(r["forgeId"] for r in recipes + infusion)
+    for r in infusion:
+        if count[r["forgeId"]] > 1:
+            excluded["duplicate wiki forge id"] += 1
+            exreasons.append((r["page"], "duplicate wiki forge id"))
+    return recipes + [r for r in infusion if count[r["forgeId"]] == 1]
+
+
+def plain_row_output(page, lookup):
+    """Page item id of a Mini Terrier Pup / Eye page, or None when its title has no single id."""
+    ids = lookup.get(canonical(page.lower()), [])
+    return ids[0] if len(ids) == 1 and ids[0] > 0 else None
+
+
+def build(raw, pages, facts, rawsha, tplsha, name_ids=None):
+    lookup = name_lookup(name_ids or {})
     means = facts["promotionMeans"]
     excluded = Counter()
     exreasons = []
@@ -205,6 +296,17 @@ def build(raw, pages, facts, rawsha, tplsha):
 
         forge = one_int(pr.get("Has mystic forge id"))
         out = one_int(pr.get("Has output game id"))
+        if forge is None and out is None and pages.get(page, {}).get("infusionTables") and INFUSION_CT.search(key):
+            continue  # replaced by the {{Infusion craft table row}} build below (one recipe per table row)
+        if forge is None and out is None and page.lower() in GENERIC_PAGES:
+            drop(GENERIC_REASON)
+            continue
+        if forge is None and out is None and PLAIN_ROW_PAGES.search(page) and pr.get("Has ingredient with id"):
+            out = plain_row_output(page, lookup)
+            if out is None:
+                drop(NO_ITEM_REASON)
+                continue
+            forge = infusion_forge_id(2, out)  # plain rows: table position 2, no wiki forge id
         if out == CLOVER_ID:
             drop("covered by the Mystic Clover reference")
             continue
@@ -305,6 +407,7 @@ def build(raw, pages, facts, rawsha, tplsha):
         else:
             del r["_tpl"]
             recipes.append(r)
+    recipes = unique_infusion(recipes, infusion_recipes(pages, lookup, excluded, exreasons), excluded, exreasons)
     recipes.sort(key=lambda r: r["forgeId"])
     ey = sum(1 for r in recipes if "yield" in r)
     unknown = sum(1 for r in recipes if r.get("outputKind") == UNKNOWN)
@@ -326,7 +429,7 @@ def build(raw, pages, facts, rawsha, tplsha):
             "sourceRows": len(results), "includedRecipes": len(recipes), "fixedOutput": len(recipes) - ey - unknown - random_item,
             "unknownQuantity": unknown, "randomItem": random_item, "expectedYieldByMeanSource": dict(sorted(sources.items())),
             "expectedYield": ey, "expectedYieldByCategory": dict(sorted(cats.items())),
-            "excludedRows": len(results) - len(recipes),
+            "excludedRows": sum(excluded.values()),
             "excludedByReason": dict(sorted(excluded.items())),
             "rowsMissingNewFields": excluded["source row lacks wiki forge id / output id / ingredient ids (older or custom page)"],
             "note": "Lists every wiki recipe the generator can identify; uncertain ones are marked: a random quantity without a verified mean carries its midpoint (meanSource MIDPOINT), one without numbers is UNKNOWN_QUANTITY, several possible output items are RANDOM_ITEM.",
@@ -640,8 +743,9 @@ def main():
     raw = json.load(gzip.open(os.path.join(SRC, "raw-recipes.json.gz")))
     tpl = json.load(gzip.open(os.path.join(SRC, "page-templates.json.gz")))
     pages_meta["retrievedUtc"] = tpl["retrievedUtc"]
+    name_ids = json.load(gzip.open(os.path.join(SRC, "name-ids.json.gz")))["ids"]
     cat, exreasons = build(raw, tpl["pages"], facts, facts["capture"]["rawRecipesSha256"],
-                           facts["capture"]["pageTemplatesSha256"])
+                           facts["capture"]["pageTemplatesSha256"], name_ids)
     data = compact_json(cat)
     json.loads(data)  # the compact form must stay valid JSON
     if a.check:

@@ -37,8 +37,12 @@ class MysticForgeCatalogLoaderTest {
         assertTrue(c.recipes().size() > 1000, "broad coverage, not a demo: " + c.recipes().size());
         assertEquals(c.recipes().size(), c.coverage().includedRecipes());
         assertEquals(2569, c.coverage().sourceRows());
-        assertTrue(c.coverage().excludedByReason().getOrDefault(
-                "source row lacks wiki forge id / output id / ingredient ids (older or custom page)", 0) >= 445);
+        // the infusion table rows replaced the former "lacks wiki forge id" rows (445); only the generic pages stay excluded
+        assertEquals(0, c.coverage().excludedByReason().getOrDefault(
+                "source row lacks wiki forge id / output id / ingredient ids (older or custom page)", 0));
+        assertEquals(5, c.coverage().excludedByReason().get("generic wiki page, no single output"));
+        assertEquals(16, c.recipes().stream().filter(r -> c.provenance(r.recipeId).page().startsWith("Chak Infusion#")).count());
+        assertEquals(8, c.recipes().stream().filter(r -> c.provenance(r.recipeId).page().startsWith("Chromatic Bubbles#")).count());
         assertTrue(c.license().contains("GNU Free Documentation License 1.3"));
         Set<Integer> ids = new HashSet<>();
         for (Recipe r : c.recipes()) {
