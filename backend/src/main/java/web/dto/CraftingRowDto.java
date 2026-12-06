@@ -48,6 +48,9 @@ import java.util.List;
  * @param totalMaterialsCopper the true input value of all {@code craftableCount} crafts: owned materials at the
  *                            value the profit already charges for them, plus bought materials at their buy cost
  *                            (DOMAIN_SPEC.md 25); null when unknown. Discovery: the materials of one attempt
+ * @param outputTradeable   false when the output item is account bound or soulbound on acquire and so cannot be
+ *                            sold on the Trading Post (its sell value is unknown, not 0); true otherwise, also for a
+ *                            tradeable item without current listings and when the flags are not fetched yet
  * @param blockedReason       {@code craft.BlockedReason} name; {@code NONE} when not blocked
  * @param outputPrice         the raw trading-post quote for the output item, null when unquoted
  * @param missingToBuy        still-missing materials for {@code craftableCount} crafts
@@ -93,5 +96,6 @@ public record CraftingRowDto(int recipeId,
                              ExpectedYieldDto expectedYield,
                              OrderBookDto orderBook,
                              Integer roiPercent,
-                             Integer totalMaterialsCopper) {
+                             Integer totalMaterialsCopper,
+                             boolean outputTradeable) {
 }
