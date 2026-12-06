@@ -6,7 +6,6 @@ import craft.PriceQuote;
 import craft.Recipe;
 import craft.MaterialPurchaseCost;
 import repo.ItemRepository;
-import tradingpost.TradingPostFeePolicy;
 import web.dto.CraftingRowDto;
 import web.dto.OrderBookDto;
 import web.dto.ExpectedYieldDto;
@@ -149,12 +148,12 @@ final class CraftingRowMapper {
         return BigDecimal.valueOf(result.totalSellValueCopper).divide(items, 0, RoundingMode.HALF_UP).intValueExact();
     }
 
-    /** Profit plus the Trading Post fee on the total sell value (DOMAIN_SPEC.md 25); null when the profit is unknown. */
+    /** Profit plus the Trading Post fee the planner deducted for it (DOMAIN_SPEC.md 25.2); null when the profit is unknown. */
     private static Integer profitBeforeFee(CraftResult result, Integer profit) {
         if (profit == null) {
             return null;
         }
-        return Math.toIntExact(Math.addExact((long) profit, TradingPostFeePolicy.feeOn(result.totalSellValueCopper)));
+        return Math.toIntExact(Math.addExact((long) profit, result.totalFeeCopper));
     }
 
     /** Profit divided by materials in whole percent (half up, ties away from zero); null when either is unknown or materials are 0. */

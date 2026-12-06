@@ -44,8 +44,9 @@ import java.util.List;
  *                            null on Discovery market-table rows
  * @param totalProfitCopper   the domain's authoritative total profit, on the same after-fee basis as
  *                            {@code profitCopper} (DOMAIN_SPEC.md 27), never recomputed here
- * @param totalProfitBeforeFeeCopper {@code totalProfitCopper} plus the Trading Post fee on
- *                            {@code totalSellValueCopper} (DOMAIN_SPEC.md 25), so before-fee minus fee is
+ * @param totalProfitBeforeFeeCopper {@code totalProfitCopper} plus the Trading Post fee the
+ *                            planner deducted for it (per execution for fixed outputs, once on the total for expected
+ *                            yields and order-book depth rows; DOMAIN_SPEC.md 25.2), so before-fee minus that fee is
  *                            {@code totalProfitCopper}; null whenever {@code totalProfitCopper} is null.
  *                            Null on Discovery market-table rows
  * @param roiPercent          profit divided by materials in whole percent; null when materials are 0 or the

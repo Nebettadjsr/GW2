@@ -268,10 +268,12 @@ class CraftingDiscoveryResolutionApiControllerTest {
      */
     @Test
     void theRowsProfitsAndGrossValuesAreTheDomainsOwnOnThisRouteToo() throws Exception {
+        // The planner's deducted fee is carried on the result (not recomputed from the sell value).
+        CraftResult domainResult = new CraftResult(100, "Chef", 4, Map.of(), Map.of(), 1_234, 56, 7_890, 700,
+                2_800, 9_999, null, BlockedReason.NONE);
+        domainResult.totalFeeCopper = 1_500;
         factory.next(service -> service.canned = new CraftingResolutionDetail(
-                5, CraftingResolutionDetail.Status.AVAILABLE, REQUESTED,
-                new CraftResult(100, "Chef", 4, Map.of(), Map.of(), 1_234, 56, 7_890, 700, 2_800,
-                        9_999, null, BlockedReason.NONE),
+                5, CraftingResolutionDetail.Status.AVAILABLE, REQUESTED, domainResult,
                 new SingleCraftExplanation(5, 100, 1, true, craftedRoot()), ITEMS, QUOTES));
 
         mockMvc.perform(resolution(validRequest(5)))
@@ -280,7 +282,7 @@ class CraftingDiscoveryResolutionApiControllerTest {
                 .andExpect(jsonPath("$.row.totalSellValueCopper").value(9999))
                 .andExpect(jsonPath("$.row.profitCopper").value(700))
                 .andExpect(jsonPath("$.row.totalProfitCopper").value(2800))
-                // 2800 + 15 % fee on 9999 (1500)
+                // 2800 + the fee the planner deducted (1500)
                 .andExpect(jsonPath("$.row.totalProfitBeforeFeeCopper").value(4300))
                 .andExpect(jsonPath("$.row.matsSellValueCopper").value(56))
                 .andExpect(jsonPath("$.row.buyCostCopper").value(1234));
