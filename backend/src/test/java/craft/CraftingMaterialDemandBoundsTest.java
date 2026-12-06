@@ -160,7 +160,7 @@ class CraftingMaterialDemandBoundsTest {
     }
 
     @Test
-    void rejectedRootRestoresOwnedStockSurplusDailyAllowanceAndDemandForTheNextAttempt() {
+    void rejectedRootRestoresOwnedStockSurplusAndDemandForTheNextAttempt() {
         int dailyItem = 43772;
         Recipe rejected = recipe(1, 100, List.of(ingredient(dailyItem, 1),
                 ingredient(300, 2_500), ingredient(300, 1)));
@@ -183,7 +183,7 @@ class CraftingMaterialDemandBoundsTest {
         ResolvedNeed dailyNeed = retried.getRoot().getChildren().getFirst();
         assertEquals(2, dailyNeed.getQtyCrafted());
         assertEquals(1, dailyNeed.getTrace().getCraftAttempt().getTrace().getCraftCount(),
-                "the retry must make a fresh daily batch, with no leaked surplus or spent allowance");
+                "the retry must make a fresh daily batch, with no leaked surplus");
     }
 
     @Test

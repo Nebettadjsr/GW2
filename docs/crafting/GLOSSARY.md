@@ -132,7 +132,7 @@ count and total profit for a recipe never exceed what 250 crafts would produce, 
 materials are available. See [The 250-craft simulation cap](README.md#the-250-craft-simulation-cap).
 
 **Why did a plan stop before 250 crafts?**
-Inventory, buying settings, recipe eligibility, budget and daily allowances can stop it sooner.
+Inventory, buying settings, recipe eligibility, budget and the daily-crafts setting can stop it sooner.
 The separate **2,500-unit limit per material** and numeric-range checks can also stop a large
 plan. Earlier complete Profit batches remain valid. See
 [The separate material and numeric bounds](README.md#the-separate-material-and-numeric-bounds).
@@ -158,6 +158,5 @@ recipe, rather than a cumulative craft count or max-buy budget. See
 
 **Does the tool know if I've already used today's daily craft on an item?**
 No — this is an intentional simplification. Daily-crafting state isn't tracked at all. When
-`allowDailyCrafts` is enabled, the planner models one daily craft operation per output item in a
-planning state; buying and owned stock remain controlled by their own settings. See
+`allowDailyCrafts` is enabled, the planner crafts time-gated outputs as often as needed; buying and owned stock remain controlled by their own settings. See
 [Daily-limited crafting](README.md#daily-limited-crafting).

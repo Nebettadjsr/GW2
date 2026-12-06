@@ -5,7 +5,7 @@ import java.util.Map;
 
 /**
  * Mutable planning state for one recipe's simulation: what is still owned, which items are
- * currently being resolved, and the daily-craft allowance left.
+ * currently being resolved, and the other per-plan resource counters.
  *
  * <h2>Speculation without copying (STORY-PERF-001 / UD-005)</h2>
  * The planner is speculative: it tries a craft, compares it against buying, tries one eligible
@@ -135,7 +135,6 @@ public class PlanState {
     /** Owner keys never change after construction (writes only touch existing stocks), so the sorted list is built once. */
     private final java.util.List<String> sortedOwnerKeyList;
     private final IntSet visiting;
-    private final IntIntMap dailyLeft;
     // Already paid for by earlier steps of this simulation, never valued as owned stock.
     private final IntIntMap surplus;
 
@@ -204,7 +203,6 @@ public class PlanState {
     private static final int SELLABLE = 0;
     private static final int ACCOUNT_BOUND = 1;
     private static final int CHARACTER_BOUND = 2;
-    private static final int DAILY = 3;
     private static final int VISITING = 4;
     private static final int BUY_COST = 5;
     private static final int SURPLUS = 6;
@@ -281,7 +279,6 @@ public class PlanState {
         this.stockByOwner = stocksByIndex();
         this.sortedOwnerKeyList = java.util.List.copyOf(new java.util.TreeSet<>(this.characterBoundInventory.keySet()));
         this.visiting = new IntSet();
-        this.dailyLeft = new IntIntMap();
         this.surplus = new IntIntMap();
         this.demand = new IntIntMap();
         this.currencySpent = new IntIntMap();
@@ -323,7 +320,6 @@ public class PlanState {
         this.stockByOwner = stocksByIndex();
         this.sortedOwnerKeyList = other.sortedOwnerKeyList;
         this.visiting = other.visiting.copy();
-        this.dailyLeft = other.dailyLeft.copy();
         this.buyCostCopper = other.buyCostCopper;
         this.surplus = other.surplus.copy();
         this.demand = other.demand.copy();
@@ -443,7 +439,6 @@ public class PlanState {
                 IntIntMap stock = characterBoundInventory.get(owner);
                 yield stock == null ? ABSENT : valueOrAbsent(stock, key);
             }
-            case DAILY -> valueOrAbsent(dailyLeft, key);
             case VISITING -> visiting.contains(key) ? 1 : ABSENT;
             case BUY_COST -> buyCostCopper;
             case SURPLUS -> valueOrAbsent(surplus, key);
@@ -465,7 +460,6 @@ public class PlanState {
                     ownerVersion[ownerIndex.indexOf(owner)] = ++versionClock;
                 }
             }
-            case DAILY -> writeOrRemove(dailyLeft, key, value);
             case VISITING -> {
                 if (value == ABSENT) visiting.remove(key);
                 else visiting.add(key);
@@ -567,15 +561,6 @@ public class PlanState {
 
     public void endVisiting(int itemId) {
         setValue(VISITING, itemId, null, ABSENT);
-    }
-
-    /** Daily-craft operations still available for {@code itemId}, defaulting to {@code ifAbsent}. */
-    public int dailyLeft(int itemId, int ifAbsent) {
-        return dailyLeft.get(itemId, ifAbsent);
-    }
-
-    public void setDailyLeft(int itemId, int value) {
-        setValue(DAILY, itemId, null, value);
     }
 
     public int consumeInventory(int itemId, int qtyWanted) {
@@ -792,11 +777,6 @@ public class PlanState {
         Map<String, Map<Integer, Integer>> out = new HashMap<>();
         characterBoundInventory.forEach((k, v) -> out.put(k, v.toMap()));
         return out;
-    }
-
-    /** Boxed snapshot of remaining daily allowances (tests and cold callers only). */
-    public Map<Integer, Integer> dailyLeftSnapshot() {
-        return dailyLeft.toMap();
     }
 
     /** Sorted ids currently being resolved (tests and cold callers only). */

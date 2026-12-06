@@ -87,7 +87,7 @@ class CraftingResolverTimeGatedIntermediateTest {
     }
 
     @Test
-    void enabledDailyCraftUsesOneDailyIntermediateThenBuysAdditionalCopies() {
+    void enabledDailyCraftCraftsTheIntermediateAsOftenAsNeededInsteadOfBuyingIt() {
         CraftResult result = plannerResult(false, true, true, 100_000, Map.of(),
                 Map.of(XUNLAI_INGOT, CraftTestFixtures.quote(18_000, null),
                         LUMP_OF_MITHRILLIUM, CraftTestFixtures.quote(null, 13_500),
@@ -98,10 +98,12 @@ class CraftingResolverTimeGatedIntermediateTest {
                         ECTOPLASM, CraftTestFixtures.quote(null, 10),
                         THERMOCATALYTIC_REAGENT, CraftTestFixtures.quote(null, 10)));
 
-        assertEquals(8, result.craftableCount);
-        assertEquals(7, result.missingToBuy.get(LUMP_OF_MITHRILLIUM));
-        assertEquals(1, result.missingToBuy.get(ECTOPLASM));
-        assertEquals(10, result.missingToBuy.get(THERMOCATALYTIC_REAGENT));
+        assertEquals(53, result.craftableCount);
+        // 50 lumps are crafted (the 2,500 material-unit bound of 50 Mithril Ingots each ends crafting); only
+        // the 3 beyond it are bought. The old rule crafted one lump and bought the other 52.
+        assertEquals(3, result.missingToBuy.get(LUMP_OF_MITHRILLIUM));
+        assertEquals(50, result.missingToBuy.get(ECTOPLASM));
+        assertEquals(500, result.missingToBuy.get(THERMOCATALYTIC_REAGENT));
         assertTrue(result.totalProfitCopper > 0);
     }
 
