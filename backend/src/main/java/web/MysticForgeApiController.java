@@ -136,12 +136,13 @@ public class MysticForgeApiController {
                     ForgeRecipePaths.label(paths.get(r.recipeId), info, r.outputItemId),
                     ingredientNames(listItems.get(r.recipeId), listCurrencies.get(r.recipeId), info),
                     searchableIngredientIds(listItems, r.recipeId), y == null ? null : y.meanSource().name(),
-                    r.possibleOutputs.stream().map(id -> item(id, info)).toList()));
+                    r.possibleOutputs.stream().map(id -> item(id, info)).toList(),
+                    r.categories.stream().map(craft.CategoryRequirement::name).toList()));
         }
         for (var ref : ForgeReferenceRecipes.all()) {
             rows.add(row(ref.recipeId(), ref.outputItemId(), "REFERENCE_RANDOM", 0, null, null, ref.ingredients().size(),
                     ForgeReferenceRecipes.SOURCE_PAGE, ref.revision(), info, quotes,
-                    ref.possibleOutputs() == 1 ? "Single-Clover recipe" : "Ten-Clover recipe", List.of(), List.of(), null, List.of()));
+                    ref.possibleOutputs() == 1 ? "Single-Clover recipe" : "Ten-Clover recipe", List.of(), List.of(), null, List.of(), List.of()));
         }
         // Cold catalogue: output items whose cached metadata is incomplete (no name/type, so no Weapon subtype to
         // search) are completed in the background on the shared single-flight run (public ids only, no account, no
@@ -258,7 +259,7 @@ public class MysticForgeApiController {
                                  String page, Long revision, Map<Integer, ItemRepository.ItemInfo> info,
                                  Map<Integer, PriceQuote> quotes, String pathLabel, List<String> ingredientNames,
                                  List<Integer> ingredientIds, String meanSource,
-                                 List<Item> possibleOutputs) {
+                                 List<Item> possibleOutputs, List<String> categoryIngredients) {
         ItemRepository.ItemInfo it = info.get(out);
         // An unknown quantity or random item has no price: no value is implied.
         PriceQuote q = "UNKNOWN_QUANTITY".equals(outcome) || "RANDOM_ITEM".equals(outcome) ? null : quotes.get(out);
@@ -276,7 +277,7 @@ public class MysticForgeApiController {
                 page, revision, wiki(it == null ? null : it.name), kinds,
                 it == null ? null : it.rarity, it == null ? null : it.weightClass, pathLabel,
                 "MATERIALS".equals(category) ? craft.MaterialTier.of(out) : null, ingredientNames, ingredientIds, meanSource,
-                possibleOutputs);
+                possibleOutputs, categoryIngredients);
     }
 
     /**
@@ -358,7 +359,7 @@ public class MysticForgeApiController {
             // No source ever synchronized: never an empty plan that reads as "nothing needed".
             return ResponseEntity.status(HttpStatus.ACCEPTED).body(new Project(recipeId, null, null, null, target, 0, null, false, "account data not yet available",
                     false, 0, true, List.of(), null, List.of(), List.of(), null, null, null, null, freshness,
-                    settingsDto(settings), null, null, 0, null, List.of(), null, null, List.of(), List.of(), null, null, List.of()));
+                    settingsDto(settings), null, null, 0, null, List.of(), null, null, List.of(), List.of(), null, null, List.of(), List.of()));
         }
         return ResponseEntity.ok(toProject(outcome.data(), freshness));
     }
@@ -409,6 +410,9 @@ public class MysticForgeApiController {
                     "VENDOR", v.purchases(), costs, v.hint()));
         }
         p.unpricedItemIds().forEach(id -> unpriced.add(item(id, info)));
+        List<CategoryLineDto> categories = p.categories().stream().map(c -> new CategoryLineDto(c.name(), c.needed(), c.wikiUrl(), null,
+                c.owned(), c.consumed().stream().map(k -> new ConsumedItemDto(item(k.itemId(), info), k.quantity())).toList(),
+                c.missing())).toList();
         List<CurrencyDto> cur = new ArrayList<>();
         for (var c : p.currencies()) {
             String cname = craft.KnownCurrencies.name(c.currencyId());
@@ -452,7 +456,7 @@ public class MysticForgeApiController {
             // Both fixed projects and promotion batches use the actual consumed path. Expected proceeds stay estimates;
             // owned materials and valued wallet Notes enter the deduction exactly once under the selected settings.
             Long net = e.expectedNetProceedsCopper();
-            boolean known = net != null && complete && p.unpricedItemIds().isEmpty();
+            boolean known = net != null && complete && p.unpricedItemIds().isEmpty() && !categoryGap(p);
             Long cash, margin;
             try {
                 cash = known ? ForgeProjectPlanner.sub(net, p.knownCopper()) : null;
@@ -484,7 +488,7 @@ public class MysticForgeApiController {
         Long guaranteed = d.referenceOnly() || cmpOverflow || p.guaranteedOutput() < 0 ? null : p.guaranteedOutput();
         return new Project(p.recipeId(), item(p.outputItemId(), info), outcome, "OUTPUT_QUANTITY",
                 d.requestedTarget(), p.batches(), guaranteed, complete, reason,
-                d.walletKnown(), p.knownCopper(), !p.unpricedItemIds().isEmpty() || !complete || partialLine, unpriced, node(p.tree(), info, d.referenceOnly(), stepPositions(p)), shopping,
+                d.walletKnown(), p.knownCopper(), !p.unpricedItemIds().isEmpty() || categoryGap(p) || !complete || partialLine, unpriced, node(p.tree(), info, d.referenceOnly(), stepPositions(p)), shopping,
                 cur, note, d.referenceOnly() ? null : seed, econ, notes, freshness, settingsDto(p.settings()), ownValue, cloverDto,
                 p.rootOwned(), cmp, p.items().stream().filter(l -> l.fromOwned() > 0)
                         .map(l -> new OwnedItemDto(item(l.itemId(), info), l.fromOwned(),
@@ -504,7 +508,7 @@ public class MysticForgeApiController {
                             instruction.ingredients().stream().map(ingredient -> new CraftingIngredientDto(
                                     item(ingredient.itemId(), info), ingredient.quantity())).toList());
                 }).toList(), d.referenceOnly() ? null : d.meanSource(), d.wikiUrl(),
-                d.possibleOutputs().stream().map(id -> item(id, info)).toList());
+                d.possibleOutputs().stream().map(id -> item(id, info)).toList(), categories);
     }
 
     private static RecipePartDto recipePart(ForgeProjectPlanner.RecipePart part, Map<Integer, ItemRepository.ItemInfo> info) {
@@ -533,8 +537,13 @@ public class MysticForgeApiController {
     /** null = unavailable (unpriced input, unvalued own material or wallet-Note estimate); throws on a range overflow. */
     private static Long fullPathDeduction(ForgeProjectPlanner.Project p, OwnValueDto own) {
         Long notes = notesEstimateCopper(p);
-        if (!p.unpricedItemIds().isEmpty() || notes == null || own != null && !own.unpricedItems().isEmpty()) return null;
+        if (!p.unpricedItemIds().isEmpty() || categoryGap(p) || notes == null || own != null && !own.unpricedItems().isEmpty()) return null;
         return ForgeProjectPlanner.add(ForgeProjectPlanner.add(p.knownCopper(), notes), own == null ? 0 : own.knownCopper());
+    }
+
+    /** A category ingredient with an uncovered remainder: unpriced and never bought. */
+    private static boolean categoryGap(ForgeProjectPlanner.Project p) {
+        return p.categories().stream().anyMatch(c -> c.missing() > 0);
     }
 
     /** Unpriced items, non-Note currencies, unavailable Note valuation/uncovered Notes, own-value gaps and Clovers keep a result conditional. */
@@ -542,7 +551,7 @@ public class MysticForgeApiController {
         boolean otherCurrency = p.currencies().stream().anyMatch(c -> c.currencyId() != craft.CurrencyProduction.RESEARCH_NOTE_CURRENCY_ID);
         boolean notesGap = p.notes() != null && (notesEstimateCopper(p) == null || p.notes().uncoveredNotes() > 0);
         boolean ownUnknown = own != null && !own.unpricedItems().isEmpty();
-        return otherCurrency || notesGap || ownUnknown || !p.unpricedItemIds().isEmpty() || p.clover() != null;
+        return otherCurrency || notesGap || ownUnknown || !p.unpricedItemIds().isEmpty() || categoryGap(p) || p.clover() != null;
     }
 
     private static ComparisonDto comparison(CraftingProfitService.ForgeProjectData d, ForgeProjectPlanner.Project p, OwnValueDto own,

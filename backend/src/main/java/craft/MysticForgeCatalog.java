@@ -101,6 +101,7 @@ public final class MysticForgeCatalog {
             if (r.isRandomItem()) sb.append(" RANDOM_ITEM").append(r.possibleOutputs);
             for (Ingredient i : r.ingredients) sb.append(" I").append(i.itemId).append('x').append(i.count);
             for (CurrencyRequirement c : r.currencies) sb.append(" C").append(c);
+            for (CategoryRequirement c : r.categories) sb.append(" K").append(c);
             Provenance p = provenance.get(r.recipeId);
             if (p != null) sb.append(" P").append(p.page()).append('@').append(p.revision());
         }

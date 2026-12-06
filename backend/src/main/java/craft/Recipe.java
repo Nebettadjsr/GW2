@@ -32,6 +32,11 @@ public class Recipe {
     public final List<Integer> possibleOutputs;
     /** Fixed vendor cash (copper) per purchased batch for a {@link RecipeSource#VENDOR} acquisition; otherwise 0. */
     public final int vendorCopper;
+    /**
+     * Ingredients that name a kind of item (never priced, never bought). Only a Mystic Forge recipe has them, and such
+     * a recipe is never a producer inside another project.
+     */
+    public final List<CategoryRequirement> categories;
 
     public Recipe(int recipeId, int outputItemId, int outputCount, int minRating, String disciplinesText, List<Ingredient> ingredients) {
         this(recipeId, outputItemId, outputCount, minRating, disciplinesText, ingredients, List.of());
@@ -45,7 +50,7 @@ public class Recipe {
 
     public Recipe(int recipeId, int outputItemId, int outputCount, int minRating, String disciplinesText,
                   List<Ingredient> ingredients, List<CurrencyRequirement> currencies, RecipeSource source) {
-        this(recipeId, outputItemId, outputCount, minRating, disciplinesText, ingredients, currencies, source, null, 0, false, List.of());
+        this(recipeId, outputItemId, outputCount, minRating, disciplinesText, ingredients, currencies, source, null, 0, false, List.of(), List.of());
     }
 
     /**
@@ -56,21 +61,21 @@ public class Recipe {
         if (recipeId >= 0 || batch <= 0 || copper < 0 || (copper == 0 && currencies.isEmpty())) {
             throw new IllegalArgumentException("invalid vendor acquisition");
         }
-        return new Recipe(recipeId, itemId, batch, 0, "", List.of(), currencies, RecipeSource.VENDOR, null, copper, false, List.of());
+        return new Recipe(recipeId, itemId, batch, 0, "", List.of(), currencies, RecipeSource.VENDOR, null, copper, false, List.of(), List.of());
     }
 
     /** A Mystic Forge recipe with a verified variable output; {@code outputCount} becomes the guaranteed minimum. */
     public static Recipe forgeWithExpectedYield(int recipeId, int outputItemId, ExpectedYield yield,
                                                 List<Ingredient> ingredients) {
         return new Recipe(recipeId, outputItemId, yield.min(), 0, "", ingredients, List.of(),
-                RecipeSource.MYSTIC_FORGE, yield, 0, false, List.of());
+                RecipeSource.MYSTIC_FORGE, yield, 0, false, List.of(), List.of());
     }
 
     /** A Mystic Forge recipe of unknown output quantity; {@code knownMinimum} is the wiki's lower quantity. */
     public static Recipe forgeUnknownQuantity(int recipeId, int outputItemId, int knownMinimum,
                                               List<Ingredient> ingredients) {
         return new Recipe(recipeId, outputItemId, knownMinimum, 0, "", ingredients, List.of(),
-                RecipeSource.MYSTIC_FORGE, null, 0, true, List.of());
+                RecipeSource.MYSTIC_FORGE, null, 0, true, List.of(), List.of());
     }
 
     /** A Mystic Forge recipe that makes one of several items; {@code possibleOutputs} holds at least two distinct ids. */
@@ -81,7 +86,13 @@ public class Recipe {
             throw new IllegalArgumentException("a random item has at least two distinct possible outputs including its output");
         }
         return new Recipe(recipeId, outputItemId, outputCount, 0, "", ingredients, List.of(),
-                RecipeSource.MYSTIC_FORGE, null, 0, false, possibleOutputs);
+                RecipeSource.MYSTIC_FORGE, null, 0, false, possibleOutputs, List.of());
+    }
+
+    /** The same recipe with category ingredients (which an empty list leaves unchanged). */
+    public Recipe withCategories(List<CategoryRequirement> categories) {
+        return new Recipe(recipeId, outputItemId, outputCount, minRating, disciplinesText, ingredients, currencies, source,
+                expectedYield, vendorCopper, unknownQuantity, possibleOutputs, categories);
     }
 
     public boolean isRandomItem() {
@@ -91,7 +102,8 @@ public class Recipe {
     private Recipe(int recipeId, int outputItemId, int outputCount, int minRating, String disciplinesText,
                   List<Ingredient> ingredients, List<CurrencyRequirement> currencies, RecipeSource source,
                   ExpectedYield expectedYield, int vendorCopper, boolean unknownQuantity,
-                  List<Integer> possibleOutputs) {
+                  List<Integer> possibleOutputs, List<CategoryRequirement> categories) {
+        this.categories = List.copyOf(categories);
         this.vendorCopper = vendorCopper;
         this.possibleOutputs = List.copyOf(possibleOutputs);
         this.unknownQuantity = unknownQuantity;

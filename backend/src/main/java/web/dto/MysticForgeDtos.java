@@ -18,7 +18,13 @@ public final class MysticForgeDtos {
                             String sourcePage, Long sourceRevision, String wikiUrl, int ingredientKinds,
                             String rarity, String weightClass, String pathLabel, Integer materialTier,
                             List<String> ingredientNames, List<Integer> ingredientIds, String meanSource,
-                            List<Item> possibleOutputs) { }
+                            List<Item> possibleOutputs, List<String> categoryIngredients) { }
+
+    /** A category ingredient line: any owned item of the kind counts; never priced or bought. */
+    public record CategoryLineDto(String name, long needed, String wikiUrl, Long priceCopper, long owned,
+                                  List<ConsumedItemDto> consumed, long missing) { }
+
+    public record ConsumedItemDto(Item item, long count) { }
 
     /** Item-menu membership: item ids that occur in a Mystic Forge recipe / in an ordinary crafting recipe. */
     public record MenuItemSets(List<Integer> forgeItemIds, List<Integer> craftingItemIds) { }
@@ -130,5 +136,5 @@ public final class MysticForgeDtos {
                           ComparisonDto comparison, List<OwnedItemDto> ownedItems, RecipePartDto recipeTree,
                           MaterialProgressDto materialProgress, List<BaseIngredientDto> baseIngredients,
                           List<CraftingStepDto> craftingSteps, String meanSource, String wikiUrl,
-                          List<Item> possibleOutputs) { }
+                          List<Item> possibleOutputs, List<CategoryLineDto> categories) { }
 }

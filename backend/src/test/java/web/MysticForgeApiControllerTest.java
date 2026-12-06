@@ -303,6 +303,37 @@ class MysticForgeApiControllerTest {
         assertThrows(ApiValidationException.class, () -> controller.project(null, http));
     }
 
+    @Test
+    void categoryLineCarriesNameCountWikiUrlAndNoPrice() {
+        Recipe antonina = new Recipe(-7, 30000, 1, 0, "", List.of(new craft.Ingredient(3000, 2)), List.of(),
+                craft.RecipeSource.MYSTIC_FORGE)
+                .withCategories(List.of(new craft.CategoryRequirement("Ascended scepter", 2, "Ascended scepter")));
+        var facts = Map.of(500, new craft.CategoryRules.ItemFacts(500, "Weapon", "Scepter", "Ascended", 5));
+        var context = new craft.ForgeProjectPlanner.Context(List.of(), null, null, facts);
+        Map<Integer, PriceQuote> tp = Map.of(3000, new PriceQuote(1, 5));
+        var project = new craft.ForgeProjectPlanner(List.of(antonina)).plan(antonina, 1, true,
+                craft.ForgeProjectPlanner.Inventory.shared(Map.of(500, 1L)), context, null, tp,
+                new craft.ForgeSettings(craft.ForgeSettings.DEFAULT.priceMode(), true, false, craft.ForgeSettings.DEFAULT.daily(),
+                        craft.ForgeSettings.DEFAULT.promotions(), craft.ForgeSettings.DEFAULT.reduce()));
+        Map<Integer, ItemRepository.ItemInfo> info = new HashMap<>();
+        info.put(500, new ItemRepository.ItemInfo(500, "Antique Scepter", null, 5, "Weapon", "Scepter", "Ascended", null));
+
+        var dto = MysticForgeApiController.toProject(
+                new CraftingProfitService.ForgeProjectData(project, false, true, 1, info, tp, true), null);
+
+        var line = dto.categories().getFirst();
+        assertEquals("Ascended scepter", line.name());
+        assertEquals(2, line.needed());
+        assertEquals("https://wiki.guildwars2.com/wiki/Ascended_scepter", line.wikiUrl());
+        assertNull(line.priceCopper());
+        assertEquals(1, line.owned());
+        assertEquals(1, line.missing());
+        assertEquals("Antique Scepter", line.consumed().getFirst().item().name());
+        assertTrue(dto.goldCostPartial(), "a missing category remainder keeps the project conditional");
+        assertTrue(dto.ownedItems().stream().anyMatch(o -> o.item().itemId() == 500));
+        assertTrue(dto.shopping().stream().noneMatch(l -> l.item().itemId() == 500), "never bought");
+    }
+
     /** Planner already stops on gold overflow; the mapping must not throw again but expose an unavailable line total. */
     @Test
     void overflowingShoppingLineIsATruthfulIncompleteProjectNotAnHttpError() {

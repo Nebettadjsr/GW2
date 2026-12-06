@@ -176,6 +176,11 @@ public final class ForgeMaterialProgress {
                 sum += child.fraction(); shares++;
                 ready &= child.ready(); estimated |= child.estimated(); partial |= child.partial();
             }
+            for (CategoryRequirement category : recipe.categories) {
+                Coverage child = category(recipe, category, crafts, stepAssignee);
+                sum += child.fraction(); shares++;
+                ready &= child.ready();
+            }
             if (recipe.vendorCopper > 0) {
                 Coverage gold = currency(COINS, ForgeProjectPlanner.mul(recipe.vendorCopper, crafts), depth + 1, next, stepAssignee);
                 sum += gold.fraction(); shares++;
@@ -262,6 +267,17 @@ public final class ForgeMaterialProgress {
             } finally {
                 itemPath.removeLast();
             }
+        }
+
+        /** Owned matching items through the planner's binding pools, in the planner's consumption order. */
+        private Coverage category(Recipe recipe, CategoryRequirement category, long crafts, String assignee) {
+            long needed = ForgeProjectPlanner.mul(category.count(), crafts);
+            long taken = 0;
+            for (int itemId : CategoryRules.candidates(category.name(), ctx.itemFacts().values(), recipe.outputItemId)) {
+                if (taken >= needed) break;
+                taken += state.consumeInventoryWithBinding(itemId, (int) Math.min(Integer.MAX_VALUE, needed - taken), assignee).total();
+            }
+            return new Coverage((double) taken / needed, taken >= needed, false, false);
         }
 
         private Coverage currency(int currencyId, long needed, int depth, Set<Integer> path, String assignee) {

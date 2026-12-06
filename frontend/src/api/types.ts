@@ -996,6 +996,8 @@ export interface ForgeRecipeRow {
   meanSource?: 'WIKI' | 'MIDPOINT' | null
   /** The items a RANDOM_ITEM recipe can make (no prices or chances yet); empty otherwise. */
   possibleOutputs?: ForgeItem[]
+  /** Names of the category ingredients ("Ascended scepter"): any owned item of that kind counts. */
+  categoryIngredients?: string[]
 }
 
 /** Public item-menu membership: item ids in a Mystic Forge recipe / in an ordinary crafting recipe. */
@@ -1159,6 +1161,17 @@ export interface ForgeShoppingLine {
   hint: string | null
 }
 
+/** A category ingredient line: never priced or bought; owned matching items are consumed first. */
+export interface ForgeCategoryLine {
+  name: string
+  needed: number
+  wikiUrl: string
+  priceCopper: number | null
+  owned: number
+  consumed: { item: ForgeItem; count: number }[]
+  missing: number
+}
+
 export interface ForgeProject {
   recipeId: number
   output: ForgeItem | null
@@ -1183,6 +1196,7 @@ export interface ForgeProject {
   wikiUrl?: string | null
   shopping: ForgeShoppingLine[]
   ownedItems?: { item: ForgeItem; count: number; locations?: string[]; valueCopper?: number | null }[]
+  categories?: ForgeCategoryLine[]
   currencies: ForgeCurrency[]
   note: string | null
   seed: ForgeSeed | null

@@ -632,7 +632,8 @@ public class CraftingProfitService {
         craft.OwnedValuer valuer = null;
         if (settings.valueOwn()) valuer = forgeOwnedValuer(con, producers, pathIds, inv);
         craft.ForgeProjectPlanner.Context context = new craft.ForgeProjectPlanner.Context(
-                buildCoordinatedRoster(null), recipeRepo.loadKnownRecipeIds(con, session.scope()), valuer);
+                buildCoordinatedRoster(null), recipeRepo.loadKnownRecipeIds(con, session.scope()), valuer,
+                root.categories.isEmpty() ? Map.of() : ownedItemFacts(con, inv));
 
         Map<Integer, Long> wallet = null;
         if (session.walletAuthorized()) {
@@ -675,6 +676,18 @@ public class CraftingProfitService {
         return new ForgeProjectData(project, ref != null || unknownQuantity || randomItem, batchTarget, target, items, tp,
                 wallet != null, locations, recipeTree, materialProgress, root.ingredients, unknownQuantity, meanSource,
                 wikiUrl, root.possibleOutputs);
+    }
+
+    /** Cached metadata of every owned item, for matching category ingredients such as "Ascended scepter". */
+    private Map<Integer, craft.CategoryRules.ItemFacts> ownedItemFacts(Connection con,
+                                                                         InventoryRepository.CoordinatedInventory inv) throws SQLException {
+        Set<Integer> owned = new HashSet<>(inv.sellable().keySet());
+        owned.addAll(inv.accountBound().keySet());
+        inv.characterBound().values().forEach(m -> owned.addAll(m.keySet()));
+        Map<Integer, craft.CategoryRules.ItemFacts> facts = new HashMap<>();
+        itemRepo.loadItems(con, owned).forEach((id, i) -> facts.put(id,
+                new craft.CategoryRules.ItemFacts(id, i.type, i.subtype, i.rarity, i.vendorValue)));
+        return facts;
     }
 
     private static void collectRecipeItems(craft.ForgeProjectPlanner.RecipePart part, Set<Integer> ids) {
