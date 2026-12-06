@@ -105,7 +105,8 @@ High-risk areas need strong regression coverage. The rules are owned by
 - **6.9 Daily items:** daily crafting is tested independently of inventory use and buying across the
   `useOwnMats` x `allowBuying` x `allowDailyCrafts` combinations: with `useOwnMats` owned daily items are
   used first and a shortfall is bought only when buying is enabled; without it owned daily items are
-  ignored and at most one daily craft is allowed. Also: blocked when the item cannot be purchased,
+  ignored. "Craft time-gated items" is all-or-nothing: ticked, time-gated items are crafted as often as needed;
+  unticked, they are never crafted (bought or used from stock instead; DOMAIN_SPEC section 32). Also: blocked when the item cannot be purchased,
   recursive daily ingredient to intermediate to parent paths, a disabled purchase never appears in nested
   missing-to-buy totals, and a speculative failure restores the daily allowance.
 - **6.10 Buying budget:** unlimited, exact, below and above budget, and recursive purchases counting
