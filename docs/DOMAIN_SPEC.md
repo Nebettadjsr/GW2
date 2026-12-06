@@ -2071,7 +2071,7 @@ Reuse intermediate leftovers within the same crafting simulation, including acro
 
 Normal recipe unlocks are account-wide. Character-specific information determines whether the selected character can currently discover or craft the recipe.
 
-**Revised 2026-12-03 (owner):** in Discovery a recipe is known only when it is unlocked for the account or known by the selected character; recipes known by other characters do not count (section 51, Discovery Mode). In the game it is mixed, and Discovery always selects one character, so it counts per character.
+**Revised 2026-12-03 (owner):** in Discovery a recipe is known only when it is unlocked for the account or known by the selected character; recipes known by other characters do not count (section 29, Discovery Mode). In the game it is mixed, and Discovery always selects one character, so it counts per character.
 
 **Status:** DECIDED
 
