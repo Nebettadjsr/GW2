@@ -273,7 +273,7 @@ public final class ForgeMaterialProgress {
         private Coverage category(Recipe recipe, CategoryRequirement category, long crafts, String assignee) {
             long needed = ForgeProjectPlanner.mul(category.count(), crafts);
             long taken = 0;
-            for (int itemId : CategoryRules.candidates(category.name(), ctx.itemFacts().values(), recipe)) {
+            for (int itemId : CategoryRules.candidates(category, ctx.itemFacts().values(), recipe)) {
                 if (taken >= needed) break;
                 taken += state.consumeInventoryWithBinding(itemId, (int) Math.min(Integer.MAX_VALUE, needed - taken), assignee).total();
             }

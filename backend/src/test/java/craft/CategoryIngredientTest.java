@@ -13,7 +13,7 @@ class CategoryIngredientTest {
 
     private static final int OUTPUT = 30000, ORE = 3000;
     private static CategoryRules.ItemFacts facts(int id, String type, String subtype, String rarity, int vendor) {
-        return new CategoryRules.ItemFacts(id, type, subtype, rarity, vendor);
+        return new CategoryRules.ItemFacts(id, null, type, subtype, rarity, vendor);
     }
 
     private static final CategoryRules.ItemFacts ASCENDED_SCEPTER = facts(500, "Weapon", "Scepter", "Ascended", 50);
@@ -52,6 +52,36 @@ class CategoryIngredientTest {
         assertFalse(CategoryRules.matches("Charm (ingredient)", facts(89104, "CraftingMaterial", null, "Exotic", 0)));
     }
 
+    private static final CategoryRequirement CHAK = new CategoryRequirement("Chak Infusion", 1, "Chak Infusion", "SAME_NAME");
+
+    @Test
+    void sameNameRuleMatchesEveryItemWithTheExactNameOnly() {
+        var one = new CategoryRules.ItemFacts(86251, "Chak Infusion", "UpgradeComponent", null, "Exotic", 1);
+        var two = new CategoryRules.ItemFacts(81825, "Chak Infusion", "UpgradeComponent", null, "Exotic", 1);
+        var kit = new CategoryRules.ItemFacts(1, "Chak Infusion Kit", "UpgradeComponent", null, "Exotic", 1);
+        var lower = new CategoryRules.ItemFacts(2, "chak infusion", "UpgradeComponent", null, "Exotic", 1);
+        assertTrue(CategoryRules.matches(CHAK, one));
+        assertTrue(CategoryRules.matches(CHAK, two));
+        assertFalse(CategoryRules.matches(CHAK, kit));
+        assertFalse(CategoryRules.matches(CHAK, lower), "case-sensitive");
+        assertEquals(List.of(81825, 86251), CategoryRules.candidates(CHAK, List.of(one, two, kit, lower), -1));
+    }
+
+    @Test
+    void aStatChangeConsumesAnOwnedInfusionOfAnotherStatButNeverItsOwnOutput() {
+        var target = new CategoryRules.ItemFacts(OUTPUT, "Chak Infusion", "UpgradeComponent", null, "Exotic", 1);
+        var other = new CategoryRules.ItemFacts(86251, "Chak Infusion", "UpgradeComponent", null, "Exotic", 5);
+        var recipe = new Recipe(-8, OUTPUT, 1, 0, "", List.of(new Ingredient(ORE, 2)), List.of(), RecipeSource.MYSTIC_FORGE)
+                .withCategories(List.of(CHAK));
+        var statChange = new ForgeProjectPlanner(List.of(recipe));
+        var context = new ForgeProjectPlanner.Context(List.of(), null, null, Map.of(OUTPUT, target, 86251, other));
+        var project = statChange.plan(recipe, 1, false,
+                ForgeProjectPlanner.Inventory.shared(Map.of(OUTPUT, 1L, 86251, 1L, ORE, 2L)), context, null,
+                Map.of(ORE, new PriceQuote(1, 5)), USE_OWN);
+        assertEquals(List.of(new ForgeProjectPlanner.ConsumedItem(86251, 1)), project.categories().getFirst().consumed());
+        assertEquals(0, project.categories().getFirst().missing());
+    }
+
     @Test
     void unknownNamesAreNotRules() {
         assertFalse(CategoryRules.isKnown("Ascended banana"));
@@ -63,8 +93,8 @@ class CategoryIngredientTest {
     void candidatesAreOrderedByVendorValueThenItemIdAndNeverTheOutput() {
         List<CategoryRules.ItemFacts> all = List.of(ASCENDED_SCEPTER, CHEAPER_ASCENDED_SCEPTER, EXOTIC_SCEPTER,
                 facts(499, "Weapon", "Scepter", "Ascended", 10));
-        assertEquals(List.of(499, 503, 500), CategoryRules.candidates("Ascended scepter", all, -1));
-        assertEquals(List.of(503, 500), CategoryRules.candidates("Ascended scepter", all, 499));
+        assertEquals(List.of(499, 503, 500), CategoryRules.candidates(new CategoryRequirement("Ascended scepter", 1, "Ascended scepter"), all, -1));
+        assertEquals(List.of(503, 500), CategoryRules.candidates(new CategoryRequirement("Ascended scepter", 1, "Ascended scepter"), all, 499));
     }
 
     @Test
@@ -73,8 +103,8 @@ class CategoryIngredientTest {
                 facts(89258, "CraftingMaterial", null, "Exotic", 0), facts(89216, "CraftingMaterial", null, "Exotic", 0));
         Recipe random = Recipe.forgeRandomItem(-1, 89103, 1, List.of(89103, 89258, 89216), List.of(new Ingredient(ORE, 1)));
         Recipe fixed = new Recipe(-2, 89103, 1, 0, "", List.of(new Ingredient(ORE, 1)), List.of(), RecipeSource.MYSTIC_FORGE);
-        assertEquals(List.of(89103, 89216, 89258), CategoryRules.candidates("Charm (ingredient)", charms, random));
-        assertEquals(List.of(89216, 89258), CategoryRules.candidates("Charm (ingredient)", charms, fixed));
+        assertEquals(List.of(89103, 89216, 89258), CategoryRules.candidates(new CategoryRequirement("Charm (ingredient)", 1, "Charm"), charms, random));
+        assertEquals(List.of(89216, 89258), CategoryRules.candidates(new CategoryRequirement("Charm (ingredient)", 1, "Charm"), charms, fixed));
     }
 
     // ---- planning ----

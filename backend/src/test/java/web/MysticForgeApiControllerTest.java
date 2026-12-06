@@ -308,7 +308,7 @@ class MysticForgeApiControllerTest {
         Recipe antonina = new Recipe(-7, 30000, 1, 0, "", List.of(new craft.Ingredient(3000, 2)), List.of(),
                 craft.RecipeSource.MYSTIC_FORGE)
                 .withCategories(List.of(new craft.CategoryRequirement("Ascended scepter", 2, "Ascended scepter")));
-        var facts = Map.of(500, new craft.CategoryRules.ItemFacts(500, "Weapon", "Scepter", "Ascended", 5));
+        var facts = Map.of(500, new craft.CategoryRules.ItemFacts(500, "Scepter name", "Weapon", "Scepter", "Ascended", 5));
         var context = new craft.ForgeProjectPlanner.Context(List.of(), null, null, facts);
         Map<Integer, PriceQuote> tp = Map.of(3000, new PriceQuote(1, 5));
         var project = new craft.ForgeProjectPlanner(List.of(antonina)).plan(antonina, 1, true,

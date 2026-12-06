@@ -684,7 +684,7 @@ public class CraftingProfitService {
         if (root.categories.isEmpty()) return pathIds;
         Set<Integer> all = new HashSet<>(pathIds);
         for (craft.CategoryRequirement c : root.categories) {
-            all.addAll(craft.CategoryRules.candidates(c.name(), ownedItemFacts(con, inv).values(), root));
+            all.addAll(craft.CategoryRules.candidates(c, ownedItemFacts(con, inv).values(), root));
         }
         return all;
     }
@@ -705,7 +705,7 @@ public class CraftingProfitService {
         inv.characterBound().values().forEach(m -> owned.addAll(m.keySet()));
         Map<Integer, craft.CategoryRules.ItemFacts> facts = new HashMap<>();
         itemRepo.loadItems(con, owned).forEach((id, i) -> facts.put(id,
-                new craft.CategoryRules.ItemFacts(id, i.type, i.subtype, i.rarity, i.vendorValue)));
+                new craft.CategoryRules.ItemFacts(id, i.name, i.type, i.subtype, i.rarity, i.vendorValue)));
         return facts;
     }
 
