@@ -5,6 +5,7 @@ import { formatCopper } from '@/crafting/formatCopper'
 import ResearchNoteEstimatePopup from '@/crafting/ResearchNoteEstimatePopup.vue'
 import ItemIcon from '@/items/ItemIcon.vue'
 import { useDismissOnOutside } from '@/shell/useDismissOnOutside'
+import ForgeCategoryEntry from './ForgeCategoryEntry.vue'
 import ForgeCraftingSteps from './ForgeCraftingSteps.vue'
 import ForgeMerchantDetails from './ForgeMerchantDetails.vue'
 import ForgeRecipeTable from './ForgeRecipeTable.vue'
@@ -55,6 +56,7 @@ useDismissOnOutside(reductionHelp, reductionRoot, (reason) => {
 })
 const owned = computed(() => [...(props.project?.ownedItems ?? [])]
   .sort((a, b) => (a.item.name ?? '').localeCompare(b.item.name ?? '')))
+const missingCategories = computed(() => props.project?.categories?.filter(line => line.missing > 0) ?? [])
 const shopping = computed(() => {
   const merchantSteps = new Set<number>()
   function visit(node: ForgeNode): void {
@@ -89,6 +91,7 @@ function noteEstimate(notes: ForgeNotes): NoteEstimate {
           <a v-if="ingredient.item.wikiUrl" :href="ingredient.item.wikiUrl" target="_blank" rel="noopener noreferrer">{{ ingredient.item.name ?? `Item ${ingredient.item.itemId}` }}</a>
           <span v-else>{{ ingredient.item.name ?? `Item ${ingredient.item.itemId}` }}</span>
         </li>
+        <li v-for="line in project?.categories ?? []" :key="`category-${line.name}`" data-test="forge-base-category"><ForgeCategoryEntry :line="line" :show-progress="false" /></li>
       </ul>
     </section>
     <section class="project-box settings-box" data-test="forge-settings">
@@ -220,13 +223,18 @@ function noteEstimate(notes: ForgeNotes): NoteEstimate {
                 </div>
               </div>
             </li>
+            <li v-for="line in missingCategories" :key="`category-${line.name}`" data-test="forge-shopping-category">
+              <strong class="numeric">{{ line.missing.toLocaleString() }}</strong>
+              <span aria-hidden="true" />
+              <div class="item-description"><span><a :href="line.wikiUrl" target="_blank" rel="noopener noreferrer">{{ line.name }}</a> (any)</span><small>?</small></div>
+            </li>
             <li v-for="currency in missingCurrencies" :key="`currency-${currency.currencyId}`" data-test="forge-shopping-currency">
               <strong class="numeric">{{ currency.missing?.toLocaleString() ?? '—' }}</strong>
               <ItemIcon :icon-url="currency.iconUrl" :item-id="null" :size="28" />
               <div class="item-description"><a v-if="currency.wikiUrl" :href="currency.wikiUrl" target="_blank" rel="noopener noreferrer">{{ currency.name }}</a><span v-else>{{ currency.name }}</span><small>{{ currency.missing === null ? `${currency.needed} needed · wallet unknown` : 'Still to acquire' }}</small></div>
             </li>
           </ul>
-          <p v-if="!shopping.length && !missingCurrencies.length" class="muted">No additional shopping.</p>
+          <p v-if="!shopping.length && !missingCurrencies.length && !missingCategories.length" class="muted">No additional shopping.</p>
         </div>
         <details v-if="project.unpricedItems.length" class="unpriced-detail"><summary>Unpriced requirements</summary><p data-test="forge-unpriced">{{ project.unpricedItems.map(item => item.name ?? `Item ${item.itemId}`).join(', ') }}</p></details>
       </section>
@@ -240,7 +248,7 @@ function noteEstimate(notes: ForgeNotes): NoteEstimate {
             <span>{{ materialProgressText }}</span>
           </div>
         </div>
-        <div class="path-content"><ForgeRecipeTable v-if="project.recipeTree" :tree="project.recipeTree" :show-progress="settings.useOwn" /><p v-else class="muted">Recipe path unavailable.</p></div>
+        <div class="path-content"><ForgeRecipeTable v-if="project.recipeTree" :tree="project.recipeTree" :categories="project.categories" :show-progress="settings.useOwn" /><p v-else class="muted">Recipe path unavailable.</p></div>
       </section>
       <section v-if="!materialDetail" class="project-box steps-box">
         <h3 class="sub-title">Crafting steps</h3>
