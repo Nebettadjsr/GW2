@@ -36,7 +36,7 @@ const displayRows = computed(() =>
     iconUrl: row.iconUrl,
     name: recipeLabel(row),
     level: row.minRating,
-    money: moneyDisplay(row),
+    money: moneyDisplay(row, false),
     estimated: row.expectedYield?.estimated === true,
     estimatedTitle: estimatedHint(row),
     incomplete: isWorkLimited(row),

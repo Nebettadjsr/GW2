@@ -28,6 +28,7 @@ import {
   stopReasonText
 } from './orderBookPresentation'
 import { formatStackQuantity } from './formatStackQuantity'
+import { NOT_TRADEABLE_NOTE, NOT_TRADEABLE_VALUE, unsignedCopper } from './marketTable'
 import type { SelectionHiddenReason } from './useProfitTableView'
 import type { ResolutionPhase } from './useResolutionDetail'
 
@@ -46,6 +47,7 @@ const wikiHref = computed(() =>
   props.row === null ? null : wikiUrl(props.row.outputName)
 )
 
+const notTradeable = computed(() => props.row?.outputTradeable === false)
 const bookUnavailable = computed(() => props.row !== null && isOrderBookUnavailable(props.row))
 const stopReason = computed(() =>
   props.row === null ? null : stopReasonText(props.row, props.resolutionDetail?.tree ?? null)
@@ -282,7 +284,7 @@ function materialQuoteText(item: MissingItem): string {
               class="calc-positive"
               data-test="detail-total-sell-value"
             >
-              {{ formatCopper(row.totalSellValueCopper) }}
+              {{ notTradeable ? NOT_TRADEABLE_VALUE : formatCopper(row.totalSellValueCopper) }}
             </span>
           </dd>
 
@@ -352,7 +354,8 @@ function materialQuoteText(item: MissingItem): string {
             Profit before TP fees
           </dt>
           <dd class="numeric calculation__quiet" data-test="detail-profit-before-fee">
-            {{ formatSignedCopper(row.totalProfitBeforeFeeCopper) }}
+            <span v-if="notTradeable" class="money money--none not-tradeable-amount" data-test="detail-profit-before-fee-not-tradeable">{{ unsignedCopper(row.totalProfitBeforeFeeCopper) }} *</span>
+            <template v-else>{{ formatSignedCopper(row.totalProfitBeforeFeeCopper) }}</template>
           </dd>
 
           <dt class="calculation__strong">
@@ -368,13 +371,16 @@ function materialQuoteText(item: MissingItem): string {
 
           <dd class="numeric calculation__strong">
             <span
-              :class="`money money--${moneyTone(row.totalProfitCopper)}`"
+              :class="notTradeable ? 'money money--none not-tradeable-amount' : `money money--${moneyTone(row.totalProfitCopper)}`"
               data-test="detail-total-profit"
             >
-              {{ formatSignedCopper(row.totalProfitCopper) }}
+              <template v-if="notTradeable">{{ unsignedCopper(row.totalProfitCopper) }} *</template>
+              <template v-else>{{ formatSignedCopper(row.totalProfitCopper) }}</template>
             </span>
           </dd>
         </dl>
+
+        <p v-if="notTradeable" class="meta" data-test="detail-not-tradeable-note">* {{ NOT_TRADEABLE_NOTE }}</p>
 
         <StockSaleBlock
           v-if="resolutionDetail?.sellFromStock && resolutionDetail.sellFromStock.items.length > 0"
@@ -493,6 +499,7 @@ function materialQuoteText(item: MissingItem): string {
 </template>
 
 <style scoped>
+.not-tradeable-amount { color: var(--color-muted); }
 .detail {
   display: flex;
   flex-direction: column;
