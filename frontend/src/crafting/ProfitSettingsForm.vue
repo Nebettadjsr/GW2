@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import type { EffectiveSettings } from '@/api/types'
+import InfoHint from '@/shell/InfoHint.vue'
 import ExpertModeInfo from './ExpertModeInfo.vue'
 
 const props = withDefaults(
@@ -266,15 +267,22 @@ function onMaxBuyCopperChange(event: Event): void {
 
       <slot name="after-allow-buying" />
 
-      <label class="check-row">
-        <input
-          type="checkbox"
-          data-test="setting-allowDailyCrafts"
-          :checked="settings.allowDailyCrafts"
-          @change="onAllowDailyCraftsChange"
+      <span class="check-row">
+        <label class="check-row">
+          <input
+            type="checkbox"
+            data-test="setting-allowDailyCrafts"
+            :checked="settings.allowDailyCrafts"
+            @change="onAllowDailyCraftsChange"
+          />
+          <span>Craft time-gated items</span>
+        </label>
+        <InfoHint
+          label="About time-gated items"
+          text="Some materials can be crafted only once a day. Ticked: they are crafted as often as needed."
+          data-test="daily-craft-info"
         />
-        <span>Allow daily craft</span>
-      </label>
+      </span>
 
       <span class="check-row" :class="{ 'check-row--disabled': !expertEnabled }">
         <label class="check-row">
