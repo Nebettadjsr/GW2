@@ -57,14 +57,14 @@ function onFocusIn(): void {
     <button
       ref="button"
       type="button"
-      class="info-hint__button"
+      class="button--info-lone"
       :aria-label="props.label"
       :aria-expanded="open"
       :aria-controls="panelId"
       :aria-describedby="panelId"
       :data-test="`${props.dataTest}-button`"
     >
-      i
+      <span aria-hidden="true">ⓘ</span>
     </button>
     <span
       v-show="open"
@@ -79,19 +79,6 @@ function onFocusIn(): void {
 
 <style scoped>
 .info-hint { position: relative; display: inline-flex; vertical-align: middle; }
-.info-hint__button {
-  box-sizing: border-box;
-  width: 1.25rem;
-  height: 1.25rem;
-  min-width: 1.25rem;
-  min-height: 0;
-  flex: 0 0 1.25rem;
-  padding: 0;
-  border-radius: 50%;
-  font-size: 0.75rem;
-  line-height: 1;
-  font-style: italic;
-}
 /* The panel touches the icon so the pointer can travel into it without closing it. */
 .info-hint__panel {
   position: absolute;

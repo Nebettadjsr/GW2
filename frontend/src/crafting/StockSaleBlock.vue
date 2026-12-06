@@ -24,7 +24,7 @@ const messageId = `${useId()}-message`
           <template #trigger="{ open, dialogId }">
             <button
               type="button"
-              class="button--info stock-sale__trigger"
+              class="button--info-lone stock-sale__trigger"
               aria-haspopup="dialog"
               aria-label="About selling from your stock"
               :aria-controls="dialogId"
@@ -70,9 +70,7 @@ const messageId = `${useId()}-message`
 }
 
 .stock-sale__trigger {
-  min-height: 0;
   margin-left: var(--space-2);
-  padding: 0 var(--space-1);
 }
 
 .stock-sale__list {
