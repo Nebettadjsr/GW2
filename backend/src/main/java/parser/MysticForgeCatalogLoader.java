@@ -22,7 +22,7 @@ import java.util.TreeMap;
 import java.util.regex.Pattern;
 
 /**
- * Reads the bundled Mystic Forge snapshot (schema 1, written by {@code backend/tools/mystic-forge/generate_catalog.py})
+ * Reads the bundled Mystic Forge snapshot (schema 2, written by {@code backend/tools/mystic-forge/generate_catalog.py})
  * into the domain {@link MysticForgeCatalog}. Scalars are strictly typed (no coercion of {@code 1.5} or {@code "1"}),
  * a recipe that fails any check is rejected with a counted reason, and every copy of a duplicated identity is
  * rejected (no arbitrary "first" version stays usable). A missing/unreadable/wrong-schema resource yields an empty
@@ -32,6 +32,7 @@ public final class MysticForgeCatalogLoader {
 
     public static final String RESOURCE = "/mystic-forge/catalog.json";
     private static final System.Logger LOG = System.getLogger(MysticForgeCatalogLoader.class.getName());
+    private static final String UNKNOWN_QUANTITY = "UNKNOWN_QUANTITY";
     private static final Pattern DECIMAL = Pattern.compile("\\d{1,6}(\\.\\d{1,6})?");
 
     private static final MysticForgeCatalog BUNDLED = load(RESOURCE);
@@ -77,8 +78,8 @@ public final class MysticForgeCatalogLoader {
 
     public static MysticForgeCatalog fromJson(JsonNode root) {
         if (root == null || !root.isObject() || !root.path("schemaVersion").isInt()
-                || root.path("schemaVersion").intValue() != 1 || !root.path("recipes").isArray()) {
-            return failed("not a schema 1 catalog", null);
+                || root.path("schemaVersion").intValue() != 2 || !root.path("recipes").isArray()) {
+            return failed("not a schema 2 catalog", null);
         }
         Map<Integer, Integer> idCounts = new HashMap<>();
         for (JsonNode r : root.path("recipes")) {
@@ -107,12 +108,20 @@ public final class MysticForgeCatalogLoader {
         if (!rejected.isEmpty()) {
             LOG.log(System.Logger.Level.WARNING, "Mystic Forge catalog rejected recipes at load: " + rejected);
         }
-        int fixed = (int) out.stream().filter(x -> !x.hasExpectedYield()).count();
+        int expected = (int) out.stream().filter(Recipe::hasExpectedYield).count();
+        int fixed = (int) out.stream().filter(x -> !x.hasExpectedYield() && !x.unknownQuantity).count();
         int sourceRows = cov.path("sourceRows").isInt() ? cov.path("sourceRows").intValue() : out.size();
-        var coverage = new MysticForgeCatalog.Coverage(sourceRows, out.size(), fixed, out.size() - fixed, excluded);
+        var coverage = new MysticForgeCatalog.Coverage(sourceRows, out.size(), fixed, expected, excluded);
         JsonNode src = root.path("source");
         return new MysticForgeCatalog(out, provenance, coverage, src.path("name").asText("") + " " + src.path("url").asText(""),
                 src.path("license").asText(""), MysticForgeCatalog.STATUS_OK);
+    }
+
+    private static ExpectedYield.MeanSource meanSource(JsonNode y) {
+        for (ExpectedYield.MeanSource s : ExpectedYield.MeanSource.values()) {
+            if (s.name().equals(y.path("meanSource").textValue())) return s;
+        }
+        return null;
     }
 
     private static boolean posInt(JsonNode n) { return n.isInt() && n.intValue() > 0; }
@@ -133,15 +142,24 @@ public final class MysticForgeCatalogLoader {
             if (!i.isArray() || i.size() != 2 || !posInt(i.get(0)) || !posInt(i.get(1))) return "ingredient is not [positive id, positive count]";
             if (!items.add(i.get(0).intValue())) return "repeated ingredient item";
         }
+        JsonNode kind = r.get("outputKind");
+        if (kind != null && !kind.isTextual()) return "malformed outputKind";
+        boolean unknown = kind != null && UNKNOWN_QUANTITY.equals(kind.textValue());
+        if (kind != null && !unknown && !"FIXED".equals(kind.textValue())) return "unknown outputKind";
         JsonNode y = r.get("yield");
+        if (unknown && y != null) return "unknown-quantity recipe has a yield";
         if (y != null) {
             if (!y.isObject() || !y.path("mean").isTextual() || !DECIMAL.matcher(y.path("mean").textValue()).matches()
-                    || !posInt(y.path("min")) || !posInt(y.path("max")) || !y.path("category").isTextual()) {
+                    || !posInt(y.path("min")) || !posInt(y.path("max"))) {
                 return "malformed expected yield";
             }
+            if (!y.path("meanSource").isTextual()) return "malformed meanSource";
+            ExpectedYield.MeanSource source = meanSource(y);
+            if (source == null) return "unknown meanSource";
+            if (source == ExpectedYield.MeanSource.WIKI && !y.path("category").isTextual()) return "malformed expected yield";
             if (y.path("min").intValue() != r.path("outputCount").intValue()) return "yield min differs from outputCount";
             try {
-                ExpectedYield.of(y.path("mean").textValue(), y.path("min").intValue(), y.path("max").intValue());
+                ExpectedYield.of(y.path("mean").textValue(), y.path("min").intValue(), y.path("max").intValue(), source);
             } catch (IllegalArgumentException e) {
                 return "yield mean outside min..max";
             }
@@ -156,8 +174,12 @@ public final class MysticForgeCatalogLoader {
         JsonNode y = r.get("yield");
         if (y != null) {
             return Recipe.forgeWithExpectedYield(id, r.path("outputItemId").intValue(),
-                    new ExpectedYield(new BigDecimal(y.path("mean").textValue()), y.path("min").intValue(), y.path("max").intValue()),
+                    new ExpectedYield(new BigDecimal(y.path("mean").textValue()), y.path("min").intValue(),
+                            y.path("max").intValue(), meanSource(y)),
                     ingredients);
+        }
+        if (UNKNOWN_QUANTITY.equals(r.path("outputKind").textValue())) {
+            return Recipe.forgeUnknownQuantity(id, r.path("outputItemId").intValue(), r.path("outputCount").intValue(), ingredients);
         }
         return new Recipe(id, r.path("outputItemId").intValue(), r.path("outputCount").intValue(), 0, "", ingredients,
                 List.of(), RecipeSource.MYSTIC_FORGE);

@@ -3,15 +3,23 @@ package craft;
 import java.math.BigDecimal;
 
 /**
- * Verified variable output of one craft. {@code mean} is the exact expected number of output units per craft
- * (a decimal, never a float); {@code min} and {@code max} are the guaranteed bounds. A min/max range is not a
- * mean: callers must supply a verified mean, so an unknown outcome simply has no {@code ExpectedYield}.
+ * Variable output of one craft. {@code mean} is the exact expected number of output units per craft
+ * (a decimal, never a float); {@code min} and {@code max} are the guaranteed bounds. {@code meanSource} says where
+ * the mean comes from: {@link MeanSource#WIKI} (a verified wiki mean) or {@link MeanSource#MIDPOINT} (an estimate:
+ * the midpoint of min..max, marked as such). A recipe with no numbers at all has no {@code ExpectedYield}.
  * Only {@code min} is ever treated as guaranteed stock; the fractional expectation is for estimated economics.
  */
-public record ExpectedYield(BigDecimal mean, int min, int max) {
+public record ExpectedYield(BigDecimal mean, int min, int max, MeanSource meanSource) {
+
+    /** Where the mean comes from. */
+    public enum MeanSource { WIKI, MIDPOINT }
+
+    public ExpectedYield(BigDecimal mean, int min, int max) {
+        this(mean, min, max, MeanSource.WIKI);
+    }
 
     public ExpectedYield {
-        if (mean == null || min <= 0 || max < min
+        if (meanSource == null || mean == null || min <= 0 || max < min
                 || mean.compareTo(BigDecimal.valueOf(min)) < 0 || mean.compareTo(BigDecimal.valueOf(max)) > 0) {
             throw new IllegalArgumentException("expected yield needs 0 < min <= mean <= max");
         }
@@ -19,6 +27,10 @@ public record ExpectedYield(BigDecimal mean, int min, int max) {
 
     public static ExpectedYield of(String mean, int min, int max) {
         return new ExpectedYield(new BigDecimal(mean), min, max);
+    }
+
+    public static ExpectedYield of(String mean, int min, int max, MeanSource meanSource) {
+        return new ExpectedYield(new BigDecimal(mean), min, max, meanSource);
     }
 
     /** Whole batches for a desired expected net output; seeds reused by later batches are not new output. */

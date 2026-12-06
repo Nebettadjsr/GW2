@@ -79,8 +79,9 @@ class Classification(unittest.TestCase):
 
     def test_random_in_section_prose_next_to_a_fixed_template_is_unknown_quantity(self):
         cov = self.build(self.PLAIN, section_random=True)
-        self.assertEqual(cov["includedRecipes"], 0)
-        self.assertEqual(cov["excludedByReason"], {"random quantity without numbers (story pending)": 1})
+        self.assertEqual(cov["includedRecipes"], 1)
+        self.assertEqual(cov["unknownQuantity"], 1)
+        self.assertEqual(cov["excludedByReason"], {})
 
     def test_fixed_template_without_section_randomness_is_included(self):
         self.assertEqual(self.build(self.PLAIN)["includedRecipes"], 1)
@@ -109,6 +110,66 @@ class Classification(unittest.TestCase):
     def test_other_recipe_templates_text_is_not_section_prose(self):
         t = template(["1 A", "1 B", "1 C", "1 D"]).replace("}}", "|note = random\n}}")
         self.assertEqual([e["sectionRandom"] for e in g.strip_templates("== H ==\n" + t + "\n" + t)], [False, False])
+
+
+class RandomQuantities(unittest.TestCase):
+    """Random quantities are never dropped: midpoint mean, verified WIKI mean, or UNKNOWN_QUANTITY."""
+
+    def setUp(self):
+        g.ALIASES.clear()
+
+    def build(self, tpl, section_random=False, out=500, facts=FACTS, slots=SLOTS):
+        entry = {"text": tpl, "sectionRandom": section_random}
+        raw = {"query": {"results": {"P": row(slots, out=out)}}}
+        return g.build(raw, {"P": {"revision": 9, "templates": [entry]}}, facts, "a", "b")[0]
+
+    def upper(self, up):
+        return template(["1 Glob of Ectoplasm", "1 Obsidian Shard", "1 A", "1 B"]).replace("}}", "|upper quantity = %s\n}}" % up)
+
+    def test_midpoint_mean_is_an_exact_decimal_string(self):
+        self.assertEqual((g.midpoint(1, 7), g.midpoint(5, 12), g.midpoint(10, 40)), ("4", "8.5", "25"))
+        cat = self.build(self.upper("7"))
+        self.assertEqual(cat["recipes"][0]["yield"], {"mean": "4", "meanSource": "MIDPOINT", "min": 1, "max": 7})
+        self.assertEqual(cat["schemaVersion"], 2)
+        self.assertEqual(cat["coverage"]["expectedYieldByMeanSource"], {"MIDPOINT": 1})
+
+    def test_verified_promotion_keeps_its_wiki_mean_and_category(self):
+        names = ["250 Pile of Crystalline Dust".replace("250 Pile of Crystalline Dust", "250 X"), "1 Seed", "5 Pile of Crystalline Dust",
+                 "5 Philosopher's Stone"]
+        tpl = "\n".join(["{{Recipe", "|source = mystic forge", "|quantity = 10", "|upper quantity = 40"]
+                         + ["|ingredient%d = %s" % (i, n) for i, n in enumerate(names, 1)] + ["}}"])
+        slots = [(250, 21, "X"), (1, 22, "Seed"), (5, 23, "Pile of Crystalline Dust"), (5, 24, "Philosopher's Stone")]
+        facts = {"promotionMeans": {"commonTierFiveToSix": "18.92"}, "source": "s", "revision": 1}
+        entry = {"text": tpl, "sectionRandom": False}
+        raw = {"query": {"results": {"Seed": row(slots, qty=10)}}}
+        cat = g.build(raw, {"Seed": {"revision": 9, "templates": [entry]}}, facts, "a", "b")[0]
+        self.assertEqual(cat["recipes"][0]["yield"], {"category": "commonTierFiveToSix", "mean": "18.92",
+                                                      "meanSource": "WIKI", "min": 10, "max": 40})
+
+    def test_row_without_numbers_is_included_as_unknown_quantity(self):
+        cat = self.build(template(["1 Glob of Ectoplasm", "1 Obsidian Shard", "1 A", "1 B"]), section_random=True)
+        self.assertEqual(cat["coverage"]["includedRecipes"], 1)
+        rec = cat["recipes"][0]
+        self.assertEqual(rec["outputKind"], "UNKNOWN_QUANTITY")
+        self.assertEqual(rec["outputCount"], 1)
+        self.assertNotIn("yield", rec)
+        self.assertEqual(cat["coverage"]["unknownQuantity"], 1)
+
+    def test_unparseable_upper_quantity_is_unknown_quantity(self):
+        for up in ("16 (small chance of 50)", "1"):
+            rec = self.build(self.upper(up))["recipes"][0]
+            self.assertEqual(rec["outputKind"], "UNKNOWN_QUANTITY", up)
+            self.assertNotIn("yield", rec)
+
+    def test_mystic_clover_rows_stay_excluded_with_their_reason(self):
+        cat = self.build(self.upper("7"), out=g.CLOVER_ID)
+        self.assertEqual(cat["coverage"]["includedRecipes"], 0)
+        self.assertEqual(cat["coverage"]["excludedByReason"], {"covered by the Mystic Clover reference": 1})
+
+    def test_fixed_recipe_has_no_new_fields(self):
+        rec = self.build(template(["1 Glob of Ectoplasm", "1 Obsidian Shard", "1 A", "1 B"]))["recipes"][0]
+        self.assertNotIn("outputKind", rec)
+        self.assertNotIn("yield", rec)
 
 
 def page(title, content="x", **extra):

@@ -128,17 +128,18 @@ public class MysticForgeApiController {
         for (Recipe r : c.recipes()) {
             ExpectedYield y = r.expectedYield;
             MysticForgeCatalog.Provenance p = c.provenance(r.recipeId);
-            rows.add(row(r.recipeId, r.outputItemId, y != null ? "EXPECTED" : "FIXED", r.outputCount,
+            String outcome = r.unknownQuantity ? "UNKNOWN_QUANTITY" : y != null ? "EXPECTED" : "FIXED";
+            rows.add(row(r.recipeId, r.outputItemId, outcome, r.outputCount,
                     y == null ? null : y.mean().toPlainString(), y == null ? null : y.max(), r.ingredients.size(),
                     p == null ? null : p.page(), p == null ? null : p.revision(), info, quotes,
                     ForgeRecipePaths.label(paths.get(r.recipeId), info, r.outputItemId),
                     ingredientNames(listItems.get(r.recipeId), listCurrencies.get(r.recipeId), info),
-                    searchableIngredientIds(listItems, r.recipeId)));
+                    searchableIngredientIds(listItems, r.recipeId), y == null ? null : y.meanSource().name()));
         }
         for (var ref : ForgeReferenceRecipes.all()) {
             rows.add(row(ref.recipeId(), ref.outputItemId(), "REFERENCE_RANDOM", 0, null, null, ref.ingredients().size(),
                     ForgeReferenceRecipes.SOURCE_PAGE, ref.revision(), info, quotes,
-                    ref.possibleOutputs() == 1 ? "Single-Clover recipe" : "Ten-Clover recipe", List.of(), List.of()));
+                    ref.possibleOutputs() == 1 ? "Single-Clover recipe" : "Ten-Clover recipe", List.of(), List.of(), null));
         }
         // Cold catalogue: output items whose cached metadata is incomplete (no name/type, so no Weapon subtype to
         // search) are completed in the background on the shared single-flight run (public ids only, no account, no
@@ -251,9 +252,10 @@ public class MysticForgeApiController {
     private static RecipeRow row(int recipeId, int out, String outcome, int count, String mean, Integer max, int kinds,
                                  String page, Long revision, Map<Integer, ItemRepository.ItemInfo> info,
                                  Map<Integer, PriceQuote> quotes, String pathLabel, List<String> ingredientNames,
-                                 List<Integer> ingredientIds) {
+                                 List<Integer> ingredientIds, String meanSource) {
         ItemRepository.ItemInfo it = info.get(out);
-        PriceQuote q = quotes.get(out);
+        // An unknown quantity has no price: its output count is only a minimum, so no value is implied.
+        PriceQuote q = "UNKNOWN_QUANTITY".equals(outcome) ? null : quotes.get(out);
         String type = it == null ? null : it.type;
         boolean gift = page != null && page.startsWith("Gift of ")
                 || it != null && it.name != null && it.name.startsWith("Gift of ");
@@ -267,7 +269,7 @@ public class MysticForgeApiController {
                 q == null || q.sellUnit == null || q.sellUnit <= 0 ? null : q.sellUnit,
                 page, revision, wiki(it == null ? null : it.name), kinds,
                 it == null ? null : it.rarity, it == null ? null : it.weightClass, pathLabel,
-                "MATERIALS".equals(category) ? craft.MaterialTier.of(out) : null, ingredientNames, ingredientIds);
+                "MATERIALS".equals(category) ? craft.MaterialTier.of(out) : null, ingredientNames, ingredientIds, meanSource);
     }
 
     /**
@@ -349,7 +351,7 @@ public class MysticForgeApiController {
             // No source ever synchronized: never an empty plan that reads as "nothing needed".
             return ResponseEntity.status(HttpStatus.ACCEPTED).body(new Project(recipeId, null, null, null, target, 0, null, false, "account data not yet available",
                     false, 0, true, List.of(), null, List.of(), List.of(), null, null, null, null, freshness,
-                    settingsDto(settings), null, null, 0, null, List.of(), null, null, List.of(), List.of()));
+                    settingsDto(settings), null, null, 0, null, List.of(), null, null, List.of(), List.of(), null, null));
         }
         return ResponseEntity.ok(toProject(outcome.data(), freshness));
     }
@@ -466,8 +468,10 @@ public class MysticForgeApiController {
         }
         CloverEstimateDto cloverDto = p.clover() == null ? null
                 : new CloverEstimateDto(p.clover().missing(), p.clover().attempts(), p.clover().percent());
-        String outcome = d.referenceOnly() ? "REFERENCE_RANDOM" : d.batchTarget() ? "EXPECTED" : "FIXED";
-        String note = d.referenceOnly() ? "Random outcome: reference inputs only; no output, profit or completion is claimed."
+        String outcome = d.unknownQuantity() ? "UNKNOWN_QUANTITY" : d.referenceOnly() ? "REFERENCE_RANDOM"
+                : d.batchTarget() ? "EXPECTED" : "FIXED";
+        String note = d.unknownQuantity() ? "Random output quantity without known numbers: inputs only; no output, profit or completion is claimed."
+                : d.referenceOnly() ? "Random outcome: reference inputs only; no output, profit or completion is claimed."
                 : null;
         Long guaranteed = d.referenceOnly() || cmpOverflow || p.guaranteedOutput() < 0 ? null : p.guaranteedOutput();
         return new Project(p.recipeId(), item(p.outputItemId(), info), outcome, "OUTPUT_QUANTITY",
@@ -491,7 +495,7 @@ public class MysticForgeApiController {
                             operation.assignedCharacter(), operation.cutoff(), instruction.root(),
                             instruction.ingredients().stream().map(ingredient -> new CraftingIngredientDto(
                                     item(ingredient.itemId(), info), ingredient.quantity())).toList());
-                }).toList());
+                }).toList(), d.referenceOnly() ? null : d.meanSource(), d.wikiUrl());
     }
 
     private static RecipePartDto recipePart(ForgeProjectPlanner.RecipePart part, Map<Integer, ItemRepository.ItemInfo> info) {

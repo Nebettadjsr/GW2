@@ -962,7 +962,7 @@ export interface CharacterInventoryResponse {
 }
 
 /* ---- Mystic Forge (web.dto.MysticForgeDtos); backend values only, no frontend domain arithmetic. ---- */
-export type ForgeOutcome = 'FIXED' | 'EXPECTED' | 'REFERENCE_RANDOM'
+export type ForgeOutcome = 'FIXED' | 'EXPECTED' | 'REFERENCE_RANDOM' | 'UNKNOWN_QUANTITY'
 
 export interface ForgeRecipeRow {
   recipeId: number
@@ -992,6 +992,8 @@ export interface ForgeRecipeRow {
   ingredientNames?: string[]
   /** Item ids of the same ingredients, same order; used for the exact numeric search. */
   ingredientIds?: number[]
+  /** WIKI (verified mean) or MIDPOINT (estimate of min..max); only for outcome EXPECTED. */
+  meanSource?: 'WIKI' | 'MIDPOINT' | null
 }
 
 /** Public item-menu membership: item ids in a Mystic Forge recipe / in an ordinary crafting recipe. */
@@ -1174,6 +1176,9 @@ export interface ForgeProject {
   materialProgress?: { percent: number; estimated: boolean; partial: boolean } | null
   baseIngredients?: ForgeBaseIngredient[]
   craftingSteps?: ForgeCraftingStep[]
+  meanSource?: 'WIKI' | 'MIDPOINT' | null
+  /** Wiki page of the recipe. */
+  wikiUrl?: string | null
   shopping: ForgeShoppingLine[]
   ownedItems?: { item: ForgeItem; count: number; locations?: string[]; valueCopper?: number | null }[]
   currencies: ForgeCurrency[]
