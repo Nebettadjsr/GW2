@@ -542,6 +542,7 @@ The pool includes items from:
 
 - account material storage,
 - account bank,
+- the account's shared inventory slots (`/v2/account/inventory`, owner decision 2026-12-06), valued and consumed like bank items; account-bound items are allowed for every character. They are synchronized with the bank in the same BANK generation. Empty (null) slots are stored but never counted. Set-aside is not available for shared slots (no UI exists for them),
 - all character bags (equipped gear is never part of the pool).
 
 Conceptually:

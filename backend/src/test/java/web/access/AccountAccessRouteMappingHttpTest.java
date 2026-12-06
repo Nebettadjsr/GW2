@@ -47,17 +47,17 @@ class AccountAccessRouteMappingHttpTest {
         Set<AccountGrant> characters = Set.of(ACCOUNT, INVENTORIES, CHARACTERS);
         Set<AccountGrant> luck = Set.of(ACCOUNT, PROGRESSION, UNLOCKS);
         Set<AccountGrant> profit = Set.of(ACCOUNT, INVENTORIES, CHARACTERS, UNLOCKS);
-        Set<String> profitUrls = Set.of("/v2/account/bank", "/v2/account/materials", "/v2/account/recipes", "/v2/characters");
+        Set<String> profitUrls = Set.of("/v2/account/bank", "/v2/account/inventory", "/v2/account/materials", "/v2/account/recipes", "/v2/characters");
         Set<AccountGrant> templates = Set.of(ACCOUNT, INVENTORIES, CHARACTERS, BUILDS);
         return Stream.of(
-                new Route("GET", "/api/account/bank", inventory, Set.of("/v2/account/bank")),
+                new Route("GET", "/api/account/bank", inventory, Set.of("/v2/account/bank", "/v2/account/inventory")),
                 new Route("GET", "/api/account/materials", inventory, Set.of("/v2/account/materials")),
                 new Route("GET", "/api/account/luck", luck, Set.of("/v2/account/luck")),
                 new Route("POST", "/api/sync/account", Set.of(ACCOUNT, INVENTORIES, CHARACTERS, UNLOCKS, PROGRESSION),
-                        Set.of("/v2/account", "/v2/account/bank", "/v2/account/materials", "/v2/account/recipes",
+                        Set.of("/v2/account", "/v2/account/bank", "/v2/account/inventory", "/v2/account/materials", "/v2/account/recipes",
                                 "/v2/account/luck", "/v2/characters")),
                 new Route("POST", "/api/sync/account/crafting-profit", profit, profitUrls),
-                new Route("POST", "/api/sync/account/bank", inventory, Set.of("/v2/account/bank")),
+                new Route("POST", "/api/sync/account/bank", inventory, Set.of("/v2/account/bank", "/v2/account/inventory")),
                 new Route("POST", "/api/sync/account/materials", inventory, Set.of("/v2/account/materials")),
                 new Route("POST", "/api/sync/account/wallet", Set.of(ACCOUNT, WALLET), Set.of("/v2/account/wallet")),
                 new Route("POST", "/api/sync/account/characters", characters, Set.of("/v2/characters")),

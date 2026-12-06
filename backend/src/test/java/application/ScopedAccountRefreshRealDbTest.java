@@ -119,6 +119,7 @@ class ScopedAccountRefreshRealDbTest {
         upstream.put(key, Map.of(
                 "account", "{\"id\":\"" + account + "\"}",
                 "account/bank", bank,
+                "account/inventory", "[]",
                 "account/materials", materials,
                 "account/recipes", recipes));
         return sessions.establish(proof);

@@ -62,6 +62,7 @@ class AccountSyncFailurePathsTest {
     private static AccountSync.AuthFetcher fetcher(String accountJson, String path, String payload) {
         return url -> {
             if (url.endsWith("/v2/account")) return json(accountJson);
+            if (url.endsWith("/v2/account/inventory") && !path.endsWith("/inventory")) return json("[]");
             if (url.endsWith(path)) return json(payload);
             throw new AssertionError("unexpected fetch " + url);
         };
@@ -123,6 +124,24 @@ class AccountSyncFailurePathsTest {
         AccountSync.syncAccountMaterials(SCOPE, owner("/v2/account/materials", "[{\"id\":10,\"category\":1,\"count\":2}]"));
         assertEquals(6, count("SELECT item_id FROM account_bank"));
         assertEquals(1, count("SELECT count(*) FROM account_materials"));
+    }
+
+    @Test
+    void sharedInventory_isStoredWithTheBankAndRemovedWhenGone() throws Exception {
+        java.util.function.Function<String, AccountSync.AuthFetcher> fetch = inventory -> url -> {
+            if (url.endsWith("/v2/account")) return json("{\"id\":\"" + A + "\"}");
+            if (url.endsWith("/v2/account/bank")) return json("[{\"id\":6,\"count\":1}]");
+            if (url.endsWith("/v2/account/inventory")) return json(inventory);
+            throw new AssertionError("unexpected fetch " + url);
+        };
+        List<Integer> ids = new ArrayList<>();
+        AccountSync.syncAccountBankImpl(SCOPE, fetch.apply("[null,{\"id\":8,\"count\":4,\"binding\":\"Account\"}]"), ids::addAll);
+        assertTrue(ids.contains(8));
+        assertEquals(2, count("SELECT count(*) FROM account_shared_inventory"), "null slot kept as a slot");
+        assertEquals(4, count("SELECT count FROM account_shared_inventory WHERE item_id = 8"));
+        AccountSync.syncAccountBankImpl(SCOPE, fetch.apply("[]"), x -> {});
+        assertEquals(0, count("SELECT count(*) FROM account_shared_inventory"));
+        assertEquals(1, count("SELECT count(*) FROM account_bank"));
     }
 
     @Test

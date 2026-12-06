@@ -306,7 +306,7 @@ class ScopedAccountRefreshCoordinatorTest {
                 a.context().accessContext(), a.context().expiresAt());
         assertTrue(coordinator.observe(materialsOnly, admitted.taskId()).isEmpty());
         assertTrue(coordinator.observe(a.context(), admitted.taskId()).isPresent());
-        AccountContext bankToo = new AccountContext(A, WIDE, Set.of("/v2/account/bank"),
+        AccountContext bankToo = new AccountContext(A, WIDE, Set.of("/v2/account/bank", "/v2/account/inventory"),
                 a.context().accessContext(), a.context().expiresAt());
         assertTrue(coordinator.observe(bankToo, admitted.taskId()).isPresent());
     }

@@ -22,7 +22,7 @@ public enum AccountOperation {
             Set.of("/v2/account/luck")),
 
     /** Account bank slots, stored from {@code /v2/account/bank}. */
-    BANK_READ(Set.of(AccountGrant.ACCOUNT, AccountGrant.INVENTORIES), Set.of("/v2/account/bank")),
+    BANK_READ(Set.of(AccountGrant.ACCOUNT, AccountGrant.INVENTORIES), Set.of("/v2/account/bank", "/v2/account/inventory")),
 
     /** Material storage quantities, stored from {@code /v2/account/materials}. */
     MATERIAL_STORAGE_READ(Set.of(AccountGrant.ACCOUNT, AccountGrant.INVENTORIES),
@@ -80,7 +80,8 @@ public enum AccountOperation {
      */
     CRAFTING_PROFIT_READ(Set.of(AccountGrant.ACCOUNT, AccountGrant.INVENTORIES, AccountGrant.CHARACTERS,
             AccountGrant.UNLOCKS),
-            Set.of("/v2/account/bank", "/v2/account/materials", "/v2/account/recipes", "/v2/characters")),
+            Set.of("/v2/account/bank", "/v2/account/inventory", "/v2/account/materials", "/v2/account/recipes",
+                    "/v2/characters")),
 
     /** Account wallet balances, stored from {@code /v2/account/wallet}; consumed only by currency recipes. */
     WALLET_READ(Set.of(AccountGrant.ACCOUNT, AccountGrant.WALLET), Set.of("/v2/account/wallet")),
@@ -88,7 +89,7 @@ public enum AccountOperation {
     /** A full account refresh: every account source this application publishes. */
     ACCOUNT_REFRESH(Set.of(AccountGrant.ACCOUNT, AccountGrant.INVENTORIES, AccountGrant.CHARACTERS,
             AccountGrant.UNLOCKS, AccountGrant.PROGRESSION),
-            Set.of("/v2/account", "/v2/account/bank", "/v2/account/materials", "/v2/account/recipes",
+            Set.of("/v2/account", "/v2/account/bank", "/v2/account/inventory", "/v2/account/materials", "/v2/account/recipes",
                     "/v2/account/luck", "/v2/characters"));
 
     private final Set<AccountGrant> requiredGrants;

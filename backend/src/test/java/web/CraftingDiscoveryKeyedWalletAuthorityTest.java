@@ -66,7 +66,7 @@ class CraftingDiscoveryKeyedWalletAuthorityTest {
                 new AccountAccessService(key -> switch (key) {
                     case "wallet-key" -> new AccountProof(A, withWallet(), Set.of(), null);
                     case "no-grant-key" -> new AccountProof(A, BASE, Set.of(), null);
-                    case "no-endpoint-key" -> new AccountProof(A, withWallet(), Set.of("/v2/account/bank", "/v2/account/materials", "/v2/account/recipes", "/v2/characters"), null);
+                    case "no-endpoint-key" -> new AccountProof(A, withWallet(), Set.of("/v2/account/bank", "/v2/account/inventory", "/v2/account/materials", "/v2/account/recipes", "/v2/characters"), null);
                     default -> throw new InvalidCredentialException("rejected");
                 }, sessions),
                 key -> url -> null);

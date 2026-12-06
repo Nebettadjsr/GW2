@@ -35,6 +35,11 @@ public class InventoryRepository {
             SELECT item_id, count, binding, bound_to
             FROM character_items
             WHERE account_id = ? AND item_id IS NOT NULL AND location = 'BAG'
+            """,
+            """
+            SELECT item_id, count, binding, bound_to
+            FROM account_shared_inventory
+            WHERE account_id = ? AND item_id IS NOT NULL
             """
     };
 
@@ -87,7 +92,10 @@ public class InventoryRepository {
                     SELECT item_id, 'Bank' AS location, 1 AS location_order
                     FROM account_bank WHERE account_id = ? AND count > 0
                     UNION
-                    SELECT i.item_id, c.name AS location, 2 AS location_order
+                    SELECT item_id, 'Shared slots' AS location, 2 AS location_order
+                    FROM account_shared_inventory WHERE account_id = ? AND count > 0
+                    UNION
+                    SELECT i.item_id, c.name AS location, 3 AS location_order
                     FROM character_items i
                     JOIN characters c ON c.account_id = i.account_id AND c.character_id = i.character_id
                     WHERE i.account_id = ? AND i.count > 0 AND i.location = 'BAG'
@@ -98,8 +106,8 @@ public class InventoryRepository {
         Map<Integer, List<String>> result = new HashMap<>();
         java.sql.Array ids = con.createArrayOf("integer", itemIds.toArray(Integer[]::new));
         try (PreparedStatement ps = con.prepareStatement(sql)) {
-            for (int index = 1; index <= 3; index++) ps.setObject(index, scope.accountId());
-            ps.setArray(4, ids);
+            for (int index = 1; index <= 4; index++) ps.setObject(index, scope.accountId());
+            ps.setArray(5, ids);
             try (ResultSet rs = ps.executeQuery()) {
                 while (rs.next()) result.computeIfAbsent(rs.getInt("item_id"), id -> new ArrayList<>())
                         .add(rs.getString("location"));
