@@ -1,6 +1,9 @@
 # Planner contract
 
 Use this role only for an explicitly assigned planning task. Native PR review is review, not planning.
+The planner is activated only for very large themes (an approved specification that has to become many
+stories at once). Normal stories are written by the supervisor together with the owner, which works better
+(owner, 2026-12-07; [workflow section 1](DEVELOPMENT_WORKFLOW.md)).
 Planning does not include product implementation, programmer dispatch, merging, deployment or automatic
 issue activation. The planner works at story level: it turns the owner's request or an approved theme
 specification into bounded, verifiable stories. The steps from an idea to an approved specification and a

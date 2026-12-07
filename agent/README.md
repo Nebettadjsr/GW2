@@ -13,14 +13,14 @@ changing the contract.
 | Role | Does | Works on | Contract |
 |---|---|---|---|
 | Owner | Sets goals, decides product and budget questions, accepts new UI layouts, authorizes releases | everything | [AGENTS.md](../AGENTS.md) |
-| Supervisor | Prepares and releases stories, dispatches runs, merges, triages harness feedback and drift findings, corrects the harness | the harness and the process; the application only on request | [SUPERVISOR_INSTRUCTIONS.md](SUPERVISOR_INSTRUCTIONS.md) |
-| Planner | Proposes bounded stories with acceptance criteria; the supervisor may take the role when asked | the application and its documentation, never the harness | [PLANNER_INSTRUCTIONS.md](PLANNER_INSTRUCTIONS.md) |
+| Supervisor | Writes the stories with the owner (play-back), releases them, dispatches runs, merges, triages harness feedback and drift findings, corrects the harness | the harness and the process; the application only on request | [SUPERVISOR_INSTRUCTIONS.md](SUPERVISOR_INSTRUCTIONS.md) |
+| Planner | Only for very large themes: cuts an approved specification into many bounded stories | the application and its documentation, never the harness | [PLANNER_INSTRUCTIONS.md](PLANNER_INSTRUCTIONS.md) |
 | Programmer | Implements one story with its tests and a report, in GitHub Actions | the application and its documentation, never the harness | [CLAUDE.md](../CLAUDE.md) |
 | Reviewer | Reviews every PR at its exact head commit | read-only | review rules in [AGENTS.md](../AGENTS.md) |
 
 Current assignment: the supervisor is an interactive Claude Code session with the owner, the programmer
 is Claude Code in GitHub Actions (`claude.yml`), and the reviewer is the native Codex PR review. The
-planner role is assigned explicitly per task.
+planner role is assigned explicitly, only for very large themes; normal stories come from the supervisor.
 
 ## Files in this folder
 
