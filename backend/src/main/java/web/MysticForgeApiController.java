@@ -55,6 +55,9 @@ public class MysticForgeApiController {
     /** Public ordinary recipes (the shared crafting graph) that the Full material list expands into; never account data. */
     private final ThrowingSupplier<List<Recipe>> ordinaryRecipes;
 
+    /** Item rows for nested ordinary items the catalogue does not list (a database read). */
+    private final application.ForgeCatalogItems.StoredItems<java.sql.SQLException> storedItems;
+
     @FunctionalInterface
     interface ThrowingSupplier<T> { T get() throws Exception; }
 
@@ -63,13 +66,13 @@ public class MysticForgeApiController {
                                     application.TradingPostRefreshCoordinator priceRefresh,
                                     repo.CraftingGraphCache graphCache) {
         this(profitService, accessHttp, MysticForgeCatalogLoader::bundled, new TpPriceRepository(),
-                priceRefresh, () -> graphCache.load().getRecipes());
+                priceRefresh, () -> graphCache.load().getRecipes(), new ItemRepository()::loadItems);
     }
 
     public MysticForgeApiController(CachedCraftingProfitService profitService, web.access.AccountAccessHttp accessHttp,
                                     application.TradingPostRefreshCoordinator priceRefresh) {
         this(profitService, accessHttp, MysticForgeCatalogLoader::bundled, new TpPriceRepository(),
-                priceRefresh, List::of);
+                priceRefresh, List::of, new ItemRepository()::loadItems);
     }
 
     MysticForgeApiController(CachedCraftingProfitService profitService, web.access.AccountAccessHttp accessHttp,
@@ -89,11 +92,21 @@ public class MysticForgeApiController {
         this(profitService, accessHttp, catalog, tp, null, ordinaryRecipes);
     }
 
+    /** Test wiring without a database: no stored item rows. */
+    MysticForgeApiController(CachedCraftingProfitService profitService, web.access.AccountAccessHttp accessHttp,
+                             Supplier<MysticForgeCatalog> catalog, TpPriceRepository tp,
+                             application.TradingPostRefreshCoordinator priceRefresh,
+                             ThrowingSupplier<List<Recipe>> ordinaryRecipes) {
+        this(profitService, accessHttp, catalog, tp, priceRefresh, ordinaryRecipes, ids -> Map.of());
+    }
+
     /** Full wiring; package-private for tests. */
     MysticForgeApiController(CachedCraftingProfitService profitService, web.access.AccountAccessHttp accessHttp,
                                     Supplier<MysticForgeCatalog> catalog, TpPriceRepository tp,
                                     application.TradingPostRefreshCoordinator priceRefresh,
-                                    ThrowingSupplier<List<Recipe>> ordinaryRecipes) {
+                                    ThrowingSupplier<List<Recipe>> ordinaryRecipes,
+                                    application.ForgeCatalogItems.StoredItems<java.sql.SQLException> storedItems) {
+        this.storedItems = storedItems;
         this.ordinaryRecipes = ordinaryRecipes;
         this.priceRefresh = priceRefresh;
         this.profitService = profitService;
@@ -118,7 +131,7 @@ public class MysticForgeApiController {
         metadataIds.addAll(pathItemIds);
         for (Recipe r : c.recipes()) metadataIds.addAll(r.possibleOutputs);
         listItems.values().forEach(metadataIds::addAll);
-        Map<Integer, ItemRepository.ItemInfo> info = application.ForgeCatalogItems.infos(c, metadataIds);
+        Map<Integer, ItemRepository.ItemInfo> info = application.ForgeCatalogItems.infos(c, metadataIds, storedItems);
         Map<Integer, PriceQuote> quotes = tp.loadCurrentTradeableQuotes(ids);
         List<RecipeRow> rows = new ArrayList<>();
         for (Recipe r : c.recipes()) {

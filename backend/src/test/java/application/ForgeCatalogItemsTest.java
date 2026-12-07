@@ -40,4 +40,21 @@ class ForgeCatalogItemsTest {
         assertNull(item.subtype);
         assertFalse(infos.containsKey(999));
     }
+
+    @Test
+    void idsTheCatalogueDoesNotListFallBackToTheStoredItemsAndCatalogueEntriesWin() throws Exception {
+        var stored = new java.util.HashMap<Integer, repo.ItemRepository.ItemInfo>();
+        stored.put(46738, new repo.ItemRepository.ItemInfo(46738, "Deldrimor Steel Ingot", null));
+        stored.put(107022, new repo.ItemRepository.ItemInfo(107022, "Stored Name", null));
+        var requested = new java.util.ArrayList<Set<Integer>>();
+        var infos = ForgeCatalogItems.infos(CATALOG, Set.of(107022, 46738), ids -> {
+            requested.add(ids);
+            var out = new java.util.HashMap<>(stored);
+            out.keySet().retainAll(ids);
+            return out;
+        });
+        assertEquals("Deldrimor Steel Ingot", infos.get(46738).name);
+        assertEquals("Endless Summer", infos.get(107022).name);
+        assertEquals(List.of(Set.of(46738)), requested, "only the unlisted id is read");
+    }
 }

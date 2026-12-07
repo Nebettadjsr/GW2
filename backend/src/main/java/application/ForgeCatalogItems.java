@@ -14,6 +14,25 @@ import java.util.Set;
 public final class ForgeCatalogItems {
     private ForgeCatalogItems() { }
 
+    /** Reads stored item rows for ids the catalogue does not list (a database read, never a live API call). */
+    @FunctionalInterface
+    public interface StoredItems<E extends Exception> {
+        Map<Integer, ItemRepository.ItemInfo> load(Set<Integer> itemIds) throws E;
+    }
+
+    /**
+     * Catalogue entries first; ids the catalogue does not list (nested ordinary crafting items) fall back to a read
+     * of the items table that the regular catalogue sync fills.
+     */
+    public static <E extends Exception> Map<Integer, ItemRepository.ItemInfo> infos(
+            MysticForgeCatalog catalog, Set<Integer> itemIds, StoredItems<E> stored) throws E {
+        Map<Integer, ItemRepository.ItemInfo> out = infos(catalog, itemIds);
+        Set<Integer> missing = new java.util.HashSet<>(itemIds);
+        missing.removeAll(out.keySet());
+        if (!missing.isEmpty()) out.putAll(stored.load(missing));
+        return out;
+    }
+
     /** Item info for each requested id the catalogue lists; ids it does not list are absent. */
     public static Map<Integer, ItemRepository.ItemInfo> infos(MysticForgeCatalog catalog, Set<Integer> itemIds) {
         Map<Integer, ItemRepository.ItemInfo> out = new HashMap<>();

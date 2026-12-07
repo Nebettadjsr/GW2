@@ -5,6 +5,7 @@ import craft.CraftingGraph;
 import craft.CraftingPlanner;
 import craft.CraftingSettings;
 import craft.PriceQuote;
+import craft.Ingredient;
 import craft.Recipe;
 import model.AccountScope;
 import org.flywaydb.core.Flyway;
@@ -221,6 +222,23 @@ class CraftingProfitServiceForgeProjectPostgresTest {
         assertEquals("Demonic Infusion (Vitality)", item.name);
         assertNull(item.type);
         assertNull(item.subtype);
+    }
+
+    /**
+     * Nested ordinary crafting items are not in the catalogue item table: their names come from a read of the items
+     * table (filled by the regular sync), never from a live call.
+     */
+    @Test
+    void nestedOrdinaryIngredientMissingFromTheCatalogueShowsItsNameFromTheItemsTable() throws Exception {
+        int nested = 999_001;
+        assertFalse(parser.MysticForgeCatalogLoader.bundled().items().containsKey(nested));
+        sql("INSERT INTO items (item_id, name, rarity) VALUES (" + nested + ", 'Nested Test Ingot', 'Basic')");
+        var graph = new CraftingGraph(List.of(new Recipe(900_001, 19976, 1, 0, "Artificer",
+                List.of(new Ingredient(nested, 1)))));
+        var project = service(con, AccountScope.of(UUID.fromString(ACC_C)), graph)
+                .planForgeProject(SCEPTER_RECIPE, 1, craft.ForgeSettings.DEFAULT);
+        assertEquals("Nested Test Ingot", project.items().get(nested).name);
+        assertEquals("Eldritch Scroll", project.items().get(20852).name, "catalogue entries still win");
     }
 
     private static CraftingProfitService service(Connection con, AccountScope scope) {

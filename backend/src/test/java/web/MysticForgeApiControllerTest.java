@@ -644,4 +644,15 @@ class MysticForgeApiControllerTest {
         assertTrue(response.getHeaders().getCacheControl().contains("public"));
         assertSame(sets, controller.menuItems().getBody(), "memoised while catalogue and graph are unchanged");
     }
+
+    @Test
+    void ingredientSearchKeepsTheNamesOfNestedItemsTheCatalogueDoesNotListFromTheStoredItems() throws Exception {
+        Recipe bow = new Recipe(-9, 500, 1, 0, "", List.of(new Ingredient(46738, 1)), List.of(), RecipeSource.MYSTIC_FORGE);
+        var catalog = new MysticForgeCatalog(List.of(bow), 0, "t");
+        var controller = new MysticForgeApiController(null, null, () -> catalog, new TpPriceRepository() {
+            @Override public Map<Integer, PriceQuote> loadCurrentTradeableQuotes(Set<Integer> ids) { return Map.of(); }
+        }, null, List::of, ids -> Map.of(46738, new repo.ItemRepository.ItemInfo(46738, "Deldrimor Steel Ingot", null)));
+        var row = controller.recipes().recipes().stream().filter(r -> r.recipeId() == -9).findFirst().orElseThrow();
+        assertTrue(row.ingredientNames().contains("Deldrimor Steel Ingot"), row.ingredientNames().toString());
+    }
 }
