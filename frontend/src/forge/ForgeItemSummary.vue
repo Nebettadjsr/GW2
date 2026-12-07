@@ -8,8 +8,8 @@ import { itemRarityColor } from '@/items/itemRarity'
 import { forgeItemName } from './forgeItemName'
 
 const props = defineProps<{ row: ForgeRecipeRow; compact?: boolean }>()
-/** `true` while the Trading Post prices of this item are still being refreshed (the screen shows it in its header). */
-const emit = defineEmits<{ refreshing: [value: boolean] }>()
+/** Price rereads running (`refreshing`) or a read that failed or gave up while prices stayed incomplete (`failed`); the screen shows it in its header. */
+const emit = defineEmits<{ status: [value: 'idle' | 'refreshing' | 'failed'] }>()
 const data = ref<ForgeItemSummaryResponse | null>(null)
 /** Summary quotes are only trusted until a newer catalogue row quote is observed; no timestamps exist, so observation order decides. */
 const summaryQuotes = ref<{ buy: number | null; sell: number | null } | null>(null)
@@ -23,7 +23,7 @@ const READ_DELAY_MS = 1500
 function stop(): void { clearTimeout(timer); generation++ }
 function start(): void {
   stop()
-  emit('refreshing', false)
+  emit('status', 'idle')
   void load(props.row.outputItemId, generation, 0)
 }
 async function load(itemId: number, ticket: number, attempt: number): Promise<void> {
@@ -34,21 +34,22 @@ async function load(itemId: number, ticket: number, attempt: number): Promise<vo
     data.value = result
     // A row refresh observed while this request was in flight is newer than its quotes: keep the row prices.
     summaryQuotes.value = requestedVersion === rowQuoteVersion ? { buy: result.instantBuyCopper, sell: result.instantSellCopper } : null
-    if (!result.completing || attempt + 1 >= MAX_READS) { emit('refreshing', false); return }
-    emit('refreshing', true)
+    if (!result.completing) { emit('status', 'idle'); return }
+    if (attempt + 1 >= MAX_READS) { emit('status', 'failed'); return }
+    emit('status', 'refreshing')
     timer = setTimeout(() => { void load(itemId, ticket, attempt + 1) }, READ_DELAY_MS)
   } catch {
     if (!active || ticket !== generation) return
-    emit('refreshing', false)
+    emit('status', 'failed')
   }
 }
 watch(() => props.row.outputItemId, () => { data.value = null; summaryQuotes.value = null; if (active) start() }, { immediate: true })
 watch(() => [props.row.sellUnitCopper, props.row.buyUnitCopper], () => { rowQuoteVersion++; summaryQuotes.value = null })
 /** The header Refresh restarts a failed or exhausted summary read. */
 defineExpose({ start })
-onDeactivated(() => { active = false; stop(); emit('refreshing', false) })
+onDeactivated(() => { active = false; stop(); emit('status', 'idle') })
 onActivated(() => { if (!active) { active = true; start() } })
-onBeforeUnmount(() => { stop(); emit('refreshing', false) })
+onBeforeUnmount(() => { stop(); emit('status', 'idle') })
 
 function readable(value: string | null | undefined): string {
   return value?.replace(/([a-z])([A-Z])/g, '$1 $2') ?? ''

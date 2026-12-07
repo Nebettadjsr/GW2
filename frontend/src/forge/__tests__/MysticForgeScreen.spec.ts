@@ -71,8 +71,13 @@ function fakeApi(manual = false): MysticForgeApi {
     }
   }
 }
-beforeEach(() => { projectCalls = []; catalogueCalls = 0; pendingProject = []; vi.useFakeTimers() })
-afterEach(() => { vi.useRealTimers() })
+// A failed item summary read now shows as `failed` in the header, so the default summary request succeeds.
+beforeEach(() => {
+  projectCalls = []; catalogueCalls = 0; pendingProject = []; vi.useFakeTimers()
+  vi.stubGlobal('fetch', vi.fn(async () => new Response(JSON.stringify({ item: null, instantBuyCopper: null, instantSellCopper: null, completing: false }),
+    { status: 200, headers: { 'Content-Type': 'application/json' } })))
+})
+afterEach(() => { vi.useRealTimers(); vi.unstubAllGlobals() })
 
 async function mounted(manual = false) {
   const w = mount(MysticForgeScreen, { props: { api: fakeApi(manual) }, attachTo: document.body })

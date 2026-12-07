@@ -65,20 +65,21 @@ const showEconomics = computed(() => {
 })
 const referenceOnly = computed(() => project.value?.outcome === 'REFERENCE_RANDOM')
 const batchTarget = computed(() => project.value?.targetKind === 'BATCHES' || row.value?.outcome !== 'FIXED')
-/** The item summary reports its own bounded price rereads; they show as `refreshing` like the catalogue's. */
-const summaryRefreshing = ref(false)
+/** The item summary reports its own bounded price rereads: running = `refreshing`, failed or stalled = `failed`. */
+const summaryStatus = ref<'idle' | 'refreshing' | 'failed'>('idle')
 const summaries = ref<{ start(): void } | null>(null)
-const catalogueRefreshing = computed(() => f.catalogue.value?.completing === true && !f.catalogueStalled.value)
-/** One header status for the page (failed > refreshing > loading > idle); Refresh is the only retry control. */
+/**
+ * The one place that maps every loading flag to the header (failed > refreshing > loading > idle).
+ * Running states (rereads, synchronisation) are `refreshing`; stalled or failed ones are `failed`.
+ */
 const headerState = computed<'idle' | 'refreshing' | 'loading' | 'failed'>(() => {
-  if (!detail.value) {
-    if (f.catalogueError.value) return 'failed'
-    if (catalogueRefreshing.value) return 'refreshing'
-    return f.catalogueLoading.value ? 'loading' : 'idle'
-  }
-  if (f.stalled.value || f.sourceError.value) return 'failed'
-  if (f.sourceRefreshing.value || (f.pending.value && !f.projectError.value) || catalogueRefreshing.value || summaryRefreshing.value) return 'refreshing'
-  return f.projectLoading.value ? 'loading' : 'idle'
+  const inDetail = detail.value
+  if (f.catalogueError.value || f.catalogueStalled.value) return 'failed'
+  if (inDetail && (f.stalled.value || f.sourceError.value || f.projectError.value || summaryStatus.value === 'failed')) return 'failed'
+  if (f.catalogue.value?.completing === true) return 'refreshing'
+  if (inDetail && (f.sourceRefreshing.value || f.pending.value || summaryStatus.value === 'refreshing')) return 'refreshing'
+  if (f.catalogueLoading.value || (inDetail && f.projectLoading.value)) return 'loading'
+  return 'idle'
 })
 /** Detail: account refresh and replan; a catalogue that failed or gave up completing is reloaded with it, since no other control is left. */
 function refresh(): void {
@@ -180,7 +181,7 @@ async function back(): Promise<void> {
         <h2 class="sub-title">{{ forgeItemName(row.name) }}</h2>
         <a v-if="row.wikiUrl" :href="row.wikiUrl" target="_blank" rel="noopener noreferrer">Wiki</a>
       </header>
-      <ForgeItemSummary v-if="projectLayout && row && row.category !== 'MATERIALS'" ref="summaries" :key="row.outputItemId" :row="row" @refreshing="summaryRefreshing = $event" />
+      <ForgeItemSummary v-if="projectLayout && row && row.category !== 'MATERIALS'" ref="summaries" :key="row.outputItemId" :row="row" @status="summaryStatus = $event" />
       <ForgeRecipePaths v-if="!projectLayout && row && f.selectedPaths.value.length > 1" :paths="f.selectedPaths.value" :selected="row.recipeId" @select="f.selectPath($event)" />
       <label v-if="!projectLayout" class="forge-target">
         {{ batchTarget ? 'Batches to run (output varies)' : 'Desired total output' }}
@@ -197,7 +198,7 @@ async function back(): Promise<void> {
 
       <ForgeEquipmentDetail v-if="projectLayout && row" :key="row.recipeId" :row="row" :project="project" :settings="f.settings.value" @update:settings="f.setSettings($event)" @refresh="refresh()">
         <template #item-summary>
-          <ForgeItemSummary v-if="row.category === 'MATERIALS'" ref="summaries" :key="row.outputItemId" :row="row" compact @refreshing="summaryRefreshing = $event" />
+          <ForgeItemSummary v-if="row.category === 'MATERIALS'" ref="summaries" :key="row.outputItemId" :row="row" compact @status="summaryStatus = $event" />
         </template>
         <template #recipe-path>
           <ForgeRecipePaths v-if="f.selectedPaths.value.length > 1" :paths="f.selectedPaths.value" :selected="row.recipeId" @select="f.selectPath($event)" />
