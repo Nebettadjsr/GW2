@@ -1,7 +1,8 @@
 <script setup lang="ts">
 import { computed } from 'vue'
-import type { ForgeCategoryLine, ForgeRecipePart } from '@/api/types'
+import type { ForgeAcquisition as ForgeAcquisitionEntry, ForgeCategoryLine, ForgeRecipePart } from '@/api/types'
 import { formatCopper } from '@/crafting/formatCopper'
+import ForgeAcquisition from './ForgeAcquisition.vue'
 import ForgeCategoryEntry from './ForgeCategoryEntry.vue'
 import ForgeRecipeItem from './ForgeRecipeItem.vue'
 
@@ -14,6 +15,8 @@ interface RecipeRow {
   materials: ForgeRecipePart[]
   groupRows: number
   first: boolean
+  /** Acquisition of a leaf, shown in one cell over the empty columns to its right (colspan), else null. */
+  acquisition: ForgeAcquisitionEntry[] | null
   shaded: boolean
 }
 
@@ -24,8 +27,16 @@ const rows = computed(() => {
   for (const [groupIndex, group] of groups.entries()) {
     const primaryItems = group.children.length ? group.children : [null]
     for (const [primaryIndex, primary] of primaryItems.entries()) {
-      result.push({ key: `${groupIndex}.${primaryIndex}`, group, primary, materials: primary?.children ?? [],
-        groupRows: primaryItems.length, first: primaryIndex === 0, shaded: result.length % 2 === 1 })
+      const materials = primary?.children ?? []
+      const lastRow = groupIndex === groups.length - 1 && primaryIndex === primaryItems.length - 1
+      const materialsEmpty = !materials.length && !primary?.currencies.length && primary?.copper == null
+        && !(lastRow && props.categories?.length)
+      // A leaf group spans the primary and materials columns; a leaf primary with nothing beside it spans the materials column.
+      const leaf = primary === null ? group : materialsEmpty ? primary : null
+      const acquisition = leaf?.acquisition?.length ? leaf.acquisition : null
+      result.push({ key: `${groupIndex}.${primaryIndex}`, group, primary, materials,
+        groupRows: primaryItems.length, first: primaryIndex === 0, acquisition,
+        shaded: result.length % 2 === 1 })
     }
   }
   return result
@@ -47,14 +58,20 @@ function name(node: ForgeRecipePart): string {
         <td v-if="row.first" :rowspan="row.groupRows" class="recipe-group" :class="{ 'progress-cell': showProgress }" :style="showProgress ? { '--progress': `${row.group.progressPercent ?? 0}%` } : undefined">
           <ForgeRecipeItem :part="row.group" :fill="false" :show-progress="showProgress" />
         </td>
-        <td class="recipe-primary" :class="{ 'progress-cell': showProgress }" :style="showProgress ? { '--progress': `${row.primary?.progressPercent ?? 0}%` } : undefined">
+        <td v-if="row.acquisition && !row.primary" colspan="2" class="recipe-acquisition" data-test="forge-acquisition-cell">
+          <ForgeAcquisition :entries="row.acquisition" />
+        </td>
+        <td v-else class="recipe-primary" :class="{ 'progress-cell': showProgress }" :style="showProgress ? { '--progress': `${row.primary?.progressPercent ?? 0}%` } : undefined">
           <template v-if="row.primary">
             <ForgeRecipeItem :part="row.primary" :fill="false" :show-progress="showProgress" />
             <small v-if="row.primary.attempts !== null" class="estimate">≈{{ row.primary.attempts.toLocaleString() }} attempts (estimated)</small>
             <small v-if="row.primary.cutoff" class="estimate">{{ row.primary.cutoff }}</small>
           </template>
         </td>
-        <td class="recipe-materials">
+        <td v-if="row.acquisition && row.primary" class="recipe-acquisition" data-test="forge-acquisition-cell">
+          <ForgeAcquisition :entries="row.acquisition" />
+        </td>
+        <td v-else-if="!(row.acquisition && !row.primary)" class="recipe-materials">
           <ul v-if="row.materials.length || (row.key === lastKey && categories?.length)" class="material-list">
             <li v-for="(material, index) in row.materials" :key="`${material.item.itemId}-${index}`">
               <ForgeRecipeItem :part="material" :show-progress="showProgress" />
@@ -82,7 +99,7 @@ function name(node: ForgeRecipePart): string {
 .recipe-table td { padding: var(--space-2); vertical-align: middle; border-bottom: 1px solid var(--color-border); }
 .recipe-group, .recipe-primary { border-right: 1px solid var(--color-border); }
 .recipe-table .recipe-group { background: var(--color-surface); }
-.shaded .recipe-primary, .shaded .recipe-materials { background: var(--color-raised); }
+.shaded .recipe-primary, .shaded .recipe-materials, .shaded .recipe-acquisition { background: var(--color-raised); }
 .recipe-table .progress-cell { background-image: linear-gradient(to left, color-mix(in srgb, var(--color-success) 16%, transparent) var(--progress), transparent var(--progress)); }
 .material-list { display: grid; gap: var(--space-1); list-style: none; padding: 0; margin: 0; }
 .estimate { display: block; margin-top: var(--space-1); line-height: 1.35; color: var(--color-muted); }
