@@ -21,9 +21,14 @@ Item table: source/item-metadata.json.gz pins name, icon, rarity, type and subty
 (GET /v2/items in batches of 200; an id the API does not know falls back to its GW2 Wiki page, fields the wiki does not
 give stay null). It is hash-pinned in verified-facts.json ("itemMetadataSha256") and written into catalog.json as "items".
   python3 backend/tools/mystic-forge/generate_catalog.py --refresh-items   # network; re-captures only the item file
+Acquisition: source/acquisition-pages.json.gz (optional until captured; hash in verified-facts.json "capture.acquisitionPagesSha256")
+holds the rendered Acquisition section of the wiki page of every ingredient item that is no catalogue recipe output, plus the
+achievement/prerequisite/collection pages they link to. When it exists, catalog.json items carry "acquisition": ACHIEVEMENT, VENDOR,
+CRAFTING or OTHER entries (display only; never quantities or costs) and the generator prints the count per kind and every OTHER item.
+  python3 backend/tools/mystic-forge/generate_catalog.py --refresh-acquisition   # network, one request per item page (long)
 Source data is untrusted: it is only parsed, never executed or followed.
 """
-import argparse, gzip, hashlib, json, os, re, sys, tempfile, time, urllib.error, urllib.parse, urllib.request
+import argparse, gzip, hashlib, html, json, os, re, sys, tempfile, time, urllib.error, urllib.parse, urllib.request
 from collections import Counter, defaultdict
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -587,6 +592,261 @@ def refresh_items(facts):
     print("captured %d items (%d from the wiki: %s)" % (len(items), len(wiki), ", ".join(wiki)))
     print("itemMetadataSha256   %s\nREVIEW STEP: set it in verified-facts.json \"capture\", then run this tool without options." % hashlib.sha256(data).hexdigest())
 
+WIKI = "https://wiki.guildwars2.com"
+ACQ_FILE = "acquisition-pages.json.gz"
+ACQ_KINDS = ("ACHIEVEMENT", "VENDOR", "CRAFTING", "OTHER")
+H2_ACQUISITION = re.compile(r'<h2 id="Acquisition">.*?(?=<div class="mw-heading mw-heading2"|\Z)', re.S)
+H3_SPLIT = re.compile(r'<h3 id="([^"]*)"')
+ANCHOR = re.compile(r'<a href="(/wiki/[^"]*)" title="([^"]*)">(.*?)</a>', re.S)
+IMG_SRC = re.compile(r'<img[^>]*?\bsrc="([^"]*)"')
+TAG = re.compile(r"<[^>]+>")
+
+
+def icon_url(src):
+    """Direct file URL of a wiki image from its (thumbnail) path; the wiki serves the original at /images/h/hh/Name.ext."""
+    m = re.match(r"/images/(?:thumb/)?(\w/\w\w/[^/]+)", src or "")
+    return WIKI + "/images/" + m.group(1) if m else None
+
+
+def first_icon(fragment):
+    m = IMG_SRC.search(fragment)
+    return icon_url(m.group(1)) if m else None
+
+
+def page_link(title):
+    return WIKI + "/wiki/" + urllib.parse.quote(title.replace(" ", "_"), safe=":/(),'!*~-._")
+
+
+def text_of(fragment):
+    return html.unescape(TAG.sub("", fragment)).replace("\xa0", " ").strip()
+
+
+def titled(fragment):
+    """[(name, link, icon)] of every wiki anchor in the fragment; the icon is the first image inside the anchor."""
+    return [(html.unescape(t), WIKI + h, first_icon(inner)) for h, t, inner in ANCHOR.findall(fragment) if text_of(inner) or "<img" in inner]
+
+
+def acquisition_entry(kind, name, link, icon=None, **extra):
+    e = {"kind": kind, "name": name, "link": link, "icon": icon, "category": None, "requirements": [], "prerequisite": None,
+         "cost": [], "disciplines": [], "level": None}
+    e.update(extra)
+    return e
+
+
+def acquisition_section(page_html):
+    m = H2_ACQUISITION.search(page_html)
+    return m.group(0) if m else ""
+
+
+def named_anchors(fragment):
+    """Text anchors (not the image-only ones): [(name, link)] in order, duplicates removed."""
+    seen = []
+    for h, t, inner in ANCHOR.findall(fragment):
+        if text_of(inner) and (html.unescape(t), WIKI + h) not in seen:
+            seen.append((html.unescape(t), WIKI + h))
+    return seen
+
+
+def achievement_entries(section, linked, ids_by_name):
+    entries = []
+    for table in re.findall(r'<table class="[^"]*\bachievementbox\b.*?</table>', section, re.S):
+        for block in re.split(r'(?=<tr class="line line-top achievement-row)', table)[1:]:
+            head, _, body = block.partition("</tr>")
+            ths = re.findall(r"<th.*?</th>", head, re.S)
+            names = named_anchors(ths[0]) if ths else []
+            if not names:
+                continue
+            name, link = names[0]
+            category = named_anchors(ths[1]) if len(ths) > 1 else []
+            cat = {"name": category[0][0], "link": category[0][1], "icon": first_icon(ths[1])} if category else None
+            pre = re.search(r"<b>Prerequisite:</b>(.*?)</dd>", body, re.S)
+            pre_anchor = named_anchors(pre.group(1)) if pre else []
+            prerequisite = ({"name": pre_anchor[0][0], "link": pre_anchor[0][1],
+                             "icon": linked.get(pre_anchor[0][0], {}).get("icon")} if pre_anchor else None)
+            entries.append(acquisition_entry(
+                "ACHIEVEMENT", name, link, first_icon(ths[0]), category=cat, prerequisite=prerequisite,
+                requirements=achievement_requirements(name, body, linked, ids_by_name)))
+    return entries
+
+
+def collection_items(body):
+    """The collection row of an achievement block (the <dd> after the "Collection" label), not the tier and reward rows that follow."""
+    m = re.search(r"<b>Collection</b></dd>\s*<dd>(.*?)</dd>", body, re.S)
+    return m.group(1) if m else ""
+
+
+def achievement_requirements(achievement, body, linked, ids_by_name):
+    """A collection that the achievement page describes with one single item ("Collected 21 Items" + one linked page that has an item
+    icon) needs that item N times; otherwise each collected item of the achievement row counts once."""
+    count = re.search(r"Collected (\d+) Items", body)
+    note = [a for a in named_anchors(linked.get(achievement, {}).get("collection", "")) if linked.get(a[0], {}).get("icon")]
+    if count and len(note) == 1:
+        found = [(note[0][0], note[0][1], linked.get(note[0][0], {}).get("icon"), int(count.group(1)))]
+    else:
+        found = [(n, l, i, 1) for n, l, i in titled(collection_items(body))]
+    return [{"itemId": ids_by_name.get(n), "name": n, "count": c, "link": l, "icon": i} for n, l, i, c in found]
+
+
+def vendor_entries(sections):
+    entries = []
+    for sid, part in sections:
+        if sid not in (None, "Sold_by"):
+            continue
+        for table in re.findall(r'<table class="[^"]*\bnpc\b.*?</table>', part, re.S):
+            for row in re.findall(r"<tr>(.*?)</tr>", table, re.S):
+                cells = re.findall(r"<td[^>]*>(.*?)</td>", row, re.S)
+                if len(cells) < 2:
+                    continue
+                vendor = named_anchors(cells[0])
+                cost, last = [], 0
+                for m in ANCHOR.finditer(cells[-1]):
+                    if "<img" not in m.group(3):
+                        continue
+                    number = re.findall(r"\d[\d,]*", text_of(cells[-1][last:m.start()]))
+                    cost.append({"count": int(number[-1].replace(",", "")) if number else 1, "name": html.unescape(m.group(2)),
+                                 "link": WIKI + m.group(1), "icon": first_icon(m.group(3))})
+                    last = m.end()
+                entry = acquisition_entry("VENDOR", vendor[0][0], vendor[0][1], first_icon(cells[0]), cost=cost) if vendor and cost else None
+                if entry and entry not in entries:
+                    entries.append(entry)
+    return entries
+
+
+def crafting_entries(section, title):
+    entries = []
+    for box in section.split('<div class="recipe-box')[1:]:
+        fields = dict(re.findall(r"<dt>(.*?)</dt>\s*<dd>(.*?)</dd>", box, re.S))
+        disciplines = [{"name": n, "icon": i} for n, _, i in titled(fields.get("Discipline", "")) if i]
+        rating = re.search(r"\d+", text_of(fields.get("Req. rating", "")))
+        entry = acquisition_entry("CRAFTING", title, page_link(title), disciplines=disciplines, level=int(rating.group()) if rating else None)
+        if (disciplines or entry["level"] is not None) and entry not in entries:
+            entries.append(entry)
+    return entries
+
+
+def classify_acquisition(title, page_html, linked, ids_by_name):
+    """Acquisition entries of one item from the rendered Acquisition section: achievement tables -> ACHIEVEMENT, vendor tables ("Sold by",
+    or directly under the heading) -> VENDOR, recipe boxes -> CRAFTING. A page with none of these (or no Acquisition section) is one
+    OTHER entry with the wiki link only, so nothing is silently dropped."""
+    section = acquisition_section(page_html)
+    parts = H3_SPLIT.split(section)
+    sections = [(None, parts[0])] + list(zip(parts[1::2], parts[2::2]))
+    entries = (achievement_entries(section, linked, ids_by_name) + vendor_entries(sections) + crafting_entries(section, title))
+    return entries or [acquisition_entry("OTHER", title, page_link(title))]
+
+
+def acquisition_ids(recipes):
+    """Every ingredient item id that is not the output (or a possible output) of a catalogue recipe; synthetic forge ids are no items."""
+    produced = {r["outputItemId"] for r in recipes} | {o["itemId"] for r in recipes for o in r.get("outputs", [])}
+    return sorted({i for r in recipes for i, _ in r["ingredients"]} - produced if recipes else [])
+
+
+def apply_acquisition(cat, snapshot):
+    """Writes items[id].acquisition for every id of acquisition_ids; returns {id string: entries} for the report."""
+    ids_by_name = {}
+    for k, v in cat["items"].items():
+        ids_by_name[v["name"]] = None if v["name"] in ids_by_name else int(k)
+    found = {}
+    for i in acquisition_ids(cat["recipes"]):
+        item = cat["items"].get(str(i))
+        if item is None or item["name"] is None:
+            continue
+        captured = snapshot["items"].get(str(i))
+        if captured is None:
+            raise SystemExit("%s lacks item %d (%s); run --refresh-acquisition" % (ACQ_FILE, i, item["name"]))
+        item["acquisition"] = found[str(i)] = classify_acquisition(item["name"], captured["html"], snapshot["linked"], ids_by_name)
+    return found
+
+
+def acquisition_report(found, cat):
+    counts = Counter(e["kind"] for entries in found.values() for e in entries)
+    lines = ["acquisition entries per kind (%d items): %s" % (len(found), ", ".join("%s %d" % (k, counts[k]) for k in ACQ_KINDS))]
+    others = sorted((cat["items"][i]["name"], e["link"]) for i, entries in found.items() for e in entries if e["kind"] == "OTHER")
+    lines.append("OTHER items (%d):" % len(others))
+    lines.extend("  %s  %s" % o for o in others)
+    return "\n".join(lines)
+
+
+def load_acquisition(facts):
+    """The pinned acquisition snapshot, or None while it does not exist (then the catalogue carries no acquisition fields)."""
+    path, pin = os.path.join(SRC, ACQ_FILE), facts["capture"].get("acquisitionPagesSha256")
+    if not os.path.exists(path):
+        if pin:
+            sys.exit("verified-facts.json pins %s but the file is missing" % ACQ_FILE)
+        return None
+    if sha256(path) != pin:
+        sys.exit("%s hash %s does not match pinned acquisitionPagesSha256 (%s): review the capture and pin it" % (ACQ_FILE, sha256(path), pin))
+    return json.load(gzip.open(path))
+
+
+def parse_page(title, fetch):
+    j = fetch({"action": "parse", "format": "json", "page": title, "prop": "text", "redirects": 1,
+               "disablelimitreport": 1, "disableeditsection": 1})
+    if isinstance(j, dict) and isinstance(j.get("error"), dict) and j["error"].get("code") == "missingtitle":
+        return ""  # only a genuinely missing page: the item then becomes OTHER
+    text = j.get("parse", {}).get("text", {}).get("*") if isinstance(j, dict) else None
+    if not isinstance(text, str):
+        raise SystemExit("acquisition capture aborted, nothing written: unexpected wiki answer for %s: %.200s" % (title, j))
+    return text
+
+
+def section_html(page_html, heading_id):
+    m = re.search(r'<h(\d) id="%s">.*?(?=<div class="mw-heading|<div id="achievementcontrol"|<script|\Z)' % heading_id, page_html, re.S)
+    return m.group(0) if m else ""
+
+
+def linked_page(page_html):
+    """What the classification needs of a page it links to: its icon (item infobox, else the first achievement row) and, for an
+    achievement, its "Collection items" section."""
+    box = re.search(r'class="infobox-icon".*?<img[^>]*?\bsrc="([^"]*)"', page_html, re.S) or re.search(
+        r'achievement-row.*?<img[^>]*?\bsrc="([^"]*)"', page_html, re.S)
+    return {"icon": icon_url(box.group(1)) if box else None, "collection": section_html(page_html, "Collection_items")}
+
+
+def capture_acquisition(ids_titles, fetch=fetch_json, pause=time.sleep):
+    """{"items": {id: {"title", "html"}}, "linked": {title: {"icon", "collection"}}}: the Acquisition section of every item page, then the
+    achievement and prerequisite pages those sections link to, then the items named by an achievement's collection note."""
+    items, linked = {}, {}
+    for n, (i, title) in enumerate(ids_titles, 1):
+        items[str(i)] = {"title": title, "html": acquisition_section(parse_page(title, fetch))}
+        pause(0.2)
+        if n % 100 == 0:
+            print("captured item pages %d/%d" % (n, len(ids_titles)), flush=True)
+    for wanted in (lambda: first_titles(items), lambda: note_titles(linked)):
+        for title in sorted(wanted() - set(linked)):
+            linked[title] = linked_page(parse_page(title, fetch))
+            pause(0.2)
+    return {"items": dict(sorted(items.items(), key=lambda kv: int(kv[0]))), "linked": dict(sorted(linked.items()))}
+
+
+def first_titles(items):
+    titles = set()
+    for e in items.values():
+        for row in classify_acquisition(e["title"], e["html"], {}, {}):
+            if row["kind"] == "ACHIEVEMENT":
+                titles.add(row["name"])
+                titles.update(row["prerequisite"] and [row["prerequisite"]["name"]] or [])
+    return titles
+
+
+def note_titles(linked):
+    return {n for v in linked.values() for n, _ in named_anchors(v["collection"])}
+
+
+def refresh_acquisition(facts):
+    """Network capture of source/acquisition-pages.json.gz for every ingredient item without a catalogue recipe; prints the hash to pin."""
+    pages, raw, name_ids = load_sources()
+    item_meta = {"sha": facts["capture"]["itemMetadataSha256"], "items": json.load(gzip.open(os.path.join(SRC, "item-metadata.json.gz")))["items"]}
+    cat, _ = build(raw, pages, facts, "", "", name_ids, item_meta)
+    ids_titles = [(i, cat["items"][str(i)]["name"].replace(" ", "_")) for i in acquisition_ids(cat["recipes"])
+                  if cat["items"].get(str(i), {}).get("name")]
+    snapshot = capture_acquisition(ids_titles)
+    snapshot["retrievedUtc"] = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
+    data = gzip.compress(json.dumps(snapshot, sort_keys=True).encode(), mtime=0)
+    atomic_write(os.path.join(SRC, ACQ_FILE), data)
+    print("captured %d item pages, %d linked pages" % (len(snapshot["items"]), len(snapshot["linked"])))
+    print("acquisitionPagesSha256   %s\nREVIEW STEP: set it in verified-facts.json \"capture\", then run this tool without options." % hashlib.sha256(data).hexdigest())
+
 
 def load_sources():
     raw = json.load(gzip.open(os.path.join(SRC, "raw-recipes.json.gz")))
@@ -875,6 +1135,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--check", action="store_true")
     ap.add_argument("--refresh-items", action="store_true", help="live re-capture of source/item-metadata.json.gz only (network)")
+    ap.add_argument("--refresh-acquisition", action="store_true", help="live capture of source/acquisition-pages.json.gz (network; long)")
     ap.add_argument("--refresh", action="store_true", help="live re-capture of the source files (network); never regenerates")
     a = ap.parse_args()
     ALIASES.clear()
@@ -887,12 +1148,17 @@ def main():
     if a.refresh_items:
         refresh_items(facts)
         return
+    if a.refresh_acquisition:
+        refresh_acquisition(facts)
+        return
     verify_pins(facts)
     pages, raw, name_ids = load_sources()
     item_meta = {"sha": facts["capture"]["itemMetadataSha256"],
                  "items": json.load(gzip.open(os.path.join(SRC, "item-metadata.json.gz")))["items"]}
     cat, exreasons = build(raw, pages, facts, facts["capture"]["rawRecipesSha256"],
                            facts["capture"]["pageTemplatesSha256"], name_ids, item_meta)
+    snapshot = load_acquisition(facts)
+    found = apply_acquisition(cat, snapshot) if snapshot else {}
     data = compact_json(cat)
     json.loads(data)  # the compact form must stay valid JSON
     if a.check:
@@ -901,10 +1167,14 @@ def main():
         if current != data:
             sys.exit("catalog.json is stale; rerun without --check")
         print("catalog.json is current")
+        if snapshot:
+            print(acquisition_report(found, cat))
     else:
         atomic_write(OUT, data)
         print(json.dumps(cat["coverage"], indent=1))
         print_excluded(exreasons)
+        if snapshot:
+            print(acquisition_report(found, cat))
 
 
 if __name__ == "__main__":
