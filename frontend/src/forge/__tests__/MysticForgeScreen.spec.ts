@@ -52,7 +52,7 @@ function project(target: number, o: Partial<ForgeProject> = {}): ForgeProject {
 
 const part = (itemId: number, name: string, quantity: number, o: Partial<ForgeRecipePart> = {}): ForgeRecipePart => ({
   item: item(itemId, name), quantity, children: [], currencies: [], copper: null, attempts: null, approximate: false, cutoff: null,
-  acquired: 0, progressPercent: 0, coveredByParent: false, ...o
+  acquired: 0, progressPercent: 0, coveredByParent: false, acquisition: [], ...o
 })
 const step = (itemId: number, name: string, o: Partial<ForgeCraftingStep> = {}): ForgeCraftingStep => ({
   item: item(itemId, name), recipeId: null, recipeSource: null, crafts: 0, produced: 0, toAcquire: 0, newSurplus: 0, disciplines: null,

@@ -1054,6 +1054,25 @@ export interface ForgeRecipePart {
   acquired: number
   progressPercent: number
   coveredByParent: boolean
+  /** How a leaf without a recipe is obtained (wiki capture); display only, empty for other nodes. */
+  acquisition: ForgeAcquisition[]
+}
+
+/** A named wiki page (achievement category, prerequisite). */
+export interface ForgeAcquisitionSource { name: string; link: string; icon: string | null }
+
+/** One way to obtain an ingredient, from the wiki; never changes a quantity, cost or total. */
+export interface ForgeAcquisition {
+  kind: 'VENDOR' | 'CRAFTING' | 'ACHIEVEMENT' | 'OTHER'
+  name: string
+  link: string
+  icon: string | null
+  category: ForgeAcquisitionSource | null
+  requirements: { itemId: number | null; name: string; count: number; link: string; icon: string | null }[]
+  prerequisite: ForgeAcquisitionSource | null
+  cost: { count: number; name: string; link: string; icon: string | null }[]
+  disciplines: { name: string; icon: string | null }[]
+  level: number | null
 }
 
 export interface ForgeRecipeCurrency {

@@ -9,7 +9,7 @@ import { searchText } from '../useMysticForge'
 const item = (id: number, name: string): ForgeItem => ({ itemId: id, name, iconUrl: null, wikiUrl: `https://wiki.guildwars2.com/wiki/${name}` })
 const part = (it: ForgeItem, children: ForgeRecipePart[] = []): ForgeRecipePart => ({
   item: it, quantity: 1, children, currencies: [], copper: null, attempts: null, approximate: false, cutoff: null,
-  acquired: 0, progressPercent: 0, coveredByParent: false
+  acquired: 0, progressPercent: 0, coveredByParent: false, acquisition: []
 })
 const category = (o: Partial<ForgeCategoryLine> = {}): ForgeCategoryLine => ({
   name: 'Ascended scepter', needed: 1, perBatch: 1, wikiUrl: 'https://wiki.guildwars2.com/wiki/Ascended_scepter', priceCopper: null,
