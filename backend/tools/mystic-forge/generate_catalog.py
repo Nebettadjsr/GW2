@@ -669,6 +669,12 @@ def achievement_entries(section, linked, ids_by_name):
     return entries
 
 
+def collection_items(body):
+    """The collection row of an achievement block (the <dd> after the "Collection" label), not the tier and reward rows that follow."""
+    m = re.search(r"<b>Collection</b></dd>\s*<dd>(.*?)</dd>", body, re.S)
+    return m.group(1) if m else ""
+
+
 def achievement_requirements(achievement, body, linked, ids_by_name):
     """A collection that the achievement page describes with one single item ("Collected 21 Items" + one linked page that has an item
     icon) needs that item N times; otherwise each collected item of the achievement row counts once."""
@@ -677,7 +683,7 @@ def achievement_requirements(achievement, body, linked, ids_by_name):
     if count and len(note) == 1:
         found = [(note[0][0], note[0][1], linked.get(note[0][0], {}).get("icon"), int(count.group(1)))]
     else:
-        found = [(n, l, i, 1) for n, l, i in titled(body.split("<b>Collection</b>", 1)[1])] if "<b>Collection</b>" in body else []
+        found = [(n, l, i, 1) for n, l, i in titled(collection_items(body))]
     return [{"itemId": ids_by_name.get(n), "name": n, "count": c, "link": l, "icon": i} for n, l, i, c in found]
 
 
@@ -776,8 +782,12 @@ def load_acquisition(facts):
 def parse_page(title, fetch):
     j = fetch({"action": "parse", "format": "json", "page": title, "prop": "text", "redirects": 1,
                "disablelimitreport": 1, "disableeditsection": 1})
+    if isinstance(j, dict) and isinstance(j.get("error"), dict) and j["error"].get("code") == "missingtitle":
+        return ""  # only a genuinely missing page: the item then becomes OTHER
     text = j.get("parse", {}).get("text", {}).get("*") if isinstance(j, dict) else None
-    return text if isinstance(text, str) else ""  # a missing page has no text: the item then becomes OTHER
+    if not isinstance(text, str):
+        raise SystemExit("acquisition capture aborted, nothing written: unexpected wiki answer for %s: %.200s" % (title, j))
+    return text
 
 
 def section_html(page_html, heading_id):

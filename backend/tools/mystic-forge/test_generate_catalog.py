@@ -480,6 +480,20 @@ class Acquisition(unittest.TestCase):
         self.assertTrue(entry["prerequisite"]["icon"])
         self.assertEqual((entry["cost"], entry["disciplines"], entry["level"]), ([], [], None))
 
+    def test_requirements_come_only_from_collection_items_when_linked_metadata_is_empty(self):
+        (entry,) = g.classify_acquisition("Spark of Sentience", self.snap["items"]["1"]["html"], {}, {})
+        names = [r["name"] for r in entry["requirements"]]
+        self.assertEqual(len(names), 21)
+        self.assertEqual(len(set(names)), 21)
+        self.assertNotIn("Achievement points", names)
+        self.assertTrue(all(r["count"] == 1 for r in entry["requirements"]))
+
+    def test_only_a_missing_page_becomes_empty_html_any_other_wiki_error_aborts(self):
+        self.assertEqual(g.parse_page("X", lambda p: {"error": {"code": "missingtitle"}}), "")
+        for answer in ({"error": {"code": "internal_api_error_DBQueryError"}}, {}, {"parse": {}}, None):
+            with self.assertRaises(SystemExit):
+                g.parse_page("X", lambda p, a=answer: a)
+
     def test_vendor_rows_give_cost_with_count_name_link_and_icon(self):
         entries = self.classify("2")
         self.assertEqual({e["kind"] for e in entries}, {"VENDOR"})
