@@ -722,18 +722,20 @@ async function mysticForgeJourney({ page, api, origin, step }) {
   await waitFor(async () => (await get(page, 'forge-own-value').innerText()) !== 'Not valued', 'Expected the own-value answer to paint')
   step('functional settings reach the backend request; Clover attempts and merchant waypoint instructions come from backend facts')
 
-  // UI_SPEC section 11 (info place 22rem = 352px, room for two info buttons): the detail Back stands in the title row in the Refresh place, directly left of the fixed info place.
+  // UI_SPEC section 11 (info place 22rem = 352px, room for two info buttons): the shared Refresh stands directly left of the fixed info place, with the detail Back between its label and Refresh, all in the title row.
   const backPlace = await page.evaluate(() => {
     const back = document.querySelector('[data-test="forge-back"]').getBoundingClientRect()
+    const refresh = document.querySelector('[data-test="stale-refresh"]').getBoundingClientRect()
     const info = document.querySelector('[data-test="page-info"]').getBoundingClientRect()
     const heading = document.querySelector('[data-page-heading]').getBoundingClientRect()
-    return { gap: Math.round(info.left - back.right), infoWidth: Math.round(info.width),
+    return { gap: Math.round(info.left - refresh.right), backBeforeRefresh: back.right <= refresh.left, infoWidth: Math.round(info.width),
       inTitleRow: back.top < heading.bottom && back.bottom > heading.top }
   })
   assert.equal(backPlace.inTitleRow, true, `Forge Back is not in the page title row: ${JSON.stringify(backPlace)}`)
+  assert.equal(backPlace.backBeforeRefresh, true, `Forge Back is not left of Refresh: ${JSON.stringify(backPlace)}`)
   assert.equal(backPlace.infoWidth, 352, `Forge info place is not fixed width: ${JSON.stringify(backPlace)}`)
-  assert.ok(backPlace.gap >= 0 && backPlace.gap <= 24, `Forge Back is not next to the info place: ${JSON.stringify(backPlace)}`)
-  step('title row: the Forge detail Back stands in the title row in the Refresh place beside the fixed info place')
+  assert.ok(backPlace.gap >= 0 && backPlace.gap <= 24, `Forge Refresh is not next to the info place: ${JSON.stringify(backPlace)}`)
+  step('title row: the Forge detail Back and the shared Refresh stand in the title row beside the fixed info place')
 
   await get(page, 'forge-back').click()
   await get(page, 'forge-overview').waitFor()

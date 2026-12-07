@@ -54,7 +54,7 @@ const AREAS = [
   },
   { id: 'crafting', heading: 'Crafting Profit', ready: '[data-test="profit-table"]' },
   { id: 'discovery', heading: 'Crafting Discovery', ready: '[data-test="discovery-table"]' },
-  // The Forge overview lists the public recipe catalogue; a page still showing "Loading recipes…" has
+  // The Forge overview lists the public recipe catalogue; a page still loading has
   // no `forge-row`, so the row is the proof that the catalogue answer arrived and rendered. The
   // destination id is `forge` but its hash route is `#/mystic-forge`.
   {

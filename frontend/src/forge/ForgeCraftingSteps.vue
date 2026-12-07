@@ -3,6 +3,7 @@ import { computed } from 'vue'
 import type { ForgeCraftingStep, ForgeCurrency, ForgeNode, ForgeShoppingLine } from '@/api/types'
 import ItemIcon from '@/items/ItemIcon.vue'
 import ForgeMerchantDetails from './ForgeMerchantDetails.vue'
+import { forgeItemName } from './forgeItemName'
 
 const props = withDefaults(defineProps<{
   tree?: ForgeNode | null
@@ -46,8 +47,8 @@ function location(node: ForgeCraftingStep): string {
           <strong class="numeric">{{ quantity(step).toLocaleString() }}</strong>
           <span v-if="batchTarget && step.root">{{ step.crafts === 1 ? 'batch' : 'batches' }}</span>
           <ItemIcon :icon-url="step.item.iconUrl" :item-id="step.item.itemId" :size="28" />
-          <a v-if="step.item.wikiUrl" :href="step.item.wikiUrl" target="_blank" rel="noopener noreferrer">{{ step.item.name ?? `Item ${step.item.itemId}` }}</a>
-          <span v-else>{{ step.item.name ?? `Item ${step.item.itemId}` }}</span>
+          <a v-if="step.item.wikiUrl" :href="step.item.wikiUrl" target="_blank" rel="noopener noreferrer">{{ forgeItemName(step.item.name) }}</a>
+          <span v-else>{{ forgeItemName(step.item.name) }}</span>
         </div>
         <ForgeMerchantDetails v-if="step.recipeSource === 'VENDOR'" :item-id="step.item.itemId" :purchase="vendorPurchases.get(step.item.itemId)" :currencies="currencies" compact />
         <p v-else class="step-source">{{ location(step) }}</p>
@@ -55,8 +56,8 @@ function location(node: ForgeCraftingStep): string {
           <li v-for="(ingredient, childIndex) in step.ingredients" :key="childIndex">
             <span class="numeric">{{ ingredient.quantity.toLocaleString() }}</span>
             <ItemIcon :icon-url="ingredient.item.iconUrl" :item-id="ingredient.item.itemId" :size="22" />
-            <a v-if="ingredient.item.wikiUrl" :href="ingredient.item.wikiUrl" target="_blank" rel="noopener noreferrer">{{ ingredient.item.name ?? `Item ${ingredient.item.itemId}` }}</a>
-            <span v-else>{{ ingredient.item.name ?? `Item ${ingredient.item.itemId}` }}</span>
+            <a v-if="ingredient.item.wikiUrl" :href="ingredient.item.wikiUrl" target="_blank" rel="noopener noreferrer">{{ forgeItemName(ingredient.item.name) }}</a>
+            <span v-else>{{ forgeItemName(ingredient.item.name) }}</span>
           </li>
         </ul>
         <p v-if="step.newSurplus > 0 && step.recipeSource !== 'VENDOR'" class="step-hint">{{ step.newSurplus }} extra batch units available for later steps.</p>

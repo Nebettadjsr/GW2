@@ -5,11 +5,12 @@ import type { ForgeItemSummaryResponse, ForgeRecipeRow } from '@/api/types'
 import CoinAmount from '@/items/CoinAmount.vue'
 import ItemIcon from '@/items/ItemIcon.vue'
 import { itemRarityColor } from '@/items/itemRarity'
+import { forgeItemName } from './forgeItemName'
 
 const props = defineProps<{ row: ForgeRecipeRow; compact?: boolean }>()
+/** Price rereads running (`refreshing`) or a read that failed or gave up while prices stayed incomplete (`failed`); the screen shows it in its header. */
+const emit = defineEmits<{ status: [value: 'idle' | 'refreshing' | 'failed'] }>()
 const data = ref<ForgeItemSummaryResponse | null>(null)
-const message = ref('')
-const retryAvailable = ref(false)
 /** Summary quotes are only trusted until a newer catalogue row quote is observed; no timestamps exist, so observation order decides. */
 const summaryQuotes = ref<{ buy: number | null; sell: number | null } | null>(null)
 let rowQuoteVersion = 0
@@ -22,8 +23,7 @@ const READ_DELAY_MS = 1500
 function stop(): void { clearTimeout(timer); generation++ }
 function start(): void {
   stop()
-  retryAvailable.value = false
-  message.value = 'Loading item details…'
+  emit('status', 'idle')
   void load(props.row.outputItemId, generation, 0)
 }
 async function load(itemId: number, ticket: number, attempt: number): Promise<void> {
@@ -34,24 +34,22 @@ async function load(itemId: number, ticket: number, attempt: number): Promise<vo
     data.value = result
     // A row refresh observed while this request was in flight is newer than its quotes: keep the row prices.
     summaryQuotes.value = requestedVersion === rowQuoteVersion ? { buy: result.instantBuyCopper, sell: result.instantSellCopper } : null
-    if (!result.completing) { message.value = ''; return }
-    if (attempt + 1 >= MAX_READS) {
-      message.value = 'Some item details are unavailable.'
-      retryAvailable.value = true
-      return
-    }
+    if (!result.completing) { emit('status', 'idle'); return }
+    if (attempt + 1 >= MAX_READS) { emit('status', 'failed'); return }
+    emit('status', 'refreshing')
     timer = setTimeout(() => { void load(itemId, ticket, attempt + 1) }, READ_DELAY_MS)
   } catch {
     if (!active || ticket !== generation) return
-    message.value = 'Item details unavailable.'
-    retryAvailable.value = true
+    emit('status', 'failed')
   }
 }
 watch(() => props.row.outputItemId, () => { data.value = null; summaryQuotes.value = null; if (active) start() }, { immediate: true })
 watch(() => [props.row.sellUnitCopper, props.row.buyUnitCopper], () => { rowQuoteVersion++; summaryQuotes.value = null })
-onDeactivated(() => { active = false; stop() })
+/** The header Refresh restarts a failed or exhausted summary read. */
+defineExpose({ start })
+onDeactivated(() => { active = false; stop(); emit('status', 'idle') })
 onActivated(() => { if (!active) { active = true; start() } })
-onBeforeUnmount(stop)
+onBeforeUnmount(() => { stop(); emit('status', 'idle') })
 
 function readable(value: string | null | undefined): string {
   return value?.replace(/([a-z])([A-Z])/g, '$1 $2') ?? ''
@@ -79,7 +77,7 @@ const sellPrice = computed(() => summaryQuotes.value?.sell ?? props.row.buyUnitC
   <div class="item-summary" :class="{ 'item-summary--compact': compact }" role="group" aria-label="Item details" data-test="forge-item-summary">
     <header class="item-summary__title">
       <ItemIcon :icon-url="row.iconUrl" :item-id="row.outputItemId" :size="40" loading="eager" />
-      <h2 class="sub-title" :data-rarity="data?.item?.rarity ?? row.rarity" :style="{ color: itemRarityColor(data?.item?.rarity ?? row.rarity) }">{{ row.name ?? `Item ${row.outputItemId}` }}</h2>
+      <h2 class="sub-title" :data-rarity="data?.item?.rarity ?? row.rarity" :style="{ color: itemRarityColor(data?.item?.rarity ?? row.rarity) }">{{ forgeItemName(row.name) }}</h2>
       <a v-if="row.wikiUrl" :href="row.wikiUrl" target="_blank" rel="noopener noreferrer">Wiki</a>
     </header>
     <dl class="item-facts">
@@ -92,7 +90,6 @@ const sellPrice = computed(() => summaryQuotes.value?.sell ?? props.row.buyUnitC
       <div><dt>Instant buy</dt><dd><CoinAmount :copper="buyPrice" /></dd></div>
       <div><dt>Instant sell</dt><dd><CoinAmount :copper="sellPrice" /></dd></div>
     </dl>
-    <p v-if="message" class="summary-status" role="status">{{ message }} <button v-if="retryAvailable" type="button" @click="start">Retry</button></p>
   </div>
 </template>
 
@@ -109,6 +106,4 @@ dd { margin: 2px 0 0; }
 .item-prices { display: flex; flex-direction: column; justify-content: center; gap: var(--space-3); margin: 0; padding-left: var(--space-5); border-left: 1px solid var(--color-border); }
 .item-prices > div { display: flex; justify-content: space-between; align-items: center; gap: var(--space-4); }
 .item-prices dd { margin: 0; }
-.summary-status { grid-column: 1 / -1; margin: 0; color: var(--color-muted); font-size: var(--text-sm); }
-.summary-status button { padding: 0 var(--space-2); font-size: inherit; min-height: 0; }
 </style>

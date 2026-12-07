@@ -56,7 +56,7 @@ async function overview(p: ForgeProject, row0: Partial<ForgeRecipeRow> = {}): Pr
   for (let i = 0; i < 7; i++) await vi.advanceTimersByTimeAsync(5100)
   await w.get('[data-recipe-id="-1"]').trigger('click')
   await flushPromises()
-  await w.get('[data-test="forge-detail-catalogue-retry-button"]').trigger('click')
+  await w.get('[data-test="stale-refresh"]').trigger('click')
   await flushPromises()
   return w
 }
@@ -66,7 +66,7 @@ describe('project overview without a catalogue row', () => {
     const w = await overview(project({ goldCostPartial: true, complete: false, unpricedItems: [item(9, 'Gift of Fortune'), item(8, null)] }))
     expect(w.find('[data-test="forge-summary"]').exists()).toBe(true)
     expect(w.get('[data-test="forge-known-gold"]').text()).toContain('the plan is incomplete, so this is only the priced part')
-    expect(w.get('[data-test="forge-unpriced"]').text()).toBe('Unpriced: Gift of Fortune, Item 8')
+    expect(w.get('[data-test="forge-unpriced"]').text()).toBe('Unpriced: Gift of Fortune, ?')
     expect(w.get('[data-test="forge-output"]').text()).toBe('Guaranteed output: 1')
   })
 
@@ -155,11 +155,11 @@ describe('project overview without a catalogue row', () => {
     expect(w.find('[data-test="forge-total-proceeds"]').exists()).toBe(false)
   })
 
-  it('shows seed reuse, provisional and incomplete notices and the project note', async () => {
+  it('shows seed reuse and the incomplete notice (no provisional line) and the project note', async () => {
     const w = await overview(project({ note: 'Plan note', incompleteReason: 'Missing recipe', freshness: { provisional: true } as ForgeProject['freshness'],
       seed: { externalSeedUnits: 2, reusedSeedUnits: 1, grossGuaranteedOutput: 5, netGuaranteedOutput: 4, grossExpectedOutput: '6', netExpectedOutput: '5' } }))
     expect(w.get('[data-test="forge-seed"]').text()).toContain('Guaranteed net 4 (gross 5)')
-    expect(w.get('[data-test="forge-provisional"]').text()).toContain('Based on the last synchronized data')
+    expect(w.text()).not.toContain('Based on the last synchronized data')
     expect(w.get('[data-test="forge-note"]').text()).toBe('Plan note')
     expect(w.get('[data-test="forge-incomplete"]').text()).toBe('Missing recipe')
   })
@@ -172,7 +172,7 @@ describe('project overview without a catalogue row', () => {
         currencyCosts: [{ currencyId: 2, name: 'Karma', count: 40 }], hint: 'Buy in Lion\'s Arch' }] }))
     const lines = w.findAll('[data-test="forge-shopping-line"]').map(l => l.text())
     expect(lines[0]).toContain('Log × 5')
-    expect(lines[1]).toContain('Item 7 × 1')
+    expect(lines[1]).toContain('? × 1')
     expect(lines[1]).toContain('price unavailable')
     expect(lines[2]).toContain('vendor purchase (1 buy)')
     expect(lines[2]).toContain('for 40 Karma')
@@ -213,7 +213,7 @@ describe('how-to tree nodes', () => {
     const root = w.get('[data-test="forge-node"]')
     expect(root.text()).toContain('Crafting')
     expect(root.get('.forge-node__name').element.tagName).toBe('SPAN')
-    expect(root.get('.forge-node__name').text()).toBe('Item 5')
+    expect(root.get('.forge-node__name').text()).toBe('?')
     expect(root.text()).toContain('To craft 4')
     expect(root.text()).toContain('Craftable by Alma')
     expect(root.text()).toContain('Rating 400')

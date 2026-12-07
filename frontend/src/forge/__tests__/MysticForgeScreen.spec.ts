@@ -71,8 +71,13 @@ function fakeApi(manual = false): MysticForgeApi {
     }
   }
 }
-beforeEach(() => { projectCalls = []; catalogueCalls = 0; pendingProject = []; vi.useFakeTimers() })
-afterEach(() => { vi.useRealTimers() })
+// A failed item summary read now shows as `failed` in the header, so the default summary request succeeds.
+beforeEach(() => {
+  projectCalls = []; catalogueCalls = 0; pendingProject = []; vi.useFakeTimers()
+  vi.stubGlobal('fetch', vi.fn(async () => new Response(JSON.stringify({ item: null, instantBuyCopper: null, instantSellCopper: null, completing: false }),
+    { status: 200, headers: { 'Content-Type': 'application/json' } })))
+})
+afterEach(() => { vi.useRealTimers(); vi.unstubAllGlobals() })
 
 async function mounted(manual = false) {
   const w = mount(MysticForgeScreen, { props: { api: fakeApi(manual) }, attachTo: document.body })
@@ -368,13 +373,13 @@ describe('first use source refresh and cold catalogue', () => {
     await w.findAll('[data-test="forge-row"]')[0]!.trigger('click')
     await flushPromises()
     expect(calls.start).toBe(1)
-    expect(w.find('[data-test="forge-refreshing"]').exists()).toBe(true)
+    expect(w.find('[data-test="stale-data-indicator"]').exists()).toBe(true)
     await vi.advanceTimersByTimeAsync(2100)
     await flushPromises()
     expect(calls.start).toBe(1)
     expect(calls.project).toBe(2)
     expect(w.find('[data-test="forge-tree"]').exists()).toBe(true)
-    expect(w.find('[data-test="forge-source-failed"]').exists()).toBe(false)
+    expect(w.find('[data-test="stale-status-failed"]').exists()).toBe(false)
     w.unmount()
   })
 
@@ -384,12 +389,12 @@ describe('first use source refresh and cold catalogue', () => {
     await flushPromises()
     await w.findAll('[data-test="forge-row"]')[0]!.trigger('click')
     await flushPromises()
-    expect(w.get('[data-test="forge-source-failed"]').text()).toContain('boom')
-    expect(w.find('[data-test="forge-pending"]').exists()).toBe(false)
+    expect(w.find('[data-test="stale-status-failed"]').exists()).toBe(true)
+    expect(w.find('[data-test="stale-data-indicator"]').exists()).toBe(false)
     const startedBefore = calls.start
     await vi.advanceTimersByTimeAsync(60_000)
     expect(calls.start).toBe(startedBefore)
-    await w.get('[data-test="forge-retry"]').trigger('click')
+    await w.get('[data-test="stale-refresh"]').trigger('click')
     await vi.advanceTimersByTimeAsync(100)
     await flushPromises()
     expect(calls.start).toBe(startedBefore + 1)
@@ -455,14 +460,14 @@ describe('first use source refresh and cold catalogue', () => {
     await vi.advanceTimersByTimeAsync(120_000)
     await flushPromises()
     expect(calls.start).toBe(2)
-    expect(w.find('[data-test="forge-source-failed"]').exists()).toBe(true)
-    expect(w.find('[data-test="forge-retry"]').exists()).toBe(true)
+    expect(w.find('[data-test="stale-status-failed"]').exists()).toBe(true)
+    expect(w.find('[data-test="stale-refresh"]').exists()).toBe(true)
     expect(w.find('[data-test="forge-tree"]').exists()).toBe(true)
     const loads = calls.load
     await vi.advanceTimersByTimeAsync(120_000)
     expect(calls.start).toBe(2)
     expect(calls.load).toBe(loads)
-    await w.get('[data-test="forge-retry"]').trigger('click')
+    await w.get('[data-test="stale-refresh"]').trigger('click')
     await vi.advanceTimersByTimeAsync(120_000)
     await flushPromises()
     expect(calls.start).toBe(4)
@@ -498,8 +503,8 @@ describe('first use source refresh and cold catalogue', () => {
     await vi.advanceTimersByTimeAsync(120_000)
     await flushPromises()
     expect(calls.start).toBe(3)
-    expect(w.get('[data-test="forge-source-failed"]').text()).toContain('busy')
-    expect(w.find('[data-test="forge-retry"]').exists()).toBe(true)
+    expect(w.find('[data-test="stale-status-failed"]').exists()).toBe(true)
+    expect(w.find('[data-test="stale-refresh"]').exists()).toBe(true)
     w.unmount()
   })
 
@@ -586,14 +591,14 @@ describe('vendor shopping and bounded catalogue completion', () => {
     await w.get('[data-test="forge-search"]').setValue('longbow')
     for (let i = 0; i < 10; i++) { await vi.advanceTimersByTimeAsync(5100) }
     expect(counter.calls).toBe(7) // initial + 6 bounded rereads, then nothing more
-    expect(w.find('[data-test="forge-catalogue-stalled"]').exists()).toBe(true)
+    expect(w.findAll('[data-test="stale-refresh"]')).toHaveLength(1)
     expect(w.findAll('[data-test="forge-row"]')).toHaveLength(1)
     expect((w.get('[data-test="forge-search"]').element as HTMLInputElement).value).toBe('longbow')
-    await w.get('[data-test="forge-catalogue-retry"]').trigger('click')
+    await w.get('[data-test="stale-refresh"]').trigger('click')
     await flushPromises()
     for (let i = 0; i < 4; i++) { await vi.advanceTimersByTimeAsync(5100) }
     expect(counter.calls).toBe(9) // retried, completed at call 9, no further rereads
-    expect(w.find('[data-test="forge-catalogue-stalled"]').exists()).toBe(false)
+    expect(w.text()).not.toContain('still being completed')
     w.unmount()
   })
 
@@ -669,7 +674,7 @@ describe('vendor shopping and bounded catalogue completion', () => {
 
   describe('cold Material header metadata', () => {
     const coldMaterial = (r: ForgeRecipeRow) => r.recipeId === -4 ? { ...r, name: null } : r
-    const coldRow = (w: ReturnType<typeof mount>) => w.findAll('[data-test="forge-row"]').find(r => r.text().includes('Item 19745'))!
+    const coldRow = (w: ReturnType<typeof mount>) => w.findAll('[data-test="forge-row"]').find(r => r.text().includes('?'))!
 
     it('re-arms bounded public completion for an unresolved Material heading and renders the name once it arrives, without extra project reads', async () => {
       let calls = 0
@@ -688,7 +693,7 @@ describe('vendor shopping and bounded catalogue completion', () => {
       await flushPromises()
       await coldRow(w).trigger('click')
       await flushPromises()
-      expect(w.get('[data-test="forge-item-summary"] h2').text()).toBe('Item 19745') // placeholder while metadata is missing
+      expect(w.get('[data-test="forge-item-summary"] h2').text()).toBe('?') // placeholder while metadata is missing
       await vi.advanceTimersByTimeAsync(5100)
       await flushPromises()
       expect(calls).toBe(2)
@@ -719,14 +724,14 @@ describe('vendor shopping and bounded catalogue completion', () => {
       for (let i = 0; i < 10; i++) await vi.advanceTimersByTimeAsync(5100)
       const bounded = calls
       expect(bounded).toBeLessThanOrEqual(7) // bounded, never endless
-      expect(w.get('[data-test="forge-item-summary"] h2').text()).toBe('Item 19745')
-      expect(w.find('[data-test="forge-detail-catalogue-retry"]').exists()).toBe(true)
+      expect(w.get('[data-test="forge-item-summary"] h2').text()).toBe('?')
+      expect(w.findAll('[data-test="stale-refresh"]')).toHaveLength(1)
       recover = true
-      await w.get('[data-test="forge-detail-catalogue-retry-button"]').trigger('click')
+      await w.get('[data-test="stale-refresh"]').trigger('click')
       await flushPromises()
       expect(calls).toBe(bounded + 1)
       expect(w.get('[data-test="forge-item-summary"] h2').text()).toBe('Gossamer Scrap')
-      expect(projectCalls).toHaveLength(1)
+      expect(projectCalls).toHaveLength(2) // the header Refresh also replans the open recipe (one control, issue #794)
       w.unmount()
     })
   })
@@ -784,9 +789,9 @@ describe('vendor shopping and bounded catalogue completion', () => {
       for (let i = 0; i < 10; i++) await vi.advanceTimersByTimeAsync(5100)
       const bounded = calls
       expect(bounded).toBeLessThanOrEqual(7)
-      expect(w.find('[data-test="forge-detail-catalogue-retry"]').exists()).toBe(true)
+      expect(w.findAll('[data-test="stale-refresh"]')).toHaveLength(1)
       recover = true
-      await w.get('[data-test="forge-detail-catalogue-retry-button"]').trigger('click')
+      await w.get('[data-test="stale-refresh"]').trigger('click')
       await flushPromises()
       expect(calls).toBe(bounded + 1)
       expect(w.get('[data-test="forge-item-summary"] img').attributes('src')).toContain('/api/items/19745/icon')
@@ -804,7 +809,7 @@ describe('vendor shopping and bounded catalogue completion', () => {
     const mk = (patch: Partial<ForgeRecipeRow>) => (r: ForgeRecipeRow) => r.recipeId === recipeId ? { ...r, ...patch } : r
     const open = async (w: ReturnType<typeof mount>) => {
       await flushPromises()
-      await w.findAll('[data-test="forge-row"]').find(r => r.text().includes(recipeId === -1 ? 'Sunrise Longbow' : 'Gift Coat') || r.text().includes(`Item ${itemId}`))!.trigger('click')
+      await w.findAll('[data-test="forge-row"]').find(r => r.text().includes(recipeId === -1 ? 'Sunrise Longbow' : 'Gift Coat') || r.text().includes('?'))!.trigger('click')
       await flushPromises()
     }
     const head = (w: ReturnType<typeof mount>) => w.get('[data-test="forge-item-summary"]')
@@ -823,7 +828,7 @@ describe('vendor shopping and bounded catalogue completion', () => {
       }
       const w = mount(MysticForgeScreen, { props: { api }, attachTo: document.body })
       await open(w)
-      if ('name' in cold) expect(head(w).get('h2').text()).toBe(`Item ${itemId}`)
+      if ('name' in cold) expect(head(w).get('h2').text()).toBe("?")
       else expect(head(w).find('img').exists()).toBe(false)
       await vi.advanceTimersByTimeAsync(5100)
       await flushPromises()
@@ -854,13 +859,13 @@ describe('vendor shopping and bounded catalogue completion', () => {
       for (let i = 0; i < 10; i++) await vi.advanceTimersByTimeAsync(5100)
       const bounded = calls
       expect(bounded).toBeLessThanOrEqual(7)
-      expect(w.find('[data-test="forge-detail-catalogue-retry"]').exists()).toBe(true)
+      expect(w.findAll('[data-test="stale-refresh"]')).toHaveLength(1)
       recover = true
-      await w.get('[data-test="forge-detail-catalogue-retry-button"]').trigger('click')
+      await w.get('[data-test="stale-refresh"]').trigger('click')
       await flushPromises()
       expect(calls).toBe(bounded + 1)
-      expect(w.find('[data-test="forge-detail-catalogue-retry"]').exists()).toBe(false)
-      expect(projectCalls).toHaveLength(1)
+      expect(w.text()).not.toContain('still being completed')
+      expect(projectCalls).toHaveLength(2) // the header Refresh also replans the open recipe (issue #794)
       w.unmount()
       await vi.advanceTimersByTimeAsync(30_000)
       expect(calls).toBe(bounded + 1)
@@ -928,14 +933,14 @@ describe('vendor shopping and bounded catalogue completion', () => {
     await flushPromises()
     await vi.advanceTimersByTimeAsync(5100) // call 2 rejects
     await flushPromises()
-    expect(w.find('[data-test="forge-detail-catalogue-retry"]').exists()).toBe(true)
+    expect(w.findAll('[data-test="stale-refresh"]')).toHaveLength(1)
     await vi.advanceTimersByTimeAsync(5100) // automatic retry succeeds
     await flushPromises()
     expect(counter.calls).toBe(3)
     for (const id of ['price', 'use-own', 'value-own', 'daily', 'promotions', 'reduce']) {
       expect(w.find(`[data-test="forge-setting-${id}"]`).exists()).toBe(true)
     }
-    expect(w.find('[data-test="forge-detail-catalogue-retry"]').exists()).toBe(false)
+    expect(w.text()).not.toContain('still being completed')
     expect(projectCalls).toHaveLength(1)
     w.unmount()
   })
@@ -949,9 +954,9 @@ describe('vendor shopping and bounded catalogue completion', () => {
     for (let i = 0; i < 10; i++) await vi.advanceTimersByTimeAsync(5100)
     expect(counter.calls).toBe(6) // the bound of 6 schedules is shared with the re-arm on opening: no endless polling
     expect(w.find('[data-test="forge-settings"]').exists()).toBe(true)
-    expect(w.find('[data-test="forge-detail-catalogue-retry"]').exists()).toBe(true) // visible Retry inside the open detail
-    expect(w.find('[data-test="forge-catalogue-stalled"]').exists()).toBe(true)
-    await w.get('[data-test="forge-detail-catalogue-retry-button"]').trigger('click')
+    expect(w.findAll('[data-test="stale-refresh"]')).toHaveLength(1) // visible Retry inside the open detail
+    expect(w.findAll('[data-test="stale-refresh"]')).toHaveLength(1)
+    await w.get('[data-test="stale-refresh"]').trigger('click')
     await flushPromises()
     expect(counter.calls).toBe(7) // manual Retry resets the bound
     await vi.advanceTimersByTimeAsync(5100)
@@ -961,7 +966,7 @@ describe('vendor shopping and bounded catalogue completion', () => {
     await flushPromises()
     expect(counter.calls).toBe(9)
     expect(w.find('[data-test="forge-setting-price"]').exists()).toBe(true)
-    expect(projectCalls).toHaveLength(1)
+    expect(projectCalls).toHaveLength(2) // the header Refresh also replans the open recipe (issue #794)
     w.unmount()
   })
 
@@ -1169,7 +1174,7 @@ describe('lifecycle races, labels and reference-only Clover', () => {
     await flushPromises()
     await vi.advanceTimersByTimeAsync(30_000)
     expect(calls).toBe(1)
-    expect(w.find('[data-test="forge-pending"]').exists()).toBe(false)
+    expect(w.find('[data-test="stale-data-indicator"]').exists()).toBe(false)
     expect(w.get('[data-test="forge-incomplete"]').text()).toContain('quantity exceeds the supported range')
     expect(w.get('[data-test="forge-known-gold"]').text()).toContain('the plan is incomplete')
     expect(w.get('[data-test="forge-known-gold"]').text()).not.toContain('unpriced')
@@ -1210,7 +1215,7 @@ describe('lifecycle races, labels and reference-only Clover', () => {
     await vi.advanceTimersByTimeAsync(5100)
     await flushPromises()
     expect(w.get('[data-test="forge-error"]').text()).toContain('reread failed')
-    await w.get('[data-test="forge-error-retry"]').trigger('click')
+    await w.get('[data-test="stale-refresh"]').trigger('click')
     await flushPromises()
     expect(call).toBe(3)
     expect(w.find('[data-test="forge-error"]').exists()).toBe(false)
@@ -1299,8 +1304,8 @@ describe('lifecycle races, labels and reference-only Clover', () => {
     await flushPromises()
     expect(w.get('[data-test="forge-error"]').text()).toContain('reread failed')
     expect(w.text()).toContain('Sunrise Longbow')
-    expect(w.find('[data-test="forge-item-summary"]').exists() || w.find('[data-test="forge-error-retry"]').exists()).toBe(true)
-    await w.get('[data-test="forge-error-retry"]').trigger('click')
+    expect(w.find('[data-test="forge-item-summary"]').exists() || w.find('[data-test="stale-refresh"]').exists()).toBe(true)
+    await w.get('[data-test="stale-refresh"]').trigger('click')
     await flushPromises()
     expect(call).toBe(3)
     expect(projectCalls[2]).toEqual({ recipeId: projectCalls[0]!.recipeId, target: projectCalls[0]!.target, settings: projectCalls[0]!.settings })
@@ -1442,6 +1447,206 @@ describe('random item outputs', () => {
     await vi.advanceTimersByTimeAsync(500)
     await flushPromises()
     expect(w.findAll('[data-test="forge-row"]').map(r => r.attributes('data-recipe-id'))).toEqual(['-7'])
+    w.unmount()
+  })
+})
+
+describe('header status (the shared StaleDataStatus is the only status and retry control)', () => {
+  const REMOVED = ['Recipe details are still being completed', 'Synchronizing your account data', 'Account data is not available yet',
+    'Account data is still not available', 'Based on the last synchronized data', 'Planning…', 'Some item details are unavailable',
+    'Item details unavailable', 'Loading item details', 'Loading recipes']
+  const controls = (w: ReturnType<typeof mount>) => w.findAll('[data-test="stale-refresh"]')
+  const noRetryText = (w: ReturnType<typeof mount>) => {
+    for (const text of REMOVED) expect(w.text()).not.toContain(text)
+    expect(w.findAll('button').filter(b => /retry|try again/i.test(b.text()))).toHaveLength(0)
+  }
+  const deferred = <T,>() => { let resolve!: (v: T) => void; let reject!: (e: Error) => void
+    const promise = new Promise<T>((res, rej) => { resolve = res; reject = rej }); return { promise, resolve, reject } }
+
+  it('list: loading while the catalogue loads, then idle with one Refresh that reloads it', async () => {
+    const d = deferred<ForgeCatalogue>()
+    const api: MysticForgeApi = { loadCatalogue() { catalogueCalls++; return catalogueCalls === 1 ? d.promise : Promise.resolve(catalogue) }, loadProject: fakeApi().loadProject }
+    const w = mount(MysticForgeScreen, { props: { api }, attachTo: document.body })
+    await flushPromises()
+    expect(w.find('[data-test="stale-loading"]').exists()).toBe(true)
+    expect(controls(w)).toHaveLength(1)
+    noRetryText(w)
+    d.resolve(catalogue)
+    await flushPromises()
+    expect(w.find('[data-test="stale-status"] [data-test="stale-loading"]').exists()).toBe(false)
+    expect(w.find('[data-test="stale-status-failed"]').exists()).toBe(false)
+    await controls(w)[0]!.trigger('click')
+    await flushPromises()
+    expect(catalogueCalls).toBe(2)
+    noRetryText(w)
+    w.unmount()
+  })
+
+  it('list: failed when the catalogue fails, and Refresh reloads it; refreshing while it is still completing', async () => {
+    let calls = 0
+    const api: MysticForgeApi = {
+      async loadCatalogue() { calls++; if (calls === 1) throw new Error('down'); return { ...catalogue, completing: calls === 2 } },
+      loadProject: fakeApi().loadProject
+    }
+    const w = mount(MysticForgeScreen, { props: { api }, attachTo: document.body })
+    await flushPromises()
+    expect(w.find('[data-test="stale-status-failed"]').exists()).toBe(true)
+    expect(controls(w)).toHaveLength(1)
+    noRetryText(w)
+    await controls(w)[0]!.trigger('click')
+    await flushPromises()
+    expect(w.find('[data-test="stale-data-indicator"]').exists()).toBe(true)
+    expect(controls(w)[0]!.attributes('disabled')).toBeDefined()
+    noRetryText(w)
+    w.unmount()
+  })
+
+  it('detail: loading while planned, idle afterwards, one Refresh next to Back that replans', async () => {
+    const w = await mounted(true)
+    await w.findAll('[data-test="forge-row"]')[0]!.trigger('click')
+    await flushPromises()
+    expect(w.find('[data-test="stale-loading"]').exists()).toBe(true)
+    expect(controls(w)).toHaveLength(1)
+    noRetryText(w)
+    pendingProject.forEach(resolve => resolve(project(1)))
+    await flushPromises()
+    expect(w.find('[data-test="stale-loading"]').exists()).toBe(false)
+    expect(w.find('[data-test="stale-data-indicator"]').exists()).toBe(false)
+    expect(w.find('[data-test="stale-status"] [data-test="forge-back"]').exists()).toBe(true)
+    const before = projectCalls.length
+    await controls(w)[0]!.trigger('click')
+    await flushPromises()
+    expect(projectCalls.length).toBe(before + 1)
+    noRetryText(w)
+    w.unmount()
+  })
+
+  it('detail: refreshing while account data is synchronized, failed when the refresh fails, one control throughout', async () => {
+    const task = deferred<{ state: string; failure: { message: string } | null }>()
+    const api: MysticForgeApi = {
+      async loadCatalogue() { return catalogue },
+      async loadProject(_id, target) {
+        return project(target, { tree: null, output: null, freshness: { requestId: 'r', calculationId: 'c', evaluatedAt: '', provisional: true, resultAvailable: false,
+          accountSources: [], tradingPost: {} as never, outstandingWork: [],
+          failures: [{ kind: 'ACCOUNT', taskId: null, taskStatusUrl: null, code: 'CREDENTIAL_REQUIRED', message: 'key needed', retryable: true }] } })
+      },
+      async startSourceRefresh() { return { statusUrl: '/t/1' } as never },
+      readSourceTask() { return task.promise as never }
+    }
+    const w = mount(MysticForgeScreen, { props: { api }, attachTo: document.body })
+    await flushPromises()
+    await w.findAll('[data-test="forge-row"]')[0]!.trigger('click')
+    await flushPromises()
+    expect(w.find('[data-test="stale-data-indicator"]').exists()).toBe(true)
+    expect(controls(w)).toHaveLength(1)
+    noRetryText(w)
+    task.resolve({ state: 'FAILED', failure: { message: 'boom' } })
+    await flushPromises()
+    expect(w.find('[data-test="stale-status-failed"]').exists()).toBe(true)
+    expect(w.find('[data-test="stale-data-indicator"]').exists()).toBe(false)
+    expect(controls(w)).toHaveLength(1)
+    noRetryText(w)
+    w.unmount()
+  })
+
+  it('detail: a visible result with outstanding work shows refreshing while its bounded rereads run, then idle', async () => {
+    let call = 0
+    const api: MysticForgeApi = {
+      async loadCatalogue() { return catalogue },
+      async loadProject(_id, target) {
+        call++
+        return call === 1
+          ? project(target, { freshness: { requestId: 'r', calculationId: 'c', evaluatedAt: '', provisional: true, resultAvailable: true,
+            accountSources: [], tradingPost: {} as never, outstandingWork: ['x'] as never, failures: [] } })
+          : project(target)
+      }
+    }
+    const w = mount(MysticForgeScreen, { props: { api }, attachTo: document.body })
+    await flushPromises()
+    await w.findAll('[data-test="forge-row"]')[0]!.trigger('click')
+    await flushPromises()
+    expect(w.find('[data-test="stale-data-indicator"]').exists()).toBe(true)
+    expect(controls(w)).toHaveLength(1)
+    await vi.advanceTimersByTimeAsync(5100)
+    await flushPromises()
+    expect(call).toBeGreaterThan(1)
+    expect(w.find('[data-test="stale-data-indicator"]').exists()).toBe(false)
+    noRetryText(w)
+    w.unmount()
+  })
+
+  it('detail: a pending Trading Post price refresh (completing catalogue) shows as refreshing and shows no text', async () => {
+    const api: MysticForgeApi = { async loadCatalogue() { return { ...catalogue, completing: true } }, loadProject: fakeApi().loadProject }
+    const w = mount(MysticForgeScreen, { props: { api }, attachTo: document.body })
+    await flushPromises()
+    await w.findAll('[data-test="forge-row"]')[0]!.trigger('click')
+    await flushPromises()
+    expect(w.find('[data-test="stale-data-indicator"]').exists()).toBe(true)
+    noRetryText(w)
+    w.unmount()
+  })
+
+  it('detail Refresh always runs the account synchronization, even when every source is fresh, then replans', async () => {
+    sessionStorage.setItem('gw2.apiKey', 'test-key')
+    const calls = { start: 0, project: 0 }
+    const api: MysticForgeApi = {
+      async loadCatalogue() { return catalogue },
+      async loadProject(_id, target) { calls.project++; return project(target) },
+      async startSourceRefresh() { calls.start++; return { statusUrl: '/t/1' } as never },
+      async readSourceTask() { return { state: 'SUCCEEDED', failure: null } as never }
+    }
+    const w = mount(MysticForgeScreen, { props: { api }, attachTo: document.body })
+    await flushPromises()
+    await w.findAll('[data-test="forge-row"]')[0]!.trigger('click')
+    await flushPromises()
+    expect(calls.start).toBe(0)
+    const projectBefore = calls.project
+    await controls(w)[0]!.trigger('click')
+    await vi.advanceTimersByTimeAsync(100)
+    await flushPromises()
+    expect(calls.start).toBe(1)
+    expect(calls.project).toBeGreaterThan(projectBefore)
+    expect(controls(w)).toHaveLength(1)
+    w.unmount()
+    sessionStorage.removeItem('gw2.apiKey')
+  })
+
+  it('header Refresh restarts an item summary request that failed', async () => {
+    let summaryCalls = 0
+    vi.stubGlobal('fetch', vi.fn(async () => {
+      summaryCalls++
+      if (summaryCalls === 1) return new Response('{}', { status: 500, headers: { 'Content-Type': 'application/json' } })
+      return new Response(JSON.stringify({ item: null, instantBuyCopper: 400, instantSellCopper: 200, completing: false }),
+        { status: 200, headers: { 'Content-Type': 'application/json' } })
+    }))
+    const w = await mounted(true)
+    await w.findAll('[data-test="forge-row"]')[0]!.trigger('click')
+    await flushPromises()
+    pendingProject.forEach(resolve => resolve(project(1)))
+    await flushPromises()
+    expect(summaryCalls).toBe(1)
+    await controls(w)[0]!.trigger('click')
+    await flushPromises()
+    expect(summaryCalls).toBe(2)
+    expect(controls(w)).toHaveLength(1)
+    w.unmount()
+    vi.unstubAllGlobals()
+  })
+
+  it('shows the placeholder icon and "?" for a row without name and icon, never "Item <id>"', async () => {
+    const unknown = row({ recipeId: -9, outputItemId: 106949, name: null, iconUrl: null, wikiUrl: null })
+    const api: MysticForgeApi = { async loadCatalogue() { return { ...catalogue, recipes: [unknown] } }, loadProject: fakeApi().loadProject }
+    const w = mount(MysticForgeScreen, { props: { api }, attachTo: document.body })
+    await flushPromises()
+    const tile = w.get('[data-test="forge-row"]')
+    expect(tile.get('strong').text()).toBe('?')
+    expect(tile.find('[data-test="item-icon-fallback"]').exists()).toBe(true)
+    expect(w.text()).not.toContain('Item 106949')
+    await tile.trigger('click')
+    await flushPromises()
+    expect(w.get('[data-test="forge-item-summary"] h2').text()).toBe('?')
+    expect(w.get('[data-test="forge-item-summary"]').text()).not.toContain('Item 106949')
+    expect(w.find('[data-test="forge-item-summary"] a').exists()).toBe(false)
     w.unmount()
   })
 })
