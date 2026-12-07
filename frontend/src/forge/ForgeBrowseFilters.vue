@@ -9,6 +9,7 @@ defineProps<{
   rarity: string
   rarities: ForgeFilterOption[]
   query: string
+  favoriteCount: number
 }>()
 const emit = defineEmits<{
   category: [value: ForgeTab]
@@ -22,7 +23,7 @@ const emit = defineEmits<{
   <section class="forge-filters" aria-label="Recipe filters" data-test="forge-filters">
     <label>Category
       <select :value="category" data-test="forge-filter-category" @change="emit('category', ($event.target as HTMLSelectElement).value as ForgeTab)">
-        <option v-for="option in CATEGORIES" :key="option.id" :value="option.id">{{ option.label }}</option>
+        <option v-for="option in CATEGORIES" :key="option.id" :value="option.id">{{ option.id === 'FAVORITES' ? `★ Favorites (${favoriteCount})` : option.label }}</option>
       </select>
     </label>
     <label :class="{ 'forge-filters__type--disabled': !subtypes.length }">Type

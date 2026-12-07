@@ -259,6 +259,15 @@ In the Forge, naming every ingredient matters more than its price. Uncertain rec
 - **AC-FC-UI-5 Search.** The ingredient search (section 8 above) also matches category ingredient text and every possible output of a random-item recipe; every recipe that names a searched ingredient is listed.
 - **AC-FC-UI-6 Acquisition cell.** In the Forge recipe table (`ForgeRecipeTable`), a leaf without a recipe whose `acquisition` has entries shows them in one cell that spans all empty columns to its right (a leaf in the first column spans two, a leaf in the second spans one) instead of empty cells; a leaf in the material column has no empty column and shows none. Entries stack in the backend's order, all links open the wiki in a new tab: `ACHIEVEMENT` category icon, linked category and achievement name, "Requires" with icon, count and link, "Unlocked after completing" with icon and link; `VENDOR` icon, count and linked currency; `CRAFTING` discipline icons and "{level} crafting"; `OTHER` "?" and the wiki link. No explanation text. Icons load lazily in a fixed 20 px box; a missing or failed icon leaves the empty box. The cell is display only: quantities, "x / y" progress, totals and shopping stay in the leaf's own cell and unchanged. The existing rowspan grouping of the table is kept; no other merge is added.
 
+### 8.2 Forge favorites (owner 2026-12-07)
+
+Players keep a favorites list of Mystic Forge items, stored only in the browser per GW2 account (`gw2.mysticForge.favorites.v1.<accountId>`, a JSON array of output item ids), next to the Forge settings. Without an account id the list lives in memory for the visit.
+
+- **Star.** Every recipe card has a star button in its top-right corner, a sibling of the card button (no nested buttons): ☆ empty, ★ filled in gold. It has the accessible name "Add to favorites" / "Remove from favorites" and `aria-pressed`; a click toggles it and does not open the card. Place and size are fixed, so toggling shifts nothing; the card header reserves the star's width so the name never runs under it. A favorite is the output item: a card shows ★ when any recipe of its group is a favorite, and removing it removes the whole group.
+- **Category.** The Category dropdown has "★ Favorites (n)" directly below "All". It lists only favorite items; search and the Rarity filter work as in any category and Type reads "Not applicable". n counts the favorites that exist in the loaded catalogue (the stored ids before it loads); ids no longer in the catalogue are ignored. With no favorites the list reads "No favorites yet. Click ☆ on a recipe." instead of "No matching recipes." and offers no "hidden by filters" button.
+- **Unavailable storage.** If favorites cannot be read or saved, they are kept for the visit and the existing notice "Settings are kept for this visit; browser storage is unavailable." appears; there is no second notice.
+- The detail-view star is a separate story (STORY-WEB-462).
+
 ## 9. Crafting Profit order book
 
 Theme [Order Book](archive/ideas/ORDER_BOOK.md); domain rules in DOMAIN_SPEC section 20.1.

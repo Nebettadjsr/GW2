@@ -53,6 +53,7 @@ onDeactivated(() => f.deactivate())
 
 const detail = computed(() => f.selectedRecipeId.value !== null)
 const row = computed(() => f.selectedRow.value)
+const noFavorites = computed(() => f.tab.value === 'FAVORITES' && f.favoriteCount.value === 0)
 const project = computed(() => f.currentProject.value)
 const projectLayout = computed(() => row.value !== null)
 /** Weapon/Armor details whose direct-input comparison is only unknown bound Gifts carry no usable economics. */
@@ -138,16 +139,17 @@ async function back(): Promise<void> {
     <!-- The list stays mounted while a project is open so its filters, scroll and focus survive. -->
     <div v-show="!detail" ref="list" class="forge-overview" data-test="forge-overview">
       <ForgeBrowseFilters :category="f.tab.value" :subtype="f.subtype.value" :subtypes="f.subtypeOptions.value"
-        :rarity="f.rarity.value" :rarities="f.rarityOptions.value" :query="f.query.value"
+        :rarity="f.rarity.value" :rarities="f.rarityOptions.value" :query="f.query.value" :favorite-count="f.favoriteCount.value"
         @category="f.setTab($event)" @subtype="f.setSubtype($event)" @rarity="f.setRarity($event)" @query="f.setQuery($event)" />
       <div v-if="f.catalogue.value" id="forge-results" class="forge-results">
         <ResultsTitleRow data-test="forge-title-row">
           <template #title><h2 class="box-title">Recipes</h2></template>
         </ResultsTitleRow>
         <p class="forge-count" data-test="forge-count" aria-live="polite">{{ f.filtered.value.length }} items</p>
-        <p v-if="!f.filtered.value.length && f.hiddenByFilters.value === 0" class="forge-note">No matching recipes.</p>
+        <p v-if="noFavorites" class="forge-note" data-test="forge-no-favorites">No favorites yet. Click ☆ on a recipe.</p>
+        <p v-else-if="!f.filtered.value.length && f.hiddenByFilters.value === 0" class="forge-note">No matching recipes.</p>
         <ul class="forge-list">
-          <li v-for="r in f.visible.value" :key="r.recipeId">
+          <li v-for="r in f.visible.value" :key="r.recipeId" class="forge-card">
             <button type="button" class="forge-row" :data-recipe-id="r.recipeId" data-test="forge-row" @click="open(r)">
               <span class="forge-row__header">
                 <ItemIcon :icon-url="r.iconUrl" :item-id="r.outputItemId" :size="48" />
@@ -163,12 +165,14 @@ async function back(): Promise<void> {
                 <span v-if="r.buyUnitCopper != null" class="forge-row__price"><span>Instant sell</span><CoinAmount :copper="r.buyUnitCopper" /></span>
               </span>
             </button>
+            <button type="button" class="forge-star" :class="{ 'forge-star--on': f.isFavorite(r) }" :aria-pressed="f.isFavorite(r)"
+              :aria-label="f.isFavorite(r) ? 'Remove from favorites' : 'Add to favorites'" data-test="forge-star" @click="f.toggleFavorite(r)">{{ f.isFavorite(r) ? '★' : '☆' }}</button>
           </li>
         </ul>
         <button v-if="f.filtered.value.length > f.visible.value.length" type="button" data-test="forge-more" @click="f.showMore()">
           Show more ({{ f.filtered.value.length - f.visible.value.length }} more)
         </button>
-        <HiddenByFilters :count="f.hiddenByFilters.value" @show="f.showHiddenByFilters()" />
+        <HiddenByFilters v-if="!noFavorites" :count="f.hiddenByFilters.value" @show="f.showHiddenByFilters()" />
       </div>
     </div>
 
@@ -302,9 +306,12 @@ async function back(): Promise<void> {
 .forge-overview, .forge-results { display: flex; flex-direction: column; gap: var(--space-3); }
 .forge-list { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); grid-auto-rows: 12rem; gap: var(--space-4); list-style: none; padding: 0; margin: 0.5rem 0; }
 .forge-list > li { display: flex; min-width: 0; }
+.forge-card { position: relative; }
+.forge-star { position: absolute; top: var(--space-2); right: var(--space-2); width: 28px; height: 28px; padding: 0; display: flex; align-items: center; justify-content: center; font-size: 1.2rem; line-height: 1; background: transparent; border: 0; color: var(--color-muted); cursor: pointer; }
+.forge-star--on { color: var(--color-highlight); }
 .forge-row { display: flex; flex-direction: column; align-items: stretch; justify-content: flex-start; gap: var(--space-3); width: 100%; height: 100%; min-width: 0; padding: var(--space-4); text-align: left; background: var(--color-raised); border: 1px solid var(--color-border); border-radius: var(--radius-panel); transition: border-color 150ms, background-color 150ms; }
 .forge-row:hover { border-color: var(--color-secondary); background: color-mix(in srgb, var(--color-raised) 94%, var(--color-secondary)); }
-.forge-row__header { display: grid; grid-template-columns: 48px minmax(0, 1fr); align-items: start; gap: var(--space-3); min-width: 0; }
+.forge-row__header { padding-right: 28px; display: grid; grid-template-columns: 48px minmax(0, 1fr); align-items: start; gap: var(--space-3); min-width: 0; }
 .forge-row__main { display: flex; flex-direction: column; gap: var(--space-1); min-width: 0; }
 .forge-row__quantity { color: var(--color-muted); font-size: var(--text-sm); line-height: 1.4; }
 .random-quantity-note { color: var(--warning, #b26a00); font-size: 0.8em; }

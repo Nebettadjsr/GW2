@@ -3,13 +3,14 @@ import { connection, hasStoredKey } from '@/api/accountSession'
 import { ACCOUNT_CHANGED_CODE, ApiRequestError } from '@/api/http'
 import type { MysticForgeApi } from '@/api/mysticForgeApi'
 import type { ForgeCatalogue, ForgeProject, ForgeRecipeRow, ForgeSettings } from '@/api/types'
+import { readForgeFavorites, saveForgeFavorites } from './forgeFavorites'
 import { DEFAULT_FORGE_SETTINGS, readForgePreferences, saveForgePreferences } from './forgePreferences'
 
 export { DEFAULT_FORGE_SETTINGS } from './forgePreferences'
 
-export type ForgeTab = 'ALL' | 'WEAPONS' | 'ARMOR' | 'MATERIALS' | 'OTHER'
+export type ForgeTab = 'ALL' | 'FAVORITES' | 'WEAPONS' | 'ARMOR' | 'MATERIALS' | 'OTHER'
 export const FORGE_TABS: readonly { id: ForgeTab; label: string }[] = [
-  { id: 'ALL', label: 'All' }, { id: 'WEAPONS', label: 'Weapons' }, { id: 'ARMOR', label: 'Armor' },
+  { id: 'ALL', label: 'All' }, { id: 'FAVORITES', label: 'Favorites' }, { id: 'WEAPONS', label: 'Weapons' }, { id: 'ARMOR', label: 'Armor' },
   { id: 'MATERIALS', label: 'Materials' }, { id: 'OTHER', label: 'Other' }
 ]
 export interface ForgeFilterOption { id: string; label: string }
@@ -101,7 +102,12 @@ export function useMysticForge(api: MysticForgeApi, sleep: (ms: number) => Promi
   const targetText = ref('1')
   const savedPreferences = readForgePreferences(connection.accountId)
   const settings = ref<ForgeSettings>(savedPreferences.settings)
-  const preferencesUnavailable = ref(savedPreferences.unavailable)
+  const savedFavorites = readForgeFavorites(connection.accountId)
+  const favoriteIds = ref<ReadonlySet<number>>(new Set(savedFavorites.ids))
+  const settingsUnavailable = ref(savedPreferences.unavailable)
+  const favoritesUnavailable = ref(savedFavorites.unavailable)
+  /** One notice for both browser stores: true when either could not be read or written. */
+  const preferencesUnavailable = computed(() => settingsUnavailable.value || favoritesUnavailable.value)
   const project = shallowRef<ForgeProject | null>(null)
   const projectLoading = ref(false)
   const projectError = ref<string | null>(null)
@@ -142,7 +148,24 @@ export function useMysticForge(api: MysticForgeApi, sleep: (ms: number) => Promi
     rarities.sort((a, b) => rank(a) - rank(b) || a.localeCompare(b))
     return [{ id: 'ALL', label: 'All rarities' }, ...rarities.map(id => ({ id, label: id }))]
   })
-  const tabMatches = (row: ForgeRecipeRow) => tab.value === 'ALL' || row.category === tab.value
+  const tabMatches = (row: ForgeRecipeRow) => tab.value === 'ALL' || (tab.value === 'FAVORITES'
+    ? favoriteIds.value.has(row.outputItemId) : row.category === tab.value)
+  /** Favorites that exist in the loaded catalogue; the stored count until the catalogue has loaded. */
+  const favoriteCount = computed(() => catalogue.value === null ? favoriteIds.value.size
+    : new Set(rows.value.filter(row => favoriteIds.value.has(row.outputItemId)).map(row => row.outputItemId)).size)
+  /** A card is a favorite when any row of its group is. */
+  function isFavorite(row: ForgeRecipeRow): boolean {
+    return rows.value.some(other => itemGroup(other) === itemGroup(row) && favoriteIds.value.has(other.outputItemId))
+  }
+  function toggleFavorite(row: ForgeRecipeRow): void {
+    const next = new Set(favoriteIds.value)
+    if (isFavorite(row)) {
+      next.delete(row.outputItemId)
+      for (const other of rows.value) if (itemGroup(other) === itemGroup(row)) next.delete(other.outputItemId)
+    } else next.add(row.outputItemId)
+    favoriteIds.value = next
+    favoritesUnavailable.value = !saveForgeFavorites(connection.accountId, [...next])
+  }
   const subtypeMatches = (row: ForgeRecipeRow) => subtype.value === 'ALL' || (tab.value === 'ARMOR' ? row.weightClass
     : tab.value === 'MATERIALS' ? `T${row.materialTier}` : tab.value === 'OTHER' ? otherType(row) : row.itemSubtype) === subtype.value
   const rarityMatches = (row: ForgeRecipeRow) => rarity.value === 'ALL' || row.rarity === rarity.value
@@ -451,7 +474,7 @@ export function useMysticForge(api: MysticForgeApi, sleep: (ms: number) => Promi
   /** A menu change recalculates only the selected project after the same debounce; earlier answers are invalidated. */
   function setSettings(patch: Partial<ForgeSettings>): void {
     settings.value = { ...settings.value, ...patch }
-    preferencesUnavailable.value = !saveForgePreferences(connection.accountId, settings.value)
+    settingsUnavailable.value = !saveForgePreferences(connection.accountId, settings.value)
     setTarget(targetText.value)
   }
 
@@ -494,7 +517,10 @@ export function useMysticForge(api: MysticForgeApi, sleep: (ms: number) => Promi
   function restorePreferences(): void {
     const saved = readForgePreferences(connection.accountId)
     settings.value = saved.settings
-    preferencesUnavailable.value = saved.unavailable
+    settingsUnavailable.value = saved.unavailable
+    const favorites = readForgeFavorites(connection.accountId)
+    favoriteIds.value = new Set(favorites.ids)
+    favoritesUnavailable.value = favorites.unavailable
   }
 
   // Late metadata can change which settings are effective for the open recipe (an uncached row becoming a Material neutralizes
@@ -544,7 +570,7 @@ export function useMysticForge(api: MysticForgeApi, sleep: (ms: number) => Promi
 
   return {
     catalogue, catalogueLoading, catalogueError, catalogueStalled, retryCatalogue, tab, subtype, subtypeOptions, rarity, rarityOptions, query, visibleLimit, filtered, hiddenByFilters, showHiddenByFilters, resetToDefaults, visible, selectedRecipeId,
-    selectedRow, selectedPaths, selectPath, targetText, settings: effectiveSettings, setSettings, preferencesUnavailable, project, currentProject, projectLoading, projectError, pending, sourceRefreshing, sourceError, stalled, retry, loadCatalogue, open, back, setTarget,
+    selectedRow, selectedPaths, selectPath, targetText, settings: effectiveSettings, setSettings, preferencesUnavailable, favoriteCount, isFavorite, toggleFavorite, project, currentProject, projectLoading, projectError, pending, sourceRefreshing, sourceError, stalled, retry, loadCatalogue, open, back, setTarget,
     activate, deactivate, setTab, setSubtype, setRarity, setQuery, showMore
   }
 }
