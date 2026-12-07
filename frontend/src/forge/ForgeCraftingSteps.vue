@@ -60,7 +60,6 @@ function location(node: ForgeCraftingStep): string {
             <span v-else>{{ forgeItemName(ingredient.item.name) }}</span>
           </li>
         </ul>
-        <p v-if="step.newSurplus > 0 && step.recipeSource !== 'VENDOR'" class="step-hint">{{ step.newSurplus }} extra batch units available for later steps.</p>
         <p v-if="step.recipeKnown === false" class="step-warning">Recipe not unlocked</p>
         <p v-else-if="step.recipeId !== null && step.recipeId > 0 && !step.performable" class="step-warning">No eligible crafting character</p>
         <p v-if="step.cutoff" class="step-warning">{{ step.cutoff }}</p>
@@ -82,9 +81,8 @@ function location(node: ForgeCraftingStep): string {
 .step-content--purchase > .step-warning { grid-column: 1 / -1; }
 .step-output { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); font-weight: 600; }
 .step-output a, .step-ingredients a { min-width: 0; overflow-wrap: anywhere; }
-.step-source, .step-hint, .muted { color: var(--color-muted); font-size: var(--text-sm); }
+.step-source, .muted { color: var(--color-muted); font-size: var(--text-sm); }
 .step-source { margin: var(--space-1) 0 var(--space-3); }
-.step-hint { margin-top: var(--space-2); }
 .step-ingredients { display: grid; gap: var(--space-2); list-style: none; padding: 0; margin: 0; }
 .step-ingredients li { display: grid; grid-template-columns: minmax(2rem, max-content) 22px minmax(0, 1fr); gap: var(--space-2); align-items: center; }
 .step-ingredients .numeric { text-align: right; }

@@ -133,9 +133,26 @@ describe('forge favorites', () => {
     w.unmount()
   })
 
-  it('renders no star in the compact summary', () => {
+  // owner 2026-12-07: star on every detail page, including the compact Materials summary
+  it('renders the star in the compact summary', () => {
     const w = mount(ForgeItemSummary, { props: { row: row({ category: 'MATERIALS' }), compact: true } })
-    expect(w.find('[data-test="forge-detail-star"]').exists()).toBe(false)
+    expect(w.find('[data-test="forge-detail-star"]').exists()).toBe(true)
+    w.unmount()
+  })
+
+  it('toggles the same favorite from a MATERIALS detail star and its card star', async () => {
+    const mat = row({ recipeId: -4, outputItemId: 104, name: 'Platinum Ore', itemType: 'CraftingMaterial', itemSubtype: '', category: 'MATERIALS' })
+    const matApi: MysticForgeApi = { async loadCatalogue() { return { ...catalogue, recipes: [mat] } }, loadProject: () => new Promise(() => {}) }
+    const w = mount(MysticForgeScreen, { props: { api: matApi }, attachTo: document.body })
+    await flushPromises()
+    await w.find('[data-test="forge-row"]').trigger('click')
+    await flushPromises()
+    const detail = w.find('[data-test="forge-detail-star"]')
+    expect(detail.exists()).toBe(true)
+    await detail.trigger('click')
+    expect(JSON.parse(window.localStorage.getItem(KEY('acc-1'))!)).toEqual([104])
+    await w.find('[data-test="forge-back"]').trigger('click')
+    expect(w.find('[data-test="forge-star"]').attributes('aria-pressed')).toBe('true')
     w.unmount()
   })
 })
