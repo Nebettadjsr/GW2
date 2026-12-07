@@ -40,7 +40,8 @@ public final class ForgeItemSummaryApiController {
         }
         var known = ForgeCatalogItems.infos(catalog.get(), Set.of(itemId)).get(itemId);
         var item = new ItemSummaryRepository.Summary(known == null ? null : known.type, known == null ? null : known.subtype,
-                known == null ? null : known.rarity, null, null, null, null, null, null, null, null, true);
+                known == null ? null : known.rarity, null, null, null, null, null,
+                known == null ? null : known.weightClass, null, null, true);
         PriceQuote quote = prices.loadCurrentTradeableQuotes(Set.of(itemId)).get(itemId);
         return new SummaryResponse(item, quote == null || quote.sellUnit == null || quote.sellUnit <= 0 ? null : quote.sellUnit,
                 quote == null || quote.buyUnit == null || quote.buyUnit <= 0 ? null : quote.buyUnit, false);

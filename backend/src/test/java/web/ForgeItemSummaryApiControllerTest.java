@@ -45,6 +45,13 @@ class ForgeItemSummaryApiControllerTest {
     }
 
     @Test
+    void armorSummaryCarriesTheCatalogueWeightClass() throws Exception {
+        var out = controller(Map.of(500, new MysticForgeCatalog.CatalogItem("Gloves", "i", "Ascended", "Armor", "Gloves", "Heavy", "API")))
+                .summary(500);
+        assertEquals("Heavy", out.item().weightClass());
+    }
+
+    @Test
     void itemWithNullFieldsYieldsASummaryWithNullFieldsNotAnError() throws Exception {
         var out = controller(Map.of(106941, new MysticForgeCatalog.CatalogItem(null, null, null, null, null, null, "WIKI")))
                 .summary(106941);
