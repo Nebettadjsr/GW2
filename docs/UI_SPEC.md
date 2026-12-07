@@ -266,7 +266,7 @@ Players keep a favorites list of Mystic Forge items, stored only in the browser 
 - **Star.** Every recipe card has a star button in its top-right corner, a sibling of the card button (no nested buttons): ☆ empty, ★ filled in gold. It has the accessible name "Add to favorites" / "Remove from favorites" and `aria-pressed`; a click toggles it and does not open the card. Place and size are fixed, so toggling shifts nothing; the card header reserves the star's width so the name never runs under it. A favorite is the output item: a card shows ★ when any recipe of its group is a favorite, and removing it removes the whole group.
 - **Category.** The Category dropdown has "★ Favorites (n)" directly below "All". It lists only favorite items; search and the Rarity filter work as in any category and Type reads "Not applicable". n counts the favorites that exist in the loaded catalogue (the stored ids before it loads); ids no longer in the catalogue are ignored. With no favorites the list reads "No favorites yet. Click ☆ on a recipe." instead of "No matching recipes." and offers no "hidden by filters" button.
 - **Unavailable storage.** If favorites cannot be read or saved, they are kept for the visit and the existing notice "Settings are kept for this visit; browser storage is unavailable." appears; there is no second notice.
-- **Detail star.** The item name in the Forge detail view is followed by the same star, with the same name, `aria-pressed`, fixed size and shared favorites state as the card; the compact Materials summary shows none.
+- **Detail star.** The item name in the Forge detail view is followed by the same star, with the same name, `aria-pressed`, fixed size and shared favorites state as the card.
 
 ## 9. Crafting Profit order book
 

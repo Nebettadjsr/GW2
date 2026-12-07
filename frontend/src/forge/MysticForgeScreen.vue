@@ -202,7 +202,7 @@ async function back(): Promise<void> {
 
       <ForgeEquipmentDetail v-if="projectLayout && row" :key="row.recipeId" :row="row" :project="project" :settings="f.settings.value" @update:settings="f.setSettings($event)" @refresh="refresh()">
         <template #item-summary>
-          <ForgeItemSummary v-if="row.category === 'MATERIALS'" ref="summaries" :key="row.outputItemId" :row="row" compact @status="summaryStatus = $event" />
+          <ForgeItemSummary v-if="row.category === 'MATERIALS'" ref="summaries" :key="row.outputItemId" :row="row" compact :favorite="f.isFavorite(row)" @toggle-favorite="f.toggleFavorite(row)" @status="summaryStatus = $event" />
         </template>
         <template #recipe-path>
           <ForgeRecipePaths v-if="f.selectedPaths.value.length > 1" :paths="f.selectedPaths.value" :selected="row.recipeId" @select="f.selectPath($event)" />
