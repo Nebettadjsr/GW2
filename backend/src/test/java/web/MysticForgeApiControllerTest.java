@@ -146,9 +146,9 @@ class MysticForgeApiControllerTest {
         assertEquals(List.of(), demanded);
     }
 
-    /** Prices stay live: stale quotes are demanded on the shared run as item ids only; the response is still not completing. */
+    /** Prices stay live: stale quotes are demanded on the shared run as item ids only; the response is completing (price refresh pending). */
     @Test
-    void staleQuoteDemandsOnlyPricesAndIsNeverReportedAsCompleting() throws Exception {
+    void staleQuoteDemandsOnlyPricesAndIsReportedAsCompleting() throws Exception {
         Recipe bow = new Recipe(-1, 500, 1, 0, "", List.of(new Ingredient(1, 2)), List.of(), RecipeSource.MYSTIC_FORGE);
         var demanded = new java.util.ArrayList<Set<Integer>>();
         var tasks = new java.util.ArrayList<String>();
@@ -158,14 +158,28 @@ class MysticForgeApiControllerTest {
                     @Override public Set<Integer> staleOrMissingTradeable(Set<Integer> ids) { return Set.of(500); }
                 }, coordinator(demanded, tasks));
 
-        assertFalse(controller.recipes().completing());
+        assertTrue(controller.recipes().completing());
         assertEquals(1, tasks.size(), "one coalesced price task");
         controller.recipes();
         assertEquals(1, tasks.size(), "single-flight: a second read admits nothing new");
         assertEquals(List.of(), demanded, "the request thread did no upstream work");
     }
 
-    /** A failed quote check never fails the catalogue: the rows are served and nothing is reported as completing. */
+    /** Fresh quotes: no refresh is admitted and the response is not completing. */
+    @Test
+    void freshQuotesAreNotCompleting() throws Exception {
+        Recipe bow = new Recipe(-1, 500, 1, 0, "", List.of(new Ingredient(1, 2)), List.of(), RecipeSource.MYSTIC_FORGE);
+        var tasks = new java.util.ArrayList<String>();
+        var controller = new MysticForgeApiController(null, null, () -> new MysticForgeCatalog(List.of(bow), 0, "t"),
+                new TpPriceRepository() {
+                    @Override public Map<Integer, PriceQuote> loadCurrentTradeableQuotes(Set<Integer> ids) { return Map.of(); }
+                    @Override public Set<Integer> staleOrMissingTradeable(Set<Integer> ids) { return Set.of(); }
+                }, coordinator(new java.util.ArrayList<>(), tasks));
+        assertFalse(controller.recipes().completing());
+        assertEquals(List.of(), tasks);
+    }
+
+    /** A failed quote check never fails the catalogue: the rows are served and the client is told to reread. */
     @Test
     void failedQuoteCheckStillServesTheRows() throws Exception {
         Recipe bow = new Recipe(-1, 500, 1, 0, "", List.of(new Ingredient(1, 2)), List.of(), RecipeSource.MYSTIC_FORGE);
@@ -177,7 +191,7 @@ class MysticForgeApiControllerTest {
                     }
                 }, coordinator(new java.util.ArrayList<>(), new java.util.ArrayList<>()));
         var out = controller.recipes();
-        assertFalse(out.completing());
+        assertTrue(out.completing());
         assertFalse(out.recipes().isEmpty());
     }
 

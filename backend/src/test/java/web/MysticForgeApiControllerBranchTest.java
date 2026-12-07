@@ -412,9 +412,9 @@ class MysticForgeApiControllerBranchTest {
         assertEquals(List.of("Bare Thing"), row.ingredientNames());
     }
 
-    /** A refused price-refresh admission never fails the catalogue and never reports completing (it is constant false). */
+    /** A refused price-refresh admission never fails the catalogue; the response stays completing so the client's bounded rereads retry the demand. */
     @Test
-    void refusedPriceRefreshAdmissionServesTheCachedRowsAndIsNotCompleting() throws Exception {
+    void refusedPriceRefreshAdmissionServesTheCachedRowsAndStaysCompleting() throws Exception {
         Recipe bow = new Recipe(-1, 500, 1, 0, "", List.of(new Ingredient(1, 2)), List.of(), RecipeSource.MYSTIC_FORGE);
         application.BackgroundTasks refusing = new application.BackgroundTasks() {
             @Override public String submit(String op, Work w) { throw new IllegalStateException("executor rejected"); }
@@ -430,7 +430,7 @@ class MysticForgeApiControllerBranchTest {
         };
         var out = new MysticForgeApiController(null, null, () -> new MysticForgeCatalog(List.of(bow), 0, "t"), tp,
                 coordinator).recipes();
-        assertFalse(out.completing());
+        assertTrue(out.completing());
         assertEquals(1, out.recipes().stream().filter(r -> r.recipeId() == -1).count(), "cached rows are still served");
     }
 

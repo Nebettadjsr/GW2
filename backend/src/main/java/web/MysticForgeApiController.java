@@ -152,18 +152,23 @@ public class MysticForgeApiController {
                     ForgeReferenceRecipes.SOURCE_PAGE, ref.revision(), info, quotes,
                     ref.possibleOutputs() == 1 ? "Single-Clover recipe" : "Ten-Clover recipe", List.of(), List.of(), null, List.of(), List.of()));
         }
+        // Prices stay live: stale or missing tradeable quotes are demanded on the shared run (best effort; the rows are
+        // served from the cache either way) and the response is "completing" so the client rereads the refreshed quotes.
+        // Item data is never completed: it comes from the catalogue.
+        boolean completing = false;
         if (priceRefresh != null) {
-            // Prices stay live: stale or missing tradeable quotes are demanded on the shared run (best effort; the
-            // rows are served from the cache either way). Item data is never completed: it comes from the catalogue.
             try {
                 Set<Integer> demand = tp.staleOrMissingTradeable(ids);
-                if (!demand.isEmpty()) priceRefresh.requireItems(demand, null);
+                if (!demand.isEmpty()) {
+                    priceRefresh.requireItems(demand, null);
+                    completing = true;
+                }
             } catch (Exception unavailable) {
-                // The next read demands again; the cached quotes are served now.
+                completing = true; // unknown, not fresh: the client's bounded rereads (and Retry) check again
             }
         }
         return new Catalogue(c.status(), c.source(), c.license(), c.recipes().size(), ForgeReferenceRecipes.all().size(), rows,
-                false);
+                completing);
     }
 
     /** Memo of the last item-id sets: valid while the catalogue fingerprint and the (rebuilt-on-invalidate) recipe list are the same. */
