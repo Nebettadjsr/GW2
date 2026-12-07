@@ -9,7 +9,7 @@ the reference workflow it was modelled on.
 ```text
 idea conversation ─► requirements ─► technical analysis ─► spec PR (owner merge = approval) ─► theme issue
                                                                                                 │
-owner request ─► planner proposes stories ─► supervisor releases one ─► owner/supervisor dispatches
+owner request ─► supervisor plays back, owner agrees ─► supervisor writes story ─► builder check ─► dispatch
                                                                               │
    merge (auto or supervised) ◄─ CI + Codex review + merge gate ◄─ PR with report ◄─ programmer run
         │                                                                     ▲
@@ -70,6 +70,17 @@ cited for one property only, never as a template for the whole layout. Stories a
 one run can finish (a run that touched seven pages hit the 40-turn limit on 2026-12-03), and a story never
 changes backend and frontend together (owner, 2026-12-05): the backend story comes first, the frontend story
 builds on what it merged.
+
+**Who writes the stories (owner, 2026-12-07).** The supervisor writes the stories itself, in the conversation
+with the owner (play-back until the owner says it is complete). That direct agreement gives the better result
+and is the normal way. The planner is activated only for very large themes, when an approved specification
+has to be cut into many stories at once; the supervisor then plays the planner's proposals back to the owner
+like its own.
+
+**Long data jobs (2026-12-07).** A workflow step stops after 30 minutes. A story whose work includes a long
+live capture (for example a wiki or API crawl over thousands of pages) is split: the story builds and tests the
+capture code on small committed fixtures and does not run the full capture; the supervisor then runs the
+capture locally and commits the pinned snapshot in its own PR; a follow-up story uses the data.
 
 The selector (`select_claude_story.py`) requires a title such as `STORY-WEB-123: Describe the outcome`.
 List prerequisite story IDs under `## Dependencies`; keep unrelated prose under another heading. A bare
