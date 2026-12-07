@@ -102,4 +102,15 @@ describe('forge acquisition cell', () => {
     const parent = part(item(1, 'Root'), [part(item(2, 'Gift'), [part(item(3, 'Leaf'))], [vendor])])
     expect(mountTable(parent).find('[data-test="forge-acquisition-cell"]').exists()).toBe(false)
   })
+
+  it('keeps the category ingredients of the last row instead of merging the acquisition cell over them', () => {
+    const category = { name: 'Ghostly Infusion', needed: 1, perBatch: 1, wikiUrl: wiki('Ghostly_Infusion'), priceCopper: null, owned: 0, missing: 1, consumed: [] }
+    const leaf = part(item(1200077274, 'Mystic Coin'), [], [other])
+    const asGroup = mount(ForgeRecipeTable, { props: { tree: part(item(1, 'Root'), [leaf]), showProgress: true, categories: [category] } })
+    expect(asGroup.find('[data-test="forge-acquisition-cell"]').exists()).toBe(false)
+    expect(asGroup.find('.recipe-materials').text()).toContain('Ghostly Infusion')
+    const asPrimary = mount(ForgeRecipeTable, { props: { tree: leafAsPrimary([vendor]), showProgress: true, categories: [category] } })
+    expect(asPrimary.find('[data-test="forge-acquisition-cell"]').exists()).toBe(false)
+    expect(asPrimary.find('.recipe-materials').text()).toContain('Ghostly Infusion')
+  })
 })

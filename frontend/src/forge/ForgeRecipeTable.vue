@@ -33,7 +33,7 @@ const rows = computed(() => {
       const materialsEmpty = !materials.length && !primary?.currencies.length && primary?.copper == null
         && !(lastRow && props.categories?.length)
       // A leaf group spans the primary and materials columns; a leaf primary with nothing beside it spans the materials column.
-      const leaf = primary === null ? group : materialsEmpty ? primary : null
+      const leaf = !materialsEmpty ? null : primary ?? group
       const acquisition = leaf?.acquisition?.length ? leaf.acquisition : null
       result.push({ key: `${groupIndex}.${primaryIndex}`, group, primary, materials,
         groupRows: primaryItems.length, first: primaryIndex === 0, acquisition,
