@@ -114,7 +114,8 @@ public final class MysticForgeDtos {
 
     public record RecipePartDto(Item item, long quantity, List<RecipePartDto> children, List<RecipeCurrencyDto> currencies,
                                 Long copper, Long attempts, boolean approximate, String cutoff,
-                                long acquired, int progressPercent, boolean coveredByParent) { }
+                                long acquired, int progressPercent, boolean coveredByParent,
+                                List<craft.ItemAcquisition> acquisition) { }
 
     public record MaterialProgressDto(double percent, boolean estimated, boolean partial) { }
 
