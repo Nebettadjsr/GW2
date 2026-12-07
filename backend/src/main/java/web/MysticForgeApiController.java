@@ -467,7 +467,7 @@ public class MysticForgeApiController {
                 p.rootOwned(), cmp, p.items().stream().filter(l -> l.fromOwned() > 0)
                         .map(l -> new OwnedItemDto(item(l.itemId(), info), l.fromOwned(),
                                 d.ownedLocations().getOrDefault(l.itemId(), List.of()),
-                                p.ownValue() == null ? Long.valueOf(0) : p.ownValue().itemCopper().get(l.itemId()))).toList(), recipePart(d.recipeTree(), info),
+                                p.ownValue() == null ? Long.valueOf(0) : p.ownValue().itemCopper().get(l.itemId()))).toList(), recipePart(d.recipeTree(), info, acquisitions),
                 d.materialProgress() == null ? null : new MaterialProgressDto(d.materialProgress().percent(),
                         d.materialProgress().estimated(), d.materialProgress().partial()),
                 d.baseIngredients().stream().map(ingredient -> new BaseIngredientDto(
@@ -485,7 +485,8 @@ public class MysticForgeApiController {
                 d.possibleOutputs().stream().map(id -> item(id, info)).toList(), categories);
     }
 
-    private static RecipePartDto recipePart(ForgeProjectPlanner.RecipePart part, Map<Integer, ItemRepository.ItemInfo> info) {
+    private static RecipePartDto recipePart(ForgeProjectPlanner.RecipePart part, Map<Integer, ItemRepository.ItemInfo> info,
+                                            Map<Integer, List<craft.ItemAcquisition>> acquisitions) {
         if (part == null) return null;
         List<RecipeCurrencyDto> currencies = part.currencies().stream().map(c -> {
             String name = craft.KnownCurrencies.name(c.currencyId());
@@ -494,9 +495,10 @@ public class MysticForgeApiController {
                     c.coveredByParent(), c.approximate());
         }).toList();
         return new RecipePartDto(item(part.itemId(), info), part.quantity(),
-                part.children().stream().map(child -> recipePart(child, info)).toList(), currencies,
+                part.children().stream().map(child -> recipePart(child, info, acquisitions)).toList(), currencies,
                 part.copper(), part.attempts(), part.approximate(), part.cutoff(),
-                part.acquired(), part.progressPercent(), part.coveredByParent());
+                part.acquired(), part.progressPercent(), part.coveredByParent(),
+                part.children().isEmpty() ? acquisitions.getOrDefault(part.itemId(), List.of()) : List.of());
     }
 
     /** Valued wallet Notes (estimate) replace nothing already charged: produced Notes are priced through their inputs. */

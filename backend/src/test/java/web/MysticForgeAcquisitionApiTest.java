@@ -76,4 +76,33 @@ class MysticForgeAcquisitionApiTest {
         assertFalse(node.children().isEmpty(), "the estimate is expanded into its inputs");
         assertTrue(node.acquisition().isEmpty());
     }
+
+    @Test
+    void recipeTableLeafCarriesAchievementAndPartWithChildrenCarriesNone() {
+        int clover = craft.ForgeProjectPlanner.MYSTIC_CLOVER;
+        Map<Integer, PriceQuote> tp = Map.of(900, new PriceQuote(1000, 2000));
+        Recipe root = new Recipe(-9, 900, 1, 0, "", List.of(new Ingredient(SPARK, 1), new Ingredient(clover, 3)),
+                List.of(), RecipeSource.MYSTIC_FORGE);
+        var planner = new craft.ForgeProjectPlanner(List.of(root));
+        var inv = craft.ForgeProjectPlanner.Inventory.shared(Map.of());
+        var plan = planner.plan(root, 1, false, inv, craft.ForgeProjectPlanner.Context.NONE, Map.of(), tp,
+                craft.ForgeSettings.DEFAULT);
+        var table = planner.recipeTree(root, 1, inv);
+        var cloverEntry = new ItemAcquisition("ACHIEVEMENT", "Some Clover source", null, null, null, List.of(), null,
+                List.of(), List.of(), null);
+        var acquisitions = new HashMap<>(MysticForgeCatalogLoader.bundled().acquisitions());
+        acquisitions.put(clover, List.of(cloverEntry));
+
+        Project p = MysticForgeApiController.toProject(new CraftingProfitService.ForgeProjectData(
+                plan, false, false, 1, new HashMap<>(), tp, true, Map.of(), table, null, List.of()), null, acquisitions);
+
+        var parts = p.recipeTree().children();
+        var spark = parts.stream().filter(c -> c.item().itemId() == SPARK).findFirst().orElseThrow();
+        assertTrue(spark.children().isEmpty());
+        assertEquals("ACHIEVEMENT", spark.acquisition().get(0).kind());
+        assertTrue(p.recipeTree().acquisition().isEmpty(), "the root has children");
+        var cloverPart = parts.stream().filter(c -> c.item().itemId() == clover).findFirst().orElseThrow();
+        assertFalse(cloverPart.children().isEmpty(), "the Clover estimate is expanded");
+        assertTrue(cloverPart.acquisition().isEmpty());
+    }
 }
