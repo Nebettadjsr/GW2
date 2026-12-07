@@ -58,4 +58,22 @@ class MysticForgeAcquisitionApiTest {
         assertEquals(without.complete(), with.complete());
         assertEquals(child(without, SPARK).toAcquire(), child(with, SPARK).toAcquire());
     }
+
+    @Test
+    void expandedCloverEstimateWithChildrenCarriesNoAcquisition() {
+        int clover = craft.ForgeProjectPlanner.MYSTIC_CLOVER;
+        Map<Integer, PriceQuote> tp = Map.of(900, new PriceQuote(1000, 2000));
+        Recipe root = new Recipe(-8, 900, 1, 0, "", List.of(new Ingredient(clover, 3)), List.of(), RecipeSource.MYSTIC_FORGE);
+        var plan = new craft.ForgeProjectPlanner(List.of(root)).plan(root, 1, false,
+                craft.ForgeProjectPlanner.Inventory.shared(Map.of()), craft.ForgeProjectPlanner.Context.NONE,
+                Map.of(), tp, craft.ForgeSettings.DEFAULT);
+        var entry = new ItemAcquisition("ACHIEVEMENT", "Some Clover source", null, null, null, List.of(), null, List.of(), List.of(), null);
+        Project p = MysticForgeApiController.toProject(new CraftingProfitService.ForgeProjectData(
+                plan, false, false, 1, new HashMap<>(), tp, true), null, Map.of(clover, List.of(entry)));
+
+        NodeDto node = child(p, clover);
+        assertNull(node.recipeId(), "the estimate has no producer recipe");
+        assertFalse(node.children().isEmpty(), "the estimate is expanded into its inputs");
+        assertTrue(node.acquisition().isEmpty());
+    }
 }

@@ -563,7 +563,7 @@ public class MysticForgeApiController {
                 n.recipeId(), n.source() == null ? null : n.source().name(), n.crafts(), n.minRating(), n.disciplines(),
                 n.cutoff(), kids, n.recipeKnown(), n.performable(), n.assignedCharacter(), n.hint(), n.produced(), n.newSurplus(),
                 n.recipeId() == null ? null : steps.get(n.recipeId()),
-                n.recipeId() == null ? acquisitions.getOrDefault(n.itemId(), List.of()) : List.of());
+                n.recipeId() == null && kids.isEmpty() ? acquisitions.getOrDefault(n.itemId(), List.of()) : List.of());
     }
 
     private static Map<Integer, Integer> stepPositions(ForgeProjectPlanner.Project p) {
