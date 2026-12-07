@@ -177,7 +177,7 @@ class RandomQuantities(unittest.TestCase):
         self.assertEqual((g.midpoint(1, 7), g.midpoint(5, 12), g.midpoint(10, 40)), ("4", "8.5", "25"))
         cat = self.build(self.upper("7"))
         self.assertEqual(cat["recipes"][0]["yield"], {"mean": "4", "meanSource": "MIDPOINT", "min": 1, "max": 7})
-        self.assertEqual(cat["schemaVersion"], 2)
+        self.assertEqual(cat["schemaVersion"], 3)
         self.assertEqual(cat["coverage"]["expectedYieldByMeanSource"], {"MIDPOINT": 1})
 
     def test_verified_promotion_keeps_its_wiki_mean_and_category(self):
@@ -403,6 +403,51 @@ class InfusionBuild(unittest.TestCase):
         raw = {"Ring#recipe1": {"printouts": {"Has mystic forge id": [], "Has output game id": [], "Has ingredient with id": []}}}
         cat = self.build({}, raw)
         self.assertEqual(cat["coverage"]["excludedByReason"], {"generic wiki page, no single output": 1})
+
+
+class Items(unittest.TestCase):
+    RECIPES = [{"outputItemId": 5, "ingredients": [[6, 1], [1_200_000_007, 1]], "outputs": [{"itemId": 8}, {"itemId": 5}]}]
+
+    def test_used_ids_cover_outputs_ingredients_possible_outputs_and_vendors_but_not_synthetic_ids(self):
+        ids = g.used_item_ids(self.RECIPES, {"vendors": [{"itemId": 9}]})
+        self.assertTrue({5, 6, 8, 9, 19675, 89103} <= set(ids))
+        self.assertNotIn(1_200_000_007, ids)
+
+    def test_api_items_come_first_and_unknown_ids_fall_back_to_the_wiki_with_null_fields(self):
+        api = lambda ids: [{"id": 5, "name": "A", "icon": "u", "rarity": "Rare", "type": "Weapon", "details": {"type": "Axe"}}]
+        wiki = lambda params: {"query": {"results": {}}}  # the wiki does not know id 6 either
+        items = g.capture_items([5, 6], api, wiki, lambda s: None)
+        self.assertEqual(items["5"], {"name": "A", "icon": "u", "rarity": "Rare", "type": "Weapon", "subtype": "Axe", "source": "API"})
+        self.assertEqual(items["6"], {"name": None, "icon": None, "rarity": None, "type": None, "subtype": None, "source": "WIKI"})
+
+    def test_wiki_item_reads_name_rarity_and_resolves_the_icon_url(self):
+        def wiki(p):
+            if p["action"] == "ask":
+                return {"query": {"results": {"Page#itemct7": {"printouts": {"Has canonical name": ["Page (Stat)"]}}}}}
+            if p.get("prop") == "revisions":
+                return {"query": {"pages": {"1": {"revisions": [{"slots": {"main": {"*": "{{Infobox\n| rarity = exotic\n| image = Pic.png\n}}\n\ntext"}}}]}}}}
+            self.assertEqual(p["titles"], "File:Pic.png")
+            return {"query": {"pages": {"2": {"imageinfo": [{"url": "https://w/Pic.png"}]}}}}
+        self.assertEqual(g.wiki_item(7, wiki), {"name": "Page (Stat)", "icon": "https://w/Pic.png", "rarity": "Exotic",
+                                               "type": None, "subtype": None, "source": "WIKI"})
+
+    def test_item_table_requires_an_entry_for_every_used_id_and_is_written_into_the_catalog(self):
+        entry = {"name": "n", "icon": None, "rarity": None, "type": None, "subtype": None, "source": "WIKI"}
+        every = {str(i): entry for i in g.used_item_ids(self.RECIPES, {})}
+        self.assertEqual(set(g.item_table(self.RECIPES, {}, {"items": every})), set(every))
+        del every["6"]
+        with self.assertRaises(SystemExit):
+            g.item_table(self.RECIPES, {}, {"items": every})
+
+    def test_committed_catalogue_has_an_item_for_every_used_id_and_the_two_wiki_infusions_keep_their_recipes(self):
+        import json
+        cat = json.load(open(g.OUT))
+        facts = json.load(open(os.path.join(g.SRC, "verified-facts.json")))
+        for i in g.used_item_ids(cat["recipes"], facts):
+            self.assertIn(str(i), cat["items"])
+        for i in ("106941", "106949"):
+            self.assertEqual(cat["items"][i]["source"], "WIKI")
+            self.assertTrue(any(r["outputItemId"] == int(i) for r in cat["recipes"]))
 
 
 class Pins(unittest.TestCase):

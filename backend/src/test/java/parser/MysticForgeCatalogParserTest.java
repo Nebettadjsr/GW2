@@ -73,7 +73,7 @@ class MysticForgeCatalogParserTest {
 
     private static MysticForgeCatalog catalog(String... recipes) throws Exception {
         return MysticForgeCatalogLoader.fromJson(new ObjectMapper().readTree(
-                "{\"schemaVersion\":2,\"recipes\":[" + String.join(",", recipes) + "]}"));
+                "{\"schemaVersion\":3,\"items\":{},\"recipes\":[" + String.join(",", recipes) + "]}"));
     }
 
     @Test

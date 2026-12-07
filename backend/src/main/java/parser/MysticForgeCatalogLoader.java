@@ -24,7 +24,7 @@ import java.util.TreeMap;
 import java.util.regex.Pattern;
 
 /**
- * Reads the bundled Mystic Forge snapshot (schema 2, written by {@code backend/tools/mystic-forge/generate_catalog.py})
+ * Reads the bundled Mystic Forge snapshot (schema 3, written by {@code backend/tools/mystic-forge/generate_catalog.py})
  * into the domain {@link MysticForgeCatalog}. Scalars are strictly typed (no coercion of {@code 1.5} or {@code "1"}),
  * a recipe that fails any check is rejected with a counted reason, and every copy of a duplicated identity is
  * rejected (no arbitrary "first" version stays usable). A missing/unreadable/wrong-schema resource yields an empty
@@ -82,9 +82,12 @@ public final class MysticForgeCatalogLoader {
 
     public static MysticForgeCatalog fromJson(JsonNode root) {
         if (root == null || !root.isObject() || !root.path("schemaVersion").isInt()
-                || root.path("schemaVersion").intValue() != 2 || !root.path("recipes").isArray()) {
-            return failed("not a schema 2 catalog", null);
+                || root.path("schemaVersion").intValue() != 3 || !root.path("recipes").isArray()) {
+            return failed("not a schema 3 catalog", null);
         }
+        Map<Integer, MysticForgeCatalog.CatalogItem> items = new TreeMap<>();
+        String itemsProblem = itemsProblem(root.path("items"), items);
+        if (itemsProblem != null) return failed(itemsProblem, null);
         Map<Integer, Integer> idCounts = new HashMap<>();
         for (JsonNode r : root.path("recipes")) {
             JsonNode id = r.path("forgeId");
@@ -118,7 +121,29 @@ public final class MysticForgeCatalogLoader {
         var coverage = new MysticForgeCatalog.Coverage(sourceRows, out.size(), fixed, expected, excluded);
         JsonNode src = root.path("source");
         return new MysticForgeCatalog(out, provenance, coverage, src.path("name").asText("") + " " + src.path("url").asText(""),
-                src.path("license").asText(""), MysticForgeCatalog.STATUS_OK);
+                src.path("license").asText(""), MysticForgeCatalog.STATUS_OK, items);
+    }
+
+    /**
+     * Reads the item table {@code {"<id>": {name, icon, rarity, type, subtype, source API|WIKI}}} into {@code out}; the
+     * text fields may be null. Returns the problem when the table or an entry is malformed, else null.
+     */
+    private static String itemsProblem(JsonNode table, Map<Integer, MysticForgeCatalog.CatalogItem> out) {
+        if (!table.isObject()) return "catalog has no item table";
+        for (var e : (Iterable<Map.Entry<String, JsonNode>>) table::fields) {
+            if (!e.getKey().matches("[1-9]\\d{0,9}")) return "item table key is not a positive id: " + e.getKey();
+            JsonNode n = e.getValue();
+            String source = n.path("source").textValue();
+            if (!n.isObject() || !("API".equals(source) || "WIKI".equals(source))) return "item " + e.getKey() + " has no valid source";
+            for (String field : List.of("name", "icon", "rarity", "type", "subtype")) {
+                if (!n.has(field) || !(n.get(field).isNull() || n.get(field).isTextual())) {
+                    return "item " + e.getKey() + " has a malformed " + field;
+                }
+            }
+            out.put(Integer.parseInt(e.getKey()), new MysticForgeCatalog.CatalogItem(n.get("name").textValue(), n.get("icon").textValue(),
+                    n.get("rarity").textValue(), n.get("type").textValue(), n.get("subtype").textValue(), source));
+        }
+        return null;
     }
 
     private static ExpectedYield.MeanSource meanSource(JsonNode y) {
