@@ -44,6 +44,8 @@ async function load(itemId: number, ticket: number, attempt: number): Promise<vo
 }
 watch(() => props.row.outputItemId, () => { data.value = null; summaryQuotes.value = null; if (active) start() }, { immediate: true })
 watch(() => [props.row.sellUnitCopper, props.row.buyUnitCopper], () => { rowQuoteVersion++; summaryQuotes.value = null })
+/** The header Refresh restarts a failed or exhausted summary read. */
+defineExpose({ start })
 onDeactivated(() => { active = false; stop(); emit('refreshing', false) })
 onActivated(() => { if (!active) { active = true; start() } })
 onBeforeUnmount(() => { stop(); emit('refreshing', false) })

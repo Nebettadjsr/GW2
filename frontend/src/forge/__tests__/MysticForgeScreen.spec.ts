@@ -1555,6 +1555,53 @@ describe('header status (the shared StaleDataStatus is the only status and retry
     w.unmount()
   })
 
+  it('detail Refresh always runs the account synchronization, even when every source is fresh, then replans', async () => {
+    sessionStorage.setItem('gw2.apiKey', 'test-key')
+    const calls = { start: 0, project: 0 }
+    const api: MysticForgeApi = {
+      async loadCatalogue() { return catalogue },
+      async loadProject(_id, target) { calls.project++; return project(target) },
+      async startSourceRefresh() { calls.start++; return { statusUrl: '/t/1' } as never },
+      async readSourceTask() { return { state: 'SUCCEEDED', failure: null } as never }
+    }
+    const w = mount(MysticForgeScreen, { props: { api }, attachTo: document.body })
+    await flushPromises()
+    await w.findAll('[data-test="forge-row"]')[0]!.trigger('click')
+    await flushPromises()
+    expect(calls.start).toBe(0)
+    const projectBefore = calls.project
+    await controls(w)[0]!.trigger('click')
+    await vi.advanceTimersByTimeAsync(100)
+    await flushPromises()
+    expect(calls.start).toBe(1)
+    expect(calls.project).toBeGreaterThan(projectBefore)
+    expect(controls(w)).toHaveLength(1)
+    w.unmount()
+    sessionStorage.removeItem('gw2.apiKey')
+  })
+
+  it('header Refresh restarts an item summary request that failed', async () => {
+    let summaryCalls = 0
+    vi.stubGlobal('fetch', vi.fn(async () => {
+      summaryCalls++
+      if (summaryCalls === 1) return new Response('{}', { status: 500, headers: { 'Content-Type': 'application/json' } })
+      return new Response(JSON.stringify({ item: null, instantBuyCopper: 400, instantSellCopper: 200, completing: false }),
+        { status: 200, headers: { 'Content-Type': 'application/json' } })
+    }))
+    const w = await mounted(true)
+    await w.findAll('[data-test="forge-row"]')[0]!.trigger('click')
+    await flushPromises()
+    pendingProject.forEach(resolve => resolve(project(1)))
+    await flushPromises()
+    expect(summaryCalls).toBe(1)
+    await controls(w)[0]!.trigger('click')
+    await flushPromises()
+    expect(summaryCalls).toBe(2)
+    expect(controls(w)).toHaveLength(1)
+    w.unmount()
+    vi.unstubAllGlobals()
+  })
+
   it('shows the placeholder icon and "?" for a row without name and icon, never "Item <id>"', async () => {
     const unknown = row({ recipeId: -9, outputItemId: 106949, name: null, iconUrl: null, wikiUrl: null })
     const api: MysticForgeApi = { async loadCatalogue() { return { ...catalogue, recipes: [unknown] } }, loadProject: fakeApi().loadProject }

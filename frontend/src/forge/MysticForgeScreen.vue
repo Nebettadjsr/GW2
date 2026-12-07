@@ -67,6 +67,7 @@ const referenceOnly = computed(() => project.value?.outcome === 'REFERENCE_RANDO
 const batchTarget = computed(() => project.value?.targetKind === 'BATCHES' || row.value?.outcome !== 'FIXED')
 /** The item summary reports its own bounded price rereads; they show as `refreshing` like the catalogue's. */
 const summaryRefreshing = ref(false)
+const summaries = ref<{ start(): void } | null>(null)
 const catalogueRefreshing = computed(() => f.catalogue.value?.completing === true && !f.catalogueStalled.value)
 /** One header status for the page (failed > refreshing > loading > idle); Refresh is the only retry control. */
 const headerState = computed<'idle' | 'refreshing' | 'loading' | 'failed'>(() => {
@@ -83,6 +84,7 @@ const headerState = computed<'idle' | 'refreshing' | 'loading' | 'failed'>(() =>
 function refresh(): void {
   if (!detail.value) { f.retryCatalogue(); return }
   f.retry()
+  summaries.value?.start()
   if (f.catalogueStalled.value || f.catalogueError.value) f.retryCatalogue()
 }
 const targetValid = computed(() => parseTarget(f.targetText.value) !== null)
@@ -178,7 +180,7 @@ async function back(): Promise<void> {
         <h2 class="sub-title">{{ forgeItemName(row.name) }}</h2>
         <a v-if="row.wikiUrl" :href="row.wikiUrl" target="_blank" rel="noopener noreferrer">Wiki</a>
       </header>
-      <ForgeItemSummary v-if="projectLayout && row && row.category !== 'MATERIALS'" :key="row.outputItemId" :row="row" @refreshing="summaryRefreshing = $event" />
+      <ForgeItemSummary v-if="projectLayout && row && row.category !== 'MATERIALS'" ref="summaries" :key="row.outputItemId" :row="row" @refreshing="summaryRefreshing = $event" />
       <ForgeRecipePaths v-if="!projectLayout && row && f.selectedPaths.value.length > 1" :paths="f.selectedPaths.value" :selected="row.recipeId" @select="f.selectPath($event)" />
       <label v-if="!projectLayout" class="forge-target">
         {{ batchTarget ? 'Batches to run (output varies)' : 'Desired total output' }}
@@ -193,9 +195,9 @@ async function back(): Promise<void> {
         <p v-if="project.incompleteReason" role="status" class="forge-note" data-test="forge-incomplete">{{ project.incompleteReason }}</p>
       </template>
 
-      <ForgeEquipmentDetail v-if="projectLayout && row" :key="row.recipeId" :row="row" :project="project" :settings="f.settings.value" @update:settings="f.setSettings($event)" @refresh="f.retry()">
+      <ForgeEquipmentDetail v-if="projectLayout && row" :key="row.recipeId" :row="row" :project="project" :settings="f.settings.value" @update:settings="f.setSettings($event)" @refresh="refresh()">
         <template #item-summary>
-          <ForgeItemSummary v-if="row.category === 'MATERIALS'" :key="row.outputItemId" :row="row" compact @refreshing="summaryRefreshing = $event" />
+          <ForgeItemSummary v-if="row.category === 'MATERIALS'" ref="summaries" :key="row.outputItemId" :row="row" compact @refreshing="summaryRefreshing = $event" />
         </template>
         <template #recipe-path>
           <ForgeRecipePaths v-if="f.selectedPaths.value.length > 1" :paths="f.selectedPaths.value" :selected="row.recipeId" @select="f.selectPath($event)" />
