@@ -328,6 +328,7 @@ export function useMysticForge(api: MysticForgeApi, sleep: (ms: number) => Promi
     if (reread !== null) clearTimeout(reread)
     reread = null
     const outstanding = (loaded.freshness?.outstandingWork?.length ?? 0) > 0 || hasNoResult(loaded)
+    pending.value = outstanding && rereads < MAX_REREADS
     if (!outstanding) return
     if (rereads >= MAX_REREADS) { stalled.value = true; return }
     rereads += 1

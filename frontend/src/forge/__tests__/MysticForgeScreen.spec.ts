@@ -1544,6 +1544,32 @@ describe('header status (the shared StaleDataStatus is the only status and retry
     w.unmount()
   })
 
+  it('detail: a visible result with outstanding work shows refreshing while its bounded rereads run, then idle', async () => {
+    let call = 0
+    const api: MysticForgeApi = {
+      async loadCatalogue() { return catalogue },
+      async loadProject(_id, target) {
+        call++
+        return call === 1
+          ? project(target, { freshness: { requestId: 'r', calculationId: 'c', evaluatedAt: '', provisional: true, resultAvailable: true,
+            accountSources: [], tradingPost: {} as never, outstandingWork: ['x'] as never, failures: [] } })
+          : project(target)
+      }
+    }
+    const w = mount(MysticForgeScreen, { props: { api }, attachTo: document.body })
+    await flushPromises()
+    await w.findAll('[data-test="forge-row"]')[0]!.trigger('click')
+    await flushPromises()
+    expect(w.find('[data-test="stale-data-indicator"]').exists()).toBe(true)
+    expect(controls(w)).toHaveLength(1)
+    await vi.advanceTimersByTimeAsync(5100)
+    await flushPromises()
+    expect(call).toBeGreaterThan(1)
+    expect(w.find('[data-test="stale-data-indicator"]').exists()).toBe(false)
+    noRetryText(w)
+    w.unmount()
+  })
+
   it('detail: a pending Trading Post price refresh (completing catalogue) shows as refreshing and shows no text', async () => {
     const api: MysticForgeApi = { async loadCatalogue() { return { ...catalogue, completing: true } }, loadProject: fakeApi().loadProject }
     const w = mount(MysticForgeScreen, { props: { api }, attachTo: document.body })
