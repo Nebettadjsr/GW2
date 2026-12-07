@@ -93,12 +93,62 @@ class ForgeProjectRecipeTreeTest {
         Recipe a = ordinary(21, x, 1, List.of(new Ingredient(y, 1)));
         Recipe b = ordinary(22, y, 1, List.of(new Ingredient(x, 1)));
         var root = LegacyForge.planner(List.of(a, b)).recipeTree(a, 1);
+        // The item-cycle rule decides before expanding: y's producer needs x, which is produced above, so y is the leaf
+        // (it used to expand once more and cut at x).
         var y1 = root.children().getFirst();
-        var x2 = y1.children().getFirst();
-        assertEquals(x, x2.itemId());
-        assertEquals("Recipe cycle", x2.cutoff());
-        assertTrue(x2.children().isEmpty());
+        assertEquals(y, y1.itemId());
+        assertEquals(ItemCycles.REASON, y1.cutoff());
+        assertTrue(y1.children().isEmpty());
         assertNull(root.cutoff());
+    }
+
+    private static final int SLIVER = 20802, CRYSTAL = 24277, ORB = 24278, POWDER = 24276, CONVERTER = 36000;
+
+    /** The real Arcane ring: Sliver (Forge, 11 out) <- Crystal <- Orb <- Sliver. */
+    static List<Recipe> arcaneRing() {
+        return List.of(
+                forge(2080201, SLIVER, 11, List.of(new Ingredient(CONVERTER, 1), new Ingredient(SLIVER, 1),
+                        new Ingredient(CRYSTAL, 25), new Ingredient(POWDER, 25)), List.of()),
+                ordinary(31, CRYSTAL, 1, List.of(new Ingredient(ORB, 25))),
+                ordinary(32, ORB, 1, List.of(new Ingredient(SLIVER, 25))));
+    }
+
+    @Test
+    void anItemRingIsNotExpandedInTheRecipeTree() {
+        List<Recipe> ring = arcaneRing();
+        var root = LegacyForge.planner(ring).recipeTree(ring.getFirst(), 11);
+        var crystal = root.children().stream().filter(c -> c.itemId() == CRYSTAL).findFirst().orElseThrow();
+        assertEquals(ItemCycles.REASON, crystal.cutoff());
+        assertTrue(crystal.children().isEmpty());
+    }
+
+    @Test
+    void aTwoRecipeItemRingIsALeafInTheRecipeTree() {
+        Recipe top = forge(5, WEAPON, 1, List.of(new Ingredient(PLATE, 1)), List.of());
+        Recipe a = ordinary(41, PLATE, 1, List.of(new Ingredient(ORE, 1)));
+        Recipe b = ordinary(42, ORE, 1, List.of(new Ingredient(WEAPON, 1)));
+        var root = LegacyForge.planner(List.of(top, a, b)).recipeTree(top, 1);
+        var plateNode = root.children().getFirst();
+        assertEquals(ItemCycles.REASON, plateNode.cutoff());
+        assertTrue(plateNode.children().isEmpty());
+    }
+
+    @Test
+    void anItemCycleLeafKeepsNoCurrencyRowsAndNeverDebitsTheWallet() {
+        int b = 4001, d = 4002;
+        Recipe top = forge(6, WEAPON, 1, List.of(new Ingredient(b, 1), new Ingredient(d, 1)), List.of());
+        Recipe cyclic = forge(51, b, 1, List.of(new Ingredient(WEAPON, 1)), List.of(new CurrencyRequirement(COIN, 5)));
+        Recipe plain = forge(52, d, 1, List.of(new Ingredient(ORE, 1)), List.of(new CurrencyRequirement(COIN, 5)));
+        var root = LegacyForge.planner(List.of(top, cyclic, plain)).recipeTree(top, 1,
+                ForgeProjectPlanner.Inventory.shared(Map.of()), ForgeProjectPlanner.Context.NONE, Map.of(COIN, 5L), true,
+                ForgeSettings.ReduceMode.YES);
+        var bNode = root.children().stream().filter(c -> c.itemId() == b).findFirst().orElseThrow();
+        var dNode = root.children().stream().filter(c -> c.itemId() == d).findFirst().orElseThrow();
+        assertEquals(ItemCycles.REASON, bNode.cutoff());
+        assertTrue(bNode.currencies().isEmpty());
+        assertNull(bNode.copper());
+        assertEquals(5L, dNode.currencies().getFirst().acquired(), "D keeps the whole wallet B would have taken");
+        assertEquals(100, dNode.currencies().getFirst().progressPercent());
     }
 
     @Test

@@ -20,10 +20,14 @@ public final class ForgeMaterialProgress {
      */
     private final Map<java.util.List<Integer>, java.util.List<Choice>> selectedPromotions;
 
-    ForgeMaterialProgress(Map<Integer, Recipe> producers) { this(producers, Map.of()); }
+    private final ItemCycles itemCycles;
 
-    ForgeMaterialProgress(Map<Integer, Recipe> producers, Map<java.util.List<Integer>, java.util.List<Choice>> selectedPromotions) {
+    ForgeMaterialProgress(Map<Integer, Recipe> producers, ItemCycles itemCycles) { this(producers, itemCycles, Map.of()); }
+
+    ForgeMaterialProgress(Map<Integer, Recipe> producers, ItemCycles itemCycles,
+                          Map<java.util.List<Integer>, java.util.List<Choice>> selectedPromotions) {
         this.producers = producers;
+        this.itemCycles = itemCycles;
         this.selectedPromotions = selectedPromotions;
     }
 
@@ -38,6 +42,7 @@ public final class ForgeMaterialProgress {
                        ForgeSettings.ReduceMode reduce, Recipe noteProducer, ForgeSettings.DailyMode daily) {
         ForgeProjectPlanner.Context context = ctx == null ? ForgeProjectPlanner.Context.NONE : ctx;
         Run run = new Run(inventory, context, wallet, reduce, noteProducer, daily);
+        run.root = target;
         try {
             Coverage coverage = run.item(target.outputItemId, quantity, target, 0, Set.of(), null);
             // The plan aggregates Research Notes once and schedules their production AFTER every other stock debit. Pass 1
@@ -47,6 +52,7 @@ public final class ForgeMaterialProgress {
             if (notes != null) {
                 run = new Run(inventory, context, wallet, reduce, noteProducer, daily);
                 run.noteResult = notes;
+                run.root = target;
                 coverage = run.item(target.outputItemId, quantity, target, 0, Set.of(), null);
             }
             double percent = coverage.ready() ? 100 : Math.min(99.9, Math.floor(coverage.fraction() * 1000) / 10);
@@ -59,6 +65,7 @@ public final class ForgeMaterialProgress {
     private final class Run {
         private final PlanState state;
         private final ForgeProjectPlanner.Context ctx;
+        private Recipe root; // the project's recipe
         private final Map<Integer, Long> surplus = new HashMap<>(); // conserved craft surplus, not owned stock
         /** Readiness credit (0..units) of each item's surplus: a batch's surplus is only as ready as the batch that makes it. */
         private final Map<Integer, Double> surplusCredit = new HashMap<>();
@@ -156,7 +163,7 @@ public final class ForgeMaterialProgress {
             if (!clover && depth > 0 && recipe != null && daily == ForgeSettings.DailyMode.BUY
                     && DailyCrafts.isDailyOutput(itemId)) return new Coverage(ownedFraction, false, false, false);
             if (recipe == null || recipe.hasExpectedYield()) return new Coverage(ownedFraction, false, false, false);
-            if (path.contains(recipe.recipeId)) return new Coverage(ownedFraction, false, false, true);
+            if (path.contains(recipe.recipeId) || itemCycles.blocks(recipe, path, root)) return new Coverage(ownedFraction, false, false, true);
             long crafts = clover ? Math.ceilDiv(ForgeProjectPlanner.mul(missing, 100L), ForgeProjectPlanner.CLOVER_PERCENT)
                     : Math.ceilDiv(missing, (long) recipe.outputCount);
             String stepAssignee = recipe.isMysticForge() ? ForgeProjectPlanner.assignForge(state, recipe, ctx.itemFacts())

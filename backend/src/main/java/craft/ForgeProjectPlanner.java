@@ -168,6 +168,7 @@ public final class ForgeProjectPlanner {
 
     private final Map<Integer, Recipe> producerByItem = new java.util.HashMap<>();
     private final Map<Integer, Recipe> noteRecipes = new TreeMap<>();
+    private final ItemCycles itemCycles;
     private final ForgeSettings defaultSettings;
     private static final int NOTES = CurrencyProduction.RESEARCH_NOTE_CURRENCY_ID;
 
@@ -193,6 +194,9 @@ public final class ForgeProjectPlanner {
             Recipe have = producerByItem.get(r.outputItemId);
             if (have == null || (have.hasExpectedYield() && !r.hasExpectedYield())) producerByItem.put(r.outputItemId, r); // fixed producers win
         }
+        List<Recipe> pathRecipes = new ArrayList<>(producerByItem.values());
+        pathRecipes.addAll(noteRecipes.values());
+        itemCycles = new ItemCycles(producerByItem, pathRecipes);
     }
 
     private static int rank(RecipeSource s) {
@@ -216,7 +220,7 @@ public final class ForgeProjectPlanner {
     /** Binding-aware readiness: same carried/Bank/account pools and step assignees as the planner. */
     public ForgeMaterialProgress.Progress materialProgress(Recipe target, long quantity, Inventory inventory, Context ctx,
                                                            Map<Integer, Long> wallet) {
-        return new ForgeMaterialProgress(producerByItem).calculate(target, quantity, inventory, ctx, wallet);
+        return new ForgeMaterialProgress(producerByItem, itemCycles).calculate(target, quantity, inventory, ctx, wallet);
     }
 
     /**
@@ -226,7 +230,7 @@ public final class ForgeProjectPlanner {
     public ForgeMaterialProgress.Progress materialProgress(Recipe target, long quantity, Inventory inventory, Context ctx,
                                                            Map<Integer, Long> wallet, Project project) {
         Context context = ctx == null ? Context.NONE : ctx;
-        return new ForgeMaterialProgress(producerByItem, selectedPromotions(project.tree())).calculate(target, quantity, inventory, context, wallet,
+        return new ForgeMaterialProgress(producerByItem, itemCycles, selectedPromotions(project.tree())).calculate(target, quantity, inventory, context, wallet,
                 project.settings().reduce(), selectedNoteProducer(project, inventory, context), project.settings().daily());
     }
 
@@ -351,7 +355,7 @@ public final class ForgeProjectPlanner {
         PlanState available = new PlanState(inventory.sellable(), inventory.accountBound(), inventory.characterBound());
         Map<Integer, Long> availableWallet = includeProgress && wallet != null ? new java.util.HashMap<>(wallet) : null;
         try {
-            return recipePart(target.outputItemId, quantity, target, 0, Set.of(), false, new int[]{0}, 0,
+            return recipePart(target, target.outputItemId, quantity, target, 0, Set.of(), false, new int[]{0}, 0,
                     available, availableWallet, includeProgress, context, null, reduce, daily);
         } catch (ArithmeticException overflow) {
             return new RecipePart(target.outputItemId, quantity, List.of(), List.of(), null, null, false,
@@ -359,7 +363,7 @@ public final class ForgeProjectPlanner {
         }
     }
 
-    private RecipePart recipePart(int itemId, long quantity, Recipe selected, int depth, Set<Integer> path,
+    private RecipePart recipePart(Recipe root, int itemId, long quantity, Recipe selected, int depth, Set<Integer> path,
                                   boolean approximate, int[] visited, long covered, PlanState available,
                                   Map<Integer, Long> availableWallet, boolean includeProgress, Context ctx,
                                   String assignee, ForgeSettings.ReduceMode reduce,
@@ -383,6 +387,12 @@ public final class ForgeProjectPlanner {
                 : selected != null ? selected : producerByItem.get(itemId);
         // A reference material stays a material; never expand a promotion into increasingly large lower tiers.
         if (recipe != null && recipe.hasExpectedYield()) recipe = null;
+        // An item-cycle leaf behaves like a missing producer: no crafts, currency rows, wallet debit or vendor copper.
+        String cutoff = null;
+        if (recipe != null && depth < 3 && !path.contains(recipe.recipeId) && itemCycles.blocks(recipe, path, root)) {
+            cutoff = ItemCycles.REASON;
+            recipe = null;
+        }
         Long attempts = clover ? Math.ceilDiv(mul(quantity, 100L), (long) CLOVER_PERCENT) : null;
         long crafts = attempts != null ? attempts : recipe == null ? 0 : Math.ceilDiv(quantity, (long) recipe.outputCount);
         long remainingCrafts = crafts;
@@ -396,7 +406,6 @@ public final class ForgeProjectPlanner {
         }
         Long copper = recipe != null && recipe.vendorCopper > 0 ? mul(recipe.vendorCopper, crafts) : null;
         List<RecipePart> children = new ArrayList<>();
-        String cutoff = null;
         // Daily Buy: the shortfall of a daily output is purchased, so its reference rows stay but never credit stock.
         boolean boughtDaily = includeProgress && depth > 0 && daily == ForgeSettings.DailyMode.BUY
                 && DailyCrafts.isDailyOutput(itemId) && remainingCrafts > 0;
@@ -409,7 +418,7 @@ public final class ForgeProjectPlanner {
                         : recipe.isMysticForge() ? assignForge(available, recipe, ctx.itemFacts())
                         : recipe.source == RecipeSource.ORDINARY ? assignOrdinary(available, ctx, recipe) : null;
                 for (Ingredient ingredient : recipe.ingredients) {
-                    children.add(recipePart(ingredient.itemId, mul(ingredient.count, crafts), null, depth + 1,
+                    children.add(recipePart(root, ingredient.itemId, mul(ingredient.count, crafts), null, depth + 1,
                             next, approximate || clover, visited,
                             includeProgress && !boughtDaily ? mul(ingredient.count, crafts - remainingCrafts) : 0,
                             available, availableWallet, includeProgress && !boughtDaily, ctx, stepAssignee, reduce, daily));
@@ -497,6 +506,7 @@ public final class ForgeProjectPlanner {
         if (target == null || !target.isMysticForge()) throw new IllegalArgumentException("target must be a Mystic Forge recipe");
         if (quantity <= 0) throw new IllegalArgumentException("batches must be positive");
         Run run = new Run(new PlanState(inv.sellable(), inv.accountBound(), inv.characterBound()), prices, ctx, settings);
+        run.root = target;
         long batches = 0;
         long netOut = -1; // batch target: NET guaranteed output (seed reuse deducted); -1 until computed
         Node tree = null;
@@ -909,6 +919,7 @@ public final class ForgeProjectPlanner {
     }
 
     private final class Run {
+        Recipe root; // the project's recipe, set before the first craft
         final PlanState state;
         final Map<Integer, PriceQuote> prices;
         final Context ctx;
@@ -1124,9 +1135,11 @@ public final class ForgeProjectPlanner {
             // Compare optional shortcuts once; their own ingredients are bought/owned, never promoted recursively.
             if (p != null && CraftingResolver.isPromotion(p)
                     && (!settings.promotions() || promotionDepth > 0 || !preferPromotion(p, unmet))) p = null;
-            if (p == null || path.contains(p.recipeId)) {
+            boolean itemCycle = p != null && !path.contains(p.recipeId) && itemCycles.blocks(p, path, root);
+            if (p == null || path.contains(p.recipeId) || itemCycle) {
                 leaf.merge(itemId, unmet, ForgeProjectPlanner::add);
-                String cut = p == null ? null : "cycle: this item's producer is already being expanded above";
+                String cut = p == null ? null : itemCycle ? ItemCycles.REASON
+                        : "cycle: this item's producer is already being expanded above";
                 return new Node(itemId, qty, use, spare, 0, unmet, null, null, 0, 0, "", cut, List.of(), null, true, null, null, 0, 0);
             }
             long crafts, produced;
