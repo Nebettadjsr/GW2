@@ -134,6 +134,24 @@ class ForgeProjectRecipeTreeTest {
     }
 
     @Test
+    void anItemCycleLeafKeepsNoCurrencyRowsAndNeverDebitsTheWallet() {
+        int b = 4001, d = 4002;
+        Recipe top = forge(6, WEAPON, 1, List.of(new Ingredient(b, 1), new Ingredient(d, 1)), List.of());
+        Recipe cyclic = forge(51, b, 1, List.of(new Ingredient(WEAPON, 1)), List.of(new CurrencyRequirement(COIN, 5)));
+        Recipe plain = forge(52, d, 1, List.of(new Ingredient(ORE, 1)), List.of(new CurrencyRequirement(COIN, 5)));
+        var root = LegacyForge.planner(List.of(top, cyclic, plain)).recipeTree(top, 1,
+                ForgeProjectPlanner.Inventory.shared(Map.of()), ForgeProjectPlanner.Context.NONE, Map.of(COIN, 5L), true,
+                ForgeSettings.ReduceMode.YES);
+        var bNode = root.children().stream().filter(c -> c.itemId() == b).findFirst().orElseThrow();
+        var dNode = root.children().stream().filter(c -> c.itemId() == d).findFirst().orElseThrow();
+        assertEquals(ItemCycles.REASON, bNode.cutoff());
+        assertTrue(bNode.currencies().isEmpty());
+        assertNull(bNode.copper());
+        assertEquals(5L, dNode.currencies().getFirst().acquired(), "D keeps the whole wallet B would have taken");
+        assertEquals(100, dNode.currencies().getFirst().progressPercent());
+    }
+
+    @Test
     void expansionStopsAtTheThirdIngredientColumn() {
         // chain 101 <- 102 <- 103 <- 104 <- 105: root plus three columns are shown, 105 is not expanded.
         Recipe r1 = ordinary(31, 101, 1, List.of(new Ingredient(102, 1)));

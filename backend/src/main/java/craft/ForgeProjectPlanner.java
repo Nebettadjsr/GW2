@@ -387,6 +387,12 @@ public final class ForgeProjectPlanner {
                 : selected != null ? selected : producerByItem.get(itemId);
         // A reference material stays a material; never expand a promotion into increasingly large lower tiers.
         if (recipe != null && recipe.hasExpectedYield()) recipe = null;
+        // An item-cycle leaf behaves like a missing producer: no crafts, currency rows, wallet debit or vendor copper.
+        String cutoff = null;
+        if (recipe != null && depth < 3 && !path.contains(recipe.recipeId) && itemCycles.blocks(recipe, path, root)) {
+            cutoff = ItemCycles.REASON;
+            recipe = null;
+        }
         Long attempts = clover ? Math.ceilDiv(mul(quantity, 100L), (long) CLOVER_PERCENT) : null;
         long crafts = attempts != null ? attempts : recipe == null ? 0 : Math.ceilDiv(quantity, (long) recipe.outputCount);
         long remainingCrafts = crafts;
@@ -400,13 +406,11 @@ public final class ForgeProjectPlanner {
         }
         Long copper = recipe != null && recipe.vendorCopper > 0 ? mul(recipe.vendorCopper, crafts) : null;
         List<RecipePart> children = new ArrayList<>();
-        String cutoff = null;
         // Daily Buy: the shortfall of a daily output is purchased, so its reference rows stay but never credit stock.
         boolean boughtDaily = includeProgress && depth > 0 && daily == ForgeSettings.DailyMode.BUY
                 && DailyCrafts.isDailyOutput(itemId) && remainingCrafts > 0;
         if (recipe != null && depth < 3) {
             if (path.contains(recipe.recipeId)) cutoff = "Recipe cycle";
-            else if (itemCycles.blocks(recipe, path, root)) cutoff = ItemCycles.REASON;
             else {
                 Set<Integer> next = new HashSet<>(path);
                 next.add(recipe.recipeId);
