@@ -101,6 +101,43 @@ class ForgeProjectPlannerTest {
     }
 
     @Test
+    void theArcaneItemRingCraftsNeitherCrystalNorOrb() {
+        final int sliver = 20802, crystal = 24277, orb = 24278, powder = 24276, converter = 36000;
+        Recipe top = forge(2080201, sliver, 11, List.of(new Ingredient(converter, 1), new Ingredient(sliver, 1),
+                new Ingredient(crystal, 25), new Ingredient(powder, 25)), List.of());
+        Recipe crystalRecipe = ordinary(31, crystal, 1, List.of(new Ingredient(orb, 25)));
+        Recipe orbRecipe = ordinary(32, orb, 1, List.of(new Ingredient(sliver, 25)));
+        var p = LegacyForge.planner(List.of(top, crystalRecipe, orbRecipe)).plan(top, 1, Map.of(), Map.of(), Map.of());
+        assertTrue(p.steps().stream().noneMatch(s -> s.recipeId() == 31 || s.recipeId() == 32), "no Crystal or Orb craft");
+        assertEquals(25, line(p, crystal).missing());
+        assertEquals(25, line(p, powder).missing());
+        assertEquals(1, line(p, converter).missing());
+        assertEquals(1, line(p, sliver).needed());
+        assertTrue(p.items().stream().noneMatch(i -> i.itemId() == orb), "Orb is never demanded");
+    }
+
+    @Test
+    void aTwoRecipeItemRingIsALeaf() {
+        Recipe top = forge(5, WEAPON, 1, List.of(new Ingredient(PLATE, 1)), List.of());
+        Recipe a = ordinary(41, PLATE, 1, List.of(new Ingredient(ORE, 1)));
+        Recipe b = ordinary(42, ORE, 1, List.of(new Ingredient(WEAPON, 1)));
+        var p = LegacyForge.planner(List.of(top, a, b)).plan(top, 1, Map.of(), Map.of(), Map.of());
+        assertTrue(p.steps().stream().noneMatch(s -> s.recipeId() == 41 || s.recipeId() == 42));
+        assertEquals(1, line(p, PLATE).missing());
+    }
+
+    @Test
+    void aMultiLevelPlanWithoutAnItemCycleIsUnchanged() {
+        Recipe top = forge(5, WEAPON, 1, List.of(new Ingredient(PLATE, 4)), List.of());
+        Recipe a = ordinary(41, PLATE, 2, List.of(new Ingredient(ORE, 3)));
+        Recipe b = ordinary(42, ORE, 1, List.of(new Ingredient(MYSTERY, 2)));
+        var p = LegacyForge.planner(List.of(top, a, b)).plan(top, 1, Map.of(), Map.of(), Map.of());
+        assertEquals(2, p.steps().stream().filter(s -> s.recipeId() == 41).findFirst().orElseThrow().crafts());
+        assertEquals(6, p.steps().stream().filter(s -> s.recipeId() == 42).findFirst().orElseThrow().crafts());
+        assertEquals(12, line(p, MYSTERY).missing());
+    }
+
+    @Test
     void hugeProjectQuantitiesAreExactWithoutPerUnitSimulation() {
         var p = planner.plan(target, 1_000_000_000L, Map.of(), Map.of(), Map.of());
         assertTrue(p.complete());

@@ -93,12 +93,44 @@ class ForgeProjectRecipeTreeTest {
         Recipe a = ordinary(21, x, 1, List.of(new Ingredient(y, 1)));
         Recipe b = ordinary(22, y, 1, List.of(new Ingredient(x, 1)));
         var root = LegacyForge.planner(List.of(a, b)).recipeTree(a, 1);
+        // The item-cycle rule decides before expanding: y's producer needs x, which is produced above, so y is the leaf
+        // (it used to expand once more and cut at x).
         var y1 = root.children().getFirst();
-        var x2 = y1.children().getFirst();
-        assertEquals(x, x2.itemId());
-        assertEquals("Recipe cycle", x2.cutoff());
-        assertTrue(x2.children().isEmpty());
+        assertEquals(y, y1.itemId());
+        assertEquals(ItemCycles.REASON, y1.cutoff());
+        assertTrue(y1.children().isEmpty());
         assertNull(root.cutoff());
+    }
+
+    private static final int SLIVER = 20802, CRYSTAL = 24277, ORB = 24278, POWDER = 24276, CONVERTER = 36000;
+
+    /** The real Arcane ring: Sliver (Forge, 11 out) <- Crystal <- Orb <- Sliver. */
+    static List<Recipe> arcaneRing() {
+        return List.of(
+                forge(2080201, SLIVER, 11, List.of(new Ingredient(CONVERTER, 1), new Ingredient(SLIVER, 1),
+                        new Ingredient(CRYSTAL, 25), new Ingredient(POWDER, 25)), List.of()),
+                ordinary(31, CRYSTAL, 1, List.of(new Ingredient(ORB, 25))),
+                ordinary(32, ORB, 1, List.of(new Ingredient(SLIVER, 25))));
+    }
+
+    @Test
+    void anItemRingIsNotExpandedInTheRecipeTree() {
+        List<Recipe> ring = arcaneRing();
+        var root = LegacyForge.planner(ring).recipeTree(ring.getFirst(), 11);
+        var crystal = root.children().stream().filter(c -> c.itemId() == CRYSTAL).findFirst().orElseThrow();
+        assertEquals(ItemCycles.REASON, crystal.cutoff());
+        assertTrue(crystal.children().isEmpty());
+    }
+
+    @Test
+    void aTwoRecipeItemRingIsALeafInTheRecipeTree() {
+        Recipe top = forge(5, WEAPON, 1, List.of(new Ingredient(PLATE, 1)), List.of());
+        Recipe a = ordinary(41, PLATE, 1, List.of(new Ingredient(ORE, 1)));
+        Recipe b = ordinary(42, ORE, 1, List.of(new Ingredient(WEAPON, 1)));
+        var root = LegacyForge.planner(List.of(top, a, b)).recipeTree(top, 1);
+        var plateNode = root.children().getFirst();
+        assertEquals(ItemCycles.REASON, plateNode.cutoff());
+        assertTrue(plateNode.children().isEmpty());
     }
 
     @Test

@@ -830,6 +830,8 @@ must result in a blocked path rather than infinite recursion.
 
 A cycle is a resolution failure for that path.
 
+The Mystic Forge planner also cuts an item cycle, not only a repeated recipe: an ingredient is not crafted when its producer would, anywhere below, need an item that is already being produced above it on the same path (for example the Arcane Sliver, Crystal and Orb ring). That ingredient is a leaf supplied like any other leaf (own stock, buy or acquisition needed), identically in the step plan, the recipe tree and material readiness.
+
 ---
 
 # 16. Output Quantity

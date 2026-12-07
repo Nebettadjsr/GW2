@@ -19,6 +19,22 @@ class ForgeReadinessMatchesProjectTest {
         return new ForgeSettings(mode, useOwn, false, ForgeSettings.DailyMode.CRAFT, false, reduce);
     }
 
+    @Test
+    void theArcaneItemRingIsNotCreditedThroughCraftingCrystalFromOwnedOrbs() {
+        final int sliver = 20802, crystal = 24277, orb = 24278, powder = 24276, converter = 36000;
+        Recipe top = new Recipe(-2080201, sliver, 11, 0, "", List.of(new Ingredient(converter, 1), new Ingredient(sliver, 1),
+                new Ingredient(crystal, 25), new Ingredient(powder, 25)), List.of(), RecipeSource.MYSTIC_FORGE);
+        List<Recipe> all = List.of(top, new Recipe(31, crystal, 1, 400, "Artificer", List.of(new Ingredient(orb, 25))),
+                new Recipe(32, orb, 1, 400, "Artificer", List.of(new Ingredient(sliver, 25))));
+        ForgeProjectPlanner planner = LegacyForge.planner(all);
+        var inv = new ForgeProjectPlanner.Inventory(Map.of(orb, 625, sliver, 1, powder, 25, converter, 1), Map.of(), Map.of());
+        var project = planner.plan(top, 1, false, inv, ForgeProjectPlanner.Context.NONE, Map.of(), Map.of(),
+                settings(ForgeSettings.PriceMode.INSTANT_BUY, true, ForgeSettings.ReduceMode.NO));
+        var progress = planner.materialProgress(top, 1, inv, ForgeProjectPlanner.Context.NONE, Map.of(), project);
+        assertTrue(project.steps().stream().noneMatch(s -> s.recipeId() == 31 || s.recipeId() == 32));
+        assertEquals(75.0, progress.percent(), "crystal stays missing: owned Orbs do not make it craftable");
+    }
+
     // ---- root reduction -------------------------------------------------------------------------------------
 
     private record Case(String label, ForgeProjectPlanner.Inventory inv) { }
