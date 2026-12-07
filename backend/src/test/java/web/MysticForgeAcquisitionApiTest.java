@@ -1,0 +1,61 @@
+package web;
+
+import craft.Ingredient;
+import craft.ItemAcquisition;
+import craft.Recipe;
+import craft.RecipeSource;
+import application.CraftingProfitService;
+import craft.PriceQuote;
+import org.junit.jupiter.api.Test;
+import parser.MysticForgeCatalogLoader;
+import web.dto.MysticForgeDtos.NodeDto;
+import web.dto.MysticForgeDtos.Project;
+
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+
+import static org.junit.jupiter.api.Assertions.*;
+
+/** Acquisition entries ride on producer-less leaves of the project tree and never change a total. */
+class MysticForgeAcquisitionApiTest {
+
+    private static final int SPARK = 81729;
+    private static final int ORE = 19700;
+    private static final Map<Integer, PriceQuote> TP = Map.of(ORE, new PriceQuote(1, 100), SPARK, new PriceQuote(1, 5000), 900, new PriceQuote(1000, 2000));
+
+    private static Project project(Map<Integer, List<ItemAcquisition>> acquisitions) {
+        Recipe root = new Recipe(-7, 900, 1, 0, "", List.of(new Ingredient(SPARK, 1), new Ingredient(ORE, 2)), List.of(), RecipeSource.MYSTIC_FORGE);
+        var planner = new craft.ForgeProjectPlanner(List.of(root));
+        var plan = planner.plan(root, 1, false, craft.ForgeProjectPlanner.Inventory.shared(Map.of()),
+                craft.ForgeProjectPlanner.Context.NONE, Map.of(), TP, craft.ForgeSettings.DEFAULT);
+        return MysticForgeApiController.toProject(new CraftingProfitService.ForgeProjectData(
+                plan, false, false, 1, new HashMap<>(), TP, true), null, acquisitions);
+    }
+
+    private static NodeDto child(Project p, int itemId) {
+        return p.tree().children().stream().filter(c -> c.item().itemId() == itemId).findFirst().orElseThrow();
+    }
+
+    @Test
+    void sparkLeafCarriesItsAchievementWhileTotalsAndShoppingStayIdentical() {
+        Project with = project(MysticForgeCatalogLoader.bundled().acquisitions());
+        Project without = project(Map.of());
+
+        var spark = child(with, SPARK).acquisition();
+        assertEquals("ACHIEVEMENT", spark.get(0).kind());
+        assertEquals("Aurora II: Empowering", spark.get(0).name());
+        assertTrue(child(without, SPARK).acquisition().isEmpty());
+        assertTrue(with.tree().acquisition().isEmpty(), "the root has a producer");
+        assertTrue(child(with, ORE).acquisition().isEmpty(), "an item with no entry gets an empty list");
+
+        assertFalse(with.shopping().isEmpty());
+        assertEquals(without.shopping(), with.shopping());
+        assertEquals(without.currencies(), with.currencies());
+        assertEquals(without.knownGoldCopper(), with.knownGoldCopper());
+        assertEquals(without.economics(), with.economics());
+        assertEquals(without.comparison(), with.comparison());
+        assertEquals(without.complete(), with.complete());
+        assertEquals(child(without, SPARK).toAcquire(), child(with, SPARK).toAcquire());
+    }
+}
