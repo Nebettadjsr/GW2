@@ -195,7 +195,11 @@ The beginner guide is titled **Things I wish I knew sooner**. Explain from a pla
 questions about starting GW2, making gold and using loot; keep a personal voice, clear
 priorities and secondary caveats in side notes. Do not turn it into an exhaustive checklist,
 patronizing instructions or a guaranteed farming-profit guide. Preserve direct Product
-Owner text edits when maintaining spelling, spacing and layout.
+Owner text edits when maintaining spelling, spacing and layout. The guide has four chapters: Unidentified
+gear & salvaging, Volatile Magic & Crafting Materials, Wizard’s Vault, and Mounts, fights & fun
+(the thread: habits that stop you throwing gold away, and that it has to be fun). Each follows the
+chapter pattern of the first two: benefit heading, three bold steps with the gold bar, one real
+example, short notes, one side note and wiki links at the bottom.
 
 In Gear & salvaging, explanatory text sits left and the relevant screenshots form a smaller
 right-hand column at desktop widths; stack them on narrow screens. Gear's two screenshots
@@ -211,8 +215,10 @@ the same hover/focus treatment as Mystic Forge.
 
 Screenshots use compressed local
 WebP assets, useful alternative text, intrinsic dimensions, lazy loading and responsive
-sources where available; a link opens the full image. Unfilled screenshot positions render
-nothing until an image is supplied. Essential instructions remain readable without images.
+sources where available; a link opens the full image. In the beginner guide an unfilled
+screenshot position renders a labelled frame (dashed border, "Screenshot" and what it shows) of its
+planned size (default 960×540), like the How to use pictures, so nothing moves when the image arrives.
+Essential instructions remain readable without images.
 
 ## 6. Delete cached data
 

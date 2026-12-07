@@ -37,7 +37,16 @@ export type GuideScreenshotId =
   | 'gathering-magic' | 'dragonfall-map'
   | 'gold-crafting' | 'rune-list' | 'necro-rune-craft' | 'necro-rune-sell'
   | 'teach-me-small' | 'teach-me-big'
-  | 'mount-keybinds' | 'mount-abilities' | 'combat-positioning'
+  | 'mount-keybinds' | 'meta-reward' | 'laurel-merchant'
+
+/** What each not-yet-supplied picture shows and its size; used for the reserved frame while it is missing. */
+export const guideShotPlans: Partial<Record<GuideScreenshotId, { what: string; width: number; height: number }>> = {
+  'vault-objectives': { what: 'Wizard’s Vault → Weekly, cog menu open with PvE / PvP / WvW', width: 960, height: 540 },
+  'vault-rewards': { what: 'Wizard’s Vault → Rewards, Mystic Coin, Bag of Coins and Bag of Laurels with their limits', width: 960, height: 540 },
+  'laurel-merchant': { what: 'Laurel Merchant window with the Heavy Crafting Bag', width: 960, height: 540 },
+  'mount-keybinds': { what: 'Options → Control Options → Mounts with own keys per mount', width: 960, height: 540 },
+  'meta-reward': { what: 'Reward chest or loot window after a meta event (e.g. Dragonfall)', width: 960, height: 540 }
+}
 
 interface GuideScreenshot {
   src: string
@@ -56,7 +65,7 @@ const necroRuneScreenshot: GuideScreenshot = {
 }
 
 // Owner-supplied landing-page images; game attribution is in the site footer.
-// Unfilled positions render nothing while more screenshots are being prepared.
+// Unfilled positions with a plan render a labelled frame (guideShotPlans) until the image is supplied.
 export const guideScreenshots: Partial<Record<GuideScreenshotId, GuideScreenshot>> = {
   'gold-crafting': {
     src: goldCrafting, srcset: `${goldCraftingSmall} 640w, ${goldCraftingMedium} 960w, ${goldCrafting} 1774w`,
