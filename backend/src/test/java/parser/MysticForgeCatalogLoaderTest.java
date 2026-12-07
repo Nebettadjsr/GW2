@@ -18,7 +18,7 @@ class MysticForgeCatalogLoaderTest {
 
     private static MysticForgeCatalog of(String recipes) throws Exception {
         return MysticForgeCatalogLoader.fromJson(new ObjectMapper().readTree(
-                "{\"schemaVersion\":2,\"recipes\":[" + recipes + "]}"));
+                "{\"schemaVersion\":3,\"items\":{},\"recipes\":[" + recipes + "]}"));
     }
 
     private static String rec(String forge, String extra) {
@@ -156,6 +156,49 @@ class MysticForgeCatalogLoaderTest {
         assertNotEquals(MysticForgeCatalogLoader.bundled().fingerprint(), wrong.fingerprint());
     }
 
+    private static MysticForgeCatalog withItems(String items) throws Exception {
+        return MysticForgeCatalogLoader.fromJson(new ObjectMapper().readTree(
+                "{\"schemaVersion\":3,\"items\":" + items + ",\"recipes\":[" + rec("1", "") + "]}"));
+    }
+
+    @Test
+    void itemTableExposesAnApiEntryAndAWikiEntryWithNullFields() throws Exception {
+        MysticForgeCatalog c = withItems("{\"19675\":{\"name\":\"Mystic Clover\",\"icon\":\"https://i/1.png\",\"rarity\":\"Legendary\","
+                + "\"type\":\"Trophy\",\"subtype\":null,\"source\":\"API\"},"
+                + "\"106941\":{\"name\":\"Demonic Infusion (Vitality)\",\"icon\":null,\"rarity\":null,\"type\":null,\"subtype\":null,"
+                + "\"source\":\"WIKI\"}}");
+        assertTrue(c.isUsable(), c.status());
+        assertEquals(new MysticForgeCatalog.CatalogItem("Mystic Clover", "https://i/1.png", "Legendary", "Trophy", null, "API"),
+                c.items().get(19675));
+        assertEquals(new MysticForgeCatalog.CatalogItem("Demonic Infusion (Vitality)", null, null, null, null, "WIKI"),
+                c.items().get(106941));
+        assertEquals(1, c.recipes().size());
+    }
+
+    @Test
+    void malformedItemTablesMakeTheCatalogUnavailable() throws Exception {
+        String ok = "\"name\":null,\"icon\":null,\"rarity\":null,\"type\":null,\"subtype\":null";
+        for (String bad : List.of("[]", "{\"x\":{" + ok + ",\"source\":\"API\"}}", "{\"5\":{" + ok + ",\"source\":\"OTHER\"}}",
+                "{\"5\":{\"name\":1,\"icon\":null,\"rarity\":null,\"type\":null,\"subtype\":null,\"source\":\"API\"}}",
+                "{\"5\":{\"name\":null,\"source\":\"API\"}}")) {
+            assertFalse(withItems(bad).isUsable(), bad);
+        }
+        assertFalse(MysticForgeCatalogLoader.fromJson(new ObjectMapper().readTree(
+                "{\"schemaVersion\":3,\"recipes\":[]}")).isUsable(), "missing item table");
+    }
+
+    @Test
+    void bundledItemTableCoversEveryReferencedIdAndKeepsTheWikiInfusions() {
+        MysticForgeCatalog c = MysticForgeCatalogLoader.bundled();
+        for (int id : MysticForgeCatalogLoader.referencedItemIds()) {
+            assertTrue(c.items().containsKey(id), "no item entry for " + id);
+        }
+        assertEquals("WIKI", c.items().get(106941).source());
+        assertEquals("WIKI", c.items().get(106949).source());
+        assertTrue(c.recipes().stream().anyMatch(r -> r.outputItemId == 106941));
+        assertTrue(c.recipes().stream().anyMatch(r -> r.outputItemId == 106949));
+    }
+
     @Test
     void fingerprintCoversYieldAndProvenance() throws Exception {
         String y = ",\"yield\":{\"category\":\"x\",\"meanSource\":\"WIKI\",\"mean\":\"2.5\",\"min\":1,\"max\":4}";
@@ -167,11 +210,11 @@ class MysticForgeCatalogLoaderTest {
     }
 
     @Test
-    void schemaOneIsRejectedWithAStatusAndSchemaTwoIsAccepted() throws Exception {
+    void schemaOneIsRejectedWithAStatusAndSchemaThreeIsAccepted() throws Exception {
         MysticForgeCatalog old = MysticForgeCatalogLoader.fromJson(new ObjectMapper().readTree(
                 "{\"schemaVersion\":1,\"recipes\":[" + rec("1", "") + "]}"));
         assertFalse(old.isUsable());
-        assertEquals("not a schema 2 catalog", old.status());
+        assertEquals("not a schema 3 catalog", old.status());
         assertTrue(old.recipes().isEmpty());
         assertTrue(of(rec("1", "")).isUsable());
     }

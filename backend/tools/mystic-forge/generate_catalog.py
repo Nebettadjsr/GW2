@@ -17,9 +17,13 @@ or malformed batch aborts BEFORE any file is replaced. Both new captures are ful
 staged next to their targets first; the two final renames are sequential (each atomic), so this is NOT a multi-file
 atomic commit. Refresh never regenerates the catalog and never edits verified-facts.json: it prints the new hashes and
 a review step (re-verify the facts/means, update "capture", then run the generator).
+Item table: source/item-metadata.json.gz pins name, icon, rarity, type and subtype of every item id the catalogue uses
+(GET /v2/items in batches of 200; an id the API does not know falls back to its GW2 Wiki page, fields the wiki does not
+give stay null). It is hash-pinned in verified-facts.json ("itemMetadataSha256") and written into catalog.json as "items".
+  python3 backend/tools/mystic-forge/generate_catalog.py --refresh-items   # network; re-captures only the item file
 Source data is untrusted: it is only parsed, never executed or followed.
 """
-import argparse, gzip, hashlib, json, os, re, sys, tempfile, time, urllib.parse, urllib.request
+import argparse, gzip, hashlib, json, os, re, sys, tempfile, time, urllib.error, urllib.parse, urllib.request
 from collections import Counter, defaultdict
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -36,6 +40,10 @@ STONE = "philosopher's stone"
 LOWER_DUSTS = {"pile of shimmering dust", "pile of radiant dust", "pile of luminous dust", "pile of incandescent dust"}
 T6_DUST = "pile of crystalline dust"
 SOURCES = {"mystic forge", "mystic"}
+ITEMS_API = "https://api.guildwars2.com/v2/items"
+ITEM_BATCH = 200
+# Items the backend references outside the recipe rows: the Clover reference recipes and the Charm/Symbol category rule.
+EXTRA_ITEM_IDS = {19675, 19925, 19976, 19721, 20796, 20799, 89103, 89258, 89216, 89098, 89141, 89182}
 RANDOM_WORDS = re.compile(r"random|chance|average|\bor other\b", re.I)
 
 
@@ -279,7 +287,7 @@ def plain_row_output(page, lookup):
     return ids[0] if len(ids) == 1 and ids[0] > 0 else None
 
 
-def build(raw, pages, facts, rawsha, tplsha, name_ids=None):
+def build(raw, pages, facts, rawsha, tplsha, name_ids=None, item_meta=None):
     lookup = name_lookup(name_ids or {})
     means = facts["promotionMeans"]
     excluded = Counter()
@@ -414,13 +422,15 @@ def build(raw, pages, facts, rawsha, tplsha, name_ids=None):
     random_item = sum(1 for r in recipes if r.get("outputKind") == RANDOM_ITEM)
     cats = Counter(r["yield"]["category"] for r in recipes if r.get("yield", {}).get("meanSource") == "WIKI")
     sources = Counter(r["yield"]["meanSource"] for r in recipes if "yield" in r)
+    items = item_table(recipes, facts, item_meta)
     cat = {
-        "schemaVersion": 2,
+        "schemaVersion": 3,
         "source": {
             "name": "Guild Wars 2 Wiki, Semantic MediaWiki [[Has recipe source::Mystic forge]] + {{recipe}} templates",
             "url": "https://wiki.guildwars2.com/",
             "retrievedUtc": pages_meta["retrievedUtc"],
             "rawRecipesSha256": rawsha, "pageTemplatesSha256": tplsha,
+            "itemMetadataSha256": item_meta["sha"] if item_meta else None,
             "promotionMeansSource": facts["source"], "promotionMeansRevision": facts["revision"],
             "license": "Text/data contributed to the GW2 Wiki: GNU Free Documentation License 1.3 "
                        "(see mystic-forge/NOTICE.md); Guild Wars 2 game assets remain (c) ArenaNet.",
@@ -434,6 +444,7 @@ def build(raw, pages, facts, rawsha, tplsha, name_ids=None):
             "rowsMissingNewFields": excluded["source row lacks wiki forge id / output id / ingredient ids (older or custom page)"],
             "note": "Lists every wiki Mystic Forge recipe the generator can identify; uncertain ones are marked: a random quantity without a verified mean carries its midpoint (meanSource MIDPOINT), one without numbers is UNKNOWN_QUANTITY, several possible output items are RANDOM_ITEM.",
         },
+        "items": items,
         "recipes": recipes,
     }
     return cat, exreasons
@@ -452,6 +463,136 @@ def fetch_json(params, tries=3, timeout=30):
             last = e
             time.sleep(2 * (attempt + 1))
     raise SystemExit("refresh aborted, nothing written: %s" % last)
+
+
+def used_item_ids(recipes, facts):
+    """Every real item id the catalogue uses: outputs, ingredients and possible outputs of the recipes, the verified vendor
+    items and the backend's reference ids. Synthetic forge ids (>= INFUSION_ID_BASE) are not items."""
+    ids = set(EXTRA_ITEM_IDS) | {v["itemId"] for v in facts.get("vendors", [])}
+    for r in recipes:
+        ids.add(r["outputItemId"])
+        ids.update(i for i, _ in r["ingredients"])
+        ids.update(o["itemId"] for o in r.get("outputs", []))
+    return sorted(i for i in ids if 0 < i < INFUSION_ID_BASE)
+
+
+ITEM_FIELDS = ("name", "icon", "rarity", "type", "subtype", "source")
+
+
+def item_table(recipes, facts, item_meta):
+    """{id string: {name, icon, rarity, type, subtype, source}} for every used id; an id without a captured entry aborts."""
+    if item_meta is None:
+        return {}
+    captured = item_meta["items"]
+    missing = [i for i in used_item_ids(recipes, facts) if str(i) not in captured]
+    if missing:
+        raise SystemExit("item-metadata.json.gz lacks %d used item id(s), e.g. %d; run --refresh-items" % (len(missing), missing[0]))
+    table = {}
+    for i in used_item_ids(recipes, facts):
+        e = captured[str(i)]
+        if e.get("source") not in ("API", "WIKI") or set(e) != set(ITEM_FIELDS):
+            raise SystemExit("item-metadata.json.gz entry %d is malformed" % i)
+        table[str(i)] = {k: e[k] for k in ITEM_FIELDS}
+    return table
+
+
+def api_item(entry):
+    details = entry.get("details") if isinstance(entry.get("details"), dict) else {}
+    sub = details.get("type")
+    return {"name": entry.get("name") or None, "icon": entry.get("icon") or None, "rarity": entry.get("rarity") or None,
+            "type": entry.get("type") or None, "subtype": sub if isinstance(sub, str) and sub else None, "source": "API"}
+
+
+def fetch_api_items(ids, tries=3, timeout=30):
+    """GET /v2/items?ids=...; the API answers 206 with the known part (200 JSON) and 404 when none of the ids is known."""
+    url = ITEMS_API + "?ids=" + ",".join(str(i) for i in ids)
+    last = None
+    for attempt in range(tries):
+        try:
+            with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "gw2-forge-catalog-tool/1"}), timeout=timeout) as r:
+                return json.loads(r.read())
+        except urllib.error.HTTPError as e:
+            if e.code == 404:
+                return []
+            last = e
+        except Exception as e:
+            last = e
+        time.sleep(2 * (attempt + 1))
+    raise SystemExit("item refresh aborted, nothing written: %s" % last)
+
+
+INFOBOX_FIELD = re.compile(r"^\|\s*(rarity|image)\s*=\s*([^\n|{}]*?)\s*$", re.M | re.I)
+
+
+def wiki_item(item_id, fetch=fetch_json):
+    """Item of an id the API does not know, from the GW2 Wiki: name = SMW "Has canonical name" of the item's subobject, rarity and
+    icon from the infobox of its page (icon: the infobox image, else the page's own default file, resolved to a direct URL).
+    What the wiki does not give stays null."""
+    item = {"name": None, "icon": None, "rarity": None, "type": None, "subtype": None, "source": "WIKI"}
+    j = fetch({"action": "ask", "format": "json", "query": "[[Has game id::%d]]|?Has canonical name|limit=2" % item_id})
+    results = j.get("query", {}).get("results") if isinstance(j, dict) else None
+    if not isinstance(results, dict):
+        raise SystemExit("item refresh aborted, nothing written: malformed wiki answer for item %d" % item_id)
+    if len(results) != 1:
+        return item  # unknown or ambiguous on the wiki: leave every field null
+    key, entry = next(iter(results.items()))
+    names = entry.get("printouts", {}).get("Has canonical name", [])
+    item["name"] = names[0] if names and isinstance(names[0], str) else None
+    page = key.split("#")[0]
+    j = fetch({"action": "query", "format": "json", "prop": "revisions", "rvprop": "content", "rvslots": "main",
+               "redirects": 1, "titles": page})
+    pages = j.get("query", {}).get("pages", {}) if isinstance(j, dict) else {}
+    text = next((p["revisions"][0]["slots"]["main"]["*"] for p in pages.values() if p.get("revisions")), "")
+    head = text.split("\n\n", 1)[0]  # the infobox is the first template of the page
+    found = {m.group(1).lower(): m.group(2) for m in INFOBOX_FIELD.finditer(head)}
+    item["rarity"] = found.get("rarity", "").strip().capitalize() or None
+    image = found.get("image") or page + ".png"
+    j = fetch({"action": "query", "format": "json", "prop": "imageinfo", "iiprop": "url", "titles": "File:" + image})
+    for p in (j.get("query", {}).get("pages", {}) if isinstance(j, dict) else {}).values():
+        info = p.get("imageinfo")
+        if info and isinstance(info[0].get("url"), str):
+            item["icon"] = info[0]["url"]
+    return item
+
+
+def capture_items(ids, fetch_api=fetch_api_items, fetch_wiki=fetch_json, pause=time.sleep):
+    """{id string: item} for every id: the API first (batches of 200), the wiki for each id the API does not return."""
+    items = {}
+    for s in range(0, len(ids), ITEM_BATCH):
+        batch = ids[s:s + ITEM_BATCH]
+        part = fetch_api(batch)
+        if not isinstance(part, list):
+            raise SystemExit("item refresh aborted, nothing written: malformed API batch at %d" % s)
+        for e in part:
+            if isinstance(e, dict) and e.get("id") in batch:
+                items[str(e["id"])] = api_item(e)
+        print("captured items %d/%d" % (min(s + ITEM_BATCH, len(ids)), len(ids)), flush=True)
+        pause(0.2)
+    for i in ids:
+        if str(i) not in items:
+            items[str(i)] = wiki_item(i, fetch_wiki)
+            pause(1)
+    return dict(sorted(items.items(), key=lambda kv: int(kv[0])))
+
+
+def refresh_items(facts):
+    """Re-captures only source/item-metadata.json.gz for the ids the current sources use; prints the hash to pin."""
+    pages, raw, name_ids = load_sources()
+    cat, _ = build(raw, pages, facts, "", "", name_ids)
+    items = capture_items(used_item_ids(cat["recipes"], facts))
+    now = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
+    data = gzip.compress(json.dumps({"retrievedUtc": now, "items": items}, sort_keys=True).encode(), mtime=0)
+    atomic_write(os.path.join(SRC, "item-metadata.json.gz"), data)
+    wiki = sorted(k for k, v in items.items() if v["source"] == "WIKI")
+    print("captured %d items (%d from the wiki: %s)" % (len(items), len(wiki), ", ".join(wiki)))
+    print("itemMetadataSha256   %s\nREVIEW STEP: set it in verified-facts.json \"capture\", then run this tool without options." % hashlib.sha256(data).hexdigest())
+
+
+def load_sources():
+    raw = json.load(gzip.open(os.path.join(SRC, "raw-recipes.json.gz")))
+    tpl = json.load(gzip.open(os.path.join(SRC, "page-templates.json.gz")))
+    pages_meta["retrievedUtc"] = tpl["retrievedUtc"]
+    return tpl["pages"], raw, json.load(gzip.open(os.path.join(SRC, "name-ids.json.gz")))["ids"]
 
 
 HEADING = re.compile(r"^=+[^=\n].*=+[ \t]*$", re.M)
@@ -697,6 +838,9 @@ def verify_pins(facts):
     pins = [("raw-recipes.json.gz", "rawRecipesSha256"), ("page-templates.json.gz", "pageTemplatesSha256")]
     if "nameIdsSha256" in cap:  # optional until the first refresh of the name capture is pinned
         pins.append(("name-ids.json.gz", "nameIdsSha256"))
+    if "itemMetadataSha256" not in cap:
+        sys.exit("verified-facts.json capture lacks itemMetadataSha256; run --refresh-items and pin the item capture")
+    pins.append(("item-metadata.json.gz", "itemMetadataSha256"))
     for name, key in pins:
         actual = sha256(os.path.join(SRC, name))
         if actual != cap.get(key):
@@ -705,12 +849,12 @@ def verify_pins(facts):
 
 
 def compact_json(cat):
-    """Header objects pretty-printed; one line per recipe (keeps ~2000 recipes from becoming ~38k lines)."""
-    recipes = cat["recipes"]
-    head = {k: v for k, v in cat.items() if k != "recipes"}
+    """Header objects pretty-printed; one line per item and per recipe (keeps thousands of entries from becoming ~100k lines)."""
+    head = {k: v for k, v in cat.items() if k not in ("recipes", "items")}
     body = json.dumps(head, indent=1, separators=(",", ": "))
-    lines = ",\n".join(" " + json.dumps(r, separators=(",", ":")) for r in recipes)
-    return (body[:-2] + ',\n "recipes": [\n' + lines + "\n ]\n}\n").encode()
+    items = ",\n".join("  %s:%s" % (json.dumps(k), json.dumps(v, separators=(",", ":"))) for k, v in cat["items"].items())
+    lines = ",\n".join(" " + json.dumps(r, separators=(",", ":")) for r in cat["recipes"])
+    return (body[:-2] + ',\n "items": {\n' + items + '\n },\n "recipes": [\n' + lines + "\n ]\n}\n").encode()
 
 
 def print_excluded(exreasons):
@@ -730,6 +874,7 @@ pages_meta = {}
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--check", action="store_true")
+    ap.add_argument("--refresh-items", action="store_true", help="live re-capture of source/item-metadata.json.gz only (network)")
     ap.add_argument("--refresh", action="store_true", help="live re-capture of the source files (network); never regenerates")
     a = ap.parse_args()
     ALIASES.clear()
@@ -739,13 +884,15 @@ def main():
         return
     with open(os.path.join(SRC, "verified-facts.json"), encoding="utf-8") as f:
         facts = json.load(f)
+    if a.refresh_items:
+        refresh_items(facts)
+        return
     verify_pins(facts)
-    raw = json.load(gzip.open(os.path.join(SRC, "raw-recipes.json.gz")))
-    tpl = json.load(gzip.open(os.path.join(SRC, "page-templates.json.gz")))
-    pages_meta["retrievedUtc"] = tpl["retrievedUtc"]
-    name_ids = json.load(gzip.open(os.path.join(SRC, "name-ids.json.gz")))["ids"]
-    cat, exreasons = build(raw, tpl["pages"], facts, facts["capture"]["rawRecipesSha256"],
-                           facts["capture"]["pageTemplatesSha256"], name_ids)
+    pages, raw, name_ids = load_sources()
+    item_meta = {"sha": facts["capture"]["itemMetadataSha256"],
+                 "items": json.load(gzip.open(os.path.join(SRC, "item-metadata.json.gz")))["items"]}
+    cat, exreasons = build(raw, pages, facts, facts["capture"]["rawRecipesSha256"],
+                           facts["capture"]["pageTemplatesSha256"], name_ids, item_meta)
     data = compact_json(cat)
     json.loads(data)  # the compact form must stay valid JSON
     if a.check:
