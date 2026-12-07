@@ -8,7 +8,6 @@ import craft.MysticForgeCatalog;
 import craft.PriceQuote;
 import craft.Recipe;
 import org.junit.jupiter.api.Test;
-import repo.ItemRepository;
 import repo.tp.TpPriceRepository;
 
 import java.util.HashMap;
@@ -30,20 +29,15 @@ class MysticForgeUnknownQuantityApiTest {
     @Test
     void catalogueRowsCarryTheOutcomeMeanSourceAndNoClaimedPriceForUnknownQuantity() throws Exception {
         var catalog = new MysticForgeCatalog(List.of(UNKNOWN, MIDPOINT, VERIFIED), 0, "test");
-        var items = new ItemRepository() {
-            @Override public Map<Integer, ItemInfo> loadItems(Set<Integer> ids) {
-                Map<Integer, ItemInfo> m = new HashMap<>();
-                m.put(500, new ItemInfo(500, "Wintersday Gift", null, 0, "Container", null));
-                m.put(600, new ItemInfo(600, "Odd Tonic", null, 0, "Consumable", null));
-                return m;
-            }
-        };
+        Map<Integer, repo.ItemRepository.ItemInfo> items = Map.of(
+                500, new repo.ItemRepository.ItemInfo(500, "Wintersday Gift", null, 0, "Container", null),
+                600, new repo.ItemRepository.ItemInfo(600, "Odd Tonic", null, 0, "Consumable", null));
         var tp = new TpPriceRepository() {
             @Override public Map<Integer, PriceQuote> loadCurrentTradeableQuotes(Set<Integer> ids) {
                 return Map.of(500, new PriceQuote(100, 200), 600, new PriceQuote(10, 20));
             }
         };
-        var rows = new MysticForgeApiController(null, null, () -> catalog, items, tp).recipes().recipes();
+        var rows = new MysticForgeApiController(null, null, () -> ForgeTestCatalogs.withItems(catalog, items), tp).recipes().recipes();
         var unknown = rows.stream().filter(r -> r.recipeId() == -1).findFirst().orElseThrow();
         assertEquals("UNKNOWN_QUANTITY", unknown.outcome());
         assertEquals(3, unknown.outputCount(), "only the known minimum");

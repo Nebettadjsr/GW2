@@ -664,7 +664,7 @@ public class CraftingProfitService {
                 v.ingredients().forEach(l -> shown.add(l.itemId()));
             }
         }
-        Map<Integer, ItemRepository.ItemInfo> items = itemRepo.loadItems(con, shown);
+        Map<Integer, ItemRepository.ItemInfo> items = ForgeCatalogItems.infos(MysticForgeCatalogLoader.bundled(), shown);
         Set<Integer> ownedIds = project.items().stream().filter(l -> l.fromOwned() > 0)
                 .map(craft.ForgeProjectPlanner.ItemLine::itemId).collect(Collectors.toSet());
         Map<Integer, List<String>> locations = invRepo.loadItemLocations(con, session.scope(), ownedIds);

@@ -188,6 +188,41 @@ class CraftingProfitServiceForgeProjectPostgresTest {
         assertTrue(after.knownCopper() > before.knownCopper());
     }
 
+    /**
+     * The project's item names/icons/rarity/type come from the catalogue item table: the items-table reader is never
+     * asked for display data (it fails when asked for any id), and an item whose catalogue type is null (106941) is
+     * kept with that null, not excluded and not an error.
+     */
+    @Test
+    void projectReadsItemDataFromTheCatalogueAndKeepsNullFieldItems() throws Exception {
+        var failing = new ItemRepository() {
+            @Override public Map<Integer, ItemInfo> loadItems(Connection c, Set<Integer> ids) {
+                if (ids.isEmpty()) return new java.util.HashMap<>();
+                throw new AssertionError("items table read for " + ids);
+            }
+        };
+        var svc = new CraftingProfitService(new RecipeRepository(), new InventoryRepository(), new TpPriceRepository(),
+                failing, new CharacterRepository(), new CraftingGraphCache(new RecipeRepository()) {
+            @Override public CraftingGraph load() { return new CraftingGraph(List.of()); }
+            @Override public CraftingGraph loadForSnapshot(Connection c) { return load(); }
+        }, new CraftingPlanner(), session(con, AccountScope.of(UUID.fromString(ACC_C))));
+
+        var scepter = svc.planForgeProject(SCEPTER_RECIPE, 1, craft.ForgeSettings.DEFAULT);
+        assertEquals("Eldritch Scroll", scepter.items().get(20852).name);
+        assertEquals("Legendary", scepter.items().get(20852).rarity);
+        assertEquals("Trophy", scepter.items().get(20852).type);
+        assertNotNull(scepter.items().get(20852).iconUrl);
+
+        int infusionRecipe = parser.MysticForgeCatalogLoader.bundled().recipes().stream()
+                .filter(r -> r.outputItemId == 106941).findFirst().orElseThrow().recipeId;
+        var infusion = svc.planForgeProject(infusionRecipe, 1, craft.ForgeSettings.DEFAULT);
+        var item = infusion.items().get(106941);
+        assertNotNull(item, "an item with unknown fields is kept");
+        assertEquals("Demonic Infusion (Vitality)", item.name);
+        assertNull(item.type);
+        assertNull(item.subtype);
+    }
+
     private static CraftingProfitService service(Connection con, AccountScope scope) {
         return service(con, scope, new CraftingGraph(List.of()));
     }

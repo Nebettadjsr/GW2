@@ -50,10 +50,8 @@ public class MysticForgeApiController {
     private final CachedCraftingProfitService profitService;
     private final web.access.AccountAccessHttp accessHttp;
     private final Supplier<MysticForgeCatalog> catalog;
-    private final ItemRepository items;
     private final TpPriceRepository tp;
     private final application.TradingPostRefreshCoordinator priceRefresh;
-    private final application.BackgroundTasks tasks;
     /** Public ordinary recipes (the shared crafting graph) that the Full material list expands into; never account data. */
     private final ThrowingSupplier<List<Recipe>> ordinaryRecipes;
 
@@ -63,47 +61,44 @@ public class MysticForgeApiController {
     @Autowired
     public MysticForgeApiController(CachedCraftingProfitService profitService, web.access.AccountAccessHttp accessHttp,
                                     application.TradingPostRefreshCoordinator priceRefresh,
-                                    application.BackgroundTasks tasks, repo.CraftingGraphCache graphCache) {
-        this(profitService, accessHttp, MysticForgeCatalogLoader::bundled, new ItemRepository(), new TpPriceRepository(),
-                priceRefresh, tasks, () -> graphCache.load().getRecipes());
+                                    repo.CraftingGraphCache graphCache) {
+        this(profitService, accessHttp, MysticForgeCatalogLoader::bundled, new TpPriceRepository(),
+                priceRefresh, () -> graphCache.load().getRecipes());
     }
 
     public MysticForgeApiController(CachedCraftingProfitService profitService, web.access.AccountAccessHttp accessHttp,
                                     application.TradingPostRefreshCoordinator priceRefresh) {
-        this(profitService, accessHttp, MysticForgeCatalogLoader::bundled, new ItemRepository(), new TpPriceRepository(),
-                priceRefresh, null, List::of);
+        this(profitService, accessHttp, MysticForgeCatalogLoader::bundled, new TpPriceRepository(),
+                priceRefresh, List::of);
     }
 
     MysticForgeApiController(CachedCraftingProfitService profitService, web.access.AccountAccessHttp accessHttp,
-                             Supplier<MysticForgeCatalog> catalog, ItemRepository items, TpPriceRepository tp) {
-        this(profitService, accessHttp, catalog, items, tp, (application.TradingPostRefreshCoordinator) null);
+                             Supplier<MysticForgeCatalog> catalog, TpPriceRepository tp) {
+        this(profitService, accessHttp, catalog, tp, (application.TradingPostRefreshCoordinator) null);
     }
 
     MysticForgeApiController(CachedCraftingProfitService profitService, web.access.AccountAccessHttp accessHttp,
-                             Supplier<MysticForgeCatalog> catalog, ItemRepository items, TpPriceRepository tp,
+                             Supplier<MysticForgeCatalog> catalog, TpPriceRepository tp,
                              application.TradingPostRefreshCoordinator priceRefresh) {
-        this(profitService, accessHttp, catalog, items, tp, priceRefresh, null, List::of);
+        this(profitService, accessHttp, catalog, tp, priceRefresh, List::of);
     }
 
     MysticForgeApiController(CachedCraftingProfitService profitService, web.access.AccountAccessHttp accessHttp,
-                             Supplier<MysticForgeCatalog> catalog, ItemRepository items, TpPriceRepository tp,
+                             Supplier<MysticForgeCatalog> catalog, TpPriceRepository tp,
                              ThrowingSupplier<List<Recipe>> ordinaryRecipes) {
-        this(profitService, accessHttp, catalog, items, tp, null, null, ordinaryRecipes);
+        this(profitService, accessHttp, catalog, tp, null, ordinaryRecipes);
     }
 
-    /** Full wiring; package-private so a test can supply the background-task facility the catalogue completion uses. */
+    /** Full wiring; package-private for tests. */
     MysticForgeApiController(CachedCraftingProfitService profitService, web.access.AccountAccessHttp accessHttp,
-                                    Supplier<MysticForgeCatalog> catalog, ItemRepository items, TpPriceRepository tp,
+                                    Supplier<MysticForgeCatalog> catalog, TpPriceRepository tp,
                                     application.TradingPostRefreshCoordinator priceRefresh,
-                                    application.BackgroundTasks tasks,
                                     ThrowingSupplier<List<Recipe>> ordinaryRecipes) {
         this.ordinaryRecipes = ordinaryRecipes;
-        this.tasks = tasks;
         this.priceRefresh = priceRefresh;
         this.profitService = profitService;
         this.accessHttp = accessHttp;
         this.catalog = catalog;
-        this.items = items;
         this.tp = tp;
     }
 
@@ -123,7 +118,7 @@ public class MysticForgeApiController {
         metadataIds.addAll(pathItemIds);
         for (Recipe r : c.recipes()) metadataIds.addAll(r.possibleOutputs);
         listItems.values().forEach(metadataIds::addAll);
-        Map<Integer, ItemRepository.ItemInfo> info = items.loadItems(metadataIds);
+        Map<Integer, ItemRepository.ItemInfo> info = application.ForgeCatalogItems.infos(c, metadataIds);
         Map<Integer, PriceQuote> quotes = tp.loadCurrentTradeableQuotes(ids);
         List<RecipeRow> rows = new ArrayList<>();
         for (Recipe r : c.recipes()) {
@@ -144,41 +139,18 @@ public class MysticForgeApiController {
                     ForgeReferenceRecipes.SOURCE_PAGE, ref.revision(), info, quotes,
                     ref.possibleOutputs() == 1 ? "Single-Clover recipe" : "Ten-Clover recipe", List.of(), List.of(), null, List.of(), List.of()));
         }
-        // Cold catalogue: output items whose cached metadata is incomplete (no name/type, so no Weapon subtype to
-        // search) are completed in the background on the shared single-flight run (public ids only, no account, no
-        // planner). This request never waits for it; the client rereads while "completing" is true.
-        boolean completing = completeCatalogueDetails(info, pathItemIds);
         if (priceRefresh != null) {
-            // A failed completeness/quote check or failed admission is unknown, never "complete": it is reported as
-            // completing so the client's bounded rereads (and manual Retry) repair it without a raw error.
-            boolean checkFailed = false;
-            // Same canonical completeness policy as IconSync/project path (name, type, rarity, icon, forge flag,
-            // gear subtype). Short read, connection closed before admission; a failed read skips that demand only.
-            Set<Integer> positive = new HashSet<>();
-            for (int id : metadataIds) if (id > 0) positive.add(id);
-            Set<Integer> demand = new HashSet<>();
+            // Prices stay live: stale or missing tradeable quotes are demanded on the shared run (best effort; the
+            // rows are served from the cache either way). Item data is never completed: it comes from the catalogue.
             try {
-                demand.addAll(items.incompleteMetadataIds(positive));
-            } catch (Exception metadataReadFailure) {
-                checkFailed = true; // unknown, not complete; quote demand (if any) is still admitted
+                Set<Integer> demand = tp.staleOrMissingTradeable(ids);
+                if (!demand.isEmpty()) priceRefresh.requireItems(demand, null);
+            } catch (Exception unavailable) {
+                // The next read demands again; the cached quotes are served now.
             }
-            // Complete metadata is not a current quote: stale/missing tradeable quotes get the same scoped demand.
-            try {
-                demand.addAll(tp.staleOrMissingTradeable(ids));
-            } catch (Exception quoteReadFailure) {
-                checkFailed = true; // unknown, not complete; metadata demand (if any) is still admitted
-            }
-            if (!demand.isEmpty()) {
-                try {
-                    priceRefresh.requireItems(demand, null);
-                } catch (RuntimeException admissionFailure) {
-                    checkFailed = true; // nothing was admitted: still pending so the bounded reread retries admission
-                }
-            }
-            completing |= checkFailed || !demand.isEmpty();
         }
         return new Catalogue(c.status(), c.source(), c.license(), c.recipes().size(), ForgeReferenceRecipes.all().size(), rows,
-                completing);
+                false);
     }
 
     /** Memo of the last item-id sets: valid while the catalogue fingerprint and the (rebuilt-on-invalidate) recipe list are the same. */
@@ -232,27 +204,6 @@ public class MysticForgeApiController {
         forge.removeIf(id -> id <= 0);
         crafting.removeIf(id -> id <= 0);
         return new MenuItemSets(List.copyOf(forge), List.copyOf(crafting));
-    }
-
-    private boolean completeCatalogueDetails(Map<Integer, ItemRepository.ItemInfo> info, Set<Integer> pathItemIds) {
-        if (tasks == null) return false;
-        Set<Integer> missing = new HashSet<>();
-        for (var item : info.values()) {
-            boolean missingWeight = "Armor".equals(item.type) && (item.weightClass == null || item.weightClass.isBlank());
-            boolean missingPathType = pathItemIds.contains(item.itemId) && "Trinket".equals(item.type)
-                    && (item.subtype == null || item.subtype.isBlank());
-            if (missingWeight || missingPathType) {
-                missing.add(item.itemId);
-            }
-        }
-        if (missing.isEmpty()) return false;
-        try {
-            tasks.submit("FORGE_CATALOGUE_DETAILS", () -> sync.EquipmentDetailsSync.repair(
-                    missing, Set.of(), sync.EquipmentDetailsSync.LIVE, Clock.systemUTC()));
-        } catch (application.BackgroundTasks.OperationAlreadyRunning active) {
-            // The existing bounded catalogue reread picks up the completed public cache.
-        }
-        return true;
     }
 
     private static RecipeRow row(int recipeId, int out, String outcome, int count, String mean, Integer max, int kinds,

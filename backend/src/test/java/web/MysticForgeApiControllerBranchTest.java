@@ -332,12 +332,6 @@ class MysticForgeApiControllerBranchTest {
 
     // ---- GET /recipes: row classification, provenance, path labels, cold-catalogue completion ----
 
-    private static ItemRepository itemsOf(Map<Integer, ItemRepository.ItemInfo> m) {
-        return new ItemRepository() {
-            @Override public Map<Integer, ItemInfo> loadItems(Set<Integer> ids) { return m; }
-        };
-    }
-
     private static TpPriceRepository quotesOf(Map<Integer, PriceQuote> m) {
         return new TpPriceRepository() {
             @Override public Map<Integer, PriceQuote> loadCurrentTradeableQuotes(Set<Integer> ids) { return m; }
@@ -364,7 +358,7 @@ class MysticForgeApiControllerBranchTest {
         info.put(502, new ItemRepository.ItemInfo(502, "Zojja's Helm", null, 0, "Armor", null, "Ascended", "Heavy"));
         info.put(503, new ItemRepository.ItemInfo(503, "Mystic Coin", null, 0, "CraftingMaterial", null));
         info.put(505, new ItemRepository.ItemInfo(505, "Plain Thing", null, 0, "Weapon", "Axe"));
-        var controller = new MysticForgeApiController(null, null, () -> catalog, itemsOf(info),
+        var controller = new MysticForgeApiController(null, null, () -> ForgeTestCatalogs.withItems(catalog, info),
                 quotesOf(Map.of(503, new PriceQuote(40, 60), 502, new PriceQuote(null, -1))));
 
         var out = controller.recipes();
@@ -375,7 +369,7 @@ class MysticForgeApiControllerBranchTest {
         out.recipes().stream().filter(r -> r.recipeId() < 0 && r.recipeId() > -10).forEach(r -> rows.put(r.recipeId(), r));
         assertEquals("OTHER", rows.get(-1).category(), "name starts with Gift of");
         assertEquals("ARMOR", rows.get(-2).category());
-        assertEquals("Heavy", rows.get(-2).weightClass());
+        assertNull(rows.get(-2).weightClass(), "weight class is not a catalogue item field, so it is unknown (was read from the items table)");
         assertNull(rows.get(-2).buyUnitCopper(), "a null bid is withheld");
         assertNull(rows.get(-2).sellUnitCopper(), "a negative ask is withheld");
         assertEquals("MATERIALS", rows.get(-3).category());
@@ -398,8 +392,8 @@ class MysticForgeApiControllerBranchTest {
         info.put(600, new ItemRepository.ItemInfo(600, "Output Ring", null, 0, "Trinket", "Ring"));
         info.put(700, new ItemRepository.ItemInfo(700, "Shard", null, 0, "CraftingMaterial", null));
         info.put(710, new ItemRepository.ItemInfo(710, "Old Ring", null, 0, "Trinket", "Ring"));
-        var controller = new MysticForgeApiController(null, null, () -> new MysticForgeCatalog(List.of(a, b), 0, "t"),
-                itemsOf(info), quotesOf(Map.of()));
+        var controller = new MysticForgeApiController(null, null, () -> ForgeTestCatalogs.withItems(new MysticForgeCatalog(List.of(a, b), 0, "t"), info),
+                quotesOf(Map.of()));
         var out = controller.recipes();
         var byId = new HashMap<Integer, web.dto.MysticForgeDtos.RecipeRow>();
         out.recipes().forEach(r -> byId.put(r.recipeId(), r));
@@ -407,91 +401,36 @@ class MysticForgeApiControllerBranchTest {
         assertEquals("From Old Ring", byId.get(-2).pathLabel());
     }
 
-    private static final class Tasks implements application.BackgroundTasks {
-        final List<String> submitted = new ArrayList<>();
-        RuntimeException failWith;
-        @Override public String submit(String op, Work w) {
-            submitted.add(op);
-            if (failWith != null) throw failWith;
-            return "t1";
-        }
-        @Override public java.util.Optional<Status> find(String id) { return java.util.Optional.empty(); }
-    }
-
-    private static MysticForgeApiController withTasks(Map<Integer, ItemRepository.ItemInfo> info, List<Recipe> recipes, Tasks tasks) {
-        return new MysticForgeApiController(null, null, () -> new MysticForgeCatalog(recipes, 0, "t"), itemsOf(info),
-                quotesOf(Map.of()), null, tasks, List::of);
-    }
-
-    /** Armor output without a weight class, and a path Trinket without a subtype, are completed in the background; complete items are not. */
-    @Test
-    void incompleteArmorWeightOrPathTrinketSubtypeSubmitsOneBackgroundCompletionAndReportsCompleting() throws Exception {
-        Recipe armor = new Recipe(-1, 502, 1, 0, "", List.of(new Ingredient(1, 1)), List.of(), RecipeSource.MYSTIC_FORGE);
-        Map<Integer, ItemRepository.ItemInfo> noWeight = Map.of(
-                502, new ItemRepository.ItemInfo(502, "Helm", null, 0, "Armor", null, "Ascended", " "));
-        var tasks = new Tasks();
-        assertTrue(withTasks(noWeight, List.of(armor), tasks).recipes().completing());
-        assertEquals(List.of("FORGE_CATALOGUE_DETAILS"), tasks.submitted);
-
-        Recipe a = new Recipe(-2, 600, 1, 0, "", List.of(new Ingredient(710, 1)), List.of(), RecipeSource.MYSTIC_FORGE);
-        Recipe b = new Recipe(-3, 600, 1, 0, "", List.of(new Ingredient(711, 1)), List.of(), RecipeSource.MYSTIC_FORGE);
-        Map<Integer, ItemRepository.ItemInfo> noSubtype = Map.of(
-                710, new ItemRepository.ItemInfo(710, "Old Ring", null, 0, "Trinket", null),
-                711, new ItemRepository.ItemInfo(711, "Old Amulet", null, 0, "Trinket", "Amulet"));
-        var tasks2 = new Tasks();
-        assertTrue(withTasks(noSubtype, List.of(a, b), tasks2).recipes().completing());
-        assertEquals(1, tasks2.submitted.size());
-
-        Map<Integer, ItemRepository.ItemInfo> complete = Map.of(
-                502, new ItemRepository.ItemInfo(502, "Helm", null, 0, "Armor", null, "Ascended", "Heavy"));
-        var tasks3 = new Tasks();
-        assertFalse(withTasks(complete, List.of(armor), tasks3).recipes().completing());
-        assertTrue(tasks3.submitted.isEmpty(), "complete metadata admits nothing");
-    }
-
-    /** An already running completion is not an error: the bounded reread picks the result up, the response still says completing. */
-    @Test
-    void completionAlreadyRunningStillReportsCompletingAndDoesNotFail() throws Exception {
-        Recipe armor = new Recipe(-1, 502, 1, 0, "", List.of(new Ingredient(1, 1)), List.of(), RecipeSource.MYSTIC_FORGE);
-        var tasks = new Tasks();
-        tasks.failWith = new application.BackgroundTasks.OperationAlreadyRunning("FORGE_CATALOGUE_DETAILS", "t0");
-        var out = withTasks(Map.of(502, new ItemRepository.ItemInfo(502, "Helm", null, 0, "Armor", null)), List.of(armor), tasks).recipes();
-        assertTrue(out.completing());
-        assertEquals(1, out.recipes().stream().filter(r -> r.recipeId() == -1).count());
-    }
-
     /** A recipe whose Full material list is empty (no ingredients) shows the target itself. */
     @Test
     void ingredientlessRecipeListsItsOwnOutputInTheMaterialList() throws Exception {
         Recipe bare = new Recipe(-1, 500, 1, 0, "", List.of(), List.of(), RecipeSource.MYSTIC_FORGE);
         var info = Map.of(500, new ItemRepository.ItemInfo(500, "Bare Thing", null, 0, "Weapon", "Axe"));
-        var out = new MysticForgeApiController(null, null, () -> new MysticForgeCatalog(List.of(bare), 0, "t"), itemsOf(info),
+        var out = new MysticForgeApiController(null, null, () -> ForgeTestCatalogs.withItems(new MysticForgeCatalog(List.of(bare), 0, "t"), info),
                 quotesOf(Map.of())).recipes();
         var row = out.recipes().stream().filter(r -> r.recipeId() == -1).findFirst().orElseThrow();
         assertEquals(List.of("Bare Thing"), row.ingredientNames());
     }
 
-    /** Refresh admission that is refused (the shared run cannot take the demand) is unknown, never complete: reported as completing. */
+    /** A refused price-refresh admission never fails the catalogue and never reports completing (it is constant false). */
     @Test
-    void refusedRefreshAdmissionIsReportedAsCompletingNotAsAnError() throws Exception {
+    void refusedPriceRefreshAdmissionServesTheCachedRowsAndIsNotCompleting() throws Exception {
         Recipe bow = new Recipe(-1, 500, 1, 0, "", List.of(new Ingredient(1, 2)), List.of(), RecipeSource.MYSTIC_FORGE);
-        var tasks = new Tasks();
-        tasks.failWith = new IllegalStateException("executor rejected");
+        application.BackgroundTasks refusing = new application.BackgroundTasks() {
+            @Override public String submit(String op, Work w) { throw new IllegalStateException("executor rejected"); }
+            @Override public java.util.Optional<Status> find(String id) { return java.util.Optional.empty(); }
+        };
         var coordinator = new application.TradingPostRefreshCoordinator(
                 new application.TradingPostPriceRefreshService(new sync.TradingPostPriceRefreshGateway() {
                     @Override public void syncTpPricesForIds(Set<Integer> ids) { }
-                }), tasks);
-        var items = new ItemRepository() {
-            @Override public Map<Integer, ItemInfo> loadItems(Set<Integer> ids) { return Map.of(); }
-            @Override public Set<Integer> incompleteMetadataIds(Set<Integer> ids) { return Set.of(500); }
-        };
+                }), refusing);
         var tp = new TpPriceRepository() {
             @Override public Map<Integer, PriceQuote> loadCurrentTradeableQuotes(Set<Integer> ids) { return Map.of(); }
-            @Override public Set<Integer> staleOrMissingTradeable(Set<Integer> ids) { return Set.of(); }
+            @Override public Set<Integer> staleOrMissingTradeable(Set<Integer> ids) { return Set.of(500); }
         };
-        var out = new MysticForgeApiController(null, null, () -> new MysticForgeCatalog(List.of(bow), 0, "t"), items, tp,
+        var out = new MysticForgeApiController(null, null, () -> new MysticForgeCatalog(List.of(bow), 0, "t"), tp,
                 coordinator).recipes();
-        assertTrue(out.completing());
+        assertFalse(out.completing());
         assertEquals(1, out.recipes().stream().filter(r -> r.recipeId() == -1).count(), "cached rows are still served");
     }
 
@@ -503,7 +442,7 @@ class MysticForgeApiControllerBranchTest {
         var info = Map.of(500, new ItemRepository.ItemInfo(500, "Thing", null, 0, "Weapon", "Axe"),
                 700, new ItemRepository.ItemInfo(700, "Middle Thing", null, 0, "CraftingMaterial", null),
                 20796, new ItemRepository.ItemInfo(20796, "Vendor Thing", null, 0, "CraftingMaterial", null));
-        var out = new MysticForgeApiController(null, null, () -> new MysticForgeCatalog(List.of(root), 0, "t"), itemsOf(info),
+        var out = new MysticForgeApiController(null, null, () -> ForgeTestCatalogs.withItems(new MysticForgeCatalog(List.of(root), 0, "t"), info),
                 quotesOf(Map.of()), () -> List.of(
                 new Recipe(10, 700, 1, 0, "", List.of(new Ingredient(20796, 1)), List.of(), RecipeSource.ORDINARY), vendor)).recipes();
         var row = out.recipes().stream().filter(r -> r.recipeId() == -1).findFirst().orElseThrow();
