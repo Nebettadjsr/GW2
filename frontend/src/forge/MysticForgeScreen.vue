@@ -10,6 +10,7 @@ import { itemRarityColor } from '@/items/itemRarity'
 import ResultsTitleRow from '@/shell/ResultsTitleRow.vue'
 import TradingPostPriceDisclaimer from '@/items/TradingPostPriceDisclaimer.vue'
 import PageHeader from '@/shell/PageHeader.vue'
+import StaleDataStatus from '@/shell/StaleDataStatus.vue'
 import DetailsForNerds from '@/shell/DetailsForNerds.vue'
 import HiddenByFilters from '@/shell/HiddenByFilters.vue'
 import ResearchNoteEstimatePopup from '@/crafting/ResearchNoteEstimatePopup.vue'
@@ -20,6 +21,7 @@ import ForgeBrowseFilters from './ForgeBrowseFilters.vue'
 import ForgeRecipePaths from './ForgeRecipePaths.vue'
 import { pendingForgeSearch, takeForgeSearch } from './forgeSearchIntent'
 import { forgeItemTypeLabel, TARGET_DEBOUNCE_MS, parseTarget, useMysticForge } from './useMysticForge'
+import { forgeItemName } from './forgeItemName'
 
 /**
  * Mystic Forge: a Forge-only recipe overview built from cached catalogue metadata, and one selected
@@ -63,6 +65,26 @@ const showEconomics = computed(() => {
 })
 const referenceOnly = computed(() => project.value?.outcome === 'REFERENCE_RANDOM')
 const batchTarget = computed(() => project.value?.targetKind === 'BATCHES' || row.value?.outcome !== 'FIXED')
+/** The item summary reports its own bounded price rereads; they show as `refreshing` like the catalogue's. */
+const summaryRefreshing = ref(false)
+const catalogueRefreshing = computed(() => f.catalogue.value?.completing === true && !f.catalogueStalled.value)
+/** One header status for the page (failed > refreshing > loading > idle); Refresh is the only retry control. */
+const headerState = computed<'idle' | 'refreshing' | 'loading' | 'failed'>(() => {
+  if (!detail.value) {
+    if (f.catalogueError.value) return 'failed'
+    if (catalogueRefreshing.value) return 'refreshing'
+    return f.catalogueLoading.value ? 'loading' : 'idle'
+  }
+  if (f.stalled.value || f.sourceError.value) return 'failed'
+  if (f.sourceRefreshing.value || (f.pending.value && !f.projectError.value) || catalogueRefreshing.value || summaryRefreshing.value) return 'refreshing'
+  return f.projectLoading.value ? 'loading' : 'idle'
+})
+/** Detail: account refresh and replan; a catalogue that failed or gave up completing is reloaded with it, since no other control is left. */
+function refresh(): void {
+  if (!detail.value) { f.retryCatalogue(); return }
+  f.retry()
+  if (f.catalogueStalled.value || f.catalogueError.value) f.retryCatalogue()
+}
 const targetValid = computed(() => parseTarget(f.targetText.value) !== null)
 
 function noteEstimate(n: ForgeNotes): NoteEstimate {
@@ -99,7 +121,9 @@ async function back(): Promise<void> {
   <section class="screen forge" data-test="forge-screen">
     <PageHeader heading="Mystic Forge">
       <template #buttons>
-        <button v-if="detail" type="button" class="button--refresh" data-test="forge-back" @click="back()">← All Mystic Forge recipes</button>
+        <StaleDataStatus :state="headerState" :has-data="detail ? project !== null : f.catalogue.value !== null" @refresh="refresh()">
+          <button v-if="detail" type="button" class="button--refresh" data-test="forge-back" @click="back()">← All Mystic Forge recipes</button>
+        </StaleDataStatus>
       </template>
       <template #info>
         <TradingPostPriceDisclaimer />
@@ -113,12 +137,6 @@ async function back(): Promise<void> {
       <ForgeBrowseFilters :category="f.tab.value" :subtype="f.subtype.value" :subtypes="f.subtypeOptions.value"
         :rarity="f.rarity.value" :rarities="f.rarityOptions.value" :query="f.query.value"
         @category="f.setTab($event)" @subtype="f.setSubtype($event)" @rarity="f.setRarity($event)" @query="f.setQuery($event)" />
-      <p v-if="f.catalogueLoading.value && f.catalogue.value === null" role="status">Loading recipes…</p>
-      <p v-if="f.catalogueError.value" role="alert" data-test="forge-catalogue-error">{{ f.catalogueError.value }}
-        <button type="button" @click="f.retryCatalogue()">Try again</button></p>
-      <p v-if="f.catalogueStalled.value" role="status" data-test="forge-catalogue-stalled">
-        Recipe details are still being completed in the background, but automatic checking has stopped. Your rows, search and tab are kept.
-        <button type="button" data-test="forge-catalogue-retry" @click="f.retryCatalogue()">Retry</button></p>
       <div v-if="f.catalogue.value" id="forge-results" class="forge-results">
         <ResultsTitleRow data-test="forge-title-row">
           <template #title><h2 class="box-title">Recipes</h2></template>
@@ -131,7 +149,7 @@ async function back(): Promise<void> {
               <span class="forge-row__header">
                 <ItemIcon :icon-url="r.iconUrl" :item-id="r.outputItemId" :size="48" />
                 <span class="forge-row__main">
-                  <strong :data-rarity="r.rarity" :style="{ color: itemRarityColor(r.rarity) }" :title="r.name ?? `Item ${r.outputItemId}`">{{ r.name ?? `Item ${r.outputItemId}` }}</strong>
+                  <strong :data-rarity="r.rarity" :style="{ color: itemRarityColor(r.rarity) }" :title="forgeItemName(r.name)">{{ forgeItemName(r.name) }}</strong>
                   <span class="forge-row__note" :title="recipeNote(r)" data-test="forge-row-note">{{ recipeNote(r) }}</span>
                   <span v-if="r.outcome === 'RANDOM_ITEM'" class="forge-row__quantity" data-test="forge-row-random-item">One of several items <span class="random-quantity-note" data-test="random-quantity-note" title="Random output">⚠</span></span>
                   <span v-if="r.outcome === 'EXPECTED' || r.outcome === 'UNKNOWN_QUANTITY'" class="forge-row__quantity" data-test="forge-row-quantity">{{ r.outcome === 'EXPECTED' ? `≈${r.expectedMean ?? '?'}` : '?' }} per batch <span class="random-quantity-note" data-test="random-quantity-note" title="Random output quantity">⚠</span></span>
@@ -155,17 +173,12 @@ async function back(): Promise<void> {
       <ResultsTitleRow data-test="forge-detail-title-row">
         <template #title><h2 class="box-title">Recipe</h2></template>
       </ResultsTitleRow>
-      <p v-if="f.catalogueStalled.value || (f.catalogueError.value && f.catalogue.value?.completing === true)" role="status"
-        data-test="forge-detail-catalogue-retry">
-        Recipe details are still being completed in the background{{ f.catalogueStalled.value ? ', but automatic checking has stopped' : '' }}.
-        Your selection, target and settings are kept.
-        <button type="button" data-test="forge-detail-catalogue-retry-button" @click="f.retryCatalogue()">Retry</button></p>
       <header v-if="row && !projectLayout" class="forge-detail__title">
         <ItemIcon :icon-url="row.iconUrl" :item-id="row.outputItemId" :size="40" loading="eager" />
-        <h2 class="sub-title">{{ row.name ?? `Item ${row.outputItemId}` }}</h2>
+        <h2 class="sub-title">{{ forgeItemName(row.name) }}</h2>
         <a v-if="row.wikiUrl" :href="row.wikiUrl" target="_blank" rel="noopener noreferrer">Wiki</a>
       </header>
-      <ForgeItemSummary v-if="projectLayout && row && row.category !== 'MATERIALS'" :key="row.outputItemId" :row="row" />
+      <ForgeItemSummary v-if="projectLayout && row && row.category !== 'MATERIALS'" :key="row.outputItemId" :row="row" @refreshing="summaryRefreshing = $event" />
       <ForgeRecipePaths v-if="!projectLayout && row && f.selectedPaths.value.length > 1" :paths="f.selectedPaths.value" :selected="row.recipeId" @select="f.selectPath($event)" />
       <label v-if="!projectLayout" class="forge-target">
         {{ batchTarget ? 'Batches to run (output varies)' : 'Desired total output' }}
@@ -173,25 +186,16 @@ async function back(): Promise<void> {
           :aria-invalid="!targetValid" @input="f.setTarget(($event.target as HTMLInputElement).value)" />
       </label>
       <p v-if="!targetValid" role="alert" class="forge-missing">Enter a whole number from 1 to 1,000,000,000.</p>
-      <p v-if="f.projectLoading.value" role="status" data-test="forge-loading">Planning…</p>
-      <p v-if="f.sourceRefreshing.value" role="status" data-test="forge-refreshing">Synchronizing your account data for this project…</p>
-      <p v-else-if="f.pending.value && !f.stalled.value && !f.sourceError.value" role="status" data-test="forge-pending">Account data is not available yet. It is being refreshed; this page will check again shortly.</p>
-      <p v-if="f.sourceError.value || f.stalled.value" role="alert" data-test="forge-source-failed">
-        {{ f.sourceError.value ?? 'Account data is still not available; automatic checking has stopped.' }}
-        <button type="button" data-test="forge-retry" @click="f.retry()">Retry</button>
-      </p>
-      <p v-if="f.projectError.value" role="alert" data-test="forge-error">{{ f.projectError.value }}
-        <button v-if="!f.sourceError.value && !f.stalled.value" type="button" data-test="forge-error-retry" @click="f.retry()">Retry</button></p>
+      <p v-if="f.projectError.value" role="alert" data-test="forge-error">{{ f.projectError.value }}</p>
 
       <template v-if="project">
-        <p v-if="project.freshness?.provisional" class="forge-note" data-test="forge-provisional">Based on the last synchronized data; a refresh is pending or inputs may be stale.</p>
         <p v-if="project.note" class="forge-note" data-test="forge-note">{{ project.note }}</p>
         <p v-if="project.incompleteReason" role="status" class="forge-note" data-test="forge-incomplete">{{ project.incompleteReason }}</p>
       </template>
 
       <ForgeEquipmentDetail v-if="projectLayout && row" :key="row.recipeId" :row="row" :project="project" :settings="f.settings.value" @update:settings="f.setSettings($event)" @refresh="f.retry()">
         <template #item-summary>
-          <ForgeItemSummary v-if="row.category === 'MATERIALS'" :key="row.outputItemId" :row="row" compact />
+          <ForgeItemSummary v-if="row.category === 'MATERIALS'" :key="row.outputItemId" :row="row" compact @refreshing="summaryRefreshing = $event" />
         </template>
         <template #recipe-path>
           <ForgeRecipePaths v-if="f.selectedPaths.value.length > 1" :paths="f.selectedPaths.value" :selected="row.recipeId" @select="f.selectPath($event)" />
@@ -209,7 +213,7 @@ async function back(): Promise<void> {
           <h3 class="sub-title">Cost</h3>
           <p data-test="forge-known-gold">Known remaining gold cost{{ referenceOnly ? ' of the inputs' : '' }}: <strong class="numeric">{{ formatCopper(project.knownGoldCopper) }}</strong>
             <template v-if="project.goldCostPartial"> (partial: {{ project.complete ? 'some requirements are unpriced' : 'the plan is incomplete, so this is only the priced part' }})</template></p>
-          <p v-if="project.unpricedItems.length" data-test="forge-unpriced">Unpriced: {{ project.unpricedItems.map((i) => i.name ?? `Item ${i.itemId}`).join(', ') }}</p>
+          <p v-if="project.unpricedItems.length" data-test="forge-unpriced">Unpriced: {{ project.unpricedItems.map((i) => forgeItemName(i.name)).join(', ') }}</p>
           <p v-if="row?.outcome === 'EXPECTED' && row.expectedMax !== null" data-test="forge-yield">Per batch: {{ row.outputCount }}–{{ row.expectedMax }}, expected {{ row.expectedMean ?? '?' }}. Only the guaranteed minimum counts as stock.</p>
           <p v-if="project.guaranteedOutput !== null && !referenceOnly" data-test="forge-output">Guaranteed output: {{ project.guaranteedOutput }}</p>
           <p v-else-if="project.batches > 0" data-test="forge-batches">{{ referenceOnly ? 'Inputs for ' : '' }}{{ project.batches }} requested batch{{ project.batches === 1 ? '' : 'es' }}</p>
@@ -270,7 +274,7 @@ async function back(): Promise<void> {
           <h3 class="sub-title">Shopping</h3>
           <ul><li v-for="s in project.shopping" :key="`${s.source}-${s.item.itemId}`" data-test="forge-shopping-line">
             <ItemIcon :icon-url="s.item.iconUrl" :item-id="s.item.itemId" :size="20" />
-            {{ s.item.name ?? `Item ${s.item.itemId}` }} × {{ s.toAcquire }} —
+            {{ forgeItemName(s.item.name) }} × {{ s.toAcquire }} —
             <template v-if="s.source === 'VENDOR'">
               <span data-test="forge-shopping-vendor">vendor purchase ({{ s.purchases }} {{ s.purchases === 1 ? 'buy' : 'buys' }})</span><template v-if="s.knownCopper !== null"> for {{ formatCopper(s.knownCopper) }}</template><template v-for="c in s.currencyCosts" :key="c.currencyId"> for {{ c.count }} {{ c.name }}</template><template v-if="s.hint"> — {{ s.hint }}</template>
             </template>
