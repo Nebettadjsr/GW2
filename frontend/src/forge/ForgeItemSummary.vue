@@ -6,10 +6,11 @@ import CoinAmount from '@/items/CoinAmount.vue'
 import ItemIcon from '@/items/ItemIcon.vue'
 import { itemRarityColor } from '@/items/itemRarity'
 import { forgeItemName } from './forgeItemName'
+import ForgeStarButton from './ForgeStarButton.vue'
 
-const props = defineProps<{ row: ForgeRecipeRow; compact?: boolean }>()
+const props = defineProps<{ row: ForgeRecipeRow; compact?: boolean; favorite?: boolean }>()
 /** Price rereads running (`refreshing`) or a read that failed or gave up while prices stayed incomplete (`failed`); the screen shows it in its header. */
-const emit = defineEmits<{ status: [value: 'idle' | 'refreshing' | 'failed'] }>()
+const emit = defineEmits<{ status: [value: 'idle' | 'refreshing' | 'failed']; toggleFavorite: [] }>()
 const data = ref<ForgeItemSummaryResponse | null>(null)
 /** Summary quotes are only trusted until a newer catalogue row quote is observed; no timestamps exist, so observation order decides. */
 const summaryQuotes = ref<{ buy: number | null; sell: number | null } | null>(null)
@@ -78,6 +79,7 @@ const sellPrice = computed(() => summaryQuotes.value?.sell ?? props.row.buyUnitC
     <header class="item-summary__title">
       <ItemIcon :icon-url="row.iconUrl" :item-id="row.outputItemId" :size="40" loading="eager" />
       <h2 class="sub-title" :data-rarity="data?.item?.rarity ?? row.rarity" :style="{ color: itemRarityColor(data?.item?.rarity ?? row.rarity) }">{{ forgeItemName(row.name) }}</h2>
+      <ForgeStarButton v-if="!compact" :favorite="favorite === true" data-test="forge-detail-star" @toggle="emit('toggleFavorite')" />
       <a v-if="row.wikiUrl" :href="row.wikiUrl" target="_blank" rel="noopener noreferrer">Wiki</a>
     </header>
     <dl class="item-facts">

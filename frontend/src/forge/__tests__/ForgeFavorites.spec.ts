@@ -3,6 +3,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import type { MysticForgeApi } from '@/api/mysticForgeApi'
 import { connection } from '@/api/accountSession'
 import type { ForgeCatalogue, ForgeRecipeRow } from '@/api/types'
+import ForgeItemSummary from '../ForgeItemSummary.vue'
 import MysticForgeScreen from '../MysticForgeScreen.vue'
 import { readForgeFavorites, saveForgeFavorites } from '../forgeFavorites'
 
@@ -113,6 +114,28 @@ describe('forge favorites', () => {
     expect(star(w, 'Gift Coat').attributes('aria-pressed')).toBe('true')
     expect(window.localStorage.length).toBe(0)
     expect(w.find('[data-test="forge-preferences-unavailable"]').exists()).toBe(false)
+    w.unmount()
+  })
+
+  it('toggles the favorite from the detail star and the card shows the same state', async () => {
+    const w = await mounted()
+    await w.findAll('[data-test="forge-row"]').find(r => r.text().includes('Shadow Shortbow'))!.trigger('click')
+    await flushPromises()
+    const detail = w.find('[data-test="forge-detail-star"]')
+    expect(detail.attributes('aria-label')).toBe('Add to favorites')
+    expect(detail.attributes('aria-pressed')).toBe('false')
+    await detail.trigger('click')
+    expect(w.find('[data-test="forge-detail-star"]').attributes('aria-pressed')).toBe('true')
+    expect(w.find('[data-test="forge-detail-star"]').text()).toBe('★')
+    expect(JSON.parse(window.localStorage.getItem(KEY('acc-1'))!)).toEqual([102])
+    await w.find('[data-test="forge-back"]').trigger('click')
+    expect(star(w, 'Shadow Shortbow').attributes('aria-pressed')).toBe('true')
+    w.unmount()
+  })
+
+  it('renders no star in the compact summary', () => {
+    const w = mount(ForgeItemSummary, { props: { row: row({ category: 'MATERIALS' }), compact: true } })
+    expect(w.find('[data-test="forge-detail-star"]').exists()).toBe(false)
     w.unmount()
   })
 })

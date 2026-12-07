@@ -17,6 +17,7 @@ import ResearchNoteEstimatePopup from '@/crafting/ResearchNoteEstimatePopup.vue'
 import MysticForgeNode from './MysticForgeNode.vue'
 import ForgeEquipmentDetail from './ForgeEquipmentDetail.vue'
 import ForgeItemSummary from './ForgeItemSummary.vue'
+import ForgeStarButton from './ForgeStarButton.vue'
 import ForgeBrowseFilters from './ForgeBrowseFilters.vue'
 import ForgeRecipePaths from './ForgeRecipePaths.vue'
 import { pendingForgeSearch, takeForgeSearch } from './forgeSearchIntent'
@@ -165,8 +166,7 @@ async function back(): Promise<void> {
                 <span v-if="r.buyUnitCopper != null" class="forge-row__price"><span>Instant sell</span><CoinAmount :copper="r.buyUnitCopper" /></span>
               </span>
             </button>
-            <button type="button" class="forge-star" :class="{ 'forge-star--on': f.isFavorite(r) }" :aria-pressed="f.isFavorite(r)"
-              :aria-label="f.isFavorite(r) ? 'Remove from favorites' : 'Add to favorites'" data-test="forge-star" @click="f.toggleFavorite(r)">{{ f.isFavorite(r) ? '★' : '☆' }}</button>
+            <ForgeStarButton class="forge-card-star" :favorite="f.isFavorite(r)" data-test="forge-star" @toggle="f.toggleFavorite(r)" />
           </li>
         </ul>
         <button v-if="f.filtered.value.length > f.visible.value.length" type="button" data-test="forge-more" @click="f.showMore()">
@@ -185,7 +185,7 @@ async function back(): Promise<void> {
         <h2 class="sub-title">{{ forgeItemName(row.name) }}</h2>
         <a v-if="row.wikiUrl" :href="row.wikiUrl" target="_blank" rel="noopener noreferrer">Wiki</a>
       </header>
-      <ForgeItemSummary v-if="projectLayout && row && row.category !== 'MATERIALS'" ref="summaries" :key="row.outputItemId" :row="row" @status="summaryStatus = $event" />
+      <ForgeItemSummary v-if="projectLayout && row && row.category !== 'MATERIALS'" ref="summaries" :key="row.outputItemId" :row="row" :favorite="f.isFavorite(row)" @toggle-favorite="f.toggleFavorite(row)" @status="summaryStatus = $event" />
       <ForgeRecipePaths v-if="!projectLayout && row && f.selectedPaths.value.length > 1" :paths="f.selectedPaths.value" :selected="row.recipeId" @select="f.selectPath($event)" />
       <label v-if="!projectLayout" class="forge-target">
         {{ batchTarget ? 'Batches to run (output varies)' : 'Desired total output' }}
@@ -307,8 +307,7 @@ async function back(): Promise<void> {
 .forge-list { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); grid-auto-rows: 12rem; gap: var(--space-4); list-style: none; padding: 0; margin: 0.5rem 0; }
 .forge-list > li { display: flex; min-width: 0; }
 .forge-card { position: relative; }
-.forge-star { position: absolute; top: var(--space-2); right: var(--space-2); width: 28px; height: 28px; padding: 0; display: flex; align-items: center; justify-content: center; font-size: 1.2rem; line-height: 1; background: transparent; border: 0; color: var(--color-muted); cursor: pointer; }
-.forge-star--on { color: var(--color-highlight); }
+.forge-card-star { position: absolute; top: var(--space-2); right: var(--space-2); }
 .forge-row { display: flex; flex-direction: column; align-items: stretch; justify-content: flex-start; gap: var(--space-3); width: 100%; height: 100%; min-width: 0; padding: var(--space-4); text-align: left; background: var(--color-raised); border: 1px solid var(--color-border); border-radius: var(--radius-panel); transition: border-color 150ms, background-color 150ms; }
 .forge-row:hover { border-color: var(--color-secondary); background: color-mix(in srgb, var(--color-raised) 94%, var(--color-secondary)); }
 .forge-row__header { padding-right: 28px; display: grid; grid-template-columns: 48px minmax(0, 1fr); align-items: start; gap: var(--space-3); min-width: 0; }
