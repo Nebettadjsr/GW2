@@ -2,6 +2,7 @@
 import { computed, ref } from 'vue'
 import type { ForgeNode } from '@/api/types'
 import ItemIcon from '@/items/ItemIcon.vue'
+import { forgeItemName } from './forgeItemName'
 
 /**
  * One node of the selected project's how-to. Quantities are the backend's: `needed = fromOwned +
@@ -10,7 +11,7 @@ import ItemIcon from '@/items/ItemIcon.vue'
  */
 const props = defineProps<{ node: ForgeNode; depth: number; reference?: boolean }>()
 const open = ref(props.depth < 2)
-const label = computed(() => props.node.item.name ?? `Item ${props.node.item.itemId}`)
+const label = computed(() => forgeItemName(props.node.item.name))
 const via = computed(() => {
   if (props.node.recipeId === null) return null
   if (props.node.recipeSource === 'VENDOR') return 'Vendor'

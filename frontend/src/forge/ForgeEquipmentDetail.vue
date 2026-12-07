@@ -9,6 +9,7 @@ import ForgeCategoryEntry from './ForgeCategoryEntry.vue'
 import ForgeCraftingSteps from './ForgeCraftingSteps.vue'
 import ForgeMerchantDetails from './ForgeMerchantDetails.vue'
 import ForgeRecipeTable from './ForgeRecipeTable.vue'
+import { forgeItemName } from './forgeItemName'
 
 const props = defineProps<{ row: ForgeRecipeRow; project: ForgeProject | null; settings: ForgeSettings }>()
 const emit = defineEmits<{ 'update:settings': [patch: Partial<ForgeSettings>]; refresh: [] }>()
@@ -88,8 +89,8 @@ function noteEstimate(notes: ForgeNotes): NoteEstimate {
         <li v-for="(ingredient, index) in baseIngredients" :key="`${ingredient.item.itemId}-${index}`" data-test="forge-base-ingredient">
           <span class="numeric">{{ ingredient.quantity.toLocaleString() }}</span>
           <ItemIcon :icon-url="ingredient.item.iconUrl" :item-id="ingredient.item.itemId" :size="24" />
-          <a v-if="ingredient.item.wikiUrl" :href="ingredient.item.wikiUrl" target="_blank" rel="noopener noreferrer">{{ ingredient.item.name ?? `Item ${ingredient.item.itemId}` }}</a>
-          <span v-else>{{ ingredient.item.name ?? `Item ${ingredient.item.itemId}` }}</span>
+          <a v-if="ingredient.item.wikiUrl" :href="ingredient.item.wikiUrl" target="_blank" rel="noopener noreferrer">{{ forgeItemName(ingredient.item.name) }}</a>
+          <span v-else>{{ forgeItemName(ingredient.item.name) }}</span>
         </li>
         <li v-for="line in project?.categories ?? []" :key="`category-${line.name}`" class="base-category" data-test="forge-base-category"><ForgeCategoryEntry :line="line" :quantity="line.perBatch" :show-progress="false" /></li>
       </ul>
@@ -137,7 +138,7 @@ function noteEstimate(notes: ForgeNotes): NoteEstimate {
               <ul class="item-list possible-outputs" data-test="forge-possible-outputs">
                 <li v-for="item in row.possibleOutputs ?? []" :key="item.itemId" data-test="forge-possible-output">
                   <ItemIcon :icon-url="item.iconUrl" :item-id="item.itemId" :size="24" />
-                  <a v-if="item.wikiUrl" :href="item.wikiUrl" target="_blank" rel="noopener noreferrer">{{ item.name ?? `Item ${item.itemId}` }}</a><span v-else>{{ item.name ?? `Item ${item.itemId}` }}</span>
+                  <a v-if="item.wikiUrl" :href="item.wikiUrl" target="_blank" rel="noopener noreferrer">{{ forgeItemName(item.name) }}</a><span v-else>{{ forgeItemName(item.name) }}</span>
                 </li>
               </ul>
             </dd>
@@ -194,7 +195,7 @@ function noteEstimate(notes: ForgeNotes): NoteEstimate {
             <li v-for="entry in owned" :key="entry.item.itemId" data-test="forge-owned-line">
               <strong class="numeric money--gain">{{ entry.count.toLocaleString() }}</strong>
               <ItemIcon :icon-url="entry.item.iconUrl" :item-id="entry.item.itemId" :size="28" />
-              <div class="item-description"><a v-if="entry.item.wikiUrl" :href="entry.item.wikiUrl" target="_blank" rel="noopener noreferrer">{{ entry.item.name ?? `Item ${entry.item.itemId}` }}</a><span v-else>{{ entry.item.name ?? `Item ${entry.item.itemId}` }}</span>
+              <div class="item-description"><a v-if="entry.item.wikiUrl" :href="entry.item.wikiUrl" target="_blank" rel="noopener noreferrer">{{ forgeItemName(entry.item.name) }}</a><span v-else>{{ forgeItemName(entry.item.name) }}</span>
                 <div class="item-meta"><small>{{ entry.locations?.join(' · ') }}</small><small class="item-value" data-test="forge-owned-value" :title="settings.valueOwn && entry.valueCopper == null ? 'Value unavailable' : undefined">{{ money(settings.valueOwn ? entry.valueCopper : 0) }}</small></div>
               </div>
             </li>
@@ -215,7 +216,7 @@ function noteEstimate(notes: ForgeNotes): NoteEstimate {
             <li v-for="line in shopping" :key="`${line.source}-${line.item.itemId}`" data-test="forge-shopping-line">
               <strong class="numeric">{{ line.toAcquire.toLocaleString() }}</strong>
               <ItemIcon :icon-url="line.item.iconUrl" :item-id="line.item.itemId" :size="28" />
-              <div class="item-description"><a v-if="line.item.wikiUrl" :href="line.item.wikiUrl" target="_blank" rel="noopener noreferrer">{{ line.item.name ?? `Item ${line.item.itemId}` }}</a><span v-else>{{ line.item.name ?? `Item ${line.item.itemId}` }}</span>
+              <div class="item-description"><a v-if="line.item.wikiUrl" :href="line.item.wikiUrl" target="_blank" rel="noopener noreferrer">{{ forgeItemName(line.item.name) }}</a><span v-else>{{ forgeItemName(line.item.name) }}</span>
                 <ForgeMerchantDetails v-if="line.source === 'VENDOR'" :item-id="line.item.itemId" :purchase="line" :currencies="project.currencies" data-test="forge-shopping-vendor" />
                 <div v-else class="item-meta">
                   <small>{{ line.unitCopper === null ? 'Acquisition needed' : 'Trading Post' }}</small>
@@ -236,7 +237,7 @@ function noteEstimate(notes: ForgeNotes): NoteEstimate {
           </ul>
           <p v-if="!shopping.length && !missingCurrencies.length && !missingCategories.length" class="muted">No additional shopping.</p>
         </div>
-        <details v-if="project.unpricedItems.length" class="unpriced-detail"><summary>Unpriced requirements</summary><p data-test="forge-unpriced">{{ project.unpricedItems.map(item => item.name ?? `Item ${item.itemId}`).join(', ') }}</p></details>
+        <details v-if="project.unpricedItems.length" class="unpriced-detail"><summary>Unpriced requirements</summary><p data-test="forge-unpriced">{{ project.unpricedItems.map(item => forgeItemName(item.name)).join(', ') }}</p></details>
       </section>
 
       <section v-if="!batchTarget" class="project-box tree-box" data-test="forge-tree">

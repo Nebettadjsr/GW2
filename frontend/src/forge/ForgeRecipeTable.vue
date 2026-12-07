@@ -5,6 +5,7 @@ import { formatCopper } from '@/crafting/formatCopper'
 import ForgeAcquisition from './ForgeAcquisition.vue'
 import ForgeCategoryEntry from './ForgeCategoryEntry.vue'
 import ForgeRecipeItem from './ForgeRecipeItem.vue'
+import { forgeItemName } from './forgeItemName'
 
 const props = defineProps<{ tree: ForgeRecipePart; showProgress: boolean; categories?: ForgeCategoryLine[] }>()
 
@@ -45,7 +46,7 @@ const rows = computed(() => {
 const lastKey = computed(() => rows.value[rows.value.length - 1]?.key)
 
 function name(node: ForgeRecipePart): string {
-  return node.item.name ?? `Item ${node.item.itemId}`
+  return forgeItemName(node.item.name)
 }
 
 </script>

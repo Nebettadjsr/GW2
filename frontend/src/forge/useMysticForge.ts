@@ -1,5 +1,5 @@
 import { computed, onScopeDispose, ref, shallowRef, watch } from 'vue'
-import { connection } from '@/api/accountSession'
+import { connection, hasStoredKey } from '@/api/accountSession'
 import { ACCOUNT_CHANGED_CODE, ApiRequestError } from '@/api/http'
 import type { MysticForgeApi } from '@/api/mysticForgeApi'
 import type { ForgeCatalogue, ForgeProject, ForgeRecipeRow, ForgeSettings } from '@/api/types'
@@ -278,7 +278,7 @@ export function useMysticForge(api: MysticForgeApi, sleep: (ms: number) => Promi
   /** The effective settings the newest project request was made for; a later change while it is in flight replans once. */
   let requestedSettingsKey = ''
 
-  async function loadProject(isReread = false): Promise<void> {
+  async function loadProject(isReread = false, forceSourceRefresh = false): Promise<void> {
     const recipeId = selectedRecipeId.value
     const target = parseTarget(targetText.value)
     if (recipeId === null || target === null || disposed || !active) return
@@ -295,10 +295,11 @@ export function useMysticForge(api: MysticForgeApi, sleep: (ms: number) => Promi
       project.value = unavailable ? null : loaded
       // A first-use (no plan) OR usable-but-stale account plan needs the keyed DATA refresh; the stale plan stays
       // visible (marked by its freshness) while it runs. Recoveries are capped so a still-stale answer cannot loop.
-      if (needsKeyedRefresh(loaded) && api.startSourceRefresh && api.readSourceTask && sourceRecoveries < SOURCE_MAX_RECOVERIES) {
+      const wantsRefresh = forceSourceRefresh || needsKeyedRefresh(loaded)
+      if (wantsRefresh && api.startSourceRefresh && api.readSourceTask && sourceRecoveries < SOURCE_MAX_RECOVERIES) {
         sourceRecoveries += 1
         void runSourceRefresh(mine)
-      } else if (needsKeyedRefresh(loaded) && api.startSourceRefresh && api.readSourceTask) {
+      } else if (wantsRefresh && api.startSourceRefresh && api.readSourceTask) {
         // Recovery cap exhausted and the answer still needs keyed data: stop visibly (the usable stale plan stays shown)
         // with Retry instead of silently idling; no further automatic admission or reread.
         if (reread !== null) clearTimeout(reread)
@@ -327,6 +328,7 @@ export function useMysticForge(api: MysticForgeApi, sleep: (ms: number) => Promi
     if (reread !== null) clearTimeout(reread)
     reread = null
     const outstanding = (loaded.freshness?.outstandingWork?.length ?? 0) > 0 || hasNoResult(loaded)
+    pending.value = outstanding && rereads < MAX_REREADS
     if (!outstanding) return
     if (rereads >= MAX_REREADS) { stalled.value = true; return }
     rereads += 1
@@ -387,9 +389,10 @@ export function useMysticForge(api: MysticForgeApi, sleep: (ms: number) => Promi
     }
   }
 
+  /** Explicit Refresh: like Profit, always synchronize the account (when a key is retained), then replan. */
   function retry(): void {
     if (selectedRecipeId.value === null) return
-    void loadProject()
+    void loadProject(false, hasStoredKey())
   }
 
   function open(recipeId: number, keepTarget = false): void {
