@@ -10,8 +10,7 @@ const HABITS = [
   { id: 'loot', label: 'Unidentified gear & salvaging' },
   { id: 'gathering', label: 'Volatile Magic & Crafting Materials' },
   { id: 'vault', label: 'Wizard’s Vault' },
-  { id: 'mounts', label: 'Mounts, shortcuts & keeping up' },
-  { id: 'combat', label: 'Builds, meta events & more' }
+  { id: 'fun', label: 'Mounts, fights & fun' }
 ] as const
 type HabitId = typeof HABITS[number]['id']
 const selected = ref<HabitId>('loot')
@@ -208,92 +207,78 @@ async function advanceHabit(): Promise<void> {
 
       <article v-show="selected === 'vault'" id="beginner-vault" class="beginner__article" aria-labelledby="beginner-vault-title">
         <header class="beginner__article-heading">
-          <p class="beginner__eyebrow">Wizard’s Vault rewards</p>
-          <h3 id="beginner-vault-title">Gold and useful upgrades from the Wizard’s Vault</h3>
-          <p>The Wizard’s Vault has gold, useful gear and crafting materials behind objectives I often finish while playing anyway. Weeklies are where I’d start; I pick up dailies and Special objectives when they suit what I’m doing.</p>
+          <h3 id="beginner-vault-title">Wizard’s Vault: Astral Acclaim is almost gold</h3>
         </header>
-        <p class="beginner__main-point"><strong>Gold bags, Mystic Coins, useful gear and Laurels are the first things I look at.</strong> Astral Acclaim feels a lot more valuable once there’s something specific I’m saving it for.</p>
-        <section class="beginner__section beginner__reward-list" aria-labelledby="beginner-reward-heading">
-          <h4 id="beginner-reward-heading">What I’d spend my Acclaim on first</h4><dl>
-            <div><dt>Season-limited gold bags</dt><dd>The straightforward option when I need spendable gold for the next upgrade.</dd></div>
-            <div><dt>Mystic Coins</dt><dd>Worth checking even on a small account. I can sell them, or save them for crafting later.</dd></div>
-            <div><dt>Ascended armor & weapons</dt><dd>A gear upgrade I can earn through the Vault instead of paying its crafting cost.</dd></div>
-            <div><dt>Laurels</dt><dd>One Laurel buys a Heavy Crafting Bag with useful trophies. They can also go toward ascended amulets.</dd></div>
-          </dl>
-          <GuideScreenshot name="vault-rewards" />
-        </section>
-        <aside class="beginner__side-note"><strong>A useful limit to know:</strong> at 1,300 Astral Acclaim, objective rewards stop being claimable until some is spent. I also check the season timer before the limited shop stock refreshes.</aside>
+        <p>You collect Astral Acclaim anyway, just by playing. I let it pile up for a long time. Now I spend it every season.</p>
+        <ol class="beginner__gear-steps">
+          <li><strong>Pick your game modes.</strong></li>
+          <li><strong>Do the weeklies.</strong></li>
+          <li><strong>Spend the Acclaim before the season ends.</strong></li>
+        </ol>
+        <GuideScreenshot name="vault-objectives" hide-caption />
+        <ul class="beginner__gear-notes">
+          <li>The cog in Daily and Weekly lets you choose PvE, PvP or WvW. Pick what you play anyway, and the objectives finish themselves.</li>
+          <li>About 1,300 Acclaim a week from dailies and weeklies.</li>
+          <li>At 1,300 Acclaim you stop earning. Spend before you reach it.</li>
+        </ul>
 
         <section class="beginner__section">
-          <h4>Weeklies full of a game mode you don’t play?</h4>
-          <p>The cog in <strong>Wizard’s Vault → Daily or Weekly</strong> lets you choose PvE, PvP and WvW separately for each category. Selecting the modes I actually play makes the whole thing much less of a chore.</p>
-          <GuideScreenshot name="vault-objectives" />
-          <p class="beginner__side-note">After claiming an objective, a mode change waits for that category’s next reset. The daily login objective is an exception.</p>
+          <h4>What a season is worth in gold</h4>
+          <table class="beginner__table">
+            <thead><tr><th scope="col">Reward</th><th scope="col">Acclaim each</th><th scope="col">Limit</th><th scope="col">About</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Mystic Coin</th><td>9</td><td>60</td><td>107 gold (sell) or Forge</td></tr>
+              <tr><th scope="row">Bag of Coins (1 gold)</th><td>8</td><td>100</td><td>100 gold</td></tr>
+              <tr><th scope="row">Bag of Laurels (1 Laurel)</th><td>10</td><td>150</td><td>150 Heavy Crafting Bags ≈ 60 gold</td></tr>
+              <tr><th scope="row">Mystic Clover</th><td>60</td><td>20</td><td>for legendaries</td></tr>
+              <tr><th scope="row">Wizard’s Ascended Weapon / Armor Chest</th><td>600 / 400</td><td>1 / 3</td><td>saves crafting them</td></tr>
+            </tbody>
+          </table>
+          <p><strong>About 270 gold for under 3,000 Acclaim. That is two to three weeks of objectives.</strong></p>
+          <p class="beginner__side-note">Prices from the Trading Post, December 2026. They change.</p>
+          <GuideScreenshot name="vault-rewards" hide-caption />
         </section>
-        <details class="beginner__details"><summary>A few other rewards I’d keep an eye on</summary><div class="beginner__detail-body">
-          <p><strong>Legendary Weapon Starter Kit / Key:</strong> a precursor and major gifts toward a selected legendary. There’s still a project to finish, but it can be a very worthwhile head start. Availability depends on your expansions.</p>
-          <p><strong>Mystic Clovers</strong> are useful for legendary crafting; <strong>Lucent Crystal Vault Bags</strong> provide crafting materials; a <strong>Bag Slot Expansion</strong> means fewer full-bag interruptions.</p>
-          <p><strong>Black Lion Mastery Coffers</strong> give mastery XP, not Mastery Points. I still need exploration and achievements for the points.</p>
-        </div></details>
-        <details class="beginner__details"><summary>Laurels, ascended amulets & a Magic Find extra</summary><div class="beginner__detail-body">
-          <p>A Heavy Crafting Bag costs <strong>1 Laurel</strong>; its contents’ gold value changes with the market. This is different from the Trophy Shipment bought with Volatile Magic.</p>
-          <p>Laurel merchants also have ascended amulets for <strong>30 Laurels</strong>. With suitable stats chosen, a <strong>Magical Enrichment</strong> is a possible extra: <strong>20 Laurels</strong> for <strong>+20% Magic Find</strong> in the amulet’s enrichment slot.</p>
-        </div></details>
-        <details class="beginner__details"><summary>What waits until I have Acclaim to spare</summary><div class="beginner__detail-body">
-          <p>When I’m saving for gold or gear, skins, Build Storage and Build Template Expansions, Transmutation Charges and Lesser Essence of Gold wait. Black Lion Salvage Kits, Revive Orbs, Tomes of Knowledge, Vision Crystals and Upgrade Extractors are purchases I make when I have a use for them.</p>
-          <p>After the seasonal rewards I want, unlimited Wizard’s Boxes of Crafting Materials or Legendary Essences of Luck can use up excess Acclaim. Luck builds Magic Find rather than providing gold to spend.</p>
-        </div></details>
-        <footer class="beginner__sources"><span>For the details on the GW2 Wiki</span><a href="https://wiki.guildwars2.com/wiki/Wizard%27s_Vault" target="_blank" rel="noopener noreferrer">Wizard’s Vault & rewards ↗</a><a href="https://wiki.guildwars2.com/wiki/Laurel_Merchant" target="_blank" rel="noopener noreferrer">Laurel merchants ↗</a><a href="https://wiki.guildwars2.com/wiki/Magical_Enrichment" target="_blank" rel="noopener noreferrer">Magical Enrichment ↗</a></footer>
+
+        <section class="beginner__section">
+          <h4>Laurels: the same trick as Volatile Magic</h4>
+          <p>A Laurel Merchant sells a Heavy Crafting Bag for 1 Laurel. It holds three top-tier materials. Open, sell, done. Same idea as the Trophy Shipments in chapter 2.</p>
+          <GuideScreenshot name="laurel-merchant" hide-caption />
+        </section>
+        <p class="beginner__side-note">Skins, emotes and chairs come last. They are nice, but they don’t pay for your next upgrade.</p>
+        <footer class="beginner__sources">
+          <span>For the details on the GW2 Wiki</span>
+          <a href="https://wiki.guildwars2.com/wiki/Wizard%27s_Vault" target="_blank" rel="noopener noreferrer">Wizard’s Vault ↗</a>
+          <a href="https://wiki.guildwars2.com/wiki/Laurel_Merchant" target="_blank" rel="noopener noreferrer">Laurel Merchant ↗</a>
+          <a href="https://wiki.guildwars2.com/wiki/Heavy_Crafting_Bag" target="_blank" rel="noopener noreferrer">Heavy Crafting Bag ↗</a>
+        </footer>
       </article>
 
-      <article v-show="selected === 'mounts'" id="beginner-mounts" class="beginner__article" aria-labelledby="beginner-mounts-title">
+      <article v-show="selected === 'fun'" id="beginner-fun" class="beginner__article" aria-labelledby="beginner-fun-title">
         <header class="beginner__article-heading">
-          <p class="beginner__eyebrow">GW2 mounts & exploration</p>
-          <h3 id="beginner-mounts-title">Keeping up gets a lot more fun once the mounts click</h3>
-          <p>Ever arrived at an event just as everyone else was leaving? On busy maps, getting around can feel like a game of its own. Mounts made a huge difference to how much of Tyria I could comfortably join in with.</p>
+          <h3 id="beginner-fun-title">Have fun. That is the best money tip I have.</h3>
         </header>
-        <p class="beginner__main-point"><strong>Separate mount keybinds were the change I wish I’d made earlier.</strong> Swapping to the right mount for a slope, a stretch of water or a high ledge feels so much better than opening the selection menu each time.</p>
-        <section class="beginner__section">
-          <h4>A small settings change with a big payoff</h4>
-          <p>The bindings are under <strong>Options → Control Options → Mounts</strong>. I’d give the mounts I use most their own key combinations, then practice switching while exploring.</p>
-          <GuideScreenshot name="mount-keybinds" />
-          <p>For the next unlock, the <a href="https://wiki.guildwars2.com/wiki/Mount" target="_blank" rel="noopener noreferrer">GW2 Wiki’s mount overview</a> helps with the collections, costs and expansion requirements. Unlocks are account-wide, so the effort helps more than one character.</p>
-        </section>
-        <details class="beginner__details"><summary>What I use the different mounts for</summary><div class="beginner__detail-body beginner__reward-list"><dl>
-          <div><dt>Jackal</dt><dd>Blinking across awkward ground and uphill. Its mastery also gives access to Sand Portals.</dd></div>
-          <div><dt>Warclaw</dt><dd>Getting moving again while in combat in PvE. WvW has different mounting rules.</dd></div>
-          <div><dt>Griffon</dt><dd>Fast flight with some starting height and a bit of practice diving and pulling up.</dd></div>
-          <div><dt>Skyscale</dt><dd>Hovering and reaching a particular ledge. Masteries add useful abilities such as fireballs.</dd></div>
-          <div><dt>Skimmer</dt><dd>Crossing water, and travelling underwater once the additional mastery is unlocked.</dd></div>
-          <div><dt>Springer</dt><dd>Getting height, especially before having the flying mounts.</dd></div>
-          <div><dt>Raptor</dt><dd>Everyday ground travel and jumping gaps.</dd></div>
-          <div><dt>Roller Beetle</dt><dd>Open ground with room to build up speed.</dd></div>
-        </dl><GuideScreenshot name="mount-abilities" /></div></details>
-        <aside class="beginner__side-note"><strong>Masteries are part of the upgrade.</strong> Mounts help reach Mastery Points; spending those points unlocks more abilities. Mastery tracks need XP as well. Vault Mastery Coffers can help with XP, while the points come from playing.</aside>
-        <p class="beginner__closing">I still find the rush exhausting sometimes. Treating it as a bit of a sport — learning routes and getting better at the movement — made keeping up much more enjoyable.</p>
-        <footer class="beginner__sources"><span>For the details on the GW2 Wiki</span><a href="https://wiki.guildwars2.com/wiki/Mount" target="_blank" rel="noopener noreferrer">Mount unlocks ↗</a><a href="https://wiki.guildwars2.com/wiki/Options#Control_Options" target="_blank" rel="noopener noreferrer">Mount keybinds ↗</a><a href="https://wiki.guildwars2.com/wiki/Warclaw" target="_blank" rel="noopener noreferrer">Warclaw ↗</a></footer>
-      </article>
-
-      <article v-show="selected === 'combat'" id="beginner-combat" class="beginner__article" aria-labelledby="beginner-combat-title">
-        <header class="beginner__article-heading">
-          <p class="beginner__eyebrow">Meta events, builds & WvW</p>
-          <h3 id="beginner-combat-title">More time in the fight makes the whole game better</h3>
-          <p>When everyone else seems to be cruising through an event and I’m on the floor again, it’s easy to think I just need more damage. What helped first was understanding where to stand, what to dodge and what the encounter was asking me to do.</p>
-        </header>
-        <p class="beginner__main-point"><strong>I’d work on staying in the fight first, then on hitting harder.</strong> Time spent alive is time actually playing, learning the encounter and helping the group.</p>
-        <section class="beginner__section">
-          <h4>A build and a little context can change a fight</h4>
-          <p>A veteran’s setup might have matching gear, practiced skills and years of encounter knowledge behind it. Looking up a build that fits my character, or reading an unfamiliar story fight or meta event on the <a href="https://wiki.guildwars2.com/wiki/Main_Page" target="_blank" rel="noopener noreferrer">GW2 Wiki</a>, gives me something useful to try next.</p>
-          <p>A friendly guild helps here, too. Someone showing me the mechanic once can save a lot of wondering what just happened.</p>
-          <GuideScreenshot name="combat-positioning" />
-        </section>
-        <section class="beginner__section">
-          <h4>About those rescue attempts…</h4>
-          <p>I’m all for reviving people. I just try to look at what downed them before joining them in the same attack. Sometimes finishing the enemy first is the better rescue; sometimes a defeated player can return from a nearby waypoint.</p>
-        </section>
-        <aside class="beginner__side-note"><strong>The WvW version I keep coming back to:</strong> stay on the commander’s tag, follow the group’s movement and try to stay alive. There’s a lot to learn before the damage numbers become the interesting part.</aside>
-        <p class="beginner__closing">One shortcut I use all the time: <code>/wiki</code> followed by a name in game opens a search for that item, event or encounter.</p>
-        <footer class="beginner__sources"><span>For the details on the GW2 Wiki</span><a href="https://wiki.guildwars2.com/wiki/Downed" target="_blank" rel="noopener noreferrer">Downed state ↗</a><a href="https://wiki.guildwars2.com/wiki/World_versus_World" target="_blank" rel="noopener noreferrer">World vs. World ↗</a><a href="https://wiki.guildwars2.com/wiki/Chat_command" target="_blank" rel="noopener noreferrer">Chat & wiki commands ↗</a></footer>
+        <p>If farming feels like work, you stop, and then nothing pays. In GW2 almost everyone at an event gets the reward, even if you arrive late or spend half of it on the floor. So relax and join in.</p>
+        <ol class="beginner__gear-steps">
+          <li><strong>Give every mount its own key.</strong></li>
+          <li><strong>Join the meta events.</strong></li>
+          <li><strong>Stay alive first, damage later.</strong></li>
+        </ol>
+        <GuideScreenshot name="mount-keybinds" hide-caption />
+        <ul class="beginner__gear-notes">
+          <li>Swapping to the right mount for a slope, water or a ledge, without the menu, makes getting around a game of its own.</li>
+          <li>Being there counts. A late arrival still gets the chest.</li>
+          <li>Before reviving someone, look at what downed them.</li>
+          <li>Look up a build for your class. In game, <code>/wiki</code> plus a name opens the wiki.</li>
+          <li>WvW: stay on the commander’s tag.</li>
+        </ul>
+        <GuideScreenshot name="meta-reward" hide-caption />
+        <p class="beginner__side-note">I still find the rush tiring sometimes. Treating movement as a sport made it fun.</p>
+        <footer class="beginner__sources">
+          <span>For the details on the GW2 Wiki</span>
+          <a href="https://wiki.guildwars2.com/wiki/Mount" target="_blank" rel="noopener noreferrer">Mount ↗</a>
+          <a href="https://wiki.guildwars2.com/wiki/Meta_event" target="_blank" rel="noopener noreferrer">Meta event ↗</a>
+          <a href="https://wiki.guildwars2.com/wiki/Chat_command" target="_blank" rel="noopener noreferrer">Chat command ↗</a>
+        </footer>
       </article>
     </div>
 
@@ -304,7 +289,6 @@ async function advanceHabit(): Promise<void> {
 <style scoped>
 .beginner__article h4 { color: var(--color-highlight); margin: 0 0 var(--space-3); font-size: var(--text-lg); line-height: 1.4; }
 .beginner__article p + p { margin-top: var(--space-3); }
-.beginner__main-point { padding-left: var(--space-4); border-left: 3px solid var(--color-highlight); font-size: var(--text-lg); }
 .beginner__gear-notes, .beginner__shipment-notes { display: grid; gap: var(--space-2); margin: 0; padding-left: var(--space-5); line-height: 1.7; }
 .beginner__gear-steps, .beginner__shipment-steps { display: grid; gap: var(--space-2); margin-block: var(--space-5); padding-left: var(--space-6); border-left: 3px solid var(--color-highlight); font-size: var(--text-lg); line-height: 1.5; }
 .beginner__gear-steps li, .beginner__shipment-steps li { padding-left: var(--space-1); }
@@ -335,16 +319,10 @@ async function advanceHabit(): Promise<void> {
 .beginner__kit-list p { color: var(--color-muted); font-size: var(--text-sm); }
 .beginner__kit-list .beginner__kit-cost { margin-top: var(--space-3); color: var(--color-text); font-weight: 600; }
 .beginner__illustrated { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 20rem); gap: var(--space-5); align-items: center; }
-.beginner__details { margin-top: var(--space-4); border-bottom: 1px solid var(--color-border); }
-.beginner__details summary { cursor: pointer; padding-block: var(--space-4); font-weight: 600; }
-.beginner__details summary:hover { color: var(--color-secondary); }
-.beginner__detail-body { display: grid; gap: var(--space-4); padding: 0 0 var(--space-5); }
-.beginner__detail-body p + p { margin-top: 0; }
-.beginner__reward-list dl { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-4) var(--space-5); margin: var(--space-4) 0 var(--space-5); }
-.beginner__reward-list dl > div { border-top: 1px solid var(--color-border); padding-top: var(--space-3); }
-.beginner__reward-list dt { font-weight: 600; margin-bottom: var(--space-2); }
-.beginner__reward-list dd { margin: 0; color: var(--color-muted); line-height: 1.65; }
-.beginner__closing { margin-top: var(--space-5); }
+.beginner__table { width: 100%; border-collapse: collapse; margin-bottom: var(--space-4); }
+.beginner__table th, .beginner__table td { padding: var(--space-2) var(--space-3); border-bottom: 1px solid var(--color-border); text-align: left; vertical-align: top; }
+.beginner__table thead th { color: var(--color-muted); font-size: var(--text-sm); }
+.beginner__table tbody th { font-weight: 600; }
 .beginner__sources { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--space-2) var(--space-4); margin-top: var(--space-5); padding-top: var(--space-4); border-top: 1px solid var(--color-border); font-size: var(--text-sm); }
 .beginner__sources > span { flex-basis: 100%; color: var(--color-muted); }
 @media (max-width: 48rem) {
@@ -353,7 +331,7 @@ async function advanceHabit(): Promise<void> {
   .beginner__shipment-sale .guide-screenshot { width: min(100%, 18rem); justify-self: center; }
   .beginner__gathering-image { width: min(100%, 15rem); justify-self: center; }
   .beginner__dragonfall-image { width: min(100%, 22rem); justify-self: center; }
-  .beginner__image-pair, .beginner__illustrated, .beginner__reward-list dl { grid-template-columns: minmax(0, 1fr); }
+  .beginner__image-pair, .beginner__illustrated { grid-template-columns: minmax(0, 1fr); }
   .beginner__kit-list { grid-template-columns: minmax(0, 1fr); }
 }
 </style>

@@ -2348,7 +2348,9 @@ because it does not ask for real names or email addresses.
 Home is the default landing page at `/home`; legacy `/welcome` links redirect there. It welcomes players, explains who the
 tools are for, outlines the available features and account-to-crafting workflow, and
 offers personal GW2 beginner tips. The guide is an approachable account of useful
-experiences, not an exhaustive game manual or a promised gold-per-hour farming route.
+experiences, not an exhaustive game manual or a promised gold-per-hour farming route. It has four
+chapters (loot, Volatile Magic, Wizard’s Vault, and mounts/fights/fun); pictures not yet supplied show
+labelled placeholder frames.
 Its reading tabs and screenshot layout follow `UI_SPEC.md` section 5.
 
 Home and the footer's Legal notice, Privacy and Cookies & browser storage pages are
