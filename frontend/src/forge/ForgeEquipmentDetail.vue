@@ -320,7 +320,6 @@ function noteEstimate(notes: ForgeNotes): NoteEstimate {
 .control-disabled select { cursor: default; }
 .recipe-path-control { grid-column: 4 / -1; grid-row: 2; min-width: 0; align-self: end; }
 .recipe-path-control :deep(.recipe-paths) { align-items: flex-end; text-align: right; }
-.recipe-path-control :deep(.recipe-paths__toggle) { justify-content: flex-end; }
 .reduction-input { display: flex; align-items: center; gap: var(--space-2); }
 .help { position: relative; }
 .help > button { border-radius: 50%; width: 1.75rem; height: 1.75rem; padding: 0; }

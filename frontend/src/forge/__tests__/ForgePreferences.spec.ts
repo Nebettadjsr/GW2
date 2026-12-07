@@ -183,19 +183,20 @@ describe('grouped recipe paths and filters', () => {
   beforeEach(() => { requests = []; window.localStorage.clear(); connection.accountId = 'acc-1'; vi.useFakeTimers() })
   afterEach(() => { vi.useRealTimers(); connection.accountId = null })
 
-  const pathsOf = (w: ReturnType<typeof mount>) => w.findAll('[data-test="forge-recipe-path"]').map(b => b.text())
+  const pathsOf = (w: ReturnType<typeof mount>) => w.findAll('[data-test="forge-recipe-path-select"] option').map(o => o.text())
 
-  it('shows one tile for alternatives of the same output, two as buttons, three as a dropdown, and a switch keeps target and settings', async () => {
+  it('shows one tile for alternatives of the same output, two or three as a dropdown, and a switch keeps target and settings', async () => {
     const two = [row({ recipeId: -1, outputItemId: 500, name: 'Twin Blade', pathLabel: 'From Cores' }), row({ recipeId: -2, outputItemId: 500, name: 'Twin Blade', pathLabel: 'From Gifts' }),
       row({ recipeId: -3, outputItemId: 501, name: 'Other Blade' })]
     const w = await mountWith(two)
     expect(w.findAll('[data-test="forge-row"]')).toHaveLength(2)
     await tile(w, 'Twin Blade').trigger('click'); await flushPromises()
-    expect(pathsOf(w)).toEqual(['From Cores', 'From Gifts'])
+    expect(w.find('[data-test="forge-recipe-path"]').exists()).toBe(false)
+    expect(pathsOf(w)).toEqual(['From Cores → 1 each', 'From Gifts → 1 each'])
     await w.get('[data-test="forge-target"]').setValue('5')
     await w.get('[data-test="forge-setting-price"]').setValue('BUY_ORDER')
     await settle()
-    await w.findAll('[data-test="forge-recipe-path"]')[1]!.trigger('click')
+    await w.get('[data-test="forge-recipe-path-select"]').setValue('-2')
     await settle()
     expect(requests.at(-1)).toEqual({ recipeId: -2, target: 5, settings: { ...DEFAULT_FORGE_SETTINGS, priceMode: 'BUY_ORDER' } })
     w.unmount()
@@ -205,8 +206,34 @@ describe('grouped recipe paths and filters', () => {
     await tile(w3, 'Twin Blade').trigger('click'); await flushPromises()
     expect(w3.find('[data-test="forge-recipe-path"]').exists()).toBe(false)
     const select = w3.get('[data-test="forge-recipe-path-select"]')
-    expect(select.findAll('option').map(o => o.text())).toEqual(['From Cores', 'From Gifts', 'From Scraps'])
+    expect(select.findAll('option').map(o => o.text())).toEqual(['From Cores → 1 each', 'From Gifts → 1 each', 'From Scraps → 1 each'])
     w3.unmount()
+  })
+
+  it('labels paths with only the differing parts and the output, falls back to Recipe N and exposes the full label as title', async () => {
+    const long = "Journeyman's Salvage Kit + 250 × Iron Ore + 5 × Pile of Radiant Dust + 2 × Philosopher's Stone"
+    const paths = [
+      row({ recipeId: -1, outputItemId: 500, name: 'Fang', pathLabel: 'Crude Kit', outcome: 'FIXED', outputCount: 2 }),
+      row({ recipeId: -2, outputItemId: 500, name: 'Fang', pathLabel: long, outcome: 'UNKNOWN_QUANTITY' }),
+      row({ recipeId: -3, outputItemId: 500, name: 'Fang', pathLabel: null, outcome: 'EXPECTED', expectedMean: '86.3412' }),
+      row({ recipeId: -4, outputItemId: 500, name: 'Fang', pathLabel: '', outcome: 'RANDOM_ITEM' })]
+    const w = await mountWith(paths)
+    await tile(w, 'Fang').trigger('click'); await flushPromises()
+    expect(w.find('[data-test="forge-recipe-path"]').exists()).toBe(false)
+    expect(pathsOf(w)).toEqual(['Crude Kit → 2 each', `${long} → ? (random)`, 'Recipe 3 → ≈86.34 each', 'Recipe 4 → random item'])
+    const select = w.get('[data-test="forge-recipe-path-select"]')
+    expect(select.attributes('title')).toBe(pathsOf(w)[0])
+    await select.setValue('-2')
+    await settle()
+    expect(w.get('[data-test="forge-recipe-path-select"]').attributes('title')).toBe(`${long} → ? (random)`)
+    w.unmount()
+  })
+
+  it('drops label parts that every path shares', async () => {
+    const w = await mountWith([row({ recipeId: -1, outputItemId: 500, name: 'Ore', pathLabel: 'A + B + C' }), row({ recipeId: -2, outputItemId: 500, name: 'Ore', pathLabel: 'A + D + C' })])
+    await tile(w, 'Ore').trigger('click'); await flushPromises()
+    expect(pathsOf(w)).toEqual(['B → 1 each', 'D → 1 each'])
+    w.unmount()
   })
 
   it('merges named Other variants (same name and item type, different outputs) into one tile with every variant as a path', async () => {
@@ -215,7 +242,7 @@ describe('grouped recipe paths and filters', () => {
     const w = await mountWith([other(-1, 700, 'Rare'), other(-2, 701, 'Exotic'), row({ recipeId: -3, outputItemId: 702, name: 'Mini Ghost', itemType: 'MiniPet', itemSubtype: null, category: 'OTHER' })])
     expect(w.findAll('[data-test="forge-row"]')).toHaveLength(2)
     await tile(w, 'Mini Dragon').trigger('click'); await flushPromises()
-    expect(pathsOf(w)).toEqual(['Rare · Variant 1', 'Exotic · Variant 2']) // distinct rarity labels
+    expect(pathsOf(w)).toEqual(['Rare · Variant 1 → 1 each', 'Exotic · Variant 2 → 1 each']) // distinct rarity labels
     w.unmount()
   })
 
