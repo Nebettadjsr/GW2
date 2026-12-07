@@ -28,7 +28,7 @@ public final class MysticForgeCatalog {
     }
 
     /** Name, icon, rarity, type and gear subtype of one item as captured in the catalogue; unknown fields are null. */
-    public record CatalogItem(String name, String icon, String rarity, String type, String subtype, String source) { }
+    public record CatalogItem(String name, String icon, String rarity, String type, String subtype, String weightClass, String source) { }
 
     public static final String STATUS_OK = "ok";
 

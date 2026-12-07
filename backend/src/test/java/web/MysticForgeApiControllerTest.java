@@ -20,34 +20,28 @@ import static org.junit.jupiter.api.Assertions.*;
 
 class MysticForgeApiControllerTest {
 
-    /** The catalogue reads cached metadata and quotes in two batched calls and never touches a planner or account. */
+    /** The catalogue reads item data from its own item table and quotes in one batched call, never touching a planner or account. */
     @Test
     void catalogueIsCheapMetadataWithReliableSubtypeQuotesAndSeparateReferenceRows() throws Exception {
         Recipe bow = new Recipe(-1, 500, 1, 0, "", List.of(new Ingredient(1, 2)), List.of(), RecipeSource.MYSTIC_FORGE);
         Recipe promo = Recipe.forgeWithExpectedYield(-2, 600, craft.ExpectedYield.of("18.92", 10, 40),
                 List.of(new Ingredient(600, 1)));
         var catalog = new MysticForgeCatalog(List.of(bow, promo), 0, "test");
-        AtomicInteger itemCalls = new AtomicInteger(), quoteCalls = new AtomicInteger();
-        var items = new ItemRepository() {
-            @Override public Map<Integer, ItemInfo> loadItems(Set<Integer> ids) {
-                itemCalls.incrementAndGet();
-                Map<Integer, ItemInfo> m = new HashMap<>();
-                m.put(500, new ItemInfo(500, "Aurene's Wing", "https://i/x.png", 0, "Weapon", "LongBow"));
-                m.put(600, new ItemInfo(600, "Gossamer Scrap", null, 0, "CraftingMaterial", null));
-                return m;
-            }
-        };
+        AtomicInteger quoteCalls = new AtomicInteger();
+        Map<Integer, ItemRepository.ItemInfo> items = new HashMap<>();
+        items.put(500, new ItemRepository.ItemInfo(500, "Aurene's Wing", "https://i/x.png", 0, "Weapon", "LongBow"));
+        items.put(600, new ItemRepository.ItemInfo(600, "Gossamer Scrap", null, 0, "CraftingMaterial", null));
         var tp = new TpPriceRepository() {
             @Override public Map<Integer, PriceQuote> loadCurrentTradeableQuotes(Set<Integer> ids) {
                 quoteCalls.incrementAndGet();
                 return Map.of(500, new PriceQuote(1000, 1500), 600, new PriceQuote(0, null));
             }
         };
-        var controller = new MysticForgeApiController(null, null, () -> catalog, items, tp);
+        var controller = new MysticForgeApiController(null, null,
+                () -> ForgeTestCatalogs.withItems(catalog, items), tp);
 
         var out = controller.recipes();
 
-        assertEquals(1, itemCalls.get());
         assertEquals(1, quoteCalls.get());
         assertEquals(2, out.recipeCount());
         assertEquals(2, out.referenceCount());
@@ -81,24 +75,20 @@ class MysticForgeApiControllerTest {
                 new Recipe(10, 700, 1, 0, "", List.of(new Ingredient(900, 1)), List.of(), RecipeSource.ORDINARY),
                 new Recipe(11, 900, 1, 0, "", List.of(new Ingredient(950, 1)), List.of(), RecipeSource.ORDINARY),
                 new Recipe(12, 950, 1, 0, "", List.of(new Ingredient(960, 1)), List.of(), RecipeSource.ORDINARY));
-        var items = new ItemRepository() {
-            @Override public Map<Integer, ItemInfo> loadItems(Set<Integer> ids) {
-                Map<Integer, ItemInfo> m = new HashMap<>();
-                for (int id : ids) {
-                    String name = switch (id) {
-                        case 500 -> "Aurene's Wing"; case 700 -> "Gift of Battle"; case 800 -> "Mystic Coin";
-                        case 900 -> "Obsidian Shard"; case 950 -> "Jade Dust"; case 960 -> "Hidden Core"; default -> null;
-                    };
-                    m.put(id, new ItemInfo(id, name, null, 0, id == 500 ? "Weapon" : "CraftingMaterial", id == 500 ? "LongBow" : null));
-                }
-                return m;
-            }
-        };
+        Map<Integer, ItemRepository.ItemInfo> items = new HashMap<>();
+        for (int id : new int[] {500, 700, 800, 900, 950, 960}) {
+            String name = switch (id) {
+                case 500 -> "Aurene's Wing"; case 700 -> "Gift of Battle"; case 800 -> "Mystic Coin";
+                case 900 -> "Obsidian Shard"; case 950 -> "Jade Dust"; default -> "Hidden Core";
+            };
+            items.put(id, new ItemRepository.ItemInfo(id, name, null, 0, id == 500 ? "Weapon" : "CraftingMaterial",
+                    id == 500 ? "LongBow" : null));
+        }
         var tp = new TpPriceRepository() {
             @Override public Map<Integer, PriceQuote> loadCurrentTradeableQuotes(Set<Integer> ids) { return Map.of(); }
         };
-        var controller = new MysticForgeApiController(null, null, () -> new MysticForgeCatalog(List.of(bow, promo), 0, "test"),
-                items, tp, () -> ordinary);
+        var controller = new MysticForgeApiController(null, null, () -> ForgeTestCatalogs.withItems(new MysticForgeCatalog(List.of(bow, promo), 0, "test"), items),
+                tp, () -> ordinary);
 
         var out = controller.recipes();
 
@@ -114,170 +104,95 @@ class MysticForgeApiControllerTest {
                 .allMatch(r -> r.ingredientNames().isEmpty()));
     }
 
-    /** Cold catalogue: a Weapon with no cached metadata demands exactly its public id on the shared run, nothing else. */
-    @Test
-    void coldCatalogueAdmitsOnlyThePublicIncompleteOutputIdsInTheBackgroundAndRereadFindsTheSubtype() throws Exception {
-        Recipe bow = new Recipe(-1, 500, 1, 0, "", List.of(new Ingredient(1, 2)), List.of(), RecipeSource.MYSTIC_FORGE);
-        var catalog = new MysticForgeCatalog(List.of(bow), 0, "test");
-        var complete = new java.util.concurrent.atomic.AtomicBoolean();
-        var idCalls = new java.util.ArrayList<Set<Integer>>();
-        var other = new java.util.ArrayList<String>();
-        var admitted = new java.util.ArrayList<application.BackgroundTasks.Work>();
-        var gateway = new sync.TradingPostPriceRefreshGateway() {
-            @Override public void syncTpPricesForIds(Set<Integer> ids) { idCalls.add(new java.util.TreeSet<>(ids)); complete.set(true); }
-            @Override public void syncTpPricesForProfit() { other.add("global"); }
-            @Override public void syncTpPricesForProfit(model.AccountScope s) { other.add("scope"); }
-        };
-        var tasks = new application.BackgroundTasks() {
-            @Override public String submit(String op, Work w) { admitted.add(w); return "t" + admitted.size(); }
-            @Override public java.util.Optional<Status> find(String id) { return java.util.Optional.empty(); }
-        };
-        var coordinator = new application.TradingPostRefreshCoordinator(
-                new application.TradingPostPriceRefreshService(gateway), tasks);
-        var items = new ItemRepository() {
-            @Override public Map<Integer, ItemInfo> loadItems(Set<Integer> ids) {
-                Map<Integer, ItemInfo> m = new HashMap<>();
-                if (complete.get()) for (int id : ids) {
-                    m.put(id, id == 500 ? new ItemInfo(500, "Aurene's Wing", null, 0, "Weapon", "LongBow")
-                            : new ItemInfo(id, "Item " + id, null, 0, "CraftingMaterial", null));
-                }
-                return m;
-            }
-            @Override public Set<Integer> incompleteMetadataIds(Set<Integer> ids) {
-                return complete.get() ? Set.of() : new java.util.TreeSet<>(ids);
-            }
-        };
-        var controller = new MysticForgeApiController(null, null, () -> catalog, items, new TpPriceRepository() {
-            @Override public Map<Integer, PriceQuote> loadCurrentTradeableQuotes(Set<Integer> ids) { return Map.of(); }
-            @Override public Set<Integer> staleOrMissingTradeable(Set<Integer> ids) { return Set.of(); }
-        }, coordinator);
-
-        var cold = controller.recipes();
-        assertTrue(cold.completing());
-        assertNull(cold.recipes().get(0).itemSubtype());
-        assertEquals(1, admitted.size(), "one coalesced background task");
-        assertEquals(List.of(), idCalls, "the request thread did no upstream work");
-        controller.recipes();
-        assertEquals(1, admitted.size(), "single-flight: a second read admits nothing new");
-
-        admitted.get(0).run();
-        assertEquals(1, idCalls.size());
-        assertTrue(idCalls.get(0).stream().allMatch(id -> id > 0), "public positive output ids only");
-        assertTrue(idCalls.get(0).contains(500));
-        assertEquals(List.of(), other, "no Profit/global/account work");
-        var warm = controller.recipes();
-        assertEquals("LongBow", warm.recipes().get(0).itemSubtype());
-        assertEquals(1, admitted.size());
-    }
-
-    private static MysticForgeApiController catalogueController(String subtype, boolean iconPresent, Set<Integer> staleQuoteIds,
-                                                                 List<Set<Integer>> demanded, List<Integer> tasksAdmitted) {
-        Recipe bow = new Recipe(-1, 500, 1, 0, "", List.of(new Ingredient(1, 2)), List.of(), RecipeSource.MYSTIC_FORGE);
+    private static application.TradingPostRefreshCoordinator coordinator(List<Set<Integer>> demanded, List<String> tasksAdmitted) {
         var gateway = new sync.TradingPostPriceRefreshGateway() {
             @Override public void syncTpPricesForIds(Set<Integer> ids) { demanded.add(new java.util.TreeSet<>(ids)); }
+            @Override public void syncTpPricesForProfit() { tasksAdmitted.add("global"); }
+            @Override public void syncTpPricesForProfit(model.AccountScope s) { tasksAdmitted.add("scope"); }
         };
         var tasks = new application.BackgroundTasks() {
-            @Override public String submit(String op, Work w) { tasksAdmitted.add(1); return "t" + tasksAdmitted.size(); }
+            @Override public String submit(String op, Work w) { tasksAdmitted.add(op); return "t" + tasksAdmitted.size(); }
             @Override public java.util.Optional<Status> find(String id) { return java.util.Optional.empty(); }
         };
-        var coordinator = new application.TradingPostRefreshCoordinator(
-                new application.TradingPostPriceRefreshService(gateway), tasks);
-        var items = new ItemRepository() {
-            @Override public Map<Integer, ItemInfo> loadItems(Set<Integer> ids) {
-                Map<Integer, ItemInfo> m = new HashMap<>();
-                for (int id : ids) m.put(id, id == 500 ? new ItemInfo(500, "Aurene's Wing", null, 0, "Weapon", subtype)
-                        : new ItemInfo(id, "Item " + id, null, 0, "CraftingMaterial", null));
-                return m;
-            }
-            /** Stands in for the canonical IconSync policy: the output row lacks a subtype or an accepted icon. */
-            @Override public Set<Integer> incompleteMetadataIds(Set<Integer> ids) {
-                boolean bad = subtype == null || subtype.isBlank() || !iconPresent;
-                return bad && ids.contains(500) ? Set.of(500) : Set.of();
-            }
-        };
-        return new MysticForgeApiController(null, null, () -> new MysticForgeCatalog(List.of(bow), 0, "test"), items,
+        return new application.TradingPostRefreshCoordinator(new application.TradingPostPriceRefreshService(gateway), tasks);
+    }
+
+    /**
+     * No Forge catalogue path calls the GW2 item API or admits a metadata task: the cold (empty) item table gives
+     * null name/icon/rarity/type, the response is never "completing", and only stale quotes are demanded (prices stay live).
+     */
+    @Test
+    void catalogueNeverCompletesItemMetadataAndKeepsUnknownFieldsNull() throws Exception {
+        Recipe infusion = new Recipe(-1, 106941, 1, 0, "", List.of(new Ingredient(1, 2)), List.of(), RecipeSource.MYSTIC_FORGE);
+        var catalog = new MysticForgeCatalog(List.of(infusion), Map.of(), new MysticForgeCatalog.Coverage(1, 1, 1, 0, Map.of()),
+                "src", "lic", "ok", Map.of(106941, new MysticForgeCatalog.CatalogItem(null, null, null, null, null, null, "WIKI")));
+        var demanded = new java.util.ArrayList<Set<Integer>>();
+        var tasks = new java.util.ArrayList<String>();
+        var controller = new MysticForgeApiController(null, null, () -> catalog, new TpPriceRepository() {
+            @Override public Map<Integer, PriceQuote> loadCurrentTradeableQuotes(Set<Integer> ids) { return Map.of(); }
+            @Override public Set<Integer> staleOrMissingTradeable(Set<Integer> ids) { return Set.of(); }
+        }, coordinator(demanded, tasks));
+
+        var out = controller.recipes();
+
+        assertFalse(out.completing());
+        var row = out.recipes().stream().filter(r -> r.recipeId() == -1).findFirst().orElseThrow();
+        assertEquals(106941, row.outputItemId());
+        assertNull(row.name());
+        assertNull(row.iconUrl());
+        assertNull(row.rarity());
+        assertNull(row.itemType());
+        assertEquals(List.of(), tasks, "no metadata or other task is admitted");
+        assertEquals(List.of(), demanded);
+    }
+
+    /** Prices stay live: stale quotes are demanded on the shared run as item ids only; the response is completing (price refresh pending). */
+    @Test
+    void staleQuoteDemandsOnlyPricesAndIsReportedAsCompleting() throws Exception {
+        Recipe bow = new Recipe(-1, 500, 1, 0, "", List.of(new Ingredient(1, 2)), List.of(), RecipeSource.MYSTIC_FORGE);
+        var demanded = new java.util.ArrayList<Set<Integer>>();
+        var tasks = new java.util.ArrayList<String>();
+        var controller = new MysticForgeApiController(null, null, () -> new MysticForgeCatalog(List.of(bow), 0, "t"),
                 new TpPriceRepository() {
                     @Override public Map<Integer, PriceQuote> loadCurrentTradeableQuotes(Set<Integer> ids) { return Map.of(); }
-                    @Override public Set<Integer> staleOrMissingTradeable(Set<Integer> ids) { return staleQuoteIds; }
-                }, coordinator);
-    }
+                    @Override public Set<Integer> staleOrMissingTradeable(Set<Integer> ids) { return Set.of(500); }
+                }, coordinator(demanded, tasks));
 
-    /** The installed DB has names and Weapon type but NULL/blank subtype (V18): that alone triggers the repair. */
-    @Test
-    void knownNameAndTypeWithMissingOrBlankWeaponSubtypeStillDemandsCompletion() throws Exception {
-        for (String subtype : new String[] {null, "  "}) {
-            var tasks = new java.util.ArrayList<Integer>();
-            var out = catalogueController(subtype, true, Set.of(), new java.util.ArrayList<>(), tasks).recipes();
-            assertTrue(out.completing(), "subtype=" + subtype);
-            assertEquals(1, tasks.size());
-        }
-    }
-
-    /** Valid name/type/subtype but an absent/rejected icon still admits completion; a fully complete item admits nothing. */
-    @Test
-    void missingIconWithOtherwiseValidMetadataDemandsCompletionAndCompleteItemDoesNot() throws Exception {
-        var tasks = new java.util.ArrayList<Integer>();
-        assertTrue(catalogueController("LongBow", false, Set.of(), new java.util.ArrayList<>(), tasks).recipes().completing());
-        assertEquals(1, tasks.size());
-        var none = new java.util.ArrayList<Integer>();
-        assertFalse(catalogueController("LongBow", true, Set.of(), new java.util.ArrayList<>(), none).recipes().completing());
-        assertEquals(0, none.size(), "no redundant admission");
-    }
-
-    /** Complete metadata with a stale/missing eligible quote demands exactly those ids; fresh/nontradeable reads admit nothing. */
-    @Test
-    void completeMetadataWithStaleQuoteDemandsOnlyStaleEligibleIdsAndFreshReadsAdmitNothing() throws Exception {
-        var demanded = new java.util.ArrayList<Set<Integer>>();
-        var tasks = new java.util.ArrayList<Integer>();
-        var stale = catalogueController("LongBow", true, Set.of(500), demanded, tasks);
-        assertTrue(stale.recipes().completing());
-        assertEquals(1, tasks.size(), "scoped demand admitted on the shared run");
+        assertTrue(controller.recipes().completing());
+        assertEquals(1, tasks.size(), "one coalesced price task");
+        controller.recipes();
+        assertEquals(1, tasks.size(), "single-flight: a second read admits nothing new");
         assertEquals(List.of(), demanded, "the request thread did no upstream work");
-
-        var tasks2 = new java.util.ArrayList<Integer>();
-        var fresh = catalogueController("LongBow", true, Set.of(), new java.util.ArrayList<>(), tasks2); // fresh or nontradeable
-        assertFalse(fresh.recipes().completing());
-        fresh.recipes();
-        fresh.recipes();
-        assertEquals(0, tasks2.size(), "repeated fresh/nontradeable reads admit no work");
     }
 
-    /** A failed metadata/quote check is unknown, never complete: the cached rows are served and the client keeps rereading. */
+    /** Fresh quotes: no refresh is admitted and the response is not completing. */
     @Test
-    void failedMetadataOrQuoteCheckIsReportedAsPendingNotComplete() throws Exception {
+    void freshQuotesAreNotCompleting() throws Exception {
         Recipe bow = new Recipe(-1, 500, 1, 0, "", List.of(new Ingredient(1, 2)), List.of(), RecipeSource.MYSTIC_FORGE);
-        for (boolean metadataFails : new boolean[] {true, false}) {
-            var tasks = new application.BackgroundTasks() {
-                @Override public String submit(String op, Work w) { return "t"; }
-                @Override public java.util.Optional<Status> find(String id) { return java.util.Optional.empty(); }
-            };
-            var coordinator = new application.TradingPostRefreshCoordinator(
-                    new application.TradingPostPriceRefreshService(new sync.TradingPostPriceRefreshGateway() {
-                        @Override public void syncTpPricesForIds(Set<Integer> ids) { }
-                    }), tasks);
-            var items = new ItemRepository() {
-                @Override public Map<Integer, ItemInfo> loadItems(Set<Integer> ids) {
-                    Map<Integer, ItemInfo> m = new HashMap<>();
-                    for (int id : ids) m.put(id, new ItemInfo(id, "Item " + id, null, 0, "Weapon", "LongBow"));
-                    return m;
-                }
-                @Override public Set<Integer> incompleteMetadataIds(Set<Integer> ids) {
-                    if (metadataFails) throw new IllegalStateException("db down");
-                    return Set.of();
-                }
-            };
-            var controller = new MysticForgeApiController(null, null, () -> new MysticForgeCatalog(List.of(bow), 0, "test"), items,
-                    new TpPriceRepository() {
-                        @Override public Map<Integer, PriceQuote> loadCurrentTradeableQuotes(Set<Integer> ids) { return Map.of(); }
-                        @Override public Set<Integer> staleOrMissingTradeable(Set<Integer> ids) {
-                            if (!metadataFails) throw new IllegalStateException("db down");
-                            return Set.of();
-                        }
-                    }, coordinator);
-            var out = controller.recipes();
-            assertTrue(out.completing(), "metadataFails=" + metadataFails);
-            assertFalse(out.recipes().isEmpty(), "cached rows are still served");
-        }
+        var tasks = new java.util.ArrayList<String>();
+        var controller = new MysticForgeApiController(null, null, () -> new MysticForgeCatalog(List.of(bow), 0, "t"),
+                new TpPriceRepository() {
+                    @Override public Map<Integer, PriceQuote> loadCurrentTradeableQuotes(Set<Integer> ids) { return Map.of(); }
+                    @Override public Set<Integer> staleOrMissingTradeable(Set<Integer> ids) { return Set.of(); }
+                }, coordinator(new java.util.ArrayList<>(), tasks));
+        assertFalse(controller.recipes().completing());
+        assertEquals(List.of(), tasks);
+    }
+
+    /** A failed quote check never fails the catalogue: the rows are served and the client is told to reread. */
+    @Test
+    void failedQuoteCheckStillServesTheRows() throws Exception {
+        Recipe bow = new Recipe(-1, 500, 1, 0, "", List.of(new Ingredient(1, 2)), List.of(), RecipeSource.MYSTIC_FORGE);
+        var controller = new MysticForgeApiController(null, null, () -> new MysticForgeCatalog(List.of(bow), 0, "t"),
+                new TpPriceRepository() {
+                    @Override public Map<Integer, PriceQuote> loadCurrentTradeableQuotes(Set<Integer> ids) { return Map.of(); }
+                    @Override public Set<Integer> staleOrMissingTradeable(Set<Integer> ids) {
+                        throw new IllegalStateException("db down");
+                    }
+                }, coordinator(new java.util.ArrayList<>(), new java.util.ArrayList<>()));
+        var out = controller.recipes();
+        assertTrue(out.completing());
+        assertFalse(out.recipes().isEmpty());
     }
 
     /** Owner decision: Forge always counts all owned stock (no protection/reservation flag); only the six menu settings are added. */
@@ -292,7 +207,7 @@ class MysticForgeApiControllerTest {
     @Test
     void invalidProjectRequestsAreRejectedBeforeAnyAccountWork() {
         var controller = new MysticForgeApiController(null, null, () -> new MysticForgeCatalog(List.of(), 0, "t"),
-                new ItemRepository(), new TpPriceRepository());
+                new TpPriceRepository());
         var http = new org.springframework.mock.web.MockHttpServletRequest();
         for (var bad : List.of(new web.dto.MysticForgeDtos.ProjectRequest(null, 1L),
                 new web.dto.MysticForgeDtos.ProjectRequest(5, 1L),          // ordinary recipe id, not a Forge id
@@ -722,7 +637,7 @@ class MysticForgeApiControllerTest {
                 new Recipe(12, 950, 1, 0, "", List.of(new Ingredient(960, 1)), List.of(), RecipeSource.ORDINARY),
                 new Recipe(-3, 970, 1, 0, "", List.of(new Ingredient(971, 1)), List.of(), RecipeSource.MYSTIC_FORGE));
         var controller = new MysticForgeApiController(null, null, () -> new MysticForgeCatalog(List.of(bow, promo), 0, "test"),
-                new ItemRepository(), new TpPriceRepository(), () -> ordinary);
+                new TpPriceRepository(), () -> ordinary);
 
         var response = controller.menuItems();
         var sets = response.getBody();
@@ -742,5 +657,16 @@ class MysticForgeApiControllerTest {
         assertFalse(sets.craftingItemIds().contains(999));
         assertTrue(response.getHeaders().getCacheControl().contains("public"));
         assertSame(sets, controller.menuItems().getBody(), "memoised while catalogue and graph are unchanged");
+    }
+
+    @Test
+    void ingredientSearchKeepsTheNamesOfNestedItemsTheCatalogueDoesNotListFromTheStoredItems() throws Exception {
+        Recipe bow = new Recipe(-9, 500, 1, 0, "", List.of(new Ingredient(46738, 1)), List.of(), RecipeSource.MYSTIC_FORGE);
+        var catalog = new MysticForgeCatalog(List.of(bow), 0, "t");
+        var controller = new MysticForgeApiController(null, null, () -> catalog, new TpPriceRepository() {
+            @Override public Map<Integer, PriceQuote> loadCurrentTradeableQuotes(Set<Integer> ids) { return Map.of(); }
+        }, null, List::of, ids -> Map.of(46738, new repo.ItemRepository.ItemInfo(46738, "Deldrimor Steel Ingot", null)));
+        var row = controller.recipes().recipes().stream().filter(r -> r.recipeId() == -9).findFirst().orElseThrow();
+        assertTrue(row.ingredientNames().contains("Deldrimor Steel Ingot"), row.ingredientNames().toString());
     }
 }

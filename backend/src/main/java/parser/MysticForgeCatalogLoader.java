@@ -125,7 +125,7 @@ public final class MysticForgeCatalogLoader {
     }
 
     /**
-     * Reads the item table {@code {"<id>": {name, icon, rarity, type, subtype, source API|WIKI}}} into {@code out}; the
+     * Reads the item table {@code {"<id>": {name, icon, rarity, type, subtype, weightClass, source API|WIKI}}} into {@code out}; the
      * text fields may be null. Returns the problem when the table or an entry is malformed, else null.
      */
     private static String itemsProblem(JsonNode table, Map<Integer, MysticForgeCatalog.CatalogItem> out) {
@@ -135,13 +135,14 @@ public final class MysticForgeCatalogLoader {
             JsonNode n = e.getValue();
             String source = n.path("source").textValue();
             if (!n.isObject() || !("API".equals(source) || "WIKI".equals(source))) return "item " + e.getKey() + " has no valid source";
-            for (String field : List.of("name", "icon", "rarity", "type", "subtype")) {
+            for (String field : List.of("name", "icon", "rarity", "type", "subtype", "weightClass")) {
                 if (!n.has(field) || !(n.get(field).isNull() || n.get(field).isTextual())) {
                     return "item " + e.getKey() + " has a malformed " + field;
                 }
             }
             out.put(Integer.parseInt(e.getKey()), new MysticForgeCatalog.CatalogItem(n.get("name").textValue(), n.get("icon").textValue(),
-                    n.get("rarity").textValue(), n.get("type").textValue(), n.get("subtype").textValue(), source));
+                    n.get("rarity").textValue(), n.get("type").textValue(), n.get("subtype").textValue(),
+                    n.get("weightClass").textValue(), source));
         }
         return null;
     }

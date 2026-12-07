@@ -414,11 +414,11 @@ class Items(unittest.TestCase):
         self.assertNotIn(1_200_000_007, ids)
 
     def test_api_items_come_first_and_unknown_ids_fall_back_to_the_wiki_with_null_fields(self):
-        api = lambda ids: [{"id": 5, "name": "A", "icon": "u", "rarity": "Rare", "type": "Weapon", "details": {"type": "Axe"}}]
+        api = lambda ids: [{"id": 5, "name": "A", "icon": "u", "rarity": "Rare", "type": "Weapon", "details": {"type": "Axe", "weight_class": "Heavy"}}]
         wiki = lambda params: {"query": {"results": {}}}  # the wiki does not know id 6 either
         items = g.capture_items([5, 6], api, wiki, lambda s: None)
-        self.assertEqual(items["5"], {"name": "A", "icon": "u", "rarity": "Rare", "type": "Weapon", "subtype": "Axe", "source": "API"})
-        self.assertEqual(items["6"], {"name": None, "icon": None, "rarity": None, "type": None, "subtype": None, "source": "WIKI"})
+        self.assertEqual(items["5"], {"name": "A", "icon": "u", "rarity": "Rare", "type": "Weapon", "subtype": "Axe", "weightClass": "Heavy", "source": "API"})
+        self.assertEqual(items["6"], {"name": None, "icon": None, "rarity": None, "type": None, "subtype": None, "weightClass": None, "source": "WIKI"})
 
     def test_wiki_item_reads_name_rarity_and_resolves_the_icon_url(self):
         def wiki(p):
@@ -429,10 +429,10 @@ class Items(unittest.TestCase):
             self.assertEqual(p["titles"], "File:Pic.png")
             return {"query": {"pages": {"2": {"imageinfo": [{"url": "https://w/Pic.png"}]}}}}
         self.assertEqual(g.wiki_item(7, wiki), {"name": "Page (Stat)", "icon": "https://w/Pic.png", "rarity": "Exotic",
-                                               "type": None, "subtype": None, "source": "WIKI"})
+                                               "type": None, "subtype": None, "weightClass": None, "source": "WIKI"})
 
     def test_item_table_requires_an_entry_for_every_used_id_and_is_written_into_the_catalog(self):
-        entry = {"name": "n", "icon": None, "rarity": None, "type": None, "subtype": None, "source": "WIKI"}
+        entry = {"name": "n", "icon": None, "rarity": None, "type": None, "subtype": None, "weightClass": None, "source": "WIKI"}
         every = {str(i): entry for i in g.used_item_ids(self.RECIPES, {})}
         self.assertEqual(set(g.item_table(self.RECIPES, {}, {"items": every})), set(every))
         del every["6"]

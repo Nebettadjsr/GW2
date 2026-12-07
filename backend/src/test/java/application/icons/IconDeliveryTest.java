@@ -158,6 +158,21 @@ class IconDeliveryTest {
         assertEquals(0, fetcher.calls.get(), "a malformed route must not reach the upstream host");
     }
 
+    @Test
+    void aForgeCatalogueIconIsAcquiredWhenTheItemHasNoRetainedMetadata() {
+        int catalogueItem = 10262;
+        String icon = parser.MysticForgeCatalogLoader.bundled().items().get(catalogueItem).icon();
+        IconSource source = domain.icons.IconSourcePolicy.accept(icon).orElseThrow();
+        FilesystemIconStore store = new FilesystemIconStore(cacheRoot);
+        StubFetcher fetcher = new StubFetcher(new IconFetchResult.Fetched(png()));
+
+        IconDeliveryResult result = new IconDelivery(new StubMetadata(null), store, new IconAcquisition(store, fetcher))
+                .deliver(String.valueOf(catalogueItem), fileName(source.sourceKey(), source.extension()));
+
+        assertInstanceOf(IconDeliveryResult.Delivered.class, result);
+        assertEquals(1, fetcher.calls.get());
+    }
+
     // ---------- misses that must not fetch ----------
 
     @Test

@@ -5,6 +5,7 @@ import craft.CraftingGraph;
 import craft.CraftingPlanner;
 import craft.CraftingSettings;
 import craft.PriceQuote;
+import craft.Ingredient;
 import craft.Recipe;
 import model.AccountScope;
 import org.flywaydb.core.Flyway;
@@ -186,6 +187,58 @@ class CraftingProfitServiceForgeProjectPostgresTest {
         var after = b.planForgeProject(SCEPTER_RECIPE, 1, craft.LegacyForge.SETTINGS).project().ownValue();
         assertFalse(after.unpricedItemIds().contains(19976), "the valuation-only quote now prices the owned item");
         assertTrue(after.knownCopper() > before.knownCopper());
+    }
+
+    /**
+     * The project's item names/icons/rarity/type come from the catalogue item table: the items-table reader is never
+     * asked for display data (it fails when asked for any id), and an item whose catalogue type is null (106941) is
+     * kept with that null, not excluded and not an error.
+     */
+    @Test
+    void projectReadsItemDataFromTheCatalogueAndKeepsNullFieldItems() throws Exception {
+        var failing = new ItemRepository() {
+            @Override public Map<Integer, ItemInfo> loadItems(Connection c, Set<Integer> ids) {
+                if (ids.isEmpty()) return new java.util.HashMap<>();
+                throw new AssertionError("items table read for " + ids);
+            }
+        };
+        var svc = new CraftingProfitService(new RecipeRepository(), new InventoryRepository(), new TpPriceRepository(),
+                failing, new CharacterRepository(), new CraftingGraphCache(new RecipeRepository()) {
+            @Override public CraftingGraph load() { return new CraftingGraph(List.of()); }
+            @Override public CraftingGraph loadForSnapshot(Connection c) { return load(); }
+        }, new CraftingPlanner(), session(con, AccountScope.of(UUID.fromString(ACC_C))));
+
+        var scepter = svc.planForgeProject(SCEPTER_RECIPE, 1, craft.ForgeSettings.DEFAULT);
+        assertEquals("Eldritch Scroll", scepter.items().get(20852).name);
+        assertEquals("Legendary", scepter.items().get(20852).rarity);
+        assertEquals("Trophy", scepter.items().get(20852).type);
+        assertNotNull(scepter.items().get(20852).iconUrl);
+
+        int infusionRecipe = parser.MysticForgeCatalogLoader.bundled().recipes().stream()
+                .filter(r -> r.outputItemId == 106941).findFirst().orElseThrow().recipeId;
+        var infusion = svc.planForgeProject(infusionRecipe, 1, craft.ForgeSettings.DEFAULT);
+        var item = infusion.items().get(106941);
+        assertNotNull(item, "an item with unknown fields is kept");
+        assertEquals("Demonic Infusion (Vitality)", item.name);
+        assertNull(item.type);
+        assertNull(item.subtype);
+    }
+
+    /**
+     * Nested ordinary crafting items are not in the catalogue item table: their names come from a read of the items
+     * table (filled by the regular sync), never from a live call.
+     */
+    @Test
+    void nestedOrdinaryIngredientMissingFromTheCatalogueShowsItsNameFromTheItemsTable() throws Exception {
+        int nested = 999_001;
+        assertFalse(parser.MysticForgeCatalogLoader.bundled().items().containsKey(nested));
+        sql("INSERT INTO items (item_id, name, rarity) VALUES (" + nested + ", 'Nested Test Ingot', 'Basic')");
+        var graph = new CraftingGraph(List.of(new Recipe(900_001, 19976, 1, 0, "Artificer",
+                List.of(new Ingredient(nested, 1)))));
+        var project = service(con, AccountScope.of(UUID.fromString(ACC_C)), graph)
+                .planForgeProject(SCEPTER_RECIPE, 1, craft.ForgeSettings.DEFAULT);
+        assertEquals("Nested Test Ingot", project.items().get(nested).name);
+        assertEquals("Eldritch Scroll", project.items().get(20852).name, "catalogue entries still win");
     }
 
     private static CraftingProfitService service(Connection con, AccountScope scope) {

@@ -164,13 +164,13 @@ class MysticForgeCatalogLoaderTest {
     @Test
     void itemTableExposesAnApiEntryAndAWikiEntryWithNullFields() throws Exception {
         MysticForgeCatalog c = withItems("{\"19675\":{\"name\":\"Mystic Clover\",\"icon\":\"https://i/1.png\",\"rarity\":\"Legendary\","
-                + "\"type\":\"Trophy\",\"subtype\":null,\"source\":\"API\"},"
-                + "\"106941\":{\"name\":\"Demonic Infusion (Vitality)\",\"icon\":null,\"rarity\":null,\"type\":null,\"subtype\":null,"
+                + "\"type\":\"Trophy\",\"subtype\":null,\"weightClass\":null,\"source\":\"API\"},"
+                + "\"106941\":{\"name\":\"Demonic Infusion (Vitality)\",\"icon\":null,\"rarity\":null,\"type\":null,\"subtype\":null,\"weightClass\":null,"
                 + "\"source\":\"WIKI\"}}");
         assertTrue(c.isUsable(), c.status());
-        assertEquals(new MysticForgeCatalog.CatalogItem("Mystic Clover", "https://i/1.png", "Legendary", "Trophy", null, "API"),
+        assertEquals(new MysticForgeCatalog.CatalogItem("Mystic Clover", "https://i/1.png", "Legendary", "Trophy", null, null, "API"),
                 c.items().get(19675));
-        assertEquals(new MysticForgeCatalog.CatalogItem("Demonic Infusion (Vitality)", null, null, null, null, "WIKI"),
+        assertEquals(new MysticForgeCatalog.CatalogItem("Demonic Infusion (Vitality)", null, null, null, null, null, "WIKI"),
                 c.items().get(106941));
         assertEquals(1, c.recipes().size());
     }
@@ -179,7 +179,7 @@ class MysticForgeCatalogLoaderTest {
     void malformedItemTablesMakeTheCatalogUnavailable() throws Exception {
         String ok = "\"name\":null,\"icon\":null,\"rarity\":null,\"type\":null,\"subtype\":null";
         for (String bad : List.of("[]", "{\"x\":{" + ok + ",\"source\":\"API\"}}", "{\"5\":{" + ok + ",\"source\":\"OTHER\"}}",
-                "{\"5\":{\"name\":1,\"icon\":null,\"rarity\":null,\"type\":null,\"subtype\":null,\"source\":\"API\"}}",
+                "{\"5\":{\"name\":1,\"icon\":null,\"rarity\":null,\"type\":null,\"subtype\":null,\"weightClass\":null,\"source\":\"API\"}}",
                 "{\"5\":{\"name\":null,\"source\":\"API\"}}")) {
             assertFalse(withItems(bad).isUsable(), bad);
         }
