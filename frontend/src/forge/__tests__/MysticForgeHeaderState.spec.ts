@@ -35,7 +35,7 @@ vi.mock('../useMysticForge', async (importOriginal) => {
       currentProject: ref<ForgeProject | null>(null), project: ref(null),
       selectedPaths: ref([]), filtered: ref([]), visible: ref([]), hiddenByFilters: ref(0), subtypeOptions: ref([]), rarityOptions: ref([]),
       tab: ref('ALL'), subtype: ref(''), rarity: ref(''), query: ref(''), targetText: ref('1'), settings: ref({}),
-      preferencesUnavailable: ref(false),
+      preferencesUnavailable: ref(false), favoriteCount: ref(0), isFavorite: () => false, toggleFavorite: () => {},
       retry, retryCatalogue, activate: vi.fn(), deactivate: vi.fn(), back: vi.fn(), open: vi.fn(), resetToDefaults: vi.fn(),
       setQuery: vi.fn(), setTab: vi.fn(), setSubtype: vi.fn(), setRarity: vi.fn(), setTarget: vi.fn(), setSettings: vi.fn(), showMore: vi.fn(),
       showHiddenByFilters: vi.fn()
