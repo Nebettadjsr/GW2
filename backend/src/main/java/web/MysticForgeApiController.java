@@ -330,7 +330,7 @@ public class MysticForgeApiController {
                     false, 0, true, List.of(), null, List.of(), List.of(), null, null, null, null, freshness,
                     settingsDto(settings), null, null, 0, null, List.of(), null, null, List.of(), List.of(), null, null, List.of(), List.of()));
         }
-        return ResponseEntity.ok(toProject(outcome.data(), freshness));
+        return ResponseEntity.ok(toProject(outcome.data(), freshness, catalog.get().acquisitions()));
     }
 
     static craft.ForgeSettings settings(ProjectRequest r) {
@@ -354,6 +354,11 @@ public class MysticForgeApiController {
     }
 
     static Project toProject(CraftingProfitService.ForgeProjectData d, CalculationFreshnessDto freshness) {
+        return toProject(d, freshness, Map.of());
+    }
+
+    static Project toProject(CraftingProfitService.ForgeProjectData d, CalculationFreshnessDto freshness,
+                             Map<Integer, List<craft.ItemAcquisition>> acquisitions) {
         ForgeProjectPlanner.Project p = d.project();
         Map<Integer, ItemRepository.ItemInfo> info = d.items();
         List<ShoppingDto> shopping = new ArrayList<>();
@@ -457,7 +462,7 @@ public class MysticForgeApiController {
         Long guaranteed = d.referenceOnly() || cmpOverflow || p.guaranteedOutput() < 0 ? null : p.guaranteedOutput();
         return new Project(p.recipeId(), item(p.outputItemId(), info), outcome, "OUTPUT_QUANTITY",
                 d.requestedTarget(), p.batches(), guaranteed, complete, reason,
-                d.walletKnown(), p.knownCopper(), !p.unpricedItemIds().isEmpty() || categoryGap(p) || !complete || partialLine, unpriced, node(p.tree(), info, d.referenceOnly(), stepPositions(p)), shopping,
+                d.walletKnown(), p.knownCopper(), !p.unpricedItemIds().isEmpty() || categoryGap(p) || !complete || partialLine, unpriced, node(p.tree(), info, d.referenceOnly(), stepPositions(p), acquisitions), shopping,
                 cur, note, d.referenceOnly() ? null : seed, econ, notes, freshness, settingsDto(p.settings()), ownValue, cloverDto,
                 p.rootOwned(), cmp, p.items().stream().filter(l -> l.fromOwned() > 0)
                         .map(l -> new OwnedItemDto(item(l.itemId(), info), l.fromOwned(),
@@ -544,20 +549,21 @@ public class MysticForgeApiController {
     }
 
     private static NodeDto node(ForgeProjectPlanner.Node n, Map<Integer, ItemRepository.ItemInfo> info, boolean referenceRoot,
-                                Map<Integer, Integer> steps) {
+                                Map<Integer, Integer> steps, Map<Integer, List<craft.ItemAcquisition>> acquisitions) {
         if (n == null) return null;
         List<NodeDto> kids = new ArrayList<>();
-        n.children().forEach(c -> kids.add(node(c, info, false, steps)));
+        n.children().forEach(c -> kids.add(node(c, info, false, steps, acquisitions)));
         // A random reference root claims no output: its nominal quantity is neither needed, owned nor to craft.
         if (referenceRoot) {
             return new NodeDto(item(n.itemId(), info), 0, 0, 0, 0, 0,
                     n.recipeId(), n.source() == null ? null : n.source().name(), n.crafts(), n.minRating(), n.disciplines(),
-                    n.cutoff(), kids, n.recipeKnown(), n.performable(), n.assignedCharacter(), n.hint(), 0, 0, null);
+                    n.cutoff(), kids, n.recipeKnown(), n.performable(), n.assignedCharacter(), n.hint(), 0, 0, null, List.of());
         }
         return new NodeDto(item(n.itemId(), info), n.needed(), n.fromOwned(), n.fromSurplus(), n.toCraft(), n.toAcquire(),
                 n.recipeId(), n.source() == null ? null : n.source().name(), n.crafts(), n.minRating(), n.disciplines(),
                 n.cutoff(), kids, n.recipeKnown(), n.performable(), n.assignedCharacter(), n.hint(), n.produced(), n.newSurplus(),
-                n.recipeId() == null ? null : steps.get(n.recipeId()));
+                n.recipeId() == null ? null : steps.get(n.recipeId()),
+                n.recipeId() == null && kids.isEmpty() ? acquisitions.getOrDefault(n.itemId(), List.of()) : List.of());
     }
 
     private static Map<Integer, Integer> stepPositions(ForgeProjectPlanner.Project p) {

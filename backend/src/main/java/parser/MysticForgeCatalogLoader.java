@@ -6,6 +6,7 @@ import craft.CategoryRequirement;
 import craft.CategoryRules;
 import craft.ExpectedYield;
 import craft.Ingredient;
+import craft.ItemAcquisition;
 import craft.MysticForgeCatalog;
 import craft.Recipe;
 import craft.RecipeSource;
@@ -37,6 +38,9 @@ public final class MysticForgeCatalogLoader {
     private static final String UNKNOWN_QUANTITY = "UNKNOWN_QUANTITY";
     private static final String RANDOM_ITEM = "RANDOM_ITEM";
     private static final Pattern DECIMAL = Pattern.compile("\\d{1,6}(\\.\\d{1,6})?");
+
+    /** Marker for a malformed acquisition source; declared before {@link #BUNDLED} so class initialisation can use it. */
+    private static final ItemAcquisition.Source NOT_A_SOURCE = new ItemAcquisition.Source("", "", null);
 
     private static final MysticForgeCatalog BUNDLED = load(RESOURCE);
 
@@ -86,7 +90,8 @@ public final class MysticForgeCatalogLoader {
             return failed("not a schema 3 catalog", null);
         }
         Map<Integer, MysticForgeCatalog.CatalogItem> items = new TreeMap<>();
-        String itemsProblem = itemsProblem(root.path("items"), items);
+        Map<Integer, List<ItemAcquisition>> acquisitions = new TreeMap<>();
+        String itemsProblem = itemsProblem(root.path("items"), items, acquisitions);
         if (itemsProblem != null) return failed(itemsProblem, null);
         Map<Integer, Integer> idCounts = new HashMap<>();
         for (JsonNode r : root.path("recipes")) {
@@ -121,14 +126,15 @@ public final class MysticForgeCatalogLoader {
         var coverage = new MysticForgeCatalog.Coverage(sourceRows, out.size(), fixed, expected, excluded);
         JsonNode src = root.path("source");
         return new MysticForgeCatalog(out, provenance, coverage, src.path("name").asText("") + " " + src.path("url").asText(""),
-                src.path("license").asText(""), MysticForgeCatalog.STATUS_OK, items);
+                src.path("license").asText(""), MysticForgeCatalog.STATUS_OK, items, acquisitions);
     }
 
     /**
      * Reads the item table {@code {"<id>": {name, icon, rarity, type, subtype, weightClass, source API|WIKI}}} into {@code out}; the
      * text fields may be null. Returns the problem when the table or an entry is malformed, else null.
      */
-    private static String itemsProblem(JsonNode table, Map<Integer, MysticForgeCatalog.CatalogItem> out) {
+    private static String itemsProblem(JsonNode table, Map<Integer, MysticForgeCatalog.CatalogItem> out,
+                                       Map<Integer, List<ItemAcquisition>> acquisitions) {
         if (!table.isObject()) return "catalog has no item table";
         for (var e : (Iterable<Map.Entry<String, JsonNode>>) table::fields) {
             if (!e.getKey().matches("[1-9]\\d{0,9}")) return "item table key is not a positive id: " + e.getKey();
@@ -143,8 +149,77 @@ public final class MysticForgeCatalogLoader {
             out.put(Integer.parseInt(e.getKey()), new MysticForgeCatalog.CatalogItem(n.get("name").textValue(), n.get("icon").textValue(),
                     n.get("rarity").textValue(), n.get("type").textValue(), n.get("subtype").textValue(),
                     n.get("weightClass").textValue(), source));
+            JsonNode acquisition = n.get("acquisition");
+            if (acquisition != null) {
+                List<ItemAcquisition> list = new ArrayList<>();
+                if (!acquisition.isArray()) return "item " + e.getKey() + " has a malformed acquisition";
+                for (JsonNode a : acquisition) {
+                    ItemAcquisition entry = acquisitionEntry(a);
+                    if (entry == null) return "item " + e.getKey() + " has a malformed acquisition";
+                    list.add(entry);
+                }
+                if (!list.isEmpty()) acquisitions.put(Integer.parseInt(e.getKey()), list);
+            }
         }
         return null;
+    }
+
+    /**
+     * One acquisition entry {@code {kind, name, link, icon, category, requirements, prerequisite, cost, disciplines, level}};
+     * null when any part is malformed (the catalogue is then unavailable).
+     */
+    private static ItemAcquisition acquisitionEntry(JsonNode a) {
+        if (!a.isObject() || !text(a, "name") || !text(a, "link") || !textOrNull(a, "icon")) return null;
+        if (!a.path("kind").isTextual() || !ItemAcquisition.KINDS.contains(a.path("kind").textValue())) return null;
+        JsonNode level = a.get("level");
+        if (level == null || !(level.isNull() || level.isInt() && level.intValue() >= 0)) return null;
+        ItemAcquisition.Source category = acquisitionSource(a.get("category"));
+        ItemAcquisition.Source prerequisite = acquisitionSource(a.get("prerequisite"));
+        if (category == NOT_A_SOURCE || prerequisite == NOT_A_SOURCE) return null;
+        List<ItemAcquisition.Requirement> requirements = new ArrayList<>();
+        JsonNode reqs = a.get("requirements");
+        if (reqs == null || !reqs.isArray()) return null;
+        for (JsonNode r : reqs) {
+            JsonNode id = r.get("itemId");
+            if (!r.isObject() || id == null || !(id.isNull() || posInt(id)) || !text(r, "name") || !posInt(r.path("count"))
+                    || !text(r, "link") || !textOrNull(r, "icon")) return null;
+            requirements.add(new ItemAcquisition.Requirement(id.isNull() ? null : id.intValue(), r.path("name").textValue(),
+                    r.path("count").intValue(), r.path("link").textValue(), r.path("icon").textValue()));
+        }
+        List<ItemAcquisition.Cost> costs = new ArrayList<>();
+        JsonNode cs = a.get("cost");
+        if (cs == null || !cs.isArray()) return null;
+        for (JsonNode c : cs) {
+            if (!c.isObject() || !posInt(c.path("count")) || !text(c, "name") || !text(c, "link") || !textOrNull(c, "icon")) return null;
+            costs.add(new ItemAcquisition.Cost(c.path("count").intValue(), c.path("name").textValue(),
+                    c.path("link").textValue(), c.path("icon").textValue()));
+        }
+        List<ItemAcquisition.Discipline> disciplines = new ArrayList<>();
+        JsonNode ds = a.get("disciplines");
+        if (ds == null || !ds.isArray()) return null;
+        for (JsonNode d : ds) {
+            if (!d.isObject() || !text(d, "name") || !textOrNull(d, "icon")) return null;
+            disciplines.add(new ItemAcquisition.Discipline(d.path("name").textValue(), d.path("icon").textValue()));
+        }
+        return new ItemAcquisition(a.path("kind").textValue(), a.path("name").textValue(), a.path("link").textValue(),
+                a.path("icon").textValue(), category, requirements, prerequisite, costs, disciplines,
+                level.isNull() ? null : level.intValue());
+    }
+
+    /** null for an absent/null node, {@link #NOT_A_SOURCE} when malformed. */
+    private static ItemAcquisition.Source acquisitionSource(JsonNode n) {
+        if (n == null) return NOT_A_SOURCE;
+        if (n.isNull()) return null;
+        if (!n.isObject() || !text(n, "name") || !text(n, "link") || !textOrNull(n, "icon")) return NOT_A_SOURCE;
+        return new ItemAcquisition.Source(n.path("name").textValue(), n.path("link").textValue(), n.path("icon").textValue());
+    }
+
+    private static boolean text(JsonNode n, String field) {
+        return n.path(field).isTextual() && !n.path(field).textValue().isBlank();
+    }
+
+    private static boolean textOrNull(JsonNode n, String field) {
+        return n.has(field) && (n.get(field).isNull() || n.get(field).isTextual());
     }
 
     private static ExpectedYield.MeanSource meanSource(JsonNode y) {

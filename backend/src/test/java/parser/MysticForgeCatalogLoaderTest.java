@@ -175,6 +175,46 @@ class MysticForgeCatalogLoaderTest {
         assertEquals(1, c.recipes().size());
     }
 
+    private static final String ITEM_HEAD = "\"name\":null,\"icon\":null,\"rarity\":null,\"type\":null,\"subtype\":null,\"weightClass\":null,\"source\":\"API\"";
+    private static final String VENDOR = "{\"kind\":\"VENDOR\",\"name\":\"Asmund\",\"link\":\"https://w/Asmund\",\"icon\":null,"
+            + "\"category\":null,\"requirements\":[{\"itemId\":null,\"name\":\"Ingot\",\"count\":2,\"link\":\"https://w/I\",\"icon\":null}],"
+            + "\"prerequisite\":{\"name\":\"Pre\",\"link\":\"https://w/P\",\"icon\":null},"
+            + "\"cost\":[{\"count\":24,\"name\":\"Karma\",\"link\":\"https://w/K\",\"icon\":null}],\"disciplines\":[{\"name\":\"Chef\",\"icon\":null}],\"level\":400}";
+
+    @Test
+    void validAcquisitionEntryIsLoadedAndItemsWithoutEntriesAreAbsent() throws Exception {
+        MysticForgeCatalog c = withItems("{\"5\":{" + ITEM_HEAD + ",\"acquisition\":[" + VENDOR + "]},\"6\":{" + ITEM_HEAD + ",\"acquisition\":[]},"
+                + "\"7\":{" + ITEM_HEAD + "}}");
+        assertTrue(c.isUsable(), c.status());
+        assertEquals(java.util.Set.of(5), c.acquisitions().keySet());
+        var a = c.acquisitions().get(5).get(0);
+        assertEquals("VENDOR", a.kind());
+        assertEquals("Asmund", a.name());
+        assertNull(a.category());
+        assertEquals("Pre", a.prerequisite().name());
+        assertEquals(new craft.ItemAcquisition.Requirement(null, "Ingot", 2, "https://w/I", null), a.requirements().get(0));
+        assertEquals(new craft.ItemAcquisition.Cost(24, "Karma", "https://w/K", null), a.cost().get(0));
+        assertEquals(List.of(new craft.ItemAcquisition.Discipline("Chef", null)), a.disciplines());
+        assertEquals(400, a.level());
+    }
+
+    @Test
+    void malformedAcquisitionEntriesMakeTheCatalogUnavailable() throws Exception {
+        for (String bad : List.of(VENDOR.replace("VENDOR", "GIFT"), VENDOR.replace("\"Asmund\"", "\"\""), VENDOR.replace("\"count\":24", "\"count\":0"),
+                VENDOR.replace("\"disciplines\":[{\"name\":\"Chef\"", "\"disciplines\":[{\"name\":5"), VENDOR.replace("\"level\":400", "\"level\":\"400\""),
+                VENDOR.replace("\"cost\":[", "\"costs\":["), "\"VENDOR\"")) {
+            assertFalse(withItems("{\"5\":{" + ITEM_HEAD + ",\"acquisition\":[" + bad + "]}}").isUsable(), bad);
+        }
+        assertFalse(withItems("{\"5\":{" + ITEM_HEAD + ",\"acquisition\":{}}}").isUsable());
+    }
+
+    @Test
+    void bundledCatalogCarriesTheSparkOfSentienceAchievement() {
+        var entries = MysticForgeCatalogLoader.bundled().acquisitions().get(81729);
+        assertEquals("ACHIEVEMENT", entries.get(0).kind());
+        assertEquals("Aurora II: Empowering", entries.get(0).name());
+    }
+
     @Test
     void malformedItemTablesMakeTheCatalogUnavailable() throws Exception {
         String ok = "\"name\":null,\"icon\":null,\"rarity\":null,\"type\":null,\"subtype\":null";

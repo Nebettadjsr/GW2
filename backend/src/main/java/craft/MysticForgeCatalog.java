@@ -39,6 +39,7 @@ public final class MysticForgeCatalog {
     private final String license;
     private final String status;
     private final Map<Integer, CatalogItem> items;
+    private final Map<Integer, List<ItemAcquisition>> acquisitions;
     private final String fingerprint;
 
     public MysticForgeCatalog(List<Recipe> recipes, int excludedCount, String source) {
@@ -55,7 +56,14 @@ public final class MysticForgeCatalog {
 
     public MysticForgeCatalog(List<Recipe> recipes, Map<Integer, Provenance> provenance, Coverage coverage,
                               String source, String license, String status, Map<Integer, CatalogItem> items) {
+        this(recipes, provenance, coverage, source, license, status, items, Map.of());
+    }
+
+    public MysticForgeCatalog(List<Recipe> recipes, Map<Integer, Provenance> provenance, Coverage coverage,
+                              String source, String license, String status, Map<Integer, CatalogItem> items,
+                              Map<Integer, List<ItemAcquisition>> acquisitions) {
         this.items = Map.copyOf(items);
+        this.acquisitions = Map.copyOf(acquisitions);
         this.recipes = List.copyOf(recipes);
         this.provenance = Map.copyOf(provenance);
         this.coverage = coverage;
@@ -73,6 +81,8 @@ public final class MysticForgeCatalog {
     public List<Recipe> recipes() { return recipes; }
     /** The catalogue's item table by item id (no consumer yet); empty for an unavailable catalogue. */
     public Map<Integer, CatalogItem> items() { return items; }
+    /** Wiki acquisition entries by item id, display only; items without entries are absent. */
+    public Map<Integer, List<ItemAcquisition>> acquisitions() { return acquisitions; }
     public int excludedCount() { return coverage.sourceRows() - coverage.includedRecipes(); }
     public String source() { return source; }
 
