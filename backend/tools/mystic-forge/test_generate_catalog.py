@@ -450,6 +450,136 @@ class Items(unittest.TestCase):
             self.assertTrue(any(r["outputItemId"] == int(i) for r in cat["recipes"]))
 
 
+class Acquisition(unittest.TestCase):
+    """Small captured sample (fixtures/acquisition-sample.json, same format as source/acquisition-pages.json.gz): the Acquisition
+    sections of Spark of Sentience (achievement), Eldritch Scroll (vendor), Bolt of Silk (crafting) and Piece of Candy Corn (none of
+    them), plus the achievement/prerequisite/collection pages they link to."""
+
+    def setUp(self):
+        import json
+        with open(os.path.join(g.HERE, "fixtures", "acquisition-sample.json"), encoding="utf-8") as f:
+            self.snap = json.load(f)
+
+    def classify(self, key, ids_by_name=None):
+        e = self.snap["items"][key]
+        return g.classify_acquisition(e["title"].replace("_", " "), e["html"], self.snap["linked"], ids_by_name or {})
+
+    def test_spark_of_sentience_is_an_achievement_with_requirement_and_prerequisite(self):
+        (entry,) = self.classify("1", {"Xunlai Electrum Ingot": 77})
+        self.assertEqual((entry["kind"], entry["name"]), ("ACHIEVEMENT", "Aurora II: Empowering"))
+        self.assertEqual(entry["link"], "https://wiki.guildwars2.com/wiki/Aurora_II:_Empowering")
+        self.assertTrue(entry["icon"].endswith("/images/4/4e/Chest_icon.png"))
+        self.assertEqual(entry["category"]["name"], "Legendary Trinkets")
+        self.assertTrue(entry["category"]["link"].startswith("https://wiki.guildwars2.com/wiki/Legendary_Trinkets"))
+        self.assertEqual(entry["requirements"], [{
+            "itemId": 77, "name": "Xunlai Electrum Ingot", "count": 21,
+            "link": "https://wiki.guildwars2.com/wiki/Xunlai_Electrum_Ingot",
+            "icon": "https://wiki.guildwars2.com/images/b/bf/Xunlai_Electrum_Ingot.png"}])
+        self.assertEqual(entry["prerequisite"]["name"], "Aurora: Awakening")
+        self.assertEqual(entry["prerequisite"]["link"], "https://wiki.guildwars2.com/wiki/Aurora:_Awakening")
+        self.assertTrue(entry["prerequisite"]["icon"])
+        self.assertEqual((entry["cost"], entry["disciplines"], entry["level"]), ([], [], None))
+
+    def test_vendor_rows_give_cost_with_count_name_link_and_icon(self):
+        entries = self.classify("2")
+        self.assertEqual({e["kind"] for e in entries}, {"VENDOR"})
+        self.assertEqual(entries[0]["name"], "Miyani")
+        self.assertEqual(entries[0]["cost"], [{"count": 50, "name": "Spirit Shard", "link": "https://wiki.guildwars2.com/wiki/Spirit_Shard",
+                                               "icon": "https://wiki.guildwars2.com/images/6/63/Spirit_Shard.png"}])
+
+    def test_recipe_box_gives_disciplines_with_icons_and_level(self):
+        (entry,) = self.classify("3")
+        self.assertEqual(entry["kind"], "CRAFTING")
+        self.assertEqual([d["name"] for d in entry["disciplines"]], ["Armorsmith", "Leatherworker", "Scribe", "Tailor"])
+        self.assertTrue(all(d["icon"].startswith("https://wiki.guildwars2.com/images/") for d in entry["disciplines"]))
+        self.assertEqual(entry["level"], 300)
+
+    def test_unclassifiable_page_or_missing_section_is_one_other_entry_with_the_wiki_link_only(self):
+        for html in (self.snap["items"]["4"]["html"], ""):
+            (entry,) = g.classify_acquisition("Piece of Candy Corn", html, {}, {})
+            self.assertEqual((entry["kind"], entry["link"]), ("OTHER", "https://wiki.guildwars2.com/wiki/Piece_of_Candy_Corn"))
+            self.assertEqual((entry["requirements"], entry["cost"], entry["prerequisite"]), ([], [], None))
+
+    def test_icon_urls_are_direct_file_urls(self):
+        self.assertEqual(g.icon_url("/images/thumb/6/63/Spirit_Shard.png/20px-Spirit_Shard.png"), "https://wiki.guildwars2.com/images/6/63/Spirit_Shard.png")
+        self.assertEqual(g.icon_url("/images/a/a4/Spark_of_Sentience.png"), "https://wiki.guildwars2.com/images/a/a4/Spark_of_Sentience.png")
+        self.assertIsNone(g.icon_url("/skins/x.gif"))
+
+    RECIPES = [{"outputItemId": 5, "ingredients": [[1, 1], [2, 1], [5, 1]], "outputs": [{"itemId": 8}]},
+               {"outputItemId": 9, "ingredients": [[8, 1], [3, 1], [4, 1]]}]
+
+    def catalogue(self):
+        names = {"1": "Spark of Sentience", "2": "Eldritch Scroll", "3": "Bolt of Silk", "4": "Piece of Candy Corn", "5": "Out", "8": "Alt", "9": "Out2"}
+        return {"recipes": self.RECIPES, "items": {k: {"name": v} for k, v in names.items()}}
+
+    def test_only_ingredients_that_no_catalogue_recipe_produces_get_entries(self):
+        self.assertEqual(g.acquisition_ids(self.RECIPES), [1, 2, 3, 4])
+        cat = self.catalogue()
+        found = g.apply_acquisition(cat, self.snap)
+        self.assertEqual(sorted(found), ["1", "2", "3", "4"])
+        self.assertEqual(cat["items"]["1"]["acquisition"][0]["kind"], "ACHIEVEMENT")
+        self.assertNotIn("acquisition", cat["items"]["5"])
+        self.assertNotIn("acquisition", cat["items"]["8"])
+        self.assertEqual(cat["recipes"], self.RECIPES)  # display only: recipes and quantities are untouched
+
+    def test_snapshot_without_an_ingredient_aborts(self):
+        del self.snap["items"]["3"]
+        with self.assertRaises(SystemExit):
+            g.apply_acquisition(self.catalogue(), self.snap)
+
+    def test_report_counts_each_kind_and_lists_every_other_item(self):
+        cat = self.catalogue()
+        report = g.acquisition_report(g.apply_acquisition(cat, self.snap), cat)
+        self.assertIn("ACHIEVEMENT 1, VENDOR 4, CRAFTING 1, OTHER 1", report)
+        self.assertIn("OTHER items (1):", report)
+        self.assertIn("Piece of Candy Corn  https://wiki.guildwars2.com/wiki/Piece_of_Candy_Corn", report)
+
+    def test_without_a_snapshot_the_catalogue_has_no_acquisition_fields_and_check_input_is_unchanged(self):
+        import json
+        with open(os.path.join(g.SRC, "verified-facts.json"), encoding="utf-8") as f, open(g.OUT, encoding="utf-8") as c:
+            facts, catalogue = json.load(f), json.load(c)
+        if not os.path.exists(os.path.join(g.SRC, g.ACQ_FILE)):
+            self.assertIsNone(g.load_acquisition(facts))
+            self.assertFalse(any("acquisition" in v for v in catalogue["items"].values()))
+
+    def test_snapshot_pin_is_enforced(self):
+        import json
+        facts = {"capture": {}}
+        old = g.SRC
+        with tempfile.TemporaryDirectory() as d:
+            g.SRC = d
+            try:
+                self.assertIsNone(g.load_acquisition(facts))
+                facts["capture"]["acquisitionPagesSha256"] = "0" * 64
+                with self.assertRaises(SystemExit):  # pinned but missing
+                    g.load_acquisition(facts)
+                with open(os.path.join(d, g.ACQ_FILE), "wb") as f:
+                    f.write(g.gzip.compress(json.dumps(self.snap).encode()))
+                with self.assertRaises(SystemExit):  # wrong hash
+                    g.load_acquisition(facts)
+                facts["capture"]["acquisitionPagesSha256"] = g.sha256(os.path.join(d, g.ACQ_FILE))
+                self.assertEqual(g.load_acquisition(facts)["items"].keys(), self.snap["items"].keys())
+            finally:
+                g.SRC = old
+
+    def test_capture_fetches_item_pages_then_the_achievement_prerequisite_and_collection_pages(self):
+        pages = {"Spark_of_Sentience": "<p>x</p>" + self.snap["items"]["1"]["html"], "Aurora II: Empowering": "x",
+                 "Aurora: Awakening": "x", "Xunlai Electrum Ingot": '<a class="infobox-icon"> <img src="/images/b/bf/X.png">'}
+        asked = []
+
+        def fetch(params):
+            asked.append(params["page"])
+            if params["page"] == "Aurora II: Empowering":
+                return {"parse": {"text": {"*": self.snap["linked"]["Aurora II: Empowering"]["collection"]}}}
+            return {"parse": {"text": {"*": pages[params["page"]]}}} if params["page"] in pages else {"error": {"code": "missingtitle"}}
+
+        snap = g.capture_acquisition([(1, "Spark_of_Sentience")], fetch=fetch, pause=lambda s: None)
+        self.assertEqual(asked[0], "Spark_of_Sentience")
+        self.assertIn("Aurora: Awakening", snap["linked"])
+        self.assertIn("Xunlai Electrum Ingot", snap["linked"])  # named by the achievement's collection note
+        self.assertEqual(snap["items"]["1"]["title"], "Spark_of_Sentience")
+
+
 class Pins(unittest.TestCase):
     def test_pinned_hashes_match_the_committed_capture_and_a_mismatch_aborts(self):
         import json
