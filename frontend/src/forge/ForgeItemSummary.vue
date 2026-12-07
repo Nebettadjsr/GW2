@@ -79,7 +79,7 @@ const sellPrice = computed(() => summaryQuotes.value?.sell ?? props.row.buyUnitC
     <header class="item-summary__title">
       <ItemIcon :icon-url="row.iconUrl" :item-id="row.outputItemId" :size="40" loading="eager" />
       <h2 class="sub-title" :data-rarity="data?.item?.rarity ?? row.rarity" :style="{ color: itemRarityColor(data?.item?.rarity ?? row.rarity) }">{{ forgeItemName(row.name) }}</h2>
-      <ForgeStarButton v-if="!compact" :favorite="favorite === true" data-test="forge-detail-star" @toggle="emit('toggleFavorite')" />
+      <ForgeStarButton :favorite="favorite === true" data-test="forge-detail-star" @toggle="emit('toggleFavorite')" />
       <a v-if="row.wikiUrl" :href="row.wikiUrl" target="_blank" rel="noopener noreferrer">Wiki</a>
     </header>
     <dl class="item-facts">

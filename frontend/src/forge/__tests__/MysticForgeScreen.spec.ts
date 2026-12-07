@@ -1143,7 +1143,7 @@ describe('lifecycle races, labels and reference-only Clover', () => {
     w.unmount()
   })
 
-  it('shows the actual produced quantity and kept surplus of a crafted batch in the backend instruction', async () => {
+  it('shows the actual produced quantity of a crafted batch but no extra-batch-units hint', async () => {
     const api: MysticForgeApi = { async loadCatalogue() { return catalogue }, async loadProject(_id, target) {
       return project(target, { craftingSteps: [
         step(20796, "Philosopher's Stone", { recipeId: 4321, recipeSource: 'CRAFT', crafts: 2, produced: 10, newSurplus: 5, assignedCharacter: 'Tester' }),
@@ -1155,7 +1155,7 @@ describe('lifecycle races, labels and reference-only Clover', () => {
     await flushPromises()
     const text = w.findAll('[data-test="forge-crafting-step"]')[0]!.text()
     expect(text).toContain('Craft10')
-    expect(text).toContain('5 extra batch units available for later steps')
+    expect(text).not.toContain('extra batch units')
     expect(text).toContain('Tester')
     w.unmount()
   })
