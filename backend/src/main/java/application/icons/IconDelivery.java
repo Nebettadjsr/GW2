@@ -125,11 +125,25 @@ public class IconDelivery {
             return unavailable("icon metadata is unavailable");
         }
 
+        // The Mystic Forge names its icons from the bundled catalogue, so that source is the second candidate
+        // when the retained one is absent or derives another key. The same acceptance and key checks apply.
+        Optional<String> catalogueSource = Optional.ofNullable(
+                parser.MysticForgeCatalogLoader.bundled().items().get(request.itemId())).map(item -> item.icon());
+        if (catalogueSource.isPresent() && !matches(retainedSource, request)
+                && matches(catalogueSource, request)) {
+            return acquireMatching(catalogueSource.get(), request.sourceKey(), request.extension(), "item");
+        }
         if (retainedSource.isEmpty()) {
             return new IconDeliveryResult.NotFound("no retained icon metadata for this item");
         }
 
         return acquireMatching(retainedSource.get(), request.sourceKey(), request.extension(), "item");
+    }
+
+    private static boolean matches(Optional<String> rawSource, ItemIconUrls.ItemIconRequest request) {
+        return rawSource.flatMap(IconSourcePolicy::accept)
+                .filter(src -> src.sourceKey().equals(request.sourceKey()) && src.extension().equals(request.extension()))
+                .isPresent();
     }
 
     /**

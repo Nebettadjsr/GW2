@@ -34,7 +34,7 @@ class ForgeItemSummaryApiControllerTest {
 
     @Test
     void summaryUsesTheCatalogueItemAndIsNeverCompleting() throws Exception {
-        var out = controller(Map.of(500, new MysticForgeCatalog.CatalogItem("Wing", "i", "Legendary", "Weapon", "LongBow", "API")))
+        var out = controller(Map.of(500, new MysticForgeCatalog.CatalogItem("Wing", "i", "Legendary", "Weapon", "LongBow", null, "API")))
                 .summary(500);
         assertEquals("Weapon", out.item().type());
         assertEquals("LongBow", out.item().subtype());
@@ -46,7 +46,7 @@ class ForgeItemSummaryApiControllerTest {
 
     @Test
     void itemWithNullFieldsYieldsASummaryWithNullFieldsNotAnError() throws Exception {
-        var out = controller(Map.of(106941, new MysticForgeCatalog.CatalogItem(null, null, null, null, null, "WIKI")))
+        var out = controller(Map.of(106941, new MysticForgeCatalog.CatalogItem(null, null, null, null, null, null, "WIKI")))
                 .summary(106941);
         assertTrue(out.item() != null);
         assertNull(out.item().type());

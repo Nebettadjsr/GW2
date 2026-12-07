@@ -125,7 +125,7 @@ class MysticForgeApiControllerTest {
     void catalogueNeverCompletesItemMetadataAndKeepsUnknownFieldsNull() throws Exception {
         Recipe infusion = new Recipe(-1, 106941, 1, 0, "", List.of(new Ingredient(1, 2)), List.of(), RecipeSource.MYSTIC_FORGE);
         var catalog = new MysticForgeCatalog(List.of(infusion), Map.of(), new MysticForgeCatalog.Coverage(1, 1, 1, 0, Map.of()),
-                "src", "lic", "ok", Map.of(106941, new MysticForgeCatalog.CatalogItem(null, null, null, null, null, "WIKI")));
+                "src", "lic", "ok", Map.of(106941, new MysticForgeCatalog.CatalogItem(null, null, null, null, null, null, "WIKI")));
         var demanded = new java.util.ArrayList<Set<Integer>>();
         var tasks = new java.util.ArrayList<String>();
         var controller = new MysticForgeApiController(null, null, () -> catalog, new TpPriceRepository() {

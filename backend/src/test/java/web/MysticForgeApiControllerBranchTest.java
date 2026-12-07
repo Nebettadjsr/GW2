@@ -369,7 +369,7 @@ class MysticForgeApiControllerBranchTest {
         out.recipes().stream().filter(r -> r.recipeId() < 0 && r.recipeId() > -10).forEach(r -> rows.put(r.recipeId(), r));
         assertEquals("OTHER", rows.get(-1).category(), "name starts with Gift of");
         assertEquals("ARMOR", rows.get(-2).category());
-        assertNull(rows.get(-2).weightClass(), "weight class is not a catalogue item field, so it is unknown (was read from the items table)");
+        assertEquals("Heavy", rows.get(-2).weightClass());
         assertNull(rows.get(-2).buyUnitCopper(), "a null bid is withheld");
         assertNull(rows.get(-2).sellUnitCopper(), "a negative ask is withheld");
         assertEquals("MATERIALS", rows.get(-3).category());

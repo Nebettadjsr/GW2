@@ -17,7 +17,7 @@ or malformed batch aborts BEFORE any file is replaced. Both new captures are ful
 staged next to their targets first; the two final renames are sequential (each atomic), so this is NOT a multi-file
 atomic commit. Refresh never regenerates the catalog and never edits verified-facts.json: it prints the new hashes and
 a review step (re-verify the facts/means, update "capture", then run the generator).
-Item table: source/item-metadata.json.gz pins name, icon, rarity, type and subtype of every item id the catalogue uses
+Item table: source/item-metadata.json.gz pins name, icon, rarity, type, subtype and weight class of every item id the catalogue uses
 (GET /v2/items in batches of 200; an id the API does not know falls back to its GW2 Wiki page, fields the wiki does not
 give stay null). It is hash-pinned in verified-facts.json ("itemMetadataSha256") and written into catalog.json as "items".
   python3 backend/tools/mystic-forge/generate_catalog.py --refresh-items   # network; re-captures only the item file
@@ -476,11 +476,11 @@ def used_item_ids(recipes, facts):
     return sorted(i for i in ids if 0 < i < INFUSION_ID_BASE)
 
 
-ITEM_FIELDS = ("name", "icon", "rarity", "type", "subtype", "source")
+ITEM_FIELDS = ("name", "icon", "rarity", "type", "subtype", "weightClass", "source")
 
 
 def item_table(recipes, facts, item_meta):
-    """{id string: {name, icon, rarity, type, subtype, source}} for every used id; an id without a captured entry aborts."""
+    """{id string: {name, icon, rarity, type, subtype, weightClass, source}} for every used id; an id without a captured entry aborts."""
     if item_meta is None:
         return {}
     captured = item_meta["items"]
@@ -499,8 +499,10 @@ def item_table(recipes, facts, item_meta):
 def api_item(entry):
     details = entry.get("details") if isinstance(entry.get("details"), dict) else {}
     sub = details.get("type")
+    weight = details.get("weight_class")
     return {"name": entry.get("name") or None, "icon": entry.get("icon") or None, "rarity": entry.get("rarity") or None,
-            "type": entry.get("type") or None, "subtype": sub if isinstance(sub, str) and sub else None, "source": "API"}
+            "type": entry.get("type") or None, "subtype": sub if isinstance(sub, str) and sub else None,
+            "weightClass": weight if isinstance(weight, str) and weight else None, "source": "API"}
 
 
 def fetch_api_items(ids, tries=3, timeout=30):
@@ -528,7 +530,7 @@ def wiki_item(item_id, fetch=fetch_json):
     """Item of an id the API does not know, from the GW2 Wiki: name = SMW "Has canonical name" of the item's subobject, rarity and
     icon from the infobox of its page (icon: the infobox image, else the page's own default file, resolved to a direct URL).
     What the wiki does not give stays null."""
-    item = {"name": None, "icon": None, "rarity": None, "type": None, "subtype": None, "source": "WIKI"}
+    item = {"name": None, "icon": None, "rarity": None, "type": None, "subtype": None, "weightClass": None, "source": "WIKI"}
     j = fetch({"action": "ask", "format": "json", "query": "[[Has game id::%d]]|?Has canonical name|limit=2" % item_id})
     results = j.get("query", {}).get("results") if isinstance(j, dict) else None
     if not isinstance(results, dict):

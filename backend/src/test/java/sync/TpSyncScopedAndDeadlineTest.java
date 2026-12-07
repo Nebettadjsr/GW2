@@ -166,15 +166,15 @@ class TpSyncScopedAndDeadlineTest {
     }
 
     @Test
-    void forgeVariantFetchesAccountItemsPlusTradeableForgeIdsAndCompletesMetadataForEveryPositiveForgeId() throws Exception {
+    void forgeVariantFetchesAccountItemsPlusTradeableForgeIdsAndCompletesNoMetadata() throws Exception {
         seedCatalog();
         TpSync.syncTpPricesForProfit(AccountScope.of(ACCOUNT_A), new HashSet<>(List.of(40, 41, -5)));
         assertEquals(Set.of(10, 11, 40), priced(), "41 is not tradeable and -5 is not an item id");
-        assertEquals(List.of(List.of(40, 41)), metadataBatches, "one batched completion over the positive Forge ids only");
+        assertTrue(metadataBatches.isEmpty(), "the Forge reads item data from the catalogue: no metadata completion");
         try (Statement st = admin.createStatement();
              ResultSet rs = st.executeQuery("SELECT name FROM items WHERE item_id = 41")) {
             assertTrue(rs.next());
-            assertEquals("Item 41", rs.getString(1));
+            assertNull(rs.getString(1), "the items row stays as it was; nothing was completed");
         }
     }
 
@@ -194,7 +194,7 @@ class TpSyncScopedAndDeadlineTest {
         TpSync.syncTpPricesForIds(Set.of(10, 11, 12, 20));
         assertEquals(Set.of(10, 20), fetchedIds(), "11 is fresh, 12 is not tradeable, 21/30/31 were not requested");
         assertEquals(Set.of(10, 11, 20), priced());
-        assertEquals(List.of(List.of(10, 11, 12, 20)), metadataBatches, "metadata completion covers every requested id");
+        assertTrue(metadataBatches.isEmpty(), "price refresh admission for the Forge does no metadata completion");
     }
 
     @Test

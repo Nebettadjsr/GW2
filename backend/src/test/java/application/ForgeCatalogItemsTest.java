@@ -15,8 +15,8 @@ import static org.junit.jupiter.api.Assertions.assertNull;
 class ForgeCatalogItemsTest {
     private static final MysticForgeCatalog CATALOG = new MysticForgeCatalog(List.of(), Map.of(),
             new MysticForgeCatalog.Coverage(0, 0, 0, 0, Map.of()), "src", "lic", "ok",
-            Map.of(106941, new MysticForgeCatalog.CatalogItem(null, null, null, null, null, "WIKI"),
-                    107022, new MysticForgeCatalog.CatalogItem("Endless Summer", "https://i/x.png", "Legendary", "Trinket", "Ring", "API")));
+            Map.of(106941, new MysticForgeCatalog.CatalogItem(null, null, null, null, null, null, "WIKI"),
+                    107022, new MysticForgeCatalog.CatalogItem("Endless Summer", "https://i/x.png", "Legendary", "Trinket", "Ring", "Light", "API")));
 
     @Test
     void carriesNameIconRarityTypeAndSubtypeFromTheCatalogue() {
