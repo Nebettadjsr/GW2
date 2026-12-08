@@ -58,6 +58,9 @@ public class MysticForgeApiController {
     /** Item rows for nested ordinary items the catalogue does not list (a database read). */
     private final application.ForgeCatalogItems.StoredItems<java.sql.SQLException> storedItems;
 
+    /** Item ids of the material storage catalogue; read only when the detail-layout memo misses. */
+    private final ThrowingSupplier<Set<Integer>> storageItemIds;
+
     @FunctionalInterface
     interface ThrowingSupplier<T> { T get() throws Exception; }
 
@@ -66,7 +69,8 @@ public class MysticForgeApiController {
                                     application.TradingPostRefreshCoordinator priceRefresh,
                                     repo.CraftingGraphCache graphCache) {
         this(profitService, accessHttp, MysticForgeCatalogLoader::bundled, new TpPriceRepository(),
-                priceRefresh, () -> graphCache.load().getRecipes(), new ItemRepository()::loadItems);
+                priceRefresh, () -> graphCache.load().getRecipes(), new ItemRepository()::loadItems,
+                new repo.MaterialStorageRepository()::loadStorageItemIds);
     }
 
     public MysticForgeApiController(CachedCraftingProfitService profitService, web.access.AccountAccessHttp accessHttp,
@@ -100,12 +104,23 @@ public class MysticForgeApiController {
         this(profitService, accessHttp, catalog, tp, priceRefresh, ordinaryRecipes, ids -> Map.of());
     }
 
+    /** Test wiring without a database: no material storage items. */
+    MysticForgeApiController(CachedCraftingProfitService profitService, web.access.AccountAccessHttp accessHttp,
+                             Supplier<MysticForgeCatalog> catalog, TpPriceRepository tp,
+                             application.TradingPostRefreshCoordinator priceRefresh,
+                             ThrowingSupplier<List<Recipe>> ordinaryRecipes,
+                             application.ForgeCatalogItems.StoredItems<java.sql.SQLException> storedItems) {
+        this(profitService, accessHttp, catalog, tp, priceRefresh, ordinaryRecipes, storedItems, Set::of);
+    }
+
     /** Full wiring; package-private for tests. */
     MysticForgeApiController(CachedCraftingProfitService profitService, web.access.AccountAccessHttp accessHttp,
                                     Supplier<MysticForgeCatalog> catalog, TpPriceRepository tp,
                                     application.TradingPostRefreshCoordinator priceRefresh,
                                     ThrowingSupplier<List<Recipe>> ordinaryRecipes,
-                                    application.ForgeCatalogItems.StoredItems<java.sql.SQLException> storedItems) {
+                                    application.ForgeCatalogItems.StoredItems<java.sql.SQLException> storedItems,
+                                    ThrowingSupplier<Set<Integer>> storageItemIds) {
+        this.storageItemIds = storageItemIds;
         this.storedItems = storedItems;
         this.ordinaryRecipes = ordinaryRecipes;
         this.priceRefresh = priceRefresh;
@@ -133,6 +148,7 @@ public class MysticForgeApiController {
         listItems.values().forEach(metadataIds::addAll);
         Map<Integer, ItemRepository.ItemInfo> info = application.ForgeCatalogItems.infos(c, metadataIds, storedItems);
         Map<Integer, PriceQuote> quotes = tp.loadCurrentTradeableQuotes(ids);
+        Map<Integer, String> layouts = detailLayouts(c);
         List<RecipeRow> rows = new ArrayList<>();
         for (Recipe r : c.recipes()) {
             ExpectedYield y = r.expectedYield;
@@ -145,12 +161,14 @@ public class MysticForgeApiController {
                     ingredientNames(listItems.get(r.recipeId), listCurrencies.get(r.recipeId), info),
                     searchableIngredientIds(listItems, r.recipeId), y == null ? null : y.meanSource().name(),
                     r.possibleOutputs.stream().map(id -> item(id, info)).toList(),
-                    r.categories.stream().map(craft.CategoryRequirement::name).toList()));
+                    r.categories.stream().map(craft.CategoryRequirement::name).toList(),
+                    layouts.get(r.recipeId)));
         }
         for (var ref : ForgeReferenceRecipes.all()) {
             rows.add(row(ref.recipeId(), ref.outputItemId(), "REFERENCE_RANDOM", 0, null, null, ref.ingredients().size(),
                     ForgeReferenceRecipes.SOURCE_PAGE, ref.revision(), info, quotes,
-                    ref.possibleOutputs() == 1 ? "Single-Clover recipe" : "Ten-Clover recipe", List.of(), List.of(), null, List.of(), List.of()));
+                    ref.possibleOutputs() == 1 ? "Single-Clover recipe" : "Ten-Clover recipe", List.of(), List.of(), null, List.of(), List.of(),
+                    ForgeDetailLayout.COMPACT.name()));
         }
         // Prices stay live: stale or missing tradeable quotes are demanded on the shared run (best effort; the rows are
         // served from the cache either way) and the response is "completing" so the client rereads the refreshed quotes.
@@ -169,6 +187,22 @@ public class MysticForgeApiController {
         }
         return new Catalogue(c.status(), c.source(), c.license(), c.recipes().size(), ForgeReferenceRecipes.all().size(), rows,
                 completing);
+    }
+
+    /** Memo of the detail layouts (recipeId to layout): valid for the same catalogue fingerprint and graph list. */
+    private record LayoutMemo(String fingerprint, List<Recipe> graphRecipes, Map<Integer, String> layouts) { }
+    private volatile LayoutMemo layoutMemo;
+
+    /** Computed once per catalogue and graph; the storage ids are read only on a miss and a failed read is not memoized. */
+    private Map<Integer, String> detailLayouts(MysticForgeCatalog c) throws Exception {
+        List<Recipe> graph = ordinaryRecipes.get();
+        LayoutMemo memo = layoutMemo;
+        if (memo != null && memo.fingerprint().equals(c.fingerprint()) && memo.graphRecipes() == graph) return memo.layouts();
+        Map<Integer, String> layouts = new java.util.HashMap<>();
+        ForgeDetailLayout.classify(c.recipes(), graph, storageItemIds.get())
+                .forEach((recipeId, layout) -> layouts.put(recipeId, layout.name()));
+        layoutMemo = new LayoutMemo(c.fingerprint(), graph, Map.copyOf(layouts));
+        return layouts;
     }
 
     /** Memo of the last item-id sets: valid while the catalogue fingerprint and the (rebuilt-on-invalidate) recipe list are the same. */
@@ -228,7 +262,7 @@ public class MysticForgeApiController {
                                  String page, Long revision, Map<Integer, ItemRepository.ItemInfo> info,
                                  Map<Integer, PriceQuote> quotes, String pathLabel, List<String> ingredientNames,
                                  List<Integer> ingredientIds, String meanSource,
-                                 List<Item> possibleOutputs, List<String> categoryIngredients) {
+                                 List<Item> possibleOutputs, List<String> categoryIngredients, String detailLayout) {
         ItemRepository.ItemInfo it = info.get(out);
         // An unknown quantity or random item has no price: no value is implied.
         PriceQuote q = "UNKNOWN_QUANTITY".equals(outcome) || "RANDOM_ITEM".equals(outcome) ? null : quotes.get(out);
@@ -246,7 +280,7 @@ public class MysticForgeApiController {
                 page, revision, wiki(it == null ? null : it.name), kinds,
                 it == null ? null : it.rarity, it == null ? null : it.weightClass, pathLabel,
                 "MATERIALS".equals(category) ? craft.MaterialTier.of(out) : null, ingredientNames, ingredientIds, meanSource,
-                possibleOutputs, categoryIngredients);
+                possibleOutputs, categoryIngredients, detailLayout);
     }
 
     /**

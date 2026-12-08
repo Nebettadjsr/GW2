@@ -11,6 +11,7 @@ public final class MysticForgeDtos {
      * estimate of min..max), UNKNOWN_QUANTITY (random quantity without numbers: outputCount is only the known minimum,
      * no mean/max/price is claimed), RANDOM_ITEM (one of several items: possibleOutputs lists them, no price or
      * value is claimed), REFERENCE_RANDOM (no yield claimed). meanSource is null unless EXPECTED.
+     * detailLayout: COMPACT | COMPACT_WITH_STEP | FULL, from the depth of the recipe (see DOMAIN_SPEC, Mystic Forge).
      */
     public record RecipeRow(int recipeId, int outputItemId, String name, String iconUrl, String itemType,
                             String itemSubtype, String category, String outcome, int outputCount,
@@ -18,7 +19,8 @@ public final class MysticForgeDtos {
                             String sourcePage, Long sourceRevision, String wikiUrl, int ingredientKinds,
                             String rarity, String weightClass, String pathLabel, Integer materialTier,
                             List<String> ingredientNames, List<Integer> ingredientIds, String meanSource,
-                            List<Item> possibleOutputs, List<String> categoryIngredients) { }
+                            List<Item> possibleOutputs, List<String> categoryIngredients,
+                            String detailLayout) { }
 
     /** A category ingredient line: any owned item of the kind counts; never priced or bought. */
     public record CategoryLineDto(String name, long needed, long perBatch, String wikiUrl, Long priceCopper, long owned,
