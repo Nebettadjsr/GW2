@@ -23,6 +23,7 @@ import ForgeRecipePaths from './ForgeRecipePaths.vue'
 import { pendingForgeSearch, takeForgeSearch } from './forgeSearchIntent'
 import { forgeItemTypeLabel, TARGET_DEBOUNCE_MS, parseTarget, useMysticForge } from './useMysticForge'
 import { forgeItemName } from './forgeItemName'
+import { isCompactDetail } from './forgeLayout'
 
 /**
  * Mystic Forge: a Forge-only recipe overview built from cached catalogue metadata, and one selected
@@ -189,7 +190,7 @@ async function back(): Promise<void> {
         <h2 class="sub-title">{{ forgeItemName(row.name) }}</h2>
         <a v-if="row.wikiUrl" :href="row.wikiUrl" target="_blank" rel="noopener noreferrer">Wiki</a>
       </header>
-      <ForgeItemSummary v-if="projectLayout && row && row.category !== 'MATERIALS'" ref="summaries" :key="row.outputItemId" :row="row" :favorite="f.isFavorite(row)" @toggle-favorite="f.toggleFavorite(row)" @status="summaryStatus = $event" />
+      <ForgeItemSummary v-if="projectLayout && row && !isCompactDetail(row)" ref="summaries" :key="row.outputItemId" :row="row" :favorite="f.isFavorite(row)" @toggle-favorite="f.toggleFavorite(row)" @status="summaryStatus = $event" />
       <ForgeRecipePaths v-if="!projectLayout && row && f.selectedPaths.value.length > 1" :paths="f.selectedPaths.value" :selected="row.recipeId" @select="f.selectPath($event)" />
       <label v-if="!projectLayout" class="forge-target">
         {{ batchTarget ? 'Batches to run (output varies)' : 'Desired total output' }}
@@ -205,7 +206,7 @@ async function back(): Promise<void> {
 
       <ForgeEquipmentDetail v-if="projectLayout && row" :key="row.recipeId" :row="row" :project="project" :settings="f.settings.value" @update:settings="f.setSettings($event)" @refresh="refresh()">
         <template #item-summary>
-          <ForgeItemSummary v-if="row.category === 'MATERIALS'" ref="summaries" :key="row.outputItemId" :row="row" compact :favorite="f.isFavorite(row)" @toggle-favorite="f.toggleFavorite(row)" @status="summaryStatus = $event" />
+          <ForgeItemSummary v-if="isCompactDetail(row)" ref="summaries" :key="row.outputItemId" :row="row" compact :favorite="f.isFavorite(row)" @toggle-favorite="f.toggleFavorite(row)" @status="summaryStatus = $event" />
         </template>
         <template #recipe-path>
           <ForgeRecipePaths v-if="f.selectedPaths.value.length > 1" :paths="f.selectedPaths.value" :selected="row.recipeId" @select="f.selectPath($event)" />

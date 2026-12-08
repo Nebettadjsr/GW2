@@ -10,6 +10,7 @@ import ForgeCraftingSteps from './ForgeCraftingSteps.vue'
 import ForgeMerchantDetails from './ForgeMerchantDetails.vue'
 import ForgeRecipeTable from './ForgeRecipeTable.vue'
 import { forgeItemName } from './forgeItemName'
+import { isCompactDetail } from './forgeLayout'
 
 const props = defineProps<{ row: ForgeRecipeRow; project: ForgeProject | null; settings: ForgeSettings }>()
 const emit = defineEmits<{ 'update:settings': [patch: Partial<ForgeSettings>]; refresh: [] }>()
@@ -27,7 +28,8 @@ function currencyProgressMissing(part: ForgeRecipePart): boolean {
 function pick(event: Event): string { return (event.target as HTMLSelectElement).value }
 function yesNo(event: Event): boolean { return pick(event) === 'YES' }
 const comparison = computed(() => props.project?.comparison ?? null)
-const materialDetail = computed(() => props.row.category === 'MATERIALS')
+const materialDetail = computed(() => isCompactDetail(props.row))
+const stepsInAccountCell = computed(() => props.row.detailLayout === 'COMPACT_WITH_STEP')
 const batchTarget = computed(() => props.row.outcome !== 'FIXED')
 const referenceOnly = computed(() => props.row.outcome === 'REFERENCE_RANDOM')
 const unknownQuantity = computed(() => props.row.outcome === 'UNKNOWN_QUANTITY')
@@ -67,10 +69,10 @@ const shopping = computed(() => {
     }
     node.children.forEach(visit)
   }
-  if (!materialDetail.value && props.project?.tree) visit(props.project.tree)
+  if ((!materialDetail.value || stepsInAccountCell.value) && props.project?.tree) visit(props.project.tree)
   return props.project?.shopping.filter(line => line.source !== 'VENDOR' || !merchantSteps.has(line.item.itemId)) ?? []
 })
-const missingCurrencies = computed(() => props.project?.currencies.filter(c => c.missing === null || c.missing > 0) ?? [])
+const shoppingCurrencies = computed(() => stepsInAccountCell.value ? [] : props.project?.currencies.filter(c => c.missing === null || c.missing > 0) ?? [])
 const economics = computed(() => props.project?.economics)
 function money(value: number | null | undefined): string { return value == null ? '—' : formatCopper(value) }
 function signed(value: number | null): string { return value === null ? '—' : `${value > 0 ? '+' : ''}${formatCopper(value)}` }
@@ -189,7 +191,7 @@ function noteEstimate(notes: ForgeNotes): NoteEstimate {
         </details>
       </section>
 
-      <section class="project-box owned-box" data-test="forge-owned">
+      <section v-if="!stepsInAccountCell" class="project-box owned-box" data-test="forge-owned">
         <div class="box-heading"><h3 class="sub-title">Using from your account</h3></div>
         <p class="muted">{{ settings.useOwn ? 'Including reserved materials.' : 'Own materials are not used.' }}</p>
         <div class="box-list">
@@ -209,6 +211,11 @@ function noteEstimate(notes: ForgeNotes): NoteEstimate {
           </ul>
           <p v-if="!owned.length && !project.currencies.length" class="muted">No owned items used in this plan.</p>
         </div>
+      </section>
+
+      <section v-if="stepsInAccountCell" class="project-box steps-box steps-box--account" data-test="forge-compact-steps">
+        <h3 class="sub-title">Crafting steps</h3>
+        <div class="box-list"><ForgeCraftingSteps :steps="project.craftingSteps ?? []" :shopping="project.shopping" :currencies="project.currencies" :batch-target="batchTarget" /></div>
       </section>
 
       <section class="project-box shopping-box" data-test="forge-shopping">
@@ -231,13 +238,20 @@ function noteEstimate(notes: ForgeNotes): NoteEstimate {
               <span aria-hidden="true" />
               <div class="item-description"><span><a :href="line.wikiUrl" target="_blank" rel="noopener noreferrer">{{ line.name }}</a> (any)</span><small>?</small></div>
             </li>
-            <li v-for="currency in missingCurrencies" :key="`currency-${currency.currencyId}`" data-test="forge-shopping-currency">
+            <template v-if="stepsInAccountCell">
+              <li v-for="currency in project.currencies" :key="`currency-${currency.currencyId}`" data-test="forge-shopping-currency" :title="currency.owned === null ? 'Wallet unknown' : `In wallet: ${currency.owned.toLocaleString()}`">
+                <strong class="numeric" :class="{ 'money--gain': currency.missing === 0 }">{{ currency.needed.toLocaleString() }}</strong>
+                <ItemIcon :icon-url="currency.iconUrl" :item-id="null" :size="28" />
+                <div class="item-description"><a v-if="currency.wikiUrl" :href="currency.wikiUrl" target="_blank" rel="noopener noreferrer">{{ currency.name }}</a><span v-else>{{ currency.name }}</span><small>{{ currency.owned === null ? 'Wallet balance unknown' : `${currency.owned.toLocaleString()} in wallet` }}</small></div>
+              </li>
+            </template>
+            <li v-for="currency in shoppingCurrencies" :key="`currency-${currency.currencyId}`" data-test="forge-shopping-currency">
               <strong class="numeric">{{ currency.missing?.toLocaleString() ?? '—' }}</strong>
               <ItemIcon :icon-url="currency.iconUrl" :item-id="null" :size="28" />
               <div class="item-description"><a v-if="currency.wikiUrl" :href="currency.wikiUrl" target="_blank" rel="noopener noreferrer">{{ currency.name }}</a><span v-else>{{ currency.name }}</span><small>{{ currency.missing === null ? `${currency.needed} needed · wallet unknown` : 'Still to acquire' }}</small></div>
             </li>
           </ul>
-          <p v-if="!shopping.length && !missingCurrencies.length && !missingCategories.length" class="muted">No additional shopping.</p>
+          <p v-if="!shopping.length && !shoppingCurrencies.length && !(stepsInAccountCell && project.currencies.length) && !missingCategories.length" class="muted">No additional shopping.</p>
         </div>
         <details v-if="project.unpricedItems.length" class="unpriced-detail"><summary>Unpriced requirements</summary><p data-test="forge-unpriced">{{ project.unpricedItems.map(item => forgeItemName(item.name)).join(', ') }}</p></details>
       </section>
@@ -295,6 +309,8 @@ function noteEstimate(notes: ForgeNotes): NoteEstimate {
 .shopping-box { grid-area: shopping; }
 .tree-box { grid-area: tree; }
 .steps-box { grid-area: steps; }
+.steps-box--account { grid-area: owned; }
+.steps-box--account .box-list { padding-right: var(--space-1); }
 .project-box { min-width: 0; padding: var(--space-5); border: 1px solid var(--color-border); border-radius: var(--radius-panel); background: var(--color-surface); display: flex; flex-direction: column; gap: var(--space-4); }
 .box-heading { display: flex; align-items: baseline; justify-content: space-between; gap: var(--space-3); }
 .material-heading { display: flex; align-items: center; gap: var(--space-5); }

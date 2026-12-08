@@ -1682,3 +1682,78 @@ describe('amount label, batch readout and material list by outcome', () => {
     w.unmount()
   })
 })
+
+describe('detail layout by detailLayout', () => {
+  beforeEach(() => { vi.useFakeTimers(); projectCalls = []; localStorage.clear() })
+  afterEach(() => { vi.useRealTimers() })
+  const walletCurrencies = [
+    { currencyId: 23, name: 'Spirit Shards', iconUrl: null, wikiUrl: null, needed: 50, owned: 80, missing: 0 },
+    { currencyId: 4, name: 'Karma', iconUrl: null, wikiUrl: null, needed: 9, owned: null, missing: null }
+  ]
+  const rows = [
+    row({ recipeId: -21, outputItemId: 921, name: 'Compact Food', category: 'OTHER', itemType: 'Consumable', detailLayout: 'COMPACT' }),
+    row({ recipeId: -22, outputItemId: 922, name: 'Stepped Fang', category: 'OTHER', itemType: 'Consumable', detailLayout: 'COMPACT_WITH_STEP' }),
+    row({ recipeId: -23, outputItemId: 923, name: 'Full Material', category: 'MATERIALS', itemType: 'CraftingMaterial', itemSubtype: null, detailLayout: 'FULL' }),
+    row({ recipeId: -24, outputItemId: 924, name: 'Legacy Material', category: 'MATERIALS', itemType: 'CraftingMaterial', itemSubtype: null }),
+    row({ recipeId: -25, outputItemId: 925, name: 'Legacy Weapon', category: 'WEAPONS' })
+  ]
+  async function open(id: number) {
+    const api: MysticForgeApi = { async loadCatalogue() { return { ...catalogue, recipes: rows } },
+      loadProject(recipeId, target, settings) {
+        projectCalls.push({ recipeId, target, settings })
+        return Promise.resolve(project(target, { recipeId, currencies: walletCurrencies, craftingSteps: [step(7, 'Salvage Step')],
+          ownedItems: [{ item: item(8, 'Owned Thing'), count: 2, locations: ['Bank'], valueCopper: 5 }] }))
+      } }
+    const w = mount(MysticForgeScreen, { props: { api }, attachTo: document.body })
+    await flushPromises()
+    await w.get(`[data-recipe-id="${id}"]`).trigger('click')
+    await flushPromises()
+    await vi.advanceTimersByTimeAsync(TARGET_DEBOUNCE_MS + 10)
+    await flushPromises()
+    return w
+  }
+  it.each([[-21, 'COMPACT'], [-24, 'no detailLayout on a Material']])('row %i (%s) renders the compact detail', async (id) => {
+    const w = await open(id)
+    expect(w.find('[data-test="forge-base-recipe"]').exists()).toBe(true)
+    expect(w.findAll('[data-test="forge-item-summary"]')).toHaveLength(1)
+    for (const hook of ['forge-setting-daily', 'forge-setting-promotions', 'forge-setting-reduce', 'forge-tree', 'forge-compact-steps'])
+      expect(w.find(`[data-test="${hook}"]`).exists()).toBe(false)
+    expect(w.find('[data-test="forge-owned"]').exists()).toBe(true)
+    w.unmount()
+  })
+  it.each([[-23, 'FULL Material'], [-25, 'no detailLayout on a weapon']])('row %i (%s) renders the full detail', async (id) => {
+    const w = await open(id)
+    expect(w.find('[data-test="forge-base-recipe"]').exists()).toBe(false)
+    expect(w.findAll('[data-test="forge-item-summary"]')).toHaveLength(1)
+    for (const hook of ['forge-setting-daily', 'forge-setting-promotions', 'forge-setting-reduce', 'forge-tree'])
+      expect(w.find(`[data-test="${hook}"]`).exists()).toBe(true)
+    w.unmount()
+  })
+  it('a compact non-Materials row sends CRAFT, no promotions and reduce NO, and keeps the Amount label and default 1', async () => {
+    const w = await open(-21)
+    expect(projectCalls.at(-1)!.settings).toMatchObject({ daily: 'CRAFT', promotions: false, reduce: 'NO' })
+    expect(w.get('label.forge-target').text()).toBe('Amount')
+    expect((w.get('label.forge-target input').element as HTMLInputElement).value).toBe('1')
+    w.unmount()
+  })
+  it('COMPACT_WITH_STEP shows the Crafting steps instead of the account box and lists every currency once in Shopping', async () => {
+    const w = await open(-22)
+    expect(w.find('[data-test="forge-owned"]').exists()).toBe(false)
+    expect(w.text()).not.toContain('Using from your account')
+    const steps = w.get('[data-test="forge-compact-steps"]')
+    expect(steps.get('h3').text()).toBe('Crafting steps')
+    expect(steps.text()).toContain('Salvage Step')
+    const lines = w.get('[data-test="forge-shopping"]').findAll('[data-test="forge-shopping-currency"]')
+    expect(lines).toHaveLength(2)
+    expect(lines[0]!.text()).toContain('80 in wallet')
+    expect(lines[1]!.text()).toContain('Wallet balance unknown')
+    expect(w.findAll('[data-test="forge-currency"]')).toHaveLength(0)
+    w.unmount()
+  })
+  it('COMPACT keeps Using from your account with its currencies', async () => {
+    const w = await open(-21)
+    expect(w.get('[data-test="forge-owned"]').text()).toContain('Using from your account')
+    expect(w.get('[data-test="forge-owned"]').findAll('[data-test="forge-currency"]')).toHaveLength(2)
+    w.unmount()
+  })
+})
