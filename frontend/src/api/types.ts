@@ -964,7 +964,10 @@ export interface CharacterInventoryResponse {
 /* ---- Mystic Forge (web.dto.MysticForgeDtos); backend values only, no frontend domain arithmetic. ---- */
 export type ForgeOutcome = 'FIXED' | 'EXPECTED' | 'REFERENCE_RANDOM' | 'UNKNOWN_QUANTITY' | 'RANDOM_ITEM'
 
+export type ForgeDetailLayout = 'COMPACT' | 'COMPACT_WITH_STEP' | 'FULL'
+
 export interface ForgeRecipeRow {
+  detailLayout?: ForgeDetailLayout
   recipeId: number
   outputItemId: number
   name: string | null

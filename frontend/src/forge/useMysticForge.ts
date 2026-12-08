@@ -5,6 +5,7 @@ import type { MysticForgeApi } from '@/api/mysticForgeApi'
 import type { ForgeCatalogue, ForgeProject, ForgeRecipeRow, ForgeSettings } from '@/api/types'
 import { readForgeFavorites, saveForgeFavorites } from './forgeFavorites'
 import { DEFAULT_FORGE_SETTINGS, readForgePreferences, saveForgePreferences } from './forgePreferences'
+import { isCompactDetail } from './forgeLayout'
 
 export { DEFAULT_FORGE_SETTINGS } from './forgePreferences'
 
@@ -213,7 +214,7 @@ export function useMysticForge(api: MysticForgeApi, sleep: (ms: number) => Promi
   const visible = computed(() => filtered.value.slice(0, visibleLimit.value))
   const selectedRow = computed(() => rows.value.find((row) => row.recipeId === selectedRecipeId.value) ?? null)
   // Material pages expose only their applicable controls; hidden equipment options must not affect their plan.
-  const effectiveSettings = computed<ForgeSettings>(() => selectedRow.value?.category === 'MATERIALS'
+  const effectiveSettings = computed<ForgeSettings>(() => selectedRow.value && isCompactDetail(selectedRow.value)
     ? { ...settings.value, daily: 'CRAFT', promotions: false, reduce: 'NO' } : settings.value)
   /**
    * The project is current only for the recipe and exact target now typed; a result for another quantity is never
