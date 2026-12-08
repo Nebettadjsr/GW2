@@ -155,12 +155,12 @@ describe('project overview without a catalogue row', () => {
     expect(w.find('[data-test="forge-total-proceeds"]').exists()).toBe(false)
   })
 
-  it('shows seed reuse and the incomplete notice (no provisional line) and the project note', async () => {
+  it('shows seed reuse and the incomplete notice (no provisional line) and never renders the project note', async () => {
     const w = await overview(project({ note: 'Plan note', incompleteReason: 'Missing recipe', freshness: { provisional: true } as ForgeProject['freshness'],
       seed: { externalSeedUnits: 2, reusedSeedUnits: 1, grossGuaranteedOutput: 5, netGuaranteedOutput: 4, grossExpectedOutput: '6', netExpectedOutput: '5' } }))
     expect(w.get('[data-test="forge-seed"]').text()).toContain('Guaranteed net 4 (gross 5)')
     expect(w.text()).not.toContain('Based on the last synchronized data')
-    expect(w.get('[data-test="forge-note"]').text()).toBe('Plan note')
+    expect(w.find('[data-test="forge-note"]').exists()).toBe(false)
     expect(w.get('[data-test="forge-incomplete"]').text()).toBe('Missing recipe')
   })
 

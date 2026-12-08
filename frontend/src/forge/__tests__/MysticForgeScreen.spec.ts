@@ -481,7 +481,7 @@ describe('first use source refresh and cold catalogue', () => {
     await vi.advanceTimersByTimeAsync(TARGET_DEBOUNCE_MS + 10)
     await flushPromises()
     expect(w.get('[data-test="forge-yield"]').text()).toContain('10–40')
-    expect(w.get('[data-test="forge-yield"]').text()).toMatch(/18[.,]92 expected/)
+    expect(w.get('[data-test="forge-yield"]').text()).toMatch(/calculated with ≈18[.,]92/)
     await w.get('[data-test="forge-back"]').trigger('click')
     await w.findAll('[data-test="forge-row"]')[0]!.trigger('click')
     await flushPromises()
@@ -1351,7 +1351,7 @@ describe('random output quantities', () => {
     await openDetail(w, -4)
     const text = w.get('[data-test="forge-yield"]').text()
     expect(text).toContain('10–40')
-    expect(text).toMatch(/18[.,]92 expected/)
+    expect(text).toMatch(/calculated with ≈18[.,]92/)
     expect(w.get('[data-test="forge-yield"] [title="Random output quantity"]').text()).toBe('⚠')
     w.unmount()
   })
@@ -1647,6 +1647,38 @@ describe('header status (the shared StaleDataStatus is the only status and retry
     expect(w.get('[data-test="forge-item-summary"] h2').text()).toBe('?')
     expect(w.get('[data-test="forge-item-summary"]').text()).not.toContain('Item 106949')
     expect(w.find('[data-test="forge-item-summary"] a').exists()).toBe(false)
+    w.unmount()
+  })
+})
+
+describe('amount label, batch readout and material list by outcome', () => {
+  beforeEach(() => { vi.useFakeTimers() })
+  afterEach(() => { vi.useRealTimers() })
+  const cases = [
+    { id: -11, outcome: 'UNKNOWN_QUANTITY', category: 'MATERIALS', label: 'Batches', readout: false, tree: false },
+    { id: -12, outcome: 'RANDOM_ITEM', category: 'MATERIALS', label: 'Batches', readout: false, tree: false },
+    { id: -13, outcome: 'UNKNOWN_QUANTITY', category: 'WEAPONS', label: 'Batches', readout: false, tree: false },
+    { id: -14, outcome: 'RANDOM_ITEM', category: 'WEAPONS', label: 'Batches', readout: false, tree: false },
+    { id: -15, outcome: 'FIXED', category: 'MATERIALS', label: 'Desired output quantity', readout: true, tree: false },
+    { id: -16, outcome: 'EXPECTED', category: 'MATERIALS', label: 'Desired output quantity', readout: true, tree: false },
+    { id: -17, outcome: 'FIXED', category: 'WEAPONS', label: 'Amount', readout: false, tree: true },
+    { id: -18, outcome: 'REFERENCE_RANDOM', category: 'MATERIALS', label: 'Desired output quantity', readout: true, tree: false }
+  ] as const
+  it.each(cases)('$outcome $category: label $label, readout $readout, material list $tree', async (c) => {
+    const rows = cases.map(k => row({ recipeId: k.id, outputItemId: 900 + Math.abs(k.id), name: `Case ${Math.abs(k.id)}`, category: k.category,
+      itemType: k.category === 'MATERIALS' ? 'CraftingMaterial' : 'Weapon', outcome: k.outcome, expectedMean: '2.5', expectedMax: 4 }))
+    const api: MysticForgeApi = { async loadCatalogue() { return { ...catalogue, recipes: rows } },
+      loadProject(id, target) { return Promise.resolve(project(target, { recipeId: id, outcome: c.outcome, note: 'Plan note' })) } }
+    const w = mount(MysticForgeScreen, { props: { api }, attachTo: document.body })
+    await flushPromises()
+    await w.get(`[data-recipe-id="${c.id}"]`).trigger('click')
+    await flushPromises()
+    await vi.advanceTimersByTimeAsync(TARGET_DEBOUNCE_MS + 10)
+    await flushPromises()
+    expect(w.get('label.forge-target').text()).toBe(c.label)
+    expect(w.find('[data-test="forge-estimated-batches"]').exists()).toBe(c.readout)
+    expect(w.find('[data-test="forge-tree"]').exists()).toBe(c.tree)
+    expect(w.find('[data-test="forge-note"]').exists()).toBe(false)
     w.unmount()
   })
 })
