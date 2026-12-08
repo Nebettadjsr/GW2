@@ -54,6 +54,10 @@ onDeactivated(() => f.deactivate())
 
 const detail = computed(() => f.selectedRecipeId.value !== null)
 const row = computed(() => f.selectedRow.value)
+const amountLabel = computed(() => {
+  if (row.value?.outcome === 'UNKNOWN_QUANTITY' || row.value?.outcome === 'RANDOM_ITEM') return 'Batches'
+  return row.value?.category === 'MATERIALS' ? 'Desired output quantity' : 'Amount'
+})
 const noFavorites = computed(() => f.tab.value === 'FAVORITES' && f.favoriteCount.value === 0)
 const project = computed(() => f.currentProject.value)
 const projectLayout = computed(() => row.value !== null)
@@ -196,7 +200,6 @@ async function back(): Promise<void> {
       <p v-if="f.projectError.value" role="alert" data-test="forge-error">{{ f.projectError.value }}</p>
 
       <template v-if="project">
-        <p v-if="project.note" class="forge-note" data-test="forge-note">{{ project.note }}</p>
         <p v-if="project.incompleteReason" role="status" class="forge-note" data-test="forge-incomplete">{{ project.incompleteReason }}</p>
       </template>
 
@@ -208,7 +211,7 @@ async function back(): Promise<void> {
           <ForgeRecipePaths v-if="f.selectedPaths.value.length > 1" :paths="f.selectedPaths.value" :selected="row.recipeId" @select="f.selectPath($event)" />
         </template>
         <template #amount>
-          <label class="forge-target forge-target--equipment">{{ row.category === 'MATERIALS' ? 'Desired output quantity' : 'Amount' }}
+          <label class="forge-target forge-target--equipment">{{ amountLabel }}
             <input type="text" inputmode="numeric" :value="f.targetText.value" data-test="forge-target"
               :aria-invalid="!targetValid" @input="f.setTarget(($event.target as HTMLInputElement).value)" />
           </label>
