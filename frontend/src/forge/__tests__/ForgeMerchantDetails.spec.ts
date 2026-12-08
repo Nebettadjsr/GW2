@@ -32,6 +32,24 @@ describe('ForgeMerchantDetails', () => {
     expect(w.find('.chat-code').exists()).toBe(false)
   })
 
+  it('names a catalogue vendor, or links Various vendors to the item wiki page, instead of Merchant', () => {
+    const v = (name: string) => ({ kind: 'VENDOR', name, link: `https://wiki/${name}` }) as never
+    const many = mnt({ itemId: 1, vendors: [v('A'), v('B')], wikiUrl: 'https://wiki/Item' })
+    expect(many.text()).toBe('Various vendors')
+    expect(many.get('.merchant-name a').attributes('href')).toBe('https://wiki/Item')
+    expect(mnt({ itemId: 1, vendors: [v('A'), v('B')] }).text()).toBe('Various vendors')
+    const one = mnt({ itemId: 1, vendors: [v('Solo')], wikiUrl: 'https://wiki/Item' })
+    expect(one.text()).toBe('Solo')
+    expect(one.get('.merchant-name a').attributes('href')).toBe('https://wiki/Solo')
+    expect(mnt({ itemId: 1, vendors: [] }).text()).toBe('Merchant')
+  })
+
+  it('keeps a verified merchant even when catalogue vendors are known', () => {
+    const w = mnt({ vendors: [{ kind: 'VENDOR', name: 'A', link: 'x' }, { kind: 'VENDOR', name: 'B', link: 'y' }] })
+    expect(w.text()).toContain('Miyani')
+    expect(w.text()).not.toContain('Various vendors')
+  })
+
   it('shows the merchant condition in full mode and only as a tooltip in compact mode', () => {
     expect(mnt({ itemId: SCHOLAR }).text()).toContain('Scholar of Secrets mastery')
     const compact = mnt({ itemId: TACTICIAN, compact: true })

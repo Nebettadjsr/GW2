@@ -41,8 +41,9 @@ describe('forge acquisition cell', () => {
 
   it('renders a vendor price with icon, count and linked currency', () => {
     const cell = mountTable(leafAsPrimary([vendor])).get('[data-test="forge-acquisition-cell"]')
-    expect(cell.text()).toBe('200Spirit Shard')
-    expect(cell.get('a').attributes('href')).toBe(wiki('Spirit_Shard'))
+    // A single vendor entry now shows the vendor's name link before its cost (STORY-WEB-467).
+    expect(cell.text()).toBe('Name200Spirit Shard')
+    expect(cell.findAll('a').map(a => a.attributes('href'))).toEqual([wiki('Name'), wiki('Spirit_Shard')])
     expect(cell.get('img').attributes('src')).toBe('https://w/ss.png')
   })
 
@@ -112,5 +113,22 @@ describe('forge acquisition cell', () => {
     const asPrimary = mount(ForgeRecipeTable, { props: { tree: leafAsPrimary([vendor]), showProgress: true, categories: [category] } })
     expect(asPrimary.find('[data-test="forge-acquisition-cell"]').exists()).toBe(false)
     expect(asPrimary.find('.recipe-materials').text()).toContain('Ghostly Infusion')
+  })
+
+  it('shows "Trading Post" and the unit price for a leaf without entries that has a price, nothing without one', () => {
+    const tree = leafAsPrimary([])
+    const priced = mount(ForgeRecipeTable, { props: { tree, showProgress: true, tradingPostPrices: new Map([[3, 12345]]) } })
+    expect(priced.get('[data-test="forge-acquisition-cell"]').text()).toBe('Trading Post 1g 23s 45c')
+    expect(priced.findAll('tr')[0]!.findAll('td')).toHaveLength(3)
+    const asGroup = mount(ForgeRecipeTable, { props: { tree: part(item(1, 'Root'), [part(item(2, 'Leaf'))]), showProgress: true, tradingPostPrices: new Map([[2, 100]]) } })
+    expect(asGroup.get('[data-test="forge-acquisition-cell"]').attributes('colspan')).toBe('2')
+    const unpriced = mount(ForgeRecipeTable, { props: { tree, showProgress: true, tradingPostPrices: new Map([[9, 5]]) } })
+    expect(unpriced.find('[data-test="forge-acquisition-cell"]').exists()).toBe(false)
+    expect(unpriced.find('.recipe-materials').text()).toBe('')
+  })
+
+  it('shows the entries, not the Trading Post price, when the leaf has acquisition entries', () => {
+    const w = mount(ForgeRecipeTable, { props: { tree: leafAsPrimary([other]), showProgress: true, tradingPostPrices: new Map([[3, 100]]) } })
+    expect(w.get('[data-test="forge-acquisition-cell"]').text()).toBe('?Wiki page')
   })
 })

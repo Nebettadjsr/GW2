@@ -11,6 +11,7 @@ import ForgeMerchantDetails from './ForgeMerchantDetails.vue'
 import ForgeRecipeTable from './ForgeRecipeTable.vue'
 import { forgeItemName } from './forgeItemName'
 import { isCompactDetail } from './forgeLayout'
+import { vendorEntriesByItem } from './forgeVendors'
 
 const props = defineProps<{ row: ForgeRecipeRow; project: ForgeProject | null; settings: ForgeSettings }>()
 const emit = defineEmits<{ 'update:settings': [patch: Partial<ForgeSettings>]; refresh: [] }>()
@@ -73,6 +74,10 @@ const shopping = computed(() => {
   return props.project?.shopping.filter(line => line.source !== 'VENDOR' || !merchantSteps.has(line.item.itemId)) ?? []
 })
 const shoppingCurrencies = computed(() => stepsInAccountCell.value ? [] : props.project?.currencies.filter(c => c.missing === null || c.missing > 0) ?? [])
+const vendors = computed(() => vendorEntriesByItem(props.project?.recipeTree))
+const tradingPostPrices = computed(() => new Map(props.project?.shopping
+  .filter(line => line.source === 'TRADING_POST' && line.unitCopper !== null)
+  .map(line => [line.item.itemId, line.unitCopper as number]) ?? []))
 const economics = computed(() => props.project?.economics)
 function money(value: number | null | undefined): string { return value == null ? '—' : formatCopper(value) }
 function signed(value: number | null): string { return value === null ? '—' : `${value > 0 ? '+' : ''}${formatCopper(value)}` }
@@ -215,7 +220,7 @@ function noteEstimate(notes: ForgeNotes): NoteEstimate {
 
       <section v-if="stepsInAccountCell" class="project-box steps-box steps-box--account" data-test="forge-compact-steps">
         <h3 class="sub-title">Crafting steps</h3>
-        <div class="box-list"><ForgeCraftingSteps :steps="project.craftingSteps ?? []" :shopping="project.shopping" :currencies="project.currencies" :batch-target="batchTarget" /></div>
+        <div class="box-list"><ForgeCraftingSteps :steps="project.craftingSteps ?? []" :shopping="project.shopping" :currencies="project.currencies" :batch-target="batchTarget" :vendors="vendors" /></div>
       </section>
 
       <section class="project-box shopping-box" data-test="forge-shopping">
@@ -226,7 +231,7 @@ function noteEstimate(notes: ForgeNotes): NoteEstimate {
               <strong class="numeric">{{ line.toAcquire.toLocaleString() }}</strong>
               <ItemIcon :icon-url="line.item.iconUrl" :item-id="line.item.itemId" :size="28" />
               <div class="item-description"><a v-if="line.item.wikiUrl" :href="line.item.wikiUrl" target="_blank" rel="noopener noreferrer">{{ forgeItemName(line.item.name) }}</a><span v-else>{{ forgeItemName(line.item.name) }}</span>
-                <ForgeMerchantDetails v-if="line.source === 'VENDOR'" :item-id="line.item.itemId" :purchase="line" :currencies="project.currencies" data-test="forge-shopping-vendor" />
+                <ForgeMerchantDetails v-if="line.source === 'VENDOR'" :item-id="line.item.itemId" :purchase="line" :currencies="project.currencies" :vendors="vendors.get(line.item.itemId)" :wiki-url="line.item.wikiUrl" data-test="forge-shopping-vendor" />
                 <div v-else class="item-meta">
                   <small>{{ line.unitCopper === null ? 'Acquisition needed' : 'Trading Post' }}</small>
                   <small v-if="line.knownCopper !== null" class="item-value money--loss" data-test="forge-shopping-value">{{ money(line.knownCopper) }}</small>
@@ -265,11 +270,11 @@ function noteEstimate(notes: ForgeNotes): NoteEstimate {
             <span>{{ materialProgressText }}</span>
           </div>
         </div>
-        <div class="path-content"><ForgeRecipeTable v-if="project.recipeTree" :tree="project.recipeTree" :categories="project.categories" :show-progress="settings.useOwn" /><p v-else class="muted">Recipe path unavailable.</p></div>
+        <div class="path-content"><ForgeRecipeTable v-if="project.recipeTree" :tree="project.recipeTree" :categories="project.categories" :show-progress="settings.useOwn" :trading-post-prices="tradingPostPrices" /><p v-else class="muted">Recipe path unavailable.</p></div>
       </section>
       <section v-if="!materialDetail" class="project-box steps-box">
         <h3 class="sub-title">Crafting steps</h3>
-        <div class="path-content"><ForgeCraftingSteps :steps="project.craftingSteps ?? []" :shopping="project.shopping" :currencies="project.currencies" :batch-target="batchTarget" /></div>
+        <div class="path-content"><ForgeCraftingSteps :steps="project.craftingSteps ?? []" :shopping="project.shopping" :currencies="project.currencies" :batch-target="batchTarget" :vendors="vendors" /></div>
       </section>
     </template>
   </div>

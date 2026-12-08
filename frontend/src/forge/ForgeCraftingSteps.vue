@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed } from 'vue'
-import type { ForgeCraftingStep, ForgeCurrency, ForgeNode, ForgeShoppingLine } from '@/api/types'
+import type { ForgeAcquisition, ForgeCraftingStep, ForgeCurrency, ForgeNode, ForgeShoppingLine } from '@/api/types'
 import ItemIcon from '@/items/ItemIcon.vue'
 import ForgeMerchantDetails from './ForgeMerchantDetails.vue'
 import { forgeItemName } from './forgeItemName'
@@ -11,6 +11,7 @@ const props = withDefaults(defineProps<{
   shopping?: ForgeShoppingLine[]
   currencies?: ForgeCurrency[]
   batchTarget?: boolean
+  vendors?: Map<number, ForgeAcquisition[]>
 }>(), { steps: () => [], shopping: () => [], currencies: () => [] })
 const vendorPurchases = computed(() => new Map(props.shopping
   .filter(line => line.source === 'VENDOR').map(line => [line.item.itemId, line])))
@@ -50,7 +51,7 @@ function location(node: ForgeCraftingStep): string {
           <a v-if="step.item.wikiUrl" :href="step.item.wikiUrl" target="_blank" rel="noopener noreferrer">{{ forgeItemName(step.item.name) }}</a>
           <span v-else>{{ forgeItemName(step.item.name) }}</span>
         </div>
-        <ForgeMerchantDetails v-if="step.recipeSource === 'VENDOR'" :item-id="step.item.itemId" :purchase="vendorPurchases.get(step.item.itemId)" :currencies="currencies" compact />
+        <ForgeMerchantDetails v-if="step.recipeSource === 'VENDOR'" :item-id="step.item.itemId" :purchase="vendorPurchases.get(step.item.itemId)" :currencies="currencies" :vendors="vendors?.get(step.item.itemId)" :wiki-url="step.item.wikiUrl" compact />
         <p v-else class="step-source">{{ location(step) }}</p>
         <ul v-if="step.ingredients.length && step.recipeSource !== 'VENDOR'" class="step-ingredients">
           <li v-for="(ingredient, childIndex) in step.ingredients" :key="childIndex">
