@@ -576,7 +576,7 @@ public class CraftingProfitService {
         Recipe root = ref != null ? ref.asPlanningTarget()
                 : MysticForgeCatalogLoader.bundled().recipes().stream().filter(r -> r.recipeId == recipeId).findFirst().orElse(null);
         if (root == null) return null;
-        return new craft.ForgeProjectPlanner(forgeProducers()).pathItemIds(root);
+        return forgePlanner(forgeProducers()).pathItemIds(root);
     }
 
     /**
@@ -603,7 +603,25 @@ public class CraftingProfitService {
         }
         producers.addAll(MysticForgeCatalogLoader.bundled().recipes());
         producers.addAll(craft.VendorAcquisitions.forgeProjectRecipes());
+        producers.addAll(catalogVendorOffers().values().stream().map(craft.CatalogVendors.Offer::recipe).toList());
         return producers;
+    }
+
+    /**
+     * Catalogue coin vendors for items that cannot be traded (account bound); a tradeable item stays a Trading Post
+     * leaf, so the Trading Post wins by construction. An item row that is missing adds no producer.
+     */
+    private Map<Integer, craft.CatalogVendors.Offer> catalogVendorOffers() throws SQLException {
+        Map<Integer, craft.CatalogVendors.Offer> candidates = craft.CatalogVendors.offers(MysticForgeCatalogLoader.bundled());
+        Map<Integer, ItemRepository.ItemInfo> info = itemRepo.loadItems(session.connection(), candidates.keySet());
+        candidates.keySet().removeIf(id -> info.get(id) == null || !Boolean.TRUE.equals(info.get(id).accountBound));
+        return candidates;
+    }
+
+    private craft.ForgeProjectPlanner forgePlanner(List<Recipe> producers) throws SQLException {
+        Map<Integer, String> texts = new java.util.HashMap<>();
+        catalogVendorOffers().forEach((id, offer) -> texts.put(id, offer.merchantText()));
+        return new craft.ForgeProjectPlanner(producers, texts);
     }
 
     public ForgeProjectData planForgeProject(int recipeId, long target) throws SQLException {
@@ -618,7 +636,7 @@ public class CraftingProfitService {
         Connection con = session.connection();
         List<Recipe> producers = forgeProducers();
         // Clover references are never producers: they are deliberately not in this list.
-        craft.ForgeProjectPlanner planner = new craft.ForgeProjectPlanner(producers);
+        craft.ForgeProjectPlanner planner = forgePlanner(producers);
         // Quotes for exactly this project's public path (the same ids its source identity/admission cover).
         Set<Integer> pathIds = planner.pathItemIds(root);
         Map<Integer, PriceQuote> tp = tpRepo.loadCurrentTradeableQuotes(con, pathIds);

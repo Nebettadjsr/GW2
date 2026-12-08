@@ -574,7 +574,8 @@ public class CachedCraftingProfitService {
             CalculationFreshness.PriceCoverage coverage =
                     priceCoverage.readExplicit(session.connection(), scope, projectPathIds);
             String identity = "project=" + projectRecipeId + "|" + parser.MysticForgeCatalogLoader.bundled().fingerprint()
-                    + "|" + craft.VendorAcquisitions.fingerprint() + "|" + craft.ForgeReferenceRecipes.fingerprint()
+                    + "|" + craft.VendorAcquisitions.fingerprint()
+                    + "|" + craft.CatalogVendors.fingerprint(parser.MysticForgeCatalogLoader.bundled()) + "|" + craft.ForgeReferenceRecipes.fingerprint()
                     + "|ids=" + projectPathIds + (forgeSettings == null ? "" : "|" + forgeSettings.fingerprint());
             boolean metadataGap = priceCoverage.metadataIncomplete(session.connection(), projectPathIds);
             return new CalculationInputVersions(scope.id(), versions, generations, coverage, accountMaxAge,
