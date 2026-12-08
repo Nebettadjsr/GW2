@@ -170,6 +170,7 @@ public final class ForgeProjectPlanner {
     private final Map<Integer, Recipe> noteRecipes = new TreeMap<>();
     private final ItemCycles itemCycles;
     private final ForgeSettings defaultSettings;
+    private final Map<Integer, String> catalogMerchantTexts;
     private static final int NOTES = CurrencyProduction.RESEARCH_NOTE_CURRENCY_ID;
 
     /** @param producers every recipe that may supply an intermediate (ordinary graph recipes, Forge, vendor) */
@@ -179,6 +180,16 @@ public final class ForgeProjectPlanner {
 
     /** @param defaultSettings used by the overloads that take no explicit settings (explicit settings always win) */
     public ForgeProjectPlanner(List<Recipe> producers, ForgeSettings defaultSettings) {
+        this(producers, defaultSettings, Map.of());
+    }
+
+    /** @param catalogMerchantTexts merchant text per item for catalogue vendor purchases ({@link CatalogVendors}) */
+    public ForgeProjectPlanner(List<Recipe> producers, Map<Integer, String> catalogMerchantTexts) {
+        this(producers, ForgeSettings.DEFAULT, catalogMerchantTexts);
+    }
+
+    public ForgeProjectPlanner(List<Recipe> producers, ForgeSettings defaultSettings, Map<Integer, String> catalogMerchantTexts) {
+        this.catalogMerchantTexts = Map.copyOf(catalogMerchantTexts);
         this.defaultSettings = java.util.Objects.requireNonNull(defaultSettings);
         List<Recipe> sorted = new ArrayList<>(producers);
         sorted.sort(Comparator.<Recipe>comparingInt(r -> rank(r.source)).thenComparingInt(r -> r.recipeId));
@@ -197,6 +208,14 @@ public final class ForgeProjectPlanner {
         List<Recipe> pathRecipes = new ArrayList<>(producerByItem.values());
         pathRecipes.addAll(noteRecipes.values());
         itemCycles = new ItemCycles(producerByItem, pathRecipes);
+    }
+
+    /** Verified merchant text, else the catalogue vendor text; {@code step} false gives the hint only (verified hint, else catalogue text). */
+    private String merchantText(int itemId, boolean step) {
+        String verified = step ? VendorAcquisitions.merchantStep(itemId) : null;
+        if (verified != null) return verified;
+        String hint = VendorAcquisitions.hintFor(itemId);
+        return hint != null ? hint : catalogMerchantTexts.get(itemId);
     }
 
     private static int rank(RecipeSource s) {
@@ -587,7 +606,7 @@ public final class ForgeProjectPlanner {
                 List<CurrencyLine> cost = new ArrayList<>();
                 for (CurrencyRequirement c : v.currencies) cost.add(new CurrencyLine(c.currencyId(), mul((long) c.count(), buys), null, null));
                 vendorPurchases.add(new VendorPurchase(v.outputItemId, buys, mul(buys, (long) v.outputCount),
-                        mul((long) v.vendorCopper, buys), List.copyOf(cost), VendorAcquisitions.hintFor(v.outputItemId)));
+                        mul((long) v.vendorCopper, buys), List.copyOf(cost), merchantText(v.outputItemId, false)));
             } catch (ArithmeticException ex) { run.stop("quantity exceeds the supported range"); }
         }
         long out;
@@ -1166,7 +1185,7 @@ public final class ForgeProjectPlanner {
             if (extra > 0 && reason == null) surplus.merge(itemId, extra, ForgeProjectPlanner::add);
             return new Node(itemId, qty, use, spare, unmet, 0, p.recipeId, p.source, crafts, p.minRating,
                     p.disciplinesText, reason, kids, known, performable, who,
-                    p.isVendor() ? (VendorAcquisitions.merchantStep(p.outputItemId) != null ? VendorAcquisitions.merchantStep(p.outputItemId) : VendorAcquisitions.hintFor(p.outputItemId))
+                    p.isVendor() ? merchantText(p.outputItemId, true)
                             : CraftingResolver.isPromotion(p) ? "Mystic Forge · " + crafts + " attempts · minimum yield"
                             : DailyCrafts.isDailyOutput(itemId) ? "Daily/time-gated output: not every batch is available today" : null,
                     produced, extra);

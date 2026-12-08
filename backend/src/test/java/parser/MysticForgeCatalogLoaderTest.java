@@ -199,6 +199,20 @@ class MysticForgeCatalogLoaderTest {
     }
 
     @Test
+    void placeholderAcquisitionIsDroppedButOtherNameOrIconIsKept() throws Exception {
+        String head = "\"name\":\"Coin\",\"icon\":null,\"rarity\":null,\"type\":null,\"subtype\":null,\"weightClass\":null,\"source\":\"API\"";
+        String other = VENDOR.replace("\"VENDOR\"", "\"OTHER\"");
+        String placeholder = other.replace("\"Asmund\"", "\"Coin\"");
+        String withIcon = placeholder.replace("\"icon\":null,\"category\"", "\"icon\":\"https://i/c.png\",\"category\"");
+        MysticForgeCatalog c = withItems("{\"5\":{" + head + ",\"acquisition\":[" + placeholder + "]},"
+                + "\"6\":{" + head + ",\"acquisition\":[" + placeholder + "," + other + "," + withIcon + "]}}");
+        assertTrue(c.isUsable(), c.status());
+        assertFalse(c.acquisitions().containsKey(5), "an item left with no entries has no acquisitions key");
+        assertEquals(List.of("Asmund", "Coin"), c.acquisitions().get(6).stream().map(craft.ItemAcquisition::name).toList());
+        assertEquals("https://i/c.png", c.acquisitions().get(6).get(1).icon());
+    }
+
+    @Test
     void malformedAcquisitionEntriesMakeTheCatalogUnavailable() throws Exception {
         for (String bad : List.of(VENDOR.replace("VENDOR", "GIFT"), VENDOR.replace("\"Asmund\"", "\"\""), VENDOR.replace("\"count\":24", "\"count\":0"),
                 VENDOR.replace("\"disciplines\":[{\"name\":\"Chef\"", "\"disciplines\":[{\"name\":5"), VENDOR.replace("\"level\":400", "\"level\":\"400\""),

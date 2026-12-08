@@ -192,13 +192,16 @@ class CraftingProfitServiceForgeProjectPostgresTest {
     /**
      * The project's item names/icons/rarity/type come from the catalogue item table: the items-table reader is never
      * asked for display data (it fails when asked for any id), and an item whose catalogue type is null (106941) is
-     * kept with that null, not excluded and not an error.
+     * kept with that null, not excluded and not an error. The only items-table read allowed is the account-bound flag
+     * lookup for the catalogue vendor candidates (CatalogVendors), never display data.
      */
     @Test
     void projectReadsItemDataFromTheCatalogueAndKeepsNullFieldItems() throws Exception {
         var failing = new ItemRepository() {
             @Override public Map<Integer, ItemInfo> loadItems(Connection c, Set<Integer> ids) {
-                if (ids.isEmpty()) return new java.util.HashMap<>();
+                if (ids.isEmpty() || ids.equals(craft.CatalogVendors.offers(parser.MysticForgeCatalogLoader.bundled()).keySet())) {
+                    return new java.util.HashMap<>();
+                }
                 throw new AssertionError("items table read for " + ids);
             }
         };
