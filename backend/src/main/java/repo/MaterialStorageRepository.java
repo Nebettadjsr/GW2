@@ -5,7 +5,9 @@ import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.util.ArrayList;
+import java.util.HashSet;
 import java.util.List;
+import java.util.Set;
 
 /** Ordered material-catalog positions combined with the last synchronized account snapshot. */
 public class MaterialStorageRepository {
@@ -60,6 +62,17 @@ public class MaterialStorageRepository {
                 return readRows(rs);
             }
         }
+    }
+
+    /** Item ids of the global material storage catalogue; needs no account. */
+    public Set<Integer> loadStorageItemIds() throws SQLException {
+        Set<Integer> ids = new HashSet<>();
+        try (Connection con = Db.open();
+             PreparedStatement statement = con.prepareStatement("SELECT DISTINCT item_id FROM material_category_items");
+             ResultSet rs = statement.executeQuery()) {
+            while (rs.next()) ids.add(rs.getInt(1));
+        }
+        return ids;
     }
 
     private static List<MaterialStorageRow> readRows(ResultSet rs) throws SQLException {
