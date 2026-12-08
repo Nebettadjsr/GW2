@@ -32,6 +32,7 @@ const batchTarget = computed(() => props.row.outcome !== 'FIXED')
 const referenceOnly = computed(() => props.row.outcome === 'REFERENCE_RANDOM')
 const unknownQuantity = computed(() => props.row.outcome === 'UNKNOWN_QUANTITY')
 const randomItem = computed(() => props.row.outcome === 'RANDOM_ITEM')
+const batchCountField = computed(() => unknownQuantity.value || randomItem.value)
 const valueUnknown = computed(() => unknownQuantity.value || randomItem.value)
 const baseIngredients = ref<ForgeBaseIngredient[]>([])
 // Keep the selected recipe visible while a quantity or account-setting change recalculates its plan.
@@ -81,7 +82,7 @@ function noteEstimate(notes: ForgeNotes): NoteEstimate {
 </script>
 
 <template>
-  <div class="equipment-grid" :class="{ 'equipment-grid--materials': materialDetail, 'equipment-grid--batches': batchTarget }" data-test="forge-equipment-layout">
+  <div class="equipment-grid" :class="{ 'equipment-grid--materials': materialDetail }" data-test="forge-equipment-layout">
     <div v-if="materialDetail" class="description-box"><slot name="item-summary" /></div>
     <section v-if="materialDetail" class="project-box base-recipe-box" data-test="forge-base-recipe">
       <div class="box-heading"><h3 class="sub-title">Base recipe</h3><span class="muted">1 batch</span></div>
@@ -104,10 +105,11 @@ function noteEstimate(notes: ForgeNotes): NoteEstimate {
         <label v-if="!materialDetail">Daily cooldowns<select :value="settings.daily" data-test="forge-setting-daily" @change="emit('update:settings', { daily: pick($event) as ForgeSettings['daily'] })"><option value="CRAFT">Craft</option><option value="BUY">Buy</option></select></label>
         <label v-if="!materialDetail">Mystic Forge promotions<select :value="settings.promotions ? 'YES' : 'NO'" data-test="forge-setting-promotions" @change="emit('update:settings', { promotions: yesNo($event) })"><option value="YES">Allow</option><option value="NO">Do not allow</option></select></label>
         <div class="amount-control"><slot name="amount" /></div>
-        <div v-if="materialDetail" class="batch-estimate" :title="batchTarget ? 'Based on average yield and seed reuse; actual output varies.' : undefined">
+        <div v-if="materialDetail && !batchCountField" class="batch-estimate" :title="batchTarget ? 'Based on average yield and seed reuse; actual output varies.' : undefined">
           <span>{{ batchTarget ? 'Estimated batches' : 'Batches' }}</span>
           <output class="numeric" data-test="forge-estimated-batches">{{ project ? `${batchTarget ? '≈' : ''}${project.batches.toLocaleString()}` : '—' }}</output>
         </div>
+        <div v-else-if="materialDetail" class="batch-estimate" aria-hidden="true" data-test="forge-batch-placeholder"></div>
         <div v-if="!materialDetail" class="reduction-control" :class="{ 'control-disabled': batchTarget }" :title="batchTarget ? 'Owned output does not reduce the number of Forge batches.' : undefined">
           <label for="forge-reduce">Reduce amount by owned items</label>
           <div class="reduction-input">
@@ -146,7 +148,7 @@ function noteEstimate(notes: ForgeNotes): NoteEstimate {
             <dd class="numeric" data-test="forge-unknown-quantity">?<small><a v-if="project.wikiUrl" :href="project.wikiUrl" target="_blank" rel="noopener" data-test="forge-wiki-link">Wiki</a></small></dd>
           </template>
           <template v-else-if="!referenceOnly">
-            <dt>Output per batch<small>variable yield</small></dt><dd class="numeric">{{ row.outputCount }}–{{ row.expectedMax ?? '?' }}<small>≈{{ row.expectedMean ? amount(row.expectedMean) : '?' }} expected <span class="random-quantity-note" title="Random output quantity" tabindex="0">⚠</span></small></dd>
+            <dt>Output per batch<small>variable yield</small></dt><dd class="numeric">{{ row.outputCount }}–{{ row.expectedMax ?? '?' }}<small>calculated with ≈{{ row.expectedMean ? amount(row.expectedMean) : '?' }} <span class="random-quantity-note" title="Random output quantity" tabindex="0">⚠</span></small></dd>
             <template v-if="project.seed">
               <dt>Expected net output<small>after seed reuse</small></dt><dd class="numeric" data-test="forge-expected-output">≈{{ amount(project.seed.netExpectedOutput) }}</dd>
             </template>
@@ -240,7 +242,7 @@ function noteEstimate(notes: ForgeNotes): NoteEstimate {
         <details v-if="project.unpricedItems.length" class="unpriced-detail"><summary>Unpriced requirements</summary><p data-test="forge-unpriced">{{ project.unpricedItems.map(item => forgeItemName(item.name)).join(', ') }}</p></details>
       </section>
 
-      <section v-if="!batchTarget" class="project-box tree-box" data-test="forge-tree">
+      <section v-if="!batchTarget && !materialDetail" class="project-box tree-box" data-test="forge-tree">
         <div class="material-heading">
           <h3 class="sub-title">Full material list</h3>
           <div v-if="settings.useOwn" class="overall-progress" role="progressbar" aria-label="Overall material readiness"
@@ -276,12 +278,6 @@ function noteEstimate(notes: ForgeNotes): NoteEstimate {
 }
 .settings-box { grid-area: settings; }
 .equipment-grid--materials {
-  grid-template-areas:
-    "description description description description base base base settings settings settings settings settings"
-    "costs costs costs costs owned owned owned owned shopping shopping shopping shopping"
-    "tree tree tree tree tree tree tree tree tree tree tree tree";
-}
-.equipment-grid--materials.equipment-grid--batches {
   grid-template-areas:
     "description description description description base base base settings settings settings settings settings"
     "costs costs costs costs owned owned owned owned shopping shopping shopping shopping";
