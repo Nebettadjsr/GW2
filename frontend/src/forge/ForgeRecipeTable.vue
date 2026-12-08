@@ -7,7 +7,7 @@ import ForgeCategoryEntry from './ForgeCategoryEntry.vue'
 import ForgeRecipeItem from './ForgeRecipeItem.vue'
 import { forgeItemName } from './forgeItemName'
 
-const props = defineProps<{ tree: ForgeRecipePart; showProgress: boolean; categories?: ForgeCategoryLine[] }>()
+const props = defineProps<{ tree: ForgeRecipePart; showProgress: boolean; categories?: ForgeCategoryLine[]; tradingPostPrices?: Map<number, number> }>()
 
 interface RecipeRow {
   key: string
@@ -18,6 +18,11 @@ interface RecipeRow {
   first: boolean
   /** Acquisition of a leaf, shown in one cell over the empty columns to its right (colspan), else null. */
   acquisition: ForgeAcquisitionEntry[] | null
+  /** Unit price of a Trading Post leaf without acquisition entries, shown in the same cell. */
+  tradingPostCopper: number | null
+  /** The leaf shows the spanning/acquisition cell: entries or a Trading Post price. */
+  hasSource: boolean
+  wikiUrl: string | null
   shaded: boolean
 }
 
@@ -35,8 +40,10 @@ const rows = computed(() => {
       // A leaf group spans the primary and materials columns; a leaf primary with nothing beside it spans the materials column.
       const leaf = !materialsEmpty ? null : primary ?? group
       const acquisition = leaf?.acquisition?.length ? leaf.acquisition : null
+      const tradingPostCopper = acquisition || !leaf ? null : props.tradingPostPrices?.get(leaf.item.itemId) ?? null
       result.push({ key: `${groupIndex}.${primaryIndex}`, group, primary, materials,
-        groupRows: primaryItems.length, first: primaryIndex === 0, acquisition,
+        groupRows: primaryItems.length, first: primaryIndex === 0, acquisition, tradingPostCopper,
+        hasSource: acquisition !== null || tradingPostCopper !== null, wikiUrl: leaf?.item.wikiUrl ?? null,
         shaded: result.length % 2 === 1 })
     }
   }
@@ -59,8 +66,9 @@ function name(node: ForgeRecipePart): string {
         <td v-if="row.first" :rowspan="row.groupRows" class="recipe-group" :class="{ 'progress-cell': showProgress }" :style="showProgress ? { '--progress': `${row.group.progressPercent ?? 0}%` } : undefined">
           <ForgeRecipeItem :part="row.group" :fill="false" :show-progress="showProgress" />
         </td>
-        <td v-if="row.acquisition && !row.primary" colspan="2" class="recipe-acquisition" data-test="forge-acquisition-cell">
-          <ForgeAcquisition :entries="row.acquisition" />
+        <td v-if="row.hasSource && !row.primary" colspan="2" class="recipe-acquisition" data-test="forge-acquisition-cell">
+          <ForgeAcquisition v-if="row.acquisition" :entries="row.acquisition" :wiki-url="row.wikiUrl" />
+          <span v-else class="trading-post-price" data-test="forge-trading-post-price">Trading Post <span class="numeric">{{ formatCopper(row.tradingPostCopper!) }}</span></span>
         </td>
         <td v-else class="recipe-primary" :class="{ 'progress-cell': showProgress }" :style="showProgress ? { '--progress': `${row.primary?.progressPercent ?? 0}%` } : undefined">
           <template v-if="row.primary">
@@ -69,10 +77,11 @@ function name(node: ForgeRecipePart): string {
             <small v-if="row.primary.cutoff" class="estimate">{{ row.primary.cutoff }}</small>
           </template>
         </td>
-        <td v-if="row.acquisition && row.primary" class="recipe-acquisition" data-test="forge-acquisition-cell">
-          <ForgeAcquisition :entries="row.acquisition" />
+        <td v-if="row.hasSource && row.primary" class="recipe-acquisition" data-test="forge-acquisition-cell">
+          <ForgeAcquisition v-if="row.acquisition" :entries="row.acquisition" :wiki-url="row.wikiUrl" />
+          <span v-else class="trading-post-price" data-test="forge-trading-post-price">Trading Post <span class="numeric">{{ formatCopper(row.tradingPostCopper!) }}</span></span>
         </td>
-        <td v-else-if="!(row.acquisition && !row.primary)" class="recipe-materials">
+        <td v-else-if="!(row.hasSource && !row.primary)" class="recipe-materials">
           <ul v-if="row.materials.length || (row.key === lastKey && categories?.length)" class="material-list">
             <li v-for="(material, index) in row.materials" :key="`${material.item.itemId}-${index}`">
               <ForgeRecipeItem :part="material" :show-progress="showProgress" />

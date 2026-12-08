@@ -1,14 +1,20 @@
 <script setup lang="ts">
 import type { ForgeAcquisition } from '@/api/types'
+import { computed } from 'vue'
 import ForgeAcquisitionIcon from './ForgeAcquisitionIcon.vue'
+import { costVendor, vendorEntries } from './forgeVendors'
 
 // Display only: how an ingredient without a recipe is obtained, laid out like the wiki's acquisition cell.
-defineProps<{ entries: ForgeAcquisition[] }>()
+const props = defineProps<{ entries: ForgeAcquisition[]; wikiUrl?: string | null }>()
+const vendors = computed(() => vendorEntries(props.entries))
+const costEntry = computed(() => costVendor(vendors.value))
+// Several vendors share one line at the position of the first.
+const shown = computed(() => props.entries.filter(entry => entry.kind !== 'VENDOR' || entry === vendors.value[0]))
 </script>
 
 <template>
   <ul class="acquisition-list" data-test="forge-acquisition">
-    <li v-for="(entry, index) in entries" :key="index" class="acquisition-entry" :data-kind="entry.kind">
+    <li v-for="(entry, index) in shown" :key="index" class="acquisition-entry" :data-kind="entry.kind">
       <template v-if="entry.kind === 'ACHIEVEMENT'">
         <div v-if="entry.category" class="acquisition-line">
           <ForgeAcquisitionIcon :src="entry.category.icon" />
@@ -32,7 +38,10 @@ defineProps<{ entries: ForgeAcquisition[] }>()
         </div>
       </template>
       <div v-else-if="entry.kind === 'VENDOR'" class="acquisition-line">
-        <span v-for="(cost, i) in entry.cost" :key="i" class="acquisition-part">
+        <a v-if="vendors.length > 1 && wikiUrl" :href="wikiUrl" target="_blank" rel="noopener noreferrer">Various vendors</a>
+        <span v-else-if="vendors.length > 1">Various vendors</span>
+        <a v-else :href="entry.link" target="_blank" rel="noopener noreferrer">{{ entry.name }}</a>
+        <span v-for="(cost, i) in costEntry?.cost ?? []" :key="i" class="acquisition-part">
           <ForgeAcquisitionIcon :src="cost.icon" />
           <span class="numeric">{{ cost.count.toLocaleString() }}</span>
           <a :href="cost.link" target="_blank" rel="noopener noreferrer">{{ cost.name }}</a>

@@ -44,4 +44,12 @@ describe('ForgeCraftingSteps', () => {
     const w = mount(ForgeCraftingSteps, { props: { steps: [] } })
     expect(w.find('[data-test="forge-crafting-steps"]').exists()).toBe(false)
   })
+
+  it('hands the vendor entries and item wiki url of a purchase step to its merchant details', () => {
+    const vendors = new Map([[77, [{ kind: 'VENDOR', name: 'A', link: 'https://wiki/A' }, { kind: 'VENDOR', name: 'B', link: 'https://wiki/B' }] as never]])
+    const buy = step(77, 5, { recipeSource: 'VENDOR', item: { ...item(77), wikiUrl: 'https://wiki/Item77' } })
+    const w = mount(ForgeCraftingSteps, { props: { steps: [buy], vendors } })
+    expect(w.get('.merchant-name').text()).toBe('Various vendors')
+    expect(w.get('.merchant-name a').attributes('href')).toBe('https://wiki/Item77')
+  })
 })

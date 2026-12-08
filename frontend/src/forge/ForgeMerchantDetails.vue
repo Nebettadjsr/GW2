@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, onUnmounted, ref } from 'vue'
-import type { ForgeCurrency, ForgeShoppingLine } from '@/api/types'
+import type { ForgeAcquisition, ForgeCurrency, ForgeShoppingLine } from '@/api/types'
 import { formatCopper } from '@/crafting/formatCopper'
 import ItemIcon from '@/items/ItemIcon.vue'
 import { forgeMerchant } from './forgeAcquisitionHints'
@@ -10,6 +10,9 @@ const props = defineProps<{
   purchase?: ForgeShoppingLine
   currencies: ForgeCurrency[]
   compact?: boolean
+  /** VENDOR entries of the item from the recipe tree; names the vendor when no verified merchant is known. */
+  vendors?: ForgeAcquisition[]
+  wikiUrl?: string | null
 }>()
 const merchant = computed(() => forgeMerchant(props.itemId))
 const copyStatus = ref('')
@@ -53,7 +56,14 @@ function currency(id: number): ForgeCurrency | undefined {
         <span v-if="copyStatus" class="copy-status" role="status">{{ copyStatus }}</span>
       </div>
     </template>
-    <span v-else class="merchant-name">Merchant</span>
+    <span v-else class="merchant-name">
+      <template v-if="vendors && vendors.length > 1">
+        <a v-if="wikiUrl" :href="wikiUrl" target="_blank" rel="noopener noreferrer">Various vendors</a>
+        <template v-else>Various vendors</template>
+      </template>
+      <a v-else-if="vendors?.length === 1" :href="vendors[0]!.link" target="_blank" rel="noopener noreferrer">{{ vendors[0]!.name }}</a>
+      <template v-else>Merchant</template>
+    </span>
   </div>
 </template>
 
