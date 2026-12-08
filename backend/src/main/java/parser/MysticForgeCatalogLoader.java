@@ -156,12 +156,17 @@ public final class MysticForgeCatalogLoader {
                 for (JsonNode a : acquisition) {
                     ItemAcquisition entry = acquisitionEntry(a);
                     if (entry == null) return "item " + e.getKey() + " has a malformed acquisition";
-                    list.add(entry);
+                    if (!isPlaceholder(entry, n.get("name").textValue())) list.add(entry);
                 }
                 if (!list.isEmpty()) acquisitions.put(Integer.parseInt(e.getKey()), list);
             }
         }
         return null;
+    }
+
+    /** The wiki's unknown-origin placeholder: kind OTHER, the item's own name and no icon. It says nothing, so it is dropped. */
+    private static boolean isPlaceholder(ItemAcquisition entry, String itemName) {
+        return "OTHER".equals(entry.kind()) && entry.name().equals(itemName) && entry.icon() == null;
     }
 
     /**
