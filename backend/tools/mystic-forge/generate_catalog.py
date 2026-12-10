@@ -904,6 +904,35 @@ def apply_acquisition(cat, snapshot):
     return found
 
 
+def load_verified_acquisition(path):
+    with open(path, encoding="utf-8") as f:
+        data = json.load(f)
+    if data.get("schema") != 1:
+        raise SystemExit("verified-acquisition.json: unsupported schema")
+    return data["entries"]
+
+
+def apply_verified_acquisition(cat, entries):
+    """Hand-curated origin text (verified-acquisition.json): sets note/discontinued on the OTHER entry of each listed item.
+    Returns (applied, discontinued, superseded ids); an item without an OTHER entry any more is superseded, an unknown id aborts."""
+    applied = discontinued = 0
+    superseded = []
+    for e in entries:
+        item = cat["items"].get(str(e["itemId"]))
+        if item is None:
+            raise SystemExit("verified-acquisition.json: item %d (%s) is not in the catalogue" % (e["itemId"], e["name"]))
+        other = next((a for a in item.get("acquisition", []) if a["kind"] == "OTHER"), None)
+        if other is None:
+            superseded.append(e["itemId"])
+            continue
+        other["note"] = e["note"]
+        applied += 1
+        if e["discontinued"]:
+            other["discontinued"] = True
+            discontinued += 1
+    return applied, discontinued, superseded
+
+
 def acquisition_report(found, cat):
     counts = Counter(e["kind"] for entries in found.values() for e in entries)
     lines = ["acquisition entries per kind (%d items): %s" % (len(found), ", ".join("%s %d" % (k, counts[k]) for k in ACQ_KINDS))]
@@ -1308,6 +1337,8 @@ def main():
         print("corrected page changed since verification: %s (verified revision %s, now %s)" % (page, verified, current))
     snapshot = load_acquisition(facts)
     found = apply_acquisition(cat, snapshot) if snapshot else {}
+    verified = apply_verified_acquisition(cat, load_verified_acquisition(os.path.join(SRC, "verified-acquisition.json")))
+    print("verified acquisition: applied %d, discontinued %d, superseded %d %s" % (verified[0], verified[1], len(verified[2]), verified[2]))
     data = compact_json(cat)
     json.loads(data)  # the compact form must stay valid JSON
     if a.check:

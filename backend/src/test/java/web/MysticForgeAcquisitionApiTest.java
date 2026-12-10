@@ -67,7 +67,7 @@ class MysticForgeAcquisitionApiTest {
         var plan = new craft.ForgeProjectPlanner(List.of(root)).plan(root, 1, false,
                 craft.ForgeProjectPlanner.Inventory.shared(Map.of()), craft.ForgeProjectPlanner.Context.NONE,
                 Map.of(), tp, craft.ForgeSettings.DEFAULT);
-        var entry = new ItemAcquisition("ACHIEVEMENT", "Some Clover source", null, null, null, List.of(), null, List.of(), List.of(), null);
+        var entry = new ItemAcquisition("ACHIEVEMENT", "Some Clover source", null, null, null, List.of(), null, List.of(), List.of(), null, null, false);
         Project p = MysticForgeApiController.toProject(new CraftingProfitService.ForgeProjectData(
                 plan, false, false, 1, new HashMap<>(), tp, true), null, Map.of(clover, List.of(entry)));
 
@@ -75,6 +75,20 @@ class MysticForgeAcquisitionApiTest {
         assertNull(node.recipeId(), "the estimate has no producer recipe");
         assertFalse(node.children().isEmpty(), "the estimate is expanded into its inputs");
         assertTrue(node.acquisition().isEmpty());
+    }
+
+    @Test
+    void noteAndDiscontinuedReachTheLeafAndDefaultToNullAndFalse() {
+        var withNote = new ItemAcquisition("OTHER", "?", null, null, null, List.of(), null, List.of(), List.of(), null, "Was sold once", true);
+        var plain = new ItemAcquisition("OTHER", "?", null, null, null, List.of(), null, List.of(), List.of(), null, null, false);
+        Project p = project(Map.of(SPARK, List.of(withNote), ORE, List.of(plain)));
+
+        var noted = child(p, SPARK).acquisition().get(0);
+        assertEquals("Was sold once", noted.note());
+        assertTrue(noted.discontinued());
+        var bare = child(p, ORE).acquisition().get(0);
+        assertNull(bare.note());
+        assertFalse(bare.discontinued());
     }
 
     @Test
@@ -89,7 +103,7 @@ class MysticForgeAcquisitionApiTest {
                 craft.ForgeSettings.DEFAULT);
         var table = planner.recipeTree(root, 1, inv);
         var cloverEntry = new ItemAcquisition("ACHIEVEMENT", "Some Clover source", null, null, null, List.of(), null,
-                List.of(), List.of(), null);
+                List.of(), List.of(), null, null, false);
         var acquisitions = new HashMap<>(MysticForgeCatalogLoader.bundled().acquisitions());
         acquisitions.put(clover, List.of(cloverEntry));
 

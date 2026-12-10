@@ -15,7 +15,7 @@ class CatalogVendorTest {
     private static final int ROOT_OUT = 900_000, STEIN = 8596, KARMA_ITEM = 900_001, WINE = 19663, CRAFTED = 900_002, ORDINARY = 900_003;
 
     private static ItemAcquisition vendor(String name, String link, ItemAcquisition.Cost... cost) {
-        return new ItemAcquisition("VENDOR", name, link, null, null, List.of(), null, List.of(cost), List.of(), null);
+        return new ItemAcquisition("VENDOR", name, link, null, null, List.of(), null, List.of(cost), List.of(), null, null, false);
     }
 
     private static ItemAcquisition.Cost coin(int count, String name) {
@@ -107,7 +107,7 @@ class CatalogVendorTest {
         assertEquals(24, stein.copper());
         assertTrue(stein.various());
         assertTrue(c.acquisitions().entrySet().stream().noneMatch(e -> e.getValue().stream().anyMatch(a ->
-                "OTHER".equals(a.kind()) && a.icon() == null && a.name().equals(c.items().get(e.getKey()).name()))));
+                "OTHER".equals(a.kind()) && a.icon() == null && a.note() == null && a.name().equals(c.items().get(e.getKey()).name()))));
         assertEquals(CatalogVendors.offers(c).size(), CatalogVendors.offers(c).keySet().stream().distinct().count());
     }
 }
