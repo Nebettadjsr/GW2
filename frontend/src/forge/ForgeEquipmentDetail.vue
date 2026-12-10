@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, onMounted, ref, watch } from 'vue'
-import type { ForgeBaseIngredient, ForgeNode, ForgeNotes, ForgeProject, ForgeRecipePart, ForgeRecipeRow, ForgeSettings, NoteEstimate } from '@/api/types'
+import type { ForgeBaseIngredient, ForgeCraftInfo, ForgeNode, ForgeNotes, ForgeProject, ForgeRecipePart, ForgeRecipeRow, ForgeSettings, NoteEstimate } from '@/api/types'
 import { formatCopper } from '@/crafting/formatCopper'
 import ResearchNoteEstimatePopup from '@/crafting/ResearchNoteEstimatePopup.vue'
 import ItemIcon from '@/items/ItemIcon.vue'
@@ -9,6 +9,7 @@ import ForgeCategoryEntry from './ForgeCategoryEntry.vue'
 import ForgeCraftingSteps from './ForgeCraftingSteps.vue'
 import ForgeMerchantDetails from './ForgeMerchantDetails.vue'
 import ForgeRecipeTable from './ForgeRecipeTable.vue'
+import { forgeAmountText } from './forgeAmount'
 import { forgeItemName } from './forgeItemName'
 import { isCompactDetail } from './forgeLayout'
 import { vendorEntriesByItem } from './forgeVendors'
@@ -31,6 +32,7 @@ function yesNo(event: Event): boolean { return pick(event) === 'YES' }
 const comparison = computed(() => props.project?.comparison ?? null)
 const materialDetail = computed(() => isCompactDetail(props.row))
 const stepsInAccountCell = computed(() => props.row.detailLayout === 'COMPACT_WITH_STEP')
+const outputAmount = computed(() => forgeAmountText(props.row))
 const batchTarget = computed(() => props.row.outcome !== 'FIXED')
 const referenceOnly = computed(() => props.row.outcome === 'REFERENCE_RANDOM')
 const unknownQuantity = computed(() => props.row.outcome === 'UNKNOWN_QUANTITY')
@@ -59,6 +61,23 @@ useDismissOnOutside(reductionHelp, reductionRoot, (reason) => {
   reductionHelp.value = false
   if (reason === 'escape') reductionButton.value?.focus()
 })
+const craftInfoByItem = computed(() => {
+  const byItem = new Map<number, ForgeCraftInfo>()
+  for (const child of props.project?.tree?.children ?? []) {
+    if (child.craftInfo && !byItem.has(child.item.itemId)) byItem.set(child.item.itemId, child.craftInfo)
+  }
+  return byItem
+})
+function craftLine(itemId: number): string | null {
+  const info = craftInfoByItem.value.get(itemId)
+  if (!info) return null
+  const disciplines = info.disciplines.join(' / ')
+  switch (info.state) {
+    case 'DISCOVER': return `Discover with ${disciplines}`
+    case 'RECIPE_SHEET': return 'Recipe sheet needed'
+    default: return `Craft with ${disciplines}`
+  }
+}
 const owned = computed(() => [...(props.project?.ownedItems ?? [])]
   .sort((a, b) => (a.item.name ?? '').localeCompare(b.item.name ?? '')))
 const missingCategories = computed(() => props.project?.categories?.filter(line => line.missing > 0) ?? [])
@@ -99,6 +118,7 @@ function noteEstimate(notes: ForgeNotes): NoteEstimate {
           <ItemIcon :icon-url="ingredient.item.iconUrl" :item-id="ingredient.item.itemId" :size="24" />
           <a v-if="ingredient.item.wikiUrl" :href="ingredient.item.wikiUrl" target="_blank" rel="noopener noreferrer">{{ forgeItemName(ingredient.item.name) }}</a>
           <span v-else>{{ forgeItemName(ingredient.item.name) }}</span>
+          <small v-if="craftLine(ingredient.item.itemId)" class="muted" data-test="forge-craft-line">{{ craftLine(ingredient.item.itemId) }}</small>
         </li>
         <li v-for="line in project?.categories ?? []" :key="`category-${line.name}`" class="base-category" data-test="forge-base-category"><ForgeCategoryEntry :line="line" :quantity="line.perBatch" :show-progress="false" /></li>
       </ul>
@@ -155,7 +175,7 @@ function noteEstimate(notes: ForgeNotes): NoteEstimate {
             <dd class="numeric" data-test="forge-unknown-quantity">?<small><a v-if="project.wikiUrl" :href="project.wikiUrl" target="_blank" rel="noopener" data-test="forge-wiki-link">Wiki</a></small></dd>
           </template>
           <template v-else-if="!referenceOnly">
-            <dt>Output per batch<small>variable yield</small></dt><dd class="numeric">{{ row.outputCount }}–{{ row.expectedMax ?? '?' }}<small>calculated with ≈{{ row.expectedMean ? amount(row.expectedMean) : '?' }} <span class="random-quantity-note" title="Random output quantity" tabindex="0">⚠</span></small></dd>
+            <dt>Output per batch<small>variable yield</small></dt><dd class="numeric" data-test="forge-output-amount">{{ outputAmount.text }}<small>{{ outputAmount.calculatedWith ? `calculated with ${outputAmount.calculatedWith}` : '' }} <span class="random-quantity-note" title="Random output quantity" tabindex="0">⚠</span></small></dd>
             <template v-if="project.seed">
               <dt>Expected net output<small>after seed reuse</small></dt><dd class="numeric" data-test="forge-expected-output">≈{{ amount(project.seed.netExpectedOutput) }}</dd>
             </template>
@@ -205,7 +225,7 @@ function noteEstimate(notes: ForgeNotes): NoteEstimate {
               <strong class="numeric money--gain">{{ entry.count.toLocaleString() }}</strong>
               <ItemIcon :icon-url="entry.item.iconUrl" :item-id="entry.item.itemId" :size="28" />
               <div class="item-description"><a v-if="entry.item.wikiUrl" :href="entry.item.wikiUrl" target="_blank" rel="noopener noreferrer">{{ forgeItemName(entry.item.name) }}</a><span v-else>{{ forgeItemName(entry.item.name) }}</span>
-                <div class="item-meta"><small>{{ entry.locations?.join(' · ') }}</small><small class="item-value" data-test="forge-owned-value" :title="settings.valueOwn && entry.valueCopper == null ? 'Value unavailable' : undefined">{{ money(settings.valueOwn ? entry.valueCopper : 0) }}</small></div>
+                <div class="item-meta"><small>{{ entry.locations?.join(' · ') }}</small><small v-if="materialDetail && craftLine(entry.item.itemId)" class="muted" data-test="forge-craft-line">{{ craftLine(entry.item.itemId) }}</small><small class="item-value" data-test="forge-owned-value" :title="settings.valueOwn && entry.valueCopper == null ? 'Value unavailable' : undefined">{{ money(settings.valueOwn ? entry.valueCopper : 0) }}</small></div>
               </div>
             </li>
             <li v-for="currency in project.currencies" :key="`currency-${currency.currencyId}`" data-test="forge-currency" :title="currency.owned === null ? 'Wallet unknown' : `In wallet: ${currency.owned.toLocaleString()}`">
@@ -233,7 +253,7 @@ function noteEstimate(notes: ForgeNotes): NoteEstimate {
               <div class="item-description"><a v-if="line.item.wikiUrl" :href="line.item.wikiUrl" target="_blank" rel="noopener noreferrer">{{ forgeItemName(line.item.name) }}</a><span v-else>{{ forgeItemName(line.item.name) }}</span>
                 <ForgeMerchantDetails v-if="line.source === 'VENDOR'" :item-id="line.item.itemId" :purchase="line" :currencies="project.currencies" :vendors="vendors.get(line.item.itemId)" :wiki-url="line.item.wikiUrl" data-test="forge-shopping-vendor" />
                 <div v-else class="item-meta">
-                  <small>{{ line.unitCopper === null ? 'Acquisition needed' : 'Trading Post' }}</small>
+                  <small>{{ line.unitCopper === null ? '' : 'Trading Post' }}</small>
                   <small v-if="line.knownCopper !== null" class="item-value money--loss" data-test="forge-shopping-value">{{ money(line.knownCopper) }}</small>
                 </div>
               </div>
@@ -261,9 +281,9 @@ function noteEstimate(notes: ForgeNotes): NoteEstimate {
         <details v-if="project.unpricedItems.length" class="unpriced-detail"><summary>Unpriced requirements</summary><p data-test="forge-unpriced">{{ project.unpricedItems.map(item => forgeItemName(item.name)).join(', ') }}</p></details>
       </section>
 
-      <section v-if="!batchTarget && !materialDetail" class="project-box tree-box" data-test="forge-tree">
+      <section v-if="!materialDetail" class="project-box tree-box" data-test="forge-tree">
         <div class="material-heading">
-          <h3 class="sub-title">Full material list</h3>
+          <h3 class="sub-title">Full material list{{ row.outcome === 'EXPECTED' ? ' ≈' : '' }}</h3>
           <div v-if="settings.useOwn" class="overall-progress" role="progressbar" aria-label="Overall material readiness"
             :aria-valuenow="materialProgress?.percent" :aria-valuetext="materialProgressText" :aria-valuemin="0" :aria-valuemax="100"
             :style="{ '--progress': `${materialProgress?.percent ?? 0}%` }" :title="materialProgressDescription" data-test="forge-material-progress">

@@ -966,6 +966,11 @@ export type ForgeOutcome = 'FIXED' | 'EXPECTED' | 'REFERENCE_RANDOM' | 'UNKNOWN_
 
 export type ForgeDetailLayout = 'COMPACT' | 'COMPACT_WITH_STEP' | 'FULL'
 
+export interface ForgeExpectedAmount { count: number; chance: string | null; rare: boolean; approximate: boolean }
+
+/** How to get an ingredient that the plan crafts with an ordinary recipe. */
+export interface ForgeCraftInfo { disciplines: string[]; rating: number | null; state: 'UNLOCKED' | 'DISCOVER' | 'RECIPE_SHEET' | 'UNKNOWN' }
+
 export interface ForgeRecipeRow {
   detailLayout?: ForgeDetailLayout
   recipeId: number
@@ -996,7 +1001,9 @@ export interface ForgeRecipeRow {
   /** Item ids of the same ingredients, same order; used for the exact numeric search. */
   ingredientIds?: number[]
   /** WIKI (verified mean) or MIDPOINT (estimate of min..max); only for outcome EXPECTED. */
-  meanSource?: 'WIKI' | 'MIDPOINT' | null
+  meanSource?: 'WIKI' | 'MIDPOINT' | 'DISCRETE' | 'TYPICAL' | null
+  /** Exact amounts a DISCRETE or TYPICAL recipe can give; absent or null for ranges. */
+  expectedAmounts?: ForgeExpectedAmount[] | null
   /** The items a RANDOM_ITEM recipe can make (no prices or chances yet); empty otherwise. */
   possibleOutputs?: ForgeItem[]
   /** Names of the category ingredients ("Ascended scepter"): any owned item of that kind counts. */
@@ -1091,6 +1098,7 @@ export interface ForgeRecipeCurrency {
 }
 
 export interface ForgeNode {
+  craftInfo?: ForgeCraftInfo | null
   item: ForgeItem
   needed: number
   fromOwned: number
@@ -1215,7 +1223,9 @@ export interface ForgeProject {
   materialProgress?: { percent: number; estimated: boolean; partial: boolean } | null
   baseIngredients?: ForgeBaseIngredient[]
   craftingSteps?: ForgeCraftingStep[]
-  meanSource?: 'WIKI' | 'MIDPOINT' | null
+  meanSource?: 'WIKI' | 'MIDPOINT' | 'DISCRETE' | 'TYPICAL' | null
+  /** Exact amounts a DISCRETE or TYPICAL recipe can give; absent or null for ranges. */
+  expectedAmounts?: ForgeExpectedAmount[] | null
   /** Wiki page of the recipe. */
   wikiUrl?: string | null
   shopping: ForgeShoppingLine[]
