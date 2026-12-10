@@ -94,6 +94,13 @@ describe('same-name ingredient', () => {
     expect(forgeIngredientNamer(ring, rows)(item(21, "Rurik's Ring", 'Ascended'))).toBe("Rurik's Ring (Infused)")
     expect(forgeIngredientNamer(ring, [])(item(21, "Rurik's Ring", 'Ascended'))).toBe("Rurik's Ring")
   })
+  it('ignores the recipe fragment and subpage of the real catalogue source page', () => {
+    const ring = item(20, "Rurik's Engagement Ring", 'Ascended')
+    for (const sourcePage of ["Rurik's Engagement Ring (infused)#recipe1", "Rurik's Engagement Ring (infused)/Recipe#recipe1"]) {
+      const rows = [row({ outputItemId: 21, sourcePage })]
+      expect(forgeIngredientNamer(ring, rows)(item(21, "Rurik's Engagement Ring", 'Ascended'))).toBe("Rurik's Engagement Ring (infused)")
+    }
+  })
   it('shows (Ascended) on the base recipe, shopping, owned and steps lines and leaves other ingredients unchanged', async () => {
     const same = item(11, 'Glorious Pauldrons', 'Ascended')
     const other = item(12, 'Mystic Coin', 'Rare')

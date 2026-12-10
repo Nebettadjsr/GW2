@@ -11,8 +11,9 @@ export function useForgeIngredientName(): ForgeIngredientNamer {
   return inject(FORGE_INGREDIENT_NAMER, (item) => forgeItemName(item.name))
 }
 
-/** The page title's trailing "(…)", the distinguishing suffix of a catalogue page ("Ring (Infused)"). */
-function pageSuffix(title: string | null | undefined): string | null {
+/** The page title's trailing "(…)", the distinguishing suffix of a catalogue page ("Ring (Infused)"); recipe fragments and subpages of the source page are ignored. */
+function pageSuffix(sourcePage: string | null | undefined): string | null {
+  const title = sourcePage?.split(/[#/]/)[0]
   return title?.match(/\(([^()]+)\)\s*$/)?.[1] ?? null
 }
 
