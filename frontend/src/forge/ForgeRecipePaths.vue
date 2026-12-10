@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import type { ForgeRecipeRow } from '@/api/types'
+import { forgeAmountText } from './forgeAmount'
 
 const props = defineProps<{ paths: ForgeRecipeRow[]; selected: number }>()
 const emit = defineEmits<{ select: [recipeId: number] }>()
@@ -13,8 +14,7 @@ const commonParts = computed(() => {
 function outputSuffix(path: ForgeRecipeRow): string {
   switch (path.outcome) {
     case 'FIXED': return `→ ${path.outputCount} each`
-    case 'EXPECTED': return path.expectedMean == null ? '→ ? each'
-      : `→ ≈${Number(path.expectedMean).toLocaleString(undefined, { maximumFractionDigits: 2 })} each`
+    case 'EXPECTED': return `→ ${forgeAmountText(path).path} each`
     case 'UNKNOWN_QUANTITY': return '→ ? (random)'
     default: return '→ random item'
   }

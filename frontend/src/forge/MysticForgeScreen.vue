@@ -22,6 +22,7 @@ import ForgeBrowseFilters from './ForgeBrowseFilters.vue'
 import ForgeRecipePaths from './ForgeRecipePaths.vue'
 import { pendingForgeSearch, takeForgeSearch } from './forgeSearchIntent'
 import { forgeItemTypeLabel, TARGET_DEBOUNCE_MS, parseTarget, useMysticForge } from './useMysticForge'
+import { forgeAmountText } from './forgeAmount'
 import { forgeItemName } from './forgeItemName'
 import { isCompactDetail } from './forgeLayout'
 
@@ -163,7 +164,7 @@ async function back(): Promise<void> {
                   <strong :data-rarity="r.rarity" :style="{ color: itemRarityColor(r.rarity) }" :title="forgeItemName(r.name)">{{ forgeItemName(r.name) }}</strong>
                   <span class="forge-row__note" :title="recipeNote(r)" data-test="forge-row-note">{{ recipeNote(r) }}</span>
                   <span v-if="r.outcome === 'RANDOM_ITEM'" class="forge-row__quantity" data-test="forge-row-random-item">One of several items <span class="random-quantity-note" data-test="random-quantity-note" title="Random output">⚠</span></span>
-                  <span v-if="r.outcome === 'EXPECTED' || r.outcome === 'UNKNOWN_QUANTITY'" class="forge-row__quantity" data-test="forge-row-quantity">{{ r.outcome === 'EXPECTED' ? `≈${r.expectedMean ?? '?'}` : '?' }} per batch <span class="random-quantity-note" data-test="random-quantity-note" title="Random output quantity">⚠</span></span>
+                  <span v-if="r.outcome === 'EXPECTED' || r.outcome === 'UNKNOWN_QUANTITY'" class="forge-row__quantity" data-test="forge-row-quantity">{{ r.outcome === 'EXPECTED' ? forgeAmountText(r).tile : '?' }} per batch <span class="random-quantity-note" data-test="random-quantity-note" title="Random output quantity">⚠</span></span>
                 </span>
               </span>
               <span v-if="r.outcome !== 'REFERENCE_RANDOM' && (r.buyUnitCopper != null || r.sellUnitCopper != null)" class="forge-row__prices" aria-label="Trading Post prices" data-test="forge-row-prices">
@@ -225,7 +226,7 @@ async function back(): Promise<void> {
           <p data-test="forge-known-gold">Known remaining gold cost{{ referenceOnly ? ' of the inputs' : '' }}: <strong class="numeric">{{ formatCopper(project.knownGoldCopper) }}</strong>
             <template v-if="project.goldCostPartial"> (partial: {{ project.complete ? 'some requirements are unpriced' : 'the plan is incomplete, so this is only the priced part' }})</template></p>
           <p v-if="project.unpricedItems.length" data-test="forge-unpriced">Unpriced: {{ project.unpricedItems.map((i) => forgeItemName(i.name)).join(', ') }}</p>
-          <p v-if="row?.outcome === 'EXPECTED' && row.expectedMax !== null" data-test="forge-yield">Per batch: {{ row.outputCount }}–{{ row.expectedMax }}, expected {{ row.expectedMean ?? '?' }}. Only the guaranteed minimum counts as stock.</p>
+          <p v-if="row?.outcome === 'EXPECTED' && row.expectedMax !== null" data-test="forge-yield">Per batch: {{ forgeAmountText(row).text }}{{ forgeAmountText(row).calculatedWith ? `, expected ${row.expectedMean ?? '?'}` : '' }}. Only the guaranteed minimum counts as stock.</p>
           <p v-if="project.guaranteedOutput !== null && !referenceOnly" data-test="forge-output">Guaranteed output: {{ project.guaranteedOutput }}</p>
           <p v-else-if="project.batches > 0" data-test="forge-batches">{{ referenceOnly ? 'Inputs for ' : '' }}{{ project.batches }} requested batch{{ project.batches === 1 ? '' : 'es' }}</p>
         </section>

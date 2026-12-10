@@ -1,7 +1,7 @@
 import { flushPromises, mount } from '@vue/test-utils'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import type { MysticForgeApi } from '@/api/mysticForgeApi'
-import type { ForgeBaseIngredient, ForgeCatalogue, ForgeCraftingStep, ForgeNode, ForgeRecipePart, ForgeProject, ForgeRecipeRow } from '@/api/types'
+import type { ForgeBaseIngredient, ForgeCatalogue, ForgeCraftingStep, ForgeNode, ForgeRecipePart, ForgeShoppingLine, ForgeProject, ForgeRecipeRow } from '@/api/types'
 import { destinationForHash, DESTINATIONS } from '@/shell/destinations'
 import MysticForgeScreen from '../MysticForgeScreen.vue'
 import { formatCopper } from '@/crafting/formatCopper'
@@ -1657,9 +1657,10 @@ describe('amount label, batch readout and material list by outcome', () => {
   const cases = [
     { id: -11, outcome: 'UNKNOWN_QUANTITY', category: 'MATERIALS', label: 'Batches', readout: false, tree: false },
     { id: -12, outcome: 'RANDOM_ITEM', category: 'MATERIALS', label: 'Batches', readout: false, tree: false },
-    { id: -13, outcome: 'UNKNOWN_QUANTITY', category: 'WEAPONS', label: 'Batches', readout: false, tree: false },
-    { id: -14, outcome: 'RANDOM_ITEM', category: 'WEAPONS', label: 'Batches', readout: false, tree: false },
+    { id: -13, outcome: 'UNKNOWN_QUANTITY', category: 'WEAPONS', label: 'Batches', readout: false, tree: true },
+    { id: -14, outcome: 'RANDOM_ITEM', category: 'WEAPONS', label: 'Batches', readout: false, tree: true },
     { id: -15, outcome: 'FIXED', category: 'MATERIALS', label: 'Desired output quantity', readout: true, tree: false },
+    { id: -19, outcome: 'EXPECTED', category: 'WEAPONS', label: 'Amount', readout: false, tree: true },
     { id: -16, outcome: 'EXPECTED', category: 'MATERIALS', label: 'Desired output quantity', readout: true, tree: false },
     { id: -17, outcome: 'FIXED', category: 'WEAPONS', label: 'Amount', readout: false, tree: true },
     { id: -18, outcome: 'REFERENCE_RANDOM', category: 'MATERIALS', label: 'Desired output quantity', readout: true, tree: false }
@@ -1755,5 +1756,79 @@ describe('detail layout by detailLayout', () => {
     expect(w.get('[data-test="forge-owned"]').text()).toContain('Using from your account')
     expect(w.get('[data-test="forge-owned"]').findAll('[data-test="forge-currency"]')).toHaveLength(2)
     w.unmount()
+  })
+})
+
+describe('STORY-WEB-468 amounts, material list and craft line', () => {
+  beforeEach(() => { vi.useFakeTimers(); localStorage.clear() })
+  afterEach(() => { vi.useRealTimers() })
+  const node = (id: number, name: string, craftInfo: ForgeNode['craftInfo']) => ({ item: item(id, name), needed: 1, fromOwned: 0, fromSurplus: 0, toCraft: 1, toAcquire: 0,
+    recipeId: null, recipeSource: null, crafts: 0, minRating: 0, disciplines: null, cutoff: null, children: [], recipeKnown: null, performable: true,
+    assignedCharacter: null, hint: null, produced: 0, newSurplus: 0, craftInfo }) as ForgeNode
+  async function openRow(r: Partial<ForgeRecipeRow>, o: Partial<ForgeProject> = {}) {
+    const api: MysticForgeApi = { async loadCatalogue() { return { ...catalogue, recipes: [row({ recipeId: -40, outputItemId: 940, name: 'Case', ...r })] } },
+      loadProject(recipeId, target) { return Promise.resolve(project(target, { recipeId, ...o })) } }
+    const w = mount(MysticForgeScreen, { props: { api }, attachTo: document.body })
+    await flushPromises()
+    await w.get('[data-recipe-id="-40"]').trigger('click')
+    await flushPromises()
+    await vi.advanceTimersByTimeAsync(TARGET_DEBOUNCE_MS + 10)
+    await flushPromises()
+    return w
+  }
+  it.each(['RANDOM_ITEM', 'UNKNOWN_QUANTITY', 'EXPECTED'] as const)('FULL %s recipe renders the material list', async (outcome) => {
+    const w = await openRow({ outcome, detailLayout: 'FULL', expectedMean: '2.5', expectedMax: 4 })
+    const tree = w.get('[data-test="forge-tree"]')
+    expect(tree.get('h3').text()).toBe(outcome === 'EXPECTED' ? 'Full material list ≈' : 'Full material list')
+    w.unmount()
+  })
+  it('DISCRETE without chances: "10 or 25 (rare)", no "calculated with"; tile and path use the short forms', async () => {
+    const w = await openRow({ outcome: 'EXPECTED', detailLayout: 'FULL', meanSource: 'DISCRETE', outputCount: 10, expectedMean: '10', expectedMax: 25,
+      expectedAmounts: [{ count: 10, chance: null, rare: false, approximate: false }, { count: 25, chance: null, rare: true, approximate: false }] })
+    const text = w.get('[data-test="forge-yield"]').text()
+    expect(text).toContain('10 or 25 (rare)')
+    expect(text).not.toContain('calculated with')
+    expect(text).toContain('⚠')
+    w.unmount()
+  })
+  it('DISCRETE with chances: "3, 5 or 15" calculated with ≈3.6', async () => {
+    const w = await openRow({ outcome: 'EXPECTED', detailLayout: 'FULL', meanSource: 'DISCRETE', outputCount: 3, expectedMean: '3.60', expectedMax: 15,
+      expectedAmounts: [3, 5, 15].map((count, i) => ({ count, chance: ['0.8', '0.15', '0.05'][i]!, rare: false, approximate: false })) })
+    const text = w.get('[data-test="forge-yield"]').text()
+    expect(text).toContain('3, 5 or 15')
+    expect(text).toMatch(/calculated with ≈3[.,]6(?!\d)/)
+    w.unmount()
+  })
+  it('TYPICAL shows ≈45 without range or "calculated with"; a WIKI row keeps its range', async () => {
+    const typical = await openRow({ outcome: 'EXPECTED', detailLayout: 'FULL', meanSource: 'TYPICAL', outputCount: 45, expectedMean: '45', expectedMax: 45,
+      expectedAmounts: [{ count: 45, chance: null, rare: false, approximate: true }] })
+    const text = typical.get('[data-test="forge-yield"]').text()
+    expect(text).toContain('≈45')
+    expect(text).not.toContain('45–45')
+    expect(text).not.toContain('calculated with')
+    typical.unmount()
+    const wiki = await openRow({ outcome: 'EXPECTED', detailLayout: 'FULL', meanSource: 'WIKI', outputCount: 10, expectedMean: '18.92', expectedMax: 40 })
+    expect(wiki.get('[data-test="forge-yield"]').text()).toMatch(/10–40.*calculated with ≈18[.,]92/)
+    wiki.unmount()
+  })
+  it('a shopping line without a price has no "Acquisition needed" text', async () => {
+    const w = await openRow({ detailLayout: 'FULL' }, { shopping: [{ item: item(5, 'Odd Thing'), toAcquire: 2, source: 'TRADING_POST', unitCopper: null, knownCopper: null } as ForgeShoppingLine] })
+    const line = w.get('[data-test="forge-shopping-line"]')
+    expect(line.text()).toContain('Odd Thing')
+    expect(w.get('[data-test="forge-shopping"]').text()).not.toContain('Acquisition needed')
+    w.unmount()
+  })
+  it('compact base recipe and owned lines show the craft line by craftInfo state', async () => {
+    const infos = [['UNLOCKED', 'Craft with Tailor'], ['DISCOVER', 'Discover with Tailor'], ['RECIPE_SHEET', 'Recipe sheet needed']] as const
+    for (const [state, text] of infos) {
+      const w = await openRow({ detailLayout: 'COMPACT', category: 'MATERIALS', itemType: 'CraftingMaterial' }, {
+        baseIngredients: [{ item: item(30, 'Bolt'), quantity: 2 }],
+        ownedItems: [{ item: item(30, 'Bolt'), count: 1, locations: ['Bank'], valueCopper: 1 }],
+        tree: { ...node(940, 'Case', null), children: [node(30, 'Bolt', { disciplines: ['Tailor'], rating: 100, state })] } })
+      expect(w.get('[data-test="forge-base-ingredient"] [data-test="forge-craft-line"]').text()).toBe(text)
+      expect(w.get('[data-test="forge-base-ingredient"] .base-name [data-test="forge-craft-line"]').text()).toBe(text)
+      expect(w.get('[data-test="forge-owned-line"] [data-test="forge-craft-line"]').text()).toBe(text)
+      w.unmount()
+    }
   })
 })
