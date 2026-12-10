@@ -2,12 +2,13 @@
 import { computed } from 'vue'
 import type { ForgeRecipeCurrency, ForgeRecipePart } from '@/api/types'
 import ItemIcon from '@/items/ItemIcon.vue'
-import { forgeItemName } from './forgeItemName'
+import { useForgeIngredientName } from './forgeIngredientName'
 
 const props = withDefaults(defineProps<{ part: ForgeRecipePart | ForgeRecipeCurrency; showProgress: boolean; fill?: boolean }>(), { fill: true })
 const item = computed(() => 'item' in props.part ? props.part.item
   : { itemId: null, name: props.part.name, iconUrl: props.part.iconUrl, wikiUrl: props.part.wikiUrl })
-const name = computed(() => forgeItemName(item.value.name))
+const ingredientName = useForgeIngredientName()
+const name = computed(() => ingredientName(item.value))
 const acquired = computed(() => props.part.acquired?.toLocaleString() ?? '—')
 const required = computed(() => ('quantity' in props.part ? props.part.quantity : props.part.needed).toLocaleString())
 const percent = computed(() => props.part.progressPercent ?? null)

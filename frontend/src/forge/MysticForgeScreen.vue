@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, nextTick, onActivated, onDeactivated, onMounted, ref, watch } from 'vue'
+import { computed, nextTick, provide, onActivated, onDeactivated, onMounted, ref, watch } from 'vue'
 import { connection } from '@/api/accountSession'
 import { mysticForgeApi, type MysticForgeApi } from '@/api/mysticForgeApi'
 import type { ForgeCurrency, ForgeNotes, ForgeRecipeRow, NoteEstimate } from '@/api/types'
@@ -21,9 +21,10 @@ import ForgeStarButton from './ForgeStarButton.vue'
 import ForgeBrowseFilters from './ForgeBrowseFilters.vue'
 import ForgeRecipePaths from './ForgeRecipePaths.vue'
 import { pendingForgeSearch, takeForgeSearch } from './forgeSearchIntent'
-import { forgeItemTypeLabel, TARGET_DEBOUNCE_MS, parseTarget, useMysticForge } from './useMysticForge'
+import { forgeItemTypeLabel, forgeTileName, tileSuffixes, TARGET_DEBOUNCE_MS, parseTarget, useMysticForge } from './useMysticForge'
 import { forgeAmountText } from './forgeAmount'
 import { forgeItemName } from './forgeItemName'
+import { FORGE_INGREDIENT_NAMER, forgeIngredientNamer } from './forgeIngredientName'
 import { isCompactDetail } from './forgeLayout'
 
 /**
@@ -54,6 +55,10 @@ watch(pendingForgeSearch, takeSearchIntent, { immediate: true })
 onActivated(() => { takeSearchIntent(); f.activate() })
 onDeactivated(() => f.deactivate())
 
+const catalogueRows = computed(() => f.catalogue.value?.recipes ?? [])
+const suffixes = computed(() => tileSuffixes(catalogueRows.value))
+const tileName = (r: ForgeRecipeRow) => forgeTileName(r, suffixes.value)
+provide(FORGE_INGREDIENT_NAMER, (item) => forgeIngredientNamer(project.value?.output ?? null, catalogueRows.value)(item))
 const detail = computed(() => f.selectedRecipeId.value !== null)
 const row = computed(() => f.selectedRow.value)
 const amountLabel = computed(() => {
@@ -161,7 +166,7 @@ async function back(): Promise<void> {
               <span class="forge-row__header">
                 <ItemIcon :icon-url="r.iconUrl" :item-id="r.outputItemId" :size="48" />
                 <span class="forge-row__main">
-                  <strong :data-rarity="r.rarity" :style="{ color: itemRarityColor(r.rarity) }" :title="forgeItemName(r.name)">{{ forgeItemName(r.name) }}</strong>
+                  <strong :data-rarity="r.rarity" :style="{ color: itemRarityColor(r.rarity) }" :title="tileName(r)">{{ tileName(r) }}</strong>
                   <span class="forge-row__note" :title="recipeNote(r)" data-test="forge-row-note">{{ recipeNote(r) }}</span>
                   <span v-if="r.outcome === 'RANDOM_ITEM'" class="forge-row__quantity" data-test="forge-row-random-item">One of several items <span class="random-quantity-note" data-test="random-quantity-note" title="Random output">⚠</span></span>
                   <span v-if="r.outcome === 'EXPECTED' || r.outcome === 'UNKNOWN_QUANTITY'" class="forge-row__quantity" data-test="forge-row-quantity">{{ r.outcome === 'EXPECTED' ? forgeAmountText(r).tile : '?' }} per batch <span class="random-quantity-note" data-test="random-quantity-note" title="Random output quantity">⚠</span></span>
@@ -188,10 +193,10 @@ async function back(): Promise<void> {
       </ResultsTitleRow>
       <header v-if="row && !projectLayout" class="forge-detail__title">
         <ItemIcon :icon-url="row.iconUrl" :item-id="row.outputItemId" :size="40" loading="eager" />
-        <h2 class="sub-title">{{ forgeItemName(row.name) }}</h2>
+        <h2 class="sub-title">{{ tileName(row) }}</h2>
         <a v-if="row.wikiUrl" :href="row.wikiUrl" target="_blank" rel="noopener noreferrer">Wiki</a>
       </header>
-      <ForgeItemSummary v-if="projectLayout && row && !isCompactDetail(row)" ref="summaries" :key="row.outputItemId" :row="row" :favorite="f.isFavorite(row)" @toggle-favorite="f.toggleFavorite(row)" @status="summaryStatus = $event" />
+      <ForgeItemSummary v-if="projectLayout && row && !isCompactDetail(row)" ref="summaries" :key="row.outputItemId" :row="row" :name="tileName(row)" :output-acquisition="project?.outputAcquisition" :favorite="f.isFavorite(row)" @toggle-favorite="f.toggleFavorite(row)" @status="summaryStatus = $event" />
       <ForgeRecipePaths v-if="!projectLayout && row && f.selectedPaths.value.length > 1" :paths="f.selectedPaths.value" :selected="row.recipeId" @select="f.selectPath($event)" />
       <label v-if="!projectLayout" class="forge-target">
         {{ batchTarget ? 'Batches to run (output varies)' : 'Desired total output' }}
@@ -207,7 +212,7 @@ async function back(): Promise<void> {
 
       <ForgeEquipmentDetail v-if="projectLayout && row" :key="row.recipeId" :row="row" :project="project" :settings="f.settings.value" @update:settings="f.setSettings($event)" @refresh="refresh()">
         <template #item-summary>
-          <ForgeItemSummary v-if="isCompactDetail(row)" ref="summaries" :key="row.outputItemId" :row="row" compact :favorite="f.isFavorite(row)" @toggle-favorite="f.toggleFavorite(row)" @status="summaryStatus = $event" />
+          <ForgeItemSummary v-if="isCompactDetail(row)" ref="summaries" :key="row.outputItemId" :row="row" :name="tileName(row)" :output-acquisition="project?.outputAcquisition" compact :favorite="f.isFavorite(row)" @toggle-favorite="f.toggleFavorite(row)" @status="summaryStatus = $event" />
         </template>
         <template #recipe-path>
           <ForgeRecipePaths v-if="f.selectedPaths.value.length > 1" :paths="f.selectedPaths.value" :selected="row.recipeId" @select="f.selectPath($event)" />

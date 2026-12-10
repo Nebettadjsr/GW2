@@ -1024,7 +1024,7 @@ export interface ForgeCatalogue {
   completing?: boolean
 }
 
-export interface ForgeItem { itemId: number; name: string | null; iconUrl: string | null; wikiUrl: string | null }
+export interface ForgeItem { itemId: number; name: string | null; iconUrl: string | null; wikiUrl: string | null; rarity?: string | null }
 
 /** Direct ingredients for one batch of the selected recipe. */
 export interface ForgeBaseIngredient { item: ForgeItem; quantity: number }
@@ -1242,6 +1242,8 @@ export interface ForgeProject {
   clover: { missing: number; attempts: number; percent: number } | null
   rootOwned: number
   comparison: ForgeComparison | null
+  /** Wiki acquisition entries of the output item (display only); empty when it has none. */
+  outputAcquisition?: ForgeAcquisition[]
 }
 
 /** The calculation menu; the backend plans with and echoes exactly these values. */
