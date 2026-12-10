@@ -79,7 +79,18 @@ public final class ForgeProjectPlanner {
     public record Node(int itemId, long needed, long fromOwned, long fromSurplus, long toCraft, long toAcquire,
                        Integer recipeId, RecipeSource source, long crafts, int minRating, String disciplines,
                        String cutoff, List<Node> children, Boolean recipeKnown, boolean performable,
-                       String assignedCharacter, String hint, long produced, long newSurplus) { }
+                       String assignedCharacter, String hint, long produced, long newSurplus, CraftState craftState) {
+        public Node(int itemId, long needed, long fromOwned, long fromSurplus, long toCraft, long toAcquire,
+                    Integer recipeId, RecipeSource source, long crafts, int minRating, String disciplines,
+                    String cutoff, List<Node> children, Boolean recipeKnown, boolean performable,
+                    String assignedCharacter, String hint, long produced, long newSurplus) {
+            this(itemId, needed, fromOwned, fromSurplus, toCraft, toAcquire, recipeId, source, crafts, minRating, disciplines,
+                    cutoff, children, recipeKnown, performable, assignedCharacter, hint, produced, newSurplus, null);
+        }
+    }
+
+    /** Where the account stands on an ordinary recipe the plan crafts; {@code craftState} of a node is null for Forge and vendor steps. */
+    public enum CraftState { UNLOCKED, DISCOVER, RECIPE_SHEET, UNKNOWN }
 
     /** Owned stock in its binding pools (never collapsed): sellable, account-bound and per-owner character/Bank stock. */
     public record Inventory(Map<Integer, Integer> sellable, Map<Integer, Integer> accountBound,
@@ -93,7 +104,24 @@ public final class ForgeProjectPlanner {
 
     /** Roster ratings and known recipe ids ({@code knownRecipeIds} null = unknown, never "none known"). */
     public record Context(List<CharacterCraftingProfile> roster, Set<Integer> knownRecipeIds, OwnedValuer valuer,
-                          Map<Integer, CategoryRules.ItemFacts> itemFacts) {
+                          Map<Integer, CategoryRules.ItemFacts> itemFacts, Set<Integer> autoLearnedIds,
+                          Set<Integer> learnedFromItemIds) {
+        public Context(List<CharacterCraftingProfile> roster, Set<Integer> knownRecipeIds, OwnedValuer valuer,
+                       Map<Integer, CategoryRules.ItemFacts> itemFacts) {
+            this(roster, knownRecipeIds, valuer, itemFacts, Set.of(), Set.of());
+        }
+
+        /**
+         * Auto-learned recipes are unlocked at their rating; otherwise unknown unlock data is UNKNOWN, an unlock
+         * (account or any character, DQ-010) is UNLOCKED, and a locked recipe is a recipe sheet or to be discovered.
+         */
+        CraftState craftState(int recipeId) {
+            if (autoLearnedIds.contains(recipeId)) return CraftState.UNLOCKED;
+            if (knownRecipeIds == null) return CraftState.UNKNOWN;
+            if (knownRecipeIds.contains(recipeId)) return CraftState.UNLOCKED;
+            return learnedFromItemIds.contains(recipeId) ? CraftState.RECIPE_SHEET : CraftState.DISCOVER;
+        }
+
         public static final Context NONE = new Context(List.of(), null, null);
         public Context(List<CharacterCraftingProfile> roster, Set<Integer> knownRecipeIds, OwnedValuer valuer) {
             this(roster, knownRecipeIds, valuer, Map.of());
@@ -1196,7 +1224,7 @@ public final class ForgeProjectPlanner {
                     p.isVendor() ? merchantText(p.outputItemId, true)
                             : CraftingResolver.isPromotion(p) ? "Mystic Forge · " + crafts + " attempts · minimum yield"
                             : DailyCrafts.isDailyOutput(itemId) ? "Daily/time-gated output: not every batch is available today" : null,
-                    produced, extra);
+                    produced, extra, p.source == RecipeSource.ORDINARY ? ctx.craftState(p.recipeId) : null);
         }
 
         /** Estimated, never guaranteed: ceil(missing / 31%) one-Clover Forge attempts, inputs charged once. */

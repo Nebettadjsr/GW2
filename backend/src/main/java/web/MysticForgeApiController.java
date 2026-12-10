@@ -199,7 +199,7 @@ public class MysticForgeApiController {
         LayoutMemo memo = layoutMemo;
         if (memo != null && memo.fingerprint().equals(c.fingerprint()) && memo.graphRecipes() == graph) return memo.layouts();
         Map<Integer, String> layouts = new java.util.HashMap<>();
-        ForgeDetailLayout.classify(c.recipes(), graph, storageItemIds.get())
+        ForgeDetailLayout.classify(c.recipes(), storageItemIds.get())
                 .forEach((recipeId, layout) -> layouts.put(recipeId, layout.name()));
         layoutMemo = new LayoutMemo(c.fingerprint(), graph, Map.copyOf(layouts));
         return layouts;
@@ -607,13 +607,16 @@ public class MysticForgeApiController {
         if (referenceRoot) {
             return new NodeDto(item(n.itemId(), info), 0, 0, 0, 0, 0,
                     n.recipeId(), n.source() == null ? null : n.source().name(), n.crafts(), n.minRating(), n.disciplines(),
-                    n.cutoff(), kids, n.recipeKnown(), n.performable(), n.assignedCharacter(), n.hint(), 0, 0, null, List.of());
+                    n.cutoff(), kids, n.recipeKnown(), n.performable(), n.assignedCharacter(), n.hint(), 0, 0, null, List.of(), null);
         }
         return new NodeDto(item(n.itemId(), info), n.needed(), n.fromOwned(), n.fromSurplus(), n.toCraft(), n.toAcquire(),
                 n.recipeId(), n.source() == null ? null : n.source().name(), n.crafts(), n.minRating(), n.disciplines(),
                 n.cutoff(), kids, n.recipeKnown(), n.performable(), n.assignedCharacter(), n.hint(), n.produced(), n.newSurplus(),
                 n.recipeId() == null ? null : steps.get(n.recipeId()),
-                n.recipeId() == null && kids.isEmpty() ? acquisitions.getOrDefault(n.itemId(), List.of()) : List.of());
+                n.recipeId() == null && kids.isEmpty() ? acquisitions.getOrDefault(n.itemId(), List.of()) : List.of(),
+                n.craftState() == null ? null : new CraftInfoDto(
+                        java.util.Arrays.stream(n.disciplines().split(",")).map(String::trim).filter(d -> !d.isEmpty()).toList(),
+                        n.minRating(), n.craftState().name()));
     }
 
     private static Map<Integer, Integer> stepPositions(ForgeProjectPlanner.Project p) {

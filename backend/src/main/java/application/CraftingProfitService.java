@@ -651,7 +651,8 @@ public class CraftingProfitService {
         if (settings.valueOwn()) valuer = forgeOwnedValuer(con, producers, withCategoryMatches(root, con, pathIds, inv), inv);
         craft.ForgeProjectPlanner.Context context = new craft.ForgeProjectPlanner.Context(
                 buildCoordinatedRoster(null), recipeRepo.loadKnownRecipeIds(con, session.scope()), valuer,
-                root.categories.isEmpty() ? Map.of() : ownedItemFacts(con, inv));
+                root.categories.isEmpty() ? Map.of() : ownedItemFacts(con, inv),
+                recipeRepo.loadRecipeIdsWithFlag(con, "AutoLearned"), recipeRepo.loadRecipeIdsWithFlag(con, "LearnedFromItem"));
 
         Map<Integer, Long> wallet = null;
         if (session.walletAuthorized()) {

@@ -75,7 +75,10 @@ public final class MysticForgeDtos {
                           String cutoff, List<NodeDto> children, Boolean recipeKnown, boolean performable,
                           String assignedCharacter, String hint,
                           long produced, long newSurplus, Integer step,
-                          List<craft.ItemAcquisition> acquisition) { }
+                          List<craft.ItemAcquisition> acquisition, CraftInfoDto craftInfo) { }
+
+    /** Where an ordinary crafting step comes from; state is UNLOCKED, DISCOVER, RECIPE_SHEET or UNKNOWN. */
+    public record CraftInfoDto(List<String> disciplines, int rating, String state) { }
 
     /** null owned/missing = wallet unknown. */
     public record CurrencyDto(int currencyId, String name, String iconUrl, String wikiUrl, long needed, Long owned,

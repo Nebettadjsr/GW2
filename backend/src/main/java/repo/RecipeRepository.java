@@ -286,6 +286,18 @@ public class RecipeRepository {
         return Set.copyOf(ids);
     }
 
+    /** Ids of the recipes that carry an ArenaNet recipe flag such as {@code AutoLearned} or {@code LearnedFromItem}. */
+    public Set<Integer> loadRecipeIdsWithFlag(Connection con, String flag) throws SQLException {
+        Set<Integer> ids = new HashSet<>();
+        try (PreparedStatement ps = con.prepareStatement("SELECT recipe_id FROM recipes WHERE ? = ANY(flags)")) {
+            ps.setString(1, flag);
+            try (ResultSet rs = ps.executeQuery()) {
+                while (rs.next()) ids.add(rs.getInt(1));
+            }
+        }
+        return Set.copyOf(ids);
+    }
+
     /**
      * Recipes one account knows, restricted by discipline ({@code "All"} = no filter), ordered by recipe id.
      * Recipe existence alone is not ownership.
