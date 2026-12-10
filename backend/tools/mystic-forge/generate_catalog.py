@@ -317,21 +317,21 @@ def amounts_yield(amounts):
             "amounts": [dict(a) for a in amounts]}
 
 
-def apply_corrections(recipes, corrections, excluded, exreasons):
+def apply_corrections(recipes, corrections, excluded, exreasons, pages):
     """Hand-verified corrections keyed by recipe page, applied after the generated rows exist (see verified-corrections.json).
-    Returns the corrected recipe list; an unknown page aborts, a page whose revision moved on is listed in changed_since_verification."""
+    Returns the corrected recipe list; an unknown page aborts, a page whose revision moved on is listed in changed_since_verification.
+    The revision is compared on the wiki page the correction cites (source.page), looked up in pages."""
     by_page = {r["page"]: r for r in recipes}
     excluded_pages = {key for key, _ in exreasons}
     done = Counter()
     for c in corrections:
-        pages = c["pages"] if c["action"] == "randomMerge" else [c["revisionOf"] if c["action"] == "add" else c["page"]]
-        for page in pages:
+        named = c["pages"] if c["action"] == "randomMerge" else [c["revisionOf"] if c["action"] == "add" else c["page"]]
+        for page in named:
             if page not in by_page and page not in excluded_pages:
                 raise SystemExit("verified-corrections.json: page %r is neither in the catalogue nor an excluded row" % page)
-        if c["action"] != "add":
-            current = by_page.get(pages[0] if c["action"] != "randomMerge" else c["keep"])
-            if current is not None and current["revision"] != c["source"]["revision"]:
-                changed_since_verification.append((current["page"], c["source"]["revision"], current["revision"]))
+        cited = pages.get(c["source"]["page"])
+        if cited is not None and cited["revision"] != c["source"]["revision"]:
+            changed_since_verification.append((c["source"]["page"], c["source"]["revision"], cited["revision"]))
         done[c["action"]] += 1
         if c["action"] == "fixed":
             r = by_page.get(c["page"])
@@ -355,7 +355,7 @@ def apply_corrections(recipes, corrections, excluded, exreasons):
             keep["outputs"] = [{"itemId": i} for i in c["outputs"]]
             keep.pop("yield", None)
             reason = "merged into " + c["keep"]
-            for page in pages:
+            for page in named:
                 if page != c["keep"] and page in by_page:
                     recipes.remove(by_page.pop(page))
                     excluded[reason] += 1
@@ -508,7 +508,7 @@ def build(raw, pages, facts, rawsha, tplsha, name_ids=None, item_meta=None, corr
             del r["_tpl"]
             recipes.append(r)
     recipes = unique_infusion(recipes, infusion_recipes(pages, lookup, excluded, exreasons), excluded, exreasons)
-    recipes = apply_corrections(recipes, corrections, excluded, exreasons)
+    recipes = apply_corrections(recipes, corrections, excluded, exreasons, pages)
     recipes.sort(key=lambda r: r["forgeId"])
     ey = sum(1 for r in recipes if "yield" in r)
     unknown = sum(1 for r in recipes if r.get("outputKind") == UNKNOWN)

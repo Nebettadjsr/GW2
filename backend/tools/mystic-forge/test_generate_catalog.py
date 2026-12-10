@@ -648,11 +648,11 @@ class Corrections(unittest.TestCase):
         return dict({"forgeId": forge, "page": page, "revision": 7, "outputItemId": out, "outputCount": count,
                      "ingredients": [[11, 1], [12, 2]]}, **extra)
 
-    def apply(self, recipes, *corrections):
+    def apply(self, recipes, *corrections, pages=None):
         excluded, exreasons = g.Counter(), []
         for c in corrections:
             c.setdefault("source", {"page": "x", "revision": 7, "quote": "q"})
-        out = g.apply_corrections(recipes, list(corrections), excluded, exreasons)
+        out = g.apply_corrections(recipes, list(corrections), excluded, exreasons, pages or {})
         return {r["page"]: r for r in out}, excluded, exreasons
 
     def test_fixed_clears_output_kind_and_yield(self):
@@ -723,10 +723,19 @@ class Corrections(unittest.TestCase):
         g.changed_since_verification.clear()
         r = self.recipe("A#recipe1", 1)
         out, _, _ = self.apply([r], {"action": "fixed", "page": "A#recipe1", "outputCount": 2,
-                                     "source": {"page": "A", "revision": 5, "quote": "q"}})
+                                     "source": {"page": "Cited", "revision": 5, "quote": "q"}},
+                              pages={"A": {"revision": 7}, "Cited": {"revision": 8}})
         self.assertEqual(out["A#recipe1"]["outputCount"], 2)
-        self.assertEqual(g.changed_since_verification, [("A#recipe1", 5, 7)])
+        self.assertEqual(g.changed_since_verification, [("Cited", 5, 8)])
         g.changed_since_verification.clear()
+
+    def test_unchanged_cited_page_is_not_listed_although_recipe_page_differs(self):
+        g.changed_since_verification.clear()
+        self.apply([self.recipe("A#recipe1", 1)],
+                   {"action": "fixed", "page": "A#recipe1", "outputCount": 2,
+                    "source": {"page": "Cited", "revision": 5, "quote": "q"}},
+                   pages={"A": {"revision": 7}, "Cited": {"revision": 5}})
+        self.assertEqual(g.changed_since_verification, [])
 
 
 class Pins(unittest.TestCase):
