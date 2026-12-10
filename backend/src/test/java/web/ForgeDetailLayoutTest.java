@@ -32,7 +32,7 @@ class ForgeDetailLayoutTest {
     private static ForgeDetailLayout layout(Recipe target, List<Recipe> graph, Set<Integer> storage, Recipe... otherForge) {
         List<Recipe> forge = new java.util.ArrayList<>(List.of(target));
         forge.addAll(List.of(otherForge));
-        return classify(forge, graph, storage).get(target.recipeId);
+        return classify(forge, storage).get(target.recipeId);
     }
 
     @Test
@@ -41,50 +41,61 @@ class ForgeDetailLayoutTest {
     }
 
     @Test
-    void storageItemWithARecipeIsStillBasic() {
-        assertEquals(COMPACT, layout(forge(1, 100, 1, 2), List.of(ordinary(10, 2, 3, 4), ordinary(11, 3, 5)), Set.of(2)));
+    void storageItemWithItsOwnForgePromotionIsStillBasic() {
+        assertEquals(COMPACT, layout(forge(1, 100, 1, 2), List.of(), Set.of(2), forge(2, 2, 3, 4), forge(3, 3, 5)));
     }
 
     @Test
-    void oneNonBasicIngredientWithOneStageProducerIsCompactWithStep() {
-        assertEquals(COMPACT_WITH_STEP, layout(forge(1, 100, 1, 2), List.of(ordinary(10, 2, 3, 4)), Set.of()));
+    void anIngredientMadeOnlyByOrdinaryCraftingIsBasic() {
+        assertEquals(COMPACT, layout(forge(1, 100, 2), List.of(ordinary(10, 2, 3, 4), ordinary(11, 3, 5)), Set.of()));
     }
 
     @Test
-    void aForgeRecipeCanBeTheOneStageProducer() {
-        assertEquals(COMPACT_WITH_STEP, layout(forge(1, 100, 2), List.of(), Set.of(), forge(2, 2, 3)));
+    void oneIngredientNeedingOneForgeStepFromBasicIngredientsIsCompactWithStep() {
+        assertEquals(COMPACT_WITH_STEP, layout(forge(1, 100, 1, 2), List.of(), Set.of(), forge(2, 2, 3, 4)));
     }
 
     @Test
-    void oneNonBasicIngredientWhoseProducersNeedAnotherStageIsFull() {
-        List<Recipe> graph = List.of(ordinary(10, 2, 3), ordinary(11, 3, 4));
-        assertEquals(FULL, layout(forge(1, 100, 2), graph, Set.of()));
+    void aForgeProducerWhoseIngredientNeedsAnotherForgeStepIsFull() {
+        assertEquals(FULL, layout(forge(1, 100, 2), List.of(), Set.of(), forge(2, 2, 3), forge(3, 3, 4)));
     }
 
     @Test
-    void anyOneStageProducerIsEnough() {
-        List<Recipe> graph = List.of(ordinary(10, 2, 3), ordinary(11, 3, 4), ordinary(12, 2, 5));
-        assertEquals(COMPACT_WITH_STEP, layout(forge(1, 100, 2), graph, Set.of()));
+    void anyBasicOnlyForgeProducerIsEnough() {
+        assertEquals(COMPACT_WITH_STEP,
+                layout(forge(1, 100, 2), List.of(), Set.of(), forge(2, 2, 3), forge(3, 3, 4), forge(4, 2, 5)));
     }
 
     @Test
-    void twoNonBasicIngredientsAreFull() {
-        List<Recipe> graph = List.of(ordinary(10, 2, 9), ordinary(11, 3, 9));
-        assertEquals(FULL, layout(forge(1, 100, 2, 3), graph, Set.of()));
+    void twoForgeMadeIngredientsAreFull() {
+        assertEquals(FULL, layout(forge(1, 100, 2, 3), List.of(), Set.of(), forge(2, 2, 9), forge(3, 3, 9)));
+    }
+
+    @Test
+    void aColourSwapCycleOfThreeEssencesIsCompact() {
+        Recipe a = forge(1, 1, 2);
+        Recipe b = forge(2, 2, 3);
+        Recipe c = forge(3, 3, 1);
+        assertEquals(COMPACT, layout(a, List.of(), Set.of(), b, c));
+        assertEquals(COMPACT, layout(b, List.of(), Set.of(), a, c));
+    }
+
+    @Test
+    void aCycleThatLeavesTheOutputAlsoClosesThroughABasicIngredientsRecipe() {
+        // out <- X <- (Y | basic 9); Y <- out: the Y producer of X is a cycle, the basic one is not.
+        assertEquals(COMPACT_WITH_STEP, layout(forge(1, 100, 2), List.of(), Set.of(), forge(2, 2, 3), forge(3, 2, 9), forge(4, 3, 100)));
     }
 
     @Test
     void selfReferentialPromotionProducerIsIgnored() {
-        assertEquals(COMPACT, layout(forge(1, 100, 2), List.of(ordinary(10, 2, 2, 3)), Set.of()));
         assertEquals(COMPACT, layout(forge(1, 100, 2), List.of(), Set.of(), forge(2, 2, 2, 3)));
     }
 
     @Test
-    void vendorUnknownQuantityAndRandomProducersAreIgnored() {
-        Recipe vendor = Recipe.vendor(-50, 2, 1, List.of(), 100);
+    void unknownQuantityAndRandomProducersAreIgnored() {
         Recipe unknown = Recipe.forgeUnknownQuantity(-51, 3, 1, ings(9));
         Recipe random = Recipe.forgeRandomItem(-52, 4, 1, List.of(4, 5), ings(9));
-        assertEquals(COMPACT, layout(forge(1, 100, 2, 3, 4), List.of(vendor), Set.of(), unknown, random));
+        assertEquals(COMPACT, layout(forge(1, 100, 3, 4), List.of(), Set.of(), unknown, random));
     }
 
     @Test
@@ -96,9 +107,11 @@ class ForgeDetailLayoutTest {
     @Test
     void apiRowsCarryTheLayoutReferenceRowsAreCompactAndTheMemoReadsStorageOnce() throws Exception {
         Recipe frost = forge(1, 100, 2, 3);
-        List<Recipe> graph = List.of(ordinary(10, 2, 9), ordinary(11, 3, 9));
+        Recipe two = forge(2, 2, 9);
+        Recipe three = forge(3, 3, 9);
+        List<Recipe> graph = List.of(ordinary(10, 2, 9));
         AtomicInteger storageReads = new AtomicInteger();
-        var controller = new MysticForgeApiController(null, null, () -> new MysticForgeCatalog(List.of(frost), 0, "t"),
+        var controller = new MysticForgeApiController(null, null, () -> new MysticForgeCatalog(List.of(frost, two, three), 0, "t"),
                 new TpPriceRepository() {
                     @Override public Map<Integer, craft.PriceQuote> loadCurrentTradeableQuotes(Set<Integer> ids) { return Map.of(); }
                 }, null, () -> graph, ids -> Map.of(), () -> {
