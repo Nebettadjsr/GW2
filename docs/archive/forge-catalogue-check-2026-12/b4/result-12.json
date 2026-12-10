@@ -1,0 +1,912 @@
+[
+ {
+  "page": "Onyx Fragment#recipe1",
+  "kind": "new",
+  "unit": "Onyx Fragment [MATERIALS]",
+  "dataVerdict": "ok",
+  "pageVerdict": "ok",
+  "wikiRevision": 1684301,
+  "proposedLabel": "×1 · Bottle of Elonian Wine",
+  "findings": [
+   "D1 revision matches",
+   "D2 fixed 1",
+   "D3 2 Onyx Sliver, 1 Bottle of Elonian Wine, 1 Pile of Radiant Dust, 1 Mystic Crystal - matches",
+   "D4 Onyx Sliver placeholder (TP-tradeable)",
+   "D5 none"
+  ],
+  "pageIssues": [
+   "P1 siblings differ in wine vs binding agent and amount (1 vs 4); current label says it",
+   "P5 COMPACT fits"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [
+   {
+    "itemId": 24306,
+    "name": "Onyx Sliver",
+    "wiki": "TP-tradeable (API flags: NoSalvage only); dropped/gathered. Catalogue acquisition is an OTHER placeholder."
+   }
+  ],
+  "discontinued": null,
+  "statVariants": null,
+  "nonForgeRoute": null,
+  "notes": ""
+ },
+ {
+  "page": "Onyx Fragment#recipe2",
+  "kind": "new",
+  "unit": "Onyx Fragment [MATERIALS]",
+  "dataVerdict": "ok",
+  "pageVerdict": "ok",
+  "wikiRevision": 1684301,
+  "proposedLabel": "×4 · Mystic Binding Agent",
+  "findings": [
+   "D1 revision matches",
+   "D2 fixed 4",
+   "D3 8 Onyx Sliver, 1 Mystic Binding Agent, 1 Pile of Radiant Dust, 1 Mystic Crystal - matches",
+   "D4 Onyx Sliver placeholder (TP-tradeable)",
+   "D5 none"
+  ],
+  "pageIssues": [
+   "P1 label states the difference",
+   "P5 COMPACT fits"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [
+   {
+    "itemId": 24306,
+    "name": "Onyx Sliver",
+    "wiki": "TP-tradeable (API flags: NoSalvage only); dropped/gathered. Catalogue acquisition is an OTHER placeholder."
+   }
+  ],
+  "discontinued": null,
+  "statVariants": null,
+  "nonForgeRoute": null,
+  "notes": ""
+ },
+ {
+  "page": "Molten Core#recipe1",
+  "kind": "new",
+  "unit": "Molten Core [MATERIALS]",
+  "dataVerdict": "ok",
+  "pageVerdict": "ok",
+  "wikiRevision": 2904922,
+  "proposedLabel": "×1 · Bottle of Elonian Wine",
+  "findings": [
+   "D1 revision matches",
+   "D2 fixed 1",
+   "D3 2 Molten Shard, 1 Bottle of Elonian Wine, 1 Pile of Incandescent Dust, 1 Mystic Crystal - matches",
+   "D4 all sourced",
+   "D5 none"
+  ],
+  "pageIssues": [
+   "P1 label states the difference",
+   "P5 COMPACT fits"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": null,
+  "nonForgeRoute": null,
+  "notes": ""
+ },
+ {
+  "page": "Molten Core#recipe2",
+  "kind": "new",
+  "unit": "Molten Core [MATERIALS]",
+  "dataVerdict": "ok",
+  "pageVerdict": "ok",
+  "wikiRevision": 2904922,
+  "proposedLabel": "×2 · Mystic Binding Agent",
+  "findings": [
+   "D1 revision matches",
+   "D2 fixed 2",
+   "D3 4 Molten Shard, 1 Mystic Binding Agent, 1 Pile of Incandescent Dust, 1 Mystic Crystal - matches",
+   "D4 all sourced",
+   "D5 none"
+  ],
+  "pageIssues": [
+   "P1 label states the difference",
+   "P5 COMPACT fits"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": null,
+  "nonForgeRoute": null,
+  "notes": ""
+ },
+ {
+  "page": "Chattering Skull#recipe1",
+  "kind": "new",
+  "unit": "Chattering Skull [MATERIALS]",
+  "dataVerdict": "fixed",
+  "pageVerdict": "issue",
+  "wikiRevision": 2417274,
+  "proposedLabel": "×2 · Crude Salvage Kit",
+  "findings": [
+   "D1 revision matches",
+   "D2 fixed 2: wiki quantity = 2, and only kits above Basic may give a random quantity; catalogue has UNKNOWN_QUANTITY",
+   "D3 1 Crude Salvage Kit, 1 Trick-or-Treat Bag, 2 Nougat Center, 2 Plastic Fangs - matches",
+   "D4 kit and Trick-or-Treat Bag placeholders (see gaps)",
+   "D5 none"
+  ],
+  "pageIssues": [
+   "P1 siblings differ in the kit and the amounts; current label names the kit but every entry shows '→ ? (random)', so the yield difference is invisible",
+   "P6 page shows '? per batch' and no value although the wiki gives a fixed 2",
+   "P5 COMPACT fits (festive materials count as basic; cycle ignored)",
+   "P8 page does not say the kit must be fully charged (wiki: 'Each of the recipes requires a full-charged kit')"
+  ],
+  "correctedEntries": [
+   {
+    "page": "Chattering Skull#recipe1",
+    "outputItemId": 36060,
+    "outputCount": 2,
+    "outputKind": "FIXED",
+    "note": "Each of the recipes requires a full-charged kit. Kits above Basic disburse their results in multiple groups of 2 or 3, and may produce a random quantity."
+   }
+  ],
+  "acquisitionGaps": [
+   {
+    "itemId": 36038,
+    "name": "Trick-or-Treat Bag",
+    "wiki": "TP-tradeable (API flags NoSalvage, BulkConsume); Halloween drops/rewards. Catalogue acquisition is an OTHER placeholder."
+   },
+   {
+    "itemId": 23038,
+    "name": "Crude Salvage Kit",
+    "wiki": "Salvage kit page: sold by general/crafting merchants and karma vendors for 32 copper or 28 karma; account bound. Catalogue acquisition is an OTHER placeholder."
+   }
+  ],
+  "discontinued": null,
+  "statVariants": null,
+  "nonForgeRoute": null,
+  "notes": "Plastic Fangs <-> Chattering Skull <-> Nougat Center form a cycle; layout ignores it."
+ },
+ {
+  "page": "Chattering Skull#recipe2",
+  "kind": "new",
+  "unit": "Chattering Skull [MATERIALS]",
+  "dataVerdict": "fixed",
+  "pageVerdict": "issue",
+  "wikiRevision": 2417274,
+  "proposedLabel": "×3 · Basic Salvage Kit",
+  "findings": [
+   "D1 revision matches",
+   "D2 fixed 3: wiki quantity = 3, and only kits above Basic may give a random quantity; catalogue has UNKNOWN_QUANTITY",
+   "D3 1 Basic Salvage Kit, 1 Trick-or-Treat Bag, 2 Nougat Center, 2 Plastic Fangs - matches",
+   "D4 kit and Trick-or-Treat Bag placeholders (see gaps)",
+   "D5 none"
+  ],
+  "pageIssues": [
+   "P1 siblings differ in the kit and the amounts; current label names the kit but every entry shows '→ ? (random)', so the yield difference is invisible",
+   "P6 page shows '? per batch' and no value although the wiki gives a fixed 3",
+   "P5 COMPACT fits (festive materials count as basic; cycle ignored)",
+   "P8 page does not say the kit must be fully charged (wiki: 'Each of the recipes requires a full-charged kit')"
+  ],
+  "correctedEntries": [
+   {
+    "page": "Chattering Skull#recipe2",
+    "outputItemId": 36060,
+    "outputCount": 3,
+    "outputKind": "FIXED",
+    "note": "Each of the recipes requires a full-charged kit. Kits above Basic disburse their results in multiple groups of 2 or 3, and may produce a random quantity."
+   }
+  ],
+  "acquisitionGaps": [
+   {
+    "itemId": 36038,
+    "name": "Trick-or-Treat Bag",
+    "wiki": "TP-tradeable (API flags NoSalvage, BulkConsume); Halloween drops/rewards. Catalogue acquisition is an OTHER placeholder."
+   },
+   {
+    "itemId": 23040,
+    "name": "Basic Salvage Kit",
+    "wiki": "Salvage kit page: sold by general/crafting merchants and karma vendors for 88 copper or 77 karma; account bound. Catalogue acquisition is an OTHER placeholder."
+   }
+  ],
+  "discontinued": null,
+  "statVariants": null,
+  "nonForgeRoute": null,
+  "notes": "Plastic Fangs <-> Chattering Skull <-> Nougat Center form a cycle; layout ignores it."
+ },
+ {
+  "page": "Chattering Skull#recipe3",
+  "kind": "new",
+  "unit": "Chattering Skull [MATERIALS]",
+  "dataVerdict": "ok",
+  "pageVerdict": "issue",
+  "wikiRevision": 2417274,
+  "proposedLabel": "×7 · Research Kit",
+  "findings": [
+   "D1 revision matches",
+   "D2 nominal 7 with possible random variation (wiki: 't. Kits above Basic disburse their results in multiple groups of 2 or 3, and may produce a random quantity.'); UNKNOWN_QUANTITY with outputCount 7 is acceptable",
+   "D3 1 Research Kit, 1 Trick-or-Treat Bag, 5 Nougat Center, 5 Plastic Fangs - matches",
+   "D4 Trick-or-Treat Bag placeholder; Research Kit vendor ok",
+   "D5 none"
+  ],
+  "pageIssues": [
+   "P1 siblings differ in the kit and the amounts; current label names the kit but every entry shows '→ ? (random)', so the yield difference is invisible",
+   "P6 page shows '? per batch' although the wiki states 7; show '7 (may vary)'",
+   "P5 COMPACT fits (festive materials count as basic; cycle ignored)",
+   "P8 page does not say the kit must be fully charged (wiki: 'Each of the recipes requires a full-charged kit')"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [
+   {
+    "itemId": 36038,
+    "name": "Trick-or-Treat Bag",
+    "wiki": "TP-tradeable (API flags NoSalvage, BulkConsume); Halloween drops/rewards. Catalogue acquisition is an OTHER placeholder."
+   }
+  ],
+  "discontinued": null,
+  "statVariants": null,
+  "nonForgeRoute": null,
+  "notes": "Plastic Fangs <-> Chattering Skull <-> Nougat Center form a cycle; layout ignores it."
+ },
+ {
+  "page": "Chattering Skull#recipe4",
+  "kind": "new",
+  "unit": "Chattering Skull [MATERIALS]",
+  "dataVerdict": "ok",
+  "pageVerdict": "issue",
+  "wikiRevision": 2417274,
+  "proposedLabel": "×8 · Fine Salvage Kit",
+  "findings": [
+   "D1 revision matches",
+   "D2 nominal 8 with possible random variation (wiki: 't. Kits above Basic disburse their results in multiple groups of 2 or 3, and may produce a random quantity.'); UNKNOWN_QUANTITY with outputCount 8 is acceptable",
+   "D3 1 Fine Salvage Kit, 1 Trick-or-Treat Bag, 5 Nougat Center, 5 Plastic Fangs - matches",
+   "D4 kit and Trick-or-Treat Bag placeholders (see gaps)",
+   "D5 none"
+  ],
+  "pageIssues": [
+   "P1 siblings differ in the kit and the amounts; current label names the kit but every entry shows '→ ? (random)', so the yield difference is invisible",
+   "P6 page shows '? per batch' although the wiki states 8; show '8 (may vary)'",
+   "P5 COMPACT fits (festive materials count as basic; cycle ignored)",
+   "P8 page does not say the kit must be fully charged (wiki: 'Each of the recipes requires a full-charged kit')"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [
+   {
+    "itemId": 36038,
+    "name": "Trick-or-Treat Bag",
+    "wiki": "TP-tradeable (API flags NoSalvage, BulkConsume); Halloween drops/rewards. Catalogue acquisition is an OTHER placeholder."
+   },
+   {
+    "itemId": 23041,
+    "name": "Fine Salvage Kit",
+    "wiki": "Salvage kit page: sold by general/crafting merchants and karma vendors for 2 silver 88 copper or 252 karma; account bound. Catalogue acquisition is an OTHER placeholder."
+   }
+  ],
+  "discontinued": null,
+  "statVariants": null,
+  "nonForgeRoute": null,
+  "notes": "Plastic Fangs <-> Chattering Skull <-> Nougat Center form a cycle; layout ignores it."
+ },
+ {
+  "page": "Chattering Skull#recipe5",
+  "kind": "new",
+  "unit": "Chattering Skull [MATERIALS]",
+  "dataVerdict": "ok",
+  "pageVerdict": "issue",
+  "wikiRevision": 2417274,
+  "proposedLabel": "×18 · Journeyman's Salvage Kit",
+  "findings": [
+   "D1 revision matches",
+   "D2 nominal 18 with possible random variation (wiki: 't. Kits above Basic disburse their results in multiple groups of 2 or 3, and may produce a random quantity.'); UNKNOWN_QUANTITY with outputCount 18 is acceptable",
+   "D3 1 Journeyman's Salvage Kit, 1 Trick-or-Treat Bag, 11 Nougat Center, 11 Plastic Fangs - matches",
+   "D4 kit and Trick-or-Treat Bag placeholders (see gaps)",
+   "D5 none"
+  ],
+  "pageIssues": [
+   "P1 siblings differ in the kit and the amounts; current label names the kit but every entry shows '→ ? (random)', so the yield difference is invisible",
+   "P6 page shows '? per batch' although the wiki states 18; show '18 (may vary)'",
+   "P5 COMPACT fits (festive materials count as basic; cycle ignored)",
+   "P8 page does not say the kit must be fully charged (wiki: 'Each of the recipes requires a full-charged kit')"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [
+   {
+    "itemId": 36038,
+    "name": "Trick-or-Treat Bag",
+    "wiki": "TP-tradeable (API flags NoSalvage, BulkConsume); Halloween drops/rewards. Catalogue acquisition is an OTHER placeholder."
+   },
+   {
+    "itemId": 23042,
+    "name": "Journeyman's Salvage Kit",
+    "wiki": "Salvage kit page: sold by general/crafting merchants and karma vendors for 8 silver or 2,800 karma; account bound. Catalogue acquisition is an OTHER placeholder."
+   }
+  ],
+  "discontinued": null,
+  "statVariants": null,
+  "nonForgeRoute": null,
+  "notes": "Plastic Fangs <-> Chattering Skull <-> Nougat Center form a cycle; layout ignores it."
+ },
+ {
+  "page": "Chattering Skull#recipe6",
+  "kind": "new",
+  "unit": "Chattering Skull [MATERIALS]",
+  "dataVerdict": "ok",
+  "pageVerdict": "issue",
+  "wikiRevision": 2417274,
+  "proposedLabel": "×45 · Master's Salvage Kit",
+  "findings": [
+   "D1 revision matches",
+   "D2 nominal 45 with possible random variation (wiki: 't. Kits above Basic disburse their results in multiple groups of 2 or 3, and may produce a random quantity.'); UNKNOWN_QUANTITY with outputCount 45 is acceptable",
+   "D3 1 Master's Salvage Kit, 1 Trick-or-Treat Bag, 26 Nougat Center, 26 Plastic Fangs - matches",
+   "D4 kit and Trick-or-Treat Bag placeholders (see gaps)",
+   "D5 none"
+  ],
+  "pageIssues": [
+   "P1 siblings differ in the kit and the amounts; current label names the kit but every entry shows '→ ? (random)', so the yield difference is invisible",
+   "P6 page shows '? per batch' although the wiki states 45; show '45 (may vary)'",
+   "P5 COMPACT fits (festive materials count as basic; cycle ignored)",
+   "P8 page does not say the kit must be fully charged (wiki: 'Each of the recipes requires a full-charged kit')"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [
+   {
+    "itemId": 36038,
+    "name": "Trick-or-Treat Bag",
+    "wiki": "TP-tradeable (API flags NoSalvage, BulkConsume); Halloween drops/rewards. Catalogue acquisition is an OTHER placeholder."
+   },
+   {
+    "itemId": 23043,
+    "name": "Master's Salvage Kit",
+    "wiki": "Salvage kit page: sold by general/crafting merchants and karma vendors for 15 silver 36 copper or 5,600 karma; account bound. Catalogue acquisition is an OTHER placeholder."
+   }
+  ],
+  "discontinued": null,
+  "statVariants": null,
+  "nonForgeRoute": null,
+  "notes": "Plastic Fangs <-> Chattering Skull <-> Nougat Center form a cycle; layout ignores it."
+ },
+ {
+  "page": "Chattering Skull#recipe7",
+  "kind": "new",
+  "unit": "Chattering Skull [MATERIALS]",
+  "dataVerdict": "ok",
+  "pageVerdict": "issue",
+  "wikiRevision": 2417274,
+  "proposedLabel": "×45 · Mystic Salvage Kit",
+  "findings": [
+   "D1 revision matches",
+   "D2 nominal 45 with possible random variation (wiki: 't. Kits above Basic disburse their results in multiple groups of 2 or 3, and may produce a random quantity.'); UNKNOWN_QUANTITY with outputCount 45 is acceptable",
+   "D3 1 Mystic Salvage Kit, 1 Trick-or-Treat Bag, 26 Nougat Center, 26 Plastic Fangs - matches",
+   "D4 Trick-or-Treat Bag placeholder; Mystic Salvage Kit has its own Forge recipe",
+   "D5 none"
+  ],
+  "pageIssues": [
+   "P1 siblings differ in the kit and the amounts; current label names the kit but every entry shows '→ ? (random)', so the yield difference is invisible",
+   "P6 page shows '? per batch' although the wiki states 45; show '45 (may vary)'",
+   "P5 COMPACT_WITH_STEP fits (Mystic Salvage Kit is one Forge step)",
+   "P8 page does not say the kit must be fully charged (wiki: 'Each of the recipes requires a full-charged kit')"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [
+   {
+    "itemId": 36038,
+    "name": "Trick-or-Treat Bag",
+    "wiki": "TP-tradeable (API flags NoSalvage, BulkConsume); Halloween drops/rewards. Catalogue acquisition is an OTHER placeholder."
+   }
+  ],
+  "discontinued": null,
+  "statVariants": null,
+  "nonForgeRoute": null,
+  "notes": "Plastic Fangs <-> Chattering Skull <-> Nougat Center form a cycle; layout ignores it."
+ },
+ {
+  "page": "Plastic Fangs#recipe1",
+  "kind": "new",
+  "unit": "Plastic Fangs [MATERIALS]",
+  "dataVerdict": "ok",
+  "pageVerdict": "issue",
+  "wikiRevision": 2417271,
+  "proposedLabel": "×2 · Crude Salvage Kit",
+  "findings": [
+   "D1 revision matches",
+   "D2 fixed 2 (catalogue FIXED 2) - matches",
+   "D3 1 Crude Salvage Kit, 1 Trick-or-Treat Bag, 2 Chattering Skull, 2 Nougat Center - matches",
+   "D4 kit and Trick-or-Treat Bag placeholders (see gaps)",
+   "D5 none"
+  ],
+  "pageIssues": [
+   "P1 siblings differ in the kit and the amounts; current label names the kit but every entry shows '→ ? (random)', so the yield difference is invisible",
+   "P5 COMPACT fits (festive materials count as basic; cycle ignored)",
+   "P8 page does not say the kit must be fully charged (wiki: 'Each of the recipes requires a full-charged kit')"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [
+   {
+    "itemId": 36038,
+    "name": "Trick-or-Treat Bag",
+    "wiki": "TP-tradeable (API flags NoSalvage, BulkConsume); Halloween drops/rewards. Catalogue acquisition is an OTHER placeholder."
+   },
+   {
+    "itemId": 23038,
+    "name": "Crude Salvage Kit",
+    "wiki": "Salvage kit page: sold by general/crafting merchants and karma vendors for 32 copper or 28 karma; account bound. Catalogue acquisition is an OTHER placeholder."
+   }
+  ],
+  "discontinued": null,
+  "statVariants": null,
+  "nonForgeRoute": null,
+  "notes": "Plastic Fangs <-> Chattering Skull <-> Nougat Center form a cycle; layout ignores it."
+ },
+ {
+  "page": "Plastic Fangs#recipe2",
+  "kind": "new",
+  "unit": "Plastic Fangs [MATERIALS]",
+  "dataVerdict": "fixed",
+  "pageVerdict": "issue",
+  "wikiRevision": 2417271,
+  "proposedLabel": "×3 · Basic Salvage Kit",
+  "findings": [
+   "D1 revision matches",
+   "D2 fixed 3: wiki quantity = 3, and only kits above Basic may give a random quantity; catalogue has UNKNOWN_QUANTITY",
+   "D3 1 Basic Salvage Kit, 1 Trick-or-Treat Bag, 2 Chattering Skull, 2 Nougat Center - matches",
+   "D4 kit and Trick-or-Treat Bag placeholders (see gaps)",
+   "D5 none"
+  ],
+  "pageIssues": [
+   "P1 siblings differ in the kit and the amounts; current label names the kit but every entry shows '→ ? (random)', so the yield difference is invisible",
+   "P6 page shows '? per batch' and no value although the wiki gives a fixed 3",
+   "P5 COMPACT fits (festive materials count as basic; cycle ignored)",
+   "P8 page does not say the kit must be fully charged (wiki: 'Each of the recipes requires a full-charged kit')"
+  ],
+  "correctedEntries": [
+   {
+    "page": "Plastic Fangs#recipe2",
+    "outputItemId": 36059,
+    "outputCount": 3,
+    "outputKind": "FIXED",
+    "note": "Each of the recipes requires a full-charged kit. Kits above Basic disburse their results in multiple groups of 2 or 3, and may produce a random quantity."
+   }
+  ],
+  "acquisitionGaps": [
+   {
+    "itemId": 36038,
+    "name": "Trick-or-Treat Bag",
+    "wiki": "TP-tradeable (API flags NoSalvage, BulkConsume); Halloween drops/rewards. Catalogue acquisition is an OTHER placeholder."
+   },
+   {
+    "itemId": 23040,
+    "name": "Basic Salvage Kit",
+    "wiki": "Salvage kit page: sold by general/crafting merchants and karma vendors for 88 copper or 77 karma; account bound. Catalogue acquisition is an OTHER placeholder."
+   }
+  ],
+  "discontinued": null,
+  "statVariants": null,
+  "nonForgeRoute": null,
+  "notes": "Plastic Fangs <-> Chattering Skull <-> Nougat Center form a cycle; layout ignores it."
+ },
+ {
+  "page": "Plastic Fangs#recipe3",
+  "kind": "new",
+  "unit": "Plastic Fangs [MATERIALS]",
+  "dataVerdict": "ok",
+  "pageVerdict": "issue",
+  "wikiRevision": 2417271,
+  "proposedLabel": "×7 · Research Kit",
+  "findings": [
+   "D1 revision matches",
+   "D2 nominal 7 with possible random variation (wiki: 't. Kits above Basic disburse their results in multiple groups of 2 or 3, and may produce a random quantity.'); UNKNOWN_QUANTITY with outputCount 7 is acceptable",
+   "D3 1 Research Kit, 1 Trick-or-Treat Bag, 5 Chattering Skull, 5 Nougat Center - matches",
+   "D4 Trick-or-Treat Bag placeholder; Research Kit vendor ok",
+   "D5 none"
+  ],
+  "pageIssues": [
+   "P1 siblings differ in the kit and the amounts; current label names the kit but every entry shows '→ ? (random)', so the yield difference is invisible",
+   "P6 page shows '? per batch' although the wiki states 7; show '7 (may vary)'",
+   "P5 COMPACT fits (festive materials count as basic; cycle ignored)",
+   "P8 page does not say the kit must be fully charged (wiki: 'Each of the recipes requires a full-charged kit')"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [
+   {
+    "itemId": 36038,
+    "name": "Trick-or-Treat Bag",
+    "wiki": "TP-tradeable (API flags NoSalvage, BulkConsume); Halloween drops/rewards. Catalogue acquisition is an OTHER placeholder."
+   }
+  ],
+  "discontinued": null,
+  "statVariants": null,
+  "nonForgeRoute": null,
+  "notes": "Plastic Fangs <-> Chattering Skull <-> Nougat Center form a cycle; layout ignores it."
+ },
+ {
+  "page": "Plastic Fangs#recipe4",
+  "kind": "new",
+  "unit": "Plastic Fangs [MATERIALS]",
+  "dataVerdict": "ok",
+  "pageVerdict": "issue",
+  "wikiRevision": 2417271,
+  "proposedLabel": "×8 · Fine Salvage Kit",
+  "findings": [
+   "D1 revision matches",
+   "D2 nominal 8 with possible random variation (wiki: 't. Kits above Basic disburse their results in multiple groups of 2 or 3, and may produce a random quantity.'); UNKNOWN_QUANTITY with outputCount 8 is acceptable",
+   "D3 1 Fine Salvage Kit, 1 Trick-or-Treat Bag, 5 Chattering Skull, 5 Nougat Center - matches",
+   "D4 kit and Trick-or-Treat Bag placeholders (see gaps)",
+   "D5 none"
+  ],
+  "pageIssues": [
+   "P1 siblings differ in the kit and the amounts; current label names the kit but every entry shows '→ ? (random)', so the yield difference is invisible",
+   "P6 page shows '? per batch' although the wiki states 8; show '8 (may vary)'",
+   "P5 COMPACT fits (festive materials count as basic; cycle ignored)",
+   "P8 page does not say the kit must be fully charged (wiki: 'Each of the recipes requires a full-charged kit')"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [
+   {
+    "itemId": 36038,
+    "name": "Trick-or-Treat Bag",
+    "wiki": "TP-tradeable (API flags NoSalvage, BulkConsume); Halloween drops/rewards. Catalogue acquisition is an OTHER placeholder."
+   },
+   {
+    "itemId": 23041,
+    "name": "Fine Salvage Kit",
+    "wiki": "Salvage kit page: sold by general/crafting merchants and karma vendors for 2 silver 88 copper or 252 karma; account bound. Catalogue acquisition is an OTHER placeholder."
+   }
+  ],
+  "discontinued": null,
+  "statVariants": null,
+  "nonForgeRoute": null,
+  "notes": "Plastic Fangs <-> Chattering Skull <-> Nougat Center form a cycle; layout ignores it."
+ },
+ {
+  "page": "Plastic Fangs#recipe5",
+  "kind": "new",
+  "unit": "Plastic Fangs [MATERIALS]",
+  "dataVerdict": "ok",
+  "pageVerdict": "issue",
+  "wikiRevision": 2417271,
+  "proposedLabel": "×18 · Journeyman's Salvage Kit",
+  "findings": [
+   "D1 revision matches",
+   "D2 nominal 18 with possible random variation (wiki: 't. Kits above Basic disburse their results in multiple groups of 2 or 3, and may produce a random quantity.'); UNKNOWN_QUANTITY with outputCount 18 is acceptable",
+   "D3 1 Journeyman's Salvage Kit, 1 Trick-or-Treat Bag, 11 Chattering Skull, 11 Nougat Center - matches",
+   "D4 kit and Trick-or-Treat Bag placeholders (see gaps)",
+   "D5 none"
+  ],
+  "pageIssues": [
+   "P1 siblings differ in the kit and the amounts; current label names the kit but every entry shows '→ ? (random)', so the yield difference is invisible",
+   "P6 page shows '? per batch' although the wiki states 18; show '18 (may vary)'",
+   "P5 COMPACT fits (festive materials count as basic; cycle ignored)",
+   "P8 page does not say the kit must be fully charged (wiki: 'Each of the recipes requires a full-charged kit')"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [
+   {
+    "itemId": 36038,
+    "name": "Trick-or-Treat Bag",
+    "wiki": "TP-tradeable (API flags NoSalvage, BulkConsume); Halloween drops/rewards. Catalogue acquisition is an OTHER placeholder."
+   },
+   {
+    "itemId": 23042,
+    "name": "Journeyman's Salvage Kit",
+    "wiki": "Salvage kit page: sold by general/crafting merchants and karma vendors for 8 silver or 2,800 karma; account bound. Catalogue acquisition is an OTHER placeholder."
+   }
+  ],
+  "discontinued": null,
+  "statVariants": null,
+  "nonForgeRoute": null,
+  "notes": "Plastic Fangs <-> Chattering Skull <-> Nougat Center form a cycle; layout ignores it."
+ },
+ {
+  "page": "Plastic Fangs#recipe6",
+  "kind": "new",
+  "unit": "Plastic Fangs [MATERIALS]",
+  "dataVerdict": "ok",
+  "pageVerdict": "issue",
+  "wikiRevision": 2417271,
+  "proposedLabel": "×45 · Master's Salvage Kit",
+  "findings": [
+   "D1 revision matches",
+   "D2 nominal 45 with possible random variation (wiki: 't. Kits above Basic disburse their results in multiple groups of 2 or 3, and may produce a random quantity.'); UNKNOWN_QUANTITY with outputCount 45 is acceptable",
+   "D3 1 Master's Salvage Kit, 1 Trick-or-Treat Bag, 26 Chattering Skull, 26 Nougat Center - matches",
+   "D4 kit and Trick-or-Treat Bag placeholders (see gaps)",
+   "D5 none"
+  ],
+  "pageIssues": [
+   "P1 siblings differ in the kit and the amounts; current label names the kit but every entry shows '→ ? (random)', so the yield difference is invisible",
+   "P6 page shows '? per batch' although the wiki states 45; show '45 (may vary)'",
+   "P5 COMPACT fits (festive materials count as basic; cycle ignored)",
+   "P8 page does not say the kit must be fully charged (wiki: 'Each of the recipes requires a full-charged kit')"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [
+   {
+    "itemId": 36038,
+    "name": "Trick-or-Treat Bag",
+    "wiki": "TP-tradeable (API flags NoSalvage, BulkConsume); Halloween drops/rewards. Catalogue acquisition is an OTHER placeholder."
+   },
+   {
+    "itemId": 23043,
+    "name": "Master's Salvage Kit",
+    "wiki": "Salvage kit page: sold by general/crafting merchants and karma vendors for 15 silver 36 copper or 5,600 karma; account bound. Catalogue acquisition is an OTHER placeholder."
+   }
+  ],
+  "discontinued": null,
+  "statVariants": null,
+  "nonForgeRoute": null,
+  "notes": "Plastic Fangs <-> Chattering Skull <-> Nougat Center form a cycle; layout ignores it."
+ },
+ {
+  "page": "Plastic Fangs#recipe7",
+  "kind": "new",
+  "unit": "Plastic Fangs [MATERIALS]",
+  "dataVerdict": "ok",
+  "pageVerdict": "issue",
+  "wikiRevision": 2417271,
+  "proposedLabel": "×45 · Mystic Salvage Kit",
+  "findings": [
+   "D1 revision matches",
+   "D2 nominal 45 with possible random variation (wiki: 't. Kits above Basic disburse their results in multiple groups of 2 or 3, and may produce a random quantity.'); UNKNOWN_QUANTITY with outputCount 45 is acceptable",
+   "D3 1 Mystic Salvage Kit, 1 Trick-or-Treat Bag, 26 Chattering Skull, 26 Nougat Center - matches",
+   "D4 Trick-or-Treat Bag placeholder; Mystic Salvage Kit has its own Forge recipe",
+   "D5 none"
+  ],
+  "pageIssues": [
+   "P1 siblings differ in the kit and the amounts; current label names the kit but every entry shows '→ ? (random)', so the yield difference is invisible",
+   "P6 page shows '? per batch' although the wiki states 45; show '45 (may vary)'",
+   "P5 COMPACT_WITH_STEP fits (Mystic Salvage Kit is one Forge step)",
+   "P8 page does not say the kit must be fully charged (wiki: 'Each of the recipes requires a full-charged kit')"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [
+   {
+    "itemId": 36038,
+    "name": "Trick-or-Treat Bag",
+    "wiki": "TP-tradeable (API flags NoSalvage, BulkConsume); Halloween drops/rewards. Catalogue acquisition is an OTHER placeholder."
+   }
+  ],
+  "discontinued": null,
+  "statVariants": null,
+  "nonForgeRoute": null,
+  "notes": "Plastic Fangs <-> Chattering Skull <-> Nougat Center form a cycle; layout ignores it."
+ },
+ {
+  "page": "Attuned Khilbron's Phylactery (Infused)#recipe1",
+  "kind": "new",
+  "unit": "Attuned Khilbron's Phylactery (Infused) [OTHER]",
+  "dataVerdict": "ok",
+  "pageVerdict": "ok",
+  "wikiRevision": 2809850,
+  "proposedLabel": "Attune · Khilbron's Phylactery (Infused)",
+  "findings": [
+   "D1 revision matches",
+   "D2 fixed 1 (fixed Rabid stats)",
+   "D3 1 Khilbron's Phylactery (Infused), 1 Agonized Essence, 1 +1 Agony Infusion, 1 Philosopher's Stone - matches (wiki '1 1 Agony Infusion' = +1)",
+   "D4 Agonized Essence placeholder",
+   "D5 none"
+  ],
+  "pageIssues": [
+   "P1 siblings differ in the starting ring (infused vs attuned) and the other inputs; current label says it",
+   "P5 COMPACT_WITH_STEP fits (one Forge step: the infused ring)"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [
+   {
+    "itemId": 73381,
+    "name": "Agonized Essence",
+    "wiki": "Account bound; sold inside Fractals of the Mists after the Agony Channeler mastery (wiki description). Catalogue acquisition is an OTHER placeholder."
+   }
+  ],
+  "discontinued": null,
+  "statVariants": "Rabid only",
+  "nonForgeRoute": null,
+  "notes": ""
+ },
+ {
+  "page": "Attuned Khilbron's Phylactery (Infused)#recipe2",
+  "kind": "new",
+  "unit": "Attuned Khilbron's Phylactery (Infused) [OTHER]",
+  "dataVerdict": "ok",
+  "pageVerdict": "ok",
+  "wikiRevision": 2809850,
+  "proposedLabel": "Infuse · Attuned Khilbron's Phylactery",
+  "findings": [
+   "D1 revision matches",
+   "D2 fixed 1",
+   "D3 1 Attuned Khilbron's Phylactery, 1 Shard of Crystallized Mists Essence, 3 Glob of Coagulated Mists Essence, 5 Vial of Condensed Mists Essence - matches",
+   "D4 Mists essences only have cycle Forge recipes (fractal drops; already reported elsewhere)",
+   "D5 none"
+  ],
+  "pageIssues": [
+   "P1 label says it",
+   "P5 COMPACT_WITH_STEP fits (attuned ring is one Forge step; essence cycle ignored)"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": "Rabid only",
+  "nonForgeRoute": null,
+  "notes": ""
+ },
+ {
+  "page": "Attuned Palawa Joko's Finger Cuff (Infused)#recipe1",
+  "kind": "new",
+  "unit": "Attuned Palawa Joko's Finger Cuff (Infused) [OTHER]",
+  "dataVerdict": "ok",
+  "pageVerdict": "ok",
+  "wikiRevision": 2920265,
+  "proposedLabel": "Attune · Palawa Joko's Finger Cuff (Infused)",
+  "findings": [
+   "D1 revision matches",
+   "D2 fixed 1 (fixed Rampager stats)",
+   "D3 1 Palawa Joko's Finger Cuff (Infused), 1 Agonized Essence, 1 +1 Agony Infusion, 1 Philosopher's Stone - matches (wiki '1 1 Agony Infusion' = +1)",
+   "D4 Agonized Essence placeholder",
+   "D5 none"
+  ],
+  "pageIssues": [
+   "P1 siblings differ in the starting ring (infused vs attuned) and the other inputs; current label says it",
+   "P5 COMPACT_WITH_STEP fits (one Forge step: the infused ring)"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [
+   {
+    "itemId": 73381,
+    "name": "Agonized Essence",
+    "wiki": "Account bound; sold inside Fractals of the Mists after the Agony Channeler mastery (wiki description). Catalogue acquisition is an OTHER placeholder."
+   }
+  ],
+  "discontinued": null,
+  "statVariants": "Rampager only",
+  "nonForgeRoute": null,
+  "notes": ""
+ },
+ {
+  "page": "Attuned Palawa Joko's Finger Cuff (Infused)#recipe2",
+  "kind": "new",
+  "unit": "Attuned Palawa Joko's Finger Cuff (Infused) [OTHER]",
+  "dataVerdict": "ok",
+  "pageVerdict": "ok",
+  "wikiRevision": 2920265,
+  "proposedLabel": "Infuse · Attuned Palawa Joko's Finger Cuff",
+  "findings": [
+   "D1 revision matches",
+   "D2 fixed 1",
+   "D3 1 Attuned Palawa Joko's Finger Cuff, 1 Shard of Crystallized Mists Essence, 3 Glob of Coagulated Mists Essence, 5 Vial of Condensed Mists Essence - matches",
+   "D4 Mists essences only have cycle Forge recipes (fractal drops; already reported elsewhere)",
+   "D5 none"
+  ],
+  "pageIssues": [
+   "P1 label says it",
+   "P5 COMPACT_WITH_STEP fits (attuned ring is one Forge step; essence cycle ignored)"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": "Rampager only",
+  "nonForgeRoute": null,
+  "notes": ""
+ },
+ {
+  "page": "Recipe: Superior Sigil of the Night#recipe1",
+  "kind": "new",
+  "unit": "Recipe: Superior Sigil of the Night [OTHER]",
+  "dataVerdict": "recheck",
+  "pageVerdict": "issue",
+  "wikiRevision": 2323811,
+  "proposedLabel": "Random 1 of 12 · 250 Piece of Candy Corn",
+  "findings": [
+   "D1 revision matches",
+   "D2 random 1 of 12 recipe sheets (Major/Superior Sigil of the Night, Major/Superior Rune of the Mad King, 3 variants each) - part of the already known Mad King runes/sigils group, not re-reported",
+   "D3 25 Chattering Skull, 25 Nougat Center, 25 Plastic Fangs, 250 Piece of Candy Corn - matches",
+   "D4 Piece of Candy Corn placeholder (TP-tradeable)",
+   "D5 none"
+  ],
+  "pageIssues": [
+   "P2 same ingredients as the Mad King rune / Night sigil sheets: one random recipe split - known",
+   "P5 COMPACT fits"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [
+   {
+    "itemId": 36041,
+    "name": "Piece of Candy Corn",
+    "wiki": "TP-tradeable (API flags NoSalvage, NoSell, BulkConsume, not bound); Halloween drops. Catalogue acquisition is an OTHER placeholder."
+   }
+  ],
+  "discontinued": null,
+  "statVariants": null,
+  "nonForgeRoute": "Recipe sheet only; the sigil itself is crafted by Artificer/Huntsman/Weaponsmith after learning",
+  "notes": "Known group (Mad King runes/sigils)."
+ },
+ {
+  "page": "Gossamer Scrap#recipe1",
+  "kind": "new",
+  "unit": "Gossamer Scrap [MATERIALS]",
+  "dataVerdict": "ok",
+  "pageVerdict": "ok",
+  "wikiRevision": 2589739,
+  "proposedLabel": "Promotion · 250 Silk Scrap",
+  "findings": [
+   "D1 revision matches",
+   "D2 range 10-40, mean 18.92 (WIKI)",
+   "D3 250 Silk Scrap, 1 Gossamer Scrap, 5 Pile of Crystalline Dust, 5 Philosopher's Stone - matches",
+   "D4 all sourced",
+   "D5 none"
+  ],
+  "pageIssues": [
+   "P5 COMPACT fits"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": null,
+  "nonForgeRoute": "Salvage from level 74-80 light armor (not certain)",
+  "notes": ""
+ },
+ {
+  "page": "Small Fang#recipe1",
+  "kind": "new",
+  "unit": "Small Fang [MATERIALS]",
+  "dataVerdict": "ok",
+  "pageVerdict": "ok",
+  "wikiRevision": 2110096,
+  "proposedLabel": "Promotion · 50 Tiny Fang",
+  "findings": [
+   "D1 revision matches",
+   "D2 range 7-40, mean 18.51 (WIKI)",
+   "D3 50 Tiny Fang, 1 Small Fang, 5 Pile of Shimmering Dust, 1 Philosopher's Stone - matches",
+   "D4 Tiny Fang placeholder (TP-tradeable)",
+   "D5 none"
+  ],
+  "pageIssues": [
+   "P5 COMPACT fits"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [
+   {
+    "itemId": 24352,
+    "name": "Tiny Fang",
+    "wiki": "TP-tradeable (API flags NoSalvage only); dropped by animals. Catalogue acquisition is an OTHER placeholder."
+   }
+  ],
+  "discontinued": null,
+  "statVariants": null,
+  "nonForgeRoute": null,
+  "notes": ""
+ },
+ {
+  "page": "Circle of Light (Infused)#recipe1",
+  "kind": "new",
+  "unit": "Circle of Light (Infused) [OTHER]",
+  "dataVerdict": "fixed",
+  "pageVerdict": "issue",
+  "wikiRevision": 2713810,
+  "proposedLabel": "Infuse · Circle of Light",
+  "findings": [
+   "D1 revision matches",
+   "D2 stat-preserving fixed 1: wiki 'The selected attributes will be carried over from the non-infused version.' Circle of Light 37084 (selectable stats) -> Circle of Light (Infused) 49397, same stats. Catalogue has UNKNOWN_QUANTITY",
+   "D3 1 Circle of Light, 1 Shard of Crystallized Mists Essence, 3 Glob of Coagulated Mists Essence, 5 Vial of Condensed Mists Essence - matches",
+   "D4 Circle of Light placeholder (account bound, historical fractal reward)",
+   "D5 infobox '| status = discontinued'; non-infused ring was only a historical fractal chest reward"
+  ],
+  "pageIssues": [
+   "P6 page shows '? per batch' for a certain 1 ring",
+   "P8 page does not say the ring keeps its chosen stats, nor that the ring can no longer be obtained (discontinued)",
+   "P5 COMPACT fits (essence cycle ignored)"
+  ],
+  "correctedEntries": [
+   {
+    "page": "Circle of Light (Infused)#recipe1",
+    "outputItemId": 49397,
+    "outputCount": 1,
+    "outputKind": "FIXED",
+    "note": "The selected attributes will be carried over from the non-infused version."
+   }
+  ],
+  "acquisitionGaps": [
+   {
+    "itemId": 37084,
+    "name": "Circle of Light",
+    "wiki": "Account bound; historical: 'Chance from the daily bonus reward chest following completion of a boss fractal at tier 21 and greater'. Catalogue acquisition is an OTHER placeholder."
+   }
+  ],
+  "discontinued": "| status = discontinued",
+  "statVariants": "selectable ascended trinket stats, carried over 1:1",
+  "nonForgeRoute": null,
+  "notes": ""
+ }
+]

@@ -1,0 +1,947 @@
+[
+ {
+  "unit": "The Shining Blade [WEAPONS]",
+  "recipes": [
+   {
+    "page": "The Shining Blade#recipe1",
+    "served": {
+     "name": "The Shining Blade",
+     "category": "WEAPONS",
+     "outcome": "FIXED",
+     "outputCount": 1,
+     "expectedMean": null,
+     "expectedMax": null,
+     "detailLayout": "FULL",
+     "pathLabel": "Gift of Maguuma Mastery",
+     "possibleOutputs": [],
+     "categoryIngredients": [],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/The_Shining_Blade"
+    },
+    "ingredientIdsEmpty": false,
+    "wikiLinkTarget": "The Shining Blade",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [
+     {
+      "page": "The Shining Blade#recipe1",
+      "outputItemId": 81957,
+      "outcome": "FIXED",
+      "pathLabel": "Gift of Maguuma Mastery"
+     },
+     {
+      "page": "The Shining Blade#recipe2",
+      "outputItemId": 81957,
+      "outcome": "FIXED",
+      "pathLabel": "Gift of Desert Mastery"
+     }
+    ],
+    "sameIngredientsElsewhere": [],
+    "otherTilesSameName": []
+   },
+   {
+    "page": "The Shining Blade#recipe2",
+    "served": {
+     "name": "The Shining Blade",
+     "category": "WEAPONS",
+     "outcome": "FIXED",
+     "outputCount": 1,
+     "expectedMean": null,
+     "expectedMax": null,
+     "detailLayout": "FULL",
+     "pathLabel": "Gift of Desert Mastery",
+     "possibleOutputs": [],
+     "categoryIngredients": [],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/The_Shining_Blade"
+    },
+    "ingredientIdsEmpty": false,
+    "wikiLinkTarget": "The Shining Blade",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [
+     {
+      "page": "The Shining Blade#recipe1",
+      "outputItemId": 81957,
+      "outcome": "FIXED",
+      "pathLabel": "Gift of Maguuma Mastery"
+     },
+     {
+      "page": "The Shining Blade#recipe2",
+      "outputItemId": 81957,
+      "outcome": "FIXED",
+      "pathLabel": "Gift of Desert Mastery"
+     }
+    ],
+    "sameIngredientsElsewhere": [],
+    "otherTilesSameName": []
+   }
+  ]
+ },
+ {
+  "unit": "Attuned Vassar's Band (Infused) [OTHER]",
+  "recipes": [
+   {
+    "page": "Attuned Vassar's Band (Infused)#recipe1",
+    "served": {
+     "name": "Attuned Vassar's Band (Infused)",
+     "category": "OTHER",
+     "outcome": "FIXED",
+     "outputCount": 1,
+     "expectedMean": null,
+     "expectedMax": null,
+     "detailLayout": "COMPACT_WITH_STEP",
+     "pathLabel": "From Vassar's Band (Infused)",
+     "possibleOutputs": [],
+     "categoryIngredients": [],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Attuned_Vassar%27s_Band_%28Infused%29"
+    },
+    "ingredientIdsEmpty": false,
+    "wikiLinkTarget": "Attuned Vassar's Band (Infused)",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [
+     {
+      "page": "Attuned Vassar's Band (Infused)#recipe1",
+      "outputItemId": 75277,
+      "outcome": "FIXED",
+      "pathLabel": "From Vassar's Band (Infused)"
+     },
+     {
+      "page": "Attuned Vassar's Band (Infused)#recipe2",
+      "outputItemId": 75277,
+      "outcome": "FIXED",
+      "pathLabel": "From Attuned Vassar's Band"
+     }
+    ],
+    "sameIngredientsElsewhere": [],
+    "otherTilesSameName": []
+   },
+   {
+    "page": "Attuned Vassar's Band (Infused)#recipe2",
+    "served": {
+     "name": "Attuned Vassar's Band (Infused)",
+     "category": "OTHER",
+     "outcome": "FIXED",
+     "outputCount": 1,
+     "expectedMean": null,
+     "expectedMax": null,
+     "detailLayout": "COMPACT_WITH_STEP",
+     "pathLabel": "From Attuned Vassar's Band",
+     "possibleOutputs": [],
+     "categoryIngredients": [],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Attuned_Vassar%27s_Band_%28Infused%29"
+    },
+    "ingredientIdsEmpty": false,
+    "wikiLinkTarget": "Attuned Vassar's Band (Infused)",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [
+     {
+      "page": "Attuned Vassar's Band (Infused)#recipe1",
+      "outputItemId": 75277,
+      "outcome": "FIXED",
+      "pathLabel": "From Vassar's Band (Infused)"
+     },
+     {
+      "page": "Attuned Vassar's Band (Infused)#recipe2",
+      "outputItemId": 75277,
+      "outcome": "FIXED",
+      "pathLabel": "From Attuned Vassar's Band"
+     }
+    ],
+    "sameIngredientsElsewhere": [],
+    "otherTilesSameName": []
+   }
+  ]
+ },
+ {
+  "unit": "Attuned Wood Rune Ring (Infused) [OTHER]",
+  "recipes": [
+   {
+    "page": "Attuned Wood Rune Ring (Infused)#recipe1",
+    "served": {
+     "name": "Attuned Wood Rune Ring (Infused)",
+     "category": "OTHER",
+     "outcome": "FIXED",
+     "outputCount": 1,
+     "expectedMean": null,
+     "expectedMax": null,
+     "detailLayout": "COMPACT_WITH_STEP",
+     "pathLabel": "From Wood Rune Ring (Infused)",
+     "possibleOutputs": [],
+     "categoryIngredients": [],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Attuned_Wood_Rune_Ring_%28Infused%29"
+    },
+    "ingredientIdsEmpty": false,
+    "wikiLinkTarget": "Attuned Wood Rune Ring (Infused)",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [
+     {
+      "page": "Attuned Wood Rune Ring (Infused)#recipe1",
+      "outputItemId": 104681,
+      "outcome": "FIXED",
+      "pathLabel": "From Wood Rune Ring (Infused)"
+     },
+     {
+      "page": "Attuned Wood Rune Ring (Infused)#recipe2",
+      "outputItemId": 104681,
+      "outcome": "FIXED",
+      "pathLabel": "From Attuned Wood Rune Ring"
+     }
+    ],
+    "sameIngredientsElsewhere": [],
+    "otherTilesSameName": []
+   },
+   {
+    "page": "Attuned Wood Rune Ring (Infused)#recipe2",
+    "served": {
+     "name": "Attuned Wood Rune Ring (Infused)",
+     "category": "OTHER",
+     "outcome": "FIXED",
+     "outputCount": 1,
+     "expectedMean": null,
+     "expectedMax": null,
+     "detailLayout": "COMPACT_WITH_STEP",
+     "pathLabel": "From Attuned Wood Rune Ring",
+     "possibleOutputs": [],
+     "categoryIngredients": [],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Attuned_Wood_Rune_Ring_%28Infused%29"
+    },
+    "ingredientIdsEmpty": false,
+    "wikiLinkTarget": "Attuned Wood Rune Ring (Infused)",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [
+     {
+      "page": "Attuned Wood Rune Ring (Infused)#recipe1",
+      "outputItemId": 104681,
+      "outcome": "FIXED",
+      "pathLabel": "From Wood Rune Ring (Infused)"
+     },
+     {
+      "page": "Attuned Wood Rune Ring (Infused)#recipe2",
+      "outputItemId": 104681,
+      "outcome": "FIXED",
+      "pathLabel": "From Attuned Wood Rune Ring"
+     }
+    ],
+    "sameIngredientsElsewhere": [],
+    "otherTilesSameName": []
+   }
+  ]
+ },
+ {
+  "unit": "Koss on Koss [OTHER]",
+  "recipes": [
+   {
+    "page": "Koss on Koss#recipe1",
+    "served": {
+     "name": "Koss on Koss",
+     "category": "OTHER",
+     "outcome": "FIXED",
+     "outputCount": 1,
+     "expectedMean": null,
+     "expectedMax": null,
+     "detailLayout": "COMPACT",
+     "pathLabel": "Vial of Condensed Mists Essence",
+     "possibleOutputs": [],
+     "categoryIngredients": [],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Koss_on_Koss"
+    },
+    "ingredientIdsEmpty": false,
+    "wikiLinkTarget": "Koss on Koss",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [
+     {
+      "page": "Koss on Koss#recipe1",
+      "outputItemId": 37001,
+      "outcome": "FIXED",
+      "pathLabel": "Vial of Condensed Mists Essence"
+     },
+     {
+      "page": "Koss on Koss#recipe2",
+      "outputItemId": 37001,
+      "outcome": "FIXED",
+      "pathLabel": "250 × Pile of Bloodstone Dust"
+     }
+    ],
+    "sameIngredientsElsewhere": [],
+    "otherTilesSameName": []
+   },
+   {
+    "page": "Koss on Koss#recipe2",
+    "served": {
+     "name": "Koss on Koss",
+     "category": "OTHER",
+     "outcome": "FIXED",
+     "outputCount": 1,
+     "expectedMean": null,
+     "expectedMax": null,
+     "detailLayout": "COMPACT",
+     "pathLabel": "250 × Pile of Bloodstone Dust",
+     "possibleOutputs": [],
+     "categoryIngredients": [],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Koss_on_Koss"
+    },
+    "ingredientIdsEmpty": false,
+    "wikiLinkTarget": "Koss on Koss",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [
+     {
+      "page": "Koss on Koss#recipe1",
+      "outputItemId": 37001,
+      "outcome": "FIXED",
+      "pathLabel": "Vial of Condensed Mists Essence"
+     },
+     {
+      "page": "Koss on Koss#recipe2",
+      "outputItemId": 37001,
+      "outcome": "FIXED",
+      "pathLabel": "250 × Pile of Bloodstone Dust"
+     }
+    ],
+    "sameIngredientsElsewhere": [],
+    "otherTilesSameName": []
+   }
+  ]
+ },
+ {
+  "unit": "Attuned Adelbern's Royal Signet Ring (Infused) [OTHER]",
+  "recipes": [
+   {
+    "page": "Attuned Adelbern's Royal Signet Ring (Infused)#recipe1",
+    "served": {
+     "name": "Attuned Adelbern's Royal Signet Ring (Infused)",
+     "category": "OTHER",
+     "outcome": "FIXED",
+     "outputCount": 1,
+     "expectedMean": null,
+     "expectedMax": null,
+     "detailLayout": "COMPACT_WITH_STEP",
+     "pathLabel": "From Adelbern's Royal Signet Ring (Infused)",
+     "possibleOutputs": [],
+     "categoryIngredients": [],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Attuned_Adelbern%27s_Royal_Signet_Ring_%28Infused%29"
+    },
+    "ingredientIdsEmpty": false,
+    "wikiLinkTarget": "Attuned Adelbern's Royal Signet Ring (Infused)",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [
+     {
+      "page": "Attuned Adelbern's Royal Signet Ring (Infused)#recipe1",
+      "outputItemId": 76823,
+      "outcome": "FIXED",
+      "pathLabel": "From Adelbern's Royal Signet Ring (Infused)"
+     },
+     {
+      "page": "Attuned Adelbern's Royal Signet Ring (Infused)#recipe2",
+      "outputItemId": 76823,
+      "outcome": "FIXED",
+      "pathLabel": "From Attuned Adelbern's Royal Signet Ring"
+     }
+    ],
+    "sameIngredientsElsewhere": [],
+    "otherTilesSameName": []
+   },
+   {
+    "page": "Attuned Adelbern's Royal Signet Ring (Infused)#recipe2",
+    "served": {
+     "name": "Attuned Adelbern's Royal Signet Ring (Infused)",
+     "category": "OTHER",
+     "outcome": "FIXED",
+     "outputCount": 1,
+     "expectedMean": null,
+     "expectedMax": null,
+     "detailLayout": "COMPACT_WITH_STEP",
+     "pathLabel": "From Attuned Adelbern's Royal Signet Ring",
+     "possibleOutputs": [],
+     "categoryIngredients": [],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Attuned_Adelbern%27s_Royal_Signet_Ring_%28Infused%29"
+    },
+    "ingredientIdsEmpty": false,
+    "wikiLinkTarget": "Attuned Adelbern's Royal Signet Ring (Infused)",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [
+     {
+      "page": "Attuned Adelbern's Royal Signet Ring (Infused)#recipe1",
+      "outputItemId": 76823,
+      "outcome": "FIXED",
+      "pathLabel": "From Adelbern's Royal Signet Ring (Infused)"
+     },
+     {
+      "page": "Attuned Adelbern's Royal Signet Ring (Infused)#recipe2",
+      "outputItemId": 76823,
+      "outcome": "FIXED",
+      "pathLabel": "From Attuned Adelbern's Royal Signet Ring"
+     }
+    ],
+    "sameIngredientsElsewhere": [],
+    "otherTilesSameName": []
+   }
+  ]
+ },
+ {
+  "unit": "Attuned Ossa Family Signet Ring (Infused) [OTHER]",
+  "recipes": [
+   {
+    "page": "Attuned Ossa Family Signet Ring (Infused)#recipe1",
+    "served": {
+     "name": "Attuned Ossa Family Signet Ring (Infused)",
+     "category": "OTHER",
+     "outcome": "FIXED",
+     "outputCount": 1,
+     "expectedMean": null,
+     "expectedMax": null,
+     "detailLayout": "COMPACT_WITH_STEP",
+     "pathLabel": "From Ossa Family Signet Ring (Infused)",
+     "possibleOutputs": [],
+     "categoryIngredients": [],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Attuned_Ossa_Family_Signet_Ring_%28Infused%29"
+    },
+    "ingredientIdsEmpty": false,
+    "wikiLinkTarget": "Attuned Ossa Family Signet Ring (Infused)",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [
+     {
+      "page": "Attuned Ossa Family Signet Ring (Infused)#recipe1",
+      "outputItemId": 72591,
+      "outcome": "FIXED",
+      "pathLabel": "From Ossa Family Signet Ring (Infused)"
+     },
+     {
+      "page": "Attuned Ossa Family Signet Ring (Infused)#recipe2",
+      "outputItemId": 72591,
+      "outcome": "FIXED",
+      "pathLabel": "From Attuned Ossa Family Signet Ring"
+     }
+    ],
+    "sameIngredientsElsewhere": [],
+    "otherTilesSameName": []
+   },
+   {
+    "page": "Attuned Ossa Family Signet Ring (Infused)#recipe2",
+    "served": {
+     "name": "Attuned Ossa Family Signet Ring (Infused)",
+     "category": "OTHER",
+     "outcome": "FIXED",
+     "outputCount": 1,
+     "expectedMean": null,
+     "expectedMax": null,
+     "detailLayout": "COMPACT_WITH_STEP",
+     "pathLabel": "From Attuned Ossa Family Signet Ring",
+     "possibleOutputs": [],
+     "categoryIngredients": [],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Attuned_Ossa_Family_Signet_Ring_%28Infused%29"
+    },
+    "ingredientIdsEmpty": false,
+    "wikiLinkTarget": "Attuned Ossa Family Signet Ring (Infused)",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [
+     {
+      "page": "Attuned Ossa Family Signet Ring (Infused)#recipe1",
+      "outputItemId": 72591,
+      "outcome": "FIXED",
+      "pathLabel": "From Ossa Family Signet Ring (Infused)"
+     },
+     {
+      "page": "Attuned Ossa Family Signet Ring (Infused)#recipe2",
+      "outputItemId": 72591,
+      "outcome": "FIXED",
+      "pathLabel": "From Attuned Ossa Family Signet Ring"
+     }
+    ],
+    "sameIngredientsElsewhere": [],
+    "otherTilesSameName": []
+   }
+  ]
+ },
+ {
+  "unit": "Small Wintersday Gift [OTHER]",
+  "recipes": [
+   {
+    "page": "Small Wintersday Gift#recipe1",
+    "served": {
+     "name": "Small Wintersday Gift",
+     "category": "OTHER",
+     "outcome": "UNKNOWN_QUANTITY",
+     "outputCount": 1,
+     "expectedMean": null,
+     "expectedMax": null,
+     "detailLayout": "COMPACT",
+     "pathLabel": "Plush Griffon Frame",
+     "possibleOutputs": [],
+     "categoryIngredients": [],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Small_Wintersday_Gift"
+    },
+    "ingredientIdsEmpty": false,
+    "wikiLinkTarget": "Small Wintersday Gift",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [
+     {
+      "page": "Small Wintersday Gift#recipe1",
+      "outputItemId": 38310,
+      "outcome": "UNKNOWN_QUANTITY",
+      "pathLabel": "Plush Griffon Frame"
+     },
+     {
+      "page": "Small Wintersday Gift#recipe2",
+      "outputItemId": 38310,
+      "outcome": "UNKNOWN_QUANTITY",
+      "pathLabel": "Princess Doll Frame"
+     },
+     {
+      "page": "Small Wintersday Gift#recipe3",
+      "outputItemId": 38310,
+      "outcome": "UNKNOWN_QUANTITY",
+      "pathLabel": "Toy Golem Frame"
+     },
+     {
+      "page": "Small Wintersday Gift#recipe4",
+      "outputItemId": 38310,
+      "outcome": "UNKNOWN_QUANTITY",
+      "pathLabel": "Toy Soldier Frame"
+     },
+     {
+      "page": "Small Wintersday Gift#recipe5",
+      "outputItemId": 38310,
+      "outcome": "UNKNOWN_QUANTITY",
+      "pathLabel": "Ventari Frame"
+     }
+    ],
+    "sameIngredientsElsewhere": [],
+    "otherTilesSameName": []
+   },
+   {
+    "page": "Small Wintersday Gift#recipe2",
+    "served": {
+     "name": "Small Wintersday Gift",
+     "category": "OTHER",
+     "outcome": "UNKNOWN_QUANTITY",
+     "outputCount": 1,
+     "expectedMean": null,
+     "expectedMax": null,
+     "detailLayout": "COMPACT",
+     "pathLabel": "Princess Doll Frame",
+     "possibleOutputs": [],
+     "categoryIngredients": [],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Small_Wintersday_Gift"
+    },
+    "ingredientIdsEmpty": false,
+    "wikiLinkTarget": "Small Wintersday Gift",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [
+     {
+      "page": "Small Wintersday Gift#recipe1",
+      "outputItemId": 38310,
+      "outcome": "UNKNOWN_QUANTITY",
+      "pathLabel": "Plush Griffon Frame"
+     },
+     {
+      "page": "Small Wintersday Gift#recipe2",
+      "outputItemId": 38310,
+      "outcome": "UNKNOWN_QUANTITY",
+      "pathLabel": "Princess Doll Frame"
+     },
+     {
+      "page": "Small Wintersday Gift#recipe3",
+      "outputItemId": 38310,
+      "outcome": "UNKNOWN_QUANTITY",
+      "pathLabel": "Toy Golem Frame"
+     },
+     {
+      "page": "Small Wintersday Gift#recipe4",
+      "outputItemId": 38310,
+      "outcome": "UNKNOWN_QUANTITY",
+      "pathLabel": "Toy Soldier Frame"
+     },
+     {
+      "page": "Small Wintersday Gift#recipe5",
+      "outputItemId": 38310,
+      "outcome": "UNKNOWN_QUANTITY",
+      "pathLabel": "Ventari Frame"
+     }
+    ],
+    "sameIngredientsElsewhere": [],
+    "otherTilesSameName": []
+   },
+   {
+    "page": "Small Wintersday Gift#recipe3",
+    "served": {
+     "name": "Small Wintersday Gift",
+     "category": "OTHER",
+     "outcome": "UNKNOWN_QUANTITY",
+     "outputCount": 1,
+     "expectedMean": null,
+     "expectedMax": null,
+     "detailLayout": "COMPACT",
+     "pathLabel": "Toy Golem Frame",
+     "possibleOutputs": [],
+     "categoryIngredients": [],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Small_Wintersday_Gift"
+    },
+    "ingredientIdsEmpty": false,
+    "wikiLinkTarget": "Small Wintersday Gift",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [
+     {
+      "page": "Small Wintersday Gift#recipe1",
+      "outputItemId": 38310,
+      "outcome": "UNKNOWN_QUANTITY",
+      "pathLabel": "Plush Griffon Frame"
+     },
+     {
+      "page": "Small Wintersday Gift#recipe2",
+      "outputItemId": 38310,
+      "outcome": "UNKNOWN_QUANTITY",
+      "pathLabel": "Princess Doll Frame"
+     },
+     {
+      "page": "Small Wintersday Gift#recipe3",
+      "outputItemId": 38310,
+      "outcome": "UNKNOWN_QUANTITY",
+      "pathLabel": "Toy Golem Frame"
+     },
+     {
+      "page": "Small Wintersday Gift#recipe4",
+      "outputItemId": 38310,
+      "outcome": "UNKNOWN_QUANTITY",
+      "pathLabel": "Toy Soldier Frame"
+     },
+     {
+      "page": "Small Wintersday Gift#recipe5",
+      "outputItemId": 38310,
+      "outcome": "UNKNOWN_QUANTITY",
+      "pathLabel": "Ventari Frame"
+     }
+    ],
+    "sameIngredientsElsewhere": [],
+    "otherTilesSameName": []
+   },
+   {
+    "page": "Small Wintersday Gift#recipe4",
+    "served": {
+     "name": "Small Wintersday Gift",
+     "category": "OTHER",
+     "outcome": "UNKNOWN_QUANTITY",
+     "outputCount": 1,
+     "expectedMean": null,
+     "expectedMax": null,
+     "detailLayout": "COMPACT",
+     "pathLabel": "Toy Soldier Frame",
+     "possibleOutputs": [],
+     "categoryIngredients": [],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Small_Wintersday_Gift"
+    },
+    "ingredientIdsEmpty": false,
+    "wikiLinkTarget": "Small Wintersday Gift",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [
+     {
+      "page": "Small Wintersday Gift#recipe1",
+      "outputItemId": 38310,
+      "outcome": "UNKNOWN_QUANTITY",
+      "pathLabel": "Plush Griffon Frame"
+     },
+     {
+      "page": "Small Wintersday Gift#recipe2",
+      "outputItemId": 38310,
+      "outcome": "UNKNOWN_QUANTITY",
+      "pathLabel": "Princess Doll Frame"
+     },
+     {
+      "page": "Small Wintersday Gift#recipe3",
+      "outputItemId": 38310,
+      "outcome": "UNKNOWN_QUANTITY",
+      "pathLabel": "Toy Golem Frame"
+     },
+     {
+      "page": "Small Wintersday Gift#recipe4",
+      "outputItemId": 38310,
+      "outcome": "UNKNOWN_QUANTITY",
+      "pathLabel": "Toy Soldier Frame"
+     },
+     {
+      "page": "Small Wintersday Gift#recipe5",
+      "outputItemId": 38310,
+      "outcome": "UNKNOWN_QUANTITY",
+      "pathLabel": "Ventari Frame"
+     }
+    ],
+    "sameIngredientsElsewhere": [],
+    "otherTilesSameName": []
+   },
+   {
+    "page": "Small Wintersday Gift#recipe5",
+    "served": {
+     "name": "Small Wintersday Gift",
+     "category": "OTHER",
+     "outcome": "UNKNOWN_QUANTITY",
+     "outputCount": 1,
+     "expectedMean": null,
+     "expectedMax": null,
+     "detailLayout": "COMPACT",
+     "pathLabel": "Ventari Frame",
+     "possibleOutputs": [],
+     "categoryIngredients": [],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Small_Wintersday_Gift"
+    },
+    "ingredientIdsEmpty": false,
+    "wikiLinkTarget": "Small Wintersday Gift",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [
+     {
+      "page": "Small Wintersday Gift#recipe1",
+      "outputItemId": 38310,
+      "outcome": "UNKNOWN_QUANTITY",
+      "pathLabel": "Plush Griffon Frame"
+     },
+     {
+      "page": "Small Wintersday Gift#recipe2",
+      "outputItemId": 38310,
+      "outcome": "UNKNOWN_QUANTITY",
+      "pathLabel": "Princess Doll Frame"
+     },
+     {
+      "page": "Small Wintersday Gift#recipe3",
+      "outputItemId": 38310,
+      "outcome": "UNKNOWN_QUANTITY",
+      "pathLabel": "Toy Golem Frame"
+     },
+     {
+      "page": "Small Wintersday Gift#recipe4",
+      "outputItemId": 38310,
+      "outcome": "UNKNOWN_QUANTITY",
+      "pathLabel": "Toy Soldier Frame"
+     },
+     {
+      "page": "Small Wintersday Gift#recipe5",
+      "outputItemId": 38310,
+      "outcome": "UNKNOWN_QUANTITY",
+      "pathLabel": "Ventari Frame"
+     }
+    ],
+    "sameIngredientsElsewhere": [],
+    "otherTilesSameName": []
+   }
+  ]
+ },
+ {
+  "unit": "Attuned Royal Signet of Doric (Infused) [OTHER]",
+  "recipes": [
+   {
+    "page": "Attuned Royal Signet of Doric (Infused)#recipe1",
+    "served": {
+     "name": "Attuned Royal Signet of Doric (Infused)",
+     "category": "OTHER",
+     "outcome": "FIXED",
+     "outputCount": 1,
+     "expectedMean": null,
+     "expectedMax": null,
+     "detailLayout": "COMPACT_WITH_STEP",
+     "pathLabel": "From Royal Signet of Doric (Infused)",
+     "possibleOutputs": [],
+     "categoryIngredients": [],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Attuned_Royal_Signet_of_Doric_%28Infused%29"
+    },
+    "ingredientIdsEmpty": false,
+    "wikiLinkTarget": "Attuned Royal Signet of Doric (Infused)",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [
+     {
+      "page": "Attuned Royal Signet of Doric (Infused)#recipe1",
+      "outputItemId": 71346,
+      "outcome": "FIXED",
+      "pathLabel": "From Royal Signet of Doric (Infused)"
+     },
+     {
+      "page": "Attuned Royal Signet of Doric (Infused)#recipe2",
+      "outputItemId": 71346,
+      "outcome": "FIXED",
+      "pathLabel": "From Attuned Royal Signet of Doric"
+     }
+    ],
+    "sameIngredientsElsewhere": [],
+    "otherTilesSameName": []
+   },
+   {
+    "page": "Attuned Royal Signet of Doric (Infused)#recipe2",
+    "served": {
+     "name": "Attuned Royal Signet of Doric (Infused)",
+     "category": "OTHER",
+     "outcome": "FIXED",
+     "outputCount": 1,
+     "expectedMean": null,
+     "expectedMax": null,
+     "detailLayout": "COMPACT_WITH_STEP",
+     "pathLabel": "From Attuned Royal Signet of Doric",
+     "possibleOutputs": [],
+     "categoryIngredients": [],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Attuned_Royal_Signet_of_Doric_%28Infused%29"
+    },
+    "ingredientIdsEmpty": false,
+    "wikiLinkTarget": "Attuned Royal Signet of Doric (Infused)",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [
+     {
+      "page": "Attuned Royal Signet of Doric (Infused)#recipe1",
+      "outputItemId": 71346,
+      "outcome": "FIXED",
+      "pathLabel": "From Royal Signet of Doric (Infused)"
+     },
+     {
+      "page": "Attuned Royal Signet of Doric (Infused)#recipe2",
+      "outputItemId": 71346,
+      "outcome": "FIXED",
+      "pathLabel": "From Attuned Royal Signet of Doric"
+     }
+    ],
+    "sameIngredientsElsewhere": [],
+    "otherTilesSameName": []
+   }
+  ]
+ },
+ {
+  "unit": "The HMS Divinity [WEAPONS]",
+  "recipes": [
+   {
+    "page": "The HMS Divinity#recipe1",
+    "served": {
+     "name": "The HMS Divinity",
+     "category": "WEAPONS",
+     "outcome": "FIXED",
+     "outputCount": 1,
+     "expectedMean": null,
+     "expectedMax": null,
+     "detailLayout": "FULL",
+     "pathLabel": "Gift of Maguuma Mastery",
+     "possibleOutputs": [],
+     "categoryIngredients": [],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/The_HMS_Divinity"
+    },
+    "ingredientIdsEmpty": false,
+    "wikiLinkTarget": "The HMS Divinity",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [
+     {
+      "page": "The HMS Divinity#recipe1",
+      "outputItemId": 80488,
+      "outcome": "FIXED",
+      "pathLabel": "Gift of Maguuma Mastery"
+     },
+     {
+      "page": "The HMS Divinity#recipe2",
+      "outputItemId": 80488,
+      "outcome": "FIXED",
+      "pathLabel": "Gift of Desert Mastery"
+     }
+    ],
+    "sameIngredientsElsewhere": [],
+    "otherTilesSameName": []
+   },
+   {
+    "page": "The HMS Divinity#recipe2",
+    "served": {
+     "name": "The HMS Divinity",
+     "category": "WEAPONS",
+     "outcome": "FIXED",
+     "outputCount": 1,
+     "expectedMean": null,
+     "expectedMax": null,
+     "detailLayout": "FULL",
+     "pathLabel": "Gift of Desert Mastery",
+     "possibleOutputs": [],
+     "categoryIngredients": [],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/The_HMS_Divinity"
+    },
+    "ingredientIdsEmpty": false,
+    "wikiLinkTarget": "The HMS Divinity",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [
+     {
+      "page": "The HMS Divinity#recipe1",
+      "outputItemId": 80488,
+      "outcome": "FIXED",
+      "pathLabel": "Gift of Maguuma Mastery"
+     },
+     {
+      "page": "The HMS Divinity#recipe2",
+      "outputItemId": 80488,
+      "outcome": "FIXED",
+      "pathLabel": "Gift of Desert Mastery"
+     }
+    ],
+    "sameIngredientsElsewhere": [],
+    "otherTilesSameName": []
+   }
+  ]
+ },
+ {
+  "unit": "Platinum Ore [MATERIALS]",
+  "recipes": [
+   {
+    "page": "Platinum Ore#recipe1",
+    "served": {
+     "name": "Platinum Ore",
+     "category": "MATERIALS",
+     "outcome": "EXPECTED",
+     "outputCount": 20,
+     "expectedMean": "86.34",
+     "expectedMax": 200,
+     "detailLayout": "COMPACT",
+     "pathLabel": "250 × Iron Ore + 5 × Pile of Radiant Dust + 2 × Philosopher's Stone",
+     "possibleOutputs": [],
+     "categoryIngredients": [],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Platinum_Ore"
+    },
+    "ingredientIdsEmpty": true,
+    "wikiLinkTarget": "Platinum Ore",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [
+     {
+      "page": "Platinum Ore#recipe1",
+      "outputItemId": 19702,
+      "outcome": "EXPECTED",
+      "pathLabel": "250 × Iron Ore + 5 × Pile of Radiant Dust + 2 × Philosopher's Stone"
+     },
+     {
+      "page": "Platinum Ore#recipe2",
+      "outputItemId": 19702,
+      "outcome": "EXPECTED",
+      "pathLabel": "250 × Gold Ore + 5 × Pile of Luminous Dust + 4 × Philosopher's Stone"
+     }
+    ],
+    "sameIngredientsElsewhere": [],
+    "otherTilesSameName": []
+   },
+   {
+    "page": "Platinum Ore#recipe2",
+    "served": {
+     "name": "Platinum Ore",
+     "category": "MATERIALS",
+     "outcome": "EXPECTED",
+     "outputCount": 40,
+     "expectedMean": "86.34",
+     "expectedMax": 200,
+     "detailLayout": "COMPACT",
+     "pathLabel": "250 × Gold Ore + 5 × Pile of Luminous Dust + 4 × Philosopher's Stone",
+     "possibleOutputs": [],
+     "categoryIngredients": [],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Platinum_Ore"
+    },
+    "ingredientIdsEmpty": true,
+    "wikiLinkTarget": "Platinum Ore",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [
+     {
+      "page": "Platinum Ore#recipe1",
+      "outputItemId": 19702,
+      "outcome": "EXPECTED",
+      "pathLabel": "250 × Iron Ore + 5 × Pile of Radiant Dust + 2 × Philosopher's Stone"
+     },
+     {
+      "page": "Platinum Ore#recipe2",
+      "outputItemId": 19702,
+      "outcome": "EXPECTED",
+      "pathLabel": "250 × Gold Ore + 5 × Pile of Luminous Dust + 4 × Philosopher's Stone"
+     }
+    ],
+    "sameIngredientsElsewhere": [],
+    "otherTilesSameName": []
+   }
+  ]
+ }
+]

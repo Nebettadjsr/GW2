@@ -1,0 +1,524 @@
+[
+ {
+  "page": "Sharp Fang#recipe1",
+  "unit": "Sharp Fang [MATERIALS]",
+  "kind": "new",
+  "dataVerdict": "ok",
+  "pageVerdict": "ok",
+  "wikiRevision": 2110098,
+  "proposedLabel": null,
+  "findings": [
+   "rev 2110098 = catalogue",
+   "wiki: quantity 7, upper quantity 40; 50 Fang + 1 Sharp Fang + 5 Pile of Luminous Dust + 3 Philosopher's Stone = catalogue",
+   "range 7-40, mean 18.51 (fine lower tiers, WIKI) not stated on the item page"
+  ],
+  "pageIssues": [],
+  "correctedEntries": [],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": null,
+  "nonForgeRoute": "Gathered/dropped/map bonus reward; Forge is a promotion, not the only route",
+  "notes": "Single recipe, no dropdown. COMPACT fits (Fang is material storage = basic)."
+ },
+ {
+  "page": "Small Scale#recipe1",
+  "unit": "Small Scale [MATERIALS]",
+  "kind": "new",
+  "dataVerdict": "ok",
+  "pageVerdict": "ok",
+  "wikiRevision": 2110104,
+  "proposedLabel": null,
+  "findings": [
+   "rev 2110104 = catalogue",
+   "wiki: quantity 7, upper quantity 40; 50 Tiny Scale + 1 Small Scale + 5 Pile of Shimmering Dust + 1 Philosopher's Stone = catalogue",
+   "Tiny Scale TP-tradeable (flags NoSalvage only), OTHER acquisition is fine via TP price"
+  ],
+  "pageIssues": [],
+  "correctedEntries": [],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": null,
+  "nonForgeRoute": "Gathered/dropped/map bonus reward",
+  "notes": "COMPACT fits."
+ },
+ {
+  "page": "Molten Fragment#recipe1",
+  "unit": "Molten Fragment [MATERIALS]",
+  "kind": "new",
+  "dataVerdict": "ok",
+  "pageVerdict": "ok",
+  "wikiRevision": 2217136,
+  "proposedLabel": "1 Fragment · 1 Bottle of Elonian Wine",
+  "findings": [
+   "rev 2217136 = catalogue",
+   "wiki: 2 Molten Sliver + 1 Bottle of Elonian Wine + 1 Pile of Radiant Dust + 1 Mystic Crystal -> 1 = catalogue",
+   "Molten Sliver TP-tradeable; Mystic Binding Agent / Mystic Crystal vendor sources present"
+  ],
+  "pageIssues": [],
+  "correctedEntries": [],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": null,
+  "nonForgeRoute": "Dropped/salvaged/map bonus reward; Forge recipe is fixed, so no D6 concern",
+  "notes": "P1: siblings differ in ingredients (2 vs 8 Molten Sliver, Wine vs Binding Agent) and output amount (1 vs 4). Current label names the ingredients but not the 1-vs-4 output; proposed label covers both. COMPACT fits."
+ },
+ {
+  "page": "Molten Fragment#recipe2",
+  "unit": "Molten Fragment [MATERIALS]",
+  "kind": "new",
+  "dataVerdict": "ok",
+  "pageVerdict": "ok",
+  "wikiRevision": 2217136,
+  "proposedLabel": "4 Fragments · 1 Mystic Binding Agent",
+  "findings": [
+   "rev 2217136 = catalogue",
+   "wiki: quantity = 4; 8 Molten Sliver + 1 Mystic Binding Agent + 1 Pile of Radiant Dust + 1 Mystic Crystal = catalogue (outputCount 4)",
+   "Molten Sliver TP-tradeable; Mystic Binding Agent / Mystic Crystal vendor sources present"
+  ],
+  "pageIssues": [],
+  "correctedEntries": [],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": null,
+  "nonForgeRoute": "Dropped/salvaged/map bonus reward; Forge recipe is fixed, so no D6 concern",
+  "notes": "P1: siblings differ in ingredients (2 vs 8 Molten Sliver, Wine vs Binding Agent) and output amount (1 vs 4). Current label names the ingredients but not the 1-vs-4 output; proposed label covers both. COMPACT fits."
+ },
+ {
+  "page": "Nightfury Skin#recipe1",
+  "unit": "Nightfury Skin [OTHER]",
+  "kind": "new",
+  "dataVerdict": "ok",
+  "pageVerdict": "ok",
+  "wikiRevision": 3037740,
+  "proposedLabel": "Account-bound bottle · 1 Endless Bottle of Batwing Brew",
+  "findings": [
+   "rev 3037740 = catalogue",
+   "wiki: 1 Endless Bottle of Batwing Brew + 1 Gift of Darkness + 1 Vision Crystal + 1 Preserved Bat Wing -> 1 = catalogue",
+   "output is a container: choose Nightfury light/medium/heavy"
+  ],
+  "pageIssues": [],
+  "correctedEntries": [],
+  "acquisitionGaps": [
+   {
+    "itemId": 67362,
+    "name": "Endless Bottle of Batwing Brew",
+    "wiki": "Nightfury Skin full material list: 'very low chance to drop from a Trick-or-Treat Bag' (also obtained by opening the TP-tradeable Unopened Endless Bottle of Batwing Brew)"
+   }
+  ],
+  "discontinued": null,
+  "statVariants": null,
+  "nonForgeRoute": null,
+  "notes": "P1: siblings differ only in the bottle (account-bound vs unopened/TP-tradeable); wiki: 'both ... have recipes, and function identically'. Current labels name the bottle, ok. P5 under variant C: Gift of Darkness/Vision Crystal are discipline crafts (basic), only Preserved Bat Wing is a Forge step -> COMPACT_WITH_STEP, no remaining issue."
+ },
+ {
+  "page": "Nightfury Skin#recipe2",
+  "unit": "Nightfury Skin [OTHER]",
+  "kind": "new",
+  "dataVerdict": "ok",
+  "pageVerdict": "ok",
+  "wikiRevision": 3037740,
+  "proposedLabel": "Tradeable bottle · 1 Unopened Endless Bottle of Batwing Brew",
+  "findings": [
+   "rev 3037740 = catalogue",
+   "wiki: 1 Unopened Endless Bottle of Batwing Brew + 1 Gift of Darkness + 1 Vision Crystal + 1 Preserved Bat Wing = catalogue",
+   "Unopened bottle TP-tradeable (NoSell but not AccountBound)"
+  ],
+  "pageIssues": [],
+  "correctedEntries": [],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": null,
+  "nonForgeRoute": null,
+  "notes": "See recipe1."
+ },
+ {
+  "page": "The Binding of Ipos#recipe1",
+  "unit": "The Binding of Ipos [WEAPONS]",
+  "kind": "new",
+  "dataVerdict": "ok",
+  "pageVerdict": "ok",
+  "wikiRevision": 3041749,
+  "proposedLabel": "Heart of Thorns · 1 Gift of Maguuma Mastery",
+  "findings": [
+   "rev 3041749 = catalogue",
+   "wiki: 1 Ars Goetia + 1 Mystic Tribute + 1 Gift of Ipos + 1 Gift of Maguuma Mastery = catalogue",
+   "Ars Goetia: Artificer 500 craft (basic under variant C)"
+  ],
+  "pageIssues": [],
+  "correctedEntries": [],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": "legendary, selectable prefix (one item id)",
+  "nonForgeRoute": null,
+  "notes": "P1: siblings differ only in the mastery gift; current labels name it. FULL fits (Mystic Tribute, Gift of Ipos, mastery gift are Forge-made)."
+ },
+ {
+  "page": "The Binding of Ipos#recipe2",
+  "unit": "The Binding of Ipos [WEAPONS]",
+  "kind": "new",
+  "dataVerdict": "ok",
+  "pageVerdict": "ok",
+  "wikiRevision": 3041749,
+  "proposedLabel": "Path of Fire · 1 Gift of Desert Mastery",
+  "findings": [
+   "rev 3041749 = catalogue",
+   "wiki: 1 Ars Goetia + 1 Mystic Tribute + 1 Gift of Ipos + 1 Gift of Desert Mastery = catalogue",
+   "Ars Goetia: Artificer 500 craft (basic under variant C)"
+  ],
+  "pageIssues": [],
+  "correctedEntries": [],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": "legendary, selectable prefix (one item id)",
+  "nonForgeRoute": null,
+  "notes": "P1: siblings differ only in the mastery gift; current labels name it. FULL fits (Mystic Tribute, Gift of Ipos, mastery gift are Forge-made)."
+ },
+ {
+  "page": "Attuned Knotted Rope Ring (Infused)#recipe1",
+  "unit": "Attuned Knotted Rope Ring (Infused) [OTHER]",
+  "kind": "new",
+  "dataVerdict": "ok",
+  "pageVerdict": "ok",
+  "wikiRevision": 2981183,
+  "proposedLabel": "From infused ring · 1 Knotted Rope Ring (Infused)",
+  "findings": [
+   "rev 2981183 = catalogue",
+   "wiki: 1 Knotted Rope Ring (Infused) + 1 Agonized Essence + 1 +1 Agony Infusion + 1 Philosopher's Stone = catalogue"
+  ],
+  "pageIssues": [],
+  "correctedEntries": [],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": null,
+  "nonForgeRoute": null,
+  "notes": "P1: siblings differ in the starting ring (infused vs attuned) and the add-ins; current 'From ...' labels tell that. P5: infused ring is one Forge step -> COMPACT_WITH_STEP fits."
+ },
+ {
+  "page": "Attuned Knotted Rope Ring (Infused)#recipe2",
+  "unit": "Attuned Knotted Rope Ring (Infused) [OTHER]",
+  "kind": "new",
+  "dataVerdict": "ok",
+  "pageVerdict": "ok",
+  "wikiRevision": 2981183,
+  "proposedLabel": "From attuned ring · 1 Attuned Knotted Rope Ring",
+  "findings": [
+   "rev 2981183 = catalogue",
+   "wiki: 1 Attuned Knotted Rope Ring + 1 Shard of Crystallized Mists Essence + 3 Glob of Coagulated Mists Essence + 5 Vial of Condensed Mists Essence = catalogue"
+  ],
+  "pageIssues": [],
+  "correctedEntries": [],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": null,
+  "nonForgeRoute": null,
+  "notes": "P1: siblings differ in the starting ring (infused vs attuned) and the add-ins; current 'From ...' labels tell that. P5: one Forge step (attuned ring); Mists essences form a cycle, which does not count -> COMPACT_WITH_STEP fits."
+ },
+ {
+  "page": "Attuned Yakkington's Ring (Infused)#recipe1",
+  "unit": "Attuned Yakkington's Ring (Infused) [OTHER]",
+  "kind": "new",
+  "dataVerdict": "ok",
+  "pageVerdict": "issue",
+  "wikiRevision": 2713819,
+  "proposedLabel": "From infused ring · 1 Yakkington's Ring (Infused)",
+  "findings": [
+   "rev 2713819 = catalogue",
+   "wiki: 1 Yakkington's Ring (Infused) + 1 Agonized Essence + 1 +1 Agony Infusion + 1 Philosopher's Stone = catalogue",
+   "D5: wiki infobox '| status = discontinued'"
+  ],
+  "pageIssues": [
+   "P5: recipe1 is COMPACT, but the identical recipe1 of Attuned Knotted Rope Ring (Infused) and Attuned Sigil of the Fool (Infused) is COMPACT_WITH_STEP, and its own recipe2 is COMPACT_WITH_STEP; Yakkington's Ring (Infused) is Forge-made (ring + Mists essences), so variant C should also give COMPACT_WITH_STEP. Look-alike pages differ.",
+   "P8: wiki marks the output discontinued ('| status = discontinued'); the page does not say so, so a player may think it can still be made from scratch."
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [],
+  "discontinued": "wiki infobox: '| status = discontinued'",
+  "statVariants": null,
+  "nonForgeRoute": null,
+  "notes": "P1: siblings differ in the starting ring (infused vs attuned) and the add-ins; current 'From ...' labels tell that. "
+ },
+ {
+  "page": "Attuned Yakkington's Ring (Infused)#recipe2",
+  "unit": "Attuned Yakkington's Ring (Infused) [OTHER]",
+  "kind": "new",
+  "dataVerdict": "ok",
+  "pageVerdict": "issue",
+  "wikiRevision": 2713819,
+  "proposedLabel": "From attuned ring · 1 Attuned Yakkington's Ring",
+  "findings": [
+   "rev 2713819 = catalogue",
+   "wiki: 1 Attuned Yakkington's Ring + 1 Shard of Crystallized Mists Essence + 3 Glob of Coagulated Mists Essence + 5 Vial of Condensed Mists Essence = catalogue",
+   "D5: wiki infobox '| status = discontinued'"
+  ],
+  "pageIssues": [
+   "P8: wiki marks the output discontinued ('| status = discontinued'); the page does not say so, so a player may think it can still be made from scratch."
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [],
+  "discontinued": "wiki infobox: '| status = discontinued'",
+  "statVariants": null,
+  "nonForgeRoute": null,
+  "notes": "P1: siblings differ in the starting ring (infused vs attuned) and the add-ins; current 'From ...' labels tell that. P5: one Forge step (attuned ring); Mists essences form a cycle, which does not count -> COMPACT_WITH_STEP fits."
+ },
+ {
+  "page": "Cured Thin Leather Square#recipe2",
+  "unit": "Cured Thin Leather Square [MATERIALS]",
+  "kind": "new",
+  "dataVerdict": "ok",
+  "pageVerdict": "ok",
+  "wikiRevision": 2198358,
+  "proposedLabel": null,
+  "findings": [
+   "rev 2198358 = catalogue",
+   "wiki: quantity 40, upper quantity 200; 250 Stretched Rawhide Leather Square + 1 Cured Thin Leather Square + 5 Pile of Shimmering Dust + 2 Philosopher's Stone = catalogue",
+   "range 40-200, mean 86.34 (common lower tiers, WIKI)"
+  ],
+  "pageIssues": [],
+  "correctedEntries": [],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": null,
+  "nonForgeRoute": "Refinement (automatic): 2 Thin Leather Section -> 1, rating 75, many disciplines; certain route, Forge is a promotion",
+  "notes": "Single Forge recipe (wiki recipe1 is the refinement). COMPACT fits."
+ },
+ {
+  "page": "Attuned Sigil of the Fool (Infused)#recipe1",
+  "unit": "Attuned Sigil of the Fool (Infused) [OTHER]",
+  "kind": "new",
+  "dataVerdict": "ok",
+  "pageVerdict": "ok",
+  "wikiRevision": 2761213,
+  "proposedLabel": "From infused ring · 1 Sigil of the Fool (Infused)",
+  "findings": [
+   "rev 2761213 = catalogue",
+   "wiki: 1 Sigil of the Fool (Infused) + 1 Agonized Essence + 1 +1 Agony Infusion + 1 Philosopher's Stone = catalogue",
+   "wiki source comment: '<!--Please note this is a hard-coded, educated guess. This is NOT pulled from the api.-->' — recipes match the pattern of the other attuned (infused) rings",
+   "fixed prefix Harrier's"
+  ],
+  "pageIssues": [],
+  "correctedEntries": [],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": null,
+  "nonForgeRoute": null,
+  "notes": "P1: siblings differ in the starting ring (infused vs attuned) and the add-ins; current 'From ...' labels tell that. P5: infused ring is one Forge step -> COMPACT_WITH_STEP fits."
+ },
+ {
+  "page": "Attuned Sigil of the Fool (Infused)#recipe2",
+  "unit": "Attuned Sigil of the Fool (Infused) [OTHER]",
+  "kind": "new",
+  "dataVerdict": "ok",
+  "pageVerdict": "ok",
+  "wikiRevision": 2761213,
+  "proposedLabel": "From attuned ring · 1 Attuned Sigil of the Fool",
+  "findings": [
+   "rev 2761213 = catalogue",
+   "wiki: 1 Attuned Sigil of the Fool + 1 Shard of Crystallized Mists Essence + 3 Glob of Coagulated Mists Essence + 5 Vial of Condensed Mists Essence = catalogue",
+   "wiki source comment: '<!--Please note this is a hard-coded, educated guess. This is NOT pulled from the api.-->' — recipes match the pattern of the other attuned (infused) rings",
+   "fixed prefix Harrier's"
+  ],
+  "pageIssues": [],
+  "correctedEntries": [],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": null,
+  "nonForgeRoute": null,
+  "notes": "P1: siblings differ in the starting ring (infused vs attuned) and the add-ins; current 'From ...' labels tell that. P5: one Forge step (attuned ring); Mists essences form a cycle, which does not count -> COMPACT_WITH_STEP fits."
+ },
+ {
+  "page": "Spiteful 9 Agony Infusion#recipe1",
+  "unit": "Spiteful +9 Agony Infusion [OTHER]",
+  "kind": "new",
+  "dataVerdict": "ok",
+  "pageVerdict": "ok",
+  "wikiRevision": 2972313,
+  "proposedLabel": "Power · 1 Mighty +9 Agony Infusion",
+  "findings": [
+   "rev 2972313 = catalogue",
+   "wiki: 2 Integrated Fractal Matrix + 150 Barbed Thorn + 1 Anthology of Heroes + 1 Mighty 9 Agony Infusion -> 1 = catalogue",
+   "stat swap: output always Spiteful (Expertise +5, Agony +9); the input stat infusion is consumed, not preserved",
+   "Barbed Thorn TP-tradeable"
+  ],
+  "pageIssues": [],
+  "correctedEntries": [],
+  "acquisitionGaps": [
+   {
+    "itemId": 37131,
+    "name": "Mighty +9 Agony Infusion",
+    "wiki": "Sold by INFUZ-5959 (Mistlock Observatory): 3 +9 Agony Infusion + 20 Integrated Fractal Matrix, or 2 Mighty +7 Agony Infusion + 6 +7 Agony Infusion (verified via prop=text)"
+   }
+  ],
+  "discontinued": null,
+  "statVariants": "input Mighty (Power) -> output Spiteful (Expertise)",
+  "nonForgeRoute": "Sold by INFUZ-5959 (Mistlock Observatory) for 3 +9 Agony Infusion + 20 Integrated Fractal Matrix, or 2 Spiteful +7 Agony Infusion + 6 +7 Agony Infusion. Forge recipe is fixed, so not misleading, but the vendor route is not shown.",
+  "notes": "P1: 7 siblings differ only in the input infusion's stat. P3: link 'Spiteful +9 Agony Infusion' redirects to 'Spiteful 9 Agony Infusion' ({{Correct title}}), same page, ok. P5 under variant C: the input +9 infusion's only Forge recipes are stat swaps (a cycle), so no Forge step -> COMPACT; no remaining issue."
+ },
+ {
+  "page": "Spiteful 9 Agony Infusion#recipe2",
+  "unit": "Spiteful +9 Agony Infusion [OTHER]",
+  "kind": "new",
+  "dataVerdict": "ok",
+  "pageVerdict": "ok",
+  "wikiRevision": 2972313,
+  "proposedLabel": "Precision · 1 Precise +9 Agony Infusion",
+  "findings": [
+   "rev 2972313 = catalogue",
+   "wiki: 2 Integrated Fractal Matrix + 150 Barbed Thorn + 1 Anthology of Heroes + 1 Precise 9 Agony Infusion -> 1 = catalogue",
+   "stat swap: output always Spiteful (Expertise +5, Agony +9); the input stat infusion is consumed, not preserved",
+   "Barbed Thorn TP-tradeable"
+  ],
+  "pageIssues": [],
+  "correctedEntries": [],
+  "acquisitionGaps": [
+   {
+    "itemId": 37132,
+    "name": "Precise +9 Agony Infusion",
+    "wiki": "Same INFUZ-5959 pattern as Mighty +9 (3 +9 Agony Infusion + 20 Integrated Fractal Matrix, or 2 Precise +7 + 6 +7 Agony Infusion); inferred, not fetched"
+   }
+  ],
+  "discontinued": null,
+  "statVariants": "input Precise (Precision) -> output Spiteful (Expertise)",
+  "nonForgeRoute": "Sold by INFUZ-5959 (Mistlock Observatory) for 3 +9 Agony Infusion + 20 Integrated Fractal Matrix, or 2 Spiteful +7 Agony Infusion + 6 +7 Agony Infusion. Forge recipe is fixed, so not misleading, but the vendor route is not shown.",
+  "notes": "P1: 7 siblings differ only in the input infusion's stat. P3: link 'Spiteful +9 Agony Infusion' redirects to 'Spiteful 9 Agony Infusion' ({{Correct title}}), same page, ok. P5 under variant C: the input +9 infusion's only Forge recipes are stat swaps (a cycle), so no Forge step -> COMPACT; no remaining issue."
+ },
+ {
+  "page": "Spiteful 9 Agony Infusion#recipe3",
+  "unit": "Spiteful +9 Agony Infusion [OTHER]",
+  "kind": "new",
+  "dataVerdict": "ok",
+  "pageVerdict": "ok",
+  "wikiRevision": 2972313,
+  "proposedLabel": "Condition Damage · 1 Malign +9 Agony Infusion",
+  "findings": [
+   "rev 2972313 = catalogue",
+   "wiki: 2 Integrated Fractal Matrix + 150 Barbed Thorn + 1 Anthology of Heroes + 1 Malign 9 Agony Infusion -> 1 = catalogue",
+   "stat swap: output always Spiteful (Expertise +5, Agony +9); the input stat infusion is consumed, not preserved",
+   "Barbed Thorn TP-tradeable"
+  ],
+  "pageIssues": [],
+  "correctedEntries": [],
+  "acquisitionGaps": [
+   {
+    "itemId": 37130,
+    "name": "Malign +9 Agony Infusion",
+    "wiki": "Same INFUZ-5959 pattern as Mighty +9 (3 +9 Agony Infusion + 20 Integrated Fractal Matrix, or 2 Malign +7 + 6 +7 Agony Infusion); inferred, not fetched"
+   }
+  ],
+  "discontinued": null,
+  "statVariants": "input Malign (Condition Damage) -> output Spiteful (Expertise)",
+  "nonForgeRoute": "Sold by INFUZ-5959 (Mistlock Observatory) for 3 +9 Agony Infusion + 20 Integrated Fractal Matrix, or 2 Spiteful +7 Agony Infusion + 6 +7 Agony Infusion. Forge recipe is fixed, so not misleading, but the vendor route is not shown.",
+  "notes": "P1: 7 siblings differ only in the input infusion's stat. P3: link 'Spiteful +9 Agony Infusion' redirects to 'Spiteful 9 Agony Infusion' ({{Correct title}}), same page, ok. P5 under variant C: the input +9 infusion's only Forge recipes are stat swaps (a cycle), so no Forge step -> COMPACT; no remaining issue."
+ },
+ {
+  "page": "Spiteful 9 Agony Infusion#recipe4",
+  "unit": "Spiteful +9 Agony Infusion [OTHER]",
+  "kind": "new",
+  "dataVerdict": "ok",
+  "pageVerdict": "ok",
+  "wikiRevision": 2972313,
+  "proposedLabel": "Toughness · 1 Resilient +9 Agony Infusion",
+  "findings": [
+   "rev 2972313 = catalogue",
+   "wiki: 2 Integrated Fractal Matrix + 150 Barbed Thorn + 1 Anthology of Heroes + 1 Resilient 9 Agony Infusion -> 1 = catalogue",
+   "stat swap: output always Spiteful (Expertise +5, Agony +9); the input stat infusion is consumed, not preserved",
+   "Barbed Thorn TP-tradeable"
+  ],
+  "pageIssues": [],
+  "correctedEntries": [],
+  "acquisitionGaps": [
+   {
+    "itemId": 37135,
+    "name": "Resilient +9 Agony Infusion",
+    "wiki": "Same INFUZ-5959 pattern as Mighty +9 (3 +9 Agony Infusion + 20 Integrated Fractal Matrix, or 2 Resilient +7 + 6 +7 Agony Infusion); inferred, not fetched"
+   }
+  ],
+  "discontinued": null,
+  "statVariants": "input Resilient (Toughness) -> output Spiteful (Expertise)",
+  "nonForgeRoute": "Sold by INFUZ-5959 (Mistlock Observatory) for 3 +9 Agony Infusion + 20 Integrated Fractal Matrix, or 2 Spiteful +7 Agony Infusion + 6 +7 Agony Infusion. Forge recipe is fixed, so not misleading, but the vendor route is not shown.",
+  "notes": "P1: 7 siblings differ only in the input infusion's stat. P3: link 'Spiteful +9 Agony Infusion' redirects to 'Spiteful 9 Agony Infusion' ({{Correct title}}), same page, ok. P5 under variant C: the input +9 infusion's only Forge recipes are stat swaps (a cycle), so no Forge step -> COMPACT; no remaining issue."
+ },
+ {
+  "page": "Spiteful 9 Agony Infusion#recipe5",
+  "unit": "Spiteful +9 Agony Infusion [OTHER]",
+  "kind": "new",
+  "dataVerdict": "ok",
+  "pageVerdict": "ok",
+  "wikiRevision": 2972313,
+  "proposedLabel": "Vitality · 1 Vital +9 Agony Infusion",
+  "findings": [
+   "rev 2972313 = catalogue",
+   "wiki: 2 Integrated Fractal Matrix + 150 Barbed Thorn + 1 Anthology of Heroes + 1 Vital 9 Agony Infusion -> 1 = catalogue",
+   "stat swap: output always Spiteful (Expertise +5, Agony +9); the input stat infusion is consumed, not preserved",
+   "Barbed Thorn TP-tradeable"
+  ],
+  "pageIssues": [],
+  "correctedEntries": [],
+  "acquisitionGaps": [
+   {
+    "itemId": 37136,
+    "name": "Vital +9 Agony Infusion",
+    "wiki": "Same INFUZ-5959 pattern as Mighty +9 (3 +9 Agony Infusion + 20 Integrated Fractal Matrix, or 2 Vital +7 + 6 +7 Agony Infusion); inferred, not fetched"
+   }
+  ],
+  "discontinued": null,
+  "statVariants": "input Vital (Vitality) -> output Spiteful (Expertise)",
+  "nonForgeRoute": "Sold by INFUZ-5959 (Mistlock Observatory) for 3 +9 Agony Infusion + 20 Integrated Fractal Matrix, or 2 Spiteful +7 Agony Infusion + 6 +7 Agony Infusion. Forge recipe is fixed, so not misleading, but the vendor route is not shown.",
+  "notes": "P1: 7 siblings differ only in the input infusion's stat. P3: link 'Spiteful +9 Agony Infusion' redirects to 'Spiteful 9 Agony Infusion' ({{Correct title}}), same page, ok. P5 under variant C: the input +9 infusion's only Forge recipes are stat swaps (a cycle), so no Forge step -> COMPACT; no remaining issue."
+ },
+ {
+  "page": "Spiteful 9 Agony Infusion#recipe6",
+  "unit": "Spiteful +9 Agony Infusion [OTHER]",
+  "kind": "new",
+  "dataVerdict": "ok",
+  "pageVerdict": "ok",
+  "wikiRevision": 2972313,
+  "proposedLabel": "Healing Power · 1 Healing +9 Agony Infusion",
+  "findings": [
+   "rev 2972313 = catalogue",
+   "wiki: 2 Integrated Fractal Matrix + 150 Barbed Thorn + 1 Anthology of Heroes + 1 Healing 9 Agony Infusion -> 1 = catalogue",
+   "stat swap: output always Spiteful (Expertise +5, Agony +9); the input stat infusion is consumed, not preserved",
+   "Barbed Thorn TP-tradeable"
+  ],
+  "pageIssues": [],
+  "correctedEntries": [],
+  "acquisitionGaps": [
+   {
+    "itemId": 37125,
+    "name": "Healing +9 Agony Infusion",
+    "wiki": "Same INFUZ-5959 pattern as Mighty +9 (3 +9 Agony Infusion + 20 Integrated Fractal Matrix, or 2 Healing +7 + 6 +7 Agony Infusion); inferred, not fetched"
+   }
+  ],
+  "discontinued": null,
+  "statVariants": "input Healing (Healing Power) -> output Spiteful (Expertise)",
+  "nonForgeRoute": "Sold by INFUZ-5959 (Mistlock Observatory) for 3 +9 Agony Infusion + 20 Integrated Fractal Matrix, or 2 Spiteful +7 Agony Infusion + 6 +7 Agony Infusion. Forge recipe is fixed, so not misleading, but the vendor route is not shown.",
+  "notes": "P1: 7 siblings differ only in the input infusion's stat. P3: link 'Spiteful +9 Agony Infusion' redirects to 'Spiteful 9 Agony Infusion' ({{Correct title}}), same page, ok. P5 under variant C: the input +9 infusion's only Forge recipes are stat swaps (a cycle), so no Forge step -> COMPACT; no remaining issue."
+ },
+ {
+  "page": "Spiteful 9 Agony Infusion#recipe7",
+  "unit": "Spiteful +9 Agony Infusion [OTHER]",
+  "kind": "new",
+  "dataVerdict": "ok",
+  "pageVerdict": "ok",
+  "wikiRevision": 2972313,
+  "proposedLabel": "Concentration · 1 Mystical +9 Agony Infusion",
+  "findings": [
+   "rev 2972313 = catalogue",
+   "wiki: 2 Integrated Fractal Matrix + 150 Barbed Thorn + 1 Anthology of Heroes + 1 Mystical 9 Agony Infusion -> 1 = catalogue",
+   "stat swap: output always Spiteful (Expertise +5, Agony +9); the input stat infusion is consumed, not preserved",
+   "Barbed Thorn TP-tradeable"
+  ],
+  "pageIssues": [],
+  "correctedEntries": [],
+  "acquisitionGaps": [
+   {
+    "itemId": 86180,
+    "name": "Mystical +9 Agony Infusion",
+    "wiki": "Same INFUZ-5959 pattern as Mighty +9 (3 +9 Agony Infusion + 20 Integrated Fractal Matrix, or 2 Mystical +7 + 6 +7 Agony Infusion); inferred, not fetched"
+   }
+  ],
+  "discontinued": null,
+  "statVariants": "input Mystical (Concentration) -> output Spiteful (Expertise)",
+  "nonForgeRoute": "Sold by INFUZ-5959 (Mistlock Observatory) for 3 +9 Agony Infusion + 20 Integrated Fractal Matrix, or 2 Spiteful +7 Agony Infusion + 6 +7 Agony Infusion. Forge recipe is fixed, so not misleading, but the vendor route is not shown.",
+  "notes": "P1: 7 siblings differ only in the input infusion's stat. P3: link 'Spiteful +9 Agony Infusion' redirects to 'Spiteful 9 Agony Infusion' ({{Correct title}}), same page, ok. P5 under variant C: the input +9 infusion's only Forge recipes are stat swaps (a cycle), so no Forge step -> COMPACT; no remaining issue."
+ }
+]

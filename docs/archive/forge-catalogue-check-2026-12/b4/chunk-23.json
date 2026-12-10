@@ -1,0 +1,709 @@
+[
+ {
+  "unit": "Onyx Lodestone [MATERIALS]",
+  "recipes": [
+   {
+    "page": "Onyx Lodestone#recipe1",
+    "served": {
+     "name": "Onyx Lodestone",
+     "category": "MATERIALS",
+     "outcome": "FIXED",
+     "outputCount": 1,
+     "expectedMean": null,
+     "expectedMax": null,
+     "detailLayout": "COMPACT",
+     "pathLabel": "Bottle of Elonian Wine",
+     "possibleOutputs": [],
+     "categoryIngredients": [],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Onyx_Lodestone"
+    },
+    "ingredientIdsEmpty": false,
+    "wikiLinkTarget": "Onyx Lodestone",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [
+     {
+      "page": "Onyx Lodestone#recipe1",
+      "outputItemId": 24310,
+      "outcome": "FIXED",
+      "pathLabel": "Bottle of Elonian Wine"
+     },
+     {
+      "page": "Onyx Lodestone#recipe2",
+      "outputItemId": 24310,
+      "outcome": "FIXED",
+      "pathLabel": "Mystic Binding Agent"
+     }
+    ],
+    "sameIngredientsElsewhere": [],
+    "otherTilesSameName": []
+   },
+   {
+    "page": "Onyx Lodestone#recipe2",
+    "served": {
+     "name": "Onyx Lodestone",
+     "category": "MATERIALS",
+     "outcome": "FIXED",
+     "outputCount": 1,
+     "expectedMean": null,
+     "expectedMax": null,
+     "detailLayout": "COMPACT",
+     "pathLabel": "Mystic Binding Agent",
+     "possibleOutputs": [],
+     "categoryIngredients": [],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Onyx_Lodestone"
+    },
+    "ingredientIdsEmpty": false,
+    "wikiLinkTarget": "Onyx Lodestone",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [
+     {
+      "page": "Onyx Lodestone#recipe1",
+      "outputItemId": 24310,
+      "outcome": "FIXED",
+      "pathLabel": "Bottle of Elonian Wine"
+     },
+     {
+      "page": "Onyx Lodestone#recipe2",
+      "outputItemId": 24310,
+      "outcome": "FIXED",
+      "pathLabel": "Mystic Binding Agent"
+     }
+    ],
+    "sameIngredientsElsewhere": [],
+    "otherTilesSameName": []
+   }
+  ]
+ },
+ {
+  "unit": "Bolt of Linen [MATERIALS]",
+  "recipes": [
+   {
+    "page": "Bolt of Linen#recipe2",
+    "served": {
+     "name": "Bolt of Linen",
+     "category": "MATERIALS",
+     "outcome": "EXPECTED",
+     "outputCount": 40,
+     "expectedMean": "86.34",
+     "expectedMax": 190,
+     "detailLayout": "COMPACT",
+     "pathLabel": null,
+     "possibleOutputs": [],
+     "categoryIngredients": [],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Bolt_of_Linen"
+    },
+    "ingredientIdsEmpty": true,
+    "wikiLinkTarget": "Bolt of Linen",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [],
+    "sameIngredientsElsewhere": [],
+    "otherTilesSameName": []
+   }
+  ]
+ },
+ {
+  "unit": "Attuned Seal of the Khan-Ur (Infused) [OTHER]",
+  "recipes": [
+   {
+    "page": "Attuned Seal of the Khan-Ur (Infused)#recipe1",
+    "served": {
+     "name": "Attuned Seal of the Khan-Ur (Infused)",
+     "category": "OTHER",
+     "outcome": "FIXED",
+     "outputCount": 1,
+     "expectedMean": null,
+     "expectedMax": null,
+     "detailLayout": "COMPACT_WITH_STEP",
+     "pathLabel": "From Seal of the Khan-Ur (Infused)",
+     "possibleOutputs": [],
+     "categoryIngredients": [],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Attuned_Seal_of_the_Khan-Ur_%28Infused%29"
+    },
+    "ingredientIdsEmpty": false,
+    "wikiLinkTarget": "Attuned Seal of the Khan-Ur (Infused)",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [
+     {
+      "page": "Attuned Seal of the Khan-Ur (Infused)#recipe1",
+      "outputItemId": 74744,
+      "outcome": "FIXED",
+      "pathLabel": "From Seal of the Khan-Ur (Infused)"
+     },
+     {
+      "page": "Attuned Seal of the Khan-Ur (Infused)#recipe2",
+      "outputItemId": 74744,
+      "outcome": "FIXED",
+      "pathLabel": "From Attuned Seal of the Khan-Ur"
+     }
+    ],
+    "sameIngredientsElsewhere": [],
+    "otherTilesSameName": []
+   },
+   {
+    "page": "Attuned Seal of the Khan-Ur (Infused)#recipe2",
+    "served": {
+     "name": "Attuned Seal of the Khan-Ur (Infused)",
+     "category": "OTHER",
+     "outcome": "FIXED",
+     "outputCount": 1,
+     "expectedMean": null,
+     "expectedMax": null,
+     "detailLayout": "COMPACT_WITH_STEP",
+     "pathLabel": "From Attuned Seal of the Khan-Ur",
+     "possibleOutputs": [],
+     "categoryIngredients": [],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Attuned_Seal_of_the_Khan-Ur_%28Infused%29"
+    },
+    "ingredientIdsEmpty": false,
+    "wikiLinkTarget": "Attuned Seal of the Khan-Ur (Infused)",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [
+     {
+      "page": "Attuned Seal of the Khan-Ur (Infused)#recipe1",
+      "outputItemId": 74744,
+      "outcome": "FIXED",
+      "pathLabel": "From Seal of the Khan-Ur (Infused)"
+     },
+     {
+      "page": "Attuned Seal of the Khan-Ur (Infused)#recipe2",
+      "outputItemId": 74744,
+      "outcome": "FIXED",
+      "pathLabel": "From Attuned Seal of the Khan-Ur"
+     }
+    ],
+    "sameIngredientsElsewhere": [],
+    "otherTilesSameName": []
+   }
+  ]
+ },
+ {
+  "unit": "Molten Lodestone [MATERIALS]",
+  "recipes": [
+   {
+    "page": "Molten Lodestone#recipe1",
+    "served": {
+     "name": "Molten Lodestone",
+     "category": "MATERIALS",
+     "outcome": "FIXED",
+     "outputCount": 1,
+     "expectedMean": null,
+     "expectedMax": null,
+     "detailLayout": "COMPACT",
+     "pathLabel": "Bottle of Elonian Wine",
+     "possibleOutputs": [],
+     "categoryIngredients": [],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Molten_Lodestone"
+    },
+    "ingredientIdsEmpty": false,
+    "wikiLinkTarget": "Molten Lodestone",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [
+     {
+      "page": "Molten Lodestone#recipe1",
+      "outputItemId": 24315,
+      "outcome": "FIXED",
+      "pathLabel": "Bottle of Elonian Wine"
+     },
+     {
+      "page": "Molten Lodestone#recipe2",
+      "outputItemId": 24315,
+      "outcome": "FIXED",
+      "pathLabel": "Mystic Binding Agent"
+     }
+    ],
+    "sameIngredientsElsewhere": [],
+    "otherTilesSameName": []
+   },
+   {
+    "page": "Molten Lodestone#recipe2",
+    "served": {
+     "name": "Molten Lodestone",
+     "category": "MATERIALS",
+     "outcome": "FIXED",
+     "outputCount": 1,
+     "expectedMean": null,
+     "expectedMax": null,
+     "detailLayout": "COMPACT",
+     "pathLabel": "Mystic Binding Agent",
+     "possibleOutputs": [],
+     "categoryIngredients": [],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Molten_Lodestone"
+    },
+    "ingredientIdsEmpty": false,
+    "wikiLinkTarget": "Molten Lodestone",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [
+     {
+      "page": "Molten Lodestone#recipe1",
+      "outputItemId": 24315,
+      "outcome": "FIXED",
+      "pathLabel": "Bottle of Elonian Wine"
+     },
+     {
+      "page": "Molten Lodestone#recipe2",
+      "outputItemId": 24315,
+      "outcome": "FIXED",
+      "pathLabel": "Mystic Binding Agent"
+     }
+    ],
+    "sameIngredientsElsewhere": [],
+    "otherTilesSameName": []
+   }
+  ]
+ },
+ {
+  "unit": "Attuned Black Ice Band (Infused) [OTHER]",
+  "recipes": [
+   {
+    "page": "Attuned Black Ice Band (Infused)#recipe1",
+    "served": {
+     "name": "Attuned Black Ice Band (Infused)",
+     "category": "OTHER",
+     "outcome": "FIXED",
+     "outputCount": 1,
+     "expectedMean": null,
+     "expectedMax": null,
+     "detailLayout": "COMPACT_WITH_STEP",
+     "pathLabel": "From Black Ice Band (Infused)",
+     "possibleOutputs": [],
+     "categoryIngredients": [],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Attuned_Black_Ice_Band_%28Infused%29"
+    },
+    "ingredientIdsEmpty": false,
+    "wikiLinkTarget": "Attuned Black Ice Band (Infused)",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [
+     {
+      "page": "Attuned Black Ice Band (Infused)#recipe1",
+      "outputItemId": 79710,
+      "outcome": "FIXED",
+      "pathLabel": "From Black Ice Band (Infused)"
+     },
+     {
+      "page": "Attuned Black Ice Band (Infused)#recipe2",
+      "outputItemId": 79710,
+      "outcome": "FIXED",
+      "pathLabel": "From Attuned Black Ice Band"
+     }
+    ],
+    "sameIngredientsElsewhere": [],
+    "otherTilesSameName": []
+   },
+   {
+    "page": "Attuned Black Ice Band (Infused)#recipe2",
+    "served": {
+     "name": "Attuned Black Ice Band (Infused)",
+     "category": "OTHER",
+     "outcome": "FIXED",
+     "outputCount": 1,
+     "expectedMean": null,
+     "expectedMax": null,
+     "detailLayout": "COMPACT_WITH_STEP",
+     "pathLabel": "From Attuned Black Ice Band",
+     "possibleOutputs": [],
+     "categoryIngredients": [],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Attuned_Black_Ice_Band_%28Infused%29"
+    },
+    "ingredientIdsEmpty": false,
+    "wikiLinkTarget": "Attuned Black Ice Band (Infused)",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [
+     {
+      "page": "Attuned Black Ice Band (Infused)#recipe1",
+      "outputItemId": 79710,
+      "outcome": "FIXED",
+      "pathLabel": "From Black Ice Band (Infused)"
+     },
+     {
+      "page": "Attuned Black Ice Band (Infused)#recipe2",
+      "outputItemId": 79710,
+      "outcome": "FIXED",
+      "pathLabel": "From Attuned Black Ice Band"
+     }
+    ],
+    "sameIngredientsElsewhere": [],
+    "otherTilesSameName": []
+   }
+  ]
+ },
+ {
+  "unit": "Attuned Purge Signet (Infused) [OTHER]",
+  "recipes": [
+   {
+    "page": "Attuned Purge Signet (Infused)#recipe1",
+    "served": {
+     "name": "Attuned Purge Signet (Infused)",
+     "category": "OTHER",
+     "outcome": "FIXED",
+     "outputCount": 1,
+     "expectedMean": null,
+     "expectedMax": null,
+     "detailLayout": "COMPACT_WITH_STEP",
+     "pathLabel": "From Purge Signet (Infused)",
+     "possibleOutputs": [],
+     "categoryIngredients": [],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Attuned_Purge_Signet_%28Infused%29"
+    },
+    "ingredientIdsEmpty": false,
+    "wikiLinkTarget": "Attuned Purge Signet (Infused)",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [
+     {
+      "page": "Attuned Purge Signet (Infused)#recipe1",
+      "outputItemId": 75029,
+      "outcome": "FIXED",
+      "pathLabel": "From Purge Signet (Infused)"
+     },
+     {
+      "page": "Attuned Purge Signet (Infused)#recipe2",
+      "outputItemId": 75029,
+      "outcome": "FIXED",
+      "pathLabel": "From Attuned Purge Signet"
+     }
+    ],
+    "sameIngredientsElsewhere": [],
+    "otherTilesSameName": []
+   },
+   {
+    "page": "Attuned Purge Signet (Infused)#recipe2",
+    "served": {
+     "name": "Attuned Purge Signet (Infused)",
+     "category": "OTHER",
+     "outcome": "FIXED",
+     "outputCount": 1,
+     "expectedMean": null,
+     "expectedMax": null,
+     "detailLayout": "COMPACT_WITH_STEP",
+     "pathLabel": "From Attuned Purge Signet",
+     "possibleOutputs": [],
+     "categoryIngredients": [],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Attuned_Purge_Signet_%28Infused%29"
+    },
+    "ingredientIdsEmpty": false,
+    "wikiLinkTarget": "Attuned Purge Signet (Infused)",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [
+     {
+      "page": "Attuned Purge Signet (Infused)#recipe1",
+      "outputItemId": 75029,
+      "outcome": "FIXED",
+      "pathLabel": "From Purge Signet (Infused)"
+     },
+     {
+      "page": "Attuned Purge Signet (Infused)#recipe2",
+      "outputItemId": 75029,
+      "outcome": "FIXED",
+      "pathLabel": "From Attuned Purge Signet"
+     }
+    ],
+    "sameIngredientsElsewhere": [],
+    "otherTilesSameName": []
+   }
+  ]
+ },
+ {
+  "unit": "Lightning-Blessed Zephyrite Gloves [ARMOR]",
+  "recipes": [
+   {
+    "page": "Lightning-Blessed Zephyrite Gloves (heavy)#recipe1",
+    "served": {
+     "name": "Lightning-Blessed Zephyrite Gloves",
+     "category": "ARMOR",
+     "outcome": "FIXED",
+     "outputCount": 1,
+     "expectedMean": null,
+     "expectedMax": null,
+     "detailLayout": "COMPACT",
+     "pathLabel": null,
+     "possibleOutputs": [],
+     "categoryIngredients": [],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Lightning-Blessed_Zephyrite_Gloves"
+    },
+    "ingredientIdsEmpty": false,
+    "wikiLinkTarget": "Lightning-Blessed Zephyrite Gloves",
+    "wikiLinkMatchesPage": false,
+    "dropdownSiblings": [
+     {
+      "page": "Lightning-Blessed Zephyrite Gloves (heavy)#recipe1",
+      "outputItemId": 88140,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Lightning-Blessed Zephyrite Gloves (light)#recipe1",
+      "outputItemId": 88149,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Lightning-Blessed Zephyrite Gloves (medium)#recipe1",
+      "outputItemId": 88208,
+      "outcome": "FIXED",
+      "pathLabel": null
+     }
+    ],
+    "sameIngredientsElsewhere": [],
+    "otherTilesSameName": []
+   },
+   {
+    "page": "Lightning-Blessed Zephyrite Gloves (light)#recipe1",
+    "served": {
+     "name": "Lightning-Blessed Zephyrite Gloves",
+     "category": "ARMOR",
+     "outcome": "FIXED",
+     "outputCount": 1,
+     "expectedMean": null,
+     "expectedMax": null,
+     "detailLayout": "COMPACT",
+     "pathLabel": null,
+     "possibleOutputs": [],
+     "categoryIngredients": [],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Lightning-Blessed_Zephyrite_Gloves"
+    },
+    "ingredientIdsEmpty": false,
+    "wikiLinkTarget": "Lightning-Blessed Zephyrite Gloves",
+    "wikiLinkMatchesPage": false,
+    "dropdownSiblings": [
+     {
+      "page": "Lightning-Blessed Zephyrite Gloves (heavy)#recipe1",
+      "outputItemId": 88140,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Lightning-Blessed Zephyrite Gloves (light)#recipe1",
+      "outputItemId": 88149,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Lightning-Blessed Zephyrite Gloves (medium)#recipe1",
+      "outputItemId": 88208,
+      "outcome": "FIXED",
+      "pathLabel": null
+     }
+    ],
+    "sameIngredientsElsewhere": [],
+    "otherTilesSameName": []
+   },
+   {
+    "page": "Lightning-Blessed Zephyrite Gloves (medium)#recipe1",
+    "served": {
+     "name": "Lightning-Blessed Zephyrite Gloves",
+     "category": "ARMOR",
+     "outcome": "FIXED",
+     "outputCount": 1,
+     "expectedMean": null,
+     "expectedMax": null,
+     "detailLayout": "COMPACT",
+     "pathLabel": null,
+     "possibleOutputs": [],
+     "categoryIngredients": [],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Lightning-Blessed_Zephyrite_Gloves"
+    },
+    "ingredientIdsEmpty": false,
+    "wikiLinkTarget": "Lightning-Blessed Zephyrite Gloves",
+    "wikiLinkMatchesPage": false,
+    "dropdownSiblings": [
+     {
+      "page": "Lightning-Blessed Zephyrite Gloves (heavy)#recipe1",
+      "outputItemId": 88140,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Lightning-Blessed Zephyrite Gloves (light)#recipe1",
+      "outputItemId": 88149,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Lightning-Blessed Zephyrite Gloves (medium)#recipe1",
+      "outputItemId": 88208,
+      "outcome": "FIXED",
+      "pathLabel": null
+     }
+    ],
+    "sameIngredientsElsewhere": [],
+    "otherTilesSameName": []
+   }
+  ]
+ },
+ {
+  "unit": "Crystal Shard [MATERIALS]",
+  "recipes": [
+   {
+    "page": "Crystal Shard#recipe1",
+    "served": {
+     "name": "Crystal Shard",
+     "category": "MATERIALS",
+     "outcome": "FIXED",
+     "outputCount": 1,
+     "expectedMean": null,
+     "expectedMax": null,
+     "detailLayout": "COMPACT",
+     "pathLabel": "2 × Crystal Fragment + Bottle of Elonian Wine",
+     "possibleOutputs": [],
+     "categoryIngredients": [],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Crystal_Shard"
+    },
+    "ingredientIdsEmpty": false,
+    "wikiLinkTarget": "Crystal Shard",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [
+     {
+      "page": "Crystal Shard#recipe1",
+      "outputItemId": 24328,
+      "outcome": "FIXED",
+      "pathLabel": "2 × Crystal Fragment + Bottle of Elonian Wine"
+     },
+     {
+      "page": "Crystal Shard#recipe2",
+      "outputItemId": 24328,
+      "outcome": "FIXED",
+      "pathLabel": "6 × Crystal Fragment + Mystic Binding Agent"
+     }
+    ],
+    "sameIngredientsElsewhere": [],
+    "otherTilesSameName": []
+   },
+   {
+    "page": "Crystal Shard#recipe2",
+    "served": {
+     "name": "Crystal Shard",
+     "category": "MATERIALS",
+     "outcome": "FIXED",
+     "outputCount": 3,
+     "expectedMean": null,
+     "expectedMax": null,
+     "detailLayout": "COMPACT",
+     "pathLabel": "6 × Crystal Fragment + Mystic Binding Agent",
+     "possibleOutputs": [],
+     "categoryIngredients": [],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Crystal_Shard"
+    },
+    "ingredientIdsEmpty": false,
+    "wikiLinkTarget": "Crystal Shard",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [
+     {
+      "page": "Crystal Shard#recipe1",
+      "outputItemId": 24328,
+      "outcome": "FIXED",
+      "pathLabel": "2 × Crystal Fragment + Bottle of Elonian Wine"
+     },
+     {
+      "page": "Crystal Shard#recipe2",
+      "outputItemId": 24328,
+      "outcome": "FIXED",
+      "pathLabel": "6 × Crystal Fragment + Mystic Binding Agent"
+     }
+    ],
+    "sameIngredientsElsewhere": [],
+    "otherTilesSameName": []
+   }
+  ]
+ },
+ {
+  "unit": "Large Scale [MATERIALS]",
+  "recipes": [
+   {
+    "page": "Large Scale#recipe1",
+    "served": {
+     "name": "Large Scale",
+     "category": "MATERIALS",
+     "outcome": "EXPECTED",
+     "outputCount": 6,
+     "expectedMean": "18.51",
+     "expectedMax": 40,
+     "detailLayout": "COMPACT",
+     "pathLabel": null,
+     "possibleOutputs": [],
+     "categoryIngredients": [],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Large_Scale"
+    },
+    "ingredientIdsEmpty": true,
+    "wikiLinkTarget": "Large Scale",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [],
+    "sameIngredientsElsewhere": [],
+    "otherTilesSameName": []
+   }
+  ]
+ },
+ {
+  "unit": "Molten Shard [MATERIALS]",
+  "recipes": [
+   {
+    "page": "Molten Shard#recipe1",
+    "served": {
+     "name": "Molten Shard",
+     "category": "MATERIALS",
+     "outcome": "FIXED",
+     "outputCount": 1,
+     "expectedMean": null,
+     "expectedMax": null,
+     "detailLayout": "COMPACT",
+     "pathLabel": "2 × Molten Fragment + Bottle of Elonian Wine",
+     "possibleOutputs": [],
+     "categoryIngredients": [],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Molten_Shard"
+    },
+    "ingredientIdsEmpty": false,
+    "wikiLinkTarget": "Molten Shard",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [
+     {
+      "page": "Molten Shard#recipe1",
+      "outputItemId": 24313,
+      "outcome": "FIXED",
+      "pathLabel": "2 × Molten Fragment + Bottle of Elonian Wine"
+     },
+     {
+      "page": "Molten Shard#recipe2",
+      "outputItemId": 24313,
+      "outcome": "FIXED",
+      "pathLabel": "6 × Molten Fragment + Mystic Binding Agent"
+     }
+    ],
+    "sameIngredientsElsewhere": [],
+    "otherTilesSameName": []
+   },
+   {
+    "page": "Molten Shard#recipe2",
+    "served": {
+     "name": "Molten Shard",
+     "category": "MATERIALS",
+     "outcome": "FIXED",
+     "outputCount": 3,
+     "expectedMean": null,
+     "expectedMax": null,
+     "detailLayout": "COMPACT",
+     "pathLabel": "6 × Molten Fragment + Mystic Binding Agent",
+     "possibleOutputs": [],
+     "categoryIngredients": [],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Molten_Shard"
+    },
+    "ingredientIdsEmpty": false,
+    "wikiLinkTarget": "Molten Shard",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [
+     {
+      "page": "Molten Shard#recipe1",
+      "outputItemId": 24313,
+      "outcome": "FIXED",
+      "pathLabel": "2 × Molten Fragment + Bottle of Elonian Wine"
+     },
+     {
+      "page": "Molten Shard#recipe2",
+      "outputItemId": 24313,
+      "outcome": "FIXED",
+      "pathLabel": "6 × Molten Fragment + Mystic Binding Agent"
+     }
+    ],
+    "sameIngredientsElsewhere": [],
+    "otherTilesSameName": []
+   }
+  ]
+ }
+]

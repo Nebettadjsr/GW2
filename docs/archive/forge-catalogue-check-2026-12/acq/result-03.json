@@ -1,0 +1,201 @@
+[
+  {
+    "itemId": 42953,
+    "name": "Mini Aetherblade Admiral",
+    "kind": "VENDOR",
+    "summary": "Bought with 2 Black Lion Miniature Claim Tickets, or from Scarlet's Champions Mini 3-Pack",
+    "vendor": {
+      "name": "Black Lion Miniature Claim Ticket",
+      "cost": [
+        {
+          "count": 2,
+          "currency": "Black Lion Miniature Claim Ticket"
+        }
+      ]
+    },
+    "discontinued": null,
+    "wikiPage": "https://wiki.guildwars2.com/wiki/Mini_Aetherblade_Admiral"
+  },
+  {
+    "itemId": 42954,
+    "name": "Mini Toxic Warlock",
+    "kind": "VENDOR",
+    "summary": "Bought with 2 Black Lion Miniature Claim Tickets, or from Scarlet's Champions Mini 3-Pack",
+    "vendor": {
+      "name": "Black Lion Miniature Claim Ticket",
+      "cost": [
+        {
+          "count": 2,
+          "currency": "Black Lion Miniature Claim Ticket"
+        }
+      ]
+    },
+    "discontinued": null,
+    "wikiPage": "https://wiki.guildwars2.com/wiki/Mini_Toxic_Warlock"
+  },
+  {
+    "itemId": 42955,
+    "name": "Mini Molten Berserker",
+    "kind": "VENDOR",
+    "summary": "Bought with 2 Black Lion Miniature Claim Tickets, or from Scarlet's Champions Mini 3-Pack",
+    "vendor": {
+      "name": "Black Lion Miniature Claim Ticket",
+      "cost": [
+        {
+          "count": 2,
+          "currency": "Black Lion Miniature Claim Ticket"
+        }
+      ]
+    },
+    "discontinued": null,
+    "wikiPage": "https://wiki.guildwars2.com/wiki/Mini_Molten_Berserker"
+  },
+  {
+    "itemId": 43244,
+    "name": "Gift of Heroes",
+    "kind": "DISCONTINUED",
+    "summary": "Was sold by the Battle Historian in WvW for 200 WvW Tournament Claim Tickets; no longer available",
+    "vendor": {
+      "name": "Battle Historian",
+      "cost": [
+        {
+          "count": 200,
+          "currency": "WvW Tournament Claim Ticket"
+        }
+      ]
+    },
+    "discontinued": "This page contains information about a discontinued Guild Wars 2 item. Players may still possess the item, but it can no longer be acquired.",
+    "wikiPage": "https://wiki.guildwars2.com/wiki/Gift_of_Heroes"
+  },
+  {
+    "itemId": 43425,
+    "name": "Mini Holographic Branded Minotaur",
+    "kind": "CONTAINER",
+    "summary": "Chance from Dragon Coffers (Dragon Bash) or a Guaranteed Wardrobe Unlock",
+    "vendor": null,
+    "discontinued": null,
+    "wikiPage": "https://wiki.guildwars2.com/wiki/Mini_Holographic_Branded_Minotaur"
+  },
+  {
+    "itemId": 43426,
+    "name": "Mini Holographic Axe-Wielding Destroyer",
+    "kind": "CONTAINER",
+    "summary": "Chance from Dragon Coffers (Dragon Bash) or a Guaranteed Wardrobe Unlock",
+    "vendor": null,
+    "discontinued": null,
+    "wikiPage": "https://wiki.guildwars2.com/wiki/Mini_Holographic_Axe-Wielding_Destroyer"
+  },
+  {
+    "itemId": 43427,
+    "name": "Mini Holographic Corrupted Wolf",
+    "kind": "CONTAINER",
+    "summary": "Chance from Dragon Coffers (Dragon Bash) or a Guaranteed Wardrobe Unlock",
+    "vendor": null,
+    "discontinued": null,
+    "wikiPage": "https://wiki.guildwars2.com/wiki/Mini_Holographic_Corrupted_Wolf"
+  },
+  {
+    "itemId": 43429,
+    "name": "Mini Holographic Risen Knight",
+    "kind": "CONTAINER",
+    "summary": "Chance from Dragon Coffers (Dragon Bash) or a Guaranteed Wardrobe Unlock",
+    "vendor": null,
+    "discontinued": null,
+    "wikiPage": "https://wiki.guildwars2.com/wiki/Mini_Holographic_Risen_Knight"
+  },
+  {
+    "itemId": 43772,
+    "name": "Charged Quartz Crystal",
+    "kind": "CRAFTED_ELSEWHERE",
+    "summary": "Daily from a Place of Power (25 Quartz Crystal)",
+    "vendor": null,
+    "discontinued": null,
+    "wikiPage": "https://wiki.guildwars2.com/wiki/Charged_Quartz_Crystal"
+  },
+  {
+    "itemId": 44725,
+    "name": "Mini Twisted Horror",
+    "kind": "VENDOR",
+    "summary": "Bought with 2 Black Lion Miniature Claim Tickets, or from a Mini Egg",
+    "vendor": {
+      "name": "Black Lion Miniature Claim Ticket",
+      "cost": [
+        {
+          "count": 2,
+          "currency": "Black Lion Miniature Claim Ticket"
+        }
+      ]
+    },
+    "discontinued": null,
+    "wikiPage": "https://wiki.guildwars2.com/wiki/Mini_Twisted_Horror"
+  },
+  {
+    "itemId": 44726,
+    "name": "Mini Twisted Reaver",
+    "kind": "VENDOR",
+    "summary": "Bought with 1 Black Lion Miniature Claim Ticket, or from a Mini Egg",
+    "vendor": {
+      "name": "Black Lion Miniature Claim Ticket",
+      "cost": [
+        {
+          "count": 1,
+          "currency": "Black Lion Miniature Claim Ticket"
+        }
+      ]
+    },
+    "discontinued": null,
+    "wikiPage": "https://wiki.guildwars2.com/wiki/Mini_Twisted_Reaver"
+  },
+  {
+    "itemId": 44728,
+    "name": "Mini Twisted Nightmare",
+    "kind": "VENDOR",
+    "summary": "Bought with 5 Black Lion Miniature Claim Tickets, or from a Mini Egg",
+    "vendor": {
+      "name": "Black Lion Miniature Claim Ticket",
+      "cost": [
+        {
+          "count": 5,
+          "currency": "Black Lion Miniature Claim Ticket"
+        }
+      ]
+    },
+    "discontinued": null,
+    "wikiPage": "https://wiki.guildwars2.com/wiki/Mini_Twisted_Nightmare"
+  },
+  {
+    "itemId": 44730,
+    "name": "Mini Twisted Mender",
+    "kind": "VENDOR",
+    "summary": "Bought with 1 Black Lion Miniature Claim Ticket, or from a Mini Egg",
+    "vendor": {
+      "name": "Black Lion Miniature Claim Ticket",
+      "cost": [
+        {
+          "count": 1,
+          "currency": "Black Lion Miniature Claim Ticket"
+        }
+      ]
+    },
+    "discontinued": null,
+    "wikiPage": "https://wiki.guildwars2.com/wiki/Mini_Twisted_Mender"
+  },
+  {
+    "itemId": 45175,
+    "name": "Fine Essence of Luck",
+    "kind": "DROP",
+    "summary": "Salvaged from Fine or Masterwork gear; also from many chests and bags",
+    "vendor": null,
+    "discontinued": null,
+    "wikiPage": "https://wiki.guildwars2.com/wiki/Fine_Essence_of_Luck"
+  },
+  {
+    "itemId": 46494,
+    "name": "Mini Super Banana",
+    "kind": "CONTAINER",
+    "summary": "From the Mini Super Trio—World 2 (gem store), or a Guaranteed Wardrobe Unlock",
+    "vendor": null,
+    "discontinued": null,
+    "wikiPage": "https://wiki.guildwars2.com/wiki/Mini_Super_Banana"
+  }
+]

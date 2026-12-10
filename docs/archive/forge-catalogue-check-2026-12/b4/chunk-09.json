@@ -1,0 +1,460 @@
+[
+ {
+  "unit": "Recipe: Satchel of Berserker's Noble Armor (Rare) [OTHER]",
+  "recipes": [
+   {
+    "page": "Recipe: Satchel of Berserker's Noble Armor (Rare) (level 65)#recipe1",
+    "served": {
+     "name": "Recipe: Satchel of Berserker's Noble Armor (Rare)",
+     "category": "OTHER",
+     "outcome": "FIXED",
+     "outputCount": 1,
+     "expectedMean": null,
+     "expectedMax": null,
+     "detailLayout": "FULL",
+     "pathLabel": null,
+     "possibleOutputs": [],
+     "categoryIngredients": [],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Recipe%3A_Satchel_of_Berserker%27s_Noble_Armor_%28Rare%29"
+    },
+    "ingredientIdsEmpty": false,
+    "wikiLinkTarget": "Recipe: Satchel of Berserker's Noble Armor (Rare)",
+    "wikiLinkMatchesPage": false,
+    "dropdownSiblings": [
+     {
+      "page": "Recipe: Satchel of Berserker's Noble Armor (Rare) (level 65)#recipe1",
+      "outputItemId": 10223,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Recipe: Satchel of Berserker's Noble Armor (Rare)#recipe1",
+      "outputItemId": 10249,
+      "outcome": "FIXED",
+      "pathLabel": null
+     }
+    ],
+    "sameIngredientsElsewhere": [],
+    "otherTilesSameName": []
+   },
+   {
+    "page": "Recipe: Satchel of Berserker's Noble Armor (Rare)#recipe1",
+    "served": {
+     "name": "Recipe: Satchel of Berserker's Noble Armor (Rare)",
+     "category": "OTHER",
+     "outcome": "FIXED",
+     "outputCount": 1,
+     "expectedMean": null,
+     "expectedMax": null,
+     "detailLayout": "FULL",
+     "pathLabel": null,
+     "possibleOutputs": [],
+     "categoryIngredients": [],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Recipe%3A_Satchel_of_Berserker%27s_Noble_Armor_%28Rare%29"
+    },
+    "ingredientIdsEmpty": false,
+    "wikiLinkTarget": "Recipe: Satchel of Berserker's Noble Armor (Rare)",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [
+     {
+      "page": "Recipe: Satchel of Berserker's Noble Armor (Rare) (level 65)#recipe1",
+      "outputItemId": 10223,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Recipe: Satchel of Berserker's Noble Armor (Rare)#recipe1",
+      "outputItemId": 10249,
+      "outcome": "FIXED",
+      "pathLabel": null
+     }
+    ],
+    "sameIngredientsElsewhere": [],
+    "otherTilesSameName": []
+   }
+  ]
+ },
+ {
+  "unit": "Endless Toy Ventari Tonic [OTHER]",
+  "recipes": [
+   {
+    "page": "Endless Toy Ventari Tonic#recipe2",
+    "served": {
+     "name": "Endless Toy Ventari Tonic",
+     "category": "OTHER",
+     "outcome": "UNKNOWN_QUANTITY",
+     "outputCount": 1,
+     "expectedMean": null,
+     "expectedMax": null,
+     "detailLayout": "FULL",
+     "pathLabel": null,
+     "possibleOutputs": [],
+     "categoryIngredients": [],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Endless_Toy_Ventari_Tonic"
+    },
+    "ingredientIdsEmpty": false,
+    "wikiLinkTarget": "Endless Toy Ventari Tonic",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [],
+    "sameIngredientsElsewhere": [
+     "Endless Gift Dolyak Tonic#recipe1"
+    ],
+    "otherTilesSameName": []
+   }
+  ]
+ },
+ {
+  "unit": "Recipe: Satchel of Rampager's Noble Armor (Rare) [OTHER]",
+  "recipes": [
+   {
+    "page": "Recipe: Satchel of Rampager's Noble Armor (Rare) (level 65)#recipe1",
+    "served": {
+     "name": "Recipe: Satchel of Rampager's Noble Armor (Rare)",
+     "category": "OTHER",
+     "outcome": "FIXED",
+     "outputCount": 1,
+     "expectedMean": null,
+     "expectedMax": null,
+     "detailLayout": "FULL",
+     "pathLabel": null,
+     "possibleOutputs": [],
+     "categoryIngredients": [],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Recipe%3A_Satchel_of_Rampager%27s_Noble_Armor_%28Rare%29"
+    },
+    "ingredientIdsEmpty": false,
+    "wikiLinkTarget": "Recipe: Satchel of Rampager's Noble Armor (Rare)",
+    "wikiLinkMatchesPage": false,
+    "dropdownSiblings": [
+     {
+      "page": "Recipe: Satchel of Rampager's Noble Armor (Rare) (level 65)#recipe1",
+      "outputItemId": 10225,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Recipe: Satchel of Rampager's Noble Armor (Rare)#recipe1",
+      "outputItemId": 10251,
+      "outcome": "FIXED",
+      "pathLabel": null
+     }
+    ],
+    "sameIngredientsElsewhere": [],
+    "otherTilesSameName": []
+   },
+   {
+    "page": "Recipe: Satchel of Rampager's Noble Armor (Rare)#recipe1",
+    "served": {
+     "name": "Recipe: Satchel of Rampager's Noble Armor (Rare)",
+     "category": "OTHER",
+     "outcome": "FIXED",
+     "outputCount": 1,
+     "expectedMean": null,
+     "expectedMax": null,
+     "detailLayout": "FULL",
+     "pathLabel": null,
+     "possibleOutputs": [],
+     "categoryIngredients": [],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Recipe%3A_Satchel_of_Rampager%27s_Noble_Armor_%28Rare%29"
+    },
+    "ingredientIdsEmpty": false,
+    "wikiLinkTarget": "Recipe: Satchel of Rampager's Noble Armor (Rare)",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [
+     {
+      "page": "Recipe: Satchel of Rampager's Noble Armor (Rare) (level 65)#recipe1",
+      "outputItemId": 10225,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Recipe: Satchel of Rampager's Noble Armor (Rare)#recipe1",
+      "outputItemId": 10251,
+      "outcome": "FIXED",
+      "pathLabel": null
+     }
+    ],
+    "sameIngredientsElsewhere": [],
+    "otherTilesSameName": []
+   }
+  ]
+ },
+ {
+  "unit": "Attuned Druid's Circle (Infused) [OTHER]",
+  "recipes": [
+   {
+    "page": "Attuned Druid's Circle (Infused)#recipe1",
+    "served": {
+     "name": "Attuned Druid's Circle (Infused)",
+     "category": "OTHER",
+     "outcome": "FIXED",
+     "outputCount": 1,
+     "expectedMean": null,
+     "expectedMax": null,
+     "detailLayout": "COMPACT_WITH_STEP",
+     "pathLabel": "From Druid's Circle (Infused)",
+     "possibleOutputs": [],
+     "categoryIngredients": [],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Attuned_Druid%27s_Circle_%28Infused%29"
+    },
+    "ingredientIdsEmpty": false,
+    "wikiLinkTarget": "Attuned Druid's Circle (Infused)",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [
+     {
+      "page": "Attuned Druid's Circle (Infused)#recipe1",
+      "outputItemId": 73756,
+      "outcome": "FIXED",
+      "pathLabel": "From Druid's Circle (Infused)"
+     },
+     {
+      "page": "Attuned Druid's Circle (Infused)#recipe2",
+      "outputItemId": 73756,
+      "outcome": "FIXED",
+      "pathLabel": "From Attuned Druid's Circle"
+     }
+    ],
+    "sameIngredientsElsewhere": [],
+    "otherTilesSameName": []
+   },
+   {
+    "page": "Attuned Druid's Circle (Infused)#recipe2",
+    "served": {
+     "name": "Attuned Druid's Circle (Infused)",
+     "category": "OTHER",
+     "outcome": "FIXED",
+     "outputCount": 1,
+     "expectedMean": null,
+     "expectedMax": null,
+     "detailLayout": "COMPACT_WITH_STEP",
+     "pathLabel": "From Attuned Druid's Circle",
+     "possibleOutputs": [],
+     "categoryIngredients": [],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Attuned_Druid%27s_Circle_%28Infused%29"
+    },
+    "ingredientIdsEmpty": false,
+    "wikiLinkTarget": "Attuned Druid's Circle (Infused)",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [
+     {
+      "page": "Attuned Druid's Circle (Infused)#recipe1",
+      "outputItemId": 73756,
+      "outcome": "FIXED",
+      "pathLabel": "From Druid's Circle (Infused)"
+     },
+     {
+      "page": "Attuned Druid's Circle (Infused)#recipe2",
+      "outputItemId": 73756,
+      "outcome": "FIXED",
+      "pathLabel": "From Attuned Druid's Circle"
+     }
+    ],
+    "sameIngredientsElsewhere": [],
+    "otherTilesSameName": []
+   }
+  ]
+ },
+ {
+  "unit": "Recipe: Box of Rejuvenating Splint Armor [OTHER]",
+  "recipes": [
+   {
+    "page": "Recipe: Box of Rejuvenating Splint Armor (level 45)#recipe1",
+    "served": {
+     "name": "Recipe: Box of Rejuvenating Splint Armor",
+     "category": "OTHER",
+     "outcome": "FIXED",
+     "outputCount": 1,
+     "expectedMean": null,
+     "expectedMax": null,
+     "detailLayout": "FULL",
+     "pathLabel": null,
+     "possibleOutputs": [],
+     "categoryIngredients": [],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Recipe%3A_Box_of_Rejuvenating_Splint_Armor"
+    },
+    "ingredientIdsEmpty": false,
+    "wikiLinkTarget": "Recipe: Box of Rejuvenating Splint Armor",
+    "wikiLinkMatchesPage": false,
+    "dropdownSiblings": [
+     {
+      "page": "Recipe: Box of Rejuvenating Splint Armor (level 45)#recipe1",
+      "outputItemId": 10092,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Recipe: Box of Rejuvenating Splint Armor#recipe1",
+      "outputItemId": 10097,
+      "outcome": "FIXED",
+      "pathLabel": null
+     }
+    ],
+    "sameIngredientsElsewhere": [],
+    "otherTilesSameName": []
+   },
+   {
+    "page": "Recipe: Box of Rejuvenating Splint Armor#recipe1",
+    "served": {
+     "name": "Recipe: Box of Rejuvenating Splint Armor",
+     "category": "OTHER",
+     "outcome": "FIXED",
+     "outputCount": 1,
+     "expectedMean": null,
+     "expectedMax": null,
+     "detailLayout": "FULL",
+     "pathLabel": null,
+     "possibleOutputs": [],
+     "categoryIngredients": [],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Recipe%3A_Box_of_Rejuvenating_Splint_Armor"
+    },
+    "ingredientIdsEmpty": false,
+    "wikiLinkTarget": "Recipe: Box of Rejuvenating Splint Armor",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [
+     {
+      "page": "Recipe: Box of Rejuvenating Splint Armor (level 45)#recipe1",
+      "outputItemId": 10092,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Recipe: Box of Rejuvenating Splint Armor#recipe1",
+      "outputItemId": 10097,
+      "outcome": "FIXED",
+      "pathLabel": null
+     }
+    ],
+    "sameIngredientsElsewhere": [],
+    "otherTilesSameName": []
+   }
+  ]
+ },
+ {
+  "unit": "Bolt of Cotton [MATERIALS]",
+  "recipes": [
+   {
+    "page": "Bolt of Cotton#recipe2",
+    "served": {
+     "name": "Bolt of Cotton",
+     "category": "MATERIALS",
+     "outcome": "EXPECTED",
+     "outputCount": 40,
+     "expectedMean": "86.34",
+     "expectedMax": 200,
+     "detailLayout": "COMPACT",
+     "pathLabel": null,
+     "possibleOutputs": [],
+     "categoryIngredients": [],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Bolt_of_Cotton"
+    },
+    "ingredientIdsEmpty": true,
+    "wikiLinkTarget": "Bolt of Cotton",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [],
+    "sameIngredientsElsewhere": [],
+    "otherTilesSameName": []
+   }
+  ]
+ },
+ {
+  "unit": "Attuned Forgotten Band (Infused) [OTHER]",
+  "recipes": [
+   {
+    "page": "Attuned Forgotten Band (Infused)#recipe1",
+    "served": {
+     "name": "Attuned Forgotten Band (Infused)",
+     "category": "OTHER",
+     "outcome": "FIXED",
+     "outputCount": 1,
+     "expectedMean": null,
+     "expectedMax": null,
+     "detailLayout": "COMPACT_WITH_STEP",
+     "pathLabel": "From Forgotten Band (Infused)",
+     "possibleOutputs": [],
+     "categoryIngredients": [],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Attuned_Forgotten_Band_%28Infused%29"
+    },
+    "ingredientIdsEmpty": false,
+    "wikiLinkTarget": "Attuned Forgotten Band (Infused)",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [
+     {
+      "page": "Attuned Forgotten Band (Infused)#recipe1",
+      "outputItemId": 76504,
+      "outcome": "FIXED",
+      "pathLabel": "From Forgotten Band (Infused)"
+     },
+     {
+      "page": "Attuned Forgotten Band (Infused)#recipe2",
+      "outputItemId": 76504,
+      "outcome": "FIXED",
+      "pathLabel": "From Attuned Forgotten Band"
+     }
+    ],
+    "sameIngredientsElsewhere": [],
+    "otherTilesSameName": []
+   },
+   {
+    "page": "Attuned Forgotten Band (Infused)#recipe2",
+    "served": {
+     "name": "Attuned Forgotten Band (Infused)",
+     "category": "OTHER",
+     "outcome": "FIXED",
+     "outputCount": 1,
+     "expectedMean": null,
+     "expectedMax": null,
+     "detailLayout": "COMPACT_WITH_STEP",
+     "pathLabel": "From Attuned Forgotten Band",
+     "possibleOutputs": [],
+     "categoryIngredients": [],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Attuned_Forgotten_Band_%28Infused%29"
+    },
+    "ingredientIdsEmpty": false,
+    "wikiLinkTarget": "Attuned Forgotten Band (Infused)",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [
+     {
+      "page": "Attuned Forgotten Band (Infused)#recipe1",
+      "outputItemId": 76504,
+      "outcome": "FIXED",
+      "pathLabel": "From Forgotten Band (Infused)"
+     },
+     {
+      "page": "Attuned Forgotten Band (Infused)#recipe2",
+      "outputItemId": 76504,
+      "outcome": "FIXED",
+      "pathLabel": "From Attuned Forgotten Band"
+     }
+    ],
+    "sameIngredientsElsewhere": [],
+    "otherTilesSameName": []
+   }
+  ]
+ },
+ {
+  "unit": "Pile of Radiant Dust [MATERIALS]",
+  "recipes": [
+   {
+    "page": "Pile of Radiant Dust#recipe1",
+    "served": {
+     "name": "Pile of Radiant Dust",
+     "category": "MATERIALS",
+     "outcome": "EXPECTED",
+     "outputCount": 40,
+     "expectedMean": "120",
+     "expectedMax": 200,
+     "detailLayout": "COMPACT",
+     "pathLabel": null,
+     "possibleOutputs": [],
+     "categoryIngredients": [],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Pile_of_Radiant_Dust"
+    },
+    "ingredientIdsEmpty": true,
+    "wikiLinkTarget": "Pile of Radiant Dust",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [],
+    "sameIngredientsElsewhere": [],
+    "otherTilesSameName": []
+   }
+  ]
+ }
+]

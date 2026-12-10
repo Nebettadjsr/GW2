@@ -1,0 +1,4965 @@
+[
+ {
+  "unit": "Eggnog Helmet [ARMOR]",
+  "recipes": [
+   {
+    "page": "Eggnog Helmet (heavy)#recipe1",
+    "served": {
+     "name": "Eggnog Helmet",
+     "category": "ARMOR",
+     "outcome": "FIXED",
+     "outputCount": 1,
+     "expectedMean": null,
+     "expectedMax": null,
+     "detailLayout": "FULL",
+     "pathLabel": null,
+     "possibleOutputs": [],
+     "categoryIngredients": [],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Eggnog_Helmet"
+    },
+    "ingredientIdsEmpty": false,
+    "wikiLinkTarget": "Eggnog Helmet",
+    "wikiLinkMatchesPage": false,
+    "dropdownSiblings": [
+     {
+      "page": "Eggnog Helmet (heavy)#recipe1",
+      "outputItemId": 86461,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Eggnog Helmet (light)#recipe1",
+      "outputItemId": 86538,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Eggnog Helmet (medium)#recipe1",
+      "outputItemId": 86652,
+      "outcome": "FIXED",
+      "pathLabel": null
+     }
+    ],
+    "sameIngredientsElsewhere": [
+     "Eggnog Helmet (light)#recipe1",
+     "Eggnog Helmet (medium)#recipe1"
+    ],
+    "otherTilesSameName": []
+   },
+   {
+    "page": "Eggnog Helmet (light)#recipe1",
+    "served": {
+     "name": "Eggnog Helmet",
+     "category": "ARMOR",
+     "outcome": "FIXED",
+     "outputCount": 1,
+     "expectedMean": null,
+     "expectedMax": null,
+     "detailLayout": "FULL",
+     "pathLabel": null,
+     "possibleOutputs": [],
+     "categoryIngredients": [],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Eggnog_Helmet"
+    },
+    "ingredientIdsEmpty": false,
+    "wikiLinkTarget": "Eggnog Helmet",
+    "wikiLinkMatchesPage": false,
+    "dropdownSiblings": [
+     {
+      "page": "Eggnog Helmet (heavy)#recipe1",
+      "outputItemId": 86461,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Eggnog Helmet (light)#recipe1",
+      "outputItemId": 86538,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Eggnog Helmet (medium)#recipe1",
+      "outputItemId": 86652,
+      "outcome": "FIXED",
+      "pathLabel": null
+     }
+    ],
+    "sameIngredientsElsewhere": [
+     "Eggnog Helmet (heavy)#recipe1",
+     "Eggnog Helmet (medium)#recipe1"
+    ],
+    "otherTilesSameName": []
+   },
+   {
+    "page": "Eggnog Helmet (medium)#recipe1",
+    "served": {
+     "name": "Eggnog Helmet",
+     "category": "ARMOR",
+     "outcome": "FIXED",
+     "outputCount": 1,
+     "expectedMean": null,
+     "expectedMax": null,
+     "detailLayout": "FULL",
+     "pathLabel": null,
+     "possibleOutputs": [],
+     "categoryIngredients": [],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Eggnog_Helmet"
+    },
+    "ingredientIdsEmpty": false,
+    "wikiLinkTarget": "Eggnog Helmet",
+    "wikiLinkMatchesPage": false,
+    "dropdownSiblings": [
+     {
+      "page": "Eggnog Helmet (heavy)#recipe1",
+      "outputItemId": 86461,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Eggnog Helmet (light)#recipe1",
+      "outputItemId": 86538,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Eggnog Helmet (medium)#recipe1",
+      "outputItemId": 86652,
+      "outcome": "FIXED",
+      "pathLabel": null
+     }
+    ],
+    "sameIngredientsElsewhere": [
+     "Eggnog Helmet (heavy)#recipe1",
+     "Eggnog Helmet (light)#recipe1"
+    ],
+    "otherTilesSameName": []
+   }
+  ]
+ },
+ {
+  "unit": "Attuned Assaulter's Woven Band (Infused) [OTHER]",
+  "recipes": [
+   {
+    "page": "Attuned Assaulter's Woven Band (Infused)#recipe1",
+    "served": {
+     "name": "Attuned Assaulter's Woven Band (Infused)",
+     "category": "OTHER",
+     "outcome": "FIXED",
+     "outputCount": 1,
+     "expectedMean": null,
+     "expectedMax": null,
+     "detailLayout": "COMPACT_WITH_STEP",
+     "pathLabel": "From Assaulter's Woven Band (Infused)",
+     "possibleOutputs": [],
+     "categoryIngredients": [],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Attuned_Assaulter%27s_Woven_Band_%28Infused%29"
+    },
+    "ingredientIdsEmpty": false,
+    "wikiLinkTarget": "Attuned Assaulter's Woven Band (Infused)",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [
+     {
+      "page": "Attuned Assaulter's Woven Band (Infused)#recipe1",
+      "outputItemId": 77995,
+      "outcome": "FIXED",
+      "pathLabel": "From Assaulter's Woven Band (Infused)"
+     },
+     {
+      "page": "Attuned Assaulter's Woven Band (Infused)#recipe2",
+      "outputItemId": 77995,
+      "outcome": "FIXED",
+      "pathLabel": "From Attuned Assaulter's Woven Band"
+     }
+    ],
+    "sameIngredientsElsewhere": [],
+    "otherTilesSameName": []
+   },
+   {
+    "page": "Attuned Assaulter's Woven Band (Infused)#recipe2",
+    "served": {
+     "name": "Attuned Assaulter's Woven Band (Infused)",
+     "category": "OTHER",
+     "outcome": "FIXED",
+     "outputCount": 1,
+     "expectedMean": null,
+     "expectedMax": null,
+     "detailLayout": "COMPACT_WITH_STEP",
+     "pathLabel": "From Attuned Assaulter's Woven Band",
+     "possibleOutputs": [],
+     "categoryIngredients": [],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Attuned_Assaulter%27s_Woven_Band_%28Infused%29"
+    },
+    "ingredientIdsEmpty": false,
+    "wikiLinkTarget": "Attuned Assaulter's Woven Band (Infused)",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [
+     {
+      "page": "Attuned Assaulter's Woven Band (Infused)#recipe1",
+      "outputItemId": 77995,
+      "outcome": "FIXED",
+      "pathLabel": "From Assaulter's Woven Band (Infused)"
+     },
+     {
+      "page": "Attuned Assaulter's Woven Band (Infused)#recipe2",
+      "outputItemId": 77995,
+      "outcome": "FIXED",
+      "pathLabel": "From Attuned Assaulter's Woven Band"
+     }
+    ],
+    "sameIngredientsElsewhere": [],
+    "otherTilesSameName": []
+   }
+  ]
+ },
+ {
+  "unit": "Corrupted Core [MATERIALS]",
+  "recipes": [
+   {
+    "page": "Corrupted Core#recipe1",
+    "served": {
+     "name": "Corrupted Core",
+     "category": "MATERIALS",
+     "outcome": "FIXED",
+     "outputCount": 1,
+     "expectedMean": null,
+     "expectedMax": null,
+     "detailLayout": "COMPACT",
+     "pathLabel": "2 × Corrupted Shard + Bottle of Elonian Wine",
+     "possibleOutputs": [],
+     "categoryIngredients": [],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Corrupted_Core"
+    },
+    "ingredientIdsEmpty": false,
+    "wikiLinkTarget": "Corrupted Core",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [
+     {
+      "page": "Corrupted Core#recipe1",
+      "outputItemId": 24339,
+      "outcome": "FIXED",
+      "pathLabel": "2 × Corrupted Shard + Bottle of Elonian Wine"
+     },
+     {
+      "page": "Corrupted Core#recipe2",
+      "outputItemId": 24339,
+      "outcome": "FIXED",
+      "pathLabel": "4 × Corrupted Shard + Mystic Binding Agent"
+     }
+    ],
+    "sameIngredientsElsewhere": [],
+    "otherTilesSameName": []
+   },
+   {
+    "page": "Corrupted Core#recipe2",
+    "served": {
+     "name": "Corrupted Core",
+     "category": "MATERIALS",
+     "outcome": "FIXED",
+     "outputCount": 2,
+     "expectedMean": null,
+     "expectedMax": null,
+     "detailLayout": "COMPACT",
+     "pathLabel": "4 × Corrupted Shard + Mystic Binding Agent",
+     "possibleOutputs": [],
+     "categoryIngredients": [],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Corrupted_Core"
+    },
+    "ingredientIdsEmpty": false,
+    "wikiLinkTarget": "Corrupted Core",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [
+     {
+      "page": "Corrupted Core#recipe1",
+      "outputItemId": 24339,
+      "outcome": "FIXED",
+      "pathLabel": "2 × Corrupted Shard + Bottle of Elonian Wine"
+     },
+     {
+      "page": "Corrupted Core#recipe2",
+      "outputItemId": 24339,
+      "outcome": "FIXED",
+      "pathLabel": "4 × Corrupted Shard + Mystic Binding Agent"
+     }
+    ],
+    "sameIngredientsElsewhere": [],
+    "otherTilesSameName": []
+   }
+  ]
+ },
+ {
+  "unit": "Amalgamated Gemstone [MATERIALS]",
+  "recipes": [
+   {
+    "page": "Amalgamated Gemstone/Recipes#recipe26",
+    "served": {
+     "name": "Amalgamated Gemstone",
+     "category": "MATERIALS",
+     "outcome": "EXPECTED",
+     "outputCount": 10,
+     "expectedMean": "17.5",
+     "expectedMax": 25,
+     "detailLayout": "COMPACT",
+     "pathLabel": "5 × Glob of Ectoplasm + 75 × Crest of the Assassin",
+     "possibleOutputs": [],
+     "categoryIngredients": [],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Amalgamated_Gemstone"
+    },
+    "ingredientIdsEmpty": true,
+    "wikiLinkTarget": "Amalgamated Gemstone",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe26",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Crest of the Assassin"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe27",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Crest of the Magi"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe28",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Crest of the Rabid"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe29",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Crest of the Shaman"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe30",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Crest of the Soldier"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe31",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Agate Orb"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe32",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Azurite Orb"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe33",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Beryl Orb"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe34",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Black Diamond"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe35",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Chrysocola Orb"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe36",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Coral Orb"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe37",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Ebony Orb"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe38",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Emerald Orb"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe39",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Flax Blossom"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe40",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Freshwater Pearl"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe41",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Maguuma Burl"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe42",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Maguuma Lily"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe43",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Moonstone Orb"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe44",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Opal Orb"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe45",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Ruby Orb"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe46",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Sapphire Orb"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe47",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Copper Doubloon"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe48",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Silver Doubloon"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe49",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Gold Doubloon"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe50",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Platinum Doubloon"
+     }
+    ],
+    "sameIngredientsElsewhere": [],
+    "otherTilesSameName": [
+     "OTHER"
+    ]
+   },
+   {
+    "page": "Amalgamated Gemstone/Recipes#recipe27",
+    "served": {
+     "name": "Amalgamated Gemstone",
+     "category": "MATERIALS",
+     "outcome": "EXPECTED",
+     "outputCount": 10,
+     "expectedMean": "17.5",
+     "expectedMax": 25,
+     "detailLayout": "COMPACT",
+     "pathLabel": "5 × Glob of Ectoplasm + 75 × Crest of the Magi",
+     "possibleOutputs": [],
+     "categoryIngredients": [],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Amalgamated_Gemstone"
+    },
+    "ingredientIdsEmpty": true,
+    "wikiLinkTarget": "Amalgamated Gemstone",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe26",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Crest of the Assassin"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe27",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Crest of the Magi"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe28",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Crest of the Rabid"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe29",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Crest of the Shaman"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe30",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Crest of the Soldier"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe31",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Agate Orb"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe32",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Azurite Orb"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe33",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Beryl Orb"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe34",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Black Diamond"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe35",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Chrysocola Orb"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe36",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Coral Orb"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe37",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Ebony Orb"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe38",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Emerald Orb"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe39",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Flax Blossom"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe40",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Freshwater Pearl"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe41",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Maguuma Burl"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe42",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Maguuma Lily"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe43",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Moonstone Orb"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe44",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Opal Orb"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe45",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Ruby Orb"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe46",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Sapphire Orb"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe47",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Copper Doubloon"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe48",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Silver Doubloon"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe49",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Gold Doubloon"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe50",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Platinum Doubloon"
+     }
+    ],
+    "sameIngredientsElsewhere": [],
+    "otherTilesSameName": [
+     "OTHER"
+    ]
+   },
+   {
+    "page": "Amalgamated Gemstone/Recipes#recipe28",
+    "served": {
+     "name": "Amalgamated Gemstone",
+     "category": "MATERIALS",
+     "outcome": "EXPECTED",
+     "outputCount": 10,
+     "expectedMean": "17.5",
+     "expectedMax": 25,
+     "detailLayout": "COMPACT",
+     "pathLabel": "5 × Glob of Ectoplasm + 75 × Crest of the Rabid",
+     "possibleOutputs": [],
+     "categoryIngredients": [],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Amalgamated_Gemstone"
+    },
+    "ingredientIdsEmpty": true,
+    "wikiLinkTarget": "Amalgamated Gemstone",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe26",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Crest of the Assassin"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe27",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Crest of the Magi"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe28",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Crest of the Rabid"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe29",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Crest of the Shaman"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe30",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Crest of the Soldier"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe31",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Agate Orb"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe32",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Azurite Orb"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe33",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Beryl Orb"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe34",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Black Diamond"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe35",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Chrysocola Orb"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe36",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Coral Orb"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe37",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Ebony Orb"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe38",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Emerald Orb"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe39",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Flax Blossom"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe40",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Freshwater Pearl"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe41",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Maguuma Burl"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe42",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Maguuma Lily"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe43",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Moonstone Orb"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe44",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Opal Orb"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe45",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Ruby Orb"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe46",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Sapphire Orb"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe47",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Copper Doubloon"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe48",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Silver Doubloon"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe49",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Gold Doubloon"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe50",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Platinum Doubloon"
+     }
+    ],
+    "sameIngredientsElsewhere": [],
+    "otherTilesSameName": [
+     "OTHER"
+    ]
+   },
+   {
+    "page": "Amalgamated Gemstone/Recipes#recipe29",
+    "served": {
+     "name": "Amalgamated Gemstone",
+     "category": "MATERIALS",
+     "outcome": "EXPECTED",
+     "outputCount": 10,
+     "expectedMean": "17.5",
+     "expectedMax": 25,
+     "detailLayout": "COMPACT",
+     "pathLabel": "5 × Glob of Ectoplasm + 75 × Crest of the Shaman",
+     "possibleOutputs": [],
+     "categoryIngredients": [],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Amalgamated_Gemstone"
+    },
+    "ingredientIdsEmpty": true,
+    "wikiLinkTarget": "Amalgamated Gemstone",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe26",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Crest of the Assassin"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe27",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Crest of the Magi"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe28",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Crest of the Rabid"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe29",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Crest of the Shaman"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe30",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Crest of the Soldier"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe31",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Agate Orb"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe32",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Azurite Orb"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe33",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Beryl Orb"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe34",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Black Diamond"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe35",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Chrysocola Orb"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe36",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Coral Orb"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe37",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Ebony Orb"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe38",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Emerald Orb"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe39",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Flax Blossom"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe40",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Freshwater Pearl"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe41",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Maguuma Burl"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe42",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Maguuma Lily"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe43",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Moonstone Orb"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe44",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Opal Orb"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe45",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Ruby Orb"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe46",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Sapphire Orb"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe47",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Copper Doubloon"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe48",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Silver Doubloon"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe49",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Gold Doubloon"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe50",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Platinum Doubloon"
+     }
+    ],
+    "sameIngredientsElsewhere": [],
+    "otherTilesSameName": [
+     "OTHER"
+    ]
+   },
+   {
+    "page": "Amalgamated Gemstone/Recipes#recipe30",
+    "served": {
+     "name": "Amalgamated Gemstone",
+     "category": "MATERIALS",
+     "outcome": "EXPECTED",
+     "outputCount": 10,
+     "expectedMean": "17.5",
+     "expectedMax": 25,
+     "detailLayout": "COMPACT",
+     "pathLabel": "5 × Glob of Ectoplasm + 75 × Crest of the Soldier",
+     "possibleOutputs": [],
+     "categoryIngredients": [],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Amalgamated_Gemstone"
+    },
+    "ingredientIdsEmpty": true,
+    "wikiLinkTarget": "Amalgamated Gemstone",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe26",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Crest of the Assassin"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe27",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Crest of the Magi"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe28",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Crest of the Rabid"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe29",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Crest of the Shaman"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe30",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Crest of the Soldier"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe31",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Agate Orb"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe32",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Azurite Orb"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe33",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Beryl Orb"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe34",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Black Diamond"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe35",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Chrysocola Orb"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe36",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Coral Orb"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe37",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Ebony Orb"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe38",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Emerald Orb"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe39",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Flax Blossom"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe40",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Freshwater Pearl"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe41",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Maguuma Burl"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe42",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Maguuma Lily"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe43",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Moonstone Orb"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe44",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Opal Orb"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe45",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Ruby Orb"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe46",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Sapphire Orb"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe47",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Copper Doubloon"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe48",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Silver Doubloon"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe49",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Gold Doubloon"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe50",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Platinum Doubloon"
+     }
+    ],
+    "sameIngredientsElsewhere": [],
+    "otherTilesSameName": [
+     "OTHER"
+    ]
+   },
+   {
+    "page": "Amalgamated Gemstone/Recipes#recipe31",
+    "served": {
+     "name": "Amalgamated Gemstone",
+     "category": "MATERIALS",
+     "outcome": "EXPECTED",
+     "outputCount": 10,
+     "expectedMean": "17.5",
+     "expectedMax": 25,
+     "detailLayout": "COMPACT",
+     "pathLabel": "5 × Glob of Ectoplasm + 75 × Agate Orb",
+     "possibleOutputs": [],
+     "categoryIngredients": [],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Amalgamated_Gemstone"
+    },
+    "ingredientIdsEmpty": true,
+    "wikiLinkTarget": "Amalgamated Gemstone",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe26",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Crest of the Assassin"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe27",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Crest of the Magi"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe28",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Crest of the Rabid"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe29",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Crest of the Shaman"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe30",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Crest of the Soldier"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe31",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Agate Orb"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe32",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Azurite Orb"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe33",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Beryl Orb"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe34",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Black Diamond"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe35",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Chrysocola Orb"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe36",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Coral Orb"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe37",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Ebony Orb"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe38",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Emerald Orb"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe39",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Flax Blossom"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe40",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Freshwater Pearl"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe41",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Maguuma Burl"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe42",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Maguuma Lily"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe43",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Moonstone Orb"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe44",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Opal Orb"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe45",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Ruby Orb"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe46",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Sapphire Orb"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe47",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Copper Doubloon"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe48",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Silver Doubloon"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe49",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Gold Doubloon"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe50",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Platinum Doubloon"
+     }
+    ],
+    "sameIngredientsElsewhere": [],
+    "otherTilesSameName": [
+     "OTHER"
+    ]
+   },
+   {
+    "page": "Amalgamated Gemstone/Recipes#recipe32",
+    "served": {
+     "name": "Amalgamated Gemstone",
+     "category": "MATERIALS",
+     "outcome": "EXPECTED",
+     "outputCount": 10,
+     "expectedMean": "17.5",
+     "expectedMax": 25,
+     "detailLayout": "COMPACT",
+     "pathLabel": "5 × Glob of Ectoplasm + 75 × Azurite Orb",
+     "possibleOutputs": [],
+     "categoryIngredients": [],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Amalgamated_Gemstone"
+    },
+    "ingredientIdsEmpty": true,
+    "wikiLinkTarget": "Amalgamated Gemstone",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe26",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Crest of the Assassin"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe27",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Crest of the Magi"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe28",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Crest of the Rabid"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe29",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Crest of the Shaman"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe30",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Crest of the Soldier"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe31",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Agate Orb"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe32",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Azurite Orb"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe33",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Beryl Orb"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe34",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Black Diamond"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe35",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Chrysocola Orb"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe36",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Coral Orb"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe37",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Ebony Orb"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe38",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Emerald Orb"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe39",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Flax Blossom"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe40",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Freshwater Pearl"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe41",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Maguuma Burl"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe42",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Maguuma Lily"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe43",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Moonstone Orb"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe44",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Opal Orb"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe45",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Ruby Orb"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe46",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Sapphire Orb"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe47",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Copper Doubloon"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe48",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Silver Doubloon"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe49",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Gold Doubloon"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe50",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Platinum Doubloon"
+     }
+    ],
+    "sameIngredientsElsewhere": [],
+    "otherTilesSameName": [
+     "OTHER"
+    ]
+   },
+   {
+    "page": "Amalgamated Gemstone/Recipes#recipe33",
+    "served": {
+     "name": "Amalgamated Gemstone",
+     "category": "MATERIALS",
+     "outcome": "EXPECTED",
+     "outputCount": 10,
+     "expectedMean": "17.5",
+     "expectedMax": 25,
+     "detailLayout": "COMPACT",
+     "pathLabel": "5 × Glob of Ectoplasm + 75 × Beryl Orb",
+     "possibleOutputs": [],
+     "categoryIngredients": [],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Amalgamated_Gemstone"
+    },
+    "ingredientIdsEmpty": true,
+    "wikiLinkTarget": "Amalgamated Gemstone",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe26",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Crest of the Assassin"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe27",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Crest of the Magi"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe28",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Crest of the Rabid"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe29",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Crest of the Shaman"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe30",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Crest of the Soldier"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe31",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Agate Orb"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe32",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Azurite Orb"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe33",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Beryl Orb"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe34",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Black Diamond"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe35",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Chrysocola Orb"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe36",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Coral Orb"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe37",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Ebony Orb"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe38",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Emerald Orb"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe39",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Flax Blossom"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe40",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Freshwater Pearl"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe41",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Maguuma Burl"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe42",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Maguuma Lily"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe43",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Moonstone Orb"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe44",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Opal Orb"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe45",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Ruby Orb"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe46",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Sapphire Orb"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe47",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Copper Doubloon"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe48",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Silver Doubloon"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe49",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Gold Doubloon"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe50",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Platinum Doubloon"
+     }
+    ],
+    "sameIngredientsElsewhere": [],
+    "otherTilesSameName": [
+     "OTHER"
+    ]
+   },
+   {
+    "page": "Amalgamated Gemstone/Recipes#recipe34",
+    "served": {
+     "name": "Amalgamated Gemstone",
+     "category": "MATERIALS",
+     "outcome": "EXPECTED",
+     "outputCount": 10,
+     "expectedMean": "17.5",
+     "expectedMax": 25,
+     "detailLayout": "COMPACT",
+     "pathLabel": "5 × Glob of Ectoplasm + 75 × Black Diamond",
+     "possibleOutputs": [],
+     "categoryIngredients": [],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Amalgamated_Gemstone"
+    },
+    "ingredientIdsEmpty": true,
+    "wikiLinkTarget": "Amalgamated Gemstone",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe26",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Crest of the Assassin"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe27",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Crest of the Magi"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe28",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Crest of the Rabid"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe29",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Crest of the Shaman"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe30",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Crest of the Soldier"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe31",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Agate Orb"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe32",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Azurite Orb"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe33",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Beryl Orb"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe34",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Black Diamond"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe35",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Chrysocola Orb"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe36",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Coral Orb"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe37",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Ebony Orb"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe38",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Emerald Orb"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe39",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Flax Blossom"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe40",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Freshwater Pearl"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe41",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Maguuma Burl"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe42",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Maguuma Lily"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe43",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Moonstone Orb"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe44",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Opal Orb"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe45",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Ruby Orb"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe46",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Sapphire Orb"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe47",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Copper Doubloon"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe48",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Silver Doubloon"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe49",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Gold Doubloon"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe50",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Platinum Doubloon"
+     }
+    ],
+    "sameIngredientsElsewhere": [],
+    "otherTilesSameName": [
+     "OTHER"
+    ]
+   },
+   {
+    "page": "Amalgamated Gemstone/Recipes#recipe35",
+    "served": {
+     "name": "Amalgamated Gemstone",
+     "category": "MATERIALS",
+     "outcome": "EXPECTED",
+     "outputCount": 10,
+     "expectedMean": "17.5",
+     "expectedMax": 25,
+     "detailLayout": "COMPACT",
+     "pathLabel": "5 × Glob of Ectoplasm + 75 × Chrysocola Orb",
+     "possibleOutputs": [],
+     "categoryIngredients": [],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Amalgamated_Gemstone"
+    },
+    "ingredientIdsEmpty": true,
+    "wikiLinkTarget": "Amalgamated Gemstone",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe26",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Crest of the Assassin"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe27",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Crest of the Magi"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe28",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Crest of the Rabid"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe29",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Crest of the Shaman"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe30",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Crest of the Soldier"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe31",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Agate Orb"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe32",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Azurite Orb"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe33",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Beryl Orb"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe34",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Black Diamond"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe35",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Chrysocola Orb"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe36",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Coral Orb"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe37",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Ebony Orb"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe38",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Emerald Orb"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe39",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Flax Blossom"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe40",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Freshwater Pearl"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe41",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Maguuma Burl"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe42",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Maguuma Lily"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe43",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Moonstone Orb"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe44",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Opal Orb"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe45",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Ruby Orb"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe46",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Sapphire Orb"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe47",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Copper Doubloon"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe48",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Silver Doubloon"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe49",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Gold Doubloon"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe50",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Platinum Doubloon"
+     }
+    ],
+    "sameIngredientsElsewhere": [],
+    "otherTilesSameName": [
+     "OTHER"
+    ]
+   },
+   {
+    "page": "Amalgamated Gemstone/Recipes#recipe36",
+    "served": {
+     "name": "Amalgamated Gemstone",
+     "category": "MATERIALS",
+     "outcome": "EXPECTED",
+     "outputCount": 10,
+     "expectedMean": "17.5",
+     "expectedMax": 25,
+     "detailLayout": "COMPACT",
+     "pathLabel": "5 × Glob of Ectoplasm + 75 × Coral Orb",
+     "possibleOutputs": [],
+     "categoryIngredients": [],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Amalgamated_Gemstone"
+    },
+    "ingredientIdsEmpty": true,
+    "wikiLinkTarget": "Amalgamated Gemstone",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe26",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Crest of the Assassin"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe27",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Crest of the Magi"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe28",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Crest of the Rabid"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe29",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Crest of the Shaman"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe30",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Crest of the Soldier"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe31",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Agate Orb"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe32",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Azurite Orb"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe33",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Beryl Orb"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe34",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Black Diamond"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe35",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Chrysocola Orb"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe36",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Coral Orb"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe37",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Ebony Orb"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe38",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Emerald Orb"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe39",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Flax Blossom"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe40",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Freshwater Pearl"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe41",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Maguuma Burl"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe42",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Maguuma Lily"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe43",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Moonstone Orb"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe44",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Opal Orb"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe45",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Ruby Orb"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe46",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Sapphire Orb"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe47",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Copper Doubloon"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe48",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Silver Doubloon"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe49",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Gold Doubloon"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe50",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Platinum Doubloon"
+     }
+    ],
+    "sameIngredientsElsewhere": [],
+    "otherTilesSameName": [
+     "OTHER"
+    ]
+   },
+   {
+    "page": "Amalgamated Gemstone/Recipes#recipe37",
+    "served": {
+     "name": "Amalgamated Gemstone",
+     "category": "MATERIALS",
+     "outcome": "EXPECTED",
+     "outputCount": 10,
+     "expectedMean": "17.5",
+     "expectedMax": 25,
+     "detailLayout": "COMPACT",
+     "pathLabel": "5 × Glob of Ectoplasm + 75 × Ebony Orb",
+     "possibleOutputs": [],
+     "categoryIngredients": [],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Amalgamated_Gemstone"
+    },
+    "ingredientIdsEmpty": true,
+    "wikiLinkTarget": "Amalgamated Gemstone",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe26",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Crest of the Assassin"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe27",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Crest of the Magi"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe28",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Crest of the Rabid"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe29",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Crest of the Shaman"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe30",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Crest of the Soldier"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe31",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Agate Orb"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe32",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Azurite Orb"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe33",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Beryl Orb"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe34",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Black Diamond"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe35",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Chrysocola Orb"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe36",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Coral Orb"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe37",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Ebony Orb"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe38",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Emerald Orb"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe39",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Flax Blossom"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe40",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Freshwater Pearl"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe41",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Maguuma Burl"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe42",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Maguuma Lily"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe43",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Moonstone Orb"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe44",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Opal Orb"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe45",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Ruby Orb"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe46",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Sapphire Orb"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe47",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Copper Doubloon"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe48",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Silver Doubloon"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe49",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Gold Doubloon"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe50",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Platinum Doubloon"
+     }
+    ],
+    "sameIngredientsElsewhere": [],
+    "otherTilesSameName": [
+     "OTHER"
+    ]
+   },
+   {
+    "page": "Amalgamated Gemstone/Recipes#recipe38",
+    "served": {
+     "name": "Amalgamated Gemstone",
+     "category": "MATERIALS",
+     "outcome": "EXPECTED",
+     "outputCount": 10,
+     "expectedMean": "17.5",
+     "expectedMax": 25,
+     "detailLayout": "COMPACT",
+     "pathLabel": "5 × Glob of Ectoplasm + 75 × Emerald Orb",
+     "possibleOutputs": [],
+     "categoryIngredients": [],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Amalgamated_Gemstone"
+    },
+    "ingredientIdsEmpty": true,
+    "wikiLinkTarget": "Amalgamated Gemstone",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe26",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Crest of the Assassin"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe27",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Crest of the Magi"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe28",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Crest of the Rabid"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe29",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Crest of the Shaman"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe30",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Crest of the Soldier"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe31",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Agate Orb"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe32",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Azurite Orb"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe33",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Beryl Orb"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe34",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Black Diamond"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe35",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Chrysocola Orb"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe36",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Coral Orb"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe37",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Ebony Orb"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe38",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Emerald Orb"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe39",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Flax Blossom"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe40",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Freshwater Pearl"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe41",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Maguuma Burl"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe42",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Maguuma Lily"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe43",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Moonstone Orb"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe44",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Opal Orb"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe45",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Ruby Orb"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe46",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Sapphire Orb"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe47",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Copper Doubloon"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe48",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Silver Doubloon"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe49",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Gold Doubloon"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe50",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Platinum Doubloon"
+     }
+    ],
+    "sameIngredientsElsewhere": [],
+    "otherTilesSameName": [
+     "OTHER"
+    ]
+   },
+   {
+    "page": "Amalgamated Gemstone/Recipes#recipe39",
+    "served": {
+     "name": "Amalgamated Gemstone",
+     "category": "MATERIALS",
+     "outcome": "EXPECTED",
+     "outputCount": 10,
+     "expectedMean": "17.5",
+     "expectedMax": 25,
+     "detailLayout": "COMPACT",
+     "pathLabel": "5 × Glob of Ectoplasm + 75 × Flax Blossom",
+     "possibleOutputs": [],
+     "categoryIngredients": [],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Amalgamated_Gemstone"
+    },
+    "ingredientIdsEmpty": true,
+    "wikiLinkTarget": "Amalgamated Gemstone",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe26",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Crest of the Assassin"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe27",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Crest of the Magi"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe28",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Crest of the Rabid"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe29",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Crest of the Shaman"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe30",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Crest of the Soldier"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe31",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Agate Orb"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe32",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Azurite Orb"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe33",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Beryl Orb"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe34",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Black Diamond"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe35",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Chrysocola Orb"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe36",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Coral Orb"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe37",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Ebony Orb"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe38",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Emerald Orb"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe39",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Flax Blossom"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe40",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Freshwater Pearl"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe41",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Maguuma Burl"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe42",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Maguuma Lily"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe43",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Moonstone Orb"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe44",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Opal Orb"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe45",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Ruby Orb"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe46",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Sapphire Orb"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe47",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Copper Doubloon"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe48",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Silver Doubloon"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe49",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Gold Doubloon"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe50",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Platinum Doubloon"
+     }
+    ],
+    "sameIngredientsElsewhere": [],
+    "otherTilesSameName": [
+     "OTHER"
+    ]
+   },
+   {
+    "page": "Amalgamated Gemstone/Recipes#recipe40",
+    "served": {
+     "name": "Amalgamated Gemstone",
+     "category": "MATERIALS",
+     "outcome": "EXPECTED",
+     "outputCount": 10,
+     "expectedMean": "17.5",
+     "expectedMax": 25,
+     "detailLayout": "COMPACT",
+     "pathLabel": "5 × Glob of Ectoplasm + 75 × Freshwater Pearl",
+     "possibleOutputs": [],
+     "categoryIngredients": [],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Amalgamated_Gemstone"
+    },
+    "ingredientIdsEmpty": true,
+    "wikiLinkTarget": "Amalgamated Gemstone",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe26",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Crest of the Assassin"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe27",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Crest of the Magi"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe28",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Crest of the Rabid"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe29",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Crest of the Shaman"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe30",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Crest of the Soldier"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe31",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Agate Orb"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe32",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Azurite Orb"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe33",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Beryl Orb"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe34",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Black Diamond"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe35",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Chrysocola Orb"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe36",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Coral Orb"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe37",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Ebony Orb"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe38",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Emerald Orb"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe39",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Flax Blossom"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe40",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Freshwater Pearl"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe41",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Maguuma Burl"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe42",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Maguuma Lily"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe43",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Moonstone Orb"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe44",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Opal Orb"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe45",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Ruby Orb"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe46",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Sapphire Orb"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe47",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Copper Doubloon"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe48",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Silver Doubloon"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe49",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Gold Doubloon"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe50",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Platinum Doubloon"
+     }
+    ],
+    "sameIngredientsElsewhere": [],
+    "otherTilesSameName": [
+     "OTHER"
+    ]
+   },
+   {
+    "page": "Amalgamated Gemstone/Recipes#recipe41",
+    "served": {
+     "name": "Amalgamated Gemstone",
+     "category": "MATERIALS",
+     "outcome": "EXPECTED",
+     "outputCount": 10,
+     "expectedMean": "17.5",
+     "expectedMax": 25,
+     "detailLayout": "COMPACT",
+     "pathLabel": "5 × Glob of Ectoplasm + 75 × Maguuma Burl",
+     "possibleOutputs": [],
+     "categoryIngredients": [],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Amalgamated_Gemstone"
+    },
+    "ingredientIdsEmpty": true,
+    "wikiLinkTarget": "Amalgamated Gemstone",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe26",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Crest of the Assassin"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe27",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Crest of the Magi"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe28",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Crest of the Rabid"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe29",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Crest of the Shaman"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe30",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Crest of the Soldier"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe31",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Agate Orb"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe32",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Azurite Orb"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe33",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Beryl Orb"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe34",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Black Diamond"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe35",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Chrysocola Orb"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe36",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Coral Orb"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe37",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Ebony Orb"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe38",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Emerald Orb"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe39",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Flax Blossom"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe40",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Freshwater Pearl"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe41",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Maguuma Burl"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe42",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Maguuma Lily"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe43",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Moonstone Orb"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe44",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Opal Orb"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe45",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Ruby Orb"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe46",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Sapphire Orb"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe47",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Copper Doubloon"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe48",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Silver Doubloon"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe49",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Gold Doubloon"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe50",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Platinum Doubloon"
+     }
+    ],
+    "sameIngredientsElsewhere": [],
+    "otherTilesSameName": [
+     "OTHER"
+    ]
+   },
+   {
+    "page": "Amalgamated Gemstone/Recipes#recipe42",
+    "served": {
+     "name": "Amalgamated Gemstone",
+     "category": "MATERIALS",
+     "outcome": "EXPECTED",
+     "outputCount": 10,
+     "expectedMean": "17.5",
+     "expectedMax": 25,
+     "detailLayout": "COMPACT",
+     "pathLabel": "5 × Glob of Ectoplasm + 75 × Maguuma Lily",
+     "possibleOutputs": [],
+     "categoryIngredients": [],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Amalgamated_Gemstone"
+    },
+    "ingredientIdsEmpty": true,
+    "wikiLinkTarget": "Amalgamated Gemstone",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe26",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Crest of the Assassin"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe27",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Crest of the Magi"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe28",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Crest of the Rabid"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe29",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Crest of the Shaman"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe30",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Crest of the Soldier"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe31",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Agate Orb"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe32",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Azurite Orb"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe33",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Beryl Orb"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe34",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Black Diamond"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe35",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Chrysocola Orb"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe36",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Coral Orb"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe37",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Ebony Orb"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe38",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Emerald Orb"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe39",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Flax Blossom"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe40",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Freshwater Pearl"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe41",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Maguuma Burl"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe42",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Maguuma Lily"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe43",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Moonstone Orb"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe44",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Opal Orb"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe45",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Ruby Orb"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe46",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Sapphire Orb"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe47",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Copper Doubloon"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe48",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Silver Doubloon"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe49",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Gold Doubloon"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe50",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Platinum Doubloon"
+     }
+    ],
+    "sameIngredientsElsewhere": [],
+    "otherTilesSameName": [
+     "OTHER"
+    ]
+   },
+   {
+    "page": "Amalgamated Gemstone/Recipes#recipe43",
+    "served": {
+     "name": "Amalgamated Gemstone",
+     "category": "MATERIALS",
+     "outcome": "EXPECTED",
+     "outputCount": 10,
+     "expectedMean": "17.5",
+     "expectedMax": 25,
+     "detailLayout": "COMPACT",
+     "pathLabel": "5 × Glob of Ectoplasm + 75 × Moonstone Orb",
+     "possibleOutputs": [],
+     "categoryIngredients": [],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Amalgamated_Gemstone"
+    },
+    "ingredientIdsEmpty": true,
+    "wikiLinkTarget": "Amalgamated Gemstone",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe26",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Crest of the Assassin"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe27",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Crest of the Magi"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe28",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Crest of the Rabid"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe29",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Crest of the Shaman"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe30",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Crest of the Soldier"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe31",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Agate Orb"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe32",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Azurite Orb"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe33",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Beryl Orb"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe34",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Black Diamond"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe35",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Chrysocola Orb"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe36",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Coral Orb"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe37",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Ebony Orb"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe38",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Emerald Orb"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe39",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Flax Blossom"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe40",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Freshwater Pearl"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe41",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Maguuma Burl"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe42",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Maguuma Lily"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe43",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Moonstone Orb"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe44",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Opal Orb"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe45",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Ruby Orb"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe46",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Sapphire Orb"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe47",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Copper Doubloon"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe48",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Silver Doubloon"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe49",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Gold Doubloon"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe50",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Platinum Doubloon"
+     }
+    ],
+    "sameIngredientsElsewhere": [],
+    "otherTilesSameName": [
+     "OTHER"
+    ]
+   },
+   {
+    "page": "Amalgamated Gemstone/Recipes#recipe44",
+    "served": {
+     "name": "Amalgamated Gemstone",
+     "category": "MATERIALS",
+     "outcome": "EXPECTED",
+     "outputCount": 10,
+     "expectedMean": "17.5",
+     "expectedMax": 25,
+     "detailLayout": "COMPACT",
+     "pathLabel": "5 × Glob of Ectoplasm + 75 × Opal Orb",
+     "possibleOutputs": [],
+     "categoryIngredients": [],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Amalgamated_Gemstone"
+    },
+    "ingredientIdsEmpty": true,
+    "wikiLinkTarget": "Amalgamated Gemstone",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe26",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Crest of the Assassin"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe27",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Crest of the Magi"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe28",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Crest of the Rabid"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe29",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Crest of the Shaman"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe30",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Crest of the Soldier"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe31",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Agate Orb"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe32",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Azurite Orb"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe33",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Beryl Orb"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe34",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Black Diamond"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe35",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Chrysocola Orb"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe36",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Coral Orb"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe37",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Ebony Orb"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe38",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Emerald Orb"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe39",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Flax Blossom"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe40",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Freshwater Pearl"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe41",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Maguuma Burl"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe42",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Maguuma Lily"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe43",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Moonstone Orb"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe44",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Opal Orb"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe45",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Ruby Orb"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe46",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Sapphire Orb"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe47",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Copper Doubloon"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe48",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Silver Doubloon"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe49",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Gold Doubloon"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe50",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Platinum Doubloon"
+     }
+    ],
+    "sameIngredientsElsewhere": [],
+    "otherTilesSameName": [
+     "OTHER"
+    ]
+   },
+   {
+    "page": "Amalgamated Gemstone/Recipes#recipe45",
+    "served": {
+     "name": "Amalgamated Gemstone",
+     "category": "MATERIALS",
+     "outcome": "EXPECTED",
+     "outputCount": 10,
+     "expectedMean": "17.5",
+     "expectedMax": 25,
+     "detailLayout": "COMPACT",
+     "pathLabel": "5 × Glob of Ectoplasm + 75 × Ruby Orb",
+     "possibleOutputs": [],
+     "categoryIngredients": [],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Amalgamated_Gemstone"
+    },
+    "ingredientIdsEmpty": true,
+    "wikiLinkTarget": "Amalgamated Gemstone",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe26",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Crest of the Assassin"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe27",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Crest of the Magi"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe28",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Crest of the Rabid"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe29",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Crest of the Shaman"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe30",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Crest of the Soldier"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe31",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Agate Orb"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe32",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Azurite Orb"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe33",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Beryl Orb"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe34",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Black Diamond"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe35",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Chrysocola Orb"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe36",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Coral Orb"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe37",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Ebony Orb"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe38",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Emerald Orb"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe39",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Flax Blossom"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe40",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Freshwater Pearl"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe41",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Maguuma Burl"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe42",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Maguuma Lily"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe43",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Moonstone Orb"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe44",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Opal Orb"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe45",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Ruby Orb"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe46",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Sapphire Orb"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe47",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Copper Doubloon"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe48",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Silver Doubloon"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe49",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Gold Doubloon"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe50",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Platinum Doubloon"
+     }
+    ],
+    "sameIngredientsElsewhere": [],
+    "otherTilesSameName": [
+     "OTHER"
+    ]
+   },
+   {
+    "page": "Amalgamated Gemstone/Recipes#recipe46",
+    "served": {
+     "name": "Amalgamated Gemstone",
+     "category": "MATERIALS",
+     "outcome": "EXPECTED",
+     "outputCount": 10,
+     "expectedMean": "17.5",
+     "expectedMax": 25,
+     "detailLayout": "COMPACT",
+     "pathLabel": "5 × Glob of Ectoplasm + 75 × Sapphire Orb",
+     "possibleOutputs": [],
+     "categoryIngredients": [],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Amalgamated_Gemstone"
+    },
+    "ingredientIdsEmpty": true,
+    "wikiLinkTarget": "Amalgamated Gemstone",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe26",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Crest of the Assassin"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe27",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Crest of the Magi"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe28",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Crest of the Rabid"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe29",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Crest of the Shaman"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe30",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Crest of the Soldier"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe31",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Agate Orb"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe32",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Azurite Orb"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe33",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Beryl Orb"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe34",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Black Diamond"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe35",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Chrysocola Orb"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe36",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Coral Orb"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe37",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Ebony Orb"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe38",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Emerald Orb"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe39",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Flax Blossom"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe40",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Freshwater Pearl"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe41",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Maguuma Burl"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe42",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Maguuma Lily"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe43",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Moonstone Orb"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe44",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Opal Orb"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe45",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Ruby Orb"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe46",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Sapphire Orb"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe47",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Copper Doubloon"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe48",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Silver Doubloon"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe49",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Gold Doubloon"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe50",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Platinum Doubloon"
+     }
+    ],
+    "sameIngredientsElsewhere": [],
+    "otherTilesSameName": [
+     "OTHER"
+    ]
+   },
+   {
+    "page": "Amalgamated Gemstone/Recipes#recipe47",
+    "served": {
+     "name": "Amalgamated Gemstone",
+     "category": "MATERIALS",
+     "outcome": "EXPECTED",
+     "outputCount": 10,
+     "expectedMean": "17.5",
+     "expectedMax": 25,
+     "detailLayout": "COMPACT",
+     "pathLabel": "5 × Glob of Ectoplasm + 75 × Copper Doubloon",
+     "possibleOutputs": [],
+     "categoryIngredients": [],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Amalgamated_Gemstone"
+    },
+    "ingredientIdsEmpty": true,
+    "wikiLinkTarget": "Amalgamated Gemstone",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe26",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Crest of the Assassin"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe27",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Crest of the Magi"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe28",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Crest of the Rabid"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe29",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Crest of the Shaman"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe30",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Crest of the Soldier"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe31",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Agate Orb"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe32",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Azurite Orb"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe33",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Beryl Orb"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe34",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Black Diamond"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe35",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Chrysocola Orb"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe36",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Coral Orb"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe37",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Ebony Orb"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe38",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Emerald Orb"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe39",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Flax Blossom"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe40",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Freshwater Pearl"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe41",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Maguuma Burl"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe42",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Maguuma Lily"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe43",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Moonstone Orb"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe44",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Opal Orb"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe45",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Ruby Orb"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe46",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Sapphire Orb"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe47",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Copper Doubloon"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe48",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Silver Doubloon"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe49",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Gold Doubloon"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe50",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Platinum Doubloon"
+     }
+    ],
+    "sameIngredientsElsewhere": [],
+    "otherTilesSameName": [
+     "OTHER"
+    ]
+   },
+   {
+    "page": "Amalgamated Gemstone/Recipes#recipe48",
+    "served": {
+     "name": "Amalgamated Gemstone",
+     "category": "MATERIALS",
+     "outcome": "EXPECTED",
+     "outputCount": 10,
+     "expectedMean": "17.5",
+     "expectedMax": 25,
+     "detailLayout": "COMPACT",
+     "pathLabel": "5 × Glob of Ectoplasm + 75 × Silver Doubloon",
+     "possibleOutputs": [],
+     "categoryIngredients": [],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Amalgamated_Gemstone"
+    },
+    "ingredientIdsEmpty": true,
+    "wikiLinkTarget": "Amalgamated Gemstone",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe26",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Crest of the Assassin"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe27",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Crest of the Magi"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe28",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Crest of the Rabid"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe29",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Crest of the Shaman"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe30",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Crest of the Soldier"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe31",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Agate Orb"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe32",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Azurite Orb"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe33",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Beryl Orb"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe34",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Black Diamond"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe35",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Chrysocola Orb"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe36",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Coral Orb"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe37",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Ebony Orb"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe38",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Emerald Orb"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe39",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Flax Blossom"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe40",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Freshwater Pearl"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe41",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Maguuma Burl"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe42",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Maguuma Lily"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe43",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Moonstone Orb"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe44",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Opal Orb"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe45",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Ruby Orb"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe46",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Sapphire Orb"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe47",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Copper Doubloon"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe48",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Silver Doubloon"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe49",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Gold Doubloon"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe50",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Platinum Doubloon"
+     }
+    ],
+    "sameIngredientsElsewhere": [],
+    "otherTilesSameName": [
+     "OTHER"
+    ]
+   },
+   {
+    "page": "Amalgamated Gemstone/Recipes#recipe49",
+    "served": {
+     "name": "Amalgamated Gemstone",
+     "category": "MATERIALS",
+     "outcome": "EXPECTED",
+     "outputCount": 10,
+     "expectedMean": "17.5",
+     "expectedMax": 25,
+     "detailLayout": "COMPACT",
+     "pathLabel": "5 × Glob of Ectoplasm + 75 × Gold Doubloon",
+     "possibleOutputs": [],
+     "categoryIngredients": [],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Amalgamated_Gemstone"
+    },
+    "ingredientIdsEmpty": true,
+    "wikiLinkTarget": "Amalgamated Gemstone",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe26",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Crest of the Assassin"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe27",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Crest of the Magi"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe28",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Crest of the Rabid"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe29",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Crest of the Shaman"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe30",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Crest of the Soldier"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe31",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Agate Orb"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe32",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Azurite Orb"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe33",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Beryl Orb"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe34",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Black Diamond"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe35",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Chrysocola Orb"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe36",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Coral Orb"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe37",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Ebony Orb"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe38",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Emerald Orb"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe39",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Flax Blossom"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe40",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Freshwater Pearl"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe41",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Maguuma Burl"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe42",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Maguuma Lily"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe43",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Moonstone Orb"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe44",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Opal Orb"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe45",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Ruby Orb"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe46",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Sapphire Orb"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe47",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Copper Doubloon"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe48",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Silver Doubloon"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe49",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Gold Doubloon"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe50",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Platinum Doubloon"
+     }
+    ],
+    "sameIngredientsElsewhere": [],
+    "otherTilesSameName": [
+     "OTHER"
+    ]
+   },
+   {
+    "page": "Amalgamated Gemstone/Recipes#recipe50",
+    "served": {
+     "name": "Amalgamated Gemstone",
+     "category": "MATERIALS",
+     "outcome": "EXPECTED",
+     "outputCount": 10,
+     "expectedMean": "17.5",
+     "expectedMax": 25,
+     "detailLayout": "COMPACT",
+     "pathLabel": "5 × Glob of Ectoplasm + 75 × Platinum Doubloon",
+     "possibleOutputs": [],
+     "categoryIngredients": [],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Amalgamated_Gemstone"
+    },
+    "ingredientIdsEmpty": true,
+    "wikiLinkTarget": "Amalgamated Gemstone",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe26",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Crest of the Assassin"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe27",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Crest of the Magi"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe28",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Crest of the Rabid"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe29",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Crest of the Shaman"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe30",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Crest of the Soldier"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe31",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Agate Orb"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe32",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Azurite Orb"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe33",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Beryl Orb"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe34",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Black Diamond"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe35",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Chrysocola Orb"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe36",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Coral Orb"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe37",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Ebony Orb"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe38",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Emerald Orb"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe39",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Flax Blossom"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe40",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Freshwater Pearl"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe41",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Maguuma Burl"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe42",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Maguuma Lily"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe43",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Moonstone Orb"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe44",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Opal Orb"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe45",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Ruby Orb"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe46",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Sapphire Orb"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe47",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Copper Doubloon"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe48",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Silver Doubloon"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe49",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Gold Doubloon"
+     },
+     {
+      "page": "Amalgamated Gemstone/Recipes#recipe50",
+      "outputItemId": 68063,
+      "outcome": "EXPECTED",
+      "pathLabel": "5 × Glob of Ectoplasm + 75 × Platinum Doubloon"
+     }
+    ],
+    "sameIngredientsElsewhere": [],
+    "otherTilesSameName": [
+     "OTHER"
+    ]
+   }
+  ]
+ },
+ {
+  "unit": "Glacial Lodestone [MATERIALS]",
+  "recipes": [
+   {
+    "page": "Glacial Lodestone#recipe1",
+    "served": {
+     "name": "Glacial Lodestone",
+     "category": "MATERIALS",
+     "outcome": "FIXED",
+     "outputCount": 1,
+     "expectedMean": null,
+     "expectedMax": null,
+     "detailLayout": "COMPACT",
+     "pathLabel": "Bottle of Elonian Wine",
+     "possibleOutputs": [],
+     "categoryIngredients": [],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Glacial_Lodestone"
+    },
+    "ingredientIdsEmpty": false,
+    "wikiLinkTarget": "Glacial Lodestone",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [
+     {
+      "page": "Glacial Lodestone#recipe1",
+      "outputItemId": 24320,
+      "outcome": "FIXED",
+      "pathLabel": "Bottle of Elonian Wine"
+     },
+     {
+      "page": "Glacial Lodestone#recipe2",
+      "outputItemId": 24320,
+      "outcome": "FIXED",
+      "pathLabel": "Mystic Binding Agent"
+     }
+    ],
+    "sameIngredientsElsewhere": [],
+    "otherTilesSameName": []
+   },
+   {
+    "page": "Glacial Lodestone#recipe2",
+    "served": {
+     "name": "Glacial Lodestone",
+     "category": "MATERIALS",
+     "outcome": "FIXED",
+     "outputCount": 1,
+     "expectedMean": null,
+     "expectedMax": null,
+     "detailLayout": "COMPACT",
+     "pathLabel": "Mystic Binding Agent",
+     "possibleOutputs": [],
+     "categoryIngredients": [],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Glacial_Lodestone"
+    },
+    "ingredientIdsEmpty": false,
+    "wikiLinkTarget": "Glacial Lodestone",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [
+     {
+      "page": "Glacial Lodestone#recipe1",
+      "outputItemId": 24320,
+      "outcome": "FIXED",
+      "pathLabel": "Bottle of Elonian Wine"
+     },
+     {
+      "page": "Glacial Lodestone#recipe2",
+      "outputItemId": 24320,
+      "outcome": "FIXED",
+      "pathLabel": "Mystic Binding Agent"
+     }
+    ],
+    "sameIngredientsElsewhere": [],
+    "otherTilesSameName": []
+   }
+  ]
+ },
+ {
+  "unit": "Recipe: Major Rune of the Mad King [OTHER]",
+  "recipes": [
+   {
+    "page": "Recipe: Major Rune of the Mad King#recipe1",
+    "served": {
+     "name": "Recipe: Major Rune of the Mad King",
+     "category": "OTHER",
+     "outcome": "UNKNOWN_QUANTITY",
+     "outputCount": 1,
+     "expectedMean": null,
+     "expectedMax": null,
+     "detailLayout": "COMPACT",
+     "pathLabel": null,
+     "possibleOutputs": [],
+     "categoryIngredients": [],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Recipe%3A_Major_Rune_of_the_Mad_King"
+    },
+    "ingredientIdsEmpty": false,
+    "wikiLinkTarget": "Recipe: Major Rune of the Mad King",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [
+     {
+      "page": "Recipe: Major Rune of the Mad King#recipe1",
+      "outputItemId": 36045,
+      "outcome": "UNKNOWN_QUANTITY",
+      "pathLabel": null
+     },
+     {
+      "page": "Recipe: Major Rune of the Mad King#recipe3",
+      "outputItemId": 36047,
+      "outcome": "UNKNOWN_QUANTITY",
+      "pathLabel": null
+     },
+     {
+      "page": "Recipe: Major Rune of the Mad King#recipe2",
+      "outputItemId": 36049,
+      "outcome": "UNKNOWN_QUANTITY",
+      "pathLabel": null
+     }
+    ],
+    "sameIngredientsElsewhere": [
+     "Recipe: Superior Rune of the Mad King#recipe1",
+     "Recipe: Major Rune of the Mad King#recipe3",
+     "Recipe: Major Rune of the Mad King#recipe2",
+     "Recipe: Major Sigil of the Night#recipe1",
+     "Recipe: Superior Sigil of the Night#recipe1"
+    ],
+    "otherTilesSameName": []
+   },
+   {
+    "page": "Recipe: Major Rune of the Mad King#recipe3",
+    "served": {
+     "name": "Recipe: Major Rune of the Mad King",
+     "category": "OTHER",
+     "outcome": "UNKNOWN_QUANTITY",
+     "outputCount": 1,
+     "expectedMean": null,
+     "expectedMax": null,
+     "detailLayout": "COMPACT",
+     "pathLabel": null,
+     "possibleOutputs": [],
+     "categoryIngredients": [],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Recipe%3A_Major_Rune_of_the_Mad_King"
+    },
+    "ingredientIdsEmpty": false,
+    "wikiLinkTarget": "Recipe: Major Rune of the Mad King",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [
+     {
+      "page": "Recipe: Major Rune of the Mad King#recipe1",
+      "outputItemId": 36045,
+      "outcome": "UNKNOWN_QUANTITY",
+      "pathLabel": null
+     },
+     {
+      "page": "Recipe: Major Rune of the Mad King#recipe3",
+      "outputItemId": 36047,
+      "outcome": "UNKNOWN_QUANTITY",
+      "pathLabel": null
+     },
+     {
+      "page": "Recipe: Major Rune of the Mad King#recipe2",
+      "outputItemId": 36049,
+      "outcome": "UNKNOWN_QUANTITY",
+      "pathLabel": null
+     }
+    ],
+    "sameIngredientsElsewhere": [
+     "Recipe: Major Rune of the Mad King#recipe1",
+     "Recipe: Superior Rune of the Mad King#recipe1",
+     "Recipe: Major Rune of the Mad King#recipe2",
+     "Recipe: Major Sigil of the Night#recipe1",
+     "Recipe: Superior Sigil of the Night#recipe1"
+    ],
+    "otherTilesSameName": []
+   },
+   {
+    "page": "Recipe: Major Rune of the Mad King#recipe2",
+    "served": {
+     "name": "Recipe: Major Rune of the Mad King",
+     "category": "OTHER",
+     "outcome": "UNKNOWN_QUANTITY",
+     "outputCount": 1,
+     "expectedMean": null,
+     "expectedMax": null,
+     "detailLayout": "COMPACT",
+     "pathLabel": null,
+     "possibleOutputs": [],
+     "categoryIngredients": [],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Recipe%3A_Major_Rune_of_the_Mad_King"
+    },
+    "ingredientIdsEmpty": false,
+    "wikiLinkTarget": "Recipe: Major Rune of the Mad King",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [
+     {
+      "page": "Recipe: Major Rune of the Mad King#recipe1",
+      "outputItemId": 36045,
+      "outcome": "UNKNOWN_QUANTITY",
+      "pathLabel": null
+     },
+     {
+      "page": "Recipe: Major Rune of the Mad King#recipe3",
+      "outputItemId": 36047,
+      "outcome": "UNKNOWN_QUANTITY",
+      "pathLabel": null
+     },
+     {
+      "page": "Recipe: Major Rune of the Mad King#recipe2",
+      "outputItemId": 36049,
+      "outcome": "UNKNOWN_QUANTITY",
+      "pathLabel": null
+     }
+    ],
+    "sameIngredientsElsewhere": [
+     "Recipe: Major Rune of the Mad King#recipe1",
+     "Recipe: Superior Rune of the Mad King#recipe1",
+     "Recipe: Major Rune of the Mad King#recipe3",
+     "Recipe: Major Sigil of the Night#recipe1",
+     "Recipe: Superior Sigil of the Night#recipe1"
+    ],
+    "otherTilesSameName": []
+   }
+  ]
+ },
+ {
+  "unit": "Attuned Lucce Seal (Infused) [OTHER]",
+  "recipes": [
+   {
+    "page": "Attuned Lucce Seal (Infused)#recipe1",
+    "served": {
+     "name": "Attuned Lucce Seal (Infused)",
+     "category": "OTHER",
+     "outcome": "FIXED",
+     "outputCount": 1,
+     "expectedMean": null,
+     "expectedMax": null,
+     "detailLayout": "COMPACT_WITH_STEP",
+     "pathLabel": "From Lucce Seal (Infused)",
+     "possibleOutputs": [],
+     "categoryIngredients": [],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Attuned_Lucce_Seal_%28Infused%29"
+    },
+    "ingredientIdsEmpty": false,
+    "wikiLinkTarget": "Attuned Lucce Seal (Infused)",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [
+     {
+      "page": "Attuned Lucce Seal (Infused)#recipe1",
+      "outputItemId": 76936,
+      "outcome": "FIXED",
+      "pathLabel": "From Lucce Seal (Infused)"
+     },
+     {
+      "page": "Attuned Lucce Seal (Infused)#recipe2",
+      "outputItemId": 76936,
+      "outcome": "FIXED",
+      "pathLabel": "From Attuned Lucce Seal"
+     }
+    ],
+    "sameIngredientsElsewhere": [],
+    "otherTilesSameName": []
+   },
+   {
+    "page": "Attuned Lucce Seal (Infused)#recipe2",
+    "served": {
+     "name": "Attuned Lucce Seal (Infused)",
+     "category": "OTHER",
+     "outcome": "FIXED",
+     "outputCount": 1,
+     "expectedMean": null,
+     "expectedMax": null,
+     "detailLayout": "COMPACT_WITH_STEP",
+     "pathLabel": "From Attuned Lucce Seal",
+     "possibleOutputs": [],
+     "categoryIngredients": [],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Attuned_Lucce_Seal_%28Infused%29"
+    },
+    "ingredientIdsEmpty": false,
+    "wikiLinkTarget": "Attuned Lucce Seal (Infused)",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [
+     {
+      "page": "Attuned Lucce Seal (Infused)#recipe1",
+      "outputItemId": 76936,
+      "outcome": "FIXED",
+      "pathLabel": "From Lucce Seal (Infused)"
+     },
+     {
+      "page": "Attuned Lucce Seal (Infused)#recipe2",
+      "outputItemId": 76936,
+      "outcome": "FIXED",
+      "pathLabel": "From Attuned Lucce Seal"
+     }
+    ],
+    "sameIngredientsElsewhere": [],
+    "otherTilesSameName": []
+   }
+  ]
+ }
+]

@@ -1,0 +1,179 @@
+[
+ {
+  "unit": "Attuned Mistborn Band (Infused) [OTHER]",
+  "recipes": [
+   {
+    "page": "Attuned Mistborn Band (Infused)#recipe1",
+    "served": {
+     "name": "Attuned Mistborn Band (Infused)",
+     "category": "OTHER",
+     "outcome": "FIXED",
+     "outputCount": 1,
+     "expectedMean": null,
+     "expectedMax": null,
+     "detailLayout": "COMPACT_WITH_STEP",
+     "pathLabel": "From Mistborn Band (Infused)",
+     "possibleOutputs": [],
+     "categoryIngredients": [],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Attuned_Mistborn_Band_%28Infused%29"
+    },
+    "ingredientIdsEmpty": false,
+    "wikiLinkTarget": "Attuned Mistborn Band (Infused)",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [
+     {
+      "page": "Attuned Mistborn Band (Infused)#recipe1",
+      "outputItemId": 90238,
+      "outcome": "FIXED",
+      "pathLabel": "From Mistborn Band (Infused)"
+     },
+     {
+      "page": "Attuned Mistborn Band (Infused)#recipe2",
+      "outputItemId": 90238,
+      "outcome": "FIXED",
+      "pathLabel": "From Attuned Mistborn Band"
+     }
+    ],
+    "sameIngredientsElsewhere": [],
+    "otherTilesSameName": []
+   },
+   {
+    "page": "Attuned Mistborn Band (Infused)#recipe2",
+    "served": {
+     "name": "Attuned Mistborn Band (Infused)",
+     "category": "OTHER",
+     "outcome": "FIXED",
+     "outputCount": 1,
+     "expectedMean": null,
+     "expectedMax": null,
+     "detailLayout": "COMPACT_WITH_STEP",
+     "pathLabel": "From Attuned Mistborn Band",
+     "possibleOutputs": [],
+     "categoryIngredients": [],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Attuned_Mistborn_Band_%28Infused%29"
+    },
+    "ingredientIdsEmpty": false,
+    "wikiLinkTarget": "Attuned Mistborn Band (Infused)",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [
+     {
+      "page": "Attuned Mistborn Band (Infused)#recipe1",
+      "outputItemId": 90238,
+      "outcome": "FIXED",
+      "pathLabel": "From Mistborn Band (Infused)"
+     },
+     {
+      "page": "Attuned Mistborn Band (Infused)#recipe2",
+      "outputItemId": 90238,
+      "outcome": "FIXED",
+      "pathLabel": "From Attuned Mistborn Band"
+     }
+    ],
+    "sameIngredientsElsewhere": [],
+    "otherTilesSameName": []
+   }
+  ]
+ },
+ {
+  "unit": "Pile of Crystalline Dust [MATERIALS]",
+  "recipes": [
+   {
+    "page": "Pile of Crystalline Dust#recipe1",
+    "served": {
+     "name": "Pile of Crystalline Dust",
+     "category": "MATERIALS",
+     "outcome": "EXPECTED",
+     "outputCount": 6,
+     "expectedMean": "23",
+     "expectedMax": 40,
+     "detailLayout": "COMPACT",
+     "pathLabel": null,
+     "possibleOutputs": [],
+     "categoryIngredients": [],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Pile_of_Crystalline_Dust"
+    },
+    "ingredientIdsEmpty": true,
+    "wikiLinkTarget": "Pile of Crystalline Dust",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [],
+    "sameIngredientsElsewhere": [],
+    "otherTilesSameName": []
+   }
+  ]
+ },
+ {
+  "unit": "Attuned Ralena's Band (Infused) [OTHER]",
+  "recipes": [
+   {
+    "page": "Attuned Ralena's Band (Infused)#recipe1",
+    "served": {
+     "name": "Attuned Ralena's Band (Infused)",
+     "category": "OTHER",
+     "outcome": "FIXED",
+     "outputCount": 1,
+     "expectedMean": null,
+     "expectedMax": null,
+     "detailLayout": "COMPACT_WITH_STEP",
+     "pathLabel": "From Ralena's Band (Infused)",
+     "possibleOutputs": [],
+     "categoryIngredients": [],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Attuned_Ralena%27s_Band_%28Infused%29"
+    },
+    "ingredientIdsEmpty": false,
+    "wikiLinkTarget": "Attuned Ralena's Band (Infused)",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [
+     {
+      "page": "Attuned Ralena's Band (Infused)#recipe1",
+      "outputItemId": 75175,
+      "outcome": "FIXED",
+      "pathLabel": "From Ralena's Band (Infused)"
+     },
+     {
+      "page": "Attuned Ralena's Band (Infused)#recipe2",
+      "outputItemId": 75175,
+      "outcome": "FIXED",
+      "pathLabel": "From Attuned Ralena's Band"
+     }
+    ],
+    "sameIngredientsElsewhere": [],
+    "otherTilesSameName": []
+   },
+   {
+    "page": "Attuned Ralena's Band (Infused)#recipe2",
+    "served": {
+     "name": "Attuned Ralena's Band (Infused)",
+     "category": "OTHER",
+     "outcome": "FIXED",
+     "outputCount": 1,
+     "expectedMean": null,
+     "expectedMax": null,
+     "detailLayout": "COMPACT_WITH_STEP",
+     "pathLabel": "From Attuned Ralena's Band",
+     "possibleOutputs": [],
+     "categoryIngredients": [],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Attuned_Ralena%27s_Band_%28Infused%29"
+    },
+    "ingredientIdsEmpty": false,
+    "wikiLinkTarget": "Attuned Ralena's Band (Infused)",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [
+     {
+      "page": "Attuned Ralena's Band (Infused)#recipe1",
+      "outputItemId": 75175,
+      "outcome": "FIXED",
+      "pathLabel": "From Ralena's Band (Infused)"
+     },
+     {
+      "page": "Attuned Ralena's Band (Infused)#recipe2",
+      "outputItemId": 75175,
+      "outcome": "FIXED",
+      "pathLabel": "From Attuned Ralena's Band"
+     }
+    ],
+    "sameIngredientsElsewhere": [],
+    "otherTilesSameName": []
+   }
+  ]
+ }
+]

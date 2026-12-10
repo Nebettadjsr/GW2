@@ -1,0 +1,1336 @@
+[
+ {
+  "unit": "Onyx Fragment [MATERIALS]",
+  "recipes": [
+   {
+    "page": "Onyx Fragment#recipe1",
+    "served": {
+     "name": "Onyx Fragment",
+     "category": "MATERIALS",
+     "outcome": "FIXED",
+     "outputCount": 1,
+     "expectedMean": null,
+     "expectedMax": null,
+     "detailLayout": "COMPACT",
+     "pathLabel": "2 × Onyx Sliver + Bottle of Elonian Wine",
+     "possibleOutputs": [],
+     "categoryIngredients": [],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Onyx_Fragment"
+    },
+    "ingredientIdsEmpty": false,
+    "wikiLinkTarget": "Onyx Fragment",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [
+     {
+      "page": "Onyx Fragment#recipe1",
+      "outputItemId": 24307,
+      "outcome": "FIXED",
+      "pathLabel": "2 × Onyx Sliver + Bottle of Elonian Wine"
+     },
+     {
+      "page": "Onyx Fragment#recipe2",
+      "outputItemId": 24307,
+      "outcome": "FIXED",
+      "pathLabel": "8 × Onyx Sliver + Mystic Binding Agent"
+     }
+    ],
+    "sameIngredientsElsewhere": [],
+    "otherTilesSameName": []
+   },
+   {
+    "page": "Onyx Fragment#recipe2",
+    "served": {
+     "name": "Onyx Fragment",
+     "category": "MATERIALS",
+     "outcome": "FIXED",
+     "outputCount": 4,
+     "expectedMean": null,
+     "expectedMax": null,
+     "detailLayout": "COMPACT",
+     "pathLabel": "8 × Onyx Sliver + Mystic Binding Agent",
+     "possibleOutputs": [],
+     "categoryIngredients": [],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Onyx_Fragment"
+    },
+    "ingredientIdsEmpty": false,
+    "wikiLinkTarget": "Onyx Fragment",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [
+     {
+      "page": "Onyx Fragment#recipe1",
+      "outputItemId": 24307,
+      "outcome": "FIXED",
+      "pathLabel": "2 × Onyx Sliver + Bottle of Elonian Wine"
+     },
+     {
+      "page": "Onyx Fragment#recipe2",
+      "outputItemId": 24307,
+      "outcome": "FIXED",
+      "pathLabel": "8 × Onyx Sliver + Mystic Binding Agent"
+     }
+    ],
+    "sameIngredientsElsewhere": [],
+    "otherTilesSameName": []
+   }
+  ]
+ },
+ {
+  "unit": "Chattering Skull [MATERIALS]",
+  "recipes": [
+   {
+    "page": "Chattering Skull#recipe1",
+    "served": {
+     "name": "Chattering Skull",
+     "category": "MATERIALS",
+     "outcome": "UNKNOWN_QUANTITY",
+     "outputCount": 2,
+     "expectedMean": null,
+     "expectedMax": null,
+     "detailLayout": "COMPACT",
+     "pathLabel": "Crude Salvage Kit + 2 × Nougat Center + 2 × Plastic Fangs",
+     "possibleOutputs": [],
+     "categoryIngredients": [],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Chattering_Skull"
+    },
+    "ingredientIdsEmpty": false,
+    "wikiLinkTarget": "Chattering Skull",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [
+     {
+      "page": "Chattering Skull#recipe1",
+      "outputItemId": 36060,
+      "outcome": "UNKNOWN_QUANTITY",
+      "pathLabel": "Crude Salvage Kit + 2 × Nougat Center + 2 × Plastic Fangs"
+     },
+     {
+      "page": "Chattering Skull#recipe2",
+      "outputItemId": 36060,
+      "outcome": "UNKNOWN_QUANTITY",
+      "pathLabel": "Basic Salvage Kit + 2 × Nougat Center + 2 × Plastic Fangs"
+     },
+     {
+      "page": "Chattering Skull#recipe3",
+      "outputItemId": 36060,
+      "outcome": "UNKNOWN_QUANTITY",
+      "pathLabel": "Research Kit + 5 × Nougat Center + 5 × Plastic Fangs"
+     },
+     {
+      "page": "Chattering Skull#recipe4",
+      "outputItemId": 36060,
+      "outcome": "UNKNOWN_QUANTITY",
+      "pathLabel": "Fine Salvage Kit + 5 × Nougat Center + 5 × Plastic Fangs"
+     },
+     {
+      "page": "Chattering Skull#recipe5",
+      "outputItemId": 36060,
+      "outcome": "UNKNOWN_QUANTITY",
+      "pathLabel": "Journeyman's Salvage Kit + 11 × Nougat Center + 11 × Plastic Fangs"
+     },
+     {
+      "page": "Chattering Skull#recipe6",
+      "outputItemId": 36060,
+      "outcome": "UNKNOWN_QUANTITY",
+      "pathLabel": "Master's Salvage Kit + 26 × Nougat Center + 26 × Plastic Fangs"
+     },
+     {
+      "page": "Chattering Skull#recipe7",
+      "outputItemId": 36060,
+      "outcome": "UNKNOWN_QUANTITY",
+      "pathLabel": "Mystic Salvage Kit + 26 × Nougat Center + 26 × Plastic Fangs"
+     }
+    ],
+    "sameIngredientsElsewhere": [],
+    "otherTilesSameName": []
+   },
+   {
+    "page": "Chattering Skull#recipe2",
+    "served": {
+     "name": "Chattering Skull",
+     "category": "MATERIALS",
+     "outcome": "UNKNOWN_QUANTITY",
+     "outputCount": 3,
+     "expectedMean": null,
+     "expectedMax": null,
+     "detailLayout": "COMPACT",
+     "pathLabel": "Basic Salvage Kit + 2 × Nougat Center + 2 × Plastic Fangs",
+     "possibleOutputs": [],
+     "categoryIngredients": [],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Chattering_Skull"
+    },
+    "ingredientIdsEmpty": false,
+    "wikiLinkTarget": "Chattering Skull",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [
+     {
+      "page": "Chattering Skull#recipe1",
+      "outputItemId": 36060,
+      "outcome": "UNKNOWN_QUANTITY",
+      "pathLabel": "Crude Salvage Kit + 2 × Nougat Center + 2 × Plastic Fangs"
+     },
+     {
+      "page": "Chattering Skull#recipe2",
+      "outputItemId": 36060,
+      "outcome": "UNKNOWN_QUANTITY",
+      "pathLabel": "Basic Salvage Kit + 2 × Nougat Center + 2 × Plastic Fangs"
+     },
+     {
+      "page": "Chattering Skull#recipe3",
+      "outputItemId": 36060,
+      "outcome": "UNKNOWN_QUANTITY",
+      "pathLabel": "Research Kit + 5 × Nougat Center + 5 × Plastic Fangs"
+     },
+     {
+      "page": "Chattering Skull#recipe4",
+      "outputItemId": 36060,
+      "outcome": "UNKNOWN_QUANTITY",
+      "pathLabel": "Fine Salvage Kit + 5 × Nougat Center + 5 × Plastic Fangs"
+     },
+     {
+      "page": "Chattering Skull#recipe5",
+      "outputItemId": 36060,
+      "outcome": "UNKNOWN_QUANTITY",
+      "pathLabel": "Journeyman's Salvage Kit + 11 × Nougat Center + 11 × Plastic Fangs"
+     },
+     {
+      "page": "Chattering Skull#recipe6",
+      "outputItemId": 36060,
+      "outcome": "UNKNOWN_QUANTITY",
+      "pathLabel": "Master's Salvage Kit + 26 × Nougat Center + 26 × Plastic Fangs"
+     },
+     {
+      "page": "Chattering Skull#recipe7",
+      "outputItemId": 36060,
+      "outcome": "UNKNOWN_QUANTITY",
+      "pathLabel": "Mystic Salvage Kit + 26 × Nougat Center + 26 × Plastic Fangs"
+     }
+    ],
+    "sameIngredientsElsewhere": [],
+    "otherTilesSameName": []
+   },
+   {
+    "page": "Chattering Skull#recipe3",
+    "served": {
+     "name": "Chattering Skull",
+     "category": "MATERIALS",
+     "outcome": "UNKNOWN_QUANTITY",
+     "outputCount": 7,
+     "expectedMean": null,
+     "expectedMax": null,
+     "detailLayout": "COMPACT",
+     "pathLabel": "Research Kit + 5 × Nougat Center + 5 × Plastic Fangs",
+     "possibleOutputs": [],
+     "categoryIngredients": [],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Chattering_Skull"
+    },
+    "ingredientIdsEmpty": false,
+    "wikiLinkTarget": "Chattering Skull",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [
+     {
+      "page": "Chattering Skull#recipe1",
+      "outputItemId": 36060,
+      "outcome": "UNKNOWN_QUANTITY",
+      "pathLabel": "Crude Salvage Kit + 2 × Nougat Center + 2 × Plastic Fangs"
+     },
+     {
+      "page": "Chattering Skull#recipe2",
+      "outputItemId": 36060,
+      "outcome": "UNKNOWN_QUANTITY",
+      "pathLabel": "Basic Salvage Kit + 2 × Nougat Center + 2 × Plastic Fangs"
+     },
+     {
+      "page": "Chattering Skull#recipe3",
+      "outputItemId": 36060,
+      "outcome": "UNKNOWN_QUANTITY",
+      "pathLabel": "Research Kit + 5 × Nougat Center + 5 × Plastic Fangs"
+     },
+     {
+      "page": "Chattering Skull#recipe4",
+      "outputItemId": 36060,
+      "outcome": "UNKNOWN_QUANTITY",
+      "pathLabel": "Fine Salvage Kit + 5 × Nougat Center + 5 × Plastic Fangs"
+     },
+     {
+      "page": "Chattering Skull#recipe5",
+      "outputItemId": 36060,
+      "outcome": "UNKNOWN_QUANTITY",
+      "pathLabel": "Journeyman's Salvage Kit + 11 × Nougat Center + 11 × Plastic Fangs"
+     },
+     {
+      "page": "Chattering Skull#recipe6",
+      "outputItemId": 36060,
+      "outcome": "UNKNOWN_QUANTITY",
+      "pathLabel": "Master's Salvage Kit + 26 × Nougat Center + 26 × Plastic Fangs"
+     },
+     {
+      "page": "Chattering Skull#recipe7",
+      "outputItemId": 36060,
+      "outcome": "UNKNOWN_QUANTITY",
+      "pathLabel": "Mystic Salvage Kit + 26 × Nougat Center + 26 × Plastic Fangs"
+     }
+    ],
+    "sameIngredientsElsewhere": [],
+    "otherTilesSameName": []
+   },
+   {
+    "page": "Chattering Skull#recipe4",
+    "served": {
+     "name": "Chattering Skull",
+     "category": "MATERIALS",
+     "outcome": "UNKNOWN_QUANTITY",
+     "outputCount": 8,
+     "expectedMean": null,
+     "expectedMax": null,
+     "detailLayout": "COMPACT",
+     "pathLabel": "Fine Salvage Kit + 5 × Nougat Center + 5 × Plastic Fangs",
+     "possibleOutputs": [],
+     "categoryIngredients": [],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Chattering_Skull"
+    },
+    "ingredientIdsEmpty": false,
+    "wikiLinkTarget": "Chattering Skull",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [
+     {
+      "page": "Chattering Skull#recipe1",
+      "outputItemId": 36060,
+      "outcome": "UNKNOWN_QUANTITY",
+      "pathLabel": "Crude Salvage Kit + 2 × Nougat Center + 2 × Plastic Fangs"
+     },
+     {
+      "page": "Chattering Skull#recipe2",
+      "outputItemId": 36060,
+      "outcome": "UNKNOWN_QUANTITY",
+      "pathLabel": "Basic Salvage Kit + 2 × Nougat Center + 2 × Plastic Fangs"
+     },
+     {
+      "page": "Chattering Skull#recipe3",
+      "outputItemId": 36060,
+      "outcome": "UNKNOWN_QUANTITY",
+      "pathLabel": "Research Kit + 5 × Nougat Center + 5 × Plastic Fangs"
+     },
+     {
+      "page": "Chattering Skull#recipe4",
+      "outputItemId": 36060,
+      "outcome": "UNKNOWN_QUANTITY",
+      "pathLabel": "Fine Salvage Kit + 5 × Nougat Center + 5 × Plastic Fangs"
+     },
+     {
+      "page": "Chattering Skull#recipe5",
+      "outputItemId": 36060,
+      "outcome": "UNKNOWN_QUANTITY",
+      "pathLabel": "Journeyman's Salvage Kit + 11 × Nougat Center + 11 × Plastic Fangs"
+     },
+     {
+      "page": "Chattering Skull#recipe6",
+      "outputItemId": 36060,
+      "outcome": "UNKNOWN_QUANTITY",
+      "pathLabel": "Master's Salvage Kit + 26 × Nougat Center + 26 × Plastic Fangs"
+     },
+     {
+      "page": "Chattering Skull#recipe7",
+      "outputItemId": 36060,
+      "outcome": "UNKNOWN_QUANTITY",
+      "pathLabel": "Mystic Salvage Kit + 26 × Nougat Center + 26 × Plastic Fangs"
+     }
+    ],
+    "sameIngredientsElsewhere": [],
+    "otherTilesSameName": []
+   },
+   {
+    "page": "Chattering Skull#recipe5",
+    "served": {
+     "name": "Chattering Skull",
+     "category": "MATERIALS",
+     "outcome": "UNKNOWN_QUANTITY",
+     "outputCount": 18,
+     "expectedMean": null,
+     "expectedMax": null,
+     "detailLayout": "COMPACT",
+     "pathLabel": "Journeyman's Salvage Kit + 11 × Nougat Center + 11 × Plastic Fangs",
+     "possibleOutputs": [],
+     "categoryIngredients": [],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Chattering_Skull"
+    },
+    "ingredientIdsEmpty": false,
+    "wikiLinkTarget": "Chattering Skull",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [
+     {
+      "page": "Chattering Skull#recipe1",
+      "outputItemId": 36060,
+      "outcome": "UNKNOWN_QUANTITY",
+      "pathLabel": "Crude Salvage Kit + 2 × Nougat Center + 2 × Plastic Fangs"
+     },
+     {
+      "page": "Chattering Skull#recipe2",
+      "outputItemId": 36060,
+      "outcome": "UNKNOWN_QUANTITY",
+      "pathLabel": "Basic Salvage Kit + 2 × Nougat Center + 2 × Plastic Fangs"
+     },
+     {
+      "page": "Chattering Skull#recipe3",
+      "outputItemId": 36060,
+      "outcome": "UNKNOWN_QUANTITY",
+      "pathLabel": "Research Kit + 5 × Nougat Center + 5 × Plastic Fangs"
+     },
+     {
+      "page": "Chattering Skull#recipe4",
+      "outputItemId": 36060,
+      "outcome": "UNKNOWN_QUANTITY",
+      "pathLabel": "Fine Salvage Kit + 5 × Nougat Center + 5 × Plastic Fangs"
+     },
+     {
+      "page": "Chattering Skull#recipe5",
+      "outputItemId": 36060,
+      "outcome": "UNKNOWN_QUANTITY",
+      "pathLabel": "Journeyman's Salvage Kit + 11 × Nougat Center + 11 × Plastic Fangs"
+     },
+     {
+      "page": "Chattering Skull#recipe6",
+      "outputItemId": 36060,
+      "outcome": "UNKNOWN_QUANTITY",
+      "pathLabel": "Master's Salvage Kit + 26 × Nougat Center + 26 × Plastic Fangs"
+     },
+     {
+      "page": "Chattering Skull#recipe7",
+      "outputItemId": 36060,
+      "outcome": "UNKNOWN_QUANTITY",
+      "pathLabel": "Mystic Salvage Kit + 26 × Nougat Center + 26 × Plastic Fangs"
+     }
+    ],
+    "sameIngredientsElsewhere": [],
+    "otherTilesSameName": []
+   },
+   {
+    "page": "Chattering Skull#recipe6",
+    "served": {
+     "name": "Chattering Skull",
+     "category": "MATERIALS",
+     "outcome": "UNKNOWN_QUANTITY",
+     "outputCount": 45,
+     "expectedMean": null,
+     "expectedMax": null,
+     "detailLayout": "COMPACT",
+     "pathLabel": "Master's Salvage Kit + 26 × Nougat Center + 26 × Plastic Fangs",
+     "possibleOutputs": [],
+     "categoryIngredients": [],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Chattering_Skull"
+    },
+    "ingredientIdsEmpty": false,
+    "wikiLinkTarget": "Chattering Skull",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [
+     {
+      "page": "Chattering Skull#recipe1",
+      "outputItemId": 36060,
+      "outcome": "UNKNOWN_QUANTITY",
+      "pathLabel": "Crude Salvage Kit + 2 × Nougat Center + 2 × Plastic Fangs"
+     },
+     {
+      "page": "Chattering Skull#recipe2",
+      "outputItemId": 36060,
+      "outcome": "UNKNOWN_QUANTITY",
+      "pathLabel": "Basic Salvage Kit + 2 × Nougat Center + 2 × Plastic Fangs"
+     },
+     {
+      "page": "Chattering Skull#recipe3",
+      "outputItemId": 36060,
+      "outcome": "UNKNOWN_QUANTITY",
+      "pathLabel": "Research Kit + 5 × Nougat Center + 5 × Plastic Fangs"
+     },
+     {
+      "page": "Chattering Skull#recipe4",
+      "outputItemId": 36060,
+      "outcome": "UNKNOWN_QUANTITY",
+      "pathLabel": "Fine Salvage Kit + 5 × Nougat Center + 5 × Plastic Fangs"
+     },
+     {
+      "page": "Chattering Skull#recipe5",
+      "outputItemId": 36060,
+      "outcome": "UNKNOWN_QUANTITY",
+      "pathLabel": "Journeyman's Salvage Kit + 11 × Nougat Center + 11 × Plastic Fangs"
+     },
+     {
+      "page": "Chattering Skull#recipe6",
+      "outputItemId": 36060,
+      "outcome": "UNKNOWN_QUANTITY",
+      "pathLabel": "Master's Salvage Kit + 26 × Nougat Center + 26 × Plastic Fangs"
+     },
+     {
+      "page": "Chattering Skull#recipe7",
+      "outputItemId": 36060,
+      "outcome": "UNKNOWN_QUANTITY",
+      "pathLabel": "Mystic Salvage Kit + 26 × Nougat Center + 26 × Plastic Fangs"
+     }
+    ],
+    "sameIngredientsElsewhere": [],
+    "otherTilesSameName": []
+   },
+   {
+    "page": "Chattering Skull#recipe7",
+    "served": {
+     "name": "Chattering Skull",
+     "category": "MATERIALS",
+     "outcome": "UNKNOWN_QUANTITY",
+     "outputCount": 45,
+     "expectedMean": null,
+     "expectedMax": null,
+     "detailLayout": "COMPACT_WITH_STEP",
+     "pathLabel": "Mystic Salvage Kit + 26 × Nougat Center + 26 × Plastic Fangs",
+     "possibleOutputs": [],
+     "categoryIngredients": [],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Chattering_Skull"
+    },
+    "ingredientIdsEmpty": false,
+    "wikiLinkTarget": "Chattering Skull",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [
+     {
+      "page": "Chattering Skull#recipe1",
+      "outputItemId": 36060,
+      "outcome": "UNKNOWN_QUANTITY",
+      "pathLabel": "Crude Salvage Kit + 2 × Nougat Center + 2 × Plastic Fangs"
+     },
+     {
+      "page": "Chattering Skull#recipe2",
+      "outputItemId": 36060,
+      "outcome": "UNKNOWN_QUANTITY",
+      "pathLabel": "Basic Salvage Kit + 2 × Nougat Center + 2 × Plastic Fangs"
+     },
+     {
+      "page": "Chattering Skull#recipe3",
+      "outputItemId": 36060,
+      "outcome": "UNKNOWN_QUANTITY",
+      "pathLabel": "Research Kit + 5 × Nougat Center + 5 × Plastic Fangs"
+     },
+     {
+      "page": "Chattering Skull#recipe4",
+      "outputItemId": 36060,
+      "outcome": "UNKNOWN_QUANTITY",
+      "pathLabel": "Fine Salvage Kit + 5 × Nougat Center + 5 × Plastic Fangs"
+     },
+     {
+      "page": "Chattering Skull#recipe5",
+      "outputItemId": 36060,
+      "outcome": "UNKNOWN_QUANTITY",
+      "pathLabel": "Journeyman's Salvage Kit + 11 × Nougat Center + 11 × Plastic Fangs"
+     },
+     {
+      "page": "Chattering Skull#recipe6",
+      "outputItemId": 36060,
+      "outcome": "UNKNOWN_QUANTITY",
+      "pathLabel": "Master's Salvage Kit + 26 × Nougat Center + 26 × Plastic Fangs"
+     },
+     {
+      "page": "Chattering Skull#recipe7",
+      "outputItemId": 36060,
+      "outcome": "UNKNOWN_QUANTITY",
+      "pathLabel": "Mystic Salvage Kit + 26 × Nougat Center + 26 × Plastic Fangs"
+     }
+    ],
+    "sameIngredientsElsewhere": [],
+    "otherTilesSameName": []
+   }
+  ]
+ },
+ {
+  "unit": "Molten Core [MATERIALS]",
+  "recipes": [
+   {
+    "page": "Molten Core#recipe1",
+    "served": {
+     "name": "Molten Core",
+     "category": "MATERIALS",
+     "outcome": "FIXED",
+     "outputCount": 1,
+     "expectedMean": null,
+     "expectedMax": null,
+     "detailLayout": "COMPACT",
+     "pathLabel": "2 × Molten Shard + Bottle of Elonian Wine",
+     "possibleOutputs": [],
+     "categoryIngredients": [],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Molten_Core"
+    },
+    "ingredientIdsEmpty": false,
+    "wikiLinkTarget": "Molten Core",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [
+     {
+      "page": "Molten Core#recipe1",
+      "outputItemId": 24314,
+      "outcome": "FIXED",
+      "pathLabel": "2 × Molten Shard + Bottle of Elonian Wine"
+     },
+     {
+      "page": "Molten Core#recipe2",
+      "outputItemId": 24314,
+      "outcome": "FIXED",
+      "pathLabel": "4 × Molten Shard + Mystic Binding Agent"
+     }
+    ],
+    "sameIngredientsElsewhere": [],
+    "otherTilesSameName": []
+   },
+   {
+    "page": "Molten Core#recipe2",
+    "served": {
+     "name": "Molten Core",
+     "category": "MATERIALS",
+     "outcome": "FIXED",
+     "outputCount": 2,
+     "expectedMean": null,
+     "expectedMax": null,
+     "detailLayout": "COMPACT",
+     "pathLabel": "4 × Molten Shard + Mystic Binding Agent",
+     "possibleOutputs": [],
+     "categoryIngredients": [],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Molten_Core"
+    },
+    "ingredientIdsEmpty": false,
+    "wikiLinkTarget": "Molten Core",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [
+     {
+      "page": "Molten Core#recipe1",
+      "outputItemId": 24314,
+      "outcome": "FIXED",
+      "pathLabel": "2 × Molten Shard + Bottle of Elonian Wine"
+     },
+     {
+      "page": "Molten Core#recipe2",
+      "outputItemId": 24314,
+      "outcome": "FIXED",
+      "pathLabel": "4 × Molten Shard + Mystic Binding Agent"
+     }
+    ],
+    "sameIngredientsElsewhere": [],
+    "otherTilesSameName": []
+   }
+  ]
+ },
+ {
+  "unit": "Attuned Khilbron's Phylactery (Infused) [OTHER]",
+  "recipes": [
+   {
+    "page": "Attuned Khilbron's Phylactery (Infused)#recipe1",
+    "served": {
+     "name": "Attuned Khilbron's Phylactery (Infused)",
+     "category": "OTHER",
+     "outcome": "FIXED",
+     "outputCount": 1,
+     "expectedMean": null,
+     "expectedMax": null,
+     "detailLayout": "COMPACT_WITH_STEP",
+     "pathLabel": "From Khilbron's Phylactery (Infused)",
+     "possibleOutputs": [],
+     "categoryIngredients": [],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Attuned_Khilbron%27s_Phylactery_%28Infused%29"
+    },
+    "ingredientIdsEmpty": false,
+    "wikiLinkTarget": "Attuned Khilbron's Phylactery (Infused)",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [
+     {
+      "page": "Attuned Khilbron's Phylactery (Infused)#recipe1",
+      "outputItemId": 70554,
+      "outcome": "FIXED",
+      "pathLabel": "From Khilbron's Phylactery (Infused)"
+     },
+     {
+      "page": "Attuned Khilbron's Phylactery (Infused)#recipe2",
+      "outputItemId": 70554,
+      "outcome": "FIXED",
+      "pathLabel": "From Attuned Khilbron's Phylactery"
+     }
+    ],
+    "sameIngredientsElsewhere": [],
+    "otherTilesSameName": []
+   },
+   {
+    "page": "Attuned Khilbron's Phylactery (Infused)#recipe2",
+    "served": {
+     "name": "Attuned Khilbron's Phylactery (Infused)",
+     "category": "OTHER",
+     "outcome": "FIXED",
+     "outputCount": 1,
+     "expectedMean": null,
+     "expectedMax": null,
+     "detailLayout": "COMPACT_WITH_STEP",
+     "pathLabel": "From Attuned Khilbron's Phylactery",
+     "possibleOutputs": [],
+     "categoryIngredients": [],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Attuned_Khilbron%27s_Phylactery_%28Infused%29"
+    },
+    "ingredientIdsEmpty": false,
+    "wikiLinkTarget": "Attuned Khilbron's Phylactery (Infused)",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [
+     {
+      "page": "Attuned Khilbron's Phylactery (Infused)#recipe1",
+      "outputItemId": 70554,
+      "outcome": "FIXED",
+      "pathLabel": "From Khilbron's Phylactery (Infused)"
+     },
+     {
+      "page": "Attuned Khilbron's Phylactery (Infused)#recipe2",
+      "outputItemId": 70554,
+      "outcome": "FIXED",
+      "pathLabel": "From Attuned Khilbron's Phylactery"
+     }
+    ],
+    "sameIngredientsElsewhere": [],
+    "otherTilesSameName": []
+   }
+  ]
+ },
+ {
+  "unit": "Recipe: Superior Sigil of the Night [OTHER]",
+  "recipes": [
+   {
+    "page": "Recipe: Superior Sigil of the Night#recipe1",
+    "served": {
+     "name": "Recipe: Superior Sigil of the Night",
+     "category": "OTHER",
+     "outcome": "UNKNOWN_QUANTITY",
+     "outputCount": 1,
+     "expectedMean": null,
+     "expectedMax": null,
+     "detailLayout": "COMPACT",
+     "pathLabel": null,
+     "possibleOutputs": [],
+     "categoryIngredients": [],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Recipe%3A_Superior_Sigil_of_the_Night"
+    },
+    "ingredientIdsEmpty": false,
+    "wikiLinkTarget": "Recipe: Superior Sigil of the Night",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [],
+    "sameIngredientsElsewhere": [
+     "Recipe: Major Rune of the Mad King#recipe1",
+     "Recipe: Superior Rune of the Mad King#recipe1",
+     "Recipe: Major Rune of the Mad King#recipe3",
+     "Recipe: Major Rune of the Mad King#recipe2",
+     "Recipe: Major Sigil of the Night#recipe1"
+    ],
+    "otherTilesSameName": []
+   }
+  ]
+ },
+ {
+  "unit": "Gossamer Scrap [MATERIALS]",
+  "recipes": [
+   {
+    "page": "Gossamer Scrap#recipe1",
+    "served": {
+     "name": "Gossamer Scrap",
+     "category": "MATERIALS",
+     "outcome": "EXPECTED",
+     "outputCount": 10,
+     "expectedMean": "18.92",
+     "expectedMax": 40,
+     "detailLayout": "COMPACT",
+     "pathLabel": null,
+     "possibleOutputs": [],
+     "categoryIngredients": [],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Gossamer_Scrap"
+    },
+    "ingredientIdsEmpty": true,
+    "wikiLinkTarget": "Gossamer Scrap",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [],
+    "sameIngredientsElsewhere": [],
+    "otherTilesSameName": []
+   }
+  ]
+ },
+ {
+  "unit": "Attuned Palawa Joko's Finger Cuff (Infused) [OTHER]",
+  "recipes": [
+   {
+    "page": "Attuned Palawa Joko's Finger Cuff (Infused)#recipe1",
+    "served": {
+     "name": "Attuned Palawa Joko's Finger Cuff (Infused)",
+     "category": "OTHER",
+     "outcome": "FIXED",
+     "outputCount": 1,
+     "expectedMean": null,
+     "expectedMax": null,
+     "detailLayout": "COMPACT_WITH_STEP",
+     "pathLabel": "From Palawa Joko's Finger Cuff (Infused)",
+     "possibleOutputs": [],
+     "categoryIngredients": [],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Attuned_Palawa_Joko%27s_Finger_Cuff_%28Infused%29"
+    },
+    "ingredientIdsEmpty": false,
+    "wikiLinkTarget": "Attuned Palawa Joko's Finger Cuff (Infused)",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [
+     {
+      "page": "Attuned Palawa Joko's Finger Cuff (Infused)#recipe1",
+      "outputItemId": 75943,
+      "outcome": "FIXED",
+      "pathLabel": "From Palawa Joko's Finger Cuff (Infused)"
+     },
+     {
+      "page": "Attuned Palawa Joko's Finger Cuff (Infused)#recipe2",
+      "outputItemId": 75943,
+      "outcome": "FIXED",
+      "pathLabel": "From Attuned Palawa Joko's Finger Cuff"
+     }
+    ],
+    "sameIngredientsElsewhere": [],
+    "otherTilesSameName": []
+   },
+   {
+    "page": "Attuned Palawa Joko's Finger Cuff (Infused)#recipe2",
+    "served": {
+     "name": "Attuned Palawa Joko's Finger Cuff (Infused)",
+     "category": "OTHER",
+     "outcome": "FIXED",
+     "outputCount": 1,
+     "expectedMean": null,
+     "expectedMax": null,
+     "detailLayout": "COMPACT_WITH_STEP",
+     "pathLabel": "From Attuned Palawa Joko's Finger Cuff",
+     "possibleOutputs": [],
+     "categoryIngredients": [],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Attuned_Palawa_Joko%27s_Finger_Cuff_%28Infused%29"
+    },
+    "ingredientIdsEmpty": false,
+    "wikiLinkTarget": "Attuned Palawa Joko's Finger Cuff (Infused)",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [
+     {
+      "page": "Attuned Palawa Joko's Finger Cuff (Infused)#recipe1",
+      "outputItemId": 75943,
+      "outcome": "FIXED",
+      "pathLabel": "From Palawa Joko's Finger Cuff (Infused)"
+     },
+     {
+      "page": "Attuned Palawa Joko's Finger Cuff (Infused)#recipe2",
+      "outputItemId": 75943,
+      "outcome": "FIXED",
+      "pathLabel": "From Attuned Palawa Joko's Finger Cuff"
+     }
+    ],
+    "sameIngredientsElsewhere": [],
+    "otherTilesSameName": []
+   }
+  ]
+ },
+ {
+  "unit": "Plastic Fangs [MATERIALS]",
+  "recipes": [
+   {
+    "page": "Plastic Fangs#recipe1",
+    "served": {
+     "name": "Plastic Fangs",
+     "category": "MATERIALS",
+     "outcome": "FIXED",
+     "outputCount": 2,
+     "expectedMean": null,
+     "expectedMax": null,
+     "detailLayout": "COMPACT",
+     "pathLabel": "Crude Salvage Kit + 2 × Chattering Skull + 2 × Nougat Center",
+     "possibleOutputs": [],
+     "categoryIngredients": [],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Plastic_Fangs"
+    },
+    "ingredientIdsEmpty": false,
+    "wikiLinkTarget": "Plastic Fangs",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [
+     {
+      "page": "Plastic Fangs#recipe1",
+      "outputItemId": 36059,
+      "outcome": "FIXED",
+      "pathLabel": "Crude Salvage Kit + 2 × Chattering Skull + 2 × Nougat Center"
+     },
+     {
+      "page": "Plastic Fangs#recipe2",
+      "outputItemId": 36059,
+      "outcome": "UNKNOWN_QUANTITY",
+      "pathLabel": "Basic Salvage Kit + 2 × Chattering Skull + 2 × Nougat Center"
+     },
+     {
+      "page": "Plastic Fangs#recipe3",
+      "outputItemId": 36059,
+      "outcome": "UNKNOWN_QUANTITY",
+      "pathLabel": "Research Kit + 5 × Chattering Skull + 5 × Nougat Center"
+     },
+     {
+      "page": "Plastic Fangs#recipe4",
+      "outputItemId": 36059,
+      "outcome": "UNKNOWN_QUANTITY",
+      "pathLabel": "Fine Salvage Kit + 5 × Chattering Skull + 5 × Nougat Center"
+     },
+     {
+      "page": "Plastic Fangs#recipe5",
+      "outputItemId": 36059,
+      "outcome": "UNKNOWN_QUANTITY",
+      "pathLabel": "Journeyman's Salvage Kit + 11 × Chattering Skull + 11 × Nougat Center"
+     },
+     {
+      "page": "Plastic Fangs#recipe6",
+      "outputItemId": 36059,
+      "outcome": "UNKNOWN_QUANTITY",
+      "pathLabel": "Master's Salvage Kit + 26 × Chattering Skull + 26 × Nougat Center"
+     },
+     {
+      "page": "Plastic Fangs#recipe7",
+      "outputItemId": 36059,
+      "outcome": "UNKNOWN_QUANTITY",
+      "pathLabel": "Mystic Salvage Kit + 26 × Nougat Center + 26 × Chattering Skull"
+     }
+    ],
+    "sameIngredientsElsewhere": [],
+    "otherTilesSameName": []
+   },
+   {
+    "page": "Plastic Fangs#recipe2",
+    "served": {
+     "name": "Plastic Fangs",
+     "category": "MATERIALS",
+     "outcome": "UNKNOWN_QUANTITY",
+     "outputCount": 3,
+     "expectedMean": null,
+     "expectedMax": null,
+     "detailLayout": "COMPACT",
+     "pathLabel": "Basic Salvage Kit + 2 × Chattering Skull + 2 × Nougat Center",
+     "possibleOutputs": [],
+     "categoryIngredients": [],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Plastic_Fangs"
+    },
+    "ingredientIdsEmpty": false,
+    "wikiLinkTarget": "Plastic Fangs",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [
+     {
+      "page": "Plastic Fangs#recipe1",
+      "outputItemId": 36059,
+      "outcome": "FIXED",
+      "pathLabel": "Crude Salvage Kit + 2 × Chattering Skull + 2 × Nougat Center"
+     },
+     {
+      "page": "Plastic Fangs#recipe2",
+      "outputItemId": 36059,
+      "outcome": "UNKNOWN_QUANTITY",
+      "pathLabel": "Basic Salvage Kit + 2 × Chattering Skull + 2 × Nougat Center"
+     },
+     {
+      "page": "Plastic Fangs#recipe3",
+      "outputItemId": 36059,
+      "outcome": "UNKNOWN_QUANTITY",
+      "pathLabel": "Research Kit + 5 × Chattering Skull + 5 × Nougat Center"
+     },
+     {
+      "page": "Plastic Fangs#recipe4",
+      "outputItemId": 36059,
+      "outcome": "UNKNOWN_QUANTITY",
+      "pathLabel": "Fine Salvage Kit + 5 × Chattering Skull + 5 × Nougat Center"
+     },
+     {
+      "page": "Plastic Fangs#recipe5",
+      "outputItemId": 36059,
+      "outcome": "UNKNOWN_QUANTITY",
+      "pathLabel": "Journeyman's Salvage Kit + 11 × Chattering Skull + 11 × Nougat Center"
+     },
+     {
+      "page": "Plastic Fangs#recipe6",
+      "outputItemId": 36059,
+      "outcome": "UNKNOWN_QUANTITY",
+      "pathLabel": "Master's Salvage Kit + 26 × Chattering Skull + 26 × Nougat Center"
+     },
+     {
+      "page": "Plastic Fangs#recipe7",
+      "outputItemId": 36059,
+      "outcome": "UNKNOWN_QUANTITY",
+      "pathLabel": "Mystic Salvage Kit + 26 × Nougat Center + 26 × Chattering Skull"
+     }
+    ],
+    "sameIngredientsElsewhere": [],
+    "otherTilesSameName": []
+   },
+   {
+    "page": "Plastic Fangs#recipe3",
+    "served": {
+     "name": "Plastic Fangs",
+     "category": "MATERIALS",
+     "outcome": "UNKNOWN_QUANTITY",
+     "outputCount": 7,
+     "expectedMean": null,
+     "expectedMax": null,
+     "detailLayout": "COMPACT",
+     "pathLabel": "Research Kit + 5 × Chattering Skull + 5 × Nougat Center",
+     "possibleOutputs": [],
+     "categoryIngredients": [],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Plastic_Fangs"
+    },
+    "ingredientIdsEmpty": false,
+    "wikiLinkTarget": "Plastic Fangs",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [
+     {
+      "page": "Plastic Fangs#recipe1",
+      "outputItemId": 36059,
+      "outcome": "FIXED",
+      "pathLabel": "Crude Salvage Kit + 2 × Chattering Skull + 2 × Nougat Center"
+     },
+     {
+      "page": "Plastic Fangs#recipe2",
+      "outputItemId": 36059,
+      "outcome": "UNKNOWN_QUANTITY",
+      "pathLabel": "Basic Salvage Kit + 2 × Chattering Skull + 2 × Nougat Center"
+     },
+     {
+      "page": "Plastic Fangs#recipe3",
+      "outputItemId": 36059,
+      "outcome": "UNKNOWN_QUANTITY",
+      "pathLabel": "Research Kit + 5 × Chattering Skull + 5 × Nougat Center"
+     },
+     {
+      "page": "Plastic Fangs#recipe4",
+      "outputItemId": 36059,
+      "outcome": "UNKNOWN_QUANTITY",
+      "pathLabel": "Fine Salvage Kit + 5 × Chattering Skull + 5 × Nougat Center"
+     },
+     {
+      "page": "Plastic Fangs#recipe5",
+      "outputItemId": 36059,
+      "outcome": "UNKNOWN_QUANTITY",
+      "pathLabel": "Journeyman's Salvage Kit + 11 × Chattering Skull + 11 × Nougat Center"
+     },
+     {
+      "page": "Plastic Fangs#recipe6",
+      "outputItemId": 36059,
+      "outcome": "UNKNOWN_QUANTITY",
+      "pathLabel": "Master's Salvage Kit + 26 × Chattering Skull + 26 × Nougat Center"
+     },
+     {
+      "page": "Plastic Fangs#recipe7",
+      "outputItemId": 36059,
+      "outcome": "UNKNOWN_QUANTITY",
+      "pathLabel": "Mystic Salvage Kit + 26 × Nougat Center + 26 × Chattering Skull"
+     }
+    ],
+    "sameIngredientsElsewhere": [],
+    "otherTilesSameName": []
+   },
+   {
+    "page": "Plastic Fangs#recipe4",
+    "served": {
+     "name": "Plastic Fangs",
+     "category": "MATERIALS",
+     "outcome": "UNKNOWN_QUANTITY",
+     "outputCount": 8,
+     "expectedMean": null,
+     "expectedMax": null,
+     "detailLayout": "COMPACT",
+     "pathLabel": "Fine Salvage Kit + 5 × Chattering Skull + 5 × Nougat Center",
+     "possibleOutputs": [],
+     "categoryIngredients": [],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Plastic_Fangs"
+    },
+    "ingredientIdsEmpty": false,
+    "wikiLinkTarget": "Plastic Fangs",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [
+     {
+      "page": "Plastic Fangs#recipe1",
+      "outputItemId": 36059,
+      "outcome": "FIXED",
+      "pathLabel": "Crude Salvage Kit + 2 × Chattering Skull + 2 × Nougat Center"
+     },
+     {
+      "page": "Plastic Fangs#recipe2",
+      "outputItemId": 36059,
+      "outcome": "UNKNOWN_QUANTITY",
+      "pathLabel": "Basic Salvage Kit + 2 × Chattering Skull + 2 × Nougat Center"
+     },
+     {
+      "page": "Plastic Fangs#recipe3",
+      "outputItemId": 36059,
+      "outcome": "UNKNOWN_QUANTITY",
+      "pathLabel": "Research Kit + 5 × Chattering Skull + 5 × Nougat Center"
+     },
+     {
+      "page": "Plastic Fangs#recipe4",
+      "outputItemId": 36059,
+      "outcome": "UNKNOWN_QUANTITY",
+      "pathLabel": "Fine Salvage Kit + 5 × Chattering Skull + 5 × Nougat Center"
+     },
+     {
+      "page": "Plastic Fangs#recipe5",
+      "outputItemId": 36059,
+      "outcome": "UNKNOWN_QUANTITY",
+      "pathLabel": "Journeyman's Salvage Kit + 11 × Chattering Skull + 11 × Nougat Center"
+     },
+     {
+      "page": "Plastic Fangs#recipe6",
+      "outputItemId": 36059,
+      "outcome": "UNKNOWN_QUANTITY",
+      "pathLabel": "Master's Salvage Kit + 26 × Chattering Skull + 26 × Nougat Center"
+     },
+     {
+      "page": "Plastic Fangs#recipe7",
+      "outputItemId": 36059,
+      "outcome": "UNKNOWN_QUANTITY",
+      "pathLabel": "Mystic Salvage Kit + 26 × Nougat Center + 26 × Chattering Skull"
+     }
+    ],
+    "sameIngredientsElsewhere": [],
+    "otherTilesSameName": []
+   },
+   {
+    "page": "Plastic Fangs#recipe5",
+    "served": {
+     "name": "Plastic Fangs",
+     "category": "MATERIALS",
+     "outcome": "UNKNOWN_QUANTITY",
+     "outputCount": 18,
+     "expectedMean": null,
+     "expectedMax": null,
+     "detailLayout": "COMPACT",
+     "pathLabel": "Journeyman's Salvage Kit + 11 × Chattering Skull + 11 × Nougat Center",
+     "possibleOutputs": [],
+     "categoryIngredients": [],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Plastic_Fangs"
+    },
+    "ingredientIdsEmpty": false,
+    "wikiLinkTarget": "Plastic Fangs",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [
+     {
+      "page": "Plastic Fangs#recipe1",
+      "outputItemId": 36059,
+      "outcome": "FIXED",
+      "pathLabel": "Crude Salvage Kit + 2 × Chattering Skull + 2 × Nougat Center"
+     },
+     {
+      "page": "Plastic Fangs#recipe2",
+      "outputItemId": 36059,
+      "outcome": "UNKNOWN_QUANTITY",
+      "pathLabel": "Basic Salvage Kit + 2 × Chattering Skull + 2 × Nougat Center"
+     },
+     {
+      "page": "Plastic Fangs#recipe3",
+      "outputItemId": 36059,
+      "outcome": "UNKNOWN_QUANTITY",
+      "pathLabel": "Research Kit + 5 × Chattering Skull + 5 × Nougat Center"
+     },
+     {
+      "page": "Plastic Fangs#recipe4",
+      "outputItemId": 36059,
+      "outcome": "UNKNOWN_QUANTITY",
+      "pathLabel": "Fine Salvage Kit + 5 × Chattering Skull + 5 × Nougat Center"
+     },
+     {
+      "page": "Plastic Fangs#recipe5",
+      "outputItemId": 36059,
+      "outcome": "UNKNOWN_QUANTITY",
+      "pathLabel": "Journeyman's Salvage Kit + 11 × Chattering Skull + 11 × Nougat Center"
+     },
+     {
+      "page": "Plastic Fangs#recipe6",
+      "outputItemId": 36059,
+      "outcome": "UNKNOWN_QUANTITY",
+      "pathLabel": "Master's Salvage Kit + 26 × Chattering Skull + 26 × Nougat Center"
+     },
+     {
+      "page": "Plastic Fangs#recipe7",
+      "outputItemId": 36059,
+      "outcome": "UNKNOWN_QUANTITY",
+      "pathLabel": "Mystic Salvage Kit + 26 × Nougat Center + 26 × Chattering Skull"
+     }
+    ],
+    "sameIngredientsElsewhere": [],
+    "otherTilesSameName": []
+   },
+   {
+    "page": "Plastic Fangs#recipe6",
+    "served": {
+     "name": "Plastic Fangs",
+     "category": "MATERIALS",
+     "outcome": "UNKNOWN_QUANTITY",
+     "outputCount": 45,
+     "expectedMean": null,
+     "expectedMax": null,
+     "detailLayout": "COMPACT",
+     "pathLabel": "Master's Salvage Kit + 26 × Chattering Skull + 26 × Nougat Center",
+     "possibleOutputs": [],
+     "categoryIngredients": [],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Plastic_Fangs"
+    },
+    "ingredientIdsEmpty": false,
+    "wikiLinkTarget": "Plastic Fangs",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [
+     {
+      "page": "Plastic Fangs#recipe1",
+      "outputItemId": 36059,
+      "outcome": "FIXED",
+      "pathLabel": "Crude Salvage Kit + 2 × Chattering Skull + 2 × Nougat Center"
+     },
+     {
+      "page": "Plastic Fangs#recipe2",
+      "outputItemId": 36059,
+      "outcome": "UNKNOWN_QUANTITY",
+      "pathLabel": "Basic Salvage Kit + 2 × Chattering Skull + 2 × Nougat Center"
+     },
+     {
+      "page": "Plastic Fangs#recipe3",
+      "outputItemId": 36059,
+      "outcome": "UNKNOWN_QUANTITY",
+      "pathLabel": "Research Kit + 5 × Chattering Skull + 5 × Nougat Center"
+     },
+     {
+      "page": "Plastic Fangs#recipe4",
+      "outputItemId": 36059,
+      "outcome": "UNKNOWN_QUANTITY",
+      "pathLabel": "Fine Salvage Kit + 5 × Chattering Skull + 5 × Nougat Center"
+     },
+     {
+      "page": "Plastic Fangs#recipe5",
+      "outputItemId": 36059,
+      "outcome": "UNKNOWN_QUANTITY",
+      "pathLabel": "Journeyman's Salvage Kit + 11 × Chattering Skull + 11 × Nougat Center"
+     },
+     {
+      "page": "Plastic Fangs#recipe6",
+      "outputItemId": 36059,
+      "outcome": "UNKNOWN_QUANTITY",
+      "pathLabel": "Master's Salvage Kit + 26 × Chattering Skull + 26 × Nougat Center"
+     },
+     {
+      "page": "Plastic Fangs#recipe7",
+      "outputItemId": 36059,
+      "outcome": "UNKNOWN_QUANTITY",
+      "pathLabel": "Mystic Salvage Kit + 26 × Nougat Center + 26 × Chattering Skull"
+     }
+    ],
+    "sameIngredientsElsewhere": [],
+    "otherTilesSameName": []
+   },
+   {
+    "page": "Plastic Fangs#recipe7",
+    "served": {
+     "name": "Plastic Fangs",
+     "category": "MATERIALS",
+     "outcome": "UNKNOWN_QUANTITY",
+     "outputCount": 45,
+     "expectedMean": null,
+     "expectedMax": null,
+     "detailLayout": "COMPACT_WITH_STEP",
+     "pathLabel": "Mystic Salvage Kit + 26 × Nougat Center + 26 × Chattering Skull",
+     "possibleOutputs": [],
+     "categoryIngredients": [],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Plastic_Fangs"
+    },
+    "ingredientIdsEmpty": false,
+    "wikiLinkTarget": "Plastic Fangs",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [
+     {
+      "page": "Plastic Fangs#recipe1",
+      "outputItemId": 36059,
+      "outcome": "FIXED",
+      "pathLabel": "Crude Salvage Kit + 2 × Chattering Skull + 2 × Nougat Center"
+     },
+     {
+      "page": "Plastic Fangs#recipe2",
+      "outputItemId": 36059,
+      "outcome": "UNKNOWN_QUANTITY",
+      "pathLabel": "Basic Salvage Kit + 2 × Chattering Skull + 2 × Nougat Center"
+     },
+     {
+      "page": "Plastic Fangs#recipe3",
+      "outputItemId": 36059,
+      "outcome": "UNKNOWN_QUANTITY",
+      "pathLabel": "Research Kit + 5 × Chattering Skull + 5 × Nougat Center"
+     },
+     {
+      "page": "Plastic Fangs#recipe4",
+      "outputItemId": 36059,
+      "outcome": "UNKNOWN_QUANTITY",
+      "pathLabel": "Fine Salvage Kit + 5 × Chattering Skull + 5 × Nougat Center"
+     },
+     {
+      "page": "Plastic Fangs#recipe5",
+      "outputItemId": 36059,
+      "outcome": "UNKNOWN_QUANTITY",
+      "pathLabel": "Journeyman's Salvage Kit + 11 × Chattering Skull + 11 × Nougat Center"
+     },
+     {
+      "page": "Plastic Fangs#recipe6",
+      "outputItemId": 36059,
+      "outcome": "UNKNOWN_QUANTITY",
+      "pathLabel": "Master's Salvage Kit + 26 × Chattering Skull + 26 × Nougat Center"
+     },
+     {
+      "page": "Plastic Fangs#recipe7",
+      "outputItemId": 36059,
+      "outcome": "UNKNOWN_QUANTITY",
+      "pathLabel": "Mystic Salvage Kit + 26 × Nougat Center + 26 × Chattering Skull"
+     }
+    ],
+    "sameIngredientsElsewhere": [],
+    "otherTilesSameName": []
+   }
+  ]
+ },
+ {
+  "unit": "Small Fang [MATERIALS]",
+  "recipes": [
+   {
+    "page": "Small Fang#recipe1",
+    "served": {
+     "name": "Small Fang",
+     "category": "MATERIALS",
+     "outcome": "EXPECTED",
+     "outputCount": 7,
+     "expectedMean": "18.51",
+     "expectedMax": 40,
+     "detailLayout": "COMPACT",
+     "pathLabel": null,
+     "possibleOutputs": [],
+     "categoryIngredients": [],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Small_Fang"
+    },
+    "ingredientIdsEmpty": true,
+    "wikiLinkTarget": "Small Fang",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [],
+    "sameIngredientsElsewhere": [],
+    "otherTilesSameName": []
+   }
+  ]
+ },
+ {
+  "unit": "Circle of Light (Infused) [OTHER]",
+  "recipes": [
+   {
+    "page": "Circle of Light (Infused)#recipe1",
+    "served": {
+     "name": "Circle of Light (Infused)",
+     "category": "OTHER",
+     "outcome": "UNKNOWN_QUANTITY",
+     "outputCount": 1,
+     "expectedMean": null,
+     "expectedMax": null,
+     "detailLayout": "COMPACT",
+     "pathLabel": null,
+     "possibleOutputs": [],
+     "categoryIngredients": [],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Circle_of_Light_%28Infused%29"
+    },
+    "ingredientIdsEmpty": false,
+    "wikiLinkTarget": "Circle of Light (Infused)",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [],
+    "sameIngredientsElsewhere": [],
+    "otherTilesSameName": []
+   }
+  ]
+ }
+]

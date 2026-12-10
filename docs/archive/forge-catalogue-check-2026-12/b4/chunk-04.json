@@ -1,0 +1,1142 @@
+[
+ {
+  "unit": "Primordus Right Eye Infusion [OTHER]",
+  "recipes": [
+   {
+    "page": "Primordus Right Eye Infusion#infusion table 1 row 1",
+    "served": {
+     "name": "Primordus Right Eye Infusion",
+     "category": "OTHER",
+     "outcome": "FIXED",
+     "outputCount": 1,
+     "expectedMean": null,
+     "expectedMax": null,
+     "detailLayout": "COMPACT",
+     "pathLabel": null,
+     "possibleOutputs": [],
+     "categoryIngredients": [
+      "Primordus Right Eye Infusion"
+     ],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Primordus_Right_Eye_Infusion"
+    },
+    "ingredientIdsEmpty": false,
+    "wikiLinkTarget": "Primordus Right Eye Infusion",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [
+     {
+      "page": "Primordus Right Eye Infusion#infusion table 1 row 1",
+      "outputItemId": 94928,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Primordus Right Eye Infusion#infusion table 1 row 4",
+      "outputItemId": 94930,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Primordus Right Eye Infusion#infusion table 1 row 3",
+      "outputItemId": 94939,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Primordus Right Eye Infusion#infusion table 1 row 2",
+      "outputItemId": 94941,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Primordus Right Eye Infusion#infusion table 1 row 8",
+      "outputItemId": 94952,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Primordus Right Eye Infusion#infusion table 1 row 5",
+      "outputItemId": 94955,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Primordus Right Eye Infusion#infusion table 1 row 6",
+      "outputItemId": 94971,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Primordus Right Eye Infusion#infusion table 1 row 7",
+      "outputItemId": 94977,
+      "outcome": "FIXED",
+      "pathLabel": null
+     }
+    ],
+    "sameIngredientsElsewhere": [
+     "Ghostly Infusion#infusion table 1 row 1",
+     "Moto's Unstable Bauble Infusion: Red#infusion table 1 row 1",
+     "Moto's Unstable Bauble Infusion: Blue#infusion table 1 row 1",
+     "Crystal Infusion#infusion table 1 row 1",
+     "Peerless Infusion#infusion table 1 row 1",
+     "Deldrimor Stoneskin Infusion#infusion table 1 row 1",
+     "Jormag Left Eye Infusion#infusion table 1 row 1",
+     "Jormag Right Eye Infusion#infusion table 1 row 1",
+     "Primordus Left Eye Infusion#infusion table 1 row 1",
+     "Possession Infusion#infusion table 1 row 1",
+     "Jotun Infusion#infusion table 1 row 1",
+     "Arcane Flow Infusion#infusion table 1 row 1",
+     "Bloodstone Infusion#infusion table 1 row 1",
+     "Polyluminescent Undulating Infusion (Green)#infusion table 2 row 1",
+     "Queen Bee Infusion#infusion table 2 row 1",
+     "Polyluminescent Undulating Infusion (Teal)#infusion table 2 row 1",
+     "Polyluminescent Undulating Infusion (Black)#infusion table 2 row 1",
+     "Chak Infusion#infusion table 2 row 1",
+     "Liquid Aurillium Infusion#infusion table 2 row 1",
+     "Polyluminescent Undulating Infusion (Orange)#infusion table 2 row 1"
+    ],
+    "otherTilesSameName": []
+   },
+   {
+    "page": "Primordus Right Eye Infusion#infusion table 1 row 4",
+    "served": {
+     "name": "Primordus Right Eye Infusion",
+     "category": "OTHER",
+     "outcome": "FIXED",
+     "outputCount": 1,
+     "expectedMean": null,
+     "expectedMax": null,
+     "detailLayout": "COMPACT",
+     "pathLabel": null,
+     "possibleOutputs": [],
+     "categoryIngredients": [
+      "Primordus Right Eye Infusion"
+     ],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Primordus_Right_Eye_Infusion"
+    },
+    "ingredientIdsEmpty": false,
+    "wikiLinkTarget": "Primordus Right Eye Infusion",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [
+     {
+      "page": "Primordus Right Eye Infusion#infusion table 1 row 1",
+      "outputItemId": 94928,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Primordus Right Eye Infusion#infusion table 1 row 4",
+      "outputItemId": 94930,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Primordus Right Eye Infusion#infusion table 1 row 3",
+      "outputItemId": 94939,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Primordus Right Eye Infusion#infusion table 1 row 2",
+      "outputItemId": 94941,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Primordus Right Eye Infusion#infusion table 1 row 8",
+      "outputItemId": 94952,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Primordus Right Eye Infusion#infusion table 1 row 5",
+      "outputItemId": 94955,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Primordus Right Eye Infusion#infusion table 1 row 6",
+      "outputItemId": 94971,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Primordus Right Eye Infusion#infusion table 1 row 7",
+      "outputItemId": 94977,
+      "outcome": "FIXED",
+      "pathLabel": null
+     }
+    ],
+    "sameIngredientsElsewhere": [
+     "Ghostly Infusion#infusion table 1 row 4",
+     "Moto's Unstable Bauble Infusion: Red#infusion table 1 row 4",
+     "Moto's Unstable Bauble Infusion: Blue#infusion table 1 row 4",
+     "Crystal Infusion#infusion table 1 row 4",
+     "Peerless Infusion#infusion table 1 row 4",
+     "Deldrimor Stoneskin Infusion#infusion table 1 row 4",
+     "Jormag Right Eye Infusion#infusion table 1 row 4",
+     "Primordus Left Eye Infusion#infusion table 1 row 4",
+     "Jormag Left Eye Infusion#infusion table 1 row 4",
+     "Possession Infusion#infusion table 1 row 4",
+     "Jotun Infusion#infusion table 1 row 4",
+     "Arcane Flow Infusion#infusion table 1 row 4",
+     "Bloodstone Infusion#infusion table 1 row 4",
+     "Chak Infusion#infusion table 2 row 4",
+     "Queen Bee Infusion#infusion table 2 row 4",
+     "Polyluminescent Undulating Infusion (Green)#infusion table 2 row 4",
+     "Liquid Aurillium Infusion#infusion table 2 row 4",
+     "Polyluminescent Undulating Infusion (Orange)#infusion table 2 row 4",
+     "Polyluminescent Undulating Infusion (Teal)#infusion table 2 row 4",
+     "Polyluminescent Undulating Infusion (Black)#infusion table 2 row 4"
+    ],
+    "otherTilesSameName": []
+   },
+   {
+    "page": "Primordus Right Eye Infusion#infusion table 1 row 3",
+    "served": {
+     "name": "Primordus Right Eye Infusion",
+     "category": "OTHER",
+     "outcome": "FIXED",
+     "outputCount": 1,
+     "expectedMean": null,
+     "expectedMax": null,
+     "detailLayout": "COMPACT",
+     "pathLabel": null,
+     "possibleOutputs": [],
+     "categoryIngredients": [
+      "Primordus Right Eye Infusion"
+     ],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Primordus_Right_Eye_Infusion"
+    },
+    "ingredientIdsEmpty": false,
+    "wikiLinkTarget": "Primordus Right Eye Infusion",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [
+     {
+      "page": "Primordus Right Eye Infusion#infusion table 1 row 1",
+      "outputItemId": 94928,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Primordus Right Eye Infusion#infusion table 1 row 4",
+      "outputItemId": 94930,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Primordus Right Eye Infusion#infusion table 1 row 3",
+      "outputItemId": 94939,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Primordus Right Eye Infusion#infusion table 1 row 2",
+      "outputItemId": 94941,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Primordus Right Eye Infusion#infusion table 1 row 8",
+      "outputItemId": 94952,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Primordus Right Eye Infusion#infusion table 1 row 5",
+      "outputItemId": 94955,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Primordus Right Eye Infusion#infusion table 1 row 6",
+      "outputItemId": 94971,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Primordus Right Eye Infusion#infusion table 1 row 7",
+      "outputItemId": 94977,
+      "outcome": "FIXED",
+      "pathLabel": null
+     }
+    ],
+    "sameIngredientsElsewhere": [
+     "Ghostly Infusion#infusion table 1 row 3",
+     "Moto's Unstable Bauble Infusion: Red#infusion table 1 row 3",
+     "Moto's Unstable Bauble Infusion: Blue#infusion table 1 row 3",
+     "Crystal Infusion#infusion table 1 row 3",
+     "Peerless Infusion#infusion table 1 row 3",
+     "Deldrimor Stoneskin Infusion#infusion table 1 row 3",
+     "Primordus Left Eye Infusion#infusion table 1 row 3",
+     "Jormag Left Eye Infusion#infusion table 1 row 3",
+     "Jormag Right Eye Infusion#infusion table 1 row 3",
+     "Possession Infusion#infusion table 1 row 3",
+     "Arcane Flow Infusion#infusion table 1 row 3",
+     "Jotun Infusion#infusion table 1 row 3",
+     "Bloodstone Infusion#infusion table 1 row 3",
+     "Chak Infusion#infusion table 2 row 3",
+     "Polyluminescent Undulating Infusion (Orange)#infusion table 2 row 3",
+     "Polyluminescent Undulating Infusion (Black)#infusion table 2 row 3",
+     "Polyluminescent Undulating Infusion (Green)#infusion table 2 row 3",
+     "Liquid Aurillium Infusion#infusion table 2 row 3",
+     "Queen Bee Infusion#infusion table 2 row 3",
+     "Polyluminescent Undulating Infusion (Teal)#infusion table 2 row 3"
+    ],
+    "otherTilesSameName": []
+   },
+   {
+    "page": "Primordus Right Eye Infusion#infusion table 1 row 2",
+    "served": {
+     "name": "Primordus Right Eye Infusion",
+     "category": "OTHER",
+     "outcome": "FIXED",
+     "outputCount": 1,
+     "expectedMean": null,
+     "expectedMax": null,
+     "detailLayout": "COMPACT",
+     "pathLabel": null,
+     "possibleOutputs": [],
+     "categoryIngredients": [
+      "Primordus Right Eye Infusion"
+     ],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Primordus_Right_Eye_Infusion"
+    },
+    "ingredientIdsEmpty": false,
+    "wikiLinkTarget": "Primordus Right Eye Infusion",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [
+     {
+      "page": "Primordus Right Eye Infusion#infusion table 1 row 1",
+      "outputItemId": 94928,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Primordus Right Eye Infusion#infusion table 1 row 4",
+      "outputItemId": 94930,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Primordus Right Eye Infusion#infusion table 1 row 3",
+      "outputItemId": 94939,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Primordus Right Eye Infusion#infusion table 1 row 2",
+      "outputItemId": 94941,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Primordus Right Eye Infusion#infusion table 1 row 8",
+      "outputItemId": 94952,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Primordus Right Eye Infusion#infusion table 1 row 5",
+      "outputItemId": 94955,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Primordus Right Eye Infusion#infusion table 1 row 6",
+      "outputItemId": 94971,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Primordus Right Eye Infusion#infusion table 1 row 7",
+      "outputItemId": 94977,
+      "outcome": "FIXED",
+      "pathLabel": null
+     }
+    ],
+    "sameIngredientsElsewhere": [
+     "Ghostly Infusion#infusion table 1 row 2",
+     "Moto's Unstable Bauble Infusion: Blue#infusion table 1 row 2",
+     "Moto's Unstable Bauble Infusion: Red#infusion table 1 row 2",
+     "Crystal Infusion#infusion table 1 row 2",
+     "Peerless Infusion#infusion table 1 row 2",
+     "Deldrimor Stoneskin Infusion#infusion table 1 row 2",
+     "Jormag Left Eye Infusion#infusion table 1 row 2",
+     "Jormag Right Eye Infusion#infusion table 1 row 2",
+     "Primordus Left Eye Infusion#infusion table 1 row 2",
+     "Possession Infusion#infusion table 1 row 2",
+     "Jotun Infusion#infusion table 1 row 2",
+     "Arcane Flow Infusion#infusion table 1 row 2",
+     "Bloodstone Infusion#infusion table 1 row 2",
+     "Queen Bee Infusion#infusion table 2 row 2",
+     "Polyluminescent Undulating Infusion (Teal)#infusion table 2 row 2",
+     "Chak Infusion#infusion table 2 row 2",
+     "Polyluminescent Undulating Infusion (Orange)#infusion table 2 row 2",
+     "Polyluminescent Undulating Infusion (Black)#infusion table 2 row 2",
+     "Liquid Aurillium Infusion#infusion table 2 row 2",
+     "Polyluminescent Undulating Infusion (Green)#infusion table 2 row 2"
+    ],
+    "otherTilesSameName": []
+   },
+   {
+    "page": "Primordus Right Eye Infusion#infusion table 1 row 8",
+    "served": {
+     "name": "Primordus Right Eye Infusion",
+     "category": "OTHER",
+     "outcome": "FIXED",
+     "outputCount": 1,
+     "expectedMean": null,
+     "expectedMax": null,
+     "detailLayout": "COMPACT",
+     "pathLabel": null,
+     "possibleOutputs": [],
+     "categoryIngredients": [
+      "Primordus Right Eye Infusion"
+     ],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Primordus_Right_Eye_Infusion"
+    },
+    "ingredientIdsEmpty": false,
+    "wikiLinkTarget": "Primordus Right Eye Infusion",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [
+     {
+      "page": "Primordus Right Eye Infusion#infusion table 1 row 1",
+      "outputItemId": 94928,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Primordus Right Eye Infusion#infusion table 1 row 4",
+      "outputItemId": 94930,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Primordus Right Eye Infusion#infusion table 1 row 3",
+      "outputItemId": 94939,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Primordus Right Eye Infusion#infusion table 1 row 2",
+      "outputItemId": 94941,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Primordus Right Eye Infusion#infusion table 1 row 8",
+      "outputItemId": 94952,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Primordus Right Eye Infusion#infusion table 1 row 5",
+      "outputItemId": 94955,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Primordus Right Eye Infusion#infusion table 1 row 6",
+      "outputItemId": 94971,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Primordus Right Eye Infusion#infusion table 1 row 7",
+      "outputItemId": 94977,
+      "outcome": "FIXED",
+      "pathLabel": null
+     }
+    ],
+    "sameIngredientsElsewhere": [
+     "Ghostly Infusion#infusion table 1 row 8",
+     "Moto's Unstable Bauble Infusion: Blue#infusion table 1 row 8",
+     "Moto's Unstable Bauble Infusion: Red#infusion table 1 row 8",
+     "Crystal Infusion#infusion table 1 row 8",
+     "Peerless Infusion#infusion table 1 row 8",
+     "Deldrimor Stoneskin Infusion#infusion table 1 row 8",
+     "Jormag Right Eye Infusion#infusion table 1 row 8",
+     "Jormag Left Eye Infusion#infusion table 1 row 8",
+     "Primordus Left Eye Infusion#infusion table 1 row 8",
+     "Possession Infusion#infusion table 1 row 8",
+     "Jotun Infusion#infusion table 1 row 8",
+     "Arcane Flow Infusion#infusion table 1 row 8",
+     "Bloodstone Infusion#infusion table 1 row 8",
+     "Polyluminescent Undulating Infusion (Green)#infusion table 2 row 8",
+     "Polyluminescent Undulating Infusion (Teal)#infusion table 2 row 8",
+     "Polyluminescent Undulating Infusion (Black)#infusion table 2 row 8",
+     "Queen Bee Infusion#infusion table 2 row 8",
+     "Polyluminescent Undulating Infusion (Orange)#infusion table 2 row 8",
+     "Liquid Aurillium Infusion#infusion table 2 row 8",
+     "Chak Infusion#infusion table 2 row 8"
+    ],
+    "otherTilesSameName": []
+   },
+   {
+    "page": "Primordus Right Eye Infusion#infusion table 1 row 5",
+    "served": {
+     "name": "Primordus Right Eye Infusion",
+     "category": "OTHER",
+     "outcome": "FIXED",
+     "outputCount": 1,
+     "expectedMean": null,
+     "expectedMax": null,
+     "detailLayout": "COMPACT",
+     "pathLabel": null,
+     "possibleOutputs": [],
+     "categoryIngredients": [
+      "Primordus Right Eye Infusion"
+     ],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Primordus_Right_Eye_Infusion"
+    },
+    "ingredientIdsEmpty": false,
+    "wikiLinkTarget": "Primordus Right Eye Infusion",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [
+     {
+      "page": "Primordus Right Eye Infusion#infusion table 1 row 1",
+      "outputItemId": 94928,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Primordus Right Eye Infusion#infusion table 1 row 4",
+      "outputItemId": 94930,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Primordus Right Eye Infusion#infusion table 1 row 3",
+      "outputItemId": 94939,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Primordus Right Eye Infusion#infusion table 1 row 2",
+      "outputItemId": 94941,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Primordus Right Eye Infusion#infusion table 1 row 8",
+      "outputItemId": 94952,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Primordus Right Eye Infusion#infusion table 1 row 5",
+      "outputItemId": 94955,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Primordus Right Eye Infusion#infusion table 1 row 6",
+      "outputItemId": 94971,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Primordus Right Eye Infusion#infusion table 1 row 7",
+      "outputItemId": 94977,
+      "outcome": "FIXED",
+      "pathLabel": null
+     }
+    ],
+    "sameIngredientsElsewhere": [
+     "Ghostly Infusion#infusion table 1 row 5",
+     "Moto's Unstable Bauble Infusion: Red#infusion table 1 row 5",
+     "Moto's Unstable Bauble Infusion: Blue#infusion table 1 row 5",
+     "Crystal Infusion#infusion table 1 row 5",
+     "Peerless Infusion#infusion table 1 row 5",
+     "Deldrimor Stoneskin Infusion#infusion table 1 row 5",
+     "Jormag Left Eye Infusion#infusion table 1 row 5",
+     "Jormag Right Eye Infusion#infusion table 1 row 5",
+     "Primordus Left Eye Infusion#infusion table 1 row 5",
+     "Possession Infusion#infusion table 1 row 5",
+     "Arcane Flow Infusion#infusion table 1 row 5",
+     "Jotun Infusion#infusion table 1 row 5",
+     "Bloodstone Infusion#infusion table 1 row 5",
+     "Polyluminescent Undulating Infusion (Teal)#infusion table 2 row 5",
+     "Queen Bee Infusion#infusion table 2 row 5",
+     "Polyluminescent Undulating Infusion (Green)#infusion table 2 row 5",
+     "Liquid Aurillium Infusion#infusion table 2 row 5",
+     "Chak Infusion#infusion table 2 row 5",
+     "Polyluminescent Undulating Infusion (Orange)#infusion table 2 row 5",
+     "Polyluminescent Undulating Infusion (Black)#infusion table 2 row 5"
+    ],
+    "otherTilesSameName": []
+   },
+   {
+    "page": "Primordus Right Eye Infusion#infusion table 1 row 6",
+    "served": {
+     "name": "Primordus Right Eye Infusion",
+     "category": "OTHER",
+     "outcome": "FIXED",
+     "outputCount": 1,
+     "expectedMean": null,
+     "expectedMax": null,
+     "detailLayout": "COMPACT",
+     "pathLabel": null,
+     "possibleOutputs": [],
+     "categoryIngredients": [
+      "Primordus Right Eye Infusion"
+     ],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Primordus_Right_Eye_Infusion"
+    },
+    "ingredientIdsEmpty": false,
+    "wikiLinkTarget": "Primordus Right Eye Infusion",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [
+     {
+      "page": "Primordus Right Eye Infusion#infusion table 1 row 1",
+      "outputItemId": 94928,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Primordus Right Eye Infusion#infusion table 1 row 4",
+      "outputItemId": 94930,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Primordus Right Eye Infusion#infusion table 1 row 3",
+      "outputItemId": 94939,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Primordus Right Eye Infusion#infusion table 1 row 2",
+      "outputItemId": 94941,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Primordus Right Eye Infusion#infusion table 1 row 8",
+      "outputItemId": 94952,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Primordus Right Eye Infusion#infusion table 1 row 5",
+      "outputItemId": 94955,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Primordus Right Eye Infusion#infusion table 1 row 6",
+      "outputItemId": 94971,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Primordus Right Eye Infusion#infusion table 1 row 7",
+      "outputItemId": 94977,
+      "outcome": "FIXED",
+      "pathLabel": null
+     }
+    ],
+    "sameIngredientsElsewhere": [
+     "Ghostly Infusion#infusion table 1 row 6",
+     "Moto's Unstable Bauble Infusion: Red#infusion table 1 row 6",
+     "Moto's Unstable Bauble Infusion: Blue#infusion table 1 row 6",
+     "Crystal Infusion#infusion table 1 row 6",
+     "Peerless Infusion#infusion table 1 row 6",
+     "Deldrimor Stoneskin Infusion#infusion table 1 row 6",
+     "Primordus Left Eye Infusion#infusion table 1 row 6",
+     "Jormag Right Eye Infusion#infusion table 1 row 6",
+     "Jormag Left Eye Infusion#infusion table 1 row 6",
+     "Possession Infusion#infusion table 1 row 6",
+     "Jotun Infusion#infusion table 1 row 6",
+     "Arcane Flow Infusion#infusion table 1 row 6",
+     "Bloodstone Infusion#infusion table 1 row 6",
+     "Chak Infusion#infusion table 2 row 6",
+     "Queen Bee Infusion#infusion table 2 row 6",
+     "Polyluminescent Undulating Infusion (Teal)#infusion table 2 row 6",
+     "Polyluminescent Undulating Infusion (Black)#infusion table 2 row 6",
+     "Polyluminescent Undulating Infusion (Orange)#infusion table 2 row 6",
+     "Liquid Aurillium Infusion#infusion table 2 row 6",
+     "Polyluminescent Undulating Infusion (Green)#infusion table 2 row 6"
+    ],
+    "otherTilesSameName": []
+   },
+   {
+    "page": "Primordus Right Eye Infusion#infusion table 1 row 7",
+    "served": {
+     "name": "Primordus Right Eye Infusion",
+     "category": "OTHER",
+     "outcome": "FIXED",
+     "outputCount": 1,
+     "expectedMean": null,
+     "expectedMax": null,
+     "detailLayout": "COMPACT",
+     "pathLabel": null,
+     "possibleOutputs": [],
+     "categoryIngredients": [
+      "Primordus Right Eye Infusion"
+     ],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Primordus_Right_Eye_Infusion"
+    },
+    "ingredientIdsEmpty": false,
+    "wikiLinkTarget": "Primordus Right Eye Infusion",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [
+     {
+      "page": "Primordus Right Eye Infusion#infusion table 1 row 1",
+      "outputItemId": 94928,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Primordus Right Eye Infusion#infusion table 1 row 4",
+      "outputItemId": 94930,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Primordus Right Eye Infusion#infusion table 1 row 3",
+      "outputItemId": 94939,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Primordus Right Eye Infusion#infusion table 1 row 2",
+      "outputItemId": 94941,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Primordus Right Eye Infusion#infusion table 1 row 8",
+      "outputItemId": 94952,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Primordus Right Eye Infusion#infusion table 1 row 5",
+      "outputItemId": 94955,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Primordus Right Eye Infusion#infusion table 1 row 6",
+      "outputItemId": 94971,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Primordus Right Eye Infusion#infusion table 1 row 7",
+      "outputItemId": 94977,
+      "outcome": "FIXED",
+      "pathLabel": null
+     }
+    ],
+    "sameIngredientsElsewhere": [
+     "Ghostly Infusion#infusion table 1 row 7",
+     "Moto's Unstable Bauble Infusion: Red#infusion table 1 row 7",
+     "Moto's Unstable Bauble Infusion: Blue#infusion table 1 row 7",
+     "Crystal Infusion#infusion table 1 row 7",
+     "Peerless Infusion#infusion table 1 row 7",
+     "Deldrimor Stoneskin Infusion#infusion table 1 row 7",
+     "Primordus Left Eye Infusion#infusion table 1 row 7",
+     "Jormag Right Eye Infusion#infusion table 1 row 7",
+     "Jormag Left Eye Infusion#infusion table 1 row 7",
+     "Possession Infusion#infusion table 1 row 7",
+     "Jotun Infusion#infusion table 1 row 7",
+     "Arcane Flow Infusion#infusion table 1 row 7",
+     "Bloodstone Infusion#infusion table 1 row 7",
+     "Polyluminescent Undulating Infusion (Black)#infusion table 2 row 7",
+     "Queen Bee Infusion#infusion table 2 row 7",
+     "Chak Infusion#infusion table 2 row 7",
+     "Polyluminescent Undulating Infusion (Teal)#infusion table 2 row 7",
+     "Polyluminescent Undulating Infusion (Orange)#infusion table 2 row 7",
+     "Liquid Aurillium Infusion#infusion table 2 row 7",
+     "Polyluminescent Undulating Infusion (Green)#infusion table 2 row 7"
+    ],
+    "otherTilesSameName": []
+   }
+  ]
+ },
+ {
+  "unit": "Elder Wood Log [MATERIALS]",
+  "recipes": [
+   {
+    "page": "Elder Wood Log#recipe1",
+    "served": {
+     "name": "Elder Wood Log",
+     "category": "MATERIALS",
+     "outcome": "EXPECTED",
+     "outputCount": 40,
+     "expectedMean": "86.34",
+     "expectedMax": 200,
+     "detailLayout": "COMPACT",
+     "pathLabel": null,
+     "possibleOutputs": [],
+     "categoryIngredients": [],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Elder_Wood_Log"
+    },
+    "ingredientIdsEmpty": true,
+    "wikiLinkTarget": "Elder Wood Log",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [],
+    "sameIngredientsElsewhere": [],
+    "otherTilesSameName": []
+   }
+  ]
+ },
+ {
+  "unit": "Attuned Dunkoro's Treasure (Infused) [OTHER]",
+  "recipes": [
+   {
+    "page": "Attuned Dunkoro's Treasure (Infused)#recipe1",
+    "served": {
+     "name": "Attuned Dunkoro's Treasure (Infused)",
+     "category": "OTHER",
+     "outcome": "FIXED",
+     "outputCount": 1,
+     "expectedMean": null,
+     "expectedMax": null,
+     "detailLayout": "COMPACT_WITH_STEP",
+     "pathLabel": "From Dunkoro's Treasure (Infused)",
+     "possibleOutputs": [],
+     "categoryIngredients": [],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Attuned_Dunkoro%27s_Treasure_%28Infused%29"
+    },
+    "ingredientIdsEmpty": false,
+    "wikiLinkTarget": "Attuned Dunkoro's Treasure (Infused)",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [
+     {
+      "page": "Attuned Dunkoro's Treasure (Infused)#recipe1",
+      "outputItemId": 82505,
+      "outcome": "FIXED",
+      "pathLabel": "From Dunkoro's Treasure (Infused)"
+     },
+     {
+      "page": "Attuned Dunkoro's Treasure (Infused)#recipe2",
+      "outputItemId": 82505,
+      "outcome": "FIXED",
+      "pathLabel": "From Attuned Dunkoro's Treasure"
+     }
+    ],
+    "sameIngredientsElsewhere": [],
+    "otherTilesSameName": []
+   },
+   {
+    "page": "Attuned Dunkoro's Treasure (Infused)#recipe2",
+    "served": {
+     "name": "Attuned Dunkoro's Treasure (Infused)",
+     "category": "OTHER",
+     "outcome": "FIXED",
+     "outputCount": 1,
+     "expectedMean": null,
+     "expectedMax": null,
+     "detailLayout": "COMPACT_WITH_STEP",
+     "pathLabel": "From Attuned Dunkoro's Treasure",
+     "possibleOutputs": [],
+     "categoryIngredients": [],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Attuned_Dunkoro%27s_Treasure_%28Infused%29"
+    },
+    "ingredientIdsEmpty": false,
+    "wikiLinkTarget": "Attuned Dunkoro's Treasure (Infused)",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [
+     {
+      "page": "Attuned Dunkoro's Treasure (Infused)#recipe1",
+      "outputItemId": 82505,
+      "outcome": "FIXED",
+      "pathLabel": "From Dunkoro's Treasure (Infused)"
+     },
+     {
+      "page": "Attuned Dunkoro's Treasure (Infused)#recipe2",
+      "outputItemId": 82505,
+      "outcome": "FIXED",
+      "pathLabel": "From Attuned Dunkoro's Treasure"
+     }
+    ],
+    "sameIngredientsElsewhere": [],
+    "otherTilesSameName": []
+   }
+  ]
+ },
+ {
+  "unit": "Endless Toy Golem Tonic [OTHER]",
+  "recipes": [
+   {
+    "page": "Endless Toy Golem Tonic#recipe2",
+    "served": {
+     "name": "Endless Toy Golem Tonic",
+     "category": "OTHER",
+     "outcome": "UNKNOWN_QUANTITY",
+     "outputCount": 1,
+     "expectedMean": null,
+     "expectedMax": null,
+     "detailLayout": "FULL",
+     "pathLabel": null,
+     "possibleOutputs": [],
+     "categoryIngredients": [],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Endless_Toy_Golem_Tonic"
+    },
+    "ingredientIdsEmpty": false,
+    "wikiLinkTarget": "Endless Toy Golem Tonic",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [],
+    "sameIngredientsElsewhere": [
+     "Endless Gift Dolyak Tonic#recipe3"
+    ],
+    "otherTilesSameName": []
+   }
+  ]
+ },
+ {
+  "unit": "Destroyer Fragment [MATERIALS]",
+  "recipes": [
+   {
+    "page": "Destroyer Fragment#recipe1",
+    "served": {
+     "name": "Destroyer Fragment",
+     "category": "MATERIALS",
+     "outcome": "FIXED",
+     "outputCount": 1,
+     "expectedMean": null,
+     "expectedMax": null,
+     "detailLayout": "COMPACT",
+     "pathLabel": "2 × Destroyer Sliver + Bottle of Elonian Wine",
+     "possibleOutputs": [],
+     "categoryIngredients": [],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Destroyer_Fragment"
+    },
+    "ingredientIdsEmpty": false,
+    "wikiLinkTarget": "Destroyer Fragment",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [
+     {
+      "page": "Destroyer Fragment#recipe1",
+      "outputItemId": 24322,
+      "outcome": "FIXED",
+      "pathLabel": "2 × Destroyer Sliver + Bottle of Elonian Wine"
+     },
+     {
+      "page": "Destroyer Fragment#recipe2",
+      "outputItemId": 24322,
+      "outcome": "FIXED",
+      "pathLabel": "8 × Destroyer Sliver + Mystic Binding Agent"
+     }
+    ],
+    "sameIngredientsElsewhere": [],
+    "otherTilesSameName": []
+   },
+   {
+    "page": "Destroyer Fragment#recipe2",
+    "served": {
+     "name": "Destroyer Fragment",
+     "category": "MATERIALS",
+     "outcome": "FIXED",
+     "outputCount": 4,
+     "expectedMean": null,
+     "expectedMax": null,
+     "detailLayout": "COMPACT",
+     "pathLabel": "8 × Destroyer Sliver + Mystic Binding Agent",
+     "possibleOutputs": [],
+     "categoryIngredients": [],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Destroyer_Fragment"
+    },
+    "ingredientIdsEmpty": false,
+    "wikiLinkTarget": "Destroyer Fragment",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [
+     {
+      "page": "Destroyer Fragment#recipe1",
+      "outputItemId": 24322,
+      "outcome": "FIXED",
+      "pathLabel": "2 × Destroyer Sliver + Bottle of Elonian Wine"
+     },
+     {
+      "page": "Destroyer Fragment#recipe2",
+      "outputItemId": 24322,
+      "outcome": "FIXED",
+      "pathLabel": "8 × Destroyer Sliver + Mystic Binding Agent"
+     }
+    ],
+    "sameIngredientsElsewhere": [],
+    "otherTilesSameName": []
+   }
+  ]
+ },
+ {
+  "unit": "Recipe: Satchel of Carrion Masquerade Armor (Rare) [OTHER]",
+  "recipes": [
+   {
+    "page": "Recipe: Satchel of Carrion Masquerade Armor (Rare)#recipe1",
+    "served": {
+     "name": "Recipe: Satchel of Carrion Masquerade Armor (Rare)",
+     "category": "OTHER",
+     "outcome": "FIXED",
+     "outputCount": 1,
+     "expectedMean": null,
+     "expectedMax": null,
+     "detailLayout": "FULL",
+     "pathLabel": null,
+     "possibleOutputs": [],
+     "categoryIngredients": [],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Recipe%3A_Satchel_of_Carrion_Masquerade_Armor_%28Rare%29"
+    },
+    "ingredientIdsEmpty": false,
+    "wikiLinkTarget": "Recipe: Satchel of Carrion Masquerade Armor (Rare)",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [
+     {
+      "page": "Recipe: Satchel of Carrion Masquerade Armor (Rare)#recipe1",
+      "outputItemId": 10016,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Recipe: Satchel of Carrion Masquerade Armor (Rare) (level 65)#recipe1",
+      "outputItemId": 10042,
+      "outcome": "FIXED",
+      "pathLabel": null
+     }
+    ],
+    "sameIngredientsElsewhere": [],
+    "otherTilesSameName": []
+   },
+   {
+    "page": "Recipe: Satchel of Carrion Masquerade Armor (Rare) (level 65)#recipe1",
+    "served": {
+     "name": "Recipe: Satchel of Carrion Masquerade Armor (Rare)",
+     "category": "OTHER",
+     "outcome": "FIXED",
+     "outputCount": 1,
+     "expectedMean": null,
+     "expectedMax": null,
+     "detailLayout": "FULL",
+     "pathLabel": null,
+     "possibleOutputs": [],
+     "categoryIngredients": [],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Recipe%3A_Satchel_of_Carrion_Masquerade_Armor_%28Rare%29"
+    },
+    "ingredientIdsEmpty": false,
+    "wikiLinkTarget": "Recipe: Satchel of Carrion Masquerade Armor (Rare)",
+    "wikiLinkMatchesPage": false,
+    "dropdownSiblings": [
+     {
+      "page": "Recipe: Satchel of Carrion Masquerade Armor (Rare)#recipe1",
+      "outputItemId": 10016,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Recipe: Satchel of Carrion Masquerade Armor (Rare) (level 65)#recipe1",
+      "outputItemId": 10042,
+      "outcome": "FIXED",
+      "pathLabel": null
+     }
+    ],
+    "sameIngredientsElsewhere": [],
+    "otherTilesSameName": []
+   }
+  ]
+ },
+ {
+  "unit": "Pile of Shimmering Dust [MATERIALS]",
+  "recipes": [
+   {
+    "page": "Pile of Shimmering Dust#recipe1",
+    "served": {
+     "name": "Pile of Shimmering Dust",
+     "category": "MATERIALS",
+     "outcome": "EXPECTED",
+     "outputCount": 40,
+     "expectedMean": "120",
+     "expectedMax": 200,
+     "detailLayout": "COMPACT",
+     "pathLabel": null,
+     "possibleOutputs": [],
+     "categoryIngredients": [],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Pile_of_Shimmering_Dust"
+    },
+    "ingredientIdsEmpty": true,
+    "wikiLinkTarget": "Pile of Shimmering Dust",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [],
+    "sameIngredientsElsewhere": [],
+    "otherTilesSameName": []
+   }
+  ]
+ },
+ {
+  "unit": "Claw of the Khan-Ur [WEAPONS]",
+  "recipes": [
+   {
+    "page": "Claw of the Khan-Ur#recipe1",
+    "served": {
+     "name": "Claw of the Khan-Ur",
+     "category": "WEAPONS",
+     "outcome": "FIXED",
+     "outputCount": 1,
+     "expectedMean": null,
+     "expectedMax": null,
+     "detailLayout": "FULL",
+     "pathLabel": "Gift of Maguuma Mastery",
+     "possibleOutputs": [],
+     "categoryIngredients": [],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Claw_of_the_Khan-Ur"
+    },
+    "ingredientIdsEmpty": false,
+    "wikiLinkTarget": "Claw of the Khan-Ur",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [
+     {
+      "page": "Claw of the Khan-Ur#recipe1",
+      "outputItemId": 87109,
+      "outcome": "FIXED",
+      "pathLabel": "Gift of Maguuma Mastery"
+     },
+     {
+      "page": "Claw of the Khan-Ur#recipe2",
+      "outputItemId": 87109,
+      "outcome": "FIXED",
+      "pathLabel": "Gift of Desert Mastery"
+     }
+    ],
+    "sameIngredientsElsewhere": [],
+    "otherTilesSameName": []
+   },
+   {
+    "page": "Claw of the Khan-Ur#recipe2",
+    "served": {
+     "name": "Claw of the Khan-Ur",
+     "category": "WEAPONS",
+     "outcome": "FIXED",
+     "outputCount": 1,
+     "expectedMean": null,
+     "expectedMax": null,
+     "detailLayout": "FULL",
+     "pathLabel": "Gift of Desert Mastery",
+     "possibleOutputs": [],
+     "categoryIngredients": [],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Claw_of_the_Khan-Ur"
+    },
+    "ingredientIdsEmpty": false,
+    "wikiLinkTarget": "Claw of the Khan-Ur",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [
+     {
+      "page": "Claw of the Khan-Ur#recipe1",
+      "outputItemId": 87109,
+      "outcome": "FIXED",
+      "pathLabel": "Gift of Maguuma Mastery"
+     },
+     {
+      "page": "Claw of the Khan-Ur#recipe2",
+      "outputItemId": 87109,
+      "outcome": "FIXED",
+      "pathLabel": "Gift of Desert Mastery"
+     }
+    ],
+    "sameIngredientsElsewhere": [],
+    "otherTilesSameName": []
+   }
+  ]
+ }
+]

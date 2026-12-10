@@ -1,0 +1,314 @@
+[
+ {
+  "unit": "Vial of Blood [MATERIALS]",
+  "recipes": [
+   {
+    "page": "Vial of Blood#recipe1",
+    "served": {
+     "name": "Vial of Blood",
+     "category": "MATERIALS",
+     "outcome": "EXPECTED",
+     "outputCount": 7,
+     "expectedMean": "18.51",
+     "expectedMax": 40,
+     "detailLayout": "COMPACT",
+     "pathLabel": null,
+     "possibleOutputs": [],
+     "categoryIngredients": [],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Vial_of_Blood"
+    },
+    "ingredientIdsEmpty": true,
+    "wikiLinkTarget": "Vial of Blood",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [],
+    "sameIngredientsElsewhere": [],
+    "otherTilesSameName": []
+   }
+  ]
+ },
+ {
+  "unit": "Recipe: Satchel of Rejuvenating Masquerade Armor (Rare) [OTHER]",
+  "recipes": [
+   {
+    "page": "Recipe: Satchel of Rejuvenating Masquerade Armor (Rare) (level 35)#recipe1",
+    "served": {
+     "name": "Recipe: Satchel of Rejuvenating Masquerade Armor (Rare)",
+     "category": "OTHER",
+     "outcome": "FIXED",
+     "outputCount": 1,
+     "expectedMean": null,
+     "expectedMax": null,
+     "detailLayout": "FULL",
+     "pathLabel": null,
+     "possibleOutputs": [],
+     "categoryIngredients": [],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Recipe%3A_Satchel_of_Rejuvenating_Masquerade_Armor_%28Rare%29"
+    },
+    "ingredientIdsEmpty": false,
+    "wikiLinkTarget": "Recipe: Satchel of Rejuvenating Masquerade Armor (Rare)",
+    "wikiLinkMatchesPage": false,
+    "dropdownSiblings": [
+     {
+      "page": "Recipe: Satchel of Rejuvenating Masquerade Armor (Rare) (level 35)#recipe1",
+      "outputItemId": 9982,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Recipe: Satchel of Rejuvenating Masquerade Armor (Rare)#recipe1",
+      "outputItemId": 10000,
+      "outcome": "FIXED",
+      "pathLabel": null
+     }
+    ],
+    "sameIngredientsElsewhere": [],
+    "otherTilesSameName": []
+   },
+   {
+    "page": "Recipe: Satchel of Rejuvenating Masquerade Armor (Rare)#recipe1",
+    "served": {
+     "name": "Recipe: Satchel of Rejuvenating Masquerade Armor (Rare)",
+     "category": "OTHER",
+     "outcome": "FIXED",
+     "outputCount": 1,
+     "expectedMean": null,
+     "expectedMax": null,
+     "detailLayout": "FULL",
+     "pathLabel": null,
+     "possibleOutputs": [],
+     "categoryIngredients": [],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Recipe%3A_Satchel_of_Rejuvenating_Masquerade_Armor_%28Rare%29"
+    },
+    "ingredientIdsEmpty": false,
+    "wikiLinkTarget": "Recipe: Satchel of Rejuvenating Masquerade Armor (Rare)",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [
+     {
+      "page": "Recipe: Satchel of Rejuvenating Masquerade Armor (Rare) (level 35)#recipe1",
+      "outputItemId": 9982,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Recipe: Satchel of Rejuvenating Masquerade Armor (Rare)#recipe1",
+      "outputItemId": 10000,
+      "outcome": "FIXED",
+      "pathLabel": null
+     }
+    ],
+    "sameIngredientsElsewhere": [],
+    "otherTilesSameName": []
+   }
+  ]
+ },
+ {
+  "unit": "Recipe: Satchel of Carrion Noble Armor (Rare) [OTHER]",
+  "recipes": [
+   {
+    "page": "Recipe: Satchel of Carrion Noble Armor (Rare) (level 65)#recipe1",
+    "served": {
+     "name": "Recipe: Satchel of Carrion Noble Armor (Rare)",
+     "category": "OTHER",
+     "outcome": "FIXED",
+     "outputCount": 1,
+     "expectedMean": null,
+     "expectedMax": null,
+     "detailLayout": "FULL",
+     "pathLabel": null,
+     "possibleOutputs": [],
+     "categoryIngredients": [],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Recipe%3A_Satchel_of_Carrion_Noble_Armor_%28Rare%29"
+    },
+    "ingredientIdsEmpty": false,
+    "wikiLinkTarget": "Recipe: Satchel of Carrion Noble Armor (Rare)",
+    "wikiLinkMatchesPage": false,
+    "dropdownSiblings": [
+     {
+      "page": "Recipe: Satchel of Carrion Noble Armor (Rare) (level 65)#recipe1",
+      "outputItemId": 10215,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Recipe: Satchel of Carrion Noble Armor (Rare)#recipe1",
+      "outputItemId": 10241,
+      "outcome": "FIXED",
+      "pathLabel": null
+     }
+    ],
+    "sameIngredientsElsewhere": [],
+    "otherTilesSameName": []
+   },
+   {
+    "page": "Recipe: Satchel of Carrion Noble Armor (Rare)#recipe1",
+    "served": {
+     "name": "Recipe: Satchel of Carrion Noble Armor (Rare)",
+     "category": "OTHER",
+     "outcome": "FIXED",
+     "outputCount": 1,
+     "expectedMean": null,
+     "expectedMax": null,
+     "detailLayout": "FULL",
+     "pathLabel": null,
+     "possibleOutputs": [],
+     "categoryIngredients": [],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Recipe%3A_Satchel_of_Carrion_Noble_Armor_%28Rare%29"
+    },
+    "ingredientIdsEmpty": false,
+    "wikiLinkTarget": "Recipe: Satchel of Carrion Noble Armor (Rare)",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [
+     {
+      "page": "Recipe: Satchel of Carrion Noble Armor (Rare) (level 65)#recipe1",
+      "outputItemId": 10215,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Recipe: Satchel of Carrion Noble Armor (Rare)#recipe1",
+      "outputItemId": 10241,
+      "outcome": "FIXED",
+      "pathLabel": null
+     }
+    ],
+    "sameIngredientsElsewhere": [],
+    "otherTilesSameName": []
+   }
+  ]
+ },
+ {
+  "unit": "Smooth Scale [MATERIALS]",
+  "recipes": [
+   {
+    "page": "Smooth Scale#recipe1",
+    "served": {
+     "name": "Smooth Scale",
+     "category": "MATERIALS",
+     "outcome": "EXPECTED",
+     "outputCount": 7,
+     "expectedMean": "18.51",
+     "expectedMax": 40,
+     "detailLayout": "COMPACT",
+     "pathLabel": null,
+     "possibleOutputs": [],
+     "categoryIngredients": [],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Smooth_Scale"
+    },
+    "ingredientIdsEmpty": true,
+    "wikiLinkTarget": "Smooth Scale",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [],
+    "sameIngredientsElsewhere": [],
+    "otherTilesSameName": []
+   }
+  ]
+ },
+ {
+  "unit": "Wool Scrap [MATERIALS]",
+  "recipes": [
+   {
+    "page": "Wool Scrap#recipe1",
+    "served": {
+     "name": "Wool Scrap",
+     "category": "MATERIALS",
+     "outcome": "EXPECTED",
+     "outputCount": 40,
+     "expectedMean": "86.34",
+     "expectedMax": 200,
+     "detailLayout": "COMPACT",
+     "pathLabel": null,
+     "possibleOutputs": [],
+     "categoryIngredients": [],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Wool_Scrap"
+    },
+    "ingredientIdsEmpty": true,
+    "wikiLinkTarget": "Wool Scrap",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [],
+    "sameIngredientsElsewhere": [],
+    "otherTilesSameName": []
+   }
+  ]
+ },
+ {
+  "unit": "Thick Leather Section [MATERIALS]",
+  "recipes": [
+   {
+    "page": "Thick Leather Section#recipe1",
+    "served": {
+     "name": "Thick Leather Section",
+     "category": "MATERIALS",
+     "outcome": "EXPECTED",
+     "outputCount": 40,
+     "expectedMean": "86.34",
+     "expectedMax": 200,
+     "detailLayout": "COMPACT",
+     "pathLabel": null,
+     "possibleOutputs": [],
+     "categoryIngredients": [],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Thick_Leather_Section"
+    },
+    "ingredientIdsEmpty": true,
+    "wikiLinkTarget": "Thick Leather Section",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [],
+    "sameIngredientsElsewhere": [],
+    "otherTilesSameName": []
+   }
+  ]
+ },
+ {
+  "unit": "Soft Wood Plank [MATERIALS]",
+  "recipes": [
+   {
+    "page": "Soft Wood Plank#recipe2",
+    "served": {
+     "name": "Soft Wood Plank",
+     "category": "MATERIALS",
+     "outcome": "EXPECTED",
+     "outputCount": 40,
+     "expectedMean": "86.34",
+     "expectedMax": 193,
+     "detailLayout": "COMPACT",
+     "pathLabel": null,
+     "possibleOutputs": [],
+     "categoryIngredients": [],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Soft_Wood_Plank"
+    },
+    "ingredientIdsEmpty": true,
+    "wikiLinkTarget": "Soft Wood Plank",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [],
+    "sameIngredientsElsewhere": [],
+    "otherTilesSameName": []
+   }
+  ]
+ },
+ {
+  "unit": "Orichalcum Ingot [MATERIALS]",
+  "recipes": [
+   {
+    "page": "Orichalcum Ingot#recipe2",
+    "served": {
+     "name": "Orichalcum Ingot",
+     "category": "MATERIALS",
+     "outcome": "EXPECTED",
+     "outputCount": 10,
+     "expectedMean": "18.92",
+     "expectedMax": 40,
+     "detailLayout": "COMPACT",
+     "pathLabel": null,
+     "possibleOutputs": [],
+     "categoryIngredients": [],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Orichalcum_Ingot"
+    },
+    "ingredientIdsEmpty": true,
+    "wikiLinkTarget": "Orichalcum Ingot",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [],
+    "sameIngredientsElsewhere": [],
+    "otherTilesSameName": []
+   }
+  ]
+ }
+]

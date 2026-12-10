@@ -1,0 +1,197 @@
+[
+ {
+  "itemId": 38128,
+  "name": "Choir Bell",
+  "kind": "CONTAINER",
+  "summary": "Chance from Wintersday Gifts during Wintersday; also sold by Festive Lionguard for 30 Ugly Wool Socks",
+  "vendor": {
+   "name": "Festive Lionguard",
+   "cost": [
+    {
+     "count": 30,
+     "currency": "Ugly Wool Sock"
+    }
+   ]
+  },
+  "discontinued": null,
+  "wikiPage": "https://wiki.guildwars2.com/wiki/Choir_Bell"
+ },
+ {
+  "itemId": 38300,
+  "name": "Mystical Cog",
+  "kind": "OTHER",
+  "summary": "100 per day for the first Tixx's Infinirarium run during Wintersday",
+  "vendor": null,
+  "discontinued": null,
+  "wikiPage": "https://wiki.guildwars2.com/wiki/Mystical_Cog"
+ },
+ {
+  "itemId": 38303,
+  "name": "Princess Doll Frame",
+  "kind": "VENDOR",
+  "summary": "Sold by Festive Lionguard (Lion's Arch, Wintersday only) for 250 Ugly Wool Socks, Hats or Sweaters",
+  "vendor": {
+   "name": "Festive Lionguard",
+   "cost": [
+    {
+     "count": 250,
+     "currency": "Ugly Wool Sock"
+    }
+   ]
+  },
+  "discontinued": null,
+  "wikiPage": "https://wiki.guildwars2.com/wiki/Princess_Doll_Frame"
+ },
+ {
+  "itemId": 38304,
+  "name": "Toy Soldier Frame",
+  "kind": "VENDOR",
+  "summary": "Sold by Festive Lionguard (Lion's Arch, Wintersday only) for 250 Ugly Wool Socks, Hats or Sweaters",
+  "vendor": {
+   "name": "Festive Lionguard",
+   "cost": [
+    {
+     "count": 250,
+     "currency": "Ugly Wool Sock"
+    }
+   ]
+  },
+  "discontinued": null,
+  "wikiPage": "https://wiki.guildwars2.com/wiki/Toy_Soldier_Frame"
+ },
+ {
+  "itemId": 38305,
+  "name": "Plush Griffon Frame",
+  "kind": "VENDOR",
+  "summary": "Sold by Festive Lionguard (Lion's Arch, Wintersday only) for 250 Ugly Wool Socks, Hats or Sweaters",
+  "vendor": {
+   "name": "Festive Lionguard",
+   "cost": [
+    {
+     "count": 250,
+     "currency": "Ugly Wool Sock"
+    }
+   ]
+  },
+  "discontinued": null,
+  "wikiPage": "https://wiki.guildwars2.com/wiki/Plush_Griffon_Frame"
+ },
+ {
+  "itemId": 38306,
+  "name": "Ventari Frame",
+  "kind": "VENDOR",
+  "summary": "Sold by Festive Lionguard (Lion's Arch, Wintersday only) for 250 Ugly Wool Socks, Hats or Sweaters",
+  "vendor": {
+   "name": "Festive Lionguard",
+   "cost": [
+    {
+     "count": 250,
+     "currency": "Ugly Wool Sock"
+    }
+   ]
+  },
+  "discontinued": null,
+  "wikiPage": "https://wiki.guildwars2.com/wiki/Ventari_Frame"
+ },
+ {
+  "itemId": 38307,
+  "name": "Toy Golem Frame",
+  "kind": "VENDOR",
+  "summary": "Sold by Festive Lionguard (Lion's Arch, Wintersday only) for 250 Ugly Wool Socks, Hats or Sweaters",
+  "vendor": {
+   "name": "Festive Lionguard",
+   "cost": [
+    {
+     "count": 250,
+     "currency": "Ugly Wool Sock"
+    }
+   ]
+  },
+  "discontinued": null,
+  "wikiPage": "https://wiki.guildwars2.com/wiki/Toy_Golem_Frame"
+ },
+ {
+  "itemId": 38448,
+  "name": "Ugly Wool Sock",
+  "kind": "DISCONTINUED",
+  "summary": "Was in Wintersday Gifts and salvaged from Beautiful Knit Sock; no current source",
+  "vendor": null,
+  "discontinued": "Contained in: all Wintersday gifts marked (chance, historical); Salvaged from: Beautiful Knit Sock (discontinued)",
+  "wikiPage": "https://wiki.guildwars2.com/wiki/Ugly_Wool_Sock"
+ },
+ {
+  "itemId": 38449,
+  "name": "Ugly Wool Hat",
+  "kind": "DISCONTINUED",
+  "summary": "Was in Wintersday Gifts and salvaged from Beautiful Knit Hat; no current source",
+  "vendor": null,
+  "discontinued": "Contained in: all Wintersday gifts marked (chance, historical); Salvaged from: Beautiful Knit Hat (discontinued)",
+  "wikiPage": "https://wiki.guildwars2.com/wiki/Ugly_Wool_Hat"
+ },
+ {
+  "itemId": 38450,
+  "name": "Ugly Wool Sweater",
+  "kind": "DISCONTINUED",
+  "summary": "Was in Wintersday Gifts and salvaged from Beautiful Knit Sweater; no current source",
+  "vendor": null,
+  "discontinued": "Contained in: all Wintersday gifts marked (chance, historical); Salvaged from: Beautiful Knit Sweater (discontinued)",
+  "wikiPage": "https://wiki.guildwars2.com/wiki/Ugly_Wool_Sweater"
+ },
+ {
+  "itemId": 39090,
+  "name": "Mini Risen Priest of Balthazar",
+  "kind": "DROP",
+  "summary": "Random drop from Risen in Orr; chance from Lost Orrian Jewelry Box",
+  "vendor": null,
+  "discontinued": null,
+  "wikiPage": "https://wiki.guildwars2.com/wiki/Mini_Risen_Priest_of_Balthazar"
+ },
+ {
+  "itemId": 39597,
+  "name": "Healing Signet",
+  "kind": "VENDOR",
+  "summary": "Sold by Laurel Merchants for 35 Laurels; also WvW/PvP reward chance",
+  "vendor": {
+   "name": "Aori Brightcrest",
+   "cost": [
+    {
+     "count": 25,
+     "currency": "Laurel"
+    },
+    {
+     "count": 250,
+     "currency": "Badge of Honor"
+    }
+   ]
+  },
+  "discontinued": null,
+  "wikiPage": "https://wiki.guildwars2.com/wiki/Healing_Signet_(ring)"
+ },
+ {
+  "itemId": 41908,
+  "name": "Mini Super Spider",
+  "kind": "CONTAINER",
+  "summary": "Guaranteed from Mini Super Trio; chance from Guaranteed Wardrobe Unlock",
+  "vendor": null,
+  "discontinued": null,
+  "wikiPage": "https://wiki.guildwars2.com/wiki/Mini_Super_Spider"
+ },
+ {
+  "itemId": 41909,
+  "name": "Mini Super Bee Dog",
+  "kind": "CONTAINER",
+  "summary": "Guaranteed from Mini Super Trio; chance from Guaranteed Wardrobe Unlock",
+  "vendor": null,
+  "discontinued": null,
+  "wikiPage": "https://wiki.guildwars2.com/wiki/Mini_Super_Bee_Dog"
+ },
+ {
+  "itemId": 41910,
+  "name": "Mini Super Monkey",
+  "kind": "CONTAINER",
+  "summary": "Guaranteed from Mini Super Trio; chance from Guaranteed Wardrobe Unlock",
+  "vendor": null,
+  "discontinued": null,
+  "wikiPage": "https://wiki.guildwars2.com/wiki/Mini_Super_Monkey"
+ }
+]

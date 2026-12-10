@@ -1,0 +1,137 @@
+[
+ {
+  "itemId": 76597,
+  "name": "Essence of Ebonhawke",
+  "kind": "OTHER",
+  "summary": "Trading Post",
+  "vendor": null,
+  "discontinued": null,
+  "wikiPage": "https://wiki.guildwars2.com/wiki/Essence_of_Ebonhawke"
+ },
+ {
+  "itemId": 77493,
+  "name": "The Thrill of Battle",
+  "kind": "ACHIEVEMENT",
+  "summary": "Reward from PvP achievement Path of the Ascension I: The Thrill of Battle",
+  "vendor": null,
+  "discontinued": null,
+  "wikiPage": "https://wiki.guildwars2.com/wiki/The_Thrill_of_Battle"
+ },
+ {
+  "itemId": 77497,
+  "name": "Tapestry of Sacrifice",
+  "kind": "ACHIEVEMENT",
+  "summary": "Reward from PvP achievement Path of the Ascension II: Tapestry of Sacrifice",
+  "vendor": null,
+  "discontinued": null,
+  "wikiPage": "https://wiki.guildwars2.com/wiki/Tapestry_of_Sacrifice"
+ },
+ {
+  "itemId": 77520,
+  "name": "Perfect Mist Core",
+  "kind": "CRAFTED_ELSEWHERE",
+  "summary": "Combine 4 Mist Core Fragments (double-click)",
+  "vendor": null,
+  "discontinued": null,
+  "wikiPage": "https://wiki.guildwars2.com/wiki/Perfect_Mist_Core"
+ },
+ {
+  "itemId": 77538,
+  "name": "Monument of Legends",
+  "kind": "ACHIEVEMENT",
+  "summary": "Reward from PvP achievement Path of the Ascension III: Monument of Legends",
+  "vendor": null,
+  "discontinued": null,
+  "wikiPage": "https://wiki.guildwars2.com/wiki/Monument_of_Legends"
+ },
+ {
+  "itemId": 77548,
+  "name": "Hymn of Glory",
+  "kind": "ACHIEVEMENT",
+  "summary": "Reward from PvP achievement Path of the Ascension IV: Hymn of Glory",
+  "vendor": null,
+  "discontinued": null,
+  "wikiPage": "https://wiki.guildwars2.com/wiki/Hymn_of_Glory"
+ },
+ {
+  "itemId": 77655,
+  "name": "Mini Gift Skritt",
+  "kind": "OTHER",
+  "summary": "Trading Post",
+  "vendor": null,
+  "discontinued": null,
+  "wikiPage": "https://wiki.guildwars2.com/wiki/Mini_Gift_Skritt"
+ },
+ {
+  "itemId": 77699,
+  "name": "Lucky New Year Firework",
+  "kind": "OTHER",
+  "summary": "Trading Post",
+  "vendor": null,
+  "discontinued": null,
+  "wikiPage": "https://wiki.guildwars2.com/wiki/Lucky_New_Year_Firework"
+ },
+ {
+  "itemId": 79446,
+  "name": "Rurik's Engagement Ring",
+  "kind": "OTHER",
+  "summary": "Throw the Soot-Covered Ring into the lava below the Sealed Entrance",
+  "vendor": null,
+  "discontinued": null,
+  "wikiPage": "https://wiki.guildwars2.com/wiki/Rurik's_Engagement_Ring"
+ },
+ {
+  "itemId": 79673,
+  "name": "Gargoyle Tonic",
+  "kind": "OTHER",
+  "summary": "Trading Post",
+  "vendor": null,
+  "discontinued": null,
+  "wikiPage": "https://wiki.guildwars2.com/wiki/Gargoyle_Tonic"
+ },
+ {
+  "itemId": 79677,
+  "name": "Shadow Raven Tonic",
+  "kind": "OTHER",
+  "summary": "Trading Post",
+  "vendor": null,
+  "discontinued": null,
+  "wikiPage": "https://wiki.guildwars2.com/wiki/Shadow_Raven_Tonic"
+ },
+ {
+  "itemId": 79679,
+  "name": "Hellfire Skeleton Tonic",
+  "kind": "OTHER",
+  "summary": "Trading Post",
+  "vendor": null,
+  "discontinued": null,
+  "wikiPage": "https://wiki.guildwars2.com/wiki/Hellfire_Skeleton_Tonic"
+ },
+ {
+  "itemId": 80059,
+  "name": "Mini Tiny Snowball",
+  "kind": "OTHER",
+  "summary": "Trading Post",
+  "vendor": null,
+  "discontinued": null,
+  "wikiPage": "https://wiki.guildwars2.com/wiki/Mini_Tiny_Snowball"
+ },
+ {
+  "itemId": 80883,
+  "name": "Mini Super Goat",
+  "kind": "CONTAINER",
+  "summary": "From Mini Super Trio—Series 3 (guaranteed)",
+  "vendor": null,
+  "discontinued": null,
+  "wikiPage": "https://wiki.guildwars2.com/wiki/Mini_Super_Goat"
+ },
+ {
+  "itemId": 80884,
+  "name": "Mini Super Snake",
+  "kind": "CONTAINER",
+  "summary": "From Mini Super Trio—Series 3 (guaranteed)",
+  "vendor": null,
+  "discontinued": null,
+  "wikiPage": "https://wiki.guildwars2.com/wiki/Mini_Super_Snake"
+ }
+]

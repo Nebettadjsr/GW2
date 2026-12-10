@@ -1,0 +1,540 @@
+[
+ {
+  "unit": "Corrupted Fragment [MATERIALS]",
+  "recipes": [
+   {
+    "page": "Corrupted Fragment#recipe1",
+    "served": {
+     "name": "Corrupted Fragment",
+     "category": "MATERIALS",
+     "outcome": "FIXED",
+     "outputCount": 1,
+     "expectedMean": null,
+     "expectedMax": null,
+     "detailLayout": "COMPACT",
+     "pathLabel": "2 × Corrupted Sliver + Bottle of Elonian Wine",
+     "possibleOutputs": [],
+     "categoryIngredients": [],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Corrupted_Fragment"
+    },
+    "ingredientIdsEmpty": false,
+    "wikiLinkTarget": "Corrupted Fragment",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [
+     {
+      "page": "Corrupted Fragment#recipe1",
+      "outputItemId": 24337,
+      "outcome": "FIXED",
+      "pathLabel": "2 × Corrupted Sliver + Bottle of Elonian Wine"
+     },
+     {
+      "page": "Corrupted Fragment#recipe2",
+      "outputItemId": 24337,
+      "outcome": "FIXED",
+      "pathLabel": "8 × Corrupted Sliver + Mystic Binding Agent"
+     }
+    ],
+    "sameIngredientsElsewhere": [],
+    "otherTilesSameName": []
+   },
+   {
+    "page": "Corrupted Fragment#recipe2",
+    "served": {
+     "name": "Corrupted Fragment",
+     "category": "MATERIALS",
+     "outcome": "FIXED",
+     "outputCount": 4,
+     "expectedMean": null,
+     "expectedMax": null,
+     "detailLayout": "COMPACT",
+     "pathLabel": "8 × Corrupted Sliver + Mystic Binding Agent",
+     "possibleOutputs": [],
+     "categoryIngredients": [],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Corrupted_Fragment"
+    },
+    "ingredientIdsEmpty": false,
+    "wikiLinkTarget": "Corrupted Fragment",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [
+     {
+      "page": "Corrupted Fragment#recipe1",
+      "outputItemId": 24337,
+      "outcome": "FIXED",
+      "pathLabel": "2 × Corrupted Sliver + Bottle of Elonian Wine"
+     },
+     {
+      "page": "Corrupted Fragment#recipe2",
+      "outputItemId": 24337,
+      "outcome": "FIXED",
+      "pathLabel": "8 × Corrupted Sliver + Mystic Binding Agent"
+     }
+    ],
+    "sameIngredientsElsewhere": [],
+    "otherTilesSameName": []
+   }
+  ]
+ },
+ {
+  "unit": "Tome of the Rubicon [OTHER]",
+  "recipes": [
+   {
+    "page": "Tome of the Rubicon#recipe1",
+    "served": {
+     "name": "Tome of the Rubicon",
+     "category": "OTHER",
+     "outcome": "FIXED",
+     "outputCount": 1,
+     "expectedMean": null,
+     "expectedMax": null,
+     "detailLayout": "COMPACT",
+     "pathLabel": "Vial of Condensed Mists Essence",
+     "possibleOutputs": [],
+     "categoryIngredients": [],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Tome_of_the_Rubicon"
+    },
+    "ingredientIdsEmpty": false,
+    "wikiLinkTarget": "Tome of the Rubicon",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [
+     {
+      "page": "Tome of the Rubicon#recipe1",
+      "outputItemId": 37007,
+      "outcome": "FIXED",
+      "pathLabel": "Vial of Condensed Mists Essence"
+     },
+     {
+      "page": "Tome of the Rubicon#recipe2",
+      "outputItemId": 37007,
+      "outcome": "FIXED",
+      "pathLabel": "250 × Pile of Bloodstone Dust"
+     }
+    ],
+    "sameIngredientsElsewhere": [],
+    "otherTilesSameName": []
+   },
+   {
+    "page": "Tome of the Rubicon#recipe2",
+    "served": {
+     "name": "Tome of the Rubicon",
+     "category": "OTHER",
+     "outcome": "FIXED",
+     "outputCount": 1,
+     "expectedMean": null,
+     "expectedMax": null,
+     "detailLayout": "COMPACT",
+     "pathLabel": "250 × Pile of Bloodstone Dust",
+     "possibleOutputs": [],
+     "categoryIngredients": [],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Tome_of_the_Rubicon"
+    },
+    "ingredientIdsEmpty": false,
+    "wikiLinkTarget": "Tome of the Rubicon",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [
+     {
+      "page": "Tome of the Rubicon#recipe1",
+      "outputItemId": 37007,
+      "outcome": "FIXED",
+      "pathLabel": "Vial of Condensed Mists Essence"
+     },
+     {
+      "page": "Tome of the Rubicon#recipe2",
+      "outputItemId": 37007,
+      "outcome": "FIXED",
+      "pathLabel": "250 × Pile of Bloodstone Dust"
+     }
+    ],
+    "sameIngredientsElsewhere": [],
+    "otherTilesSameName": []
+   }
+  ]
+ },
+ {
+  "unit": "Prototype Fractal Capacitor [OTHER]",
+  "recipes": [
+   {
+    "page": "Prototype Fractal Capacitor (Ascended)#recipe1",
+    "served": {
+     "name": "Prototype Fractal Capacitor",
+     "category": "OTHER",
+     "outcome": "FIXED",
+     "outputCount": 1,
+     "expectedMean": null,
+     "expectedMax": null,
+     "detailLayout": "COMPACT",
+     "pathLabel": null,
+     "possibleOutputs": [],
+     "categoryIngredients": [],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Prototype_Fractal_Capacitor"
+    },
+    "ingredientIdsEmpty": false,
+    "wikiLinkTarget": "Prototype Fractal Capacitor",
+    "wikiLinkMatchesPage": false,
+    "dropdownSiblings": [
+     {
+      "page": "Prototype Fractal Capacitor (Ascended)#recipe1",
+      "outputItemId": 37025,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Prototype Fractal Capacitor (Ascended)#recipe2",
+      "outputItemId": 37059,
+      "outcome": "RANDOM_ITEM",
+      "pathLabel": null
+     }
+    ],
+    "sameIngredientsElsewhere": [],
+    "otherTilesSameName": []
+   },
+   {
+    "page": "Prototype Fractal Capacitor (Ascended)#recipe2",
+    "served": {
+     "name": "Prototype Fractal Capacitor",
+     "category": "OTHER",
+     "outcome": "RANDOM_ITEM",
+     "outputCount": 1,
+     "expectedMean": null,
+     "expectedMax": null,
+     "detailLayout": "COMPACT",
+     "pathLabel": null,
+     "possibleOutputs": [
+      {
+       "itemId": 37059,
+       "name": "Prototype Fractal Capacitor",
+       "iconUrl": "/api/items/37059/icon/75fb9adfab21d41faf5242851caedaebac167349ce0df4123caa0a17959513fe.png",
+       "wikiUrl": "https://wiki.guildwars2.com/wiki/Prototype_Fractal_Capacitor"
+      },
+      {
+       "itemId": 37055,
+       "name": "Prototype Fractal Capacitor",
+       "iconUrl": "/api/items/37055/icon/75fb9adfab21d41faf5242851caedaebac167349ce0df4123caa0a17959513fe.png",
+       "wikiUrl": "https://wiki.guildwars2.com/wiki/Prototype_Fractal_Capacitor"
+      },
+      {
+       "itemId": 37058,
+       "name": "Prototype Fractal Capacitor",
+       "iconUrl": "/api/items/37058/icon/75fb9adfab21d41faf5242851caedaebac167349ce0df4123caa0a17959513fe.png",
+       "wikiUrl": "https://wiki.guildwars2.com/wiki/Prototype_Fractal_Capacitor"
+      },
+      {
+       "itemId": 37057,
+       "name": "Prototype Fractal Capacitor",
+       "iconUrl": "/api/items/37057/icon/75fb9adfab21d41faf5242851caedaebac167349ce0df4123caa0a17959513fe.png",
+       "wikiUrl": "https://wiki.guildwars2.com/wiki/Prototype_Fractal_Capacitor"
+      }
+     ],
+     "categoryIngredients": [],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Prototype_Fractal_Capacitor"
+    },
+    "ingredientIdsEmpty": false,
+    "wikiLinkTarget": "Prototype Fractal Capacitor",
+    "wikiLinkMatchesPage": false,
+    "dropdownSiblings": [
+     {
+      "page": "Prototype Fractal Capacitor (Ascended)#recipe1",
+      "outputItemId": 37025,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Prototype Fractal Capacitor (Ascended)#recipe2",
+      "outputItemId": 37059,
+      "outcome": "RANDOM_ITEM",
+      "pathLabel": null
+     }
+    ],
+    "sameIngredientsElsewhere": [],
+    "otherTilesSameName": []
+   }
+  ]
+ },
+ {
+  "unit": "Cured Hardened Leather Square [MATERIALS]",
+  "recipes": [
+   {
+    "page": "Cured Hardened Leather Square#recipe2",
+    "served": {
+     "name": "Cured Hardened Leather Square",
+     "category": "MATERIALS",
+     "outcome": "EXPECTED",
+     "outputCount": 10,
+     "expectedMean": "18.92",
+     "expectedMax": 40,
+     "detailLayout": "COMPACT",
+     "pathLabel": null,
+     "possibleOutputs": [],
+     "categoryIngredients": [],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Cured_Hardened_Leather_Square"
+    },
+    "ingredientIdsEmpty": true,
+    "wikiLinkTarget": "Cured Hardened Leather Square",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [],
+    "sameIngredientsElsewhere": [],
+    "otherTilesSameName": []
+   }
+  ]
+ },
+ {
+  "unit": "Vial of Thin Blood [MATERIALS]",
+  "recipes": [
+   {
+    "page": "Vial of Thin Blood#recipe1",
+    "served": {
+     "name": "Vial of Thin Blood",
+     "category": "MATERIALS",
+     "outcome": "EXPECTED",
+     "outputCount": 7,
+     "expectedMean": "18.51",
+     "expectedMax": 40,
+     "detailLayout": "COMPACT",
+     "pathLabel": null,
+     "possibleOutputs": [],
+     "categoryIngredients": [],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Vial_of_Thin_Blood"
+    },
+    "ingredientIdsEmpty": true,
+    "wikiLinkTarget": "Vial of Thin Blood",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [],
+    "sameIngredientsElsewhere": [],
+    "otherTilesSameName": []
+   }
+  ]
+ },
+ {
+  "unit": "Crystal Fragment [MATERIALS]",
+  "recipes": [
+   {
+    "page": "Crystal Fragment#recipe1",
+    "served": {
+     "name": "Crystal Fragment",
+     "category": "MATERIALS",
+     "outcome": "FIXED",
+     "outputCount": 1,
+     "expectedMean": null,
+     "expectedMax": null,
+     "detailLayout": "COMPACT",
+     "pathLabel": "2 × Crystal Sliver + Bottle of Elonian Wine",
+     "possibleOutputs": [],
+     "categoryIngredients": [],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Crystal_Fragment"
+    },
+    "ingredientIdsEmpty": false,
+    "wikiLinkTarget": "Crystal Fragment",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [
+     {
+      "page": "Crystal Fragment#recipe1",
+      "outputItemId": 24327,
+      "outcome": "FIXED",
+      "pathLabel": "2 × Crystal Sliver + Bottle of Elonian Wine"
+     },
+     {
+      "page": "Crystal Fragment#recipe2",
+      "outputItemId": 24327,
+      "outcome": "FIXED",
+      "pathLabel": "8 × Crystal Sliver + Mystic Binding Agent"
+     }
+    ],
+    "sameIngredientsElsewhere": [],
+    "otherTilesSameName": []
+   },
+   {
+    "page": "Crystal Fragment#recipe2",
+    "served": {
+     "name": "Crystal Fragment",
+     "category": "MATERIALS",
+     "outcome": "FIXED",
+     "outputCount": 4,
+     "expectedMean": null,
+     "expectedMax": null,
+     "detailLayout": "COMPACT",
+     "pathLabel": "8 × Crystal Sliver + Mystic Binding Agent",
+     "possibleOutputs": [],
+     "categoryIngredients": [],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Crystal_Fragment"
+    },
+    "ingredientIdsEmpty": false,
+    "wikiLinkTarget": "Crystal Fragment",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [
+     {
+      "page": "Crystal Fragment#recipe1",
+      "outputItemId": 24327,
+      "outcome": "FIXED",
+      "pathLabel": "2 × Crystal Sliver + Bottle of Elonian Wine"
+     },
+     {
+      "page": "Crystal Fragment#recipe2",
+      "outputItemId": 24327,
+      "outcome": "FIXED",
+      "pathLabel": "8 × Crystal Sliver + Mystic Binding Agent"
+     }
+    ],
+    "sameIngredientsElsewhere": [],
+    "otherTilesSameName": []
+   }
+  ]
+ },
+ {
+  "unit": "Bone [MATERIALS]",
+  "recipes": [
+   {
+    "page": "Bone#recipe1",
+    "served": {
+     "name": "Bone",
+     "category": "MATERIALS",
+     "outcome": "EXPECTED",
+     "outputCount": 7,
+     "expectedMean": "18.51",
+     "expectedMax": 40,
+     "detailLayout": "COMPACT",
+     "pathLabel": null,
+     "possibleOutputs": [],
+     "categoryIngredients": [],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Bone"
+    },
+    "ingredientIdsEmpty": true,
+    "wikiLinkTarget": "Bone",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [],
+    "sameIngredientsElsewhere": [],
+    "otherTilesSameName": []
+   }
+  ]
+ },
+ {
+  "unit": "Mini Steamrider [OTHER]",
+  "recipes": [
+   {
+    "page": "Mini Steamrider#recipe1",
+    "served": {
+     "name": "Mini Steamrider",
+     "category": "OTHER",
+     "outcome": "UNKNOWN_QUANTITY",
+     "outputCount": 1,
+     "expectedMean": null,
+     "expectedMax": null,
+     "detailLayout": "COMPACT",
+     "pathLabel": null,
+     "possibleOutputs": [],
+     "categoryIngredients": [],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Mini_Steamrider"
+    },
+    "ingredientIdsEmpty": false,
+    "wikiLinkTarget": "Mini Steamrider",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [],
+    "sameIngredientsElsewhere": [
+     "Mini Steam Hulk#recipe1",
+     "Mini Steam Minotaur#recipe1"
+    ],
+    "otherTilesSameName": []
+   }
+  ]
+ },
+ {
+  "unit": "Small Claw [MATERIALS]",
+  "recipes": [
+   {
+    "page": "Small Claw#recipe1",
+    "served": {
+     "name": "Small Claw",
+     "category": "MATERIALS",
+     "outcome": "EXPECTED",
+     "outputCount": 7,
+     "expectedMean": "18.51",
+     "expectedMax": 40,
+     "detailLayout": "COMPACT",
+     "pathLabel": null,
+     "possibleOutputs": [],
+     "categoryIngredients": [],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Small_Claw"
+    },
+    "ingredientIdsEmpty": true,
+    "wikiLinkTarget": "Small Claw",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [],
+    "sameIngredientsElsewhere": [],
+    "otherTilesSameName": []
+   }
+  ]
+ },
+ {
+  "unit": "Attuned Defender's Woven Band (Infused) [OTHER]",
+  "recipes": [
+   {
+    "page": "Attuned Defender's Woven Band (Infused)#recipe1",
+    "served": {
+     "name": "Attuned Defender's Woven Band (Infused)",
+     "category": "OTHER",
+     "outcome": "FIXED",
+     "outputCount": 1,
+     "expectedMean": null,
+     "expectedMax": null,
+     "detailLayout": "COMPACT_WITH_STEP",
+     "pathLabel": "From Defender's Woven Band (Infused)",
+     "possibleOutputs": [],
+     "categoryIngredients": [],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Attuned_Defender%27s_Woven_Band_%28Infused%29"
+    },
+    "ingredientIdsEmpty": false,
+    "wikiLinkTarget": "Attuned Defender's Woven Band (Infused)",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [
+     {
+      "page": "Attuned Defender's Woven Band (Infused)#recipe1",
+      "outputItemId": 77998,
+      "outcome": "FIXED",
+      "pathLabel": "From Defender's Woven Band (Infused)"
+     },
+     {
+      "page": "Attuned Defender's Woven Band (Infused)#recipe2",
+      "outputItemId": 77998,
+      "outcome": "FIXED",
+      "pathLabel": "From Attuned Defender's Woven Band"
+     }
+    ],
+    "sameIngredientsElsewhere": [],
+    "otherTilesSameName": []
+   },
+   {
+    "page": "Attuned Defender's Woven Band (Infused)#recipe2",
+    "served": {
+     "name": "Attuned Defender's Woven Band (Infused)",
+     "category": "OTHER",
+     "outcome": "FIXED",
+     "outputCount": 1,
+     "expectedMean": null,
+     "expectedMax": null,
+     "detailLayout": "COMPACT_WITH_STEP",
+     "pathLabel": "From Attuned Defender's Woven Band",
+     "possibleOutputs": [],
+     "categoryIngredients": [],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Attuned_Defender%27s_Woven_Band_%28Infused%29"
+    },
+    "ingredientIdsEmpty": false,
+    "wikiLinkTarget": "Attuned Defender's Woven Band (Infused)",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [
+     {
+      "page": "Attuned Defender's Woven Band (Infused)#recipe1",
+      "outputItemId": 77998,
+      "outcome": "FIXED",
+      "pathLabel": "From Defender's Woven Band (Infused)"
+     },
+     {
+      "page": "Attuned Defender's Woven Band (Infused)#recipe2",
+      "outputItemId": 77998,
+      "outcome": "FIXED",
+      "pathLabel": "From Attuned Defender's Woven Band"
+     }
+    ],
+    "sameIngredientsElsewhere": [],
+    "otherTilesSameName": []
+   }
+  ]
+ }
+]

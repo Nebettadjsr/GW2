@@ -1,0 +1,659 @@
+[
+ {
+  "page": "Attuned Ettinband (Infused)#recipe1",
+  "kind": "new",
+  "unit": "Attuned Ettinband (Infused) [OTHER]",
+  "dataVerdict": "ok",
+  "pageVerdict": "ok",
+  "wikiRevision": 2809844,
+  "proposedLabel": "From infused ring · 1 Ettinband (Infused)",
+  "findings": [
+   "D1 revision matches",
+   "D2 fixed 1",
+   "D3 1 Ettinband (Infused), 1 Agonized Essence, 1 +1 Agony Infusion, 1 Philosopher's Stone - matches",
+   "D4 leaves TP-tradeable or vendor with acquisition; Agonized Essence / Mists essences known",
+   "D5 none",
+   "D6 none"
+  ],
+  "pageIssues": [
+   "P1 siblings differ in the starting ring (Ettinband (Infused) vs Attuned Ettinband) and the matching add-ons; current labels say it",
+   "P5 COMPACT_WITH_STEP fits (one Forge step: Ettinband (Infused); Mists essences are a cycle)"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": null,
+  "nonForgeRoute": "none",
+  "notes": ""
+ },
+ {
+  "page": "Attuned Ettinband (Infused)#recipe2",
+  "kind": "new",
+  "unit": "Attuned Ettinband (Infused) [OTHER]",
+  "dataVerdict": "ok",
+  "pageVerdict": "ok",
+  "wikiRevision": 2809844,
+  "proposedLabel": "From attuned ring · 1 Attuned Ettinband",
+  "findings": [
+   "D1 revision matches",
+   "D2 fixed 1",
+   "D3 1 Attuned Ettinband, 1 Shard of Crystallized Mists Essence, 3 Glob of Coagulated Mists Essence, 5 Vial of Condensed Mists Essence - matches",
+   "D4 leaves TP-tradeable or vendor with acquisition; Agonized Essence / Mists essences known",
+   "D5 none",
+   "D6 none"
+  ],
+  "pageIssues": [
+   "P1 see recipe1; label tells the difference",
+   "P5 COMPACT_WITH_STEP fits (one Forge step: Attuned Ettinband; Mists essences cycle Vial<->Glob<->Shard)"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": null,
+  "nonForgeRoute": "none",
+  "notes": ""
+ },
+ {
+  "page": "Azure Condensed Ley-Line Essence#recipe1",
+  "kind": "new",
+  "unit": "Azure Condensed Ley-Line Essence [OTHER]",
+  "dataVerdict": "ok",
+  "pageVerdict": "ok",
+  "wikiRevision": 2284543,
+  "proposedLabel": "Crimson · 2 Crimson Condensed Ley-Line Essence",
+  "findings": [
+   "D1 revision matches",
+   "D2 fixed 1 (wiki quantity = 1)",
+   "D3 1 Pile of Glittering Dust, 2 Crimson Condensed Ley-Line Essence, 1 Turquoise Pebble, 1 Crystal Sliver - matches",
+   "D4 dust, pebble, sliver TP-tradeable; essence account bound, only Forge source in catalogue is the colour cycle",
+   "D5 none",
+   "D6 also mined: wiki 'Mined from [[Azure Ley-Line Node]]s after defeating [[World boss]]es during the [[Destabilized Magic]] event' (Forge recipe is fixed, not random)"
+  ],
+  "pageIssues": [
+   "P1 siblings differ only in the essence colour put in; current label states it",
+   "P5 FULL now; under variant C the colour cycle does not count -> COMPACT, so no remaining issue"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [
+   {
+    "itemId": 91137,
+    "name": "Crimson Condensed Ley-Line Essence",
+    "wiki": "Mined from Crimson Ley-Line Nodes during the Destabilized Magic event (catalogue acquisition null; only recipes are the colour cycle)"
+   }
+  ],
+  "discontinued": null,
+  "statVariants": null,
+  "nonForgeRoute": "Mined from Azure Ley-Line Nodes (Destabilized Magic)",
+  "notes": ""
+ },
+ {
+  "page": "Azure Condensed Ley-Line Essence#recipe2",
+  "kind": "new",
+  "unit": "Azure Condensed Ley-Line Essence [OTHER]",
+  "dataVerdict": "ok",
+  "pageVerdict": "ok",
+  "wikiRevision": 2284543,
+  "proposedLabel": "Emerald · 2 Emerald Condensed Ley-Line Essence",
+  "findings": [
+   "D1 revision matches",
+   "D2 fixed 1 (wiki quantity = 1)",
+   "D3 1 Pile of Glittering Dust, 2 Emerald Condensed Ley-Line Essence, 1 Turquoise Pebble, 1 Crystal Sliver - matches",
+   "D4 dust, pebble, sliver TP-tradeable; essence account bound, only Forge source in catalogue is the colour cycle",
+   "D5 none",
+   "D6 also mined: wiki 'Mined from [[Azure Ley-Line Node]]s after defeating [[World boss]]es during the [[Destabilized Magic]] event' (Forge recipe is fixed, not random)"
+  ],
+  "pageIssues": [
+   "P1 see recipe1; label tells the difference",
+   "P5 FULL now; under variant C the colour cycle does not count -> COMPACT, so no remaining issue"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [
+   {
+    "itemId": 91222,
+    "name": "Emerald Condensed Ley-Line Essence",
+    "wiki": "Mined from Emerald Ley-Line Nodes during the Destabilized Magic event (catalogue acquisition null; only recipes are the colour cycle)"
+   }
+  ],
+  "discontinued": null,
+  "statVariants": null,
+  "nonForgeRoute": "Mined from Azure Ley-Line Nodes (Destabilized Magic)",
+  "notes": ""
+ },
+ {
+  "page": "Azure Condensed Ley-Line Essence#recipe3",
+  "kind": "new",
+  "unit": "Azure Condensed Ley-Line Essence [OTHER]",
+  "dataVerdict": "ok",
+  "pageVerdict": "ok",
+  "wikiRevision": 2284543,
+  "proposedLabel": "Saffron · 2 Saffron Condensed Ley-Line Essence",
+  "findings": [
+   "D1 revision matches",
+   "D2 fixed 1 (wiki quantity = 1)",
+   "D3 1 Pile of Glittering Dust, 2 Saffron Condensed Ley-Line Essence, 1 Turquoise Pebble, 1 Crystal Sliver - matches",
+   "D4 dust, pebble, sliver TP-tradeable; essence account bound, only Forge source in catalogue is the colour cycle",
+   "D5 none",
+   "D6 also mined: wiki 'Mined from [[Azure Ley-Line Node]]s after defeating [[World boss]]es during the [[Destabilized Magic]] event' (Forge recipe is fixed, not random)"
+  ],
+  "pageIssues": [
+   "P1 see recipe1; label tells the difference",
+   "P5 FULL now; under variant C the colour cycle does not count -> COMPACT, so no remaining issue"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [
+   {
+    "itemId": 91171,
+    "name": "Saffron Condensed Ley-Line Essence",
+    "wiki": "Mined from Saffron Ley-Line Nodes during the Destabilized Magic event (catalogue acquisition null; only recipes are the colour cycle)"
+   }
+  ],
+  "discontinued": null,
+  "statVariants": null,
+  "nonForgeRoute": "Mined from Azure Ley-Line Nodes (Destabilized Magic)",
+  "notes": ""
+ },
+ {
+  "page": "Engraved Totem#recipe1",
+  "kind": "new",
+  "unit": "Engraved Totem [MATERIALS]",
+  "dataVerdict": "ok",
+  "pageVerdict": "ok",
+  "wikiRevision": 2110102,
+  "proposedLabel": null,
+  "findings": [
+   "D1 revision matches",
+   "D2 range 7-40 (wiki quantity=7, upper quantity=40), mean 18.51 (WIKI)",
+   "D3 50 Totem, 1 Engraved Totem, 5 Pile of Luminous Dust, 3 Philosopher's Stone - matches",
+   "D4 all TP-tradeable or vendor",
+   "D5 none",
+   "D6 none (drops, map bonus)"
+  ],
+  "pageIssues": [
+   "P1 no siblings",
+   "P5 COMPACT fits",
+   "P7 skipped (known)"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": null,
+  "nonForgeRoute": "none",
+  "notes": ""
+ },
+ {
+  "page": "Mighty 9 Agony Infusion#recipe1",
+  "kind": "new",
+  "unit": "Mighty +9 Agony Infusion [OTHER]",
+  "dataVerdict": "ok",
+  "pageVerdict": "ok",
+  "wikiRevision": 3099484,
+  "proposedLabel": "Precision · 1 Precise +9 Agony Infusion",
+  "findings": [
+   "D1 revision matches",
+   "D2 fixed 1",
+   "D3 2 Integrated Fractal Matrix, 25 Vial of Powerful Blood, 1 Anthology of Heroes, 1 Precise +9 Agony Infusion - matches",
+   "D4 Matrix and Anthology vendor; blood TP; input +9 infusion account bound, made only via the +9 swap cycle in the catalogue (wiki: sold by INFUZ-5959)",
+   "D5 none (Versatile Mighty Infusion recipe is historical and not in the catalogue)",
+   "D6 sold by INFUZ-5959 (Mistlock Observatory) for 3 +9 Agony Infusion + 20 Integrated Fractal Matrix, or 2 Mighty +7 Agony Infusion + 6 +7 Agony Infusion; certain route, Forge recipe is also certain"
+  ],
+  "pageIssues": [
+   "P1 siblings differ only in the input infusion stat; current label names the input infusion",
+   "P3 'Mighty +9 Agony Infusion' redirects to 'Mighty 9 Agony Infusion': spelling variant, same page",
+   "P5 FULL now; under variant C the +9 swap cycle does not count -> COMPACT, no remaining issue"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": null,
+  "nonForgeRoute": "Vendor INFUZ-5959: 3 +9 Agony Infusion + 20 Integrated Fractal Matrix",
+  "notes": ""
+ },
+ {
+  "page": "Mighty 9 Agony Infusion#recipe2",
+  "kind": "new",
+  "unit": "Mighty +9 Agony Infusion [OTHER]",
+  "dataVerdict": "ok",
+  "pageVerdict": "ok",
+  "wikiRevision": 3099484,
+  "proposedLabel": "Condition Damage · 1 Malign +9 Agony Infusion",
+  "findings": [
+   "D1 revision matches",
+   "D2 fixed 1",
+   "D3 2 Integrated Fractal Matrix, 25 Vial of Powerful Blood, 1 Anthology of Heroes, 1 Malign +9 Agony Infusion - matches",
+   "D4 Matrix and Anthology vendor; blood TP; input +9 infusion account bound, made only via the +9 swap cycle in the catalogue (wiki: sold by INFUZ-5959)",
+   "D5 none (Versatile Mighty Infusion recipe is historical and not in the catalogue)",
+   "D6 sold by INFUZ-5959 (Mistlock Observatory) for 3 +9 Agony Infusion + 20 Integrated Fractal Matrix, or 2 Mighty +7 Agony Infusion + 6 +7 Agony Infusion; certain route, Forge recipe is also certain"
+  ],
+  "pageIssues": [
+   "P1 see recipe1",
+   "P3 'Mighty +9 Agony Infusion' redirects to 'Mighty 9 Agony Infusion': spelling variant, same page",
+   "P5 FULL now; under variant C the +9 swap cycle does not count -> COMPACT, no remaining issue"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": null,
+  "nonForgeRoute": "Vendor INFUZ-5959: 3 +9 Agony Infusion + 20 Integrated Fractal Matrix",
+  "notes": ""
+ },
+ {
+  "page": "Mighty 9 Agony Infusion#recipe3",
+  "kind": "new",
+  "unit": "Mighty +9 Agony Infusion [OTHER]",
+  "dataVerdict": "ok",
+  "pageVerdict": "ok",
+  "wikiRevision": 3099484,
+  "proposedLabel": "Toughness · 1 Resilient +9 Agony Infusion",
+  "findings": [
+   "D1 revision matches",
+   "D2 fixed 1",
+   "D3 2 Integrated Fractal Matrix, 25 Vial of Powerful Blood, 1 Anthology of Heroes, 1 Resilient +9 Agony Infusion - matches",
+   "D4 Matrix and Anthology vendor; blood TP; input +9 infusion account bound, made only via the +9 swap cycle in the catalogue (wiki: sold by INFUZ-5959)",
+   "D5 none (Versatile Mighty Infusion recipe is historical and not in the catalogue)",
+   "D6 sold by INFUZ-5959 (Mistlock Observatory) for 3 +9 Agony Infusion + 20 Integrated Fractal Matrix, or 2 Mighty +7 Agony Infusion + 6 +7 Agony Infusion; certain route, Forge recipe is also certain"
+  ],
+  "pageIssues": [
+   "P1 see recipe1",
+   "P3 'Mighty +9 Agony Infusion' redirects to 'Mighty 9 Agony Infusion': spelling variant, same page",
+   "P5 FULL now; under variant C the +9 swap cycle does not count -> COMPACT, no remaining issue"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": null,
+  "nonForgeRoute": "Vendor INFUZ-5959: 3 +9 Agony Infusion + 20 Integrated Fractal Matrix",
+  "notes": ""
+ },
+ {
+  "page": "Mighty 9 Agony Infusion#recipe4",
+  "kind": "new",
+  "unit": "Mighty +9 Agony Infusion [OTHER]",
+  "dataVerdict": "ok",
+  "pageVerdict": "ok",
+  "wikiRevision": 3099484,
+  "proposedLabel": "Vitality · 1 Vital +9 Agony Infusion",
+  "findings": [
+   "D1 revision matches",
+   "D2 fixed 1",
+   "D3 2 Integrated Fractal Matrix, 25 Vial of Powerful Blood, 1 Anthology of Heroes, 1 Vital +9 Agony Infusion - matches",
+   "D4 Matrix and Anthology vendor; blood TP; input +9 infusion account bound, made only via the +9 swap cycle in the catalogue (wiki: sold by INFUZ-5959)",
+   "D5 none (Versatile Mighty Infusion recipe is historical and not in the catalogue)",
+   "D6 sold by INFUZ-5959 (Mistlock Observatory) for 3 +9 Agony Infusion + 20 Integrated Fractal Matrix, or 2 Mighty +7 Agony Infusion + 6 +7 Agony Infusion; certain route, Forge recipe is also certain"
+  ],
+  "pageIssues": [
+   "P1 see recipe1",
+   "P3 'Mighty +9 Agony Infusion' redirects to 'Mighty 9 Agony Infusion': spelling variant, same page",
+   "P5 FULL now; under variant C the +9 swap cycle does not count -> COMPACT, no remaining issue"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": null,
+  "nonForgeRoute": "Vendor INFUZ-5959: 3 +9 Agony Infusion + 20 Integrated Fractal Matrix",
+  "notes": ""
+ },
+ {
+  "page": "Mighty 9 Agony Infusion#recipe5",
+  "kind": "new",
+  "unit": "Mighty +9 Agony Infusion [OTHER]",
+  "dataVerdict": "ok",
+  "pageVerdict": "ok",
+  "wikiRevision": 3099484,
+  "proposedLabel": "Healing Power · 1 Healing +9 Agony Infusion",
+  "findings": [
+   "D1 revision matches",
+   "D2 fixed 1",
+   "D3 2 Integrated Fractal Matrix, 25 Vial of Powerful Blood, 1 Anthology of Heroes, 1 Healing +9 Agony Infusion - matches",
+   "D4 Matrix and Anthology vendor; blood TP; input +9 infusion account bound, made only via the +9 swap cycle in the catalogue (wiki: sold by INFUZ-5959)",
+   "D5 none (Versatile Mighty Infusion recipe is historical and not in the catalogue)",
+   "D6 sold by INFUZ-5959 (Mistlock Observatory) for 3 +9 Agony Infusion + 20 Integrated Fractal Matrix, or 2 Mighty +7 Agony Infusion + 6 +7 Agony Infusion; certain route, Forge recipe is also certain"
+  ],
+  "pageIssues": [
+   "P1 see recipe1",
+   "P3 'Mighty +9 Agony Infusion' redirects to 'Mighty 9 Agony Infusion': spelling variant, same page",
+   "P5 FULL now; under variant C the +9 swap cycle does not count -> COMPACT, no remaining issue"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": null,
+  "nonForgeRoute": "Vendor INFUZ-5959: 3 +9 Agony Infusion + 20 Integrated Fractal Matrix",
+  "notes": ""
+ },
+ {
+  "page": "Mighty 9 Agony Infusion#recipe6",
+  "kind": "new",
+  "unit": "Mighty +9 Agony Infusion [OTHER]",
+  "dataVerdict": "ok",
+  "pageVerdict": "ok",
+  "wikiRevision": 3099484,
+  "proposedLabel": "Concentration · 1 Mystical +9 Agony Infusion",
+  "findings": [
+   "D1 revision matches",
+   "D2 fixed 1",
+   "D3 2 Integrated Fractal Matrix, 25 Vial of Powerful Blood, 1 Anthology of Heroes, 1 Mystical +9 Agony Infusion - matches",
+   "D4 Matrix and Anthology vendor; blood TP; input +9 infusion account bound, made only via the +9 swap cycle in the catalogue (wiki: sold by INFUZ-5959)",
+   "D5 none (Versatile Mighty Infusion recipe is historical and not in the catalogue)",
+   "D6 sold by INFUZ-5959 (Mistlock Observatory) for 3 +9 Agony Infusion + 20 Integrated Fractal Matrix, or 2 Mighty +7 Agony Infusion + 6 +7 Agony Infusion; certain route, Forge recipe is also certain"
+  ],
+  "pageIssues": [
+   "P1 see recipe1",
+   "P3 'Mighty +9 Agony Infusion' redirects to 'Mighty 9 Agony Infusion': spelling variant, same page",
+   "P5 FULL now; under variant C the +9 swap cycle does not count -> COMPACT, no remaining issue"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": null,
+  "nonForgeRoute": "Vendor INFUZ-5959: 3 +9 Agony Infusion + 20 Integrated Fractal Matrix",
+  "notes": ""
+ },
+ {
+  "page": "Mighty 9 Agony Infusion#recipe7",
+  "kind": "new",
+  "unit": "Mighty +9 Agony Infusion [OTHER]",
+  "dataVerdict": "ok",
+  "pageVerdict": "ok",
+  "wikiRevision": 3099484,
+  "proposedLabel": "Expertise · 1 Spiteful +9 Agony Infusion",
+  "findings": [
+   "D1 revision matches",
+   "D2 fixed 1",
+   "D3 2 Integrated Fractal Matrix, 25 Vial of Powerful Blood, 1 Anthology of Heroes, 1 Spiteful +9 Agony Infusion - matches",
+   "D4 Matrix and Anthology vendor; blood TP; input +9 infusion account bound, made only via the +9 swap cycle in the catalogue (wiki: sold by INFUZ-5959)",
+   "D5 none (Versatile Mighty Infusion recipe is historical and not in the catalogue)",
+   "D6 sold by INFUZ-5959 (Mistlock Observatory) for 3 +9 Agony Infusion + 20 Integrated Fractal Matrix, or 2 Mighty +7 Agony Infusion + 6 +7 Agony Infusion; certain route, Forge recipe is also certain"
+  ],
+  "pageIssues": [
+   "P1 see recipe1",
+   "P3 'Mighty +9 Agony Infusion' redirects to 'Mighty 9 Agony Infusion': spelling variant, same page",
+   "P5 FULL now; under variant C the +9 swap cycle does not count -> COMPACT, no remaining issue"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": null,
+  "nonForgeRoute": "Vendor INFUZ-5959: 3 +9 Agony Infusion + 20 Integrated Fractal Matrix",
+  "notes": ""
+ },
+ {
+  "page": "Pile of Putrid Essence#recipe1",
+  "kind": "new",
+  "unit": "Pile of Putrid Essence [MATERIALS]",
+  "dataVerdict": "ok",
+  "pageVerdict": "ok",
+  "wikiRevision": 1938756,
+  "proposedLabel": "Wine · 1 Bottle of Elonian Wine",
+  "findings": [
+   "D1 revision matches",
+   "D2 fixed 1 (no quantity on wiki)",
+   "D3 2 Pile of Vile Essence, 1 Bottle of Elonian Wine, 1 Pile of Crystalline Dust, 1 Mystic Crystal - matches",
+   "D4 all TP-tradeable or vendor",
+   "D5 none",
+   "D6 none (drops, map bonus)"
+  ],
+  "pageIssues": [
+   "P1 siblings differ in Bottle of Elonian Wine vs Mystic Binding Agent; current label states it",
+   "P5 COMPACT fits"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": null,
+  "nonForgeRoute": "none",
+  "notes": ""
+ },
+ {
+  "page": "Pile of Putrid Essence#recipe2",
+  "kind": "new",
+  "unit": "Pile of Putrid Essence [MATERIALS]",
+  "dataVerdict": "ok",
+  "pageVerdict": "ok",
+  "wikiRevision": 1938756,
+  "proposedLabel": "Binding Agent · 1 Mystic Binding Agent",
+  "findings": [
+   "D1 revision matches",
+   "D2 fixed 1 (wiki gives no quantity, unlike Destroyer Core's binding-agent recipe which gives 2)",
+   "D3 2 Pile of Vile Essence, 1 Mystic Binding Agent, 1 Pile of Crystalline Dust, 1 Mystic Crystal - matches",
+   "D4 binding agent laurel vendor, rest TP/vendor",
+   "D5 none",
+   "D6 none"
+  ],
+  "pageIssues": [
+   "P1 see recipe1",
+   "P5 COMPACT fits"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": null,
+  "nonForgeRoute": "none",
+  "notes": ""
+ },
+ {
+  "page": "Cured Coarse Leather Square#recipe2",
+  "kind": "new",
+  "unit": "Cured Coarse Leather Square [MATERIALS]",
+  "dataVerdict": "ok",
+  "pageVerdict": "ok",
+  "wikiRevision": 2198359,
+  "proposedLabel": null,
+  "findings": [
+   "D1 revision matches",
+   "D2 range 40-190 (wiki quantity=40, upper quantity=190), mean 86.34 (WIKI)",
+   "D3 250 Cured Thin Leather Square, 1 Cured Coarse Leather Square, 5 Pile of Radiant Dust, 4 Philosopher's Stone - matches",
+   "D4 all TP-tradeable or vendor",
+   "D5 none",
+   "D6 refinement from 2 Coarse Leather Section, rating 150 (certain; Forge is a range promotion, not random item)"
+  ],
+  "pageIssues": [
+   "P1 no siblings",
+   "P5 COMPACT fits",
+   "P7 skipped (known)"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": null,
+  "nonForgeRoute": "Refinement from 2 Coarse Leather Section, all leather disciplines rating 150",
+  "notes": ""
+ },
+ {
+  "page": "Yakkington's Ring (Infused)#recipe1",
+  "kind": "new",
+  "unit": "Yakkington's Ring (Infused) [OTHER]",
+  "dataVerdict": "fixed",
+  "pageVerdict": "issue",
+  "wikiRevision": 2713818,
+  "proposedLabel": null,
+  "findings": [
+   "D1 revision matches",
+   "D2 wiki recipe has no quantity -> fixed 1; catalogue says UNKNOWN_QUANTITY. Stat-preserving: wiki 'The selected attributes will be carried over from the the non-infused version.' (selectable prefix, same output id)",
+   "D3 1 Yakkington's Ring, 1 Shard of Crystallized Mists Essence, 3 Glob of Coagulated Mists Essence, 5 Vial of Condensed Mists Essence - matches",
+   "D4 Yakkington's Ring (37083) account bound, placeholder acquisition; wiki: 'This item can no longer be acquired since the September 3, 2013 update'",
+   "D5 output infobox 'status = discontinued'; input ring discontinued since 2013-09-03",
+   "D6 none"
+  ],
+  "pageIssues": [
+   "P6 outcome UNKNOWN_QUANTITY shows '?' for the output amount where the wiki recipe means 1 (same pattern as the Attuned rings, which are FIXED 1)",
+   "P8 player is not told the base Yakkington's Ring can no longer be obtained, so the recipe only helps owners of an old ring",
+   "P5 COMPACT fits (Mists essences cycle)"
+  ],
+  "correctedEntries": [
+   {
+    "forgeId": 3711201,
+    "page": "Yakkington's Ring (Infused)#recipe1",
+    "outputItemId": 37112,
+    "outputCount": 1,
+    "outputKind": "FIXED",
+    "ingredients": [
+     [
+      37083,
+      1
+     ],
+     [
+      38024,
+      1
+     ],
+     [
+      38023,
+      3
+     ],
+     [
+      38014,
+      5
+     ]
+    ],
+    "note": "wiki {{recipe}} has no quantity (=1); 'The selected attributes will be carried over from the the non-infused version.'"
+   }
+  ],
+  "acquisitionGaps": [
+   {
+    "itemId": 37083,
+    "name": "Yakkington's Ring",
+    "wiki": "Discontinued: 'This item can no longer be acquired since the September 3, 2013 update' (historical: fractal chest, WvW rank rewards, Laurel Merchant 35 laurels)"
+   }
+  ],
+  "discontinued": "Output: 'status = discontinued'; input Yakkington's Ring: 'This item can no longer be acquired since the [[Game updates/2013-09-03|September 3, 2013 update]]'",
+  "statVariants": "selectable prefix carried over; one output id 37112 (wiki also lists 49410)",
+  "nonForgeRoute": "none",
+  "notes": ""
+ },
+ {
+  "page": "Attuned Malicious Energized Loop (Infused)#recipe1",
+  "kind": "new",
+  "unit": "Attuned Malicious Energized Loop (Infused) [OTHER]",
+  "dataVerdict": "ok",
+  "pageVerdict": "ok",
+  "wikiRevision": 2700698,
+  "proposedLabel": "From infused ring · 1 Malicious Energized Loop (Infused)",
+  "findings": [
+   "D1 revision matches",
+   "D2 fixed 1; selectable prefix",
+   "D3 1 Malicious Energized Loop (Infused), 1 Agonized Essence, 1 +1 Agony Infusion, 1 Philosopher's Stone - matches",
+   "D4 leaves TP-tradeable or vendor with acquisition; Agonized Essence / Mists essences known",
+   "D5 none",
+   "D6 none"
+  ],
+  "pageIssues": [
+   "P1 siblings differ in the starting ring (infused vs attuned); current labels say it",
+   "P5 COMPACT_WITH_STEP fits (one Forge step)"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": null,
+  "nonForgeRoute": "none",
+  "notes": ""
+ },
+ {
+  "page": "Attuned Malicious Energized Loop (Infused)#recipe2",
+  "kind": "new",
+  "unit": "Attuned Malicious Energized Loop (Infused) [OTHER]",
+  "dataVerdict": "ok",
+  "pageVerdict": "ok",
+  "wikiRevision": 2700698,
+  "proposedLabel": "From attuned ring · 1 Attuned Malicious Energized Loop",
+  "findings": [
+   "D1 revision matches",
+   "D2 fixed 1",
+   "D3 1 Attuned Malicious Energized Loop, 1 Shard, 3 Glob, 5 Vial of Mists Essence - matches",
+   "D4 leaves TP-tradeable or vendor with acquisition; Agonized Essence / Mists essences known",
+   "D5 none",
+   "D6 none"
+  ],
+  "pageIssues": [
+   "P1 see recipe1",
+   "P5 COMPACT_WITH_STEP fits (one Forge step: Attuned Malicious Energized Loop)"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": null,
+  "nonForgeRoute": "none",
+  "notes": ""
+ },
+ {
+  "page": "Destroyer Core#recipe1",
+  "kind": "new",
+  "unit": "Destroyer Core [MATERIALS]",
+  "dataVerdict": "ok",
+  "pageVerdict": "ok",
+  "wikiRevision": 2923094,
+  "proposedLabel": "Wine, 1 core · 1 Bottle of Elonian Wine",
+  "findings": [
+   "D1 revision matches",
+   "D2 fixed 1",
+   "D3 2 Destroyer Shard, 1 Bottle of Elonian Wine, 1 Pile of Incandescent Dust, 1 Mystic Crystal - matches",
+   "D4 all TP-tradeable or vendor",
+   "D5 none",
+   "D6 none (drops, fractal chests, achievements)"
+  ],
+  "pageIssues": [
+   "P1 siblings differ in wine vs binding agent, shard count (2 vs 4) and output (1 vs 2); label shows ingredients, output count shown on page",
+   "P5 COMPACT fits"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": null,
+  "nonForgeRoute": "none",
+  "notes": ""
+ },
+ {
+  "page": "Destroyer Core#recipe2",
+  "kind": "new",
+  "unit": "Destroyer Core [MATERIALS]",
+  "dataVerdict": "ok",
+  "pageVerdict": "ok",
+  "wikiRevision": 2923094,
+  "proposedLabel": "Binding Agent, 2 cores · 1 Mystic Binding Agent",
+  "findings": [
+   "D1 revision matches",
+   "D2 fixed 2 (wiki quantity = 2)",
+   "D3 4 Destroyer Shard, 1 Mystic Binding Agent, 1 Pile of Incandescent Dust, 1 Mystic Crystal - matches",
+   "D4 all TP-tradeable or vendor",
+   "D5 none",
+   "D6 none"
+  ],
+  "pageIssues": [
+   "P1 see recipe1",
+   "P5 COMPACT fits"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": null,
+  "nonForgeRoute": "none",
+  "notes": ""
+ },
+ {
+  "page": "Totem#recipe1",
+  "kind": "new",
+  "unit": "Totem [MATERIALS]",
+  "dataVerdict": "ok",
+  "pageVerdict": "ok",
+  "wikiRevision": 2110101,
+  "proposedLabel": null,
+  "findings": [
+   "D1 revision matches",
+   "D2 range 7-40 (wiki quantity=7, upper quantity=40), mean 18.51 (WIKI)",
+   "D3 50 Small Totem, 1 Totem, 5 Pile of Radiant Dust, 2 Philosopher's Stone - matches",
+   "D4 all TP-tradeable or vendor",
+   "D5 none",
+   "D6 none"
+  ],
+  "pageIssues": [
+   "P1 no siblings",
+   "P3 'Totem' is the item page (has {{Otheruses}} hatnote), correct",
+   "P5 COMPACT fits",
+   "P7 skipped (known)"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": null,
+  "nonForgeRoute": "none",
+  "notes": ""
+ }
+]

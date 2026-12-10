@@ -1,0 +1,533 @@
+[
+ {
+  "page": "Primordus Right Eye Infusion#infusion table 1 row 1",
+  "kind": "new",
+  "unit": "Primordus Right Eye Infusion [OTHER]",
+  "dataVerdict": "ok",
+  "pageVerdict": "issue",
+  "wikiRevision": 3017494,
+  "proposedLabel": "Concentration · 150 Leaf Fossil",
+  "findings": [
+   "D1 revision matches",
+   "D2 fixed 1 -> 94928; API attributes confirm +5 Concentration (+9 AR)",
+   "D3 5 Mystic Coin, 1 Anthology of Heroes, 150 Leaf Fossil + category 1 Primordus Right Eye Infusion (any stat) - matches; wiki: 'Once obtained, any infusion can be stat changed as follows' / 'ingredient1 = 1 Primordus Right Eye Infusion'",
+   "D4 Mystic Coin, Leaf Fossil, Barbed Thorn and the T6 fine materials TP-tradeable; Anthology of Heroes vendor Miyani (spirit shards)",
+   "D5 none",
+   "Missing recipe: the wiki's creation recipe (1 Pristine Dragon's Right Eye, 250 Glob of Ectoplasm, 50 Destroyer Lodestone, 1 Amalgamated Draconic Lodestone, quantity 1) is not in the catalogue; only the 8 stat-swap rows are"
+  ],
+  "pageIssues": [
+   "P1 siblings differ in output stat and the deciding ingredient (8 rows); labels null -> 'Recipe N' tells neither",
+   "P2 same ingredient set on ~20 other infusion pages: not a split random recipe, it is the generic stat-change table (the infusion itself is the category ingredient)",
+   "P5 COMPACT fits (all material-storage or vendor; the infusion itself is a cycle)",
+   "P6 category ingredient 'Primordus Right Eye Infusion' is account bound -> no price; the wiki knows its source (Pristine Dragon's Right Eye recipe, Dragon Eye Infusion Box)",
+   "P8 a player cannot see that every path only re-stats an infusion they already own; the recipe that creates one is missing from the catalogue"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": "Concentration (+5) per row; 8 rows = 8 stat variants",
+  "nonForgeRoute": "Dragon Eye Infusion Box (one per account from the 'Champions' Mastery meta achievement); otherwise only the Forge",
+  "notes": "Creation recipe dropped silently - should be added (output id unknown from wikitext, likely the base/any-stat item)."
+ },
+ {
+  "page": "Primordus Right Eye Infusion#infusion table 1 row 4",
+  "kind": "new",
+  "unit": "Primordus Right Eye Infusion [OTHER]",
+  "dataVerdict": "ok",
+  "pageVerdict": "issue",
+  "wikiRevision": 3017494,
+  "proposedLabel": "Healing Power · 25 Elaborate Totem",
+  "findings": [
+   "D1 revision matches",
+   "D2 fixed 1 -> 94930; API attributes confirm +5 Healing Power (+9 AR)",
+   "D3 5 Mystic Coin, 1 Anthology of Heroes, 25 Elaborate Totem + category 1 Primordus Right Eye Infusion (any stat) - matches; wiki: 'Once obtained, any infusion can be stat changed as follows' / 'ingredient1 = 1 Primordus Right Eye Infusion'",
+   "D4 Mystic Coin, Leaf Fossil, Barbed Thorn and the T6 fine materials TP-tradeable; Anthology of Heroes vendor Miyani (spirit shards)",
+   "D5 none",
+   "Missing recipe: the wiki's creation recipe (1 Pristine Dragon's Right Eye, 250 Glob of Ectoplasm, 50 Destroyer Lodestone, 1 Amalgamated Draconic Lodestone, quantity 1) is not in the catalogue; only the 8 stat-swap rows are"
+  ],
+  "pageIssues": [
+   "P1 siblings differ in output stat and the deciding ingredient (8 rows); labels null -> 'Recipe N' tells neither",
+   "P2 same ingredient set on ~20 other infusion pages: not a split random recipe, it is the generic stat-change table (the infusion itself is the category ingredient)",
+   "P5 COMPACT fits (all material-storage or vendor; the infusion itself is a cycle)",
+   "P6 category ingredient 'Primordus Right Eye Infusion' is account bound -> no price; the wiki knows its source (Pristine Dragon's Right Eye recipe, Dragon Eye Infusion Box)",
+   "P8 a player cannot see that every path only re-stats an infusion they already own; the recipe that creates one is missing from the catalogue"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": "Healing Power (+5) per row; 8 rows = 8 stat variants",
+  "nonForgeRoute": "Dragon Eye Infusion Box (one per account from the 'Champions' Mastery meta achievement); otherwise only the Forge",
+  "notes": "See row 1 for the missing creation recipe."
+ },
+ {
+  "page": "Primordus Right Eye Infusion#infusion table 1 row 3",
+  "kind": "new",
+  "unit": "Primordus Right Eye Infusion [OTHER]",
+  "dataVerdict": "ok",
+  "pageVerdict": "issue",
+  "wikiRevision": 3017494,
+  "proposedLabel": "Expertise · 150 Barbed Thorn",
+  "findings": [
+   "D1 revision matches",
+   "D2 fixed 1 -> 94939; API attributes confirm +5 Expertise (+9 AR)",
+   "D3 5 Mystic Coin, 1 Anthology of Heroes, 150 Barbed Thorn + category 1 Primordus Right Eye Infusion (any stat) - matches; wiki: 'Once obtained, any infusion can be stat changed as follows' / 'ingredient1 = 1 Primordus Right Eye Infusion'",
+   "D4 Mystic Coin, Leaf Fossil, Barbed Thorn and the T6 fine materials TP-tradeable; Anthology of Heroes vendor Miyani (spirit shards)",
+   "D5 none",
+   "Missing recipe: the wiki's creation recipe (1 Pristine Dragon's Right Eye, 250 Glob of Ectoplasm, 50 Destroyer Lodestone, 1 Amalgamated Draconic Lodestone, quantity 1) is not in the catalogue; only the 8 stat-swap rows are"
+  ],
+  "pageIssues": [
+   "P1 siblings differ in output stat and the deciding ingredient (8 rows); labels null -> 'Recipe N' tells neither",
+   "P2 same ingredient set on ~20 other infusion pages: not a split random recipe, it is the generic stat-change table (the infusion itself is the category ingredient)",
+   "P5 COMPACT fits (all material-storage or vendor; the infusion itself is a cycle)",
+   "P6 category ingredient 'Primordus Right Eye Infusion' is account bound -> no price; the wiki knows its source (Pristine Dragon's Right Eye recipe, Dragon Eye Infusion Box)",
+   "P8 a player cannot see that every path only re-stats an infusion they already own; the recipe that creates one is missing from the catalogue"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": "Expertise (+5) per row; 8 rows = 8 stat variants",
+  "nonForgeRoute": "Dragon Eye Infusion Box (one per account from the 'Champions' Mastery meta achievement); otherwise only the Forge",
+  "notes": "See row 1 for the missing creation recipe."
+ },
+ {
+  "page": "Primordus Right Eye Infusion#infusion table 1 row 2",
+  "kind": "new",
+  "unit": "Primordus Right Eye Infusion [OTHER]",
+  "dataVerdict": "ok",
+  "pageVerdict": "issue",
+  "wikiRevision": 3017494,
+  "proposedLabel": "Condition Damage · 25 Powerful Venom Sac",
+  "findings": [
+   "D1 revision matches",
+   "D2 fixed 1 -> 94941; API attributes confirm +5 Condition Damage (+9 AR)",
+   "D3 5 Mystic Coin, 1 Anthology of Heroes, 25 Powerful Venom Sac + category 1 Primordus Right Eye Infusion (any stat) - matches; wiki: 'Once obtained, any infusion can be stat changed as follows' / 'ingredient1 = 1 Primordus Right Eye Infusion'",
+   "D4 Mystic Coin, Leaf Fossil, Barbed Thorn and the T6 fine materials TP-tradeable; Anthology of Heroes vendor Miyani (spirit shards)",
+   "D5 none",
+   "Missing recipe: the wiki's creation recipe (1 Pristine Dragon's Right Eye, 250 Glob of Ectoplasm, 50 Destroyer Lodestone, 1 Amalgamated Draconic Lodestone, quantity 1) is not in the catalogue; only the 8 stat-swap rows are"
+  ],
+  "pageIssues": [
+   "P1 siblings differ in output stat and the deciding ingredient (8 rows); labels null -> 'Recipe N' tells neither",
+   "P2 same ingredient set on ~20 other infusion pages: not a split random recipe, it is the generic stat-change table (the infusion itself is the category ingredient)",
+   "P5 COMPACT fits (all material-storage or vendor; the infusion itself is a cycle)",
+   "P6 category ingredient 'Primordus Right Eye Infusion' is account bound -> no price; the wiki knows its source (Pristine Dragon's Right Eye recipe, Dragon Eye Infusion Box)",
+   "P8 a player cannot see that every path only re-stats an infusion they already own; the recipe that creates one is missing from the catalogue"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": "Condition Damage (+5) per row; 8 rows = 8 stat variants",
+  "nonForgeRoute": "Dragon Eye Infusion Box (one per account from the 'Champions' Mastery meta achievement); otherwise only the Forge",
+  "notes": "See row 1 for the missing creation recipe."
+ },
+ {
+  "page": "Primordus Right Eye Infusion#infusion table 1 row 8",
+  "kind": "new",
+  "unit": "Primordus Right Eye Infusion [OTHER]",
+  "dataVerdict": "ok",
+  "pageVerdict": "issue",
+  "wikiRevision": 3017494,
+  "proposedLabel": "Vitality · 25 Ancient Bone",
+  "findings": [
+   "D1 revision matches",
+   "D2 fixed 1 -> 94952; API attributes confirm +5 Vitality (+9 AR)",
+   "D3 5 Mystic Coin, 1 Anthology of Heroes, 25 Ancient Bone + category 1 Primordus Right Eye Infusion (any stat) - matches; wiki: 'Once obtained, any infusion can be stat changed as follows' / 'ingredient1 = 1 Primordus Right Eye Infusion'",
+   "D4 Mystic Coin, Leaf Fossil, Barbed Thorn and the T6 fine materials TP-tradeable; Anthology of Heroes vendor Miyani (spirit shards)",
+   "D5 none",
+   "Missing recipe: the wiki's creation recipe (1 Pristine Dragon's Right Eye, 250 Glob of Ectoplasm, 50 Destroyer Lodestone, 1 Amalgamated Draconic Lodestone, quantity 1) is not in the catalogue; only the 8 stat-swap rows are"
+  ],
+  "pageIssues": [
+   "P1 siblings differ in output stat and the deciding ingredient (8 rows); labels null -> 'Recipe N' tells neither",
+   "P2 same ingredient set on ~20 other infusion pages: not a split random recipe, it is the generic stat-change table (the infusion itself is the category ingredient)",
+   "P5 COMPACT fits (all material-storage or vendor; the infusion itself is a cycle)",
+   "P6 category ingredient 'Primordus Right Eye Infusion' is account bound -> no price; the wiki knows its source (Pristine Dragon's Right Eye recipe, Dragon Eye Infusion Box)",
+   "P8 a player cannot see that every path only re-stats an infusion they already own; the recipe that creates one is missing from the catalogue"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": "Vitality (+5) per row; 8 rows = 8 stat variants",
+  "nonForgeRoute": "Dragon Eye Infusion Box (one per account from the 'Champions' Mastery meta achievement); otherwise only the Forge",
+  "notes": "See row 1 for the missing creation recipe."
+ },
+ {
+  "page": "Primordus Right Eye Infusion#infusion table 1 row 5",
+  "kind": "new",
+  "unit": "Primordus Right Eye Infusion [OTHER]",
+  "dataVerdict": "ok",
+  "pageVerdict": "issue",
+  "wikiRevision": 3017494,
+  "proposedLabel": "Power · 25 Vial of Powerful Blood",
+  "findings": [
+   "D1 revision matches",
+   "D2 fixed 1 -> 94955; API attributes confirm +5 Power (+9 AR)",
+   "D3 5 Mystic Coin, 1 Anthology of Heroes, 25 Vial of Powerful Blood + category 1 Primordus Right Eye Infusion (any stat) - matches; wiki: 'Once obtained, any infusion can be stat changed as follows' / 'ingredient1 = 1 Primordus Right Eye Infusion'",
+   "D4 Mystic Coin, Leaf Fossil, Barbed Thorn and the T6 fine materials TP-tradeable; Anthology of Heroes vendor Miyani (spirit shards)",
+   "D5 none",
+   "Missing recipe: the wiki's creation recipe (1 Pristine Dragon's Right Eye, 250 Glob of Ectoplasm, 50 Destroyer Lodestone, 1 Amalgamated Draconic Lodestone, quantity 1) is not in the catalogue; only the 8 stat-swap rows are"
+  ],
+  "pageIssues": [
+   "P1 siblings differ in output stat and the deciding ingredient (8 rows); labels null -> 'Recipe N' tells neither",
+   "P2 same ingredient set on ~20 other infusion pages: not a split random recipe, it is the generic stat-change table (the infusion itself is the category ingredient)",
+   "P5 COMPACT fits (all material-storage or vendor; the infusion itself is a cycle)",
+   "P6 category ingredient 'Primordus Right Eye Infusion' is account bound -> no price; the wiki knows its source (Pristine Dragon's Right Eye recipe, Dragon Eye Infusion Box)",
+   "P8 a player cannot see that every path only re-stats an infusion they already own; the recipe that creates one is missing from the catalogue"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": "Power (+5) per row; 8 rows = 8 stat variants",
+  "nonForgeRoute": "Dragon Eye Infusion Box (one per account from the 'Champions' Mastery meta achievement); otherwise only the Forge",
+  "notes": "See row 1 for the missing creation recipe."
+ },
+ {
+  "page": "Primordus Right Eye Infusion#infusion table 1 row 6",
+  "kind": "new",
+  "unit": "Primordus Right Eye Infusion [OTHER]",
+  "dataVerdict": "ok",
+  "pageVerdict": "issue",
+  "wikiRevision": 3017494,
+  "proposedLabel": "Precision · 25 Vicious Claw",
+  "findings": [
+   "D1 revision matches",
+   "D2 fixed 1 -> 94971; API attributes confirm +5 Precision (+9 AR)",
+   "D3 5 Mystic Coin, 1 Anthology of Heroes, 25 Vicious Claw + category 1 Primordus Right Eye Infusion (any stat) - matches; wiki: 'Once obtained, any infusion can be stat changed as follows' / 'ingredient1 = 1 Primordus Right Eye Infusion'",
+   "D4 Mystic Coin, Leaf Fossil, Barbed Thorn and the T6 fine materials TP-tradeable; Anthology of Heroes vendor Miyani (spirit shards)",
+   "D5 none",
+   "Missing recipe: the wiki's creation recipe (1 Pristine Dragon's Right Eye, 250 Glob of Ectoplasm, 50 Destroyer Lodestone, 1 Amalgamated Draconic Lodestone, quantity 1) is not in the catalogue; only the 8 stat-swap rows are"
+  ],
+  "pageIssues": [
+   "P1 siblings differ in output stat and the deciding ingredient (8 rows); labels null -> 'Recipe N' tells neither",
+   "P2 same ingredient set on ~20 other infusion pages: not a split random recipe, it is the generic stat-change table (the infusion itself is the category ingredient)",
+   "P5 COMPACT fits (all material-storage or vendor; the infusion itself is a cycle)",
+   "P6 category ingredient 'Primordus Right Eye Infusion' is account bound -> no price; the wiki knows its source (Pristine Dragon's Right Eye recipe, Dragon Eye Infusion Box)",
+   "P8 a player cannot see that every path only re-stats an infusion they already own; the recipe that creates one is missing from the catalogue"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": "Precision (+5) per row; 8 rows = 8 stat variants",
+  "nonForgeRoute": "Dragon Eye Infusion Box (one per account from the 'Champions' Mastery meta achievement); otherwise only the Forge",
+  "notes": "See row 1 for the missing creation recipe."
+ },
+ {
+  "page": "Primordus Right Eye Infusion#infusion table 1 row 7",
+  "kind": "new",
+  "unit": "Primordus Right Eye Infusion [OTHER]",
+  "dataVerdict": "ok",
+  "pageVerdict": "issue",
+  "wikiRevision": 3017494,
+  "proposedLabel": "Toughness · 25 Armored Scale",
+  "findings": [
+   "D1 revision matches",
+   "D2 fixed 1 -> 94977; API attributes confirm +5 Toughness (+9 AR)",
+   "D3 5 Mystic Coin, 1 Anthology of Heroes, 25 Armored Scale + category 1 Primordus Right Eye Infusion (any stat) - matches; wiki: 'Once obtained, any infusion can be stat changed as follows' / 'ingredient1 = 1 Primordus Right Eye Infusion'",
+   "D4 Mystic Coin, Leaf Fossil, Barbed Thorn and the T6 fine materials TP-tradeable; Anthology of Heroes vendor Miyani (spirit shards)",
+   "D5 none",
+   "Missing recipe: the wiki's creation recipe (1 Pristine Dragon's Right Eye, 250 Glob of Ectoplasm, 50 Destroyer Lodestone, 1 Amalgamated Draconic Lodestone, quantity 1) is not in the catalogue; only the 8 stat-swap rows are"
+  ],
+  "pageIssues": [
+   "P1 siblings differ in output stat and the deciding ingredient (8 rows); labels null -> 'Recipe N' tells neither",
+   "P2 same ingredient set on ~20 other infusion pages: not a split random recipe, it is the generic stat-change table (the infusion itself is the category ingredient)",
+   "P5 COMPACT fits (all material-storage or vendor; the infusion itself is a cycle)",
+   "P6 category ingredient 'Primordus Right Eye Infusion' is account bound -> no price; the wiki knows its source (Pristine Dragon's Right Eye recipe, Dragon Eye Infusion Box)",
+   "P8 a player cannot see that every path only re-stats an infusion they already own; the recipe that creates one is missing from the catalogue"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": "Toughness (+5) per row; 8 rows = 8 stat variants",
+  "nonForgeRoute": "Dragon Eye Infusion Box (one per account from the 'Champions' Mastery meta achievement); otherwise only the Forge",
+  "notes": "See row 1 for the missing creation recipe."
+ },
+ {
+  "page": "Elder Wood Log#recipe1",
+  "kind": "new",
+  "unit": "Elder Wood Log [MATERIALS]",
+  "dataVerdict": "ok",
+  "pageVerdict": "ok",
+  "wikiRevision": 2378235,
+  "proposedLabel": "Promotion · 250 Hard Wood Log",
+  "findings": [
+   "D1 revision matches",
+   "D2 range 40-200, mean 86.34 (WIKI, common tiers 1-4)",
+   "D3 250 Hard Wood Log, 1 Elder Wood Log, 5 Pile of Incandescent Dust, 4 Philosopher's Stone - matches",
+   "D4 all TP-tradeable or vendor (Philosopher's Stone, Miyani)",
+   "D5 none"
+  ],
+  "pageIssues": [
+   "P5 COMPACT fits"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": null,
+  "nonForgeRoute": "Gathered, salvaged, TP; Forge is a range promotion",
+  "notes": ""
+ },
+ {
+  "page": "Attuned Dunkoro's Treasure (Infused)#recipe1",
+  "kind": "new",
+  "unit": "Attuned Dunkoro's Treasure (Infused) [OTHER]",
+  "dataVerdict": "ok",
+  "pageVerdict": "ok",
+  "wikiRevision": 2761209,
+  "proposedLabel": "Attune · 1 Dunkoro's Treasure (Infused)",
+  "findings": [
+   "D1 revision matches",
+   "D2 fixed 1",
+   "D3 1 Dunkoro's Treasure (Infused), 1 Agonized Essence, 1 +1 Agony Infusion, 1 Philosopher's Stone - matches (wiki writes '1 1 Agony Infusion' = +1 Agony Infusion)",
+   "D4 Agonized Essence: catalogue acquisition is an OTHER placeholder, wiki has a coin vendor (gap); +1 Agony Infusion vendor Fractal Reliquary; stone vendor",
+   "D5 none",
+   "Wiki comment: 'this is a hard-coded, educated guess. This is NOT pulled from the api' - recipe is an inference on the wiki"
+  ],
+  "pageIssues": [
+   "P1 siblings differ in the main ingredient (infused ring vs attuned ring + essences); current labels say it",
+   "P5 COMPACT_WITH_STEP fits (Dunkoro's Treasure (Infused) is the one Forge step)"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [
+   {
+    "itemId": 73381,
+    "name": "Agonized Essence",
+    "wiki": "Sold by INFUZ-5959, Mistlock Observatory (Mistlock Sanctuary), 24 silver coin; requires Fractal mastery (Agony Channeler / Follows Advice)"
+   }
+  ],
+  "discontinued": null,
+  "statVariants": "Marshal's (fixed)",
+  "nonForgeRoute": null,
+  "notes": ""
+ },
+ {
+  "page": "Attuned Dunkoro's Treasure (Infused)#recipe2",
+  "kind": "new",
+  "unit": "Attuned Dunkoro's Treasure (Infused) [OTHER]",
+  "dataVerdict": "ok",
+  "pageVerdict": "ok",
+  "wikiRevision": 2761209,
+  "proposedLabel": "Infuse · 1 Attuned Dunkoro's Treasure",
+  "findings": [
+   "D1 revision matches",
+   "D2 fixed 1",
+   "D3 1 Attuned Dunkoro's Treasure, 1 Shard of Crystallized Mists Essence, 3 Glob of Coagulated Mists Essence, 5 Vial of Condensed Mists Essence - matches",
+   "D4 Mists essences are account bound, fractal drops, material storage 'Advanced Crafting Materials'",
+   "D5 none",
+   "Same wiki 'educated guess' comment"
+  ],
+  "pageIssues": [
+   "P1 labels state the difference",
+   "P5 COMPACT_WITH_STEP fits: the three Mists essences are material storage (wiki 'material storage = Advanced Crafting Materials') -> basic under variant C; Attuned Dunkoro's Treasure is the one Forge step"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": "Marshal's (fixed)",
+  "nonForgeRoute": null,
+  "notes": ""
+ },
+ {
+  "page": "Endless Toy Golem Tonic#recipe2",
+  "kind": "new",
+  "unit": "Endless Toy Golem Tonic [OTHER]",
+  "dataVerdict": "ok",
+  "pageVerdict": "ok",
+  "wikiRevision": 2749684,
+  "proposedLabel": "Forge · 4 other toy tonics",
+  "findings": [
+   "D1 revision matches",
+   "D2 no quantity on wiki ('base ingredients calculation = n'); catalogue UNKNOWN_QUANTITY - known toy-tonic case",
+   "D3 4 tonics (Plush Griffon, Princess Doll, Toy Soldier, Toy Ventari) - matches",
+   "D4 ingredients have own recipes",
+   "D5 none (historical recipes in a collapsed section are not in the catalogue, correctly)"
+  ],
+  "pageIssues": [],
+  "correctedEntries": [],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": null,
+  "nonForgeRoute": "Artificer 400 from 'Recipe: Endless Toy Golem Tonic' (20 Bottle of Elonian Wine, 100 Pile of Bloodstone Dust, 1 Snow Diamond) - certain route",
+  "notes": "Known toy-tonic case, not re-reported. P2 overlap with Endless Gift Dolyak Tonic#recipe3 (same 4 tonics) belongs to that known issue. Variant C: ingredient Forge steps are cycles -> COMPACT, so the current FULL goes away."
+ },
+ {
+  "page": "Destroyer Fragment#recipe1",
+  "kind": "new",
+  "unit": "Destroyer Fragment [MATERIALS]",
+  "dataVerdict": "ok",
+  "pageVerdict": "ok",
+  "wikiRevision": 2895383,
+  "proposedLabel": "1 each · Bottle of Elonian Wine",
+  "findings": [
+   "D1 revision matches",
+   "D2 fixed 1",
+   "D3 2 Destroyer Sliver, 1 Bottle of Elonian Wine, 1 Pile of Radiant Dust, 1 Mystic Crystal - matches",
+   "D4 Sliver TP-tradeable; wine and crystal vendor Miyani",
+   "D5 none"
+  ],
+  "pageIssues": [
+   "P1 siblings differ in sliver count, wine vs binding agent and yield (1 vs 4); label states the ingredients",
+   "P5 COMPACT fits"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": null,
+  "nonForgeRoute": "Drops, map bonus, TP; Forge is a promotion",
+  "notes": ""
+ },
+ {
+  "page": "Destroyer Fragment#recipe2",
+  "kind": "new",
+  "unit": "Destroyer Fragment [MATERIALS]",
+  "dataVerdict": "ok",
+  "pageVerdict": "ok",
+  "wikiRevision": 2895383,
+  "proposedLabel": "4 each · Mystic Binding Agent",
+  "findings": [
+   "D1 revision matches",
+   "D2 fixed 4",
+   "D3 8 Destroyer Sliver, 1 Mystic Binding Agent, 1 Pile of Radiant Dust, 1 Mystic Crystal - matches",
+   "D4 Binding Agent vendor (laurels)",
+   "D5 none"
+  ],
+  "pageIssues": [
+   "P1 label states the ingredients",
+   "P5 COMPACT fits"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": null,
+  "nonForgeRoute": "Drops, map bonus, TP",
+  "notes": ""
+ },
+ {
+  "page": "Recipe: Satchel of Carrion Masquerade Armor (Rare)#recipe1",
+  "kind": "new",
+  "unit": "Recipe: Satchel of Carrion Masquerade Armor (Rare) [OTHER]",
+  "dataVerdict": "ok",
+  "pageVerdict": "issue",
+  "wikiRevision": 2325565,
+  "proposedLabel": "Level 65 coat · 1 Carrion Masquerade Raiments (level 65)",
+  "findings": [
+   "D1 revision matches",
+   "D2 fixed 1 -> 10016 (teaches the level 65 satchel)",
+   "D3 3 Bottle of Elonian Wine, 35 Mystic Coin, 15 Mystic Crystal, 1 coat id 11422 (API level 65) - matches",
+   "D4 coat TP-tradeable (SoulBindOnUse only), Tailor-craftable",
+   "D5 none"
+  ],
+  "pageIssues": [
+   "P1 siblings differ in output item (10016 vs 10042, same name and icon), coat level (65 vs 80) and counts; labels null -> 'Recipe N' tells none of it",
+   "P8 the coat appears as 'Carrion Masquerade Raiments' without a level, so a player can put the wrong coat in"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": null,
+  "nonForgeRoute": null,
+  "notes": "Consistent pairing: the untitled sheet uses the level 65 coat, the '(level 65)' sheet uses the level 80 coat (wiki title suffix is a disambiguator, not the satchel level). Variant C: no Forge steps -> COMPACT, so FULL goes away."
+ },
+ {
+  "page": "Recipe: Satchel of Carrion Masquerade Armor (Rare) (level 65)#recipe1",
+  "kind": "new",
+  "unit": "Recipe: Satchel of Carrion Masquerade Armor (Rare) [OTHER]",
+  "dataVerdict": "ok",
+  "pageVerdict": "issue",
+  "wikiRevision": 2325590,
+  "proposedLabel": "Level 80 coat · 1 Carrion Masquerade Raiments (level 80)",
+  "findings": [
+   "D1 revision matches",
+   "D2 fixed 1 -> 10042 (teaches the level 80 satchel)",
+   "D3 4 Bottle of Elonian Wine, 47 Mystic Coin, 19 Mystic Crystal, 1 coat id 11289 (API level 80) - matches",
+   "D4 coat TP-tradeable, Tailor-craftable",
+   "D5 none"
+  ],
+  "pageIssues": [
+   "P1 same as sibling: labels cannot tell the two sheets apart",
+   "P8 the page title '(level 65)' suggests level 65, but this sheet needs the level 80 coat; the coat name has no level"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": null,
+  "nonForgeRoute": null,
+  "notes": "P3 skipped per decided rule."
+ },
+ {
+  "page": "Pile of Shimmering Dust#recipe1",
+  "kind": "new",
+  "unit": "Pile of Shimmering Dust [MATERIALS]",
+  "dataVerdict": "recheck",
+  "pageVerdict": "issue",
+  "wikiRevision": 2083065,
+  "proposedLabel": "Promotion · 250 Pile of Glittering Dust",
+  "findings": [
+   "D1 revision matches",
+   "D2 range 40-200 (wiki quantity=40, upper quantity=200); catalogue mean 120 is MIDPOINT, not a wiki number",
+   "Material Promotion (rev 3203734) lists dust under fine materials with 'average return of 18.51', which is impossible for a 40-200 range; the 250-input shape matches common materials ('average return of 86.34')",
+   "D3 250 Pile of Glittering Dust, 1 Pile of Shimmering Dust, 1 Mystic Crystal, 1 Philosopher's Stone - matches",
+   "D4 all TP-tradeable or vendor",
+   "D5 none"
+  ],
+  "pageIssues": [
+   "P5 COMPACT fits",
+   "P8 the page shows an expected 120 per craft from a midpoint; the comparable 40-200 promotions average 86.34, so the value is likely overstated by ~40%"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": null,
+  "nonForgeRoute": "Drops, salvage, map bonus, TP; Forge is a range promotion",
+  "notes": "Owner decision: use 86.34 (same 40-200 shape) or keep midpoint marked as an estimate. The wiki gives no dust-specific average."
+ },
+ {
+  "page": "Claw of the Khan-Ur#recipe1",
+  "kind": "new",
+  "unit": "Claw of the Khan-Ur [WEAPONS]",
+  "dataVerdict": "ok",
+  "pageVerdict": "ok",
+  "wikiRevision": 3188319,
+  "proposedLabel": "Maguuma · 1 Gift of Maguuma Mastery",
+  "findings": [
+   "D1 revision matches",
+   "D2 fixed 1 (legendary, selectable stats)",
+   "D3 1 Claw of Resolution, 1 Gift of the Four Legions, 1 Mystic Tribute, 1 Gift of Maguuma Mastery - matches",
+   "D4 Claw of Resolution Weaponsmith-crafted; the gifts and tribute have Forge recipes",
+   "D5 none"
+  ],
+  "pageIssues": [
+   "P1 siblings differ only in the mastery gift; label states it",
+   "P5 FULL fits (Four Legions, Tribute, mastery gift are Forge steps)"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": "selectable (all legendary prefixes)",
+  "nonForgeRoute": null,
+  "notes": ""
+ },
+ {
+  "page": "Claw of the Khan-Ur#recipe2",
+  "kind": "new",
+  "unit": "Claw of the Khan-Ur [WEAPONS]",
+  "dataVerdict": "ok",
+  "pageVerdict": "ok",
+  "wikiRevision": 3188319,
+  "proposedLabel": "Desert · 1 Gift of Desert Mastery",
+  "findings": [
+   "D1 revision matches",
+   "D2 fixed 1 (legendary, selectable stats)",
+   "D3 1 Claw of Resolution, 1 Gift of the Four Legions, 1 Mystic Tribute, 1 Gift of Desert Mastery - matches",
+   "D4 Claw of Resolution Weaponsmith-crafted; the gifts and tribute have Forge recipes",
+   "D5 none"
+  ],
+  "pageIssues": [
+   "P1 siblings differ only in the mastery gift; label states it",
+   "P5 FULL fits (Four Legions, Tribute, mastery gift are Forge steps)"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": "selectable (all legendary prefixes)",
+  "nonForgeRoute": null,
+  "notes": ""
+ }
+]

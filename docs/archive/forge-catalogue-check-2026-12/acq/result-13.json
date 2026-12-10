@@ -1,0 +1,147 @@
+[
+ {
+  "itemId": 93012,
+  "name": "Emblem of Tournament Victory",
+  "kind": "ACHIEVEMENT",
+  "summary": "Reward from the PvP Conqueror achievement (win 20 PvP tournament matches)",
+  "vendor": null,
+  "discontinued": null,
+  "wikiPage": "https://wiki.guildwars2.com/wiki/Emblem_of_Tournament_Victory"
+ },
+ {
+  "itemId": 93022,
+  "name": "Emblem of Victory",
+  "kind": "ACHIEVEMENT",
+  "summary": "Reward from the PvP Conqueror achievement (win 120 ranked matches in a PvP season)",
+  "vendor": null,
+  "discontinued": null,
+  "wikiPage": "https://wiki.guildwars2.com/wiki/Emblem_of_Victory"
+ },
+ {
+  "itemId": 93128,
+  "name": "Slumbering Conflux",
+  "kind": "DISCONTINUED",
+  "summary": "No longer obtainable since the Legendary Armory release; the recipe now makes Conflux",
+  "vendor": null,
+  "discontinued": "This item can no longer be obtained after the July 13, 2021 (Legendary Armory release) as the recipe crafts now Conflux directly.",
+  "wikiPage": "https://wiki.guildwars2.com/wiki/Slumbering_Conflux"
+ },
+ {
+  "itemId": 93140,
+  "name": "Slumbering Transcendence",
+  "kind": "DISCONTINUED",
+  "summary": "No longer obtainable since the Legendary Armory release; the recipe now makes Transcendence",
+  "vendor": null,
+  "discontinued": "This item can no longer be obtained after the July 13, 2021 (Legendary Armory release) as the recipe crafts Transcendence directly now.",
+  "wikiPage": "https://wiki.guildwars2.com/wiki/Slumbering_Transcendence"
+ },
+ {
+  "itemId": 93734,
+  "name": "Shard of Crystallized Blood of Jormag",
+  "kind": "OTHER",
+  "summary": "Trading Post",
+  "vendor": null,
+  "discontinued": null,
+  "wikiPage": "https://wiki.guildwars2.com/wiki/Shard_of_Crystallized_Blood_of_Jormag"
+ },
+ {
+  "itemId": 93781,
+  "name": "Boneskinner Ritual Vial",
+  "kind": "DROP",
+  "summary": "Reward for completing the Boneskinner raid encounter",
+  "vendor": null,
+  "discontinued": null,
+  "wikiPage": "https://wiki.guildwars2.com/wiki/Boneskinner_Ritual_Vial"
+ },
+ {
+  "itemId": 94947,
+  "name": "Dragonscale Cape",
+  "kind": "ACHIEVEMENT",
+  "summary": "Reward from the Cloaked in Scales collection achievement",
+  "vendor": null,
+  "discontinued": null,
+  "wikiPage": "https://wiki.guildwars2.com/wiki/Dragonscale_Cape"
+ },
+ {
+  "itemId": 95081,
+  "name": "Memory of Sunrise",
+  "kind": "OTHER",
+  "summary": "Received when Sunrise is added to the Legendary Armory",
+  "vendor": null,
+  "discontinued": null,
+  "wikiPage": "https://wiki.guildwars2.com/wiki/Memory_of_Sunrise"
+ },
+ {
+  "itemId": 95086,
+  "name": "Memory of Twilight",
+  "kind": "OTHER",
+  "summary": "Received when Twilight is added to the Legendary Armory",
+  "vendor": null,
+  "discontinued": null,
+  "wikiPage": "https://wiki.guildwars2.com/wiki/Memory_of_Twilight"
+ },
+ {
+  "itemId": 95621,
+  "name": "Gift of New Kaineng City",
+  "kind": "CONTAINER",
+  "summary": "From the Chest of the Jade Explorer, the map completion reward for New Kaineng City",
+  "vendor": null,
+  "discontinued": null,
+  "wikiPage": "https://wiki.guildwars2.com/wiki/Gift_of_New_Kaineng_City"
+ },
+ {
+  "itemId": 95642,
+  "name": "Dolphin Tonic",
+  "kind": "OTHER",
+  "summary": "Trading Post",
+  "vendor": null,
+  "discontinued": null,
+  "wikiPage": "https://wiki.guildwars2.com/wiki/Dolphin_Tonic"
+ },
+ {
+  "itemId": 95698,
+  "name": "Koi Tonic",
+  "kind": "OTHER",
+  "summary": "Trading Post",
+  "vendor": null,
+  "discontinued": null,
+  "wikiPage": "https://wiki.guildwars2.com/wiki/Koi_Tonic"
+ },
+ {
+  "itemId": 95720,
+  "name": "Cave Crab Tonic",
+  "kind": "OTHER",
+  "summary": "Trading Post",
+  "vendor": null,
+  "discontinued": null,
+  "wikiPage": "https://wiki.guildwars2.com/wiki/Cave_Crab_Tonic"
+ },
+ {
+  "itemId": 95813,
+  "name": "Hydrocatalytic Reagent",
+  "kind": "VENDOR",
+  "summary": "Sold by master craftspeople (not chef or jeweler) for 50 Research Notes per 10",
+  "vendor": [
+   {
+    "name": "Master craftsman",
+    "cost": [
+     {
+      "count": 50,
+      "currency": "Research Note"
+     }
+    ]
+   }
+  ],
+  "discontinued": null,
+  "wikiPage": "https://wiki.guildwars2.com/wiki/Hydrocatalytic_Reagent"
+ },
+ {
+  "itemId": 95967,
+  "name": "Dragon's Claw",
+  "kind": "CRAFTED_ELSEWHERE",
+  "summary": "Crafted by a 500 Weaponsmith (precursor recipe); also a chance from Cantha strike coffers",
+  "vendor": null,
+  "discontinued": null,
+  "wikiPage": "https://wiki.guildwars2.com/wiki/Dragon's_Claw_(weapon)"
+ }
+]

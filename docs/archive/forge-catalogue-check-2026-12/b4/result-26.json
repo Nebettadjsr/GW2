@@ -1,0 +1,553 @@
+[
+ {
+  "page": "Gold Ingot#recipe2",
+  "kind": "new",
+  "unit": "Gold Ingot [MATERIALS]",
+  "dataVerdict": "ok",
+  "pageVerdict": "ok",
+  "wikiRevision": 3011304,
+  "proposedLabel": "Silver · 250 Silver Ingot",
+  "findings": [
+   "D1 revision matches",
+   "D2 range 40-190 (wiki quantity=40, upper quantity=190), mean 86.34 (WIKI)",
+   "D3 250 Silver Ingot, 1 Gold Ingot, 5 Pile of Radiant Dust, 4 Philosopher's Stone - matches",
+   "D4 Silver Ingot and dust TP-tradeable; Philosopher's Stone vendor (Spirit Shard)",
+   "D5 none"
+  ],
+  "pageIssues": [
+   "P1 single recipe, no dropdown",
+   "P5 COMPACT fits"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": null,
+  "nonForgeRoute": "Refinement from 2 Gold Ore, Jeweler/Scribe 150 (certain route; Forge is a range promotion)",
+  "notes": ""
+ },
+ {
+  "page": "Ancient Bone#recipe1",
+  "kind": "new",
+  "unit": "Ancient Bone [MATERIALS]",
+  "dataVerdict": "ok",
+  "pageVerdict": "ok",
+  "wikiRevision": 2496281,
+  "proposedLabel": "Large Bone · 50 Large Bone",
+  "findings": [
+   "D1 revision matches",
+   "D2 range 5-12 (wiki quantity=5, upper quantity=12), mean 6.91 (WIKI)",
+   "D3 50 Large Bone, 1 Ancient Bone, 5 Pile of Crystalline Dust, 5 Philosopher's Stone - matches",
+   "D4 Large Bone and dust TP-tradeable; stone vendor",
+   "D5 none"
+  ],
+  "pageIssues": [
+   "P1 single recipe, no dropdown",
+   "P5 COMPACT fits"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": null,
+  "nonForgeRoute": "Drops, salvage, map bonus, TP (no crafting recipe)",
+  "notes": ""
+ },
+ {
+  "page": "Hard Wood Plank#recipe2",
+  "kind": "new",
+  "unit": "Hard Wood Plank [MATERIALS]",
+  "dataVerdict": "ok",
+  "pageVerdict": "ok",
+  "wikiRevision": 2083054,
+  "proposedLabel": "Seasoned · 250 Seasoned Wood Plank",
+  "findings": [
+   "D1 revision matches",
+   "D2 range 40-190, mean 86.34 (WIKI)",
+   "D3 250 Seasoned Wood Plank, 1 Hard Wood Plank, 5 Pile of Radiant Dust, 6 Philosopher's Stone - matches",
+   "D4 all TP-tradeable or vendor",
+   "D5 none"
+  ],
+  "pageIssues": [
+   "P1 single recipe, no dropdown",
+   "P5 COMPACT fits"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": null,
+  "nonForgeRoute": "Refinement from 3 Hard Wood Log, rating 225 (certain route)",
+  "notes": ""
+ },
+ {
+  "page": "Rugged Leather Section#recipe1",
+  "kind": "new",
+  "unit": "Rugged Leather Section [MATERIALS]",
+  "dataVerdict": "ok",
+  "pageVerdict": "ok",
+  "wikiRevision": 2292177,
+  "proposedLabel": "Coarse · 250 Coarse Leather Section",
+  "findings": [
+   "D1 revision matches",
+   "D2 range 40-200 (wiki upper quantity=200), mean 86.34 (WIKI)",
+   "D3 250 Coarse Leather Section, 1 Rugged Leather Section, 5 Pile of Radiant Dust, 3 Philosopher's Stone - matches",
+   "D4 all TP-tradeable or vendor",
+   "D5 none"
+  ],
+  "pageIssues": [
+   "P1 single recipe, no dropdown",
+   "P5 COMPACT fits"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": null,
+  "nonForgeRoute": "Salvage of level 46-63 medium armor, gathering, TP",
+  "notes": "Mean 86.34 is the same as for the 40-190 promotions although max is 200; meanSource WIKI, so left as is."
+ },
+ {
+  "page": "Attuned Mellaggan's Whorl (Infused)#recipe1",
+  "kind": "new",
+  "unit": "Attuned Mellaggan's Whorl (Infused) [OTHER]",
+  "dataVerdict": "ok",
+  "pageVerdict": "ok",
+  "wikiRevision": 2809857,
+  "proposedLabel": "Attune · Mellaggan's Whorl (Infused)",
+  "findings": [
+   "D1 revision matches",
+   "D2 fixed 1 (stats kept from the input ring)",
+   "D3 1 Mellaggan's Whorl (Infused), 1 Agonized Essence, 1 +1 Agony Infusion (wiki writes '1 1 Agony Infusion'), 1 Philosopher's Stone - matches",
+   "D4 +1 Agony Infusion TP-tradeable/Fractal Reliquary; Agonized Essence origin known gap (not repeated)",
+   "D5 none",
+   "D6 none"
+  ],
+  "pageIssues": [
+   "P1 siblings differ in the base ring (infused ring + attune materials vs attuned ring + Mists essences); current labels 'From ...' tell it",
+   "P5 COMPACT_WITH_STEP fits (one Forge-made ingredient: the infused ring)"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": "Single item id 71065; wiki prefix 'rabid apothecary'; stats kept from input ring",
+  "nonForgeRoute": null,
+  "notes": ""
+ },
+ {
+  "page": "Attuned Mellaggan's Whorl (Infused)#recipe2",
+  "kind": "new",
+  "unit": "Attuned Mellaggan's Whorl (Infused) [OTHER]",
+  "dataVerdict": "ok",
+  "pageVerdict": "ok",
+  "wikiRevision": 2809857,
+  "proposedLabel": "Infuse · Attuned Mellaggan's Whorl",
+  "findings": [
+   "D1 revision matches",
+   "D2 fixed 1",
+   "D3 1 Attuned Mellaggan's Whorl, 1 Shard of Crystallized Mists Essence, 3 Glob of Coagulated Mists Essence, 5 Vial of Condensed Mists Essence - matches",
+   "D4 Mists essences origin known gap (not repeated)",
+   "D5 none"
+  ],
+  "pageIssues": [
+   "P1 see recipe1; label tells the difference",
+   "P5 COMPACT_WITH_STEP fits only because the Vial/Glob/Shard recipes are cycles (rule: cycles do not count); if Glob (5 Vials) and Shard (5 Globs) were counted as Forge steps, variant C would make this FULL"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": "Stats kept from input ring",
+  "nonForgeRoute": null,
+  "notes": ""
+ },
+ {
+  "page": "Gift of Infused Gems#recipe1",
+  "kind": "new",
+  "unit": "Gift of Infused Gems [OTHER]",
+  "dataVerdict": "ok",
+  "pageVerdict": "ok",
+  "wikiRevision": 3110684,
+  "proposedLabel": "Beryl · 250 Beryl Orb",
+  "findings": [
+   "D1 revision matches",
+   "D2 fixed 1",
+   "D3 250 Obsidian Shard, 250 Beryl Orb, 1 Bloodstone Shard, 100 Mystic Runestone - matches",
+   "D4 orbs TP-tradeable (also Jeweler 350); Bloodstone Shard vendor; Mystic Runestone vendor 1 gold but placeholder in catalogue; Obsidian Shard known",
+   "D5 none"
+  ],
+  "pageIssues": [
+   "P1 siblings differ only in the orb type; current label '250 × <orb>' tells it",
+   "P5 COMPACT fits (orbs crafted = basic; Obsidian Shard known issue)"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [
+   {
+    "itemId": 79418,
+    "name": "Mystic Runestone",
+    "wiki": "Sold by Miyani / Mystic Forge Attendant / Acolyte of Balance Dexx and others for 1 gold coin each (Miyani needs mastery Scholar of Secrets); account bound. Catalogue has an OTHER placeholder."
+   }
+  ],
+  "discontinued": null,
+  "statVariants": null,
+  "nonForgeRoute": "Also sold by Shaman Palak (Shipwreck Strand) for the same materials + 10 Glob of Ectoplasm, after achievement Radiance of the Sun God (certain route; Forge recipe is fixed, so not misleading)",
+  "notes": "Wiki: 'Any Core Game Gemstones can be used in these recipes.' Only the 6 orbs are listed (Coral Orb not), same on the vendor; nothing to add."
+ },
+ {
+  "page": "Gift of Infused Gems#recipe2",
+  "kind": "new",
+  "unit": "Gift of Infused Gems [OTHER]",
+  "dataVerdict": "ok",
+  "pageVerdict": "ok",
+  "wikiRevision": 3110684,
+  "proposedLabel": "Chrysocola · 250 Chrysocola Orb",
+  "findings": [
+   "D1 revision matches",
+   "D2 fixed 1",
+   "D3 250 Obsidian Shard, 250 Chrysocola Orb, 1 Bloodstone Shard, 100 Mystic Runestone - matches",
+   "D4 orbs TP-tradeable (also Jeweler 350); Bloodstone Shard vendor; Mystic Runestone vendor 1 gold but placeholder in catalogue; Obsidian Shard known",
+   "D5 none"
+  ],
+  "pageIssues": [
+   "P1 siblings differ only in the orb type; current label '250 × <orb>' tells it",
+   "P5 COMPACT fits (orbs crafted = basic; Obsidian Shard known issue)"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": null,
+  "nonForgeRoute": "Also sold by Shaman Palak (Shipwreck Strand) for the same materials + 10 Glob of Ectoplasm, after achievement Radiance of the Sun God (certain route; Forge recipe is fixed, so not misleading)",
+  "notes": "Mystic Runestone gap listed under recipe1"
+ },
+ {
+  "page": "Gift of Infused Gems#recipe3",
+  "kind": "new",
+  "unit": "Gift of Infused Gems [OTHER]",
+  "dataVerdict": "ok",
+  "pageVerdict": "ok",
+  "wikiRevision": 3110684,
+  "proposedLabel": "Emerald · 250 Emerald Orb",
+  "findings": [
+   "D1 revision matches",
+   "D2 fixed 1",
+   "D3 250 Obsidian Shard, 250 Emerald Orb, 1 Bloodstone Shard, 100 Mystic Runestone - matches",
+   "D4 orbs TP-tradeable (also Jeweler 350); Bloodstone Shard vendor; Mystic Runestone vendor 1 gold but placeholder in catalogue; Obsidian Shard known",
+   "D5 none"
+  ],
+  "pageIssues": [
+   "P1 siblings differ only in the orb type; current label '250 × <orb>' tells it",
+   "P5 COMPACT fits (orbs crafted = basic; Obsidian Shard known issue)"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": null,
+  "nonForgeRoute": "Also sold by Shaman Palak (Shipwreck Strand) for the same materials + 10 Glob of Ectoplasm, after achievement Radiance of the Sun God (certain route; Forge recipe is fixed, so not misleading)",
+  "notes": "Mystic Runestone gap listed under recipe1"
+ },
+ {
+  "page": "Gift of Infused Gems#recipe4",
+  "kind": "new",
+  "unit": "Gift of Infused Gems [OTHER]",
+  "dataVerdict": "ok",
+  "pageVerdict": "ok",
+  "wikiRevision": 3110684,
+  "proposedLabel": "Opal · 250 Opal Orb",
+  "findings": [
+   "D1 revision matches",
+   "D2 fixed 1",
+   "D3 250 Obsidian Shard, 250 Opal Orb, 1 Bloodstone Shard, 100 Mystic Runestone - matches",
+   "D4 orbs TP-tradeable (also Jeweler 350); Bloodstone Shard vendor; Mystic Runestone vendor 1 gold but placeholder in catalogue; Obsidian Shard known",
+   "D5 none"
+  ],
+  "pageIssues": [
+   "P1 siblings differ only in the orb type; current label '250 × <orb>' tells it",
+   "P5 COMPACT fits (orbs crafted = basic; Obsidian Shard known issue)"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": null,
+  "nonForgeRoute": "Also sold by Shaman Palak (Shipwreck Strand) for the same materials + 10 Glob of Ectoplasm, after achievement Radiance of the Sun God (certain route; Forge recipe is fixed, so not misleading)",
+  "notes": "Mystic Runestone gap listed under recipe1"
+ },
+ {
+  "page": "Gift of Infused Gems#recipe5",
+  "kind": "new",
+  "unit": "Gift of Infused Gems [OTHER]",
+  "dataVerdict": "ok",
+  "pageVerdict": "ok",
+  "wikiRevision": 3110684,
+  "proposedLabel": "Ruby · 250 Ruby Orb",
+  "findings": [
+   "D1 revision matches",
+   "D2 fixed 1",
+   "D3 250 Obsidian Shard, 250 Ruby Orb, 1 Bloodstone Shard, 100 Mystic Runestone - matches",
+   "D4 orbs TP-tradeable (also Jeweler 350); Bloodstone Shard vendor; Mystic Runestone vendor 1 gold but placeholder in catalogue; Obsidian Shard known",
+   "D5 none"
+  ],
+  "pageIssues": [
+   "P1 siblings differ only in the orb type; current label '250 × <orb>' tells it",
+   "P5 COMPACT fits (orbs crafted = basic; Obsidian Shard known issue)"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": null,
+  "nonForgeRoute": "Also sold by Shaman Palak (Shipwreck Strand) for the same materials + 10 Glob of Ectoplasm, after achievement Radiance of the Sun God (certain route; Forge recipe is fixed, so not misleading)",
+  "notes": "Mystic Runestone gap listed under recipe1"
+ },
+ {
+  "page": "Gift of Infused Gems#recipe6",
+  "kind": "new",
+  "unit": "Gift of Infused Gems [OTHER]",
+  "dataVerdict": "ok",
+  "pageVerdict": "ok",
+  "wikiRevision": 3110684,
+  "proposedLabel": "Sapphire · 250 Sapphire Orb",
+  "findings": [
+   "D1 revision matches",
+   "D2 fixed 1",
+   "D3 250 Obsidian Shard, 250 Sapphire Orb, 1 Bloodstone Shard, 100 Mystic Runestone - matches",
+   "D4 orbs TP-tradeable (also Jeweler 350); Bloodstone Shard vendor; Mystic Runestone vendor 1 gold but placeholder in catalogue; Obsidian Shard known",
+   "D5 none"
+  ],
+  "pageIssues": [
+   "P1 siblings differ only in the orb type; current label '250 × <orb>' tells it",
+   "P5 COMPACT fits (orbs crafted = basic; Obsidian Shard known issue)"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": null,
+  "nonForgeRoute": "Also sold by Shaman Palak (Shipwreck Strand) for the same materials + 10 Glob of Ectoplasm, after achievement Radiance of the Sun God (certain route; Forge recipe is fixed, so not misleading)",
+  "notes": "Mystic Runestone gap listed under recipe1"
+ },
+ {
+  "page": "Endless Plush Griffon Tonic#recipe2",
+  "kind": "new",
+  "unit": "Endless Plush Griffon Tonic [OTHER]",
+  "dataVerdict": "ok",
+  "pageVerdict": "ok",
+  "wikiRevision": 3089893,
+  "proposedLabel": null,
+  "findings": [
+   "KNOWN toy-tonic case (instructions-4): not re-reported",
+   "D1 revision matches",
+   "D3 1 Endless Princess Doll Tonic + Toy Golem + Toy Soldier + Toy Ventari tonics - matches wiki ('base ingredients calculation = n')",
+   "P2 same set as Endless Gift Dolyak Tonic#recipe5 (random Gift Dolyak / missing tonic) - part of the known toy-tonic issue"
+  ],
+  "pageIssues": [],
+  "correctedEntries": [],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": null,
+  "nonForgeRoute": "Artificer 400 from recipe sheet (20 Bottle of Elonian Wine, 100 Pile of Bloodstone Dust, 1 Snow Diamond) - certain route; part of known toy-tonic issue",
+  "notes": "Verdicts left ok only because the toy tonics are already known; see that ticket."
+ },
+ {
+  "page": "Endless Princess Doll Tonic#recipe2",
+  "kind": "new",
+  "unit": "Endless Princess Doll Tonic [OTHER]",
+  "dataVerdict": "ok",
+  "pageVerdict": "ok",
+  "wikiRevision": 2795759,
+  "proposedLabel": null,
+  "findings": [
+   "KNOWN toy-tonic case (instructions-4): not re-reported",
+   "D1 revision matches",
+   "D3 1 Endless Plush Griffon Tonic + Toy Golem + Toy Soldier + Toy Ventari tonics - matches wiki ('base ingredients calculation = n')",
+   "P2 same set as Endless Gift Dolyak Tonic#recipe4 (random Gift Dolyak / missing tonic) - part of the known toy-tonic issue"
+  ],
+  "pageIssues": [],
+  "correctedEntries": [],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": null,
+  "nonForgeRoute": "Artificer 400 from recipe sheet (20 Bottle of Elonian Wine, 100 Pile of Bloodstone Dust, 1 Snow Diamond) - certain route; part of known toy-tonic issue",
+  "notes": "Verdicts left ok only because the toy tonics are already known; see that ticket."
+ },
+ {
+  "page": "Orrax Contained#recipe1",
+  "kind": "new",
+  "unit": "Orrax Contained [OTHER]",
+  "dataVerdict": "ok",
+  "pageVerdict": "issue",
+  "wikiRevision": 3005971,
+  "proposedLabel": "Backpieces · Salmon of Knowledge Backpiece",
+  "findings": [
+   "D1 revision matches",
+   "D2 fixed 1",
+   "D3 1 Binding of the Dragon, 1 Draconic Tribute, 1 Salmon of Knowledge Backpiece, 1 Askur Camping Cookout Backpiece - matches",
+   "D4 3 leaves with OTHER placeholders (see gaps); Draconic Tribute has its own Forge recipe",
+   "D5 none"
+  ],
+  "pageIssues": [
+   "P5 FULL, but only one ingredient is Forge-made (Draconic Tribute); Binding is vendor/achievement, backpieces achievement -> variant C gives COMPACT_WITH_STEP",
+   "P1 siblings differ in backpieces vs remnants; current label tells it but is long"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [
+   {
+    "itemId": 104777,
+    "name": "Binding of the Dragon",
+    "wiki": "Achievement reward (Unknown Nightmares: Experiments in the Shadows); then sold by Gharr Leadclaw / Portable Wizard's Tower Exchange / Wizard's Gobbler for 25 Dragonite Ore + 22,500 karma + 5 gold"
+   },
+   {
+    "itemId": 102367,
+    "name": "Salmon of Knowledge Backpiece",
+    "wiki": "Achievement reward (Achievement list on wiki page); account bound"
+   },
+   {
+    "itemId": 104704,
+    "name": "Askur Camping Cookout Backpiece",
+    "wiki": "Achievement reward (Achievement list on wiki page); account bound"
+   }
+  ],
+  "discontinued": null,
+  "statVariants": "Output is stat-selectable (wiki prefix = selectable, all ascended)",
+  "nonForgeRoute": "Also sold by Gharr Leadclaw / Portable Wizard's Tower Exchange / Wizard's Gobbler for 5 Plate of Orrian Steak Frittes + 5 gold + 52,500 karma after achievement Unknown Nightmares: Orrax Contained (repurchase route; Forge recipe is fixed)",
+  "notes": ""
+ },
+ {
+  "page": "Orrax Contained#recipe2",
+  "kind": "new",
+  "unit": "Orrax Contained [OTHER]",
+  "dataVerdict": "ok",
+  "pageVerdict": "issue",
+  "wikiRevision": 3005971,
+  "proposedLabel": "Remnants · Salmon of Knowledge Backpiece Remnant",
+  "findings": [
+   "D1 revision matches",
+   "D2 fixed 1",
+   "D3 1 Binding of the Dragon, 1 Draconic Tribute, 1 Salmon of Knowledge Backpiece Remnant, 1 Askur Camping Cookout Backpiece Remnant - matches",
+   "D4 remnants are vendor items (placeholders in catalogue)",
+   "D5 none"
+  ],
+  "pageIssues": [
+   "P5 FULL, but only Draconic Tribute is Forge-made; remnants are vendor items -> variant C gives COMPACT_WITH_STEP",
+   "P1 see recipe1"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [
+   {
+    "itemId": 104777,
+    "name": "Binding of the Dragon",
+    "wiki": "Achievement reward (Unknown Nightmares: Experiments in the Shadows); then sold by Gharr Leadclaw / Portable Wizard's Tower Exchange / Wizard's Gobbler for 25 Dragonite Ore + 22,500 karma + 5 gold"
+   },
+   {
+    "itemId": 104817,
+    "name": "Salmon of Knowledge Backpiece Remnant",
+    "wiki": "Sold by Kodan Landspeaker (Mistburned Barrens, heart done) for 25 Amalgamated Gemstone + 25 Curious Mursaat Ruin Shard + 10,050 karma"
+   },
+   {
+    "itemId": 104785,
+    "name": "Askur Camping Cookout Backpiece Remnant",
+    "wiki": "Sold by Ward Trader Sampaguita (Bava Nisos, needs Bava Nisos Mastery) for 25 Amalgamated Gemstone + 25 Curious Mursaat Remnants + 10,050 karma"
+   }
+  ],
+  "discontinued": null,
+  "statVariants": "Output is stat-selectable",
+  "nonForgeRoute": "Also sold by Gharr Leadclaw / Portable Wizard's Tower Exchange / Wizard's Gobbler for 5 Plate of Orrian Steak Frittes + 5 gold + 52,500 karma after achievement Unknown Nightmares: Orrax Contained (repurchase route; Forge recipe is fixed)",
+  "notes": ""
+ },
+ {
+  "page": "Mini Foostivoo the Merry#recipe1",
+  "kind": "new",
+  "unit": "Mini Foostivoo the Merry [OTHER]",
+  "dataVerdict": "ok",
+  "pageVerdict": "ok",
+  "wikiRevision": 2758727,
+  "proposedLabel": "Infinirarium · 3 Mini Infinirarium",
+  "findings": [
+   "D1 revision matches",
+   "D2 fixed 1",
+   "D3 3 Mini Infinirarium + 1 Snow Diamond - matches (wiki lists 3 separate 1x lines)",
+   "D4 minis, Snow Diamond TP-tradeable (no AccountBound flag); Mini Infinirarium/Snowman also BL Miniature Claim Ticket",
+   "D5 none"
+  ],
+  "pageIssues": [
+   "P1 siblings differ in the mini used / Snow Diamond vs 250 Ugly Wool Sweater; current labels tell it",
+   "P5 COMPACT fits"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": null,
+  "nonForgeRoute": null,
+  "notes": ""
+ },
+ {
+  "page": "Mini Foostivoo the Merry#recipe2",
+  "kind": "new",
+  "unit": "Mini Foostivoo the Merry [OTHER]",
+  "dataVerdict": "ok",
+  "pageVerdict": "ok",
+  "wikiRevision": 2758727,
+  "proposedLabel": "Festive Golem · 3 Mini Festive Golem",
+  "findings": [
+   "D1 revision matches",
+   "D2 fixed 1",
+   "D3 3 Mini Festive Golem + 1 Snow Diamond - matches (wiki lists 3 separate 1x lines)",
+   "D4 minis, Snow Diamond TP-tradeable (no AccountBound flag); Mini Infinirarium/Snowman also BL Miniature Claim Ticket",
+   "D5 none"
+  ],
+  "pageIssues": [
+   "P1 siblings differ in the mini used / Snow Diamond vs 250 Ugly Wool Sweater; current labels tell it",
+   "P5 COMPACT fits"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": null,
+  "nonForgeRoute": null,
+  "notes": ""
+ },
+ {
+  "page": "Mini Foostivoo the Merry#recipe3",
+  "kind": "new",
+  "unit": "Mini Foostivoo the Merry [OTHER]",
+  "dataVerdict": "ok",
+  "pageVerdict": "ok",
+  "wikiRevision": 2758727,
+  "proposedLabel": "Snowman · 3 Mini Snowman",
+  "findings": [
+   "D1 revision matches",
+   "D2 fixed 1",
+   "D3 3 Mini Snowman + 1 Snow Diamond - matches (wiki lists 3 separate 1x lines)",
+   "D4 minis, Snow Diamond TP-tradeable (no AccountBound flag); Mini Infinirarium/Snowman also BL Miniature Claim Ticket",
+   "D5 none"
+  ],
+  "pageIssues": [
+   "P1 siblings differ in the mini used / Snow Diamond vs 250 Ugly Wool Sweater; current labels tell it",
+   "P5 COMPACT fits"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": null,
+  "nonForgeRoute": null,
+  "notes": ""
+ },
+ {
+  "page": "Mini Foostivoo the Merry#recipe4",
+  "kind": "new",
+  "unit": "Mini Foostivoo the Merry [OTHER]",
+  "dataVerdict": "ok",
+  "pageVerdict": "issue",
+  "wikiRevision": 2758727,
+  "proposedLabel": "Mixed minis · 250 Ugly Wool Sweater",
+  "findings": [
+   "D1 revision matches",
+   "D2 fixed 1",
+   "D3 1 Mini Festive Golem, 1 Mini Snowman, 1 Mini Infinirarium, 250 Ugly Wool Sweater - matches",
+   "D4 all TP-tradeable",
+   "D5 none"
+  ],
+  "pageIssues": [
+   "P8 wiki: 'Any listed miniature can be used more than once in this recipe.' Page shows exactly one of each mini; a player with e.g. 3 Mini Snowman does not learn that 250 sweaters also work -> add a short note (any 3 of the three minis)",
+   "P5 COMPACT fits"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": null,
+  "nonForgeRoute": null,
+  "notes": "Could be modelled as a category ingredient '3 of Mini Festive Golem / Mini Snowman / Mini Infinirarium'; not given as a correctedEntry because the one-each entry is itself valid."
+ }
+]

@@ -1,0 +1,151 @@
+[
+  {
+    "itemId": 67133,
+    "name": "Glorious Hero's Breastplate",
+    "kind": "CONTAINER",
+    "summary": "Choice from Glorious Victor's Armor Box (10 PvP Tournament Vouchers from Harald, Hall of Memories)",
+    "vendor": null,
+    "discontinued": null,
+    "wikiPage": "https://wiki.guildwars2.com/wiki/Glorious_Hero's_Breastplate"
+  },
+  {
+    "itemId": 67134,
+    "name": "Glorious Hero's Wargreaves",
+    "kind": "CONTAINER",
+    "summary": "Choice from Glorious Victor's Armor Box (10 PvP Tournament Vouchers from Harald, Hall of Memories)",
+    "vendor": null,
+    "discontinued": null,
+    "wikiPage": "https://wiki.guildwars2.com/wiki/Glorious_Hero's_Wargreaves"
+  },
+  {
+    "itemId": 67149,
+    "name": "Glorious Hero's Pauldrons",
+    "kind": "CONTAINER",
+    "summary": "Choice from Glorious Victor's Armor Box (10 PvP Tournament Vouchers from Harald, Hall of Memories)",
+    "vendor": null,
+    "discontinued": null,
+    "wikiPage": "https://wiki.guildwars2.com/wiki/Glorious_Hero's_Pauldrons"
+  },
+  {
+    "itemId": 67153,
+    "name": "Glorious Hero's Plate Helm",
+    "kind": "CONTAINER",
+    "summary": "Choice from Glorious Victor's Armor Box (10 PvP Tournament Vouchers from Harald, Hall of Memories)",
+    "vendor": null,
+    "discontinued": null,
+    "wikiPage": "https://wiki.guildwars2.com/wiki/Glorious_Hero's_Plate_Helm"
+  },
+  {
+    "itemId": 67154,
+    "name": "Glorious Hero's Legplates",
+    "kind": "CONTAINER",
+    "summary": "Choice from Glorious Victor's Armor Box (10 PvP Tournament Vouchers from Harald, Hall of Memories)",
+    "vendor": null,
+    "discontinued": null,
+    "wikiPage": "https://wiki.guildwars2.com/wiki/Glorious_Hero's_Legplates"
+  },
+  {
+    "itemId": 67362,
+    "name": "Endless Bottle of Batwing Brew",
+    "kind": "CONTAINER",
+    "summary": "Opened from Unopened Endless Bottle of Batwing Brew (Trading Post)",
+    "vendor": null,
+    "discontinued": null,
+    "wikiPage": "https://wiki.guildwars2.com/wiki/Endless_Bottle_of_Batwing_Brew"
+  },
+  {
+    "itemId": 67386,
+    "name": "Unopened Endless Bottle of Batwing Brew",
+    "kind": "OTHER",
+    "summary": "Trading Post",
+    "vendor": null,
+    "discontinued": null,
+    "wikiPage": "https://wiki.guildwars2.com/wiki/Unopened_Endless_Bottle_of_Batwing_Brew"
+  },
+  {
+    "itemId": 67906,
+    "name": "Plague Signet",
+    "kind": "VENDOR",
+    "summary": "Sold by Laurel Merchants for 35 Laurels (needs Tangled Paths mastery)",
+    "vendor": [
+      {
+        "name": "Aori Brightcrest",
+        "cost": [
+          {
+            "count": 35,
+            "currency": "Laurel"
+          },
+          {
+            "count": 495,
+            "currency": "Badge of Honor"
+          }
+        ]
+      }
+    ],
+    "discontinued": null,
+    "wikiPage": "https://wiki.guildwars2.com/wiki/Plague_Signet_(ring)"
+  },
+  {
+    "itemId": 68047,
+    "name": "Essence of Time",
+    "kind": "OTHER",
+    "summary": "Trading Post",
+    "vendor": null,
+    "discontinued": null,
+    "wikiPage": "https://wiki.guildwars2.com/wiki/Essence_of_Time"
+  },
+  {
+    "itemId": 68362,
+    "name": "Wintersday Red Musical Bell Case",
+    "kind": "OTHER",
+    "summary": "Trading Post",
+    "vendor": null,
+    "discontinued": null,
+    "wikiPage": "https://wiki.guildwars2.com/wiki/Wintersday_Red_Musical_Bell_Case"
+  },
+  {
+    "itemId": 70698,
+    "name": "Gift of the Jungle",
+    "kind": "OTHER",
+    "summary": "Map completion reward for Dragon's Stand",
+    "vendor": null,
+    "discontinued": null,
+    "wikiPage": "https://wiki.guildwars2.com/wiki/Gift_of_the_Jungle"
+  },
+  {
+    "itemId": 70797,
+    "name": "Gift of the Fleet",
+    "kind": "OTHER",
+    "summary": "Map completion reward for Verdant Brink",
+    "vendor": null,
+    "discontinued": null,
+    "wikiPage": "https://wiki.guildwars2.com/wiki/Gift_of_the_Fleet"
+  },
+  {
+    "itemId": 70915,
+    "name": "Essence of Hoelbrak",
+    "kind": "OTHER",
+    "summary": "Trading Post",
+    "vendor": null,
+    "discontinued": null,
+    "wikiPage": "https://wiki.guildwars2.com/wiki/Essence_of_Hoelbrak"
+  },
+  {
+    "itemId": 71581,
+    "name": "Memory of Battle",
+    "kind": "OTHER",
+    "summary": "Trading Post",
+    "vendor": null,
+    "discontinued": null,
+    "wikiPage": "https://wiki.guildwars2.com/wiki/Memory_of_Battle"
+  },
+  {
+    "itemId": 71641,
+    "name": "Pile of Coarse Sand",
+    "kind": "OTHER",
+    "summary": "Trading Post",
+    "vendor": null,
+    "discontinued": null,
+    "wikiPage": "https://wiki.guildwars2.com/wiki/Pile_of_Coarse_Sand"
+  }
+]

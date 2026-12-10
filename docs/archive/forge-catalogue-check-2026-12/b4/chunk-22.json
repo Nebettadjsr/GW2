@@ -1,0 +1,565 @@
+[
+ {
+  "unit": "Small Totem [MATERIALS]",
+  "recipes": [
+   {
+    "page": "Small Totem#recipe1",
+    "served": {
+     "name": "Small Totem",
+     "category": "MATERIALS",
+     "outcome": "EXPECTED",
+     "outputCount": 7,
+     "expectedMean": "18.51",
+     "expectedMax": 40,
+     "detailLayout": "COMPACT",
+     "pathLabel": null,
+     "possibleOutputs": [],
+     "categoryIngredients": [],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Small_Totem"
+    },
+    "ingredientIdsEmpty": true,
+    "wikiLinkTarget": "Small Totem",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [],
+    "sameIngredientsElsewhere": [],
+    "otherTilesSameName": []
+   }
+  ]
+ },
+ {
+  "unit": "Vial of Potent Blood [MATERIALS]",
+  "recipes": [
+   {
+    "page": "Vial of Potent Blood#recipe1",
+    "served": {
+     "name": "Vial of Potent Blood",
+     "category": "MATERIALS",
+     "outcome": "EXPECTED",
+     "outputCount": 6,
+     "expectedMean": "18.51",
+     "expectedMax": 40,
+     "detailLayout": "COMPACT",
+     "pathLabel": null,
+     "possibleOutputs": [],
+     "categoryIngredients": [],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Vial_of_Potent_Blood"
+    },
+    "ingredientIdsEmpty": true,
+    "wikiLinkTarget": "Vial of Potent Blood",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [],
+    "sameIngredientsElsewhere": [],
+    "otherTilesSameName": []
+   }
+  ]
+ },
+ {
+  "unit": "Elaborate Totem [MATERIALS]",
+  "recipes": [
+   {
+    "page": "Elaborate Totem#recipe1",
+    "served": {
+     "name": "Elaborate Totem",
+     "category": "MATERIALS",
+     "outcome": "EXPECTED",
+     "outputCount": 5,
+     "expectedMean": "6.91",
+     "expectedMax": 12,
+     "detailLayout": "COMPACT",
+     "pathLabel": null,
+     "possibleOutputs": [],
+     "categoryIngredients": [],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Elaborate_Totem"
+    },
+    "ingredientIdsEmpty": true,
+    "wikiLinkTarget": "Elaborate Totem",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [],
+    "sameIngredientsElsewhere": [],
+    "otherTilesSameName": []
+   }
+  ]
+ },
+ {
+  "unit": "Silk Scrap [MATERIALS]",
+  "recipes": [
+   {
+    "page": "Silk Scrap#recipe1",
+    "served": {
+     "name": "Silk Scrap",
+     "category": "MATERIALS",
+     "outcome": "EXPECTED",
+     "outputCount": 40,
+     "expectedMean": "86.34",
+     "expectedMax": 200,
+     "detailLayout": "COMPACT",
+     "pathLabel": null,
+     "possibleOutputs": [],
+     "categoryIngredients": [],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Silk_Scrap"
+    },
+    "ingredientIdsEmpty": true,
+    "wikiLinkTarget": "Silk Scrap",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [],
+    "sameIngredientsElsewhere": [],
+    "otherTilesSameName": []
+   }
+  ]
+ },
+ {
+  "unit": "Sun-Blessed Zephyrite Gloves [ARMOR]",
+  "recipes": [
+   {
+    "page": "Sun-Blessed Zephyrite Gloves (heavy)#recipe1",
+    "served": {
+     "name": "Sun-Blessed Zephyrite Gloves",
+     "category": "ARMOR",
+     "outcome": "FIXED",
+     "outputCount": 1,
+     "expectedMean": null,
+     "expectedMax": null,
+     "detailLayout": "COMPACT",
+     "pathLabel": null,
+     "possibleOutputs": [],
+     "categoryIngredients": [],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Sun-Blessed_Zephyrite_Gloves"
+    },
+    "ingredientIdsEmpty": false,
+    "wikiLinkTarget": "Sun-Blessed Zephyrite Gloves",
+    "wikiLinkMatchesPage": false,
+    "dropdownSiblings": [
+     {
+      "page": "Sun-Blessed Zephyrite Gloves (heavy)#recipe1",
+      "outputItemId": 88117,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Sun-Blessed Zephyrite Gloves (medium)#recipe1",
+      "outputItemId": 88141,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Sun-Blessed Zephyrite Gloves (light)#recipe1",
+      "outputItemId": 88219,
+      "outcome": "FIXED",
+      "pathLabel": null
+     }
+    ],
+    "sameIngredientsElsewhere": [],
+    "otherTilesSameName": []
+   },
+   {
+    "page": "Sun-Blessed Zephyrite Gloves (medium)#recipe1",
+    "served": {
+     "name": "Sun-Blessed Zephyrite Gloves",
+     "category": "ARMOR",
+     "outcome": "FIXED",
+     "outputCount": 1,
+     "expectedMean": null,
+     "expectedMax": null,
+     "detailLayout": "COMPACT",
+     "pathLabel": null,
+     "possibleOutputs": [],
+     "categoryIngredients": [],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Sun-Blessed_Zephyrite_Gloves"
+    },
+    "ingredientIdsEmpty": false,
+    "wikiLinkTarget": "Sun-Blessed Zephyrite Gloves",
+    "wikiLinkMatchesPage": false,
+    "dropdownSiblings": [
+     {
+      "page": "Sun-Blessed Zephyrite Gloves (heavy)#recipe1",
+      "outputItemId": 88117,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Sun-Blessed Zephyrite Gloves (medium)#recipe1",
+      "outputItemId": 88141,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Sun-Blessed Zephyrite Gloves (light)#recipe1",
+      "outputItemId": 88219,
+      "outcome": "FIXED",
+      "pathLabel": null
+     }
+    ],
+    "sameIngredientsElsewhere": [],
+    "otherTilesSameName": []
+   },
+   {
+    "page": "Sun-Blessed Zephyrite Gloves (light)#recipe1",
+    "served": {
+     "name": "Sun-Blessed Zephyrite Gloves",
+     "category": "ARMOR",
+     "outcome": "FIXED",
+     "outputCount": 1,
+     "expectedMean": null,
+     "expectedMax": null,
+     "detailLayout": "COMPACT",
+     "pathLabel": null,
+     "possibleOutputs": [],
+     "categoryIngredients": [],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Sun-Blessed_Zephyrite_Gloves"
+    },
+    "ingredientIdsEmpty": false,
+    "wikiLinkTarget": "Sun-Blessed Zephyrite Gloves",
+    "wikiLinkMatchesPage": false,
+    "dropdownSiblings": [
+     {
+      "page": "Sun-Blessed Zephyrite Gloves (heavy)#recipe1",
+      "outputItemId": 88117,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Sun-Blessed Zephyrite Gloves (medium)#recipe1",
+      "outputItemId": 88141,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Sun-Blessed Zephyrite Gloves (light)#recipe1",
+      "outputItemId": 88219,
+      "outcome": "FIXED",
+      "pathLabel": null
+     }
+    ],
+    "sameIngredientsElsewhere": [],
+    "otherTilesSameName": []
+   }
+  ]
+ },
+ {
+  "unit": "Attuned Healer's Besieger Ring (Infused) [OTHER]",
+  "recipes": [
+   {
+    "page": "Attuned Healer's Besieger Ring (Infused)#recipe1",
+    "served": {
+     "name": "Attuned Healer's Besieger Ring (Infused)",
+     "category": "OTHER",
+     "outcome": "FIXED",
+     "outputCount": 1,
+     "expectedMean": null,
+     "expectedMax": null,
+     "detailLayout": "COMPACT_WITH_STEP",
+     "pathLabel": "From Healer's Besieger Ring (Infused)",
+     "possibleOutputs": [],
+     "categoryIngredients": [],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Attuned_Healer%27s_Besieger_Ring_%28Infused%29"
+    },
+    "ingredientIdsEmpty": false,
+    "wikiLinkTarget": "Attuned Healer's Besieger Ring (Infused)",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [
+     {
+      "page": "Attuned Healer's Besieger Ring (Infused)#recipe1",
+      "outputItemId": 79035,
+      "outcome": "FIXED",
+      "pathLabel": "From Healer's Besieger Ring (Infused)"
+     },
+     {
+      "page": "Attuned Healer's Besieger Ring (Infused)#recipe2",
+      "outputItemId": 79035,
+      "outcome": "FIXED",
+      "pathLabel": "From Attuned Healer's Besieger Ring"
+     }
+    ],
+    "sameIngredientsElsewhere": [],
+    "otherTilesSameName": []
+   },
+   {
+    "page": "Attuned Healer's Besieger Ring (Infused)#recipe2",
+    "served": {
+     "name": "Attuned Healer's Besieger Ring (Infused)",
+     "category": "OTHER",
+     "outcome": "FIXED",
+     "outputCount": 1,
+     "expectedMean": null,
+     "expectedMax": null,
+     "detailLayout": "COMPACT_WITH_STEP",
+     "pathLabel": "From Attuned Healer's Besieger Ring",
+     "possibleOutputs": [],
+     "categoryIngredients": [],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Attuned_Healer%27s_Besieger_Ring_%28Infused%29"
+    },
+    "ingredientIdsEmpty": false,
+    "wikiLinkTarget": "Attuned Healer's Besieger Ring (Infused)",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [
+     {
+      "page": "Attuned Healer's Besieger Ring (Infused)#recipe1",
+      "outputItemId": 79035,
+      "outcome": "FIXED",
+      "pathLabel": "From Healer's Besieger Ring (Infused)"
+     },
+     {
+      "page": "Attuned Healer's Besieger Ring (Infused)#recipe2",
+      "outputItemId": 79035,
+      "outcome": "FIXED",
+      "pathLabel": "From Attuned Healer's Besieger Ring"
+     }
+    ],
+    "sameIngredientsElsewhere": [],
+    "otherTilesSameName": []
+   }
+  ]
+ },
+ {
+  "unit": "Attuned Snaff's Gyre (Infused) [OTHER]",
+  "recipes": [
+   {
+    "page": "Attuned Snaff's Gyre (Infused)#recipe1",
+    "served": {
+     "name": "Attuned Snaff's Gyre (Infused)",
+     "category": "OTHER",
+     "outcome": "FIXED",
+     "outputCount": 1,
+     "expectedMean": null,
+     "expectedMax": null,
+     "detailLayout": "COMPACT",
+     "pathLabel": "From Snaff's Gyre (Infused)",
+     "possibleOutputs": [],
+     "categoryIngredients": [],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Attuned_Snaff%27s_Gyre_%28Infused%29"
+    },
+    "ingredientIdsEmpty": false,
+    "wikiLinkTarget": "Attuned Snaff's Gyre (Infused)",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [
+     {
+      "page": "Attuned Snaff's Gyre (Infused)#recipe1",
+      "outputItemId": 79156,
+      "outcome": "FIXED",
+      "pathLabel": "From Snaff's Gyre (Infused)"
+     },
+     {
+      "page": "Attuned Snaff's Gyre (Infused)#recipe2",
+      "outputItemId": 79156,
+      "outcome": "FIXED",
+      "pathLabel": "From Attuned Snaff's Gyre"
+     }
+    ],
+    "sameIngredientsElsewhere": [],
+    "otherTilesSameName": []
+   },
+   {
+    "page": "Attuned Snaff's Gyre (Infused)#recipe2",
+    "served": {
+     "name": "Attuned Snaff's Gyre (Infused)",
+     "category": "OTHER",
+     "outcome": "FIXED",
+     "outputCount": 1,
+     "expectedMean": null,
+     "expectedMax": null,
+     "detailLayout": "COMPACT_WITH_STEP",
+     "pathLabel": "From Attuned Snaff's Gyre",
+     "possibleOutputs": [],
+     "categoryIngredients": [],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Attuned_Snaff%27s_Gyre_%28Infused%29"
+    },
+    "ingredientIdsEmpty": false,
+    "wikiLinkTarget": "Attuned Snaff's Gyre (Infused)",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [
+     {
+      "page": "Attuned Snaff's Gyre (Infused)#recipe1",
+      "outputItemId": 79156,
+      "outcome": "FIXED",
+      "pathLabel": "From Snaff's Gyre (Infused)"
+     },
+     {
+      "page": "Attuned Snaff's Gyre (Infused)#recipe2",
+      "outputItemId": 79156,
+      "outcome": "FIXED",
+      "pathLabel": "From Attuned Snaff's Gyre"
+     }
+    ],
+    "sameIngredientsElsewhere": [],
+    "otherTilesSameName": []
+   }
+  ]
+ },
+ {
+  "unit": "Scale [MATERIALS]",
+  "recipes": [
+   {
+    "page": "Scale#recipe1",
+    "served": {
+     "name": "Scale",
+     "category": "MATERIALS",
+     "outcome": "EXPECTED",
+     "outputCount": 7,
+     "expectedMean": "18.51",
+     "expectedMax": 40,
+     "detailLayout": "COMPACT",
+     "pathLabel": null,
+     "possibleOutputs": [],
+     "categoryIngredients": [],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Scale"
+    },
+    "ingredientIdsEmpty": true,
+    "wikiLinkTarget": "Scale",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [],
+    "sameIngredientsElsewhere": [],
+    "otherTilesSameName": []
+   }
+  ]
+ },
+ {
+  "unit": "Infused Jalis's Signet Ring (Attuned) [OTHER]",
+  "recipes": [
+   {
+    "page": "Infused Jalis's Signet Ring (Attuned)#recipe1",
+    "served": {
+     "name": "Infused Jalis's Signet Ring (Attuned)",
+     "category": "OTHER",
+     "outcome": "FIXED",
+     "outputCount": 1,
+     "expectedMean": null,
+     "expectedMax": null,
+     "detailLayout": "COMPACT_WITH_STEP",
+     "pathLabel": "From Infused Jalis's Signet Ring",
+     "possibleOutputs": [],
+     "categoryIngredients": [],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Infused_Jalis%27s_Signet_Ring_%28Attuned%29"
+    },
+    "ingredientIdsEmpty": false,
+    "wikiLinkTarget": "Infused Jalis's Signet Ring (Attuned)",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [
+     {
+      "page": "Infused Jalis's Signet Ring (Attuned)#recipe1",
+      "outputItemId": 89597,
+      "outcome": "FIXED",
+      "pathLabel": "From Infused Jalis's Signet Ring"
+     },
+     {
+      "page": "Infused Jalis's Signet Ring (Attuned)#recipe2",
+      "outputItemId": 89597,
+      "outcome": "FIXED",
+      "pathLabel": "From Jalis's Signet Ring (Attuned)"
+     }
+    ],
+    "sameIngredientsElsewhere": [],
+    "otherTilesSameName": []
+   },
+   {
+    "page": "Infused Jalis's Signet Ring (Attuned)#recipe2",
+    "served": {
+     "name": "Infused Jalis's Signet Ring (Attuned)",
+     "category": "OTHER",
+     "outcome": "FIXED",
+     "outputCount": 1,
+     "expectedMean": null,
+     "expectedMax": null,
+     "detailLayout": "COMPACT_WITH_STEP",
+     "pathLabel": "From Jalis's Signet Ring (Attuned)",
+     "possibleOutputs": [],
+     "categoryIngredients": [],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Infused_Jalis%27s_Signet_Ring_%28Attuned%29"
+    },
+    "ingredientIdsEmpty": false,
+    "wikiLinkTarget": "Infused Jalis's Signet Ring (Attuned)",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [
+     {
+      "page": "Infused Jalis's Signet Ring (Attuned)#recipe1",
+      "outputItemId": 89597,
+      "outcome": "FIXED",
+      "pathLabel": "From Infused Jalis's Signet Ring"
+     },
+     {
+      "page": "Infused Jalis's Signet Ring (Attuned)#recipe2",
+      "outputItemId": 89597,
+      "outcome": "FIXED",
+      "pathLabel": "From Jalis's Signet Ring (Attuned)"
+     }
+    ],
+    "sameIngredientsElsewhere": [],
+    "otherTilesSameName": []
+   }
+  ]
+ },
+ {
+  "unit": "Shooshadoo [WEAPONS]",
+  "recipes": [
+   {
+    "page": "Shooshadoo#recipe1",
+    "served": {
+     "name": "Shooshadoo",
+     "category": "WEAPONS",
+     "outcome": "FIXED",
+     "outputCount": 1,
+     "expectedMean": null,
+     "expectedMax": null,
+     "detailLayout": "FULL",
+     "pathLabel": "Gift of Maguuma Mastery",
+     "possibleOutputs": [],
+     "categoryIngredients": [],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Shooshadoo"
+    },
+    "ingredientIdsEmpty": false,
+    "wikiLinkTarget": "Shooshadoo",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [
+     {
+      "page": "Shooshadoo#recipe1",
+      "outputItemId": 79802,
+      "outcome": "FIXED",
+      "pathLabel": "Gift of Maguuma Mastery"
+     },
+     {
+      "page": "Shooshadoo#recipe2",
+      "outputItemId": 79802,
+      "outcome": "FIXED",
+      "pathLabel": "Gift of Desert Mastery"
+     }
+    ],
+    "sameIngredientsElsewhere": [],
+    "otherTilesSameName": []
+   },
+   {
+    "page": "Shooshadoo#recipe2",
+    "served": {
+     "name": "Shooshadoo",
+     "category": "WEAPONS",
+     "outcome": "FIXED",
+     "outputCount": 1,
+     "expectedMean": null,
+     "expectedMax": null,
+     "detailLayout": "FULL",
+     "pathLabel": "Gift of Desert Mastery",
+     "possibleOutputs": [],
+     "categoryIngredients": [],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Shooshadoo"
+    },
+    "ingredientIdsEmpty": false,
+    "wikiLinkTarget": "Shooshadoo",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [
+     {
+      "page": "Shooshadoo#recipe1",
+      "outputItemId": 79802,
+      "outcome": "FIXED",
+      "pathLabel": "Gift of Maguuma Mastery"
+     },
+     {
+      "page": "Shooshadoo#recipe2",
+      "outputItemId": 79802,
+      "outcome": "FIXED",
+      "pathLabel": "Gift of Desert Mastery"
+     }
+    ],
+    "sameIngredientsElsewhere": [],
+    "otherTilesSameName": []
+   }
+  ]
+ }
+]

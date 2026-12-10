@@ -1,0 +1,367 @@
+[
+ {
+  "itemId": 93781,
+  "name": "Boneskinner Ritual Vial",
+  "wiki": "Account bound; rewarded by the Boneskinner strike mission (wiki trivia: 9 vials for Gold time since 2020-08-11) and containers. Catalogue acquisition is an OTHER placeholder."
+ },
+ {
+  "itemId": 93796,
+  "name": "Boneskinner Spine Remnant",
+  "wiki": "Sold by Crystallographer Smoxxi (160 Magnetite Shard + 17,500 Karma), Humble Stone, Spirits' Refuge, Bjora Marches (Gold coin + 35,000 Karma), Magnetite Exchange Operative, Lion's Arch Aerodrome (160 Magnetite Shard + 17,500 Karma, limit 1/account); all require the Boneskinner's Spine skin unlocked. Catalogue acquisition is an OTHER placeholder."
+ },
+ {
+  "itemId": 73381,
+  "name": "Agonized Essence",
+  "wiki": "Agonized Essence (rev 2597499): '{{Sold by}}'; description 'Can be bought inside the Fractals of the Mists once you have trained Agony Channeler in the Fractal Attunement Mastery line' (bug note: unlocked already at 'Follows Advice'). Catalogue: OTHER placeholder, AccountBound."
+ },
+ {
+  "itemId": 38014,
+  "name": "Vial of Condensed Mists Essence",
+  "wiki": "Vial of Condensed Mists Essence (rev 2711000): 'Chance from any enemy inside Fractals of the Mists, scale 1+' plus rewarded by/contained in/sold by. Catalogue acquisition empty; only Forge recipes are the Vial<->Glob<->Shard cycle."
+ },
+ {
+  "itemId": 38023,
+  "name": "Glob of Coagulated Mists Essence / Shard of Crystallized Mists Essence (38024)",
+  "wiki": "Same as Vial: fractal rewards; catalogue acquisition empty, only reachable via the Vial<->Glob<->Shard Forge cycle."
+ },
+ {
+  "itemId": 103257,
+  "name": "Valkyrie Bearkin War Helm (heavy 103257 / medium 102848 / light 103110)",
+  "wiki": "Valkyrie Bearkin War Helm (heavy) rev 3181207: '{{Contained in}}'; Nyr Hrammr notes: 'Any weight class selected from the Bearkin War Helm Choice Box may be used'. Catalogue: OTHER placeholder, AccountBound."
+ },
+ {
+  "itemId": 103578,
+  "name": "Standing Stones Timepiece",
+  "wiki": "Standing Stones Timepiece rev 2994364: '{{achievement list|reward=Standing Stones Timepiece}}' (achievement reward). Catalogue: OTHER placeholder."
+ },
+ {
+  "itemId": 103435,
+  "name": "Standing Stones Timepiece Remnant",
+  "wiki": "rev 2918196 '{{sold by}}'; Timepiece notes: 'Remnant ... can be bought from renown heart vendors in Lowland Shore'. Catalogue: OTHER placeholder."
+ },
+ {
+  "itemId": 103450,
+  "name": "Bearkin War Helm Remnant",
+  "wiki": "rev 2918195 '{{sold by}}' (Lowland Shore heart vendors per Timepiece flavor text). Catalogue: OTHER placeholder."
+ },
+ {
+  "itemId": 46731,
+  "name": "Pile of Bloodstone Dust",
+  "wiki": "AccountBound; catalogue acquisition empty; only catalogue recipe is a self-cycle (Bloodstone Brick + 1 Dust -> 100). Real sources (salvage/drops) not in catalogue."
+ },
+ {
+  "itemId": 42003,
+  "name": "Ballista Blueprint",
+  "wiki": "Output also used as ingredient; catalogue acquisition null. Sold by Guild Commendation Traders 3 for 1 Guild Commendation, Laurel Merchants 5 for 1 Laurel, Siege Master/WvW merchants for 20 Badge of Honor or 6 Testimony of Castoran Heroics"
+ },
+ {
+  "itemId": 91224,
+  "name": "Azure Condensed Ley-Line Essence",
+  "wiki": "https://wiki.guildwars2.com/wiki/Azure_Condensed_Ley-Line_Essence (gathered from Azure Ley-Line Nodes; not fetched, pattern from Emerald page)"
+ },
+ {
+  "itemId": 91137,
+  "name": "Crimson Condensed Ley-Line Essence",
+  "wiki": "https://wiki.guildwars2.com/wiki/Crimson_Condensed_Ley-Line_Essence (gathered from Crimson Ley-Line Nodes; not fetched, pattern from Emerald page)"
+ },
+ {
+  "itemId": 91171,
+  "name": "Saffron Condensed Ley-Line Essence",
+  "wiki": "https://wiki.guildwars2.com/wiki/Saffron_Condensed_Ley-Line_Essence (gathered from Saffron Ley-Line Nodes; not fetched, pattern from Emerald page)"
+ },
+ {
+  "itemId": 74677,
+  "name": "Flame Ram Blueprint",
+  "wiki": "Sold by WvW siege vendors (Siege Master, Caster, Ogre Hunter, Tlamatini, Permanent Portable Provisioner), guild vendors 3-for-1 and Laurel Merchant 5-for-1; gathered from Eternal Chest / Enormous Mistwrought Chest; catalogue acquisition empty (only its own Forge cycle)"
+ },
+ {
+  "itemId": 93815,
+  "name": "Boneskinner Totem Remnant",
+  "wiki": "sold by Crystallographer Smoxxi / Humble Stone; wiki note: 'it must be already unlocked in your wardrobe'"
+ },
+ {
+  "itemId": 21259,
+  "name": "Siege Golem Blueprint",
+  "wiki": "Guild Siege Suit (guild storage); gathered from Enormous Mistwrought Chest / Eternal Chest; Sold by Caster (Eternal Battlegrounds) and many guild/WvW vendors (ACLM-0403, Guild Commendation Trader, Guild Promoter, ...; '3 for 1' / '5 for 1', currency icon not readable in text)"
+ },
+ {
+  "itemId": 38024,
+  "name": "Shard of Crystallized Mists Essence",
+  "wiki": "Drops from any enemy in Fractals scale 51-100, rewarded by / sold by (SMW); catalogue acquisition missing, only Forge cycle"
+ },
+ {
+  "itemId": 37131,
+  "name": "Mighty +9 Agony Infusion",
+  "wiki": "Not a leaf (cycle of Forge conversions), but its catalogue acquisition is empty while the wiki gives vendor INFUZ-5959: 3 +9 Agony Infusion + 20 Integrated Fractal Matrix, or 2 Mighty +7 Agony Infusion + 6 +7 Agony Infusion"
+ },
+ {
+  "itemId": 37132,
+  "name": "Precise +9 Agony Infusion",
+  "wiki": "Not a leaf (cycle of Forge conversions), but its catalogue acquisition is empty while the wiki gives vendor INFUZ-5959: 3 +9 Agony Infusion + 20 Integrated Fractal Matrix, or 2 Precise +7 Agony Infusion + 6 +7 Agony Infusion"
+ },
+ {
+  "itemId": 37130,
+  "name": "Malign +9 Agony Infusion",
+  "wiki": "Not a leaf (cycle of Forge conversions), but its catalogue acquisition is empty while the wiki gives vendor INFUZ-5959: 3 +9 Agony Infusion + 20 Integrated Fractal Matrix, or 2 Malign +7 Agony Infusion + 6 +7 Agony Infusion"
+ },
+ {
+  "itemId": 37136,
+  "name": "Vital +9 Agony Infusion",
+  "wiki": "Not a leaf (cycle of Forge conversions), but its catalogue acquisition is empty while the wiki gives vendor INFUZ-5959: 3 +9 Agony Infusion + 20 Integrated Fractal Matrix, or 2 Vital +7 Agony Infusion + 6 +7 Agony Infusion"
+ },
+ {
+  "itemId": 37125,
+  "name": "Healing +9 Agony Infusion",
+  "wiki": "Not a leaf (cycle of Forge conversions), but its catalogue acquisition is empty while the wiki gives vendor INFUZ-5959: 3 +9 Agony Infusion + 20 Integrated Fractal Matrix, or 2 Healing +7 Agony Infusion + 6 +7 Agony Infusion"
+ },
+ {
+  "itemId": 86180,
+  "name": "Mystical +9 Agony Infusion",
+  "wiki": "Not a leaf (cycle of Forge conversions), but its catalogue acquisition is empty while the wiki gives vendor INFUZ-5959: 3 +9 Agony Infusion + 20 Integrated Fractal Matrix, or 2 Mystical +7 Agony Infusion + 6 +7 Agony Infusion"
+ },
+ {
+  "itemId": 86113,
+  "name": "Spiteful +9 Agony Infusion",
+  "wiki": "Not a leaf (cycle of Forge conversions), but its catalogue acquisition is empty while the wiki gives vendor INFUZ-5959: 3 +9 Agony Infusion + 20 Integrated Fractal Matrix, or 2 Spiteful +7 Agony Infusion + 6 +7 Agony Infusion"
+ },
+ {
+  "itemId": 37135,
+  "name": "Resilient +9 Agony Infusion",
+  "wiki": "Not a leaf (cycle of Forge conversions), but its catalogue acquisition is empty while the wiki gives vendor INFUZ-5959: 3 +9 Agony Infusion + 20 Integrated Fractal Matrix, or 2 Resilient +7 Agony Infusion + 6 +7 Agony Infusion"
+ },
+ {
+  "itemId": 43772,
+  "name": "Charged Quartz Crystal",
+  "wiki": "Account bound; made at a Place of power from 25 Quartz Crystal, once per day (timegated recipe, 'source = automatic, type = Place of power'). Catalogue has only an OTHER placeholder."
+ },
+ {
+  "itemId": 91222,
+  "name": "Emerald Condensed Ley-Line Essence",
+  "wiki": "https://wiki.guildwars2.com/wiki/Emerald_Condensed_Ley-Line_Essence (by analogy with the Crimson page: 'Mined from Crimson Ley-Line Nodes after defeating World bosses during the Destabilized Magic event'; account bound; catalogue acquisition empty, only colour-swap Forge cycle)"
+ },
+ {
+  "itemId": 24306,
+  "name": "Onyx Sliver",
+  "wiki": "TP-tradeable (API flags: NoSalvage only); dropped/gathered. Catalogue acquisition is an OTHER placeholder."
+ },
+ {
+  "itemId": 36038,
+  "name": "Trick-or-Treat Bag",
+  "wiki": "TP-tradeable (API flags NoSalvage, BulkConsume); Halloween drops/rewards. Catalogue acquisition is an OTHER placeholder."
+ },
+ {
+  "itemId": 23038,
+  "name": "Crude Salvage Kit",
+  "wiki": "Salvage kit page: sold by general/crafting merchants and karma vendors for 32 copper or 28 karma; account bound. Catalogue acquisition is an OTHER placeholder."
+ },
+ {
+  "itemId": 23040,
+  "name": "Basic Salvage Kit",
+  "wiki": "Salvage kit page: sold by general/crafting merchants and karma vendors for 88 copper or 77 karma; account bound. Catalogue acquisition is an OTHER placeholder."
+ },
+ {
+  "itemId": 23041,
+  "name": "Fine Salvage Kit",
+  "wiki": "Salvage kit page: sold by general/crafting merchants and karma vendors for 2 silver 88 copper or 252 karma; account bound. Catalogue acquisition is an OTHER placeholder."
+ },
+ {
+  "itemId": 23042,
+  "name": "Journeyman's Salvage Kit",
+  "wiki": "Salvage kit page: sold by general/crafting merchants and karma vendors for 8 silver or 2,800 karma; account bound. Catalogue acquisition is an OTHER placeholder."
+ },
+ {
+  "itemId": 23043,
+  "name": "Master's Salvage Kit",
+  "wiki": "Salvage kit page: sold by general/crafting merchants and karma vendors for 15 silver 36 copper or 5,600 karma; account bound. Catalogue acquisition is an OTHER placeholder."
+ },
+ {
+  "itemId": 36041,
+  "name": "Piece of Candy Corn",
+  "wiki": "TP-tradeable (API flags NoSalvage, NoSell, BulkConsume, not bound); Halloween drops. Catalogue acquisition is an OTHER placeholder."
+ },
+ {
+  "itemId": 24352,
+  "name": "Tiny Fang",
+  "wiki": "TP-tradeable (API flags NoSalvage only); dropped by animals. Catalogue acquisition is an OTHER placeholder."
+ },
+ {
+  "itemId": 37084,
+  "name": "Circle of Light",
+  "wiki": "Account bound; historical: 'Chance from the daily bonus reward chest following completion of a boss fractal at tier 21 and greater'. Catalogue acquisition is an OTHER placeholder."
+ },
+ {
+  "itemId": 37083,
+  "name": "Yakkington's Ring",
+  "wiki": "Discontinued: 'This item can no longer be acquired since the September 3, 2013 update' (historical: fractal chest, WvW rank rewards, Laurel Merchant 35 laurels)"
+ },
+ {
+  "itemId": 67362,
+  "name": "Endless Bottle of Batwing Brew",
+  "wiki": "Nightfury Skin full material list: 'very low chance to drop from a Trick-or-Treat Bag' (also obtained by opening the TP-tradeable Unopened Endless Bottle of Batwing Brew)"
+ },
+ {
+  "itemId": 38305,
+  "name": "Plush Griffon Frame",
+  "wiki": "Sold by Festive Lionguard (Gift Exchange), Trader's Forum, Lion's Arch, 250 Ugly Wool Sock/Hat (vendor currently unavailable; checked on Plush Griffon Frame page); historically Tixx's Infinirarium. Account bound, discontinued."
+ },
+ {
+  "itemId": 38303,
+  "name": "Princess Doll Frame",
+  "wiki": "Sold by Festive Lionguard (Gift Exchange), Trader's Forum, Lion's Arch, 250 Ugly Wool Sock/Hat (vendor currently unavailable; checked on Plush Griffon Frame page); historically Tixx's Infinirarium. Account bound, discontinued."
+ },
+ {
+  "itemId": 38307,
+  "name": "Toy Golem Frame",
+  "wiki": "Sold by Festive Lionguard (Gift Exchange), Trader's Forum, Lion's Arch, 250 Ugly Wool Sock/Hat (vendor currently unavailable; checked on Plush Griffon Frame page); historically Tixx's Infinirarium. Account bound, discontinued."
+ },
+ {
+  "itemId": 38304,
+  "name": "Toy Soldier Frame",
+  "wiki": "Sold by Festive Lionguard (Gift Exchange), Trader's Forum, Lion's Arch, 250 Ugly Wool Sock/Hat (vendor currently unavailable; checked on Plush Griffon Frame page); historically Tixx's Infinirarium. Account bound, discontinued."
+ },
+ {
+  "itemId": 38306,
+  "name": "Ventari Frame",
+  "wiki": "Sold by Festive Lionguard (Gift Exchange), Trader's Forum, Lion's Arch, 250 Ugly Wool Sock/Hat (vendor currently unavailable; checked on Plush Griffon Frame page); historically Tixx's Infinirarium. Account bound, discontinued."
+ },
+ {
+  "itemId": 99142,
+  "name": "Aetherblade Signet Ring",
+  "wiki": "Achievement Sky Pirates Mastery (tier 2 reward); sold by Sarettokk, Hooligan's Route, Lion's Arch for 10 gold (requires Sky Pirates Mastery). Catalogue: OTHER placeholder. Account bound."
+ },
+ {
+  "itemId": 98126,
+  "name": "Aetherblade Signet Ring (accessory)",
+  "wiki": "Sold by Sarettokk, Hooligan's Route, Lion's Arch for 10 gold (requires Sky Pirates Mastery); historically the achievement reward. Catalogue: OTHER placeholder, and same display name as 99142. Account bound."
+ },
+ {
+  "itemId": 68361,
+  "name": "Magnanimous Choir Bell",
+  "wiki": "Sold by Charity Corps Seraph (Wintersday Skins), The Crown Pavilion, for 50 Snowflake + 17,500 karma during Wintersday; Seraph Soldier (Gift Exchange) 500 Ugly Wool Sweater (unavailable); guaranteed from Wintersday Red Musical Bell Case. Catalogue: OTHER placeholder. Account bound."
+ },
+ {
+  "itemId": 93835,
+  "name": "Boneskinner Rib Remnant",
+  "wiki": "Sold by Crystallographer Smoxxi and Raid Encounters Magnetite Exchange Operative (3 Magnetite Shard + 17,500 karma) and Humble Stone, Bjora Marches (1 gold + 35,000 karma); requires the Boneskinner's Rib skin. Catalogue: OTHER placeholder. Account bound."
+ },
+ {
+  "itemId": 19721,
+  "name": "Glob of Ectoplasm",
+  "wiki": "TP-tradeable (API flags: none); salvaged from rare/exotic gear. Catalogue acquisition is an OTHER placeholder."
+ },
+ {
+  "itemId": 39090,
+  "name": "Mini Risen Priest of Balthazar",
+  "wiki": "https://wiki.guildwars2.com/wiki/Mini_Risen_Priest_of_Balthazar ('Random drop from mobs in Orr'; account bound, not TP; catalogue acquisition is an OTHER placeholder)"
+ },
+ {
+  "itemId": 19925,
+  "name": "Obsidian Shard",
+  "wiki": "https://wiki.guildwars2.com/wiki/Obsidian_Shard (Sold by: Laurel Merchant / Guest Elder / Jale etc. 3 for 3 Laurels, Fractal Reliquary 3 for 25 Fractal Relics, mastery and karma vendors; account bound; catalogue acquisition empty)"
+ },
+ {
+  "itemId": 39717,
+  "name": "Trebuchet Blueprint",
+  "wiki": "Sold by Siege Master (WvW) 20 Badge of Honor or 6 Testimony of Castoran Heroics; Laurel Merchant 5 for 1 Laurel; Guild Commendation Trader 3 for 1 Guild Commendation; also guild storage"
+ },
+ {
+  "itemId": 19723,
+  "name": "Green Wood Log",
+  "wiki": "TP-tradeable (API flags: NoSalvage only); gathered from trees; catalogue acquisition is an OTHER placeholder"
+ },
+ {
+  "itemId": 74328,
+  "name": "Leaf Fossil",
+  "wiki": "TP-tradeable (API flags: NoSalvage only); catalogue acquisition is an OTHER placeholder"
+ },
+ {
+  "itemId": 24296,
+  "name": "Tiny Totem",
+  "wiki": "TP-tradeable (API flags: NoSalvage only); wiki: gathered/dropped/contained in, map bonus reward; catalogue acquisition is OTHER placeholder"
+ },
+ {
+  "itemId": 88201,
+  "name": "Sun-Touched Zephyrite Gloves (heavy)",
+  "wiki": "TP-tradeable (API flags: HideSuffix, SoulBindOnUse); catalogue acquisition is OTHER placeholder"
+ },
+ {
+  "itemId": 43773,
+  "name": "Quartz Crystal",
+  "wiki": "TP-tradeable (API flags: NoSalvage only); catalogue acquisition is OTHER placeholder"
+ },
+ {
+  "itemId": 88176,
+  "name": "Sun-Touched Zephyrite Gloves (medium)",
+  "wiki": "TP-tradeable (API flags: HideSuffix, SoulBindOnUse); catalogue acquisition is OTHER placeholder"
+ },
+ {
+  "itemId": 88223,
+  "name": "Sun-Touched Zephyrite Gloves (light)",
+  "wiki": "TP-tradeable (API flags: HideSuffix, SoulBindOnUse); catalogue acquisition is OTHER placeholder"
+ },
+ {
+  "itemId": 88197,
+  "name": "Lightning-Touched Zephyrite Gloves (heavy)",
+  "wiki": "TP-tradeable per API (bound on use); catalogue OTHER placeholder links to the disambiguation page 'Lightning-Touched Zephyrite Gloves'"
+ },
+ {
+  "itemId": 88122,
+  "name": "Lightning-Touched Zephyrite Gloves (light)",
+  "wiki": "TP-tradeable per API (bound on use); catalogue OTHER placeholder links to the disambiguation page 'Lightning-Touched Zephyrite Gloves'"
+ },
+ {
+  "itemId": 88207,
+  "name": "Lightning-Touched Zephyrite Gloves (medium)",
+  "wiki": "TP-tradeable per API (bound on use); catalogue OTHER placeholder links to the disambiguation page 'Lightning-Touched Zephyrite Gloves'"
+ },
+ {
+  "itemId": 46747,
+  "name": "Thermocatalytic Reagent",
+  "wiki": "Thermocatalytic Reagent (rev 2903311): 'Master craftsman - 1496 copper per 10; only at master craftsmen for weaponsmith, huntsman, artificer, armorsmith, leatherworker, and tailor'. Catalogue OTHER placeholder; TP-tradeable so price shows"
+ },
+ {
+  "itemId": 79418,
+  "name": "Mystic Runestone",
+  "wiki": "Sold by Miyani / Mystic Forge Attendant / Acolyte of Balance Dexx and others for 1 gold coin each (Miyani needs mastery Scholar of Secrets); account bound. Catalogue has an OTHER placeholder."
+ },
+ {
+  "itemId": 104777,
+  "name": "Binding of the Dragon",
+  "wiki": "Achievement reward (Unknown Nightmares: Experiments in the Shadows); then sold by Gharr Leadclaw / Portable Wizard's Tower Exchange / Wizard's Gobbler for 25 Dragonite Ore + 22,500 karma + 5 gold"
+ },
+ {
+  "itemId": 102367,
+  "name": "Salmon of Knowledge Backpiece",
+  "wiki": "Achievement reward (Achievement list on wiki page); account bound"
+ },
+ {
+  "itemId": 104704,
+  "name": "Askur Camping Cookout Backpiece",
+  "wiki": "Achievement reward (Achievement list on wiki page); account bound"
+ },
+ {
+  "itemId": 104817,
+  "name": "Salmon of Knowledge Backpiece Remnant",
+  "wiki": "Sold by Kodan Landspeaker (Mistburned Barrens, heart done) for 25 Amalgamated Gemstone + 25 Curious Mursaat Ruin Shard + 10,050 karma"
+ },
+ {
+  "itemId": 104785,
+  "name": "Askur Camping Cookout Backpiece Remnant",
+  "wiki": "Sold by Ward Trader Sampaguita (Bava Nisos, needs Bava Nisos Mastery) for 25 Amalgamated Gemstone + 25 Curious Mursaat Remnants + 10,050 karma"
+ },
+ {
+  "itemId": 95081,
+  "name": "Memory of Sunrise",
+  "wiki": "'Upon adding Sunrise to the Legendary Armory.' Account bound trophy (rev 3008323)."
+ },
+ {
+  "itemId": 95086,
+  "name": "Memory of Twilight",
+  "wiki": "'Upon adding Twilight to the Legendary Armory.' Account bound (rev 3008324)."
+ },
+ {
+  "itemId": 79446,
+  "name": "Rurik's Engagement Ring",
+  "wiki": "'Throwing the Soot-Covered Ring into the lava below the Sealed Entrance' (Living World S3); catalogue OTHER placeholder without text"
+ }
+]

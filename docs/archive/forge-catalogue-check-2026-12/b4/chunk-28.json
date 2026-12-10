@@ -1,0 +1,726 @@
+[
+ {
+  "unit": "Attuned Ring of the Crustacean (Infused) [OTHER]",
+  "recipes": [
+   {
+    "page": "Attuned Ring of the Crustacean (Infused)#recipe1",
+    "served": {
+     "name": "Attuned Ring of the Crustacean (Infused)",
+     "category": "OTHER",
+     "outcome": "FIXED",
+     "outputCount": 1,
+     "expectedMean": null,
+     "expectedMax": null,
+     "detailLayout": "COMPACT_WITH_STEP",
+     "pathLabel": "From Ring of the Crustacean (Infused)",
+     "possibleOutputs": [],
+     "categoryIngredients": [],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Attuned_Ring_of_the_Crustacean_%28Infused%29"
+    },
+    "ingredientIdsEmpty": false,
+    "wikiLinkTarget": "Attuned Ring of the Crustacean (Infused)",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [
+     {
+      "page": "Attuned Ring of the Crustacean (Infused)#recipe1",
+      "outputItemId": 104864,
+      "outcome": "FIXED",
+      "pathLabel": "From Ring of the Crustacean (Infused)"
+     },
+     {
+      "page": "Attuned Ring of the Crustacean (Infused)#recipe2",
+      "outputItemId": 104864,
+      "outcome": "FIXED",
+      "pathLabel": "From Attuned Ring of the Crustacean"
+     }
+    ],
+    "sameIngredientsElsewhere": [],
+    "otherTilesSameName": []
+   },
+   {
+    "page": "Attuned Ring of the Crustacean (Infused)#recipe2",
+    "served": {
+     "name": "Attuned Ring of the Crustacean (Infused)",
+     "category": "OTHER",
+     "outcome": "FIXED",
+     "outputCount": 1,
+     "expectedMean": null,
+     "expectedMax": null,
+     "detailLayout": "COMPACT_WITH_STEP",
+     "pathLabel": "From Attuned Ring of the Crustacean",
+     "possibleOutputs": [],
+     "categoryIngredients": [],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Attuned_Ring_of_the_Crustacean_%28Infused%29"
+    },
+    "ingredientIdsEmpty": false,
+    "wikiLinkTarget": "Attuned Ring of the Crustacean (Infused)",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [
+     {
+      "page": "Attuned Ring of the Crustacean (Infused)#recipe1",
+      "outputItemId": 104864,
+      "outcome": "FIXED",
+      "pathLabel": "From Ring of the Crustacean (Infused)"
+     },
+     {
+      "page": "Attuned Ring of the Crustacean (Infused)#recipe2",
+      "outputItemId": 104864,
+      "outcome": "FIXED",
+      "pathLabel": "From Attuned Ring of the Crustacean"
+     }
+    ],
+    "sameIngredientsElsewhere": [],
+    "otherTilesSameName": []
+   }
+  ]
+ },
+ {
+  "unit": "Cirque of Arah (Infused) [OTHER]",
+  "recipes": [
+   {
+    "page": "Cirque of Arah (Infused)#recipe1",
+    "served": {
+     "name": "Cirque of Arah (Infused)",
+     "category": "OTHER",
+     "outcome": "UNKNOWN_QUANTITY",
+     "outputCount": 1,
+     "expectedMean": null,
+     "expectedMax": null,
+     "detailLayout": "COMPACT",
+     "pathLabel": null,
+     "possibleOutputs": [],
+     "categoryIngredients": [],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Cirque_of_Arah_%28Infused%29"
+    },
+    "ingredientIdsEmpty": false,
+    "wikiLinkTarget": "Cirque of Arah (Infused)",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [],
+    "sameIngredientsElsewhere": [],
+    "otherTilesSameName": []
+   }
+  ]
+ },
+ {
+  "unit": "Full Venom Sac [MATERIALS]",
+  "recipes": [
+   {
+    "page": "Full Venom Sac#recipe1",
+    "served": {
+     "name": "Full Venom Sac",
+     "category": "MATERIALS",
+     "outcome": "EXPECTED",
+     "outputCount": 7,
+     "expectedMean": "18.51",
+     "expectedMax": 40,
+     "detailLayout": "COMPACT",
+     "pathLabel": null,
+     "possibleOutputs": [],
+     "categoryIngredients": [],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Full_Venom_Sac"
+    },
+    "ingredientIdsEmpty": true,
+    "wikiLinkTarget": "Full Venom Sac",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [],
+    "sameIngredientsElsewhere": [],
+    "otherTilesSameName": []
+   }
+  ]
+ },
+ {
+  "unit": "Destroyer Shard [MATERIALS]",
+  "recipes": [
+   {
+    "page": "Destroyer Shard#recipe1",
+    "served": {
+     "name": "Destroyer Shard",
+     "category": "MATERIALS",
+     "outcome": "FIXED",
+     "outputCount": 1,
+     "expectedMean": null,
+     "expectedMax": null,
+     "detailLayout": "COMPACT",
+     "pathLabel": "2 × Destroyer Fragment + Bottle of Elonian Wine",
+     "possibleOutputs": [],
+     "categoryIngredients": [],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Destroyer_Shard"
+    },
+    "ingredientIdsEmpty": false,
+    "wikiLinkTarget": "Destroyer Shard",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [
+     {
+      "page": "Destroyer Shard#recipe1",
+      "outputItemId": 24323,
+      "outcome": "FIXED",
+      "pathLabel": "2 × Destroyer Fragment + Bottle of Elonian Wine"
+     },
+     {
+      "page": "Destroyer Shard#recipe2",
+      "outputItemId": 24323,
+      "outcome": "FIXED",
+      "pathLabel": "6 × Destroyer Fragment + Mystic Binding Agent"
+     }
+    ],
+    "sameIngredientsElsewhere": [],
+    "otherTilesSameName": []
+   },
+   {
+    "page": "Destroyer Shard#recipe2",
+    "served": {
+     "name": "Destroyer Shard",
+     "category": "MATERIALS",
+     "outcome": "FIXED",
+     "outputCount": 3,
+     "expectedMean": null,
+     "expectedMax": null,
+     "detailLayout": "COMPACT",
+     "pathLabel": "6 × Destroyer Fragment + Mystic Binding Agent",
+     "possibleOutputs": [],
+     "categoryIngredients": [],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Destroyer_Shard"
+    },
+    "ingredientIdsEmpty": false,
+    "wikiLinkTarget": "Destroyer Shard",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [
+     {
+      "page": "Destroyer Shard#recipe1",
+      "outputItemId": 24323,
+      "outcome": "FIXED",
+      "pathLabel": "2 × Destroyer Fragment + Bottle of Elonian Wine"
+     },
+     {
+      "page": "Destroyer Shard#recipe2",
+      "outputItemId": 24323,
+      "outcome": "FIXED",
+      "pathLabel": "6 × Destroyer Fragment + Mystic Binding Agent"
+     }
+    ],
+    "sameIngredientsElsewhere": [],
+    "otherTilesSameName": []
+   }
+  ]
+ },
+ {
+  "unit": "Attuned Gilded Orchid Band (Infused) [OTHER]",
+  "recipes": [
+   {
+    "page": "Attuned Gilded Orchid Band (Infused)#recipe1",
+    "served": {
+     "name": "Attuned Gilded Orchid Band (Infused)",
+     "category": "OTHER",
+     "outcome": "FIXED",
+     "outputCount": 1,
+     "expectedMean": null,
+     "expectedMax": null,
+     "detailLayout": "COMPACT_WITH_STEP",
+     "pathLabel": "From Gilded Orchid Band (Infused)",
+     "possibleOutputs": [],
+     "categoryIngredients": [],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Attuned_Gilded_Orchid_Band_%28Infused%29"
+    },
+    "ingredientIdsEmpty": false,
+    "wikiLinkTarget": "Attuned Gilded Orchid Band (Infused)",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [
+     {
+      "page": "Attuned Gilded Orchid Band (Infused)#recipe1",
+      "outputItemId": 81167,
+      "outcome": "FIXED",
+      "pathLabel": "From Gilded Orchid Band (Infused)"
+     },
+     {
+      "page": "Attuned Gilded Orchid Band (Infused)#recipe2",
+      "outputItemId": 81167,
+      "outcome": "FIXED",
+      "pathLabel": "From Attuned Gilded Orchid Band"
+     }
+    ],
+    "sameIngredientsElsewhere": [],
+    "otherTilesSameName": []
+   },
+   {
+    "page": "Attuned Gilded Orchid Band (Infused)#recipe2",
+    "served": {
+     "name": "Attuned Gilded Orchid Band (Infused)",
+     "category": "OTHER",
+     "outcome": "FIXED",
+     "outputCount": 1,
+     "expectedMean": null,
+     "expectedMax": null,
+     "detailLayout": "COMPACT_WITH_STEP",
+     "pathLabel": "From Attuned Gilded Orchid Band",
+     "possibleOutputs": [],
+     "categoryIngredients": [],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Attuned_Gilded_Orchid_Band_%28Infused%29"
+    },
+    "ingredientIdsEmpty": false,
+    "wikiLinkTarget": "Attuned Gilded Orchid Band (Infused)",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [
+     {
+      "page": "Attuned Gilded Orchid Band (Infused)#recipe1",
+      "outputItemId": 81167,
+      "outcome": "FIXED",
+      "pathLabel": "From Gilded Orchid Band (Infused)"
+     },
+     {
+      "page": "Attuned Gilded Orchid Band (Infused)#recipe2",
+      "outputItemId": 81167,
+      "outcome": "FIXED",
+      "pathLabel": "From Attuned Gilded Orchid Band"
+     }
+    ],
+    "sameIngredientsElsewhere": [],
+    "otherTilesSameName": []
+   }
+  ]
+ },
+ {
+  "unit": "Glob of Coagulated Mists Essence [MATERIALS]",
+  "recipes": [
+   {
+    "page": "Glob of Coagulated Mists Essence#recipe1",
+    "served": {
+     "name": "Glob of Coagulated Mists Essence",
+     "category": "MATERIALS",
+     "outcome": "FIXED",
+     "outputCount": 1,
+     "expectedMean": null,
+     "expectedMax": null,
+     "detailLayout": "COMPACT",
+     "pathLabel": "5 × Vial of Condensed Mists Essence + Glob of Ectoplasm",
+     "possibleOutputs": [],
+     "categoryIngredients": [],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Glob_of_Coagulated_Mists_Essence"
+    },
+    "ingredientIdsEmpty": false,
+    "wikiLinkTarget": "Glob of Coagulated Mists Essence",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [
+     {
+      "page": "Glob of Coagulated Mists Essence#recipe1",
+      "outputItemId": 38023,
+      "outcome": "FIXED",
+      "pathLabel": "5 × Vial of Condensed Mists Essence + Glob of Ectoplasm"
+     },
+     {
+      "page": "Glob of Coagulated Mists Essence#recipe2",
+      "outputItemId": 38023,
+      "outcome": "FIXED",
+      "pathLabel": "Shard of Crystallized Mists Essence + Master's Salvage Kit"
+     }
+    ],
+    "sameIngredientsElsewhere": [],
+    "otherTilesSameName": []
+   },
+   {
+    "page": "Glob of Coagulated Mists Essence#recipe2",
+    "served": {
+     "name": "Glob of Coagulated Mists Essence",
+     "category": "MATERIALS",
+     "outcome": "FIXED",
+     "outputCount": 3,
+     "expectedMean": null,
+     "expectedMax": null,
+     "detailLayout": "COMPACT",
+     "pathLabel": "Shard of Crystallized Mists Essence + Master's Salvage Kit",
+     "possibleOutputs": [],
+     "categoryIngredients": [],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Glob_of_Coagulated_Mists_Essence"
+    },
+    "ingredientIdsEmpty": false,
+    "wikiLinkTarget": "Glob of Coagulated Mists Essence",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [
+     {
+      "page": "Glob of Coagulated Mists Essence#recipe1",
+      "outputItemId": 38023,
+      "outcome": "FIXED",
+      "pathLabel": "5 × Vial of Condensed Mists Essence + Glob of Ectoplasm"
+     },
+     {
+      "page": "Glob of Coagulated Mists Essence#recipe2",
+      "outputItemId": 38023,
+      "outcome": "FIXED",
+      "pathLabel": "Shard of Crystallized Mists Essence + Master's Salvage Kit"
+     }
+    ],
+    "sameIngredientsElsewhere": [],
+    "otherTilesSameName": []
+   }
+  ]
+ },
+ {
+  "unit": "Rurik's Engagement Ring [OTHER]",
+  "recipes": [
+   {
+    "page": "Rurik's Engagement Ring (attuned and infused)#recipe1",
+    "served": {
+     "name": "Rurik's Engagement Ring",
+     "category": "OTHER",
+     "outcome": "FIXED",
+     "outputCount": 1,
+     "expectedMean": null,
+     "expectedMax": null,
+     "detailLayout": "COMPACT_WITH_STEP",
+     "pathLabel": "Rurik's Engagement Ring (Ring) + Agonized Essence + +1 Agony Infusion + Philosopher's Stone",
+     "possibleOutputs": [],
+     "categoryIngredients": [],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Rurik%27s_Engagement_Ring"
+    },
+    "ingredientIdsEmpty": false,
+    "wikiLinkTarget": "Rurik's Engagement Ring",
+    "wikiLinkMatchesPage": false,
+    "dropdownSiblings": [
+     {
+      "page": "Rurik's Engagement Ring (attuned and infused)#recipe1",
+      "outputItemId": 79460,
+      "outcome": "FIXED",
+      "pathLabel": "Rurik's Engagement Ring (Ring) + Agonized Essence + +1 Agony Infusion + Philosopher's Stone"
+     },
+     {
+      "page": "Rurik's Engagement Ring (attuned and infused)#recipe2",
+      "outputItemId": 79460,
+      "outcome": "FIXED",
+      "pathLabel": "Rurik's Engagement Ring (Ring) + Shard of Crystallized Mists Essence + 3 × Glob of Coagulated Mists Essence + 5 × Vial of Condensed Mists Essence"
+     },
+     {
+      "page": "Rurik's Engagement Ring (attuned)#recipe1",
+      "outputItemId": 79477,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Rurik's Engagement Ring (infused)#recipe1",
+      "outputItemId": 79587,
+      "outcome": "FIXED",
+      "pathLabel": null
+     }
+    ],
+    "sameIngredientsElsewhere": [],
+    "otherTilesSameName": []
+   },
+   {
+    "page": "Rurik's Engagement Ring (attuned and infused)#recipe2",
+    "served": {
+     "name": "Rurik's Engagement Ring",
+     "category": "OTHER",
+     "outcome": "FIXED",
+     "outputCount": 1,
+     "expectedMean": null,
+     "expectedMax": null,
+     "detailLayout": "COMPACT_WITH_STEP",
+     "pathLabel": "Rurik's Engagement Ring (Ring) + Shard of Crystallized Mists Essence + 3 × Glob of Coagulated Mists Essence + 5 × Vial of Condensed Mists Essence",
+     "possibleOutputs": [],
+     "categoryIngredients": [],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Rurik%27s_Engagement_Ring"
+    },
+    "ingredientIdsEmpty": false,
+    "wikiLinkTarget": "Rurik's Engagement Ring",
+    "wikiLinkMatchesPage": false,
+    "dropdownSiblings": [
+     {
+      "page": "Rurik's Engagement Ring (attuned and infused)#recipe1",
+      "outputItemId": 79460,
+      "outcome": "FIXED",
+      "pathLabel": "Rurik's Engagement Ring (Ring) + Agonized Essence + +1 Agony Infusion + Philosopher's Stone"
+     },
+     {
+      "page": "Rurik's Engagement Ring (attuned and infused)#recipe2",
+      "outputItemId": 79460,
+      "outcome": "FIXED",
+      "pathLabel": "Rurik's Engagement Ring (Ring) + Shard of Crystallized Mists Essence + 3 × Glob of Coagulated Mists Essence + 5 × Vial of Condensed Mists Essence"
+     },
+     {
+      "page": "Rurik's Engagement Ring (attuned)#recipe1",
+      "outputItemId": 79477,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Rurik's Engagement Ring (infused)#recipe1",
+      "outputItemId": 79587,
+      "outcome": "FIXED",
+      "pathLabel": null
+     }
+    ],
+    "sameIngredientsElsewhere": [],
+    "otherTilesSameName": []
+   },
+   {
+    "page": "Rurik's Engagement Ring (attuned)#recipe1",
+    "served": {
+     "name": "Rurik's Engagement Ring",
+     "category": "OTHER",
+     "outcome": "FIXED",
+     "outputCount": 1,
+     "expectedMean": null,
+     "expectedMax": null,
+     "detailLayout": "COMPACT",
+     "pathLabel": null,
+     "possibleOutputs": [],
+     "categoryIngredients": [],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Rurik%27s_Engagement_Ring"
+    },
+    "ingredientIdsEmpty": false,
+    "wikiLinkTarget": "Rurik's Engagement Ring",
+    "wikiLinkMatchesPage": false,
+    "dropdownSiblings": [
+     {
+      "page": "Rurik's Engagement Ring (attuned and infused)#recipe1",
+      "outputItemId": 79460,
+      "outcome": "FIXED",
+      "pathLabel": "Rurik's Engagement Ring (Ring) + Agonized Essence + +1 Agony Infusion + Philosopher's Stone"
+     },
+     {
+      "page": "Rurik's Engagement Ring (attuned and infused)#recipe2",
+      "outputItemId": 79460,
+      "outcome": "FIXED",
+      "pathLabel": "Rurik's Engagement Ring (Ring) + Shard of Crystallized Mists Essence + 3 × Glob of Coagulated Mists Essence + 5 × Vial of Condensed Mists Essence"
+     },
+     {
+      "page": "Rurik's Engagement Ring (attuned)#recipe1",
+      "outputItemId": 79477,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Rurik's Engagement Ring (infused)#recipe1",
+      "outputItemId": 79587,
+      "outcome": "FIXED",
+      "pathLabel": null
+     }
+    ],
+    "sameIngredientsElsewhere": [],
+    "otherTilesSameName": []
+   },
+   {
+    "page": "Rurik's Engagement Ring (infused)#recipe1",
+    "served": {
+     "name": "Rurik's Engagement Ring",
+     "category": "OTHER",
+     "outcome": "FIXED",
+     "outputCount": 1,
+     "expectedMean": null,
+     "expectedMax": null,
+     "detailLayout": "COMPACT",
+     "pathLabel": null,
+     "possibleOutputs": [],
+     "categoryIngredients": [],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Rurik%27s_Engagement_Ring"
+    },
+    "ingredientIdsEmpty": false,
+    "wikiLinkTarget": "Rurik's Engagement Ring",
+    "wikiLinkMatchesPage": false,
+    "dropdownSiblings": [
+     {
+      "page": "Rurik's Engagement Ring (attuned and infused)#recipe1",
+      "outputItemId": 79460,
+      "outcome": "FIXED",
+      "pathLabel": "Rurik's Engagement Ring (Ring) + Agonized Essence + +1 Agony Infusion + Philosopher's Stone"
+     },
+     {
+      "page": "Rurik's Engagement Ring (attuned and infused)#recipe2",
+      "outputItemId": 79460,
+      "outcome": "FIXED",
+      "pathLabel": "Rurik's Engagement Ring (Ring) + Shard of Crystallized Mists Essence + 3 × Glob of Coagulated Mists Essence + 5 × Vial of Condensed Mists Essence"
+     },
+     {
+      "page": "Rurik's Engagement Ring (attuned)#recipe1",
+      "outputItemId": 79477,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Rurik's Engagement Ring (infused)#recipe1",
+      "outputItemId": 79587,
+      "outcome": "FIXED",
+      "pathLabel": null
+     }
+    ],
+    "sameIngredientsElsewhere": [],
+    "otherTilesSameName": []
+   }
+  ]
+ },
+ {
+  "unit": "Pile of Incandescent Dust [MATERIALS]",
+  "recipes": [
+   {
+    "page": "Pile of Incandescent Dust#recipe1",
+    "served": {
+     "name": "Pile of Incandescent Dust",
+     "category": "MATERIALS",
+     "outcome": "EXPECTED",
+     "outputCount": 40,
+     "expectedMean": "120",
+     "expectedMax": 200,
+     "detailLayout": "COMPACT",
+     "pathLabel": null,
+     "possibleOutputs": [],
+     "categoryIngredients": [],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Pile_of_Incandescent_Dust"
+    },
+    "ingredientIdsEmpty": true,
+    "wikiLinkTarget": "Pile of Incandescent Dust",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [],
+    "sameIngredientsElsewhere": [],
+    "otherTilesSameName": []
+   }
+  ]
+ },
+ {
+  "unit": "Attuned Assaulter's Energized Loop (Infused) [OTHER]",
+  "recipes": [
+   {
+    "page": "Attuned Assaulter's Energized Loop (Infused)#recipe1",
+    "served": {
+     "name": "Attuned Assaulter's Energized Loop (Infused)",
+     "category": "OTHER",
+     "outcome": "FIXED",
+     "outputCount": 1,
+     "expectedMean": null,
+     "expectedMax": null,
+     "detailLayout": "COMPACT_WITH_STEP",
+     "pathLabel": "From Assaulter's Energized Loop (Infused)",
+     "possibleOutputs": [],
+     "categoryIngredients": [],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Attuned_Assaulter%27s_Energized_Loop_%28Infused%29"
+    },
+    "ingredientIdsEmpty": false,
+    "wikiLinkTarget": "Attuned Assaulter's Energized Loop (Infused)",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [
+     {
+      "page": "Attuned Assaulter's Energized Loop (Infused)#recipe1",
+      "outputItemId": 77843,
+      "outcome": "FIXED",
+      "pathLabel": "From Assaulter's Energized Loop (Infused)"
+     },
+     {
+      "page": "Attuned Assaulter's Energized Loop (Infused)#recipe2",
+      "outputItemId": 77843,
+      "outcome": "FIXED",
+      "pathLabel": "From Attuned Assaulter's Energized Loop"
+     }
+    ],
+    "sameIngredientsElsewhere": [],
+    "otherTilesSameName": []
+   },
+   {
+    "page": "Attuned Assaulter's Energized Loop (Infused)#recipe2",
+    "served": {
+     "name": "Attuned Assaulter's Energized Loop (Infused)",
+     "category": "OTHER",
+     "outcome": "FIXED",
+     "outputCount": 1,
+     "expectedMean": null,
+     "expectedMax": null,
+     "detailLayout": "COMPACT_WITH_STEP",
+     "pathLabel": "From Attuned Assaulter's Energized Loop",
+     "possibleOutputs": [],
+     "categoryIngredients": [],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Attuned_Assaulter%27s_Energized_Loop_%28Infused%29"
+    },
+    "ingredientIdsEmpty": false,
+    "wikiLinkTarget": "Attuned Assaulter's Energized Loop (Infused)",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [
+     {
+      "page": "Attuned Assaulter's Energized Loop (Infused)#recipe1",
+      "outputItemId": 77843,
+      "outcome": "FIXED",
+      "pathLabel": "From Assaulter's Energized Loop (Infused)"
+     },
+     {
+      "page": "Attuned Assaulter's Energized Loop (Infused)#recipe2",
+      "outputItemId": 77843,
+      "outcome": "FIXED",
+      "pathLabel": "From Attuned Assaulter's Energized Loop"
+     }
+    ],
+    "sameIngredientsElsewhere": [],
+    "otherTilesSameName": []
+   }
+  ]
+ },
+ {
+  "unit": "Attuned Healing Signet (Infused) [OTHER]",
+  "recipes": [
+   {
+    "page": "Attuned Healing Signet (Infused)#recipe1",
+    "served": {
+     "name": "Attuned Healing Signet (Infused)",
+     "category": "OTHER",
+     "outcome": "FIXED",
+     "outputCount": 1,
+     "expectedMean": null,
+     "expectedMax": null,
+     "detailLayout": "COMPACT_WITH_STEP",
+     "pathLabel": "From Healing Signet (Infused)",
+     "possibleOutputs": [],
+     "categoryIngredients": [],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Attuned_Healing_Signet_%28Infused%29"
+    },
+    "ingredientIdsEmpty": false,
+    "wikiLinkTarget": "Attuned Healing Signet (Infused)",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [
+     {
+      "page": "Attuned Healing Signet (Infused)#recipe1",
+      "outputItemId": 72932,
+      "outcome": "FIXED",
+      "pathLabel": "From Healing Signet (Infused)"
+     },
+     {
+      "page": "Attuned Healing Signet (Infused)#recipe2",
+      "outputItemId": 72932,
+      "outcome": "FIXED",
+      "pathLabel": "From Attuned Healing Signet"
+     }
+    ],
+    "sameIngredientsElsewhere": [],
+    "otherTilesSameName": []
+   },
+   {
+    "page": "Attuned Healing Signet (Infused)#recipe2",
+    "served": {
+     "name": "Attuned Healing Signet (Infused)",
+     "category": "OTHER",
+     "outcome": "FIXED",
+     "outputCount": 1,
+     "expectedMean": null,
+     "expectedMax": null,
+     "detailLayout": "COMPACT_WITH_STEP",
+     "pathLabel": "From Attuned Healing Signet",
+     "possibleOutputs": [],
+     "categoryIngredients": [],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Attuned_Healing_Signet_%28Infused%29"
+    },
+    "ingredientIdsEmpty": false,
+    "wikiLinkTarget": "Attuned Healing Signet (Infused)",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [
+     {
+      "page": "Attuned Healing Signet (Infused)#recipe1",
+      "outputItemId": 72932,
+      "outcome": "FIXED",
+      "pathLabel": "From Healing Signet (Infused)"
+     },
+     {
+      "page": "Attuned Healing Signet (Infused)#recipe2",
+      "outputItemId": 72932,
+      "outcome": "FIXED",
+      "pathLabel": "From Attuned Healing Signet"
+     }
+    ],
+    "sameIngredientsElsewhere": [],
+    "otherTilesSameName": []
+   }
+  ]
+ }
+]

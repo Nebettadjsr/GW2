@@ -1,0 +1,137 @@
+[
+ {
+  "itemId": 50046,
+  "name": "Endless Black Quaggan Tonic",
+  "kind": "OTHER",
+  "summary": "Trading Post",
+  "vendor": null,
+  "discontinued": null,
+  "wikiPage": "https://wiki.guildwars2.com/wiki/Endless_Black_Quaggan_Tonic"
+ },
+ {
+  "itemId": 50047,
+  "name": "Endless Green Quaggan Tonic",
+  "kind": "OTHER",
+  "summary": "Trading Post",
+  "vendor": null,
+  "discontinued": null,
+  "wikiPage": "https://wiki.guildwars2.com/wiki/Endless_Green_Quaggan_Tonic"
+ },
+ {
+  "itemId": 64283,
+  "name": "Hero's Harpoon Gun",
+  "kind": "REWARD_TRACK",
+  "summary": "Choice from a Hero Weapon Box (WvW Hero Weapon reward track)",
+  "vendor": null,
+  "discontinued": null,
+  "wikiPage": "https://wiki.guildwars2.com/wiki/Hero's_Harpoon_Gun"
+ },
+ {
+  "itemId": 64285,
+  "name": "Hero's Trident",
+  "kind": "REWARD_TRACK",
+  "summary": "Choice from a Hero Weapon Box (WvW Hero Weapon reward track)",
+  "vendor": null,
+  "discontinued": null,
+  "wikiPage": "https://wiki.guildwars2.com/wiki/Hero's_Trident"
+ },
+ {
+  "itemId": 66608,
+  "name": "Pile of Silky Sand",
+  "kind": "DROP",
+  "summary": "Drops from enemies, cacti and caches in Dry Top (Maguuma Wastes)",
+  "vendor": null,
+  "discontinued": null,
+  "wikiPage": "https://wiki.guildwars2.com/wiki/Pile_of_Silky_Sand"
+ },
+ {
+  "itemId": 66914,
+  "name": "Polarized Ley Line Infused Stone",
+  "kind": "OTHER",
+  "summary": "Polarize a Ley Line Infused Stone at the Breachmaker wreck in Lion's Arch",
+  "vendor": null,
+  "discontinued": null,
+  "wikiPage": "https://wiki.guildwars2.com/wiki/Polarized_Ley_Line_Infused_Stone"
+ },
+ {
+  "itemId": 66919,
+  "name": "Purified Vial of Sacred Glacial Water",
+  "kind": "OTHER",
+  "summary": "Purify a Vial of Sacred Glacial Water at the Shattered Ice Ruins jumping puzzle, Frostgorge Sound",
+  "vendor": null,
+  "discontinued": null,
+  "wikiPage": "https://wiki.guildwars2.com/wiki/Purified_Vial_of_Sacred_Glacial_Water"
+ },
+ {
+  "itemId": 66921,
+  "name": "Weirded Phantasmal Residue",
+  "kind": "OTHER",
+  "summary": "Imbue a Pile of Phantasmal Residue at the Ascalonian Aqueduct hero challenge, Diessa Plateau",
+  "vendor": null,
+  "discontinued": null,
+  "wikiPage": "https://wiki.guildwars2.com/wiki/Weirded_Phantasmal_Residue"
+ },
+ {
+  "itemId": 66983,
+  "name": "Resonating Chaos Orb",
+  "kind": "OTHER",
+  "summary": "Convert a Chaos Orb at Concentrated Chaotic Radiation in Metrica Province",
+  "vendor": null,
+  "discontinued": null,
+  "wikiPage": "https://wiki.guildwars2.com/wiki/Resonating_Chaos_Orb"
+ },
+ {
+  "itemId": 66986,
+  "name": "Pile of Crackling Ley Line Dust",
+  "kind": "OTHER",
+  "summary": "Convert a Pile of Ley Line Dust in Vexa's Lab (Waypoint Research Material)",
+  "vendor": null,
+  "discontinued": null,
+  "wikiPage": "https://wiki.guildwars2.com/wiki/Pile_of_Crackling_Ley_Line_Dust"
+ },
+ {
+  "itemId": 66991,
+  "name": "Vial of Mending Oasis Water",
+  "kind": "OTHER",
+  "summary": "Fill an Empty Vial at an Oasis Waterfall in Dry Top",
+  "vendor": null,
+  "discontinued": null,
+  "wikiPage": "https://wiki.guildwars2.com/wiki/Vial_of_Mending_Oasis_Water"
+ },
+ {
+  "itemId": 66994,
+  "name": "Germinated Foxfire Cluster",
+  "kind": "OTHER",
+  "summary": "Convert an Enormous Foxfire Cluster at the Pollen-Rich Zephyr in Aurora's Remains",
+  "vendor": null,
+  "discontinued": null,
+  "wikiPage": "https://wiki.guildwars2.com/wiki/Germinated_Foxfire_Cluster"
+ },
+ {
+  "itemId": 67004,
+  "name": "Mawdrey",
+  "kind": "CRAFTED_ELSEWHERE",
+  "summary": "Grown from a Pet Seed through the Mawdrey scavenger hunt",
+  "vendor": null,
+  "discontinued": null,
+  "wikiPage": "https://wiki.guildwars2.com/wiki/Mawdrey"
+ },
+ {
+  "itemId": 67009,
+  "name": "Pile of Elemental Essence",
+  "kind": "OTHER",
+  "summary": "Taken from a Cluster in the Hidden Garden jumping puzzle, Mount Maelstrom",
+  "vendor": null,
+  "discontinued": null,
+  "wikiPage": "https://wiki.guildwars2.com/wiki/Pile_of_Elemental_Essence"
+ },
+ {
+  "itemId": 67011,
+  "name": "Water of Rhand",
+  "kind": "OTHER",
+  "summary": "Bottle the Fresh Water in the Font of Rhand mini-dungeon, Diessa Plateau",
+  "vendor": null,
+  "discontinued": null,
+  "wikiPage": "https://wiki.guildwars2.com/wiki/Water_of_Rhand"
+ }
+]

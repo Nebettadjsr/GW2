@@ -1,0 +1,396 @@
+[
+ {
+  "page": "Flame Ram Blueprint#recipe1",
+  "kind": "new",
+  "unit": "Flame Ram Blueprint [OTHER]",
+  "dataVerdict": "ok",
+  "pageVerdict": "ok",
+  "wikiRevision": 3144077,
+  "proposedLabel": "600 out · 3 Pile of Recycled Siege Equipment",
+  "findings": [
+   "D1 revision matches",
+   "D2 fixed 600",
+   "D3 1 Flame Ram Blueprint + 3 Pile of Recycled Siege Equipment - matches",
+   "D4 Pile: vendor (WvW siege vendors) present in catalogue; Flame Ram Blueprint (input = output) has no catalogue origin -> gap",
+   "D5 none",
+   "D6 also sold by WvW siege/guild/laurel vendors (output is fixed, not random)"
+  ],
+  "pageIssues": [
+   "P1 siblings differ in ingredient ratio and output count (600 vs 200); current labels show the ratio but not the 600/200 result, which is the deciding difference",
+   "P5 COMPACT fits (self-cycle not counted)"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [
+   {
+    "itemId": 74677,
+    "name": "Flame Ram Blueprint",
+    "wiki": "Sold by WvW siege vendors (Siege Master, Caster, Ogre Hunter, Tlamatini, Permanent Portable Provisioner), guild vendors 3-for-1 and Laurel Merchant 5-for-1; gathered from Eternal Chest / Enormous Mistwrought Chest; catalogue acquisition empty (only its own Forge cycle)"
+   }
+  ],
+  "discontinued": null,
+  "statVariants": null,
+  "nonForgeRoute": "Sold by WvW siege vendors, guild vendors, Laurel Merchant; not random",
+  "notes": "Pile is the expensive part; '250' vendor costs on the pile are in blueprints of a siege type (wiki icons stripped)"
+ },
+ {
+  "page": "Flame Ram Blueprint#recipe2",
+  "kind": "new",
+  "unit": "Flame Ram Blueprint [OTHER]",
+  "dataVerdict": "ok",
+  "pageVerdict": "ok",
+  "wikiRevision": 3144077,
+  "proposedLabel": "200 out · 3 Flame Ram Blueprint",
+  "findings": [
+   "D1 revision matches",
+   "D2 fixed 200",
+   "D3 3 Flame Ram Blueprint + 1 Pile of Recycled Siege Equipment - matches",
+   "D4 see recipe1",
+   "D5 none"
+  ],
+  "pageIssues": [
+   "P1 see recipe1; label shows the ratio",
+   "P5 COMPACT fits"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [
+   {
+    "itemId": 74677,
+    "name": "Flame Ram Blueprint",
+    "wiki": "Sold by WvW siege vendors (Siege Master, Caster, Ogre Hunter, Tlamatini, Permanent Portable Provisioner), guild vendors 3-for-1 and Laurel Merchant 5-for-1; gathered from Eternal Chest / Enormous Mistwrought Chest; catalogue acquisition empty (only its own Forge cycle)"
+   }
+  ],
+  "discontinued": null,
+  "statVariants": null,
+  "nonForgeRoute": "Sold by WvW siege vendors, guild vendors, Laurel Merchant",
+  "notes": ""
+ },
+ {
+  "page": "Seasoned Wood Log#recipe1",
+  "kind": "new",
+  "unit": "Seasoned Wood Log [MATERIALS]",
+  "dataVerdict": "ok",
+  "pageVerdict": "ok",
+  "wikiRevision": 2378261,
+  "proposedLabel": "Soft Wood · 250 Soft Wood Log",
+  "findings": [
+   "D1 revision matches",
+   "D2 range 40-200 (wiki quantity=40, upper quantity=200), mean 86.34 (WIKI table)",
+   "D3 250 Soft Wood Log, 1 Seasoned Wood Log, 5 Pile of Radiant Dust, 2 Philosopher's Stone - matches",
+   "D4 logs/dust TP-tradeable, stone vendor",
+   "D5 none"
+  ],
+  "pageIssues": [
+   "P1 no siblings",
+   "P5 COMPACT fits",
+   "P7 ingredientIdsEmpty true (known)"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": null,
+  "nonForgeRoute": "Gathered from trees, salvaged from level 31-48 weapons; Forge is a range promotion",
+  "notes": ""
+ },
+ {
+  "page": "Attuned Sandford Family Ring (Infused)#recipe1",
+  "kind": "new",
+  "unit": "Attuned Sandford Family Ring (Infused) [OTHER]",
+  "dataVerdict": "ok",
+  "pageVerdict": "ok",
+  "wikiRevision": 2809878,
+  "proposedLabel": "From infused ring · Agonized Essence",
+  "findings": [
+   "D1 revision matches",
+   "D2 fixed 1",
+   "D3 1 Sandford Family Ring (Infused), 1 Agonized Essence, 1 +1 Agony Infusion (wiki writes '1 1 Agony Infusion'), 1 Philosopher's Stone - matches",
+   "D4 Agonized Essence: catalogue placeholder, wiki says sold in Fractals -> gap; +1 Agony Infusion vendor/TP; stone vendor",
+   "D5 none",
+   "D6 none"
+  ],
+  "pageIssues": [
+   "P1 siblings differ in the starting ring (infused vs attuned) and the other three ingredients; current labels say it",
+   "P5 COMPACT_WITH_STEP fits (one Forge step: Sandford Family Ring (Infused))"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [
+   {
+    "itemId": 73381,
+    "name": "Agonized Essence",
+    "wiki": "Sold by a Fractals of the Mists vendor (tab unlocks with Fractal Attunement mastery 'Follows Advice'); catalogue acquisition is an OTHER placeholder"
+   }
+  ],
+  "discontinued": null,
+  "statVariants": null,
+  "nonForgeRoute": null,
+  "notes": ""
+ },
+ {
+  "page": "Attuned Sandford Family Ring (Infused)#recipe2",
+  "kind": "new",
+  "unit": "Attuned Sandford Family Ring (Infused) [OTHER]",
+  "dataVerdict": "ok",
+  "pageVerdict": "ok",
+  "wikiRevision": 2809878,
+  "proposedLabel": "From attuned ring · 5 Vial of Condensed Mists Essence",
+  "findings": [
+   "D1 revision matches",
+   "D2 fixed 1",
+   "D3 1 Attuned Sandford Family Ring, 1 Shard, 3 Glob, 5 Vial of Mists Essence - matches",
+   "D4 Mists essences: Fractal drops, material storage (Advanced Crafting Materials)",
+   "D5 none"
+  ],
+  "pageIssues": [
+   "P1 see recipe1",
+   "P5 COMPACT_WITH_STEP fits (Attuned ring is the one Forge step; mists essences are material storage)"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": null,
+  "nonForgeRoute": null,
+  "notes": ""
+ },
+ {
+  "page": "Recipe: Satchel of Strong Masquerade Armor (Rare) (level 35)#recipe1",
+  "kind": "new",
+  "unit": "Recipe: Satchel of Strong Masquerade Armor (Rare) [OTHER]",
+  "dataVerdict": "ok",
+  "pageVerdict": "issue",
+  "wikiRevision": 2325537,
+  "proposedLabel": "Level 35 · Strong Masquerade Raiments (lvl 35)",
+  "findings": [
+   "D1 revision matches",
+   "D2 fixed 1 (sheet id 9988)",
+   "D3 2 Bottle of Elonian Wine, 17 Mystic Coin, 9 Mystic Crystal, 1 coat id 11440 (API level 35) - matches",
+   "D4 wine/crystal vendor, coin and coat TP-tradeable",
+   "D5 none",
+   "D6 sheet is TP-tradeable"
+  ],
+  "pageIssues": [
+   "P1 siblings differ in output item (two recipe sheets with the same name: level 35 sheet vs the other), in the coat level (35 vs 50) and in amounts (2/17/9 vs 3/26/12); labels are null -> 'Recipe N', so a player cannot tell which sheet or coat each path is",
+   "P8 the coat shows only as 'Strong Masquerade Raiments' while two coats of that name exist (level 35 and 50); a player cannot see which one to throw in",
+   "P5 variant C gives COMPACT, fits"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": null,
+  "nonForgeRoute": "Sheet TP-tradeable (not random)",
+  "notes": ""
+ },
+ {
+  "page": "Recipe: Satchel of Strong Masquerade Armor (Rare)#recipe1",
+  "kind": "new",
+  "unit": "Recipe: Satchel of Strong Masquerade Armor (Rare) [OTHER]",
+  "dataVerdict": "ok",
+  "pageVerdict": "issue",
+  "wikiRevision": 2325553,
+  "proposedLabel": "Level 50 · Strong Masquerade Raiments (lvl 50)",
+  "findings": [
+   "D1 revision matches",
+   "D2 fixed 1 (sheet id 10004)",
+   "D3 3 Bottle of Elonian Wine, 26 Mystic Coin, 12 Mystic Crystal, 1 coat id 11433 (API level 50) - matches",
+   "D4 as sibling",
+   "D5 none"
+  ],
+  "pageIssues": [
+   "P1 siblings differ in output item (two recipe sheets with the same name: level 35 sheet vs the other), in the coat level (35 vs 50) and in amounts (2/17/9 vs 3/26/12); labels are null -> 'Recipe N', so a player cannot tell which sheet or coat each path is",
+   "P8 the coat shows only as 'Strong Masquerade Raiments' while two coats of that name exist (level 35 and 50); a player cannot see which one to throw in"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": null,
+  "nonForgeRoute": "Sheet TP-tradeable",
+  "notes": ""
+ },
+ {
+  "page": "Recipe: Satchel of Vigorous Masquerade Armor (Rare) (level 35)#recipe1",
+  "kind": "new",
+  "unit": "Recipe: Satchel of Vigorous Masquerade Armor (Rare) [OTHER]",
+  "dataVerdict": "ok",
+  "pageVerdict": "issue",
+  "wikiRevision": 2325539,
+  "proposedLabel": "Level 35 · Vigorous Masquerade Raiments (lvl 35)",
+  "findings": [
+   "D1 revision matches",
+   "D2 fixed 1 (sheet id 9990)",
+   "D3 2 Bottle of Elonian Wine, 17 Mystic Coin, 9 Mystic Crystal, 1 coat id 11441 (API level 35) - matches",
+   "D4 wine/crystal vendor, coin and coat TP-tradeable",
+   "D5 none"
+  ],
+  "pageIssues": [
+   "P1 siblings differ in output item (two recipe sheets with the same name: level 35 sheet vs the other), in the coat level (35 vs 50) and in amounts (2/17/9 vs 3/26/12); labels are null -> 'Recipe N', so a player cannot tell which sheet or coat each path is",
+   "P8 the coat shows only as 'Vigorous Masquerade Raiments' while two coats of that name exist (level 35 and 50); a player cannot see which one to throw in"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": null,
+  "nonForgeRoute": "Sheet TP-tradeable",
+  "notes": ""
+ },
+ {
+  "page": "Recipe: Satchel of Vigorous Masquerade Armor (Rare)#recipe1",
+  "kind": "new",
+  "unit": "Recipe: Satchel of Vigorous Masquerade Armor (Rare) [OTHER]",
+  "dataVerdict": "ok",
+  "pageVerdict": "issue",
+  "wikiRevision": 2325555,
+  "proposedLabel": "Level 50 · Vigorous Masquerade Raiments (lvl 50)",
+  "findings": [
+   "D1 revision matches",
+   "D2 fixed 1 (sheet id 10006)",
+   "D3 3 Bottle of Elonian Wine, 26 Mystic Coin, 12 Mystic Crystal, 1 coat id 11434 (API level 50) - matches",
+   "D4 as sibling",
+   "D5 none"
+  ],
+  "pageIssues": [
+   "P1 siblings differ in output item (two recipe sheets with the same name: level 35 sheet vs the other), in the coat level (35 vs 50) and in amounts (2/17/9 vs 3/26/12); labels are null -> 'Recipe N', so a player cannot tell which sheet or coat each path is",
+   "P8 the coat shows only as 'Vigorous Masquerade Raiments' while two coats of that name exist (level 35 and 50); a player cannot see which one to throw in"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": null,
+  "nonForgeRoute": "Sheet TP-tradeable",
+  "notes": ""
+ },
+ {
+  "page": "Seasoned Wood Plank#recipe2",
+  "kind": "new",
+  "unit": "Seasoned Wood Plank [MATERIALS]",
+  "dataVerdict": "ok",
+  "pageVerdict": "ok",
+  "wikiRevision": 2083053,
+  "proposedLabel": "Soft Wood · 250 Soft Wood Plank",
+  "findings": [
+   "D1 revision matches",
+   "D2 range 40-190 (wiki quantity=40, upper quantity=190), mean 86.34 (WIKI table)",
+   "D3 250 Soft Wood Plank, 1 Seasoned Wood Plank, 5 Pile of Radiant Dust, 4 Philosopher's Stone - matches",
+   "D4 TP-tradeable / vendor",
+   "D5 none"
+  ],
+  "pageIssues": [
+   "P1 no siblings",
+   "P5 COMPACT fits",
+   "P7 ingredientIdsEmpty true (known)"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": null,
+  "nonForgeRoute": "Refinement from 3 Seasoned Wood Log (artificer/huntsman/scribe/weaponsmith 150)",
+  "notes": ""
+ },
+ {
+  "page": "Pharus#recipe1",
+  "kind": "new",
+  "unit": "Pharus [WEAPONS]",
+  "dataVerdict": "ok",
+  "pageVerdict": "ok",
+  "wikiRevision": 3042633,
+  "proposedLabel": "Maguuma · Gift of Maguuma Mastery",
+  "findings": [
+   "D1 revision matches",
+   "D2 fixed 1 (stats selectable)",
+   "D3 Spero, Gift of Pharus, Mystic Tribute, Gift of Maguuma Mastery - matches",
+   "D4 Spero via Huntsman crafting; gifts/tribute Forge",
+   "D5 none (status Current)",
+   "D6 none"
+  ],
+  "pageIssues": [
+   "P1 siblings differ only in the mastery gift (Maguuma vs Desert); current labels say it",
+   "P5 FULL fits (Gift of Pharus, Mystic Tribute, mastery gift are Forge steps)"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": "selectable legendary stats, not stat-preserving",
+  "nonForgeRoute": null,
+  "notes": ""
+ },
+ {
+  "page": "Pharus#recipe2",
+  "kind": "new",
+  "unit": "Pharus [WEAPONS]",
+  "dataVerdict": "ok",
+  "pageVerdict": "ok",
+  "wikiRevision": 3042633,
+  "proposedLabel": "Desert · Gift of Desert Mastery",
+  "findings": [
+   "D1 revision matches",
+   "D2 fixed 1",
+   "D3 Spero, Gift of Pharus, Mystic Tribute, Gift of Desert Mastery - matches",
+   "D5 none"
+  ],
+  "pageIssues": [
+   "P1 see recipe1",
+   "P5 FULL fits"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": "selectable legendary stats",
+  "nonForgeRoute": null,
+  "notes": ""
+ },
+ {
+  "page": "Attuned Healer's Woven Band (Infused)#recipe1",
+  "kind": "new",
+  "unit": "Attuned Healer's Woven Band (Infused) [OTHER]",
+  "dataVerdict": "ok",
+  "pageVerdict": "ok",
+  "wikiRevision": 2700682,
+  "proposedLabel": "From infused ring · Agonized Essence",
+  "findings": [
+   "D1 revision matches",
+   "D2 fixed 1 (stats selectable among healer prefixes)",
+   "D3 1 Healer's Woven Band (Infused), 1 Agonized Essence, 1 +1 Agony Infusion, 1 Philosopher's Stone - matches",
+   "D4 Agonized Essence gap (see gaps)",
+   "D5 none"
+  ],
+  "pageIssues": [
+   "P1 siblings differ in starting ring (infused vs attuned) and other ingredients; current labels say it",
+   "P5 COMPACT_WITH_STEP fits"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [
+   {
+    "itemId": 73381,
+    "name": "Agonized Essence",
+    "wiki": "Sold by a Fractals of the Mists vendor (tab unlocks with Fractal Attunement mastery 'Follows Advice'); catalogue acquisition is an OTHER placeholder"
+   }
+  ],
+  "discontinued": null,
+  "statVariants": "selectable (all healer prefixes)",
+  "nonForgeRoute": null,
+  "notes": ""
+ },
+ {
+  "page": "Attuned Healer's Woven Band (Infused)#recipe2",
+  "kind": "new",
+  "unit": "Attuned Healer's Woven Band (Infused) [OTHER]",
+  "dataVerdict": "ok",
+  "pageVerdict": "ok",
+  "wikiRevision": 2700682,
+  "proposedLabel": "From attuned ring · 5 Vial of Condensed Mists Essence",
+  "findings": [
+   "D1 revision matches",
+   "D2 fixed 1",
+   "D3 1 Attuned Healer's Woven Band, 1 Shard, 3 Glob, 5 Vial of Mists Essence - matches",
+   "D4 mists essences Fractal drops / material storage",
+   "D5 none"
+  ],
+  "pageIssues": [
+   "P1 see recipe1",
+   "P5 COMPACT_WITH_STEP fits"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": "selectable (all healer prefixes)",
+  "nonForgeRoute": null,
+  "notes": ""
+ }
+]

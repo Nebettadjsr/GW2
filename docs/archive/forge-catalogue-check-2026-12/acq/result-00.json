@@ -1,0 +1,160 @@
+[
+ {
+  "itemId": 8941,
+  "name": "Leather Bag",
+  "kind": "VENDOR",
+  "summary": "Sold by any merchant (price not listed on the wiki page)",
+  "vendor": {
+   "name": "Any merchant",
+   "cost": []
+  },
+  "discontinued": null,
+  "wikiPage": "https://wiki.guildwars2.com/wiki/Leather_Bag"
+ },
+ {
+  "itemId": 19677,
+  "name": "Gift of Exploration",
+  "kind": "ACHIEVEMENT",
+  "summary": "2 per character for World Completion (map completion of all Central Tyria zones)",
+  "vendor": null,
+  "discontinued": null,
+  "wikiPage": "https://wiki.guildwars2.com/wiki/Gift_of_Exploration"
+ },
+ {
+  "itemId": 19678,
+  "name": "Gift of Battle",
+  "kind": "REWARD_TRACK",
+  "summary": "Reward from the Gift of Battle Item Reward Track (WvW only)",
+  "vendor": null,
+  "discontinued": null,
+  "wikiPage": "https://wiki.guildwars2.com/wiki/Gift_of_Battle"
+ },
+ {
+  "itemId": 20001,
+  "name": "Karma Booster",
+  "kind": "CONTAINER",
+  "summary": "From Booster Multipack and other bundles; level-38 reward choice",
+  "vendor": null,
+  "discontinued": null,
+  "wikiPage": "https://wiki.guildwars2.com/wiki/Karma_Booster"
+ },
+ {
+  "itemId": 20006,
+  "name": "Magic Find Booster",
+  "kind": "CONTAINER",
+  "summary": "From Booster Multipack; other sources are historical",
+  "vendor": null,
+  "discontinued": null,
+  "wikiPage": "https://wiki.guildwars2.com/wiki/Magic_Find_Booster"
+ },
+ {
+  "itemId": 20318,
+  "name": "Mystery Tonic",
+  "kind": "CRAFTED_ELSEWHERE",
+  "summary": "Crafted by Artificer (400), recipe by discovery (beast tonic)",
+  "vendor": null,
+  "discontinued": null,
+  "wikiPage": "https://wiki.guildwars2.com/wiki/Mystery_Tonic_(beast)"
+ },
+ {
+  "itemId": 20801,
+  "name": "Arcane Powder",
+  "kind": "DISCONTINUED",
+  "summary": "Was salvaged from PvP gear with a PvP Salvage Kit (old PvP material)",
+  "vendor": null,
+  "discontinued": "It was the most common of the PvP crafting materials and was used in most recipes at the Mystic Forge to create new PvP rewards.",
+  "wikiPage": "https://wiki.guildwars2.com/wiki/Arcane_Powder"
+ },
+ {
+  "itemId": 20838,
+  "name": "Consumable Token",
+  "kind": "DISCONTINUED",
+  "summary": "Was sold by Glory Vendors for 200 Glory (vendor unavailable)",
+  "vendor": {
+   "name": "Rank 1 Glory Vendor",
+   "cost": [
+    {
+     "count": 200,
+     "currency": "Glory"
+    }
+   ]
+  },
+  "discontinued": "Rank 1 Glory Vendor (vendor currently unavailable) ... It was a PvP crafting material",
+  "wikiPage": "https://wiki.guildwars2.com/wiki/Consumable_Token"
+ },
+ {
+  "itemId": 21159,
+  "name": "Alpha Siege Golem Blueprint",
+  "kind": "DISCONTINUED",
+  "summary": "Was sold by WvW siege vendors for 1 gold + 100 Badges of Honor (unavailable)",
+  "vendor": {
+   "name": "Caster",
+   "cost": [
+    {
+     "count": 10000,
+     "currency": "Coin"
+    },
+    {
+     "count": 100,
+     "currency": "Badge of Honor"
+    }
+   ]
+  },
+  "discontinued": "Caster (item currently unavailable)",
+  "wikiPage": "https://wiki.guildwars2.com/wiki/Alpha_Siege_Golem_Blueprint"
+ },
+ {
+  "itemId": 29167,
+  "name": "Spark",
+  "kind": "CRAFTED_ELSEWHERE",
+  "summary": "Crafted by Weaponsmith (500) once per account after the Incinerator III: Spark collection; rare drop",
+  "vendor": null,
+  "discontinued": null,
+  "wikiPage": "https://wiki.guildwars2.com/wiki/Spark_(weapon)"
+ },
+ {
+  "itemId": 29179,
+  "name": "Rage",
+  "kind": "CRAFTED_ELSEWHERE",
+  "summary": "Crafted by Huntsman (500) once per account after the Frenzy III: Rage collection; rare drop",
+  "vendor": null,
+  "discontinued": null,
+  "wikiPage": "https://wiki.guildwars2.com/wiki/Rage_(weapon)"
+ },
+ {
+  "itemId": 29183,
+  "name": "Venom",
+  "kind": "CRAFTED_ELSEWHERE",
+  "summary": "Crafted by Artificer (500) once per account after the Kraitkin III: Venom collection; rare drop",
+  "vendor": null,
+  "discontinued": null,
+  "wikiPage": "https://wiki.guildwars2.com/wiki/Venom_(weapon)"
+ },
+ {
+  "itemId": 35730,
+  "name": "Mystic Casing",
+  "kind": "CONTAINER",
+  "summary": "Chance from Unidentifiable Goo-Covered Object",
+  "vendor": null,
+  "discontinued": null,
+  "wikiPage": "https://wiki.guildwars2.com/wiki/Mystic_Casing"
+ },
+ {
+  "itemId": 35731,
+  "name": "Mystic Core",
+  "kind": "CONTAINER",
+  "summary": "Chance from Unidentifiable Goo-Covered Object",
+  "vendor": null,
+  "discontinued": null,
+  "wikiPage": "https://wiki.guildwars2.com/wiki/Mystic_Core"
+ },
+ {
+  "itemId": 35732,
+  "name": "Mystic Tube",
+  "kind": "CONTAINER",
+  "summary": "Chance from Unidentifiable Goo-Covered Object",
+  "vendor": null,
+  "discontinued": null,
+  "wikiPage": "https://wiki.guildwars2.com/wiki/Mystic_Tube"
+ }
+]

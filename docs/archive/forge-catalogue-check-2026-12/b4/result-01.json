@@ -1,0 +1,282 @@
+[
+ {
+  "unit": "Vial of Blood [MATERIALS]",
+  "page": "Vial of Blood#recipe1",
+  "kind": "new",
+  "dataVerdict": "ok",
+  "pageVerdict": "ok",
+  "wikiRevision": 2969121,
+  "findings": [
+   "D1 revision same (2969121).",
+   "D2 range 7-40, wiki 'quantity = 7 | upper quantity = 40'; mean 18.51 = Mystic Forge/Material Promotion rev 3203734 'Promotion of tiers 1-4 yield an average return of 18.51 items' (fine). Catalogue matches.",
+   "D3 50 Vial of Thin Blood 24291, 1 Vial of Blood 24292, 5 Pile of Radiant Dust 24274, 2 Philosopher's Stone 20796: match.",
+   "D4 Thin Blood, Radiant Dust TP (NoSalvage only); Philosopher's Stone vendor 1 Spirit Shard (catalogue has it).",
+   "D5 no marker. D6 none (drops/gathering/salvage only, no crafting recipe)."
+  ],
+  "pageIssues": [
+   "P1 single recipe, no dropdown.",
+   "P5 COMPACT fits (all inputs bought or farmed).",
+   "P6 none: amount range and wiki mean shown; every leaf TP-tradeable.",
+   "P8 player sees: put in the four materials, get a random amount in the stated range with the wiki average; correct."
+  ],
+  "proposedLabel": "Promotion · 50 Vial of Thin Blood",
+  "correctedEntries": null,
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": null,
+  "nonForgeRoute": null,
+  "notes": "Variant C caution: the lower-tier input (Vial of Thin Blood) has its own Forge promotion recipe in the catalogue; if variant C counts 'ingredient has a Forge recipe' as a step, this page would turn COMPACT_WITH_STEP/FULL although a player simply buys the input on the TP. Keep these leaves basic."
+ },
+ {
+  "unit": "Smooth Scale [MATERIALS]",
+  "page": "Smooth Scale#recipe1",
+  "kind": "new",
+  "dataVerdict": "ok",
+  "pageVerdict": "ok",
+  "wikiRevision": 2110106,
+  "findings": [
+   "D1 revision same (2110106).",
+   "D2 range 7-40, wiki 'quantity = 7 | upper quantity = 40'; mean 18.51 = Mystic Forge/Material Promotion rev 3203734 'Promotion of tiers 1-4 yield an average return of 18.51 items' (fine). Catalogue matches.",
+   "D3 50 Scale 24286, 1 Smooth Scale 24287, 5 Pile of Luminous Dust 24275, 3 Philosopher's Stone 20796: match.",
+   "D4 Scale, Luminous Dust TP; Philosopher's Stone vendor 1 Spirit Shard (catalogue has it).",
+   "D5 no marker. D6 none (drops/gathering/salvage only, no crafting recipe)."
+  ],
+  "pageIssues": [
+   "P1 single recipe, no dropdown.",
+   "P5 COMPACT fits (all inputs bought or farmed).",
+   "P6 none: amount range and wiki mean shown; every leaf TP-tradeable.",
+   "P8 player sees: put in the four materials, get a random amount in the stated range with the wiki average; correct."
+  ],
+  "proposedLabel": "Promotion · 50 Scale",
+  "correctedEntries": null,
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": null,
+  "nonForgeRoute": null,
+  "notes": "Variant C caution: the lower-tier input (Scale) has its own Forge promotion recipe in the catalogue; if variant C counts 'ingredient has a Forge recipe' as a step, this page would turn COMPACT_WITH_STEP/FULL although a player simply buys the input on the TP. Keep these leaves basic."
+ },
+ {
+  "unit": "Wool Scrap [MATERIALS]",
+  "page": "Wool Scrap#recipe1",
+  "kind": "new",
+  "dataVerdict": "ok",
+  "pageVerdict": "ok",
+  "wikiRevision": 2666708,
+  "findings": [
+   "D1 revision same (2666708).",
+   "D2 range 40-200, wiki 'quantity = 40 | upper quantity = 200'; mean 86.34 = Mystic Forge/Material Promotion 'Promotion of tiers 1-4 yield an average return of 86.34 items' (common). Catalogue matches.",
+   "D3 250 Jute Scrap 19718, 1 Wool Scrap 19739, 5 Pile of Shimmering Dust 24273, 1 Philosopher's Stone 20796: match.",
+   "D4 Jute Scrap TP (catalogue acquisition OTHER placeholder, TP price covers it); Shimmering Dust TP; Philosopher's Stone vendor 1 Spirit Shard.",
+   "D5 no marker. D6 none (drops/gathering/salvage only, no crafting recipe)."
+  ],
+  "pageIssues": [
+   "P1 single recipe, no dropdown.",
+   "P5 COMPACT fits (all inputs bought or farmed).",
+   "P6 none: amount range and wiki mean shown; every leaf TP-tradeable.",
+   "P8 player sees: put in the four materials, get a random amount in the stated range with the wiki average; correct."
+  ],
+  "proposedLabel": "Promotion · 250 Jute Scrap",
+  "correctedEntries": null,
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": null,
+  "nonForgeRoute": null,
+  "notes": null
+ },
+ {
+  "unit": "Thick Leather Section [MATERIALS]",
+  "page": "Thick Leather Section#recipe1",
+  "kind": "new",
+  "dataVerdict": "ok",
+  "pageVerdict": "ok",
+  "wikiRevision": 2967905,
+  "findings": [
+   "D1 revision same (2967905).",
+   "D2 range 40-200, wiki 'quantity = 40 | upper quantity = 200'; mean 86.34 = Mystic Forge/Material Promotion 'Promotion of tiers 1-4 yield an average return of 86.34 items' (common). Catalogue matches.",
+   "D3 250 Rugged Leather Section 19731, 1 Thick Leather Section 19729, 5 Pile of Incandescent Dust 24276, 4 Philosopher's Stone 20796: match.",
+   "D4 Rugged Leather Section, Incandescent Dust TP; Philosopher's Stone vendor 1 Spirit Shard. Wiki tier 5 output, i.e. promotion of tier 4 -> 86.34 applies.",
+   "D5 no marker. D6 none (drops/gathering/salvage only, no crafting recipe)."
+  ],
+  "pageIssues": [
+   "P1 single recipe, no dropdown.",
+   "P5 COMPACT fits (all inputs bought or farmed).",
+   "P6 none: amount range and wiki mean shown; every leaf TP-tradeable.",
+   "P8 player sees: put in the four materials, get a random amount in the stated range with the wiki average; correct."
+  ],
+  "proposedLabel": "Promotion · 250 Rugged Leather Section",
+  "correctedEntries": null,
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": null,
+  "nonForgeRoute": null,
+  "notes": "Variant C caution: the lower-tier input (Rugged Leather Section) has its own Forge promotion recipe in the catalogue; if variant C counts 'ingredient has a Forge recipe' as a step, this page would turn COMPACT_WITH_STEP/FULL although a player simply buys the input on the TP. Keep these leaves basic."
+ },
+ {
+  "unit": "Soft Wood Plank [MATERIALS]",
+  "page": "Soft Wood Plank#recipe2",
+  "kind": "new",
+  "dataVerdict": "ok",
+  "pageVerdict": "ok",
+  "wikiRevision": 2083078,
+  "findings": [
+   "D1 revision same (2083078).",
+   "D2 range 40-193, wiki 'quantity = 40 | upper quantity = 193'; mean 86.34 = Mystic Forge/Material Promotion 'Promotion of tiers 1-4 yield an average return of 86.34 items' (common). Catalogue matches. Upper 193 (not 200) is what the wiki states; kept.",
+   "D3 250 Green Wood Plank 19710, 1 Soft Wood Plank 19713, 5 Pile of Shimmering Dust 24273, 2 Philosopher's Stone 20796: match.",
+   "D4 Green Wood Plank TP + refinement (catalogue CRAFTING entry); Shimmering Dust TP; Philosopher's Stone vendor 1 Spirit Shard.",
+   "D5 no marker. D6 Refinement: 2 Soft Wood Log, Artificer/Huntsman/Scribe/Weaponsmith 75 (wiki 'source = automatic | type = Refinement'). Output item certain either way; only the Forge amount is random."
+  ],
+  "pageIssues": [
+   "P1 single recipe, no dropdown.",
+   "P5 COMPACT fits (all inputs bought or farmed).",
+   "P6 none: amount range and wiki mean shown; every leaf TP-tradeable.",
+   "P8 player sees: put in the four materials, get a random amount in the stated range with the wiki average; correct."
+  ],
+  "proposedLabel": "Promotion · 250 Green Wood Plank",
+  "correctedEntries": null,
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": null,
+  "nonForgeRoute": "Refinement: 2 Soft Wood Log, Artificer/Huntsman/Scribe/Weaponsmith 75 (wiki 'source = automatic | type = Refinement'). Output item certain either way; only the Forge amount is random.",
+  "notes": null
+ },
+ {
+  "unit": "Orichalcum Ingot [MATERIALS]",
+  "page": "Orichalcum Ingot#recipe2",
+  "kind": "new",
+  "dataVerdict": "ok",
+  "pageVerdict": "ok",
+  "wikiRevision": 3040166,
+  "findings": [
+   "D1 revision same (3040166).",
+   "D2 range 10-40, wiki 'quantity = 10 | upper quantity = 40'; mean 18.92 = 'Promotion of tier 5 yields an average return of 18.92 items' (common). Catalogue matches.",
+   "D3 250 Mithril Ingot 19684, 1 Orichalcum Ingot 19685, 5 Pile of Crystalline Dust 24277, 10 Philosopher's Stone 20796: match.",
+   "D4 Mithril Ingot, Crystalline Dust TP; Philosopher's Stone vendor 1 Spirit Shard.",
+   "D5 no marker. D6 Refinement: 2 Orichalcum Ore, rating 400 (armorsmith, artificer, huntsman, jeweler, scribe, weaponsmith). Output item certain either way; only the Forge amount is random."
+  ],
+  "pageIssues": [
+   "P1 single recipe, no dropdown.",
+   "P5 COMPACT fits (all inputs bought or farmed).",
+   "P6 none: amount range and wiki mean shown; every leaf TP-tradeable.",
+   "P8 player sees: put in the four materials, get a random amount in the stated range with the wiki average; correct."
+  ],
+  "proposedLabel": "Promotion · 250 Mithril Ingot",
+  "correctedEntries": null,
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": null,
+  "nonForgeRoute": "Refinement: 2 Orichalcum Ore, rating 400 (armorsmith, artificer, huntsman, jeweler, scribe, weaponsmith). Output item certain either way; only the Forge amount is random.",
+  "notes": "Variant C caution: the lower-tier input (Mithril Ingot) has its own Forge promotion recipe in the catalogue; if variant C counts 'ingredient has a Forge recipe' as a step, this page would turn COMPACT_WITH_STEP/FULL although a player simply buys the input on the TP. Keep these leaves basic."
+ },
+ {
+  "unit": "Recipe: Satchel of Rejuvenating Masquerade Armor (Rare) [OTHER]",
+  "page": "Recipe: Satchel of Rejuvenating Masquerade Armor (Rare) (level 35)#recipe1",
+  "kind": "new",
+  "dataVerdict": "ok",
+  "pageVerdict": "issue",
+  "wikiRevision": 2325532,
+  "findings": [
+   "D1 revision same (2325532).",
+   "D2 fixed 1 of item 9982 (wiki infobox id = 9982).",
+   "D3 2 Bottle of Elonian Wine 19663, 17 Mystic Coin 19976, 9 Mystic Crystal 20799, 1 Rejuvenating Masquerade Raiments 11437; wiki ingredient4 '{{#ask:[[Has game id::11437]]}}' = coat id 11437 (API level 35): match.",
+   "D4 Bottle of Elonian Wine vendor 25s 4c (catalogue has it, also TP); Mystic Coin TP (OTHER placeholder, TP price covers); Mystic Crystal vendor 3 Spirit Shards (catalogue has it); coat 11437 TP-tradeable (SoulBindOnUse only), catalogue acquisition OTHER placeholder, TP price covers.",
+   "D5 no marker. D6 none: recipe sheet has no vendor or other source on the wiki page (Tailor recipe sheet)."
+  ],
+  "pageIssues": [
+   "P1 the two dropdown entries differ in output item (two different sheets with the same name, teaching different satchel levels), ingredient counts and the required coat level (35/50 or 65/80). Label null -> 'Recipe N -> 1 each' tells nothing. Propose 'Level 35 · Rejuvenating Masquerade Raiments (level 35)' vs 'Level 50 · Rejuvenating Masquerade Raiments (level 50)'.",
+   "P8 both entries list the coat by the same name with no level; a player cannot tell that this entry needs the level 35 coat (id 11437) and the wrong-level coat will not work. Show the level on the ingredient.",
+   "P5 FULL today; under variant C all inputs are bought (wine, coin, crystal, coat), so COMPACT; no issue left after variant C.",
+   "P3 skipped ('(level N)' type, decided rule)."
+  ],
+  "proposedLabel": "Level 35 · Rejuvenating Masquerade Raiments (level 35)",
+  "correctedEntries": null,
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": null,
+  "nonForgeRoute": null,
+  "notes": "Satchel level for the untitled page is inferred from the coat level; the wiki does not state it on the sheet page."
+ },
+ {
+  "unit": "Recipe: Satchel of Rejuvenating Masquerade Armor (Rare) [OTHER]",
+  "page": "Recipe: Satchel of Rejuvenating Masquerade Armor (Rare)#recipe1",
+  "kind": "new",
+  "dataVerdict": "ok",
+  "pageVerdict": "issue",
+  "wikiRevision": 2325549,
+  "findings": [
+   "D1 revision same (2325549).",
+   "D2 fixed 1 of item 10000 (wiki infobox id = 10000).",
+   "D3 3 Bottle of Elonian Wine 19663, 26 Mystic Coin 19976, 12 Mystic Crystal 20799, 1 Rejuvenating Masquerade Raiments 11430; wiki ingredient4 '{{#ask:[[Has game id::11430]]}}' = coat id 11430 (API level 50): match.",
+   "D4 Bottle of Elonian Wine vendor 25s 4c (catalogue has it, also TP); Mystic Coin TP (OTHER placeholder, TP price covers); Mystic Crystal vendor 3 Spirit Shards (catalogue has it); coat 11430 TP-tradeable (SoulBindOnUse only), catalogue acquisition OTHER placeholder, TP price covers.",
+   "D5 no marker. D6 none: recipe sheet has no vendor or other source on the wiki page (Tailor recipe sheet)."
+  ],
+  "pageIssues": [
+   "P1 the two dropdown entries differ in output item (two different sheets with the same name, teaching different satchel levels), ingredient counts and the required coat level (35/50 or 65/80). Label null -> 'Recipe N -> 1 each' tells nothing. Propose 'Level 50 · Rejuvenating Masquerade Raiments (level 50)' vs 'Level 35 · Rejuvenating Masquerade Raiments (level 35)'.",
+   "P8 both entries list the coat by the same name with no level; a player cannot tell that this entry needs the level 50 coat (id 11430) and the wrong-level coat will not work. Show the level on the ingredient.",
+   "P5 FULL today; under variant C all inputs are bought (wine, coin, crystal, coat), so COMPACT; no issue left after variant C.",
+   "P3 skipped ('(level N)' type, decided rule)."
+  ],
+  "proposedLabel": "Level 50 · Rejuvenating Masquerade Raiments (level 50)",
+  "correctedEntries": null,
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": null,
+  "nonForgeRoute": null,
+  "notes": "Satchel level for the untitled page is inferred from the coat level; the wiki does not state it on the sheet page."
+ },
+ {
+  "unit": "Recipe: Satchel of Carrion Noble Armor (Rare) [OTHER]",
+  "page": "Recipe: Satchel of Carrion Noble Armor (Rare) (level 65)#recipe1",
+  "kind": "new",
+  "dataVerdict": "ok",
+  "pageVerdict": "issue",
+  "wikiRevision": 2325751,
+  "findings": [
+   "D1 revision same (2325751).",
+   "D2 fixed 1 of item 10215 (wiki infobox id = 10215).",
+   "D3 3 Bottle of Elonian Wine 19663, 35 Mystic Coin 19976, 15 Mystic Crystal 20799, 1 Carrion Noble Coat 12037; wiki ingredient4 '{{#ask:[[Has game id::12037]]}}' = coat id 12037 (API level 65): match.",
+   "D4 Bottle of Elonian Wine vendor 25s 4c (catalogue has it, also TP); Mystic Coin TP (OTHER placeholder, TP price covers); Mystic Crystal vendor 3 Spirit Shards (catalogue has it); coat 12037 TP-tradeable (SoulBindOnUse only), catalogue acquisition OTHER placeholder, TP price covers.",
+   "D5 no marker. D6 none: recipe sheet has no vendor or other source on the wiki page (Leatherworker recipe sheet)."
+  ],
+  "pageIssues": [
+   "P1 the two dropdown entries differ in output item (two different sheets with the same name, teaching different satchel levels), ingredient counts and the required coat level (35/50 or 65/80). Label null -> 'Recipe N -> 1 each' tells nothing. Propose 'Level 65 · Carrion Noble Coat (level 65)' vs 'Level 80 · Carrion Noble Coat (level 80)'.",
+   "P8 both entries list the coat by the same name with no level; a player cannot tell that this entry needs the level 65 coat (id 12037) and the wrong-level coat will not work. Show the level on the ingredient.",
+   "P5 FULL today; under variant C all inputs are bought (wine, coin, crystal, coat), so COMPACT; no issue left after variant C.",
+   "P3 skipped ('(level N)' type, decided rule)."
+  ],
+  "proposedLabel": "Level 65 · Carrion Noble Coat (level 65)",
+  "correctedEntries": null,
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": null,
+  "nonForgeRoute": null,
+  "notes": "Satchel level for the untitled page is inferred from the coat level; the wiki does not state it on the sheet page."
+ },
+ {
+  "unit": "Recipe: Satchel of Carrion Noble Armor (Rare) [OTHER]",
+  "page": "Recipe: Satchel of Carrion Noble Armor (Rare)#recipe1",
+  "kind": "new",
+  "dataVerdict": "ok",
+  "pageVerdict": "issue",
+  "wikiRevision": 2325776,
+  "findings": [
+   "D1 revision same (2325776).",
+   "D2 fixed 1 of item 10241 (wiki infobox id = 10241).",
+   "D3 4 Bottle of Elonian Wine 19663, 47 Mystic Coin 19976, 19 Mystic Crystal 20799, 1 Carrion Noble Coat 11792; wiki ingredient4 '{{#ask:[[Has game id::11792]]}}' = coat id 11792 (API level 80): match.",
+   "D4 Bottle of Elonian Wine vendor 25s 4c (catalogue has it, also TP); Mystic Coin TP (OTHER placeholder, TP price covers); Mystic Crystal vendor 3 Spirit Shards (catalogue has it); coat 11792 TP-tradeable (SoulBindOnUse only), catalogue acquisition OTHER placeholder, TP price covers.",
+   "D5 no marker. D6 none: recipe sheet has no vendor or other source on the wiki page (Leatherworker recipe sheet)."
+  ],
+  "pageIssues": [
+   "P1 the two dropdown entries differ in output item (two different sheets with the same name, teaching different satchel levels), ingredient counts and the required coat level (35/50 or 65/80). Label null -> 'Recipe N -> 1 each' tells nothing. Propose 'Level 80 · Carrion Noble Coat (level 80)' vs 'Level 65 · Carrion Noble Coat (level 65)'.",
+   "P8 both entries list the coat by the same name with no level; a player cannot tell that this entry needs the level 80 coat (id 11792) and the wrong-level coat will not work. Show the level on the ingredient.",
+   "P5 FULL today; under variant C all inputs are bought (wine, coin, crystal, coat), so COMPACT; no issue left after variant C.",
+   "P3 skipped ('(level N)' type, decided rule)."
+  ],
+  "proposedLabel": "Level 80 · Carrion Noble Coat (level 80)",
+  "correctedEntries": null,
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": null,
+  "nonForgeRoute": null,
+  "notes": "Satchel level for the untitled page is inferred from the coat level; the wiki does not state it on the sheet page."
+ }
+]

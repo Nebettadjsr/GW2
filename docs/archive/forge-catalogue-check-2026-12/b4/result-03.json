@@ -1,0 +1,732 @@
+[
+ {
+  "kind": "new",
+  "dataVerdict": "ok",
+  "pageVerdict": "issue",
+  "findings": [
+   "D1 revision 2713811 = catalogue revision",
+   "D2 fixed 1 (id 79072)",
+   "D3 matches wiki recipe 1: 1 Circle of Light (Infused), 1 Agonized Essence, 1 +1 Agony Infusion, 1 Philosopher's Stone",
+   "P1: siblings differ in the starting ring (infused vs attuned); current labels \"From ...\" say that"
+  ],
+  "pageIssues": [
+   "P8: wiki marks this ring discontinued (\"| status = discontinued\"); the page does not tell the player",
+   "P5: COMPACT, but Circle of Light (Infused) has its own Forge recipe (Circle of Light + Mists essences); the identical Attuned Bagh Nakh (Infused)#recipe1 is COMPACT_WITH_STEP. Variant C should give COMPACT_WITH_STEP here too"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [
+   {
+    "itemId": 73381,
+    "name": "Agonized Essence",
+    "wiki": "Sold by INFUZ-5959 (Mistlock Observatory) for 24 Silver coin; requires mastery Agony Channeler (account bound, not TP)"
+   }
+  ],
+  "discontinued": "Infobox \"| status = discontinued\"",
+  "statVariants": "One id 79072, \"prefix = selectable\" (all ascended trinket stats); the stat is chosen later, not by the recipe",
+  "nonForgeRoute": null,
+  "notes": "Wiki note on Agonized Essence: \"Any slotted agony infusion on the ring will be destroyed when attuning in the Mystic Forge.\" Worth a popup.",
+  "unit": "Attuned Circle of Light (Infused) [OTHER]",
+  "page": "Attuned Circle of Light (Infused)#recipe1",
+  "wikiRevision": 2713811,
+  "proposedLabel": "Attune · Circle of Light (Infused)"
+ },
+ {
+  "kind": "new",
+  "dataVerdict": "ok",
+  "pageVerdict": "issue",
+  "findings": [
+   "D1 revision 2713811 = catalogue revision",
+   "D2 fixed 1 (id 79072)",
+   "D3 matches wiki recipe 2: 1 Attuned Circle of Light, 1 Shard of Crystallized Mists Essence, 3 Glob of Coagulated Mists Essence, 5 Vial of Condensed Mists Essence",
+   "P5 fits: one Forge step (Attuned Circle of Light); the Mists essences only form a Forge cycle",
+   "P1: siblings differ in the starting ring (infused vs attuned); current labels \"From ...\" say that"
+  ],
+  "pageIssues": [
+   "P8: wiki marks this ring discontinued (\"| status = discontinued\"); the page does not tell the player"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [],
+  "discontinued": "Infobox \"| status = discontinued\"",
+  "statVariants": "One id 79072, \"prefix = selectable\" (all ascended trinket stats); the stat is chosen later, not by the recipe",
+  "nonForgeRoute": null,
+  "notes": "Mists essences (account bound) have no acquisition, only cycle recipes; real source is Fractal rewards (not checked here, for the origin sweep).",
+  "unit": "Attuned Circle of Light (Infused) [OTHER]",
+  "page": "Attuned Circle of Light (Infused)#recipe2",
+  "wikiRevision": 2713811,
+  "proposedLabel": "Infuse · Attuned Circle of Light"
+ },
+ {
+  "kind": "new",
+  "dataVerdict": "ok",
+  "pageVerdict": "ok",
+  "findings": [
+   "D1 revision 3024748 = catalogue revision",
+   "D2 fixed 600: wiki \"| quantity = 600\"",
+   "D3 matches: 1 Ballista Blueprint + 3 Pile of Recycled Siege Equipment",
+   "P1: siblings differ in ingredient ratio and output (600 vs 200); current labels show the ingredients but not the output"
+  ],
+  "pageIssues": [],
+  "correctedEntries": [],
+  "acquisitionGaps": [
+   {
+    "itemId": 42003,
+    "name": "Ballista Blueprint",
+    "wiki": "Output also used as ingredient; catalogue acquisition null. Sold by Guild Commendation Traders 3 for 1 Guild Commendation, Laurel Merchants 5 for 1 Laurel, Siege Master/WvW merchants for 20 Badge of Honor or 6 Testimony of Castoran Heroics"
+   }
+  ],
+  "discontinued": null,
+  "statVariants": null,
+  "nonForgeRoute": "Sold by many vendors (Guild Commendation, Laurel, WvW currencies); recipe is fixed, so no misleading",
+  "notes": "Pile of Recycled Siege Equipment vendor (Caster, 250 Catapult Blueprint) present in catalogue.",
+  "unit": "Ballista Blueprint [OTHER]",
+  "page": "Ballista Blueprint#recipe1",
+  "wikiRevision": 3024748,
+  "proposedLabel": "600 blueprints · 3 Pile of Recycled Siege Equipment"
+ },
+ {
+  "kind": "new",
+  "dataVerdict": "ok",
+  "pageVerdict": "ok",
+  "findings": [
+   "D1 revision 3024748 = catalogue revision",
+   "D2 fixed 200: wiki \"| quantity = 200\"",
+   "D3 matches: 3 Ballista Blueprint + 1 Pile of Recycled Siege Equipment",
+   "P1: siblings differ in ingredient ratio and output (600 vs 200); current labels show the ingredients but not the output"
+  ],
+  "pageIssues": [],
+  "correctedEntries": [],
+  "acquisitionGaps": [
+   {
+    "itemId": 42003,
+    "name": "Ballista Blueprint",
+    "wiki": "Output also used as ingredient; catalogue acquisition null. Sold by Guild Commendation Traders 3 for 1 Guild Commendation, Laurel Merchants 5 for 1 Laurel, Siege Master/WvW merchants for 20 Badge of Honor or 6 Testimony of Castoran Heroics"
+   }
+  ],
+  "discontinued": null,
+  "statVariants": null,
+  "nonForgeRoute": "Sold by many vendors (Guild Commendation, Laurel, WvW currencies); recipe is fixed, so no misleading",
+  "notes": "Pile of Recycled Siege Equipment vendor (Caster, 250 Catapult Blueprint) present in catalogue.",
+  "unit": "Ballista Blueprint [OTHER]",
+  "page": "Ballista Blueprint#recipe2",
+  "wikiRevision": 3024748,
+  "proposedLabel": "200 blueprints · 3 Ballista Blueprint"
+ },
+ {
+  "kind": "new",
+  "dataVerdict": "ok",
+  "pageVerdict": "ok",
+  "findings": [
+   "D1 revision 3203197 = catalogue revision",
+   "D2 range 5-12, wiki \"| quantity = 5 | upper quantity = 12\"; served mean 6.91 (WIKI, fineTierFiveToSix)",
+   "D3 matches: 50 Large Claw, 1 Vicious Claw, 5 Pile of Crystalline Dust, 5 Philosopher's Stone",
+   "D4: Large Claw and Pile of Crystalline Dust are TP-tradeable (no bound flags); Philosopher's Stone vendor present",
+   "P5 fits: Large Claw and Crystalline Dust have Forge promotion recipes but are bought on the TP; variant C must not count these as steps"
+  ],
+  "pageIssues": [],
+  "correctedEntries": [],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": null,
+  "nonForgeRoute": "Gathered/dropped/TP material; the Forge recipe is a promotion of the same item, not a random draw",
+  "notes": "",
+  "unit": "Vicious Claw [MATERIALS]",
+  "page": "Vicious Claw#recipe1",
+  "wikiRevision": 3203197,
+  "proposedLabel": "Promotion · 50 Large Claw"
+ },
+ {
+  "kind": "new",
+  "dataVerdict": "ok",
+  "pageVerdict": "issue",
+  "findings": [
+   "D1 revision 3092513 = catalogue revision",
+   "D2 fixed 1, id 90966 = +5 Vitality (wiki row \"item id = 90966 | stat = Vitality\", API agrees)",
+   "D3 matches: (any) 1 Mystic Infusion + 1 Ectoplasmic Stone + 1 Anthology of Heroes + 25 Ancient Bone",
+   "D3 category ingredient is real: wiki table \"| ingredient1 = 1 Mystic Infusion\" and \"Once obtained, any infusion can be stat changed as follows\"",
+   "D4: Leaf Fossil, Barbed Thorn, fine T6 materials TP-tradeable; Ectoplasmic Stone, Anthology of Heroes vendor present; Mystic Coin TP"
+  ],
+  "pageIssues": [
+   "P1: no pathLabel, so the 8 entries read \"Recipe N\"; they differ only in the output stat and the stat material, which the label must show. Dropdown order is also not by row (row 8 first)",
+   "P8: the player must already own a Mystic Infusion; without the stat in the label the page does not read as \"change the stat\""
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": "8 stat rows (Concentration, Condition Damage, Expertise, Healing Power, Power, Precision, Toughness, Vitality); catalogue has all 8 with correct ids",
+  "nonForgeRoute": "Base infusion: Forge chance (1 Ectoplasmic Stone + 3 exotic weapons) or containers; TP-tradeable (not bound). Stat change is fixed",
+  "notes": "",
+  "unit": "Mystic Infusion [OTHER]",
+  "page": "Mystic Infusion#infusion table 1 row 8",
+  "wikiRevision": 3092513,
+  "proposedLabel": "Vitality · 25 Ancient Bone"
+ },
+ {
+  "kind": "new",
+  "dataVerdict": "ok",
+  "pageVerdict": "issue",
+  "findings": [
+   "D1 revision 3092513 = catalogue revision",
+   "D2 fixed 1, id 90977 = +5 Concentration (wiki row \"item id = 90977 | stat = Concentration\", API agrees)",
+   "D3 matches: (any) 1 Mystic Infusion + 1 Ectoplasmic Stone + 1 Anthology of Heroes + 150 Leaf Fossil",
+   "D3 category ingredient is real: wiki table \"| ingredient1 = 1 Mystic Infusion\" and \"Once obtained, any infusion can be stat changed as follows\"",
+   "D4: Leaf Fossil, Barbed Thorn, fine T6 materials TP-tradeable; Ectoplasmic Stone, Anthology of Heroes vendor present; Mystic Coin TP"
+  ],
+  "pageIssues": [
+   "P1: no pathLabel, so the 8 entries read \"Recipe N\"; they differ only in the output stat and the stat material, which the label must show. Dropdown order is also not by row (row 8 first)",
+   "P8: the player must already own a Mystic Infusion; without the stat in the label the page does not read as \"change the stat\""
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": "8 stat rows (Concentration, Condition Damage, Expertise, Healing Power, Power, Precision, Toughness, Vitality); catalogue has all 8 with correct ids",
+  "nonForgeRoute": "Base infusion: Forge chance (1 Ectoplasmic Stone + 3 exotic weapons) or containers; TP-tradeable (not bound). Stat change is fixed",
+  "notes": "",
+  "unit": "Mystic Infusion [OTHER]",
+  "page": "Mystic Infusion#infusion table 1 row 1",
+  "wikiRevision": 3092513,
+  "proposedLabel": "Concentration · 150 Leaf Fossil"
+ },
+ {
+  "kind": "new",
+  "dataVerdict": "ok",
+  "pageVerdict": "issue",
+  "findings": [
+   "D1 revision 3092513 = catalogue revision",
+   "D2 fixed 1, id 90982 = +5 Condition Damage (wiki row \"item id = 90982 | stat = Condition Damage\", API agrees)",
+   "D3 matches: (any) 1 Mystic Infusion + 1 Ectoplasmic Stone + 1 Anthology of Heroes + 25 Powerful Venom Sac",
+   "D3 category ingredient is real: wiki table \"| ingredient1 = 1 Mystic Infusion\" and \"Once obtained, any infusion can be stat changed as follows\"",
+   "D4: Leaf Fossil, Barbed Thorn, fine T6 materials TP-tradeable; Ectoplasmic Stone, Anthology of Heroes vendor present; Mystic Coin TP"
+  ],
+  "pageIssues": [
+   "P1: no pathLabel, so the 8 entries read \"Recipe N\"; they differ only in the output stat and the stat material, which the label must show. Dropdown order is also not by row (row 8 first)",
+   "P8: the player must already own a Mystic Infusion; without the stat in the label the page does not read as \"change the stat\""
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": "8 stat rows (Concentration, Condition Damage, Expertise, Healing Power, Power, Precision, Toughness, Vitality); catalogue has all 8 with correct ids",
+  "nonForgeRoute": "Base infusion: Forge chance (1 Ectoplasmic Stone + 3 exotic weapons) or containers; TP-tradeable (not bound). Stat change is fixed",
+  "notes": "",
+  "unit": "Mystic Infusion [OTHER]",
+  "page": "Mystic Infusion#infusion table 1 row 2",
+  "wikiRevision": 3092513,
+  "proposedLabel": "Condition Damage · 25 Powerful Venom Sac"
+ },
+ {
+  "kind": "new",
+  "dataVerdict": "ok",
+  "pageVerdict": "issue",
+  "findings": [
+   "D1 revision 3092513 = catalogue revision",
+   "D2 fixed 1, id 91050 = +5 Precision (wiki row \"item id = 91050 | stat = Precision\", API agrees)",
+   "D3 matches: (any) 1 Mystic Infusion + 1 Ectoplasmic Stone + 1 Anthology of Heroes + 25 Vicious Claw",
+   "D3 category ingredient is real: wiki table \"| ingredient1 = 1 Mystic Infusion\" and \"Once obtained, any infusion can be stat changed as follows\"",
+   "D4: Leaf Fossil, Barbed Thorn, fine T6 materials TP-tradeable; Ectoplasmic Stone, Anthology of Heroes vendor present; Mystic Coin TP"
+  ],
+  "pageIssues": [
+   "P1: no pathLabel, so the 8 entries read \"Recipe N\"; they differ only in the output stat and the stat material, which the label must show. Dropdown order is also not by row (row 8 first)",
+   "P8: the player must already own a Mystic Infusion; without the stat in the label the page does not read as \"change the stat\""
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": "8 stat rows (Concentration, Condition Damage, Expertise, Healing Power, Power, Precision, Toughness, Vitality); catalogue has all 8 with correct ids",
+  "nonForgeRoute": "Base infusion: Forge chance (1 Ectoplasmic Stone + 3 exotic weapons) or containers; TP-tradeable (not bound). Stat change is fixed",
+  "notes": "",
+  "unit": "Mystic Infusion [OTHER]",
+  "page": "Mystic Infusion#infusion table 1 row 6",
+  "wikiRevision": 3092513,
+  "proposedLabel": "Precision · 25 Vicious Claw"
+ },
+ {
+  "kind": "new",
+  "dataVerdict": "ok",
+  "pageVerdict": "issue",
+  "findings": [
+   "D1 revision 3092513 = catalogue revision",
+   "D2 fixed 1, id 91054 = +5 Toughness (wiki row \"item id = 91054 | stat = Toughness\", API agrees)",
+   "D3 matches: (any) 1 Mystic Infusion + 1 Ectoplasmic Stone + 1 Anthology of Heroes + 25 Armored Scale",
+   "D3 category ingredient is real: wiki table \"| ingredient1 = 1 Mystic Infusion\" and \"Once obtained, any infusion can be stat changed as follows\"",
+   "D4: Leaf Fossil, Barbed Thorn, fine T6 materials TP-tradeable; Ectoplasmic Stone, Anthology of Heroes vendor present; Mystic Coin TP"
+  ],
+  "pageIssues": [
+   "P1: no pathLabel, so the 8 entries read \"Recipe N\"; they differ only in the output stat and the stat material, which the label must show. Dropdown order is also not by row (row 8 first)",
+   "P8: the player must already own a Mystic Infusion; without the stat in the label the page does not read as \"change the stat\""
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": "8 stat rows (Concentration, Condition Damage, Expertise, Healing Power, Power, Precision, Toughness, Vitality); catalogue has all 8 with correct ids",
+  "nonForgeRoute": "Base infusion: Forge chance (1 Ectoplasmic Stone + 3 exotic weapons) or containers; TP-tradeable (not bound). Stat change is fixed",
+  "notes": "",
+  "unit": "Mystic Infusion [OTHER]",
+  "page": "Mystic Infusion#infusion table 1 row 7",
+  "wikiRevision": 3092513,
+  "proposedLabel": "Toughness · 25 Armored Scale"
+ },
+ {
+  "kind": "new",
+  "dataVerdict": "ok",
+  "pageVerdict": "issue",
+  "findings": [
+   "D1 revision 3092513 = catalogue revision",
+   "D2 fixed 1, id 91086 = +5 Healing Power (wiki row \"item id = 91086 | stat = Healing Power\", API agrees)",
+   "D3 matches: (any) 1 Mystic Infusion + 1 Ectoplasmic Stone + 1 Anthology of Heroes + 25 Elaborate Totem",
+   "D3 category ingredient is real: wiki table \"| ingredient1 = 1 Mystic Infusion\" and \"Once obtained, any infusion can be stat changed as follows\"",
+   "D4: Leaf Fossil, Barbed Thorn, fine T6 materials TP-tradeable; Ectoplasmic Stone, Anthology of Heroes vendor present; Mystic Coin TP"
+  ],
+  "pageIssues": [
+   "P1: no pathLabel, so the 8 entries read \"Recipe N\"; they differ only in the output stat and the stat material, which the label must show. Dropdown order is also not by row (row 8 first)",
+   "P8: the player must already own a Mystic Infusion; without the stat in the label the page does not read as \"change the stat\""
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": "8 stat rows (Concentration, Condition Damage, Expertise, Healing Power, Power, Precision, Toughness, Vitality); catalogue has all 8 with correct ids",
+  "nonForgeRoute": "Base infusion: Forge chance (1 Ectoplasmic Stone + 3 exotic weapons) or containers; TP-tradeable (not bound). Stat change is fixed",
+  "notes": "",
+  "unit": "Mystic Infusion [OTHER]",
+  "page": "Mystic Infusion#infusion table 1 row 4",
+  "wikiRevision": 3092513,
+  "proposedLabel": "Healing Power · 25 Elaborate Totem"
+ },
+ {
+  "kind": "new",
+  "dataVerdict": "ok",
+  "pageVerdict": "issue",
+  "findings": [
+   "D1 revision 3092513 = catalogue revision",
+   "D2 fixed 1, id 91099 = +5 Expertise (wiki row \"item id = 91099 | stat = Expertise\", API agrees)",
+   "D3 matches: (any) 1 Mystic Infusion + 1 Ectoplasmic Stone + 1 Anthology of Heroes + 150 Barbed Thorn",
+   "D3 category ingredient is real: wiki table \"| ingredient1 = 1 Mystic Infusion\" and \"Once obtained, any infusion can be stat changed as follows\"",
+   "D4: Leaf Fossil, Barbed Thorn, fine T6 materials TP-tradeable; Ectoplasmic Stone, Anthology of Heroes vendor present; Mystic Coin TP"
+  ],
+  "pageIssues": [
+   "P1: no pathLabel, so the 8 entries read \"Recipe N\"; they differ only in the output stat and the stat material, which the label must show. Dropdown order is also not by row (row 8 first)",
+   "P8: the player must already own a Mystic Infusion; without the stat in the label the page does not read as \"change the stat\""
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": "8 stat rows (Concentration, Condition Damage, Expertise, Healing Power, Power, Precision, Toughness, Vitality); catalogue has all 8 with correct ids",
+  "nonForgeRoute": "Base infusion: Forge chance (1 Ectoplasmic Stone + 3 exotic weapons) or containers; TP-tradeable (not bound). Stat change is fixed",
+  "notes": "",
+  "unit": "Mystic Infusion [OTHER]",
+  "page": "Mystic Infusion#infusion table 1 row 3",
+  "wikiRevision": 3092513,
+  "proposedLabel": "Expertise · 150 Barbed Thorn"
+ },
+ {
+  "kind": "new",
+  "dataVerdict": "ok",
+  "pageVerdict": "issue",
+  "findings": [
+   "D1 revision 3092513 = catalogue revision",
+   "D2 fixed 1, id 91111 = +5 Power (wiki row \"item id = 91111 | stat = Power\", API agrees)",
+   "D3 matches: (any) 1 Mystic Infusion + 1 Ectoplasmic Stone + 1 Anthology of Heroes + 25 Vial of Powerful Blood",
+   "D3 category ingredient is real: wiki table \"| ingredient1 = 1 Mystic Infusion\" and \"Once obtained, any infusion can be stat changed as follows\"",
+   "D4: Leaf Fossil, Barbed Thorn, fine T6 materials TP-tradeable; Ectoplasmic Stone, Anthology of Heroes vendor present; Mystic Coin TP"
+  ],
+  "pageIssues": [
+   "P1: no pathLabel, so the 8 entries read \"Recipe N\"; they differ only in the output stat and the stat material, which the label must show. Dropdown order is also not by row (row 8 first)",
+   "P8: the player must already own a Mystic Infusion; without the stat in the label the page does not read as \"change the stat\""
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": "8 stat rows (Concentration, Condition Damage, Expertise, Healing Power, Power, Precision, Toughness, Vitality); catalogue has all 8 with correct ids",
+  "nonForgeRoute": "Base infusion: Forge chance (1 Ectoplasmic Stone + 3 exotic weapons) or containers; TP-tradeable (not bound). Stat change is fixed",
+  "notes": "",
+  "unit": "Mystic Infusion [OTHER]",
+  "page": "Mystic Infusion#infusion table 1 row 5",
+  "wikiRevision": 3092513,
+  "proposedLabel": "Power · 25 Vial of Powerful Blood"
+ },
+ {
+  "kind": "new",
+  "dataVerdict": "ok",
+  "pageVerdict": "issue",
+  "findings": [
+   "D1 revision 2987841 = catalogue revision",
+   "D2 fixed 1, id 104340 = +5 Healing Power (wiki row \"item id = 104340 | stat = Healing Power\", API agrees)",
+   "D3 matches: (any) 1 Bloodstone Infusion + 5 Mystic Coin + 1 Anthology of Heroes + 25 Elaborate Totem",
+   "D3 category ingredient is real: wiki table \"| ingredient1 = 1 Bloodstone Infusion\" and \"Once obtained, any infusion can be stat changed as follows\"",
+   "P2: sameIngredientsElsewhere (Ghostly, Peerless, Chak ... rows) is not a split random recipe: each row needs the specific infusion itself (\"ingredient1 = 1 Bloodstone Infusion\"), which the set comparison leaves out",
+   "D4: Leaf Fossil, Barbed Thorn, fine T6 materials TP-tradeable; Ectoplasmic Stone, Anthology of Heroes vendor present; Mystic Coin TP"
+  ],
+  "pageIssues": [
+   "P1: no pathLabel, so the 8 entries read \"Recipe N\"; they differ only in the output stat and the stat material, which the label must show. Dropdown order is also not by row (row 8 first)",
+   "P8: the player must already own a Bloodstone Infusion; without the stat in the label the page does not read as \"change the stat\""
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": "8 stat rows (Concentration, Condition Damage, Expertise, Healing Power, Power, Precision, Toughness, Vitality); catalogue has all 8 with correct ids",
+  "nonForgeRoute": "Base infusion: meta event/raid drop, sold by a vendor ({{Sold by|id=104472}}), or from Chunk of Pulsing Bloodstone (TP). Stat change is fixed",
+  "notes": "",
+  "unit": "Bloodstone Infusion [OTHER]",
+  "page": "Bloodstone Infusion#infusion table 1 row 4",
+  "wikiRevision": 2987841,
+  "proposedLabel": "Healing Power · 25 Elaborate Totem"
+ },
+ {
+  "kind": "new",
+  "dataVerdict": "ok",
+  "pageVerdict": "issue",
+  "findings": [
+   "D1 revision 2987841 = catalogue revision",
+   "D2 fixed 1, id 104348 = +5 Vitality (wiki row \"item id = 104348 | stat = Vitality\", API agrees)",
+   "D3 matches: (any) 1 Bloodstone Infusion + 5 Mystic Coin + 1 Anthology of Heroes + 25 Ancient Bone",
+   "D3 category ingredient is real: wiki table \"| ingredient1 = 1 Bloodstone Infusion\" and \"Once obtained, any infusion can be stat changed as follows\"",
+   "P2: sameIngredientsElsewhere (Ghostly, Peerless, Chak ... rows) is not a split random recipe: each row needs the specific infusion itself (\"ingredient1 = 1 Bloodstone Infusion\"), which the set comparison leaves out",
+   "D4: Leaf Fossil, Barbed Thorn, fine T6 materials TP-tradeable; Ectoplasmic Stone, Anthology of Heroes vendor present; Mystic Coin TP"
+  ],
+  "pageIssues": [
+   "P1: no pathLabel, so the 8 entries read \"Recipe N\"; they differ only in the output stat and the stat material, which the label must show. Dropdown order is also not by row (row 8 first)",
+   "P8: the player must already own a Bloodstone Infusion; without the stat in the label the page does not read as \"change the stat\""
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": "8 stat rows (Concentration, Condition Damage, Expertise, Healing Power, Power, Precision, Toughness, Vitality); catalogue has all 8 with correct ids",
+  "nonForgeRoute": "Base infusion: meta event/raid drop, sold by a vendor ({{Sold by|id=104472}}), or from Chunk of Pulsing Bloodstone (TP). Stat change is fixed",
+  "notes": "",
+  "unit": "Bloodstone Infusion [OTHER]",
+  "page": "Bloodstone Infusion#infusion table 1 row 8",
+  "wikiRevision": 2987841,
+  "proposedLabel": "Vitality · 25 Ancient Bone"
+ },
+ {
+  "kind": "new",
+  "dataVerdict": "ok",
+  "pageVerdict": "issue",
+  "findings": [
+   "D1 revision 2987841 = catalogue revision",
+   "D2 fixed 1, id 104349 = +5 Precision (wiki row \"item id = 104349 | stat = Precision\", API agrees)",
+   "D3 matches: (any) 1 Bloodstone Infusion + 5 Mystic Coin + 1 Anthology of Heroes + 25 Vicious Claw",
+   "D3 category ingredient is real: wiki table \"| ingredient1 = 1 Bloodstone Infusion\" and \"Once obtained, any infusion can be stat changed as follows\"",
+   "P2: sameIngredientsElsewhere (Ghostly, Peerless, Chak ... rows) is not a split random recipe: each row needs the specific infusion itself (\"ingredient1 = 1 Bloodstone Infusion\"), which the set comparison leaves out",
+   "D4: Leaf Fossil, Barbed Thorn, fine T6 materials TP-tradeable; Ectoplasmic Stone, Anthology of Heroes vendor present; Mystic Coin TP"
+  ],
+  "pageIssues": [
+   "P1: no pathLabel, so the 8 entries read \"Recipe N\"; they differ only in the output stat and the stat material, which the label must show. Dropdown order is also not by row (row 8 first)",
+   "P8: the player must already own a Bloodstone Infusion; without the stat in the label the page does not read as \"change the stat\""
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": "8 stat rows (Concentration, Condition Damage, Expertise, Healing Power, Power, Precision, Toughness, Vitality); catalogue has all 8 with correct ids",
+  "nonForgeRoute": "Base infusion: meta event/raid drop, sold by a vendor ({{Sold by|id=104472}}), or from Chunk of Pulsing Bloodstone (TP). Stat change is fixed",
+  "notes": "",
+  "unit": "Bloodstone Infusion [OTHER]",
+  "page": "Bloodstone Infusion#infusion table 1 row 6",
+  "wikiRevision": 2987841,
+  "proposedLabel": "Precision · 25 Vicious Claw"
+ },
+ {
+  "kind": "new",
+  "dataVerdict": "ok",
+  "pageVerdict": "issue",
+  "findings": [
+   "D1 revision 2987841 = catalogue revision",
+   "D2 fixed 1, id 104357 = +5 Power (wiki row \"item id = 104357 | stat = Power\", API agrees)",
+   "D3 matches: (any) 1 Bloodstone Infusion + 5 Mystic Coin + 1 Anthology of Heroes + 25 Vial of Powerful Blood",
+   "D3 category ingredient is real: wiki table \"| ingredient1 = 1 Bloodstone Infusion\" and \"Once obtained, any infusion can be stat changed as follows\"",
+   "P2: sameIngredientsElsewhere (Ghostly, Peerless, Chak ... rows) is not a split random recipe: each row needs the specific infusion itself (\"ingredient1 = 1 Bloodstone Infusion\"), which the set comparison leaves out",
+   "D4: Leaf Fossil, Barbed Thorn, fine T6 materials TP-tradeable; Ectoplasmic Stone, Anthology of Heroes vendor present; Mystic Coin TP"
+  ],
+  "pageIssues": [
+   "P1: no pathLabel, so the 8 entries read \"Recipe N\"; they differ only in the output stat and the stat material, which the label must show. Dropdown order is also not by row (row 8 first)",
+   "P8: the player must already own a Bloodstone Infusion; without the stat in the label the page does not read as \"change the stat\""
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": "8 stat rows (Concentration, Condition Damage, Expertise, Healing Power, Power, Precision, Toughness, Vitality); catalogue has all 8 with correct ids",
+  "nonForgeRoute": "Base infusion: meta event/raid drop, sold by a vendor ({{Sold by|id=104472}}), or from Chunk of Pulsing Bloodstone (TP). Stat change is fixed",
+  "notes": "",
+  "unit": "Bloodstone Infusion [OTHER]",
+  "page": "Bloodstone Infusion#infusion table 1 row 5",
+  "wikiRevision": 2987841,
+  "proposedLabel": "Power · 25 Vial of Powerful Blood"
+ },
+ {
+  "kind": "new",
+  "dataVerdict": "ok",
+  "pageVerdict": "issue",
+  "findings": [
+   "D1 revision 2987841 = catalogue revision",
+   "D2 fixed 1, id 104386 = +5 Condition Damage (wiki row \"item id = 104386 | stat = Condition Damage\", API agrees)",
+   "D3 matches: (any) 1 Bloodstone Infusion + 5 Mystic Coin + 1 Anthology of Heroes + 25 Powerful Venom Sac",
+   "D3 category ingredient is real: wiki table \"| ingredient1 = 1 Bloodstone Infusion\" and \"Once obtained, any infusion can be stat changed as follows\"",
+   "P2: sameIngredientsElsewhere (Ghostly, Peerless, Chak ... rows) is not a split random recipe: each row needs the specific infusion itself (\"ingredient1 = 1 Bloodstone Infusion\"), which the set comparison leaves out",
+   "D4: Leaf Fossil, Barbed Thorn, fine T6 materials TP-tradeable; Ectoplasmic Stone, Anthology of Heroes vendor present; Mystic Coin TP"
+  ],
+  "pageIssues": [
+   "P1: no pathLabel, so the 8 entries read \"Recipe N\"; they differ only in the output stat and the stat material, which the label must show. Dropdown order is also not by row (row 8 first)",
+   "P8: the player must already own a Bloodstone Infusion; without the stat in the label the page does not read as \"change the stat\""
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": "8 stat rows (Concentration, Condition Damage, Expertise, Healing Power, Power, Precision, Toughness, Vitality); catalogue has all 8 with correct ids",
+  "nonForgeRoute": "Base infusion: meta event/raid drop, sold by a vendor ({{Sold by|id=104472}}), or from Chunk of Pulsing Bloodstone (TP). Stat change is fixed",
+  "notes": "",
+  "unit": "Bloodstone Infusion [OTHER]",
+  "page": "Bloodstone Infusion#infusion table 1 row 2",
+  "wikiRevision": 2987841,
+  "proposedLabel": "Condition Damage · 25 Powerful Venom Sac"
+ },
+ {
+  "kind": "new",
+  "dataVerdict": "ok",
+  "pageVerdict": "issue",
+  "findings": [
+   "D1 revision 2987841 = catalogue revision",
+   "D2 fixed 1, id 104456 = +5 Toughness (wiki row \"item id = 104456 | stat = Toughness\", API agrees)",
+   "D3 matches: (any) 1 Bloodstone Infusion + 5 Mystic Coin + 1 Anthology of Heroes + 25 Armored Scale",
+   "D3 category ingredient is real: wiki table \"| ingredient1 = 1 Bloodstone Infusion\" and \"Once obtained, any infusion can be stat changed as follows\"",
+   "P2: sameIngredientsElsewhere (Ghostly, Peerless, Chak ... rows) is not a split random recipe: each row needs the specific infusion itself (\"ingredient1 = 1 Bloodstone Infusion\"), which the set comparison leaves out",
+   "D4: Leaf Fossil, Barbed Thorn, fine T6 materials TP-tradeable; Ectoplasmic Stone, Anthology of Heroes vendor present; Mystic Coin TP"
+  ],
+  "pageIssues": [
+   "P1: no pathLabel, so the 8 entries read \"Recipe N\"; they differ only in the output stat and the stat material, which the label must show. Dropdown order is also not by row (row 8 first)",
+   "P8: the player must already own a Bloodstone Infusion; without the stat in the label the page does not read as \"change the stat\""
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": "8 stat rows (Concentration, Condition Damage, Expertise, Healing Power, Power, Precision, Toughness, Vitality); catalogue has all 8 with correct ids",
+  "nonForgeRoute": "Base infusion: meta event/raid drop, sold by a vendor ({{Sold by|id=104472}}), or from Chunk of Pulsing Bloodstone (TP). Stat change is fixed",
+  "notes": "",
+  "unit": "Bloodstone Infusion [OTHER]",
+  "page": "Bloodstone Infusion#infusion table 1 row 7",
+  "wikiRevision": 2987841,
+  "proposedLabel": "Toughness · 25 Armored Scale"
+ },
+ {
+  "kind": "new",
+  "dataVerdict": "ok",
+  "pageVerdict": "issue",
+  "findings": [
+   "D1 revision 2987841 = catalogue revision",
+   "D2 fixed 1, id 104472 = +5 Concentration (wiki row \"item id = 104472 | stat = Concentration\", API agrees)",
+   "D3 matches: (any) 1 Bloodstone Infusion + 5 Mystic Coin + 1 Anthology of Heroes + 150 Leaf Fossil",
+   "D3 category ingredient is real: wiki table \"| ingredient1 = 1 Bloodstone Infusion\" and \"Once obtained, any infusion can be stat changed as follows\"",
+   "P2: sameIngredientsElsewhere (Ghostly, Peerless, Chak ... rows) is not a split random recipe: each row needs the specific infusion itself (\"ingredient1 = 1 Bloodstone Infusion\"), which the set comparison leaves out",
+   "D4: Leaf Fossil, Barbed Thorn, fine T6 materials TP-tradeable; Ectoplasmic Stone, Anthology of Heroes vendor present; Mystic Coin TP"
+  ],
+  "pageIssues": [
+   "P1: no pathLabel, so the 8 entries read \"Recipe N\"; they differ only in the output stat and the stat material, which the label must show. Dropdown order is also not by row (row 8 first)",
+   "P8: the player must already own a Bloodstone Infusion; without the stat in the label the page does not read as \"change the stat\""
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": "8 stat rows (Concentration, Condition Damage, Expertise, Healing Power, Power, Precision, Toughness, Vitality); catalogue has all 8 with correct ids",
+  "nonForgeRoute": "Base infusion: meta event/raid drop, sold by a vendor ({{Sold by|id=104472}}), or from Chunk of Pulsing Bloodstone (TP). Stat change is fixed",
+  "notes": "",
+  "unit": "Bloodstone Infusion [OTHER]",
+  "page": "Bloodstone Infusion#infusion table 1 row 1",
+  "wikiRevision": 2987841,
+  "proposedLabel": "Concentration · 150 Leaf Fossil"
+ },
+ {
+  "kind": "new",
+  "dataVerdict": "ok",
+  "pageVerdict": "issue",
+  "findings": [
+   "D1 revision 2987841 = catalogue revision",
+   "D2 fixed 1, id 104481 = +5 Expertise (wiki row \"item id = 104481 | stat = Expertise\", API agrees)",
+   "D3 matches: (any) 1 Bloodstone Infusion + 5 Mystic Coin + 1 Anthology of Heroes + 150 Barbed Thorn",
+   "D3 category ingredient is real: wiki table \"| ingredient1 = 1 Bloodstone Infusion\" and \"Once obtained, any infusion can be stat changed as follows\"",
+   "P2: sameIngredientsElsewhere (Ghostly, Peerless, Chak ... rows) is not a split random recipe: each row needs the specific infusion itself (\"ingredient1 = 1 Bloodstone Infusion\"), which the set comparison leaves out",
+   "D4: Leaf Fossil, Barbed Thorn, fine T6 materials TP-tradeable; Ectoplasmic Stone, Anthology of Heroes vendor present; Mystic Coin TP"
+  ],
+  "pageIssues": [
+   "P1: no pathLabel, so the 8 entries read \"Recipe N\"; they differ only in the output stat and the stat material, which the label must show. Dropdown order is also not by row (row 8 first)",
+   "P8: the player must already own a Bloodstone Infusion; without the stat in the label the page does not read as \"change the stat\""
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": "8 stat rows (Concentration, Condition Damage, Expertise, Healing Power, Power, Precision, Toughness, Vitality); catalogue has all 8 with correct ids",
+  "nonForgeRoute": "Base infusion: meta event/raid drop, sold by a vendor ({{Sold by|id=104472}}), or from Chunk of Pulsing Bloodstone (TP). Stat change is fixed",
+  "notes": "",
+  "unit": "Bloodstone Infusion [OTHER]",
+  "page": "Bloodstone Infusion#infusion table 1 row 3",
+  "wikiRevision": 2987841,
+  "proposedLabel": "Expertise · 150 Barbed Thorn"
+ },
+ {
+  "kind": "new",
+  "dataVerdict": "ok",
+  "pageVerdict": "issue",
+  "findings": [
+   "D1 revision 2325725 = catalogue revision",
+   "D2 fixed 1, id 10189; wiki description teaches \"Satchel of Vigorous Noble Armor (level 35)\"",
+   "D3 matches: 2 Bottle of Elonian Wine, 17 Mystic Coin, 9 Mystic Crystal, 1 Vigorous Noble Coat (id 12028, level 35)",
+   "D4: Vigorous Noble Coat TP-tradeable (API: no bound flags); Mystic Coin TP; wine and crystal vendors present",
+   "P5: FULL under variant B; variant C gives COMPACT (no Forge step), so no report"
+  ],
+  "pageIssues": [
+   "P1/P4: one tile mixes two different items (level 35 sheet 10189 and level 50 sheet 10205) with labels \"Recipe N\"; split into two tiles with suffixes \"(level 35)\" and \"(level 50)\", or at least label by level"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": null,
+  "nonForgeRoute": "None: the Forge is the only source of the sheet; recipe is fixed",
+  "notes": "Catalogue acquisition link for Vigorous Noble Coat (wiki/Vigorous_Noble_Coat) points to a page that does not exist on the wiki (parse returned missingtitle); level-suffixed pages needed.",
+  "unit": "Recipe: Satchel of Vigorous Noble Armor (Rare) [OTHER]",
+  "page": "Recipe: Satchel of Vigorous Noble Armor (Rare) (level 35)#recipe1",
+  "wikiRevision": 2325725,
+  "proposedLabel": "Level 35 · Vigorous Noble Coat (level 35)"
+ },
+ {
+  "kind": "new",
+  "dataVerdict": "ok",
+  "pageVerdict": "issue",
+  "findings": [
+   "D1 revision 2325741 = catalogue revision",
+   "D2 fixed 1, id 10205; wiki description teaches \"Satchel of Vigorous Noble Armor\"",
+   "D3 matches: 3 Bottle of Elonian Wine, 26 Mystic Coin, 12 Mystic Crystal, 1 Vigorous Noble Coat (id 12035, level 50)",
+   "D4: Vigorous Noble Coat TP-tradeable (API: no bound flags); Mystic Coin TP; wine and crystal vendors present",
+   "P5: FULL under variant B; variant C gives COMPACT (no Forge step), so no report"
+  ],
+  "pageIssues": [
+   "P1/P4: one tile mixes two different items (level 35 sheet 10189 and level 50 sheet 10205) with labels \"Recipe N\"; split into two tiles with suffixes \"(level 35)\" and \"(level 50)\", or at least label by level"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": null,
+  "nonForgeRoute": "None: the Forge is the only source of the sheet; recipe is fixed",
+  "notes": "Catalogue acquisition link for Vigorous Noble Coat (wiki/Vigorous_Noble_Coat) points to a page that does not exist on the wiki (parse returned missingtitle); level-suffixed pages needed.",
+  "unit": "Recipe: Satchel of Vigorous Noble Armor (Rare) [OTHER]",
+  "page": "Recipe: Satchel of Vigorous Noble Armor (Rare)#recipe1",
+  "wikiRevision": 2325741,
+  "proposedLabel": "Level 50 · Vigorous Noble Coat (level 50)"
+ },
+ {
+  "kind": "new",
+  "dataVerdict": "ok",
+  "pageVerdict": "ok",
+  "findings": [
+   "D1 revision 2758724 = catalogue revision",
+   "D2 fixed 1 (id 49294)",
+   "D3 matches: 1 Mini Fawn, 1 Mini Puppy, 1 Mini Arctic Fox Kit, 25 Ugly Wool Sweater",
+   "D4: minis from Black Lion Miniature Claim Ticket (present); Ugly Wool items TP-tradeable, wiki \"The Ugly Wool items are only available via the Trading Post.\"",
+   "P1: siblings differ only in the wool item; current labels say that"
+  ],
+  "pageIssues": [],
+  "correctedEntries": [],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": null,
+  "nonForgeRoute": null,
+  "notes": "Wiki: \"using the minis in the recipe will not unlock them\" - useful popup text.",
+  "unit": "Mini Dolyak Calf [OTHER]",
+  "page": "Mini Dolyak Calf#recipe1",
+  "wikiRevision": 2758724,
+  "proposedLabel": "Sweater · 25 Ugly Wool Sweater"
+ },
+ {
+  "kind": "new",
+  "dataVerdict": "ok",
+  "pageVerdict": "ok",
+  "findings": [
+   "D1 revision 2758724 = catalogue revision",
+   "D2 fixed 1 (id 49294)",
+   "D3 matches: 1 Mini Fawn, 1 Mini Puppy, 1 Mini Arctic Fox Kit, 50 Ugly Wool Hat",
+   "D4: minis from Black Lion Miniature Claim Ticket (present); Ugly Wool items TP-tradeable, wiki \"The Ugly Wool items are only available via the Trading Post.\"",
+   "P1: siblings differ only in the wool item; current labels say that"
+  ],
+  "pageIssues": [],
+  "correctedEntries": [],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": null,
+  "nonForgeRoute": null,
+  "notes": "Wiki: \"using the minis in the recipe will not unlock them\" - useful popup text.",
+  "unit": "Mini Dolyak Calf [OTHER]",
+  "page": "Mini Dolyak Calf#recipe2",
+  "wikiRevision": 2758724,
+  "proposedLabel": "Hat · 50 Ugly Wool Hat"
+ },
+ {
+  "kind": "new",
+  "dataVerdict": "ok",
+  "pageVerdict": "ok",
+  "findings": [
+   "D1 revision 2758724 = catalogue revision",
+   "D2 fixed 1 (id 49294)",
+   "D3 matches: 1 Mini Fawn, 1 Mini Puppy, 1 Mini Arctic Fox Kit, 100 Ugly Wool Sock",
+   "D4: minis from Black Lion Miniature Claim Ticket (present); Ugly Wool items TP-tradeable, wiki \"The Ugly Wool items are only available via the Trading Post.\"",
+   "P1: siblings differ only in the wool item; current labels say that"
+  ],
+  "pageIssues": [],
+  "correctedEntries": [],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": null,
+  "nonForgeRoute": null,
+  "notes": "Wiki: \"using the minis in the recipe will not unlock them\" - useful popup text.",
+  "unit": "Mini Dolyak Calf [OTHER]",
+  "page": "Mini Dolyak Calf#recipe3",
+  "wikiRevision": 2758724,
+  "proposedLabel": "Sock · 100 Ugly Wool Sock"
+ },
+ {
+  "kind": "new",
+  "dataVerdict": "ok",
+  "pageVerdict": "ok",
+  "findings": [
+   "D1 revision 2809826 = catalogue revision",
+   "D2 fixed 1 (id 75315)",
+   "D3 matches: 1 Bagh Nakh (Infused), 1 Agonized Essence, 1 +1 Agony Infusion, 1 Philosopher's Stone",
+   "P5 fits: COMPACT_WITH_STEP, one Forge step (Bagh Nakh (Infused))",
+   "P1: siblings differ in the starting ring; current labels \"From ...\" say that"
+  ],
+  "pageIssues": [],
+  "correctedEntries": [],
+  "acquisitionGaps": [
+   {
+    "itemId": 73381,
+    "name": "Agonized Essence",
+    "wiki": "Sold by INFUZ-5959 (Mistlock Observatory) for 24 Silver coin; requires mastery Agony Channeler (account bound, not TP)"
+   }
+  ],
+  "discontinued": null,
+  "statVariants": "One id 75315; wiki \"prefix = berserker valkyrie\"",
+  "nonForgeRoute": null,
+  "notes": "",
+  "unit": "Attuned Bagh Nakh (Infused) [OTHER]",
+  "page": "Attuned Bagh Nakh (Infused)#recipe1",
+  "wikiRevision": 2809826,
+  "proposedLabel": "Attune · Bagh Nakh (Infused)"
+ },
+ {
+  "kind": "new",
+  "dataVerdict": "ok",
+  "pageVerdict": "ok",
+  "findings": [
+   "D1 revision 2809826 = catalogue revision",
+   "D2 fixed 1 (id 75315)",
+   "D3 matches: 1 Attuned Bagh Nakh, 1 Shard of Crystallized Mists Essence, 3 Glob of Coagulated Mists Essence, 5 Vial of Condensed Mists Essence",
+   "P5 fits: COMPACT_WITH_STEP, one Forge step (Attuned Bagh Nakh)",
+   "P1: siblings differ in the starting ring; current labels \"From ...\" say that"
+  ],
+  "pageIssues": [],
+  "correctedEntries": [],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": "One id 75315; wiki \"prefix = berserker valkyrie\"",
+  "nonForgeRoute": null,
+  "notes": "",
+  "unit": "Attuned Bagh Nakh (Infused) [OTHER]",
+  "page": "Attuned Bagh Nakh (Infused)#recipe2",
+  "wikiRevision": 2809826,
+  "proposedLabel": "Infuse · Attuned Bagh Nakh"
+ }
+]

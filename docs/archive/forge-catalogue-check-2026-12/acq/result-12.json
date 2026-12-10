@@ -1,0 +1,146 @@
+[
+ {
+  "itemId": 80903,
+  "name": "Mini Super Frog",
+  "kind": "CONTAINER",
+  "summary": "From a Mini Super Trio—Series 3 box",
+  "vendor": null,
+  "discontinued": null,
+  "wikiPage": "https://wiki.guildwars2.com/wiki/Mini_Super_Frog"
+ },
+ {
+  "itemId": 81097,
+  "name": "The Wayfarer's Henge",
+  "kind": "ACHIEVEMENT",
+  "summary": "Reward from the A Henge Away from Home collection (Flashpoint)",
+  "vendor": null,
+  "discontinued": null,
+  "wikiPage": "https://wiki.guildwars2.com/wiki/The_Wayfarer's_Henge"
+ },
+ {
+  "itemId": 81296,
+  "name": "Legendary Spike",
+  "kind": "DROP",
+  "summary": "Drops from enemy players and NPCs in World vs. World",
+  "vendor": null,
+  "discontinued": null,
+  "wikiPage": "https://wiki.guildwars2.com/wiki/Legendary_Spike"
+ },
+ {
+  "itemId": 81733,
+  "name": "Relic of Dwayna",
+  "kind": "VENDOR",
+  "summary": "Sold by King Zoran in Siren's Landing for 200 Orrian Pearls + 315,000 Karma",
+  "vendor": [
+   {
+    "count": 200,
+    "currency": "Orrian Pearl"
+   },
+   {
+    "count": 315000,
+    "currency": "Karma"
+   }
+  ],
+  "discontinued": null,
+  "wikiPage": "https://wiki.guildwars2.com/wiki/Relic_of_Dwayna_(back_item)"
+ },
+ {
+  "itemId": 82008,
+  "name": "Gift of Valor",
+  "kind": "ACHIEVEMENT",
+  "summary": "Reward from the Aurora: Awakening collection (Legendary Trinkets)",
+  "vendor": null,
+  "discontinued": null,
+  "wikiPage": "https://wiki.guildwars2.com/wiki/Gift_of_Valor"
+ },
+ {
+  "itemId": 86733,
+  "name": "Mini Tiny Angry Snowball",
+  "kind": "OTHER",
+  "summary": "Trading Post",
+  "vendor": null,
+  "discontinued": null,
+  "wikiPage": "https://wiki.guildwars2.com/wiki/Mini_Tiny_Angry_Snowball"
+ },
+ {
+  "itemId": 87010,
+  "name": "Mini Frost Hydra Head",
+  "kind": "OTHER",
+  "summary": "Trading Post",
+  "vendor": null,
+  "discontinued": null,
+  "wikiPage": "https://wiki.guildwars2.com/wiki/Mini_Frost_Hydra_Head"
+ },
+ {
+  "itemId": 87066,
+  "name": "Mini Lightning Hydra Head",
+  "kind": "OTHER",
+  "summary": "Trading Post",
+  "vendor": null,
+  "discontinued": null,
+  "wikiPage": "https://wiki.guildwars2.com/wiki/Mini_Lightning_Hydra_Head"
+ },
+ {
+  "itemId": 87267,
+  "name": "Mini Fire Hydra Head",
+  "kind": "OTHER",
+  "summary": "Trading Post",
+  "vendor": null,
+  "discontinued": null,
+  "wikiPage": "https://wiki.guildwars2.com/wiki/Mini_Fire_Hydra_Head"
+ },
+ {
+  "itemId": 87309,
+  "name": "Mini Super Turtle",
+  "kind": "CONTAINER",
+  "summary": "From a Mini Super Trio—Series 4 box",
+  "vendor": null,
+  "discontinued": null,
+  "wikiPage": "https://wiki.guildwars2.com/wiki/Mini_Super_Turtle"
+ },
+ {
+  "itemId": 87343,
+  "name": "Mini Super Bunny",
+  "kind": "CONTAINER",
+  "summary": "From a Mini Super Trio—Series 4 box",
+  "vendor": null,
+  "discontinued": null,
+  "wikiPage": "https://wiki.guildwars2.com/wiki/Mini_Super_Bunny"
+ },
+ {
+  "itemId": 87366,
+  "name": "Mini Super Piranha",
+  "kind": "CONTAINER",
+  "summary": "From a Mini Super Trio—Series 4 box",
+  "vendor": null,
+  "discontinued": null,
+  "wikiPage": "https://wiki.guildwars2.com/wiki/Mini_Super_Piranha"
+ },
+ {
+  "itemId": 88998,
+  "name": "Mini Pumpkin Jack",
+  "kind": "OTHER",
+  "summary": "Trading Post",
+  "vendor": null,
+  "discontinued": null,
+  "wikiPage": "https://wiki.guildwars2.com/wiki/Mini_Pumpkin_Jack"
+ },
+ {
+  "itemId": 90001,
+  "name": "Mini Festive Lantern",
+  "kind": "OTHER",
+  "summary": "Trading Post",
+  "vendor": null,
+  "discontinued": null,
+  "wikiPage": "https://wiki.guildwars2.com/wiki/Mini_Festive_Lantern"
+ },
+ {
+  "itemId": 91010,
+  "name": "Shattered Gift of Prescience",
+  "kind": "ACHIEVEMENT",
+  "summary": "Reward from the Vision I: Awakening collection (Legendary Trinkets)",
+  "vendor": null,
+  "discontinued": null,
+  "wikiPage": "https://wiki.guildwars2.com/wiki/Shattered_Gift_of_Prescience"
+ }
+]

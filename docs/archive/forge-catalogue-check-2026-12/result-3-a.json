@@ -1,0 +1,1787 @@
+[
+ {
+  "page": "Sharp Claw#recipe1",
+  "kind": "new",
+  "dataVerdict": "ok",
+  "pageVerdict": "ok",
+  "wikiRevision": 1858746,
+  "findings": [
+   "D1 revision same (1858746).",
+   "D2 range 7-40, wiki 'quantity = 7 | upper quantity = 40'; mean 18.51 = Mystic Forge/Material Promotion rev 3203734 'Promotion of tiers 1-4 yield an average return of 18.51 items' (fine, tier 4). Catalogue matches.",
+   "D3 50 Claw 24348, 1 Sharp Claw 24349, 5 Pile of Luminous Dust 24275, 3 Philosopher's Stone 20796: match.",
+   "D4 Claw, Luminous Dust TP (no AccountBound); Philosopher's Stone vendor 1 Spirit Shard (catalogue has it).",
+   "D5 no marker. D6 none (drops, Map Bonus Reward only)."
+  ],
+  "pageIssues": [
+   "P5 COMPACT fits.",
+   "P7 ingredientIds empty (known, EXPECTED)."
+  ],
+  "correctedEntries": null,
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": null,
+  "nonForgeRoute": null,
+  "notes": null
+ },
+ {
+  "page": "Vial of Powerful Blood#recipe1",
+  "kind": "new",
+  "dataVerdict": "ok",
+  "pageVerdict": "ok",
+  "wikiRevision": 2189788,
+  "findings": [
+   "D1 revision same (2189788).",
+   "D2 range 5-12, mean 6.91 = Material Promotion 'Promotion of tier 5 yields an average return of 6.91 items'. Matches.",
+   "D3 50 Vial of Potent Blood 24294, 1 Vial of Powerful Blood 24295, 5 Pile of Crystalline Dust 24277, 5 Philosopher's Stone: match.",
+   "D4 Potent Blood, Crystalline Dust TP; Philosopher's Stone vendor (Spirit Shard).",
+   "D5 none. D6 none."
+  ],
+  "pageIssues": [
+   "P5 COMPACT fits.",
+   "P7 ingredientIds empty (known)."
+  ],
+  "correctedEntries": null,
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": null,
+  "nonForgeRoute": null,
+  "notes": null
+ },
+ {
+  "page": "Recipe: Feast of Spinach Burgers#recipe1",
+  "kind": "new",
+  "dataVerdict": "ok",
+  "pageVerdict": "ok",
+  "wikiRevision": 2324246,
+  "findings": [
+   "D1 revision same (2324246).",
+   "D2 fixed 1 (wiki 'quantity = 1').",
+   "D3 1 Spinach Burger 12358, 6 Bottle of Elonian Wine 19663, 9 Mystic Crystal 20799, 17 Mystic Coin 19976: match.",
+   "D4 Spinach Burger TP (NoSell only) + Chef 100; Elonian Wine vendor 25s 4c (also TP per API flags); Mystic Crystal vendor 3 Spirit Shards; Mystic Coin TP (catalogue acquisition is OTHER placeholder, but TP price exists; vendor gap already reported in batch 2).",
+   "D5 none. D6 wiki acquisition lists only the Forge; output itself is TP-tradeable."
+  ],
+  "pageIssues": [
+   "P5 COMPACT_WITH_STEP fits (Spinach Burger, Chef 100, or buy on TP)."
+  ],
+  "correctedEntries": null,
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": null,
+  "nonForgeRoute": "Trading Post (sheet is tradeable)",
+  "notes": null
+ },
+ {
+  "page": "Vital 9 Agony Infusion#recipe4",
+  "kind": "new",
+  "dataVerdict": "ok",
+  "pageVerdict": "issue",
+  "wikiRevision": 2972312,
+  "findings": [
+   "D1 revision same (2972312); link target 'Vital +9 Agony Infusion' is a redirect (rev 2338987: '#REDIRECT [[Vital 9 Agony Infusion]]').",
+   "D2 fixed 1. Stat change: 7 wiki recipes, input +9 infusion (Mighty/Precise/Malign/Resilient/Healing/Mystical/Spiteful) -> Vital +9 37136; catalogue recipe1-7 match in order (37131, 37132, 37130, 37135, 37125, 86180, 86113).",
+   "D3 2 Integrated Fractal Matrix 79230, 25 Ancient Bone 24358, 1 Anthology of Heroes 69953, 1 Resilient +9 37135: match.",
+   "D4 Integrated Fractal Matrix vendor (BLING-9009/INFUZ-5959, non-coin); Ancient Bone TP; Anthology vendor 10 Spirit Shards; Resilient +9 account bound, catalogue only knows its 7 Forge recipes (no vendor acquisition).",
+   "D5 none for current recipes; old 'Versatile Vital Infusion' recipe is historical (removed 2016-07-26), correctly not in catalogue.",
+   "D6 wiki 'Sold by' INFUZ-5959 (Mistlock Observatory) sells Vital +9 (cost text garbled in extraction, involves +9 Agony Infusion and Integrated Fractal Matrix). Forge recipe is deterministic, so not misleading."
+  ],
+  "pageIssues": [
+   "P1 siblings differ only in the input infusion; labels name that infusion (e.g. 'Resilient +9 Agony Infusion'), which on a Vital +9 page reads like an output. Suggest 'from Resilient +9'.",
+   "P3 wikiLinkMatchesPage false is only a spelling variant (redirect to same page).",
+   "P5 FULL because the Resilient +9 ingredient's producers need other infusions; the tree is circular (Resilient +9 can be made from Vital +9). For a player it is one prepared ingredient: COMPACT_WITH_STEP, or show the vendor.",
+   "P6 Resilient +9 has no vendor origin in catalogue; wiki shows INFUZ-5959 sells +9 infusions (checked only for Vital +9)."
+  ],
+  "correctedEntries": null,
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": [
+   {
+    "input": 37131,
+    "output": 37136
+   },
+   {
+    "input": 37132,
+    "output": 37136
+   },
+   {
+    "input": 37130,
+    "output": 37136
+   },
+   {
+    "input": 37135,
+    "output": 37136
+   },
+   {
+    "input": 37125,
+    "output": 37136
+   },
+   {
+    "input": 86180,
+    "output": 37136
+   },
+   {
+    "input": 86113,
+    "output": 37136
+   }
+  ],
+  "nonForgeRoute": "Vendor INFUZ-5959 (Mistlock Observatory), non-coin cost",
+  "notes": "Not stat-preserving: every input gives the same Vital +9."
+ },
+ {
+  "page": "Amalgamated Gemstone/Recipes#recipe5",
+  "kind": "new",
+  "dataVerdict": "fixed",
+  "pageVerdict": "issue",
+  "wikiRevision": 3104514,
+  "findings": [
+   "D1 revision same (3104514).",
+   "D2 discrete alternatives, not fixed: wiki 'Guaranteed ... Output qty. 1 or 5 (rare chance)' and 'Recipes using 1 Pile of Crystalline Dust (output of 1 Amalgamated Gemstone, and rarely 5)'. Catalogue says fixed 1 for recipe1-25.",
+   "Same page: ecto recipes 26-50 are '10 or 25 (rare chance)' (discrete), but catalogue models them as range 10-25 with MIDPOINT mean 17.5: wrong.",
+   "D3 wiki: 1 Pile of Crystalline Dust + 3 slots of 3 Doubloons/Crests/T6 gemstones, freely mixable ('ability to mix and match valid universal upgrades'). Catalogue collapses into 9 x Crest of the Soldier 24524: a valid example, but not the full rule.",
+   "D4 Crystalline Dust TP; Crest of the Soldier TP (catalogue acquisition is OTHER placeholder, TP price covers it).",
+   "D5 none. D6 output TP-tradeable; also random 'chance to upgrade into' recipes (4 T5 or 4 T6 gems, very rare/rare chance) exist and are not catalogued."
+  ],
+  "pageIssues": [
+   "P1 25 siblings differ only in which gem (same output); label names the gem, so the difference is clear, but a player is not told gems may be mixed (3+3+3).",
+   "P4 another 'Amalgamated Gemstone' tile in MATERIALS (the ecto recipes). Suggest suffixes '(from dust)' and '(from ectoplasm)'.",
+   "P8 page shows a certain 1; really 1, rarely 5. The ecto tile shows ~17.5 where the wiki says 10, rarely 25."
+  ],
+  "correctedEntries": [
+   {
+    "forgeId": 6806301,
+    "page": "Amalgamated Gemstone/Recipes#recipe1",
+    "revision": 3104514,
+    "outputItemId": 68063,
+    "outputCount": 1,
+    "ingredients": [
+     [
+      24277,
+      1
+     ],
+     [
+      24514,
+      9
+     ]
+    ],
+    "yield": {
+     "kind": "DISCRETE",
+     "values": [
+      1,
+      5
+     ],
+     "rareValue": 5,
+     "mean": null,
+     "meanSource": null,
+     "note": "wiki: 1 or 5 (rare chance); chance not stated"
+    }
+   },
+   {
+    "forgeId": 6806302,
+    "page": "Amalgamated Gemstone/Recipes#recipe2",
+    "revision": 3104514,
+    "outputItemId": 68063,
+    "outputCount": 1,
+    "ingredients": [
+     [
+      24277,
+      1
+     ],
+     [
+      24518,
+      9
+     ]
+    ],
+    "yield": {
+     "kind": "DISCRETE",
+     "values": [
+      1,
+      5
+     ],
+     "rareValue": 5,
+     "mean": null,
+     "meanSource": null,
+     "note": "wiki: 1 or 5 (rare chance); chance not stated"
+    }
+   },
+   {
+    "forgeId": 6806303,
+    "page": "Amalgamated Gemstone/Recipes#recipe3",
+    "revision": 3104514,
+    "outputItemId": 68063,
+    "outputCount": 1,
+    "ingredients": [
+     [
+      24277,
+      1
+     ],
+     [
+      24532,
+      9
+     ]
+    ],
+    "yield": {
+     "kind": "DISCRETE",
+     "values": [
+      1,
+      5
+     ],
+     "rareValue": 5,
+     "mean": null,
+     "meanSource": null,
+     "note": "wiki: 1 or 5 (rare chance); chance not stated"
+    }
+   },
+   {
+    "forgeId": 6806304,
+    "page": "Amalgamated Gemstone/Recipes#recipe4",
+    "revision": 3104514,
+    "outputItemId": 68063,
+    "outputCount": 1,
+    "ingredients": [
+     [
+      24277,
+      1
+     ],
+     [
+      24533,
+      9
+     ]
+    ],
+    "yield": {
+     "kind": "DISCRETE",
+     "values": [
+      1,
+      5
+     ],
+     "rareValue": 5,
+     "mean": null,
+     "meanSource": null,
+     "note": "wiki: 1 or 5 (rare chance); chance not stated"
+    }
+   },
+   {
+    "forgeId": 6806305,
+    "page": "Amalgamated Gemstone/Recipes#recipe5",
+    "revision": 3104514,
+    "outputItemId": 68063,
+    "outputCount": 1,
+    "ingredients": [
+     [
+      24277,
+      1
+     ],
+     [
+      24524,
+      9
+     ]
+    ],
+    "yield": {
+     "kind": "DISCRETE",
+     "values": [
+      1,
+      5
+     ],
+     "rareValue": 5,
+     "mean": null,
+     "meanSource": null,
+     "note": "wiki: 1 or 5 (rare chance); chance not stated"
+    }
+   },
+   {
+    "forgeId": 6806306,
+    "page": "Amalgamated Gemstone/Recipes#recipe6",
+    "revision": 3104514,
+    "outputItemId": 68063,
+    "outputCount": 1,
+    "ingredients": [
+     [
+      24277,
+      1
+     ],
+     [
+      72436,
+      9
+     ]
+    ],
+    "yield": {
+     "kind": "DISCRETE",
+     "values": [
+      1,
+      5
+     ],
+     "rareValue": 5,
+     "mean": null,
+     "meanSource": null,
+     "note": "wiki: 1 or 5 (rare chance); chance not stated"
+    }
+   },
+   {
+    "forgeId": 6806307,
+    "page": "Amalgamated Gemstone/Recipes#recipe7",
+    "revision": 3104514,
+    "outputItemId": 68063,
+    "outputCount": 1,
+    "ingredients": [
+     [
+      24277,
+      1
+     ],
+     [
+      42010,
+      9
+     ]
+    ],
+    "yield": {
+     "kind": "DISCRETE",
+     "values": [
+      1,
+      5
+     ],
+     "rareValue": 5,
+     "mean": null,
+     "meanSource": null,
+     "note": "wiki: 1 or 5 (rare chance); chance not stated"
+    }
+   },
+   {
+    "forgeId": 6806308,
+    "page": "Amalgamated Gemstone/Recipes#recipe8",
+    "revision": 3104514,
+    "outputItemId": 68063,
+    "outputCount": 1,
+    "ingredients": [
+     [
+      24277,
+      1
+     ],
+     [
+      24520,
+      9
+     ]
+    ],
+    "yield": {
+     "kind": "DISCRETE",
+     "values": [
+      1,
+      5
+     ],
+     "rareValue": 5,
+     "mean": null,
+     "meanSource": null,
+     "note": "wiki: 1 or 5 (rare chance); chance not stated"
+    }
+   },
+   {
+    "forgeId": 6806309,
+    "page": "Amalgamated Gemstone/Recipes#recipe9",
+    "revision": 3104514,
+    "outputItemId": 68063,
+    "outputCount": 1,
+    "ingredients": [
+     [
+      24277,
+      1
+     ],
+     [
+      76491,
+      9
+     ]
+    ],
+    "yield": {
+     "kind": "DISCRETE",
+     "values": [
+      1,
+      5
+     ],
+     "rareValue": 5,
+     "mean": null,
+     "meanSource": null,
+     "note": "wiki: 1 or 5 (rare chance); chance not stated"
+    }
+   },
+   {
+    "forgeId": 6806310,
+    "page": "Amalgamated Gemstone/Recipes#recipe10",
+    "revision": 3104514,
+    "outputItemId": 68063,
+    "outputCount": 1,
+    "ingredients": [
+     [
+      24277,
+      1
+     ],
+     [
+      24512,
+      9
+     ]
+    ],
+    "yield": {
+     "kind": "DISCRETE",
+     "values": [
+      1,
+      5
+     ],
+     "rareValue": 5,
+     "mean": null,
+     "meanSource": null,
+     "note": "wiki: 1 or 5 (rare chance); chance not stated"
+    }
+   },
+   {
+    "forgeId": 6806311,
+    "page": "Amalgamated Gemstone/Recipes#recipe11",
+    "revision": 3104514,
+    "outputItemId": 68063,
+    "outputCount": 1,
+    "ingredients": [
+     [
+      24277,
+      1
+     ],
+     [
+      24510,
+      9
+     ]
+    ],
+    "yield": {
+     "kind": "DISCRETE",
+     "values": [
+      1,
+      5
+     ],
+     "rareValue": 5,
+     "mean": null,
+     "meanSource": null,
+     "note": "wiki: 1 or 5 (rare chance); chance not stated"
+    }
+   },
+   {
+    "forgeId": 6806312,
+    "page": "Amalgamated Gemstone/Recipes#recipe12",
+    "revision": 3104514,
+    "outputItemId": 68063,
+    "outputCount": 1,
+    "ingredients": [
+     [
+      24277,
+      1
+     ],
+     [
+      75654,
+      9
+     ]
+    ],
+    "yield": {
+     "kind": "DISCRETE",
+     "values": [
+      1,
+      5
+     ],
+     "rareValue": 5,
+     "mean": null,
+     "meanSource": null,
+     "note": "wiki: 1 or 5 (rare chance); chance not stated"
+    }
+   },
+   {
+    "forgeId": 6806313,
+    "page": "Amalgamated Gemstone/Recipes#recipe13",
+    "revision": 3104514,
+    "outputItemId": 68063,
+    "outputCount": 1,
+    "ingredients": [
+     [
+      24277,
+      1
+     ],
+     [
+      24515,
+      9
+     ]
+    ],
+    "yield": {
+     "kind": "DISCRETE",
+     "values": [
+      1,
+      5
+     ],
+     "rareValue": 5,
+     "mean": null,
+     "meanSource": null,
+     "note": "wiki: 1 or 5 (rare chance); chance not stated"
+    }
+   },
+   {
+    "forgeId": 6806314,
+    "page": "Amalgamated Gemstone/Recipes#recipe14",
+    "revision": 3104514,
+    "outputItemId": 68063,
+    "outputCount": 1,
+    "ingredients": [
+     [
+      24277,
+      1
+     ],
+     [
+      74988,
+      9
+     ]
+    ],
+    "yield": {
+     "kind": "DISCRETE",
+     "values": [
+      1,
+      5
+     ],
+     "rareValue": 5,
+     "mean": null,
+     "meanSource": null,
+     "note": "wiki: 1 or 5 (rare chance); chance not stated"
+    }
+   },
+   {
+    "forgeId": 6806315,
+    "page": "Amalgamated Gemstone/Recipes#recipe15",
+    "revision": 3104514,
+    "outputItemId": 68063,
+    "outputCount": 1,
+    "ingredients": [
+     [
+      24277,
+      1
+     ],
+     [
+      76179,
+      9
+     ]
+    ],
+    "yield": {
+     "kind": "DISCRETE",
+     "values": [
+      1,
+      5
+     ],
+     "rareValue": 5,
+     "mean": null,
+     "meanSource": null,
+     "note": "wiki: 1 or 5 (rare chance); chance not stated"
+    }
+   },
+   {
+    "forgeId": 6806316,
+    "page": "Amalgamated Gemstone/Recipes#recipe16",
+    "revision": 3104514,
+    "outputItemId": 68063,
+    "outputCount": 1,
+    "ingredients": [
+     [
+      24277,
+      1
+     ],
+     [
+      72315,
+      9
+     ]
+    ],
+    "yield": {
+     "kind": "DISCRETE",
+     "values": [
+      1,
+      5
+     ],
+     "rareValue": 5,
+     "mean": null,
+     "meanSource": null,
+     "note": "wiki: 1 or 5 (rare chance); chance not stated"
+    }
+   },
+   {
+    "forgeId": 6806317,
+    "page": "Amalgamated Gemstone/Recipes#recipe17",
+    "revision": 3104514,
+    "outputItemId": 68063,
+    "outputCount": 1,
+    "ingredients": [
+     [
+      24277,
+      1
+     ],
+     [
+      70957,
+      9
+     ]
+    ],
+    "yield": {
+     "kind": "DISCRETE",
+     "values": [
+      1,
+      5
+     ],
+     "rareValue": 5,
+     "mean": null,
+     "meanSource": null,
+     "note": "wiki: 1 or 5 (rare chance); chance not stated"
+    }
+   },
+   {
+    "forgeId": 6806318,
+    "page": "Amalgamated Gemstone/Recipes#recipe18",
+    "revision": 3104514,
+    "outputItemId": 68063,
+    "outputCount": 1,
+    "ingredients": [
+     [
+      24277,
+      1
+     ],
+     [
+      72504,
+      9
+     ]
+    ],
+    "yield": {
+     "kind": "DISCRETE",
+     "values": [
+      1,
+      5
+     ],
+     "rareValue": 5,
+     "mean": null,
+     "meanSource": null,
+     "note": "wiki: 1 or 5 (rare chance); chance not stated"
+    }
+   },
+   {
+    "forgeId": 6806319,
+    "page": "Amalgamated Gemstone/Recipes#recipe19",
+    "revision": 3104514,
+    "outputItemId": 68063,
+    "outputCount": 1,
+    "ingredients": [
+     [
+      24277,
+      1
+     ],
+     [
+      24522,
+      9
+     ]
+    ],
+    "yield": {
+     "kind": "DISCRETE",
+     "values": [
+      1,
+      5
+     ],
+     "rareValue": 5,
+     "mean": null,
+     "meanSource": null,
+     "note": "wiki: 1 or 5 (rare chance); chance not stated"
+    }
+   },
+   {
+    "forgeId": 6806320,
+    "page": "Amalgamated Gemstone/Recipes#recipe20",
+    "revision": 3104514,
+    "outputItemId": 68063,
+    "outputCount": 1,
+    "ingredients": [
+     [
+      24277,
+      1
+     ],
+     [
+      24508,
+      9
+     ]
+    ],
+    "yield": {
+     "kind": "DISCRETE",
+     "values": [
+      1,
+      5
+     ],
+     "rareValue": 5,
+     "mean": null,
+     "meanSource": null,
+     "note": "wiki: 1 or 5 (rare chance); chance not stated"
+    }
+   },
+   {
+    "forgeId": 6806321,
+    "page": "Amalgamated Gemstone/Recipes#recipe21",
+    "revision": 3104514,
+    "outputItemId": 68063,
+    "outputCount": 1,
+    "ingredients": [
+     [
+      24277,
+      1
+     ],
+     [
+      24516,
+      9
+     ]
+    ],
+    "yield": {
+     "kind": "DISCRETE",
+     "values": [
+      1,
+      5
+     ],
+     "rareValue": 5,
+     "mean": null,
+     "meanSource": null,
+     "note": "wiki: 1 or 5 (rare chance); chance not stated"
+    }
+   },
+   {
+    "forgeId": 6806322,
+    "page": "Amalgamated Gemstone/Recipes#recipe22",
+    "revision": 3104514,
+    "outputItemId": 68063,
+    "outputCount": 1,
+    "ingredients": [
+     [
+      24277,
+      1
+     ],
+     [
+      24884,
+      9
+     ]
+    ],
+    "yield": {
+     "kind": "DISCRETE",
+     "values": [
+      1,
+      5
+     ],
+     "rareValue": 5,
+     "mean": null,
+     "meanSource": null,
+     "note": "wiki: 1 or 5 (rare chance); chance not stated"
+    }
+   },
+   {
+    "forgeId": 6806323,
+    "page": "Amalgamated Gemstone/Recipes#recipe23",
+    "revision": 3104514,
+    "outputItemId": 68063,
+    "outputCount": 1,
+    "ingredients": [
+     [
+      24277,
+      1
+     ],
+     [
+      24502,
+      9
+     ]
+    ],
+    "yield": {
+     "kind": "DISCRETE",
+     "values": [
+      1,
+      5
+     ],
+     "rareValue": 5,
+     "mean": null,
+     "meanSource": null,
+     "note": "wiki: 1 or 5 (rare chance); chance not stated"
+    }
+   },
+   {
+    "forgeId": 6806324,
+    "page": "Amalgamated Gemstone/Recipes#recipe24",
+    "revision": 3104514,
+    "outputItemId": 68063,
+    "outputCount": 1,
+    "ingredients": [
+     [
+      24277,
+      1
+     ],
+     [
+      24772,
+      9
+     ]
+    ],
+    "yield": {
+     "kind": "DISCRETE",
+     "values": [
+      1,
+      5
+     ],
+     "rareValue": 5,
+     "mean": null,
+     "meanSource": null,
+     "note": "wiki: 1 or 5 (rare chance); chance not stated"
+    }
+   },
+   {
+    "forgeId": 6806325,
+    "page": "Amalgamated Gemstone/Recipes#recipe25",
+    "revision": 3104514,
+    "outputItemId": 68063,
+    "outputCount": 1,
+    "ingredients": [
+     [
+      24277,
+      1
+     ],
+     [
+      24773,
+      9
+     ]
+    ],
+    "yield": {
+     "kind": "DISCRETE",
+     "values": [
+      1,
+      5
+     ],
+     "rareValue": 5,
+     "mean": null,
+     "meanSource": null,
+     "note": "wiki: 1 or 5 (rare chance); chance not stated"
+    }
+   },
+   {
+    "forgeId": 6806326,
+    "page": "Amalgamated Gemstone/Recipes#recipe26",
+    "revision": 3104514,
+    "outputItemId": 68063,
+    "outputCount": 10,
+    "ingredients": [
+     [
+      19721,
+      5
+     ],
+     [
+      24514,
+      75
+     ]
+    ],
+    "yield": {
+     "kind": "DISCRETE",
+     "values": [
+      10,
+      25
+     ],
+     "rareValue": 25,
+     "mean": null,
+     "meanSource": null,
+     "note": "wiki: 10 or 25 (rare chance); midpoint 17.5 is wrong"
+    }
+   },
+   {
+    "forgeId": 6806327,
+    "page": "Amalgamated Gemstone/Recipes#recipe27",
+    "revision": 3104514,
+    "outputItemId": 68063,
+    "outputCount": 10,
+    "ingredients": [
+     [
+      19721,
+      5
+     ],
+     [
+      24518,
+      75
+     ]
+    ],
+    "yield": {
+     "kind": "DISCRETE",
+     "values": [
+      10,
+      25
+     ],
+     "rareValue": 25,
+     "mean": null,
+     "meanSource": null,
+     "note": "wiki: 10 or 25 (rare chance); midpoint 17.5 is wrong"
+    }
+   },
+   {
+    "forgeId": 6806328,
+    "page": "Amalgamated Gemstone/Recipes#recipe28",
+    "revision": 3104514,
+    "outputItemId": 68063,
+    "outputCount": 10,
+    "ingredients": [
+     [
+      19721,
+      5
+     ],
+     [
+      24532,
+      75
+     ]
+    ],
+    "yield": {
+     "kind": "DISCRETE",
+     "values": [
+      10,
+      25
+     ],
+     "rareValue": 25,
+     "mean": null,
+     "meanSource": null,
+     "note": "wiki: 10 or 25 (rare chance); midpoint 17.5 is wrong"
+    }
+   },
+   {
+    "forgeId": 6806329,
+    "page": "Amalgamated Gemstone/Recipes#recipe29",
+    "revision": 3104514,
+    "outputItemId": 68063,
+    "outputCount": 10,
+    "ingredients": [
+     [
+      19721,
+      5
+     ],
+     [
+      24533,
+      75
+     ]
+    ],
+    "yield": {
+     "kind": "DISCRETE",
+     "values": [
+      10,
+      25
+     ],
+     "rareValue": 25,
+     "mean": null,
+     "meanSource": null,
+     "note": "wiki: 10 or 25 (rare chance); midpoint 17.5 is wrong"
+    }
+   },
+   {
+    "forgeId": 6806330,
+    "page": "Amalgamated Gemstone/Recipes#recipe30",
+    "revision": 3104514,
+    "outputItemId": 68063,
+    "outputCount": 10,
+    "ingredients": [
+     [
+      19721,
+      5
+     ],
+     [
+      24524,
+      75
+     ]
+    ],
+    "yield": {
+     "kind": "DISCRETE",
+     "values": [
+      10,
+      25
+     ],
+     "rareValue": 25,
+     "mean": null,
+     "meanSource": null,
+     "note": "wiki: 10 or 25 (rare chance); midpoint 17.5 is wrong"
+    }
+   },
+   {
+    "forgeId": 6806331,
+    "page": "Amalgamated Gemstone/Recipes#recipe31",
+    "revision": 3104514,
+    "outputItemId": 68063,
+    "outputCount": 10,
+    "ingredients": [
+     [
+      19721,
+      5
+     ],
+     [
+      72436,
+      75
+     ]
+    ],
+    "yield": {
+     "kind": "DISCRETE",
+     "values": [
+      10,
+      25
+     ],
+     "rareValue": 25,
+     "mean": null,
+     "meanSource": null,
+     "note": "wiki: 10 or 25 (rare chance); midpoint 17.5 is wrong"
+    }
+   },
+   {
+    "forgeId": 6806332,
+    "page": "Amalgamated Gemstone/Recipes#recipe32",
+    "revision": 3104514,
+    "outputItemId": 68063,
+    "outputCount": 10,
+    "ingredients": [
+     [
+      19721,
+      5
+     ],
+     [
+      42010,
+      75
+     ]
+    ],
+    "yield": {
+     "kind": "DISCRETE",
+     "values": [
+      10,
+      25
+     ],
+     "rareValue": 25,
+     "mean": null,
+     "meanSource": null,
+     "note": "wiki: 10 or 25 (rare chance); midpoint 17.5 is wrong"
+    }
+   },
+   {
+    "forgeId": 6806333,
+    "page": "Amalgamated Gemstone/Recipes#recipe33",
+    "revision": 3104514,
+    "outputItemId": 68063,
+    "outputCount": 10,
+    "ingredients": [
+     [
+      19721,
+      5
+     ],
+     [
+      24520,
+      75
+     ]
+    ],
+    "yield": {
+     "kind": "DISCRETE",
+     "values": [
+      10,
+      25
+     ],
+     "rareValue": 25,
+     "mean": null,
+     "meanSource": null,
+     "note": "wiki: 10 or 25 (rare chance); midpoint 17.5 is wrong"
+    }
+   },
+   {
+    "forgeId": 6806334,
+    "page": "Amalgamated Gemstone/Recipes#recipe34",
+    "revision": 3104514,
+    "outputItemId": 68063,
+    "outputCount": 10,
+    "ingredients": [
+     [
+      19721,
+      5
+     ],
+     [
+      76491,
+      75
+     ]
+    ],
+    "yield": {
+     "kind": "DISCRETE",
+     "values": [
+      10,
+      25
+     ],
+     "rareValue": 25,
+     "mean": null,
+     "meanSource": null,
+     "note": "wiki: 10 or 25 (rare chance); midpoint 17.5 is wrong"
+    }
+   },
+   {
+    "forgeId": 6806335,
+    "page": "Amalgamated Gemstone/Recipes#recipe35",
+    "revision": 3104514,
+    "outputItemId": 68063,
+    "outputCount": 10,
+    "ingredients": [
+     [
+      19721,
+      5
+     ],
+     [
+      24512,
+      75
+     ]
+    ],
+    "yield": {
+     "kind": "DISCRETE",
+     "values": [
+      10,
+      25
+     ],
+     "rareValue": 25,
+     "mean": null,
+     "meanSource": null,
+     "note": "wiki: 10 or 25 (rare chance); midpoint 17.5 is wrong"
+    }
+   },
+   {
+    "forgeId": 6806336,
+    "page": "Amalgamated Gemstone/Recipes#recipe36",
+    "revision": 3104514,
+    "outputItemId": 68063,
+    "outputCount": 10,
+    "ingredients": [
+     [
+      19721,
+      5
+     ],
+     [
+      24510,
+      75
+     ]
+    ],
+    "yield": {
+     "kind": "DISCRETE",
+     "values": [
+      10,
+      25
+     ],
+     "rareValue": 25,
+     "mean": null,
+     "meanSource": null,
+     "note": "wiki: 10 or 25 (rare chance); midpoint 17.5 is wrong"
+    }
+   },
+   {
+    "forgeId": 6806337,
+    "page": "Amalgamated Gemstone/Recipes#recipe37",
+    "revision": 3104514,
+    "outputItemId": 68063,
+    "outputCount": 10,
+    "ingredients": [
+     [
+      19721,
+      5
+     ],
+     [
+      75654,
+      75
+     ]
+    ],
+    "yield": {
+     "kind": "DISCRETE",
+     "values": [
+      10,
+      25
+     ],
+     "rareValue": 25,
+     "mean": null,
+     "meanSource": null,
+     "note": "wiki: 10 or 25 (rare chance); midpoint 17.5 is wrong"
+    }
+   },
+   {
+    "forgeId": 6806338,
+    "page": "Amalgamated Gemstone/Recipes#recipe38",
+    "revision": 3104514,
+    "outputItemId": 68063,
+    "outputCount": 10,
+    "ingredients": [
+     [
+      19721,
+      5
+     ],
+     [
+      24515,
+      75
+     ]
+    ],
+    "yield": {
+     "kind": "DISCRETE",
+     "values": [
+      10,
+      25
+     ],
+     "rareValue": 25,
+     "mean": null,
+     "meanSource": null,
+     "note": "wiki: 10 or 25 (rare chance); midpoint 17.5 is wrong"
+    }
+   },
+   {
+    "forgeId": 6806339,
+    "page": "Amalgamated Gemstone/Recipes#recipe39",
+    "revision": 3104514,
+    "outputItemId": 68063,
+    "outputCount": 10,
+    "ingredients": [
+     [
+      19721,
+      5
+     ],
+     [
+      74988,
+      75
+     ]
+    ],
+    "yield": {
+     "kind": "DISCRETE",
+     "values": [
+      10,
+      25
+     ],
+     "rareValue": 25,
+     "mean": null,
+     "meanSource": null,
+     "note": "wiki: 10 or 25 (rare chance); midpoint 17.5 is wrong"
+    }
+   },
+   {
+    "forgeId": 6806340,
+    "page": "Amalgamated Gemstone/Recipes#recipe40",
+    "revision": 3104514,
+    "outputItemId": 68063,
+    "outputCount": 10,
+    "ingredients": [
+     [
+      19721,
+      5
+     ],
+     [
+      76179,
+      75
+     ]
+    ],
+    "yield": {
+     "kind": "DISCRETE",
+     "values": [
+      10,
+      25
+     ],
+     "rareValue": 25,
+     "mean": null,
+     "meanSource": null,
+     "note": "wiki: 10 or 25 (rare chance); midpoint 17.5 is wrong"
+    }
+   },
+   {
+    "forgeId": 6806341,
+    "page": "Amalgamated Gemstone/Recipes#recipe41",
+    "revision": 3104514,
+    "outputItemId": 68063,
+    "outputCount": 10,
+    "ingredients": [
+     [
+      19721,
+      5
+     ],
+     [
+      72315,
+      75
+     ]
+    ],
+    "yield": {
+     "kind": "DISCRETE",
+     "values": [
+      10,
+      25
+     ],
+     "rareValue": 25,
+     "mean": null,
+     "meanSource": null,
+     "note": "wiki: 10 or 25 (rare chance); midpoint 17.5 is wrong"
+    }
+   },
+   {
+    "forgeId": 6806342,
+    "page": "Amalgamated Gemstone/Recipes#recipe42",
+    "revision": 3104514,
+    "outputItemId": 68063,
+    "outputCount": 10,
+    "ingredients": [
+     [
+      19721,
+      5
+     ],
+     [
+      70957,
+      75
+     ]
+    ],
+    "yield": {
+     "kind": "DISCRETE",
+     "values": [
+      10,
+      25
+     ],
+     "rareValue": 25,
+     "mean": null,
+     "meanSource": null,
+     "note": "wiki: 10 or 25 (rare chance); midpoint 17.5 is wrong"
+    }
+   },
+   {
+    "forgeId": 6806343,
+    "page": "Amalgamated Gemstone/Recipes#recipe43",
+    "revision": 3104514,
+    "outputItemId": 68063,
+    "outputCount": 10,
+    "ingredients": [
+     [
+      19721,
+      5
+     ],
+     [
+      72504,
+      75
+     ]
+    ],
+    "yield": {
+     "kind": "DISCRETE",
+     "values": [
+      10,
+      25
+     ],
+     "rareValue": 25,
+     "mean": null,
+     "meanSource": null,
+     "note": "wiki: 10 or 25 (rare chance); midpoint 17.5 is wrong"
+    }
+   },
+   {
+    "forgeId": 6806344,
+    "page": "Amalgamated Gemstone/Recipes#recipe44",
+    "revision": 3104514,
+    "outputItemId": 68063,
+    "outputCount": 10,
+    "ingredients": [
+     [
+      19721,
+      5
+     ],
+     [
+      24522,
+      75
+     ]
+    ],
+    "yield": {
+     "kind": "DISCRETE",
+     "values": [
+      10,
+      25
+     ],
+     "rareValue": 25,
+     "mean": null,
+     "meanSource": null,
+     "note": "wiki: 10 or 25 (rare chance); midpoint 17.5 is wrong"
+    }
+   },
+   {
+    "forgeId": 6806345,
+    "page": "Amalgamated Gemstone/Recipes#recipe45",
+    "revision": 3104514,
+    "outputItemId": 68063,
+    "outputCount": 10,
+    "ingredients": [
+     [
+      19721,
+      5
+     ],
+     [
+      24508,
+      75
+     ]
+    ],
+    "yield": {
+     "kind": "DISCRETE",
+     "values": [
+      10,
+      25
+     ],
+     "rareValue": 25,
+     "mean": null,
+     "meanSource": null,
+     "note": "wiki: 10 or 25 (rare chance); midpoint 17.5 is wrong"
+    }
+   },
+   {
+    "forgeId": 6806346,
+    "page": "Amalgamated Gemstone/Recipes#recipe46",
+    "revision": 3104514,
+    "outputItemId": 68063,
+    "outputCount": 10,
+    "ingredients": [
+     [
+      19721,
+      5
+     ],
+     [
+      24516,
+      75
+     ]
+    ],
+    "yield": {
+     "kind": "DISCRETE",
+     "values": [
+      10,
+      25
+     ],
+     "rareValue": 25,
+     "mean": null,
+     "meanSource": null,
+     "note": "wiki: 10 or 25 (rare chance); midpoint 17.5 is wrong"
+    }
+   },
+   {
+    "forgeId": 6806347,
+    "page": "Amalgamated Gemstone/Recipes#recipe47",
+    "revision": 3104514,
+    "outputItemId": 68063,
+    "outputCount": 10,
+    "ingredients": [
+     [
+      19721,
+      5
+     ],
+     [
+      24884,
+      75
+     ]
+    ],
+    "yield": {
+     "kind": "DISCRETE",
+     "values": [
+      10,
+      25
+     ],
+     "rareValue": 25,
+     "mean": null,
+     "meanSource": null,
+     "note": "wiki: 10 or 25 (rare chance); midpoint 17.5 is wrong"
+    }
+   },
+   {
+    "forgeId": 6806348,
+    "page": "Amalgamated Gemstone/Recipes#recipe48",
+    "revision": 3104514,
+    "outputItemId": 68063,
+    "outputCount": 10,
+    "ingredients": [
+     [
+      19721,
+      5
+     ],
+     [
+      24502,
+      75
+     ]
+    ],
+    "yield": {
+     "kind": "DISCRETE",
+     "values": [
+      10,
+      25
+     ],
+     "rareValue": 25,
+     "mean": null,
+     "meanSource": null,
+     "note": "wiki: 10 or 25 (rare chance); midpoint 17.5 is wrong"
+    }
+   },
+   {
+    "forgeId": 6806349,
+    "page": "Amalgamated Gemstone/Recipes#recipe49",
+    "revision": 3104514,
+    "outputItemId": 68063,
+    "outputCount": 10,
+    "ingredients": [
+     [
+      19721,
+      5
+     ],
+     [
+      24772,
+      75
+     ]
+    ],
+    "yield": {
+     "kind": "DISCRETE",
+     "values": [
+      10,
+      25
+     ],
+     "rareValue": 25,
+     "mean": null,
+     "meanSource": null,
+     "note": "wiki: 10 or 25 (rare chance); midpoint 17.5 is wrong"
+    }
+   },
+   {
+    "forgeId": 6806350,
+    "page": "Amalgamated Gemstone/Recipes#recipe50",
+    "revision": 3104514,
+    "outputItemId": 68063,
+    "outputCount": 10,
+    "ingredients": [
+     [
+      19721,
+      5
+     ],
+     [
+      24773,
+      75
+     ]
+    ],
+    "yield": {
+     "kind": "DISCRETE",
+     "values": [
+      10,
+      25
+     ],
+     "rareValue": 25,
+     "mean": null,
+     "meanSource": null,
+     "note": "wiki: 10 or 25 (rare chance); midpoint 17.5 is wrong"
+    }
+   }
+  ],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": null,
+  "nonForgeRoute": null,
+  "notes": "Corrected entries cover recipe1-50 on this page; DISCRETE yield kind is a proposal, the catalogue has no field for it yet. Rare chance is not stated on the wiki."
+ },
+ {
+  "page": "Pile of Luminous Dust#recipe1",
+  "kind": "new",
+  "dataVerdict": "ok",
+  "pageVerdict": "issue",
+  "wikiRevision": 2290483,
+  "findings": [
+   "D1 revision same (2290483).",
+   "D2 range 40-200 (wiki 'quantity = 40 | upper quantity = 200'); wiki states no average for dust; catalogue mean 120 MIDPOINT (owner policy).",
+   "D3 250 Pile of Radiant Dust 24274, 1 Pile of Luminous Dust 24275, 3 Mystic Crystal 20799, 3 Philosopher's Stone 20796: match.",
+   "D4 Radiant Dust TP; Mystic Crystal and Philosopher's Stone vendors (Spirit Shards).",
+   "D5 none. D6 none relevant (item also has a 'Sold by' section)."
+  ],
+  "pageIssues": [
+   "P8 '~120' is a midpoint guess. Material Promotion rev 3203734 gives 86.34 for common lower-tier promotions with the same 40-200 range ('Promotion of tiers 1-4 yield an average return of 86.34'), so 120 likely overstates the yield by about 40% and makes the recipe look profitable.",
+   "P7 ingredientIds empty (known)."
+  ],
+  "correctedEntries": null,
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": null,
+  "nonForgeRoute": null,
+  "notes": "Wiki lists 'Piles of Dust' under fine materials whose stated average (18.51) clearly does not fit a 40-200 range; no dust-specific average exists."
+ },
+ {
+  "page": "Package of Rhand Blessed Plant Food#recipe1",
+  "kind": "new",
+  "dataVerdict": "ok",
+  "pageVerdict": "issue",
+  "wikiRevision": 2609076,
+  "findings": [
+   "D1 revision same (2609076).",
+   "D2 fixed 1 (no quantity on wiki).",
+   "D3 100 Thick Leather Section 19729, 7 Plate of Piquant Plant Food 66923, 100 Pile of Bloodstone Dust 46731 (wiki '100 Bloodstone Dust'), 1 Water of Rhand 67011: match.",
+   "D4 Thick Leather Section TP; Plate of Piquant Plant Food TP + Chef 400; Water of Rhand account bound, catalogue OTHER placeholder; Pile of Bloodstone Dust account bound, catalogue acquisition empty, and its only catalogue recipe (demotion) needs 1 Pile of Bloodstone Dust itself.",
+   "D5 none. D6 none (Mawdrey collection item, account bound)."
+  ],
+  "pageIssues": [
+   "P5 COMPACT_WITH_STEP fits (Plate of Piquant Plant Food).",
+   "P6 Water of Rhand and Pile of Bloodstone Dust show no origin/price although the wiki names sources."
+  ],
+  "correctedEntries": null,
+  "acquisitionGaps": [
+   {
+    "itemId": 67011,
+    "name": "Water of Rhand",
+    "wiki": "'Interacting with the Fresh Water in the Font of Rhand mini-dungeon in Flame Temple Tombs, Diessa Plateau' (rev 3130373)"
+   },
+   {
+    "itemId": 46731,
+    "name": "Pile of Bloodstone Dust",
+    "wiki": "Gathered from / Contained in (guaranteed and chance) / Rewarded by sections (SMW lists), demotion from Bloodstone Brick (rev 3019143); account bound"
+   }
+  ],
+  "discontinued": null,
+  "statVariants": null,
+  "nonForgeRoute": null,
+  "notes": null
+ },
+ {
+  "page": "Vial of Thick Blood#recipe1",
+  "kind": "new",
+  "dataVerdict": "ok",
+  "pageVerdict": "ok",
+  "wikiRevision": 2969126,
+  "findings": [
+   "D1 revision same (2969126).",
+   "D2 range 7-40, mean 18.51 (fine tiers 1-4). Matches.",
+   "D3 50 Vial of Blood 24292, 1 Vial of Thick Blood 24293, 5 Pile of Luminous Dust 24275, 3 Philosopher's Stone: match.",
+   "D4 Vial of Blood, Luminous Dust TP; Philosopher's Stone vendor.",
+   "D5 none. D6 none."
+  ],
+  "pageIssues": [
+   "P5 COMPACT fits.",
+   "P7 ingredientIds empty (known)."
+  ],
+  "correctedEntries": null,
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": null,
+  "nonForgeRoute": null,
+  "notes": null
+ },
+ {
+  "page": "War Commendation#recipe1",
+  "kind": "new",
+  "dataVerdict": "ok",
+  "pageVerdict": "ok",
+  "wikiRevision": 2022758,
+  "findings": [
+   "D1 revision same (2022758).",
+   "D2 fixed 1.",
+   "D3 1 Gift of Warfare 81478, 1 Emblem of the Conqueror 93146, 1 Mist Pearl 93147, 1 Mist-Enhanced Mithril 93248: match.",
+   "D4 all account bound. Gift of Warfare has its own Forge recipe (4 Mystic Essences). Emblem of the Conqueror vendor 100 Emblem of the Avenger; Mist Pearl and Mist-Enhanced Mithril vendor 250 Memory of Battle + 750 WvW Skirmish Claim Ticket (from catalogue, not re-verified).",
+   "D5 none. D6 none."
+  ],
+  "pageIssues": [
+   "P5 FULL fits (Gift of Warfare needs a multi-level tree)."
+  ],
+  "correctedEntries": null,
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": null,
+  "nonForgeRoute": null,
+  "notes": null
+ },
+ {
+  "page": "Bolt of Gossamer#recipe2",
+  "kind": "new",
+  "dataVerdict": "ok",
+  "pageVerdict": "ok",
+  "wikiRevision": 3114092,
+  "findings": [
+   "D1 revision same (3114092).",
+   "D2 range 10-40, mean 18.92 = common T5->T6 promotion. Matches.",
+   "D3 250 Bolt of Silk 19747, 1 Bolt of Gossamer 19746, 5 Pile of Crystalline Dust 24277, 10 Philosopher's Stone: match.",
+   "D4 Silk, Crystalline Dust TP; Philosopher's Stone vendor.",
+   "D5 none.",
+   "D6 certain non-Forge route: refinement 2 Gossamer Scrap -> 1 Bolt (armorsmith/leatherworker/scribe/tailor 400). Forge output item is certain, only the amount is random, so not misleading."
+  ],
+  "pageIssues": [
+   "P5 COMPACT fits.",
+   "P7 ingredientIds empty (known)."
+  ],
+  "correctedEntries": null,
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": null,
+  "nonForgeRoute": "Refinement: 2 Gossamer Scrap (crafting 400)",
+  "notes": null
+ },
+ {
+  "page": "Mini Holographic Colossus#recipe1",
+  "kind": "recheck",
+  "dataVerdict": "ok",
+  "pageVerdict": "ok",
+  "wikiRevision": 2757411,
+  "findings": [
+   "Page checks only; batch 2 data ok."
+  ],
+  "pageIssues": [
+   "P5 COMPACT fits (four minis, no crafting).",
+   "P6 three account-bound minis have no price (only Dragon Coffer drops); correct, wiki gives no buyable source."
+  ],
+  "correctedEntries": null,
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": null,
+  "nonForgeRoute": null,
+  "notes": null
+ },
+ {
+  "page": "Gift of Recollector of Memories#recipe1",
+  "kind": "recheck",
+  "dataVerdict": "ok",
+  "pageVerdict": "ok",
+  "wikiRevision": 3223345,
+  "findings": [
+   "Page checks only; batch 2 data ok."
+  ],
+  "pageIssues": [
+   "P5 COMPACT_WITH_STEP fits (Gift of Bones).",
+   "P6 the two Memories are achievement rewards without price; correct (kind OTHER rather than ACHIEVEMENT is minor)."
+  ],
+  "correctedEntries": null,
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": null,
+  "nonForgeRoute": null,
+  "notes": null
+ },
+ {
+  "page": "Recipe: Feast of Seaweed Salad#recipe1",
+  "kind": "recheck",
+  "dataVerdict": "ok",
+  "pageVerdict": "issue",
+  "wikiRevision": 2327159,
+  "findings": [
+   "Page checks only; batch 2 data ok (Mystic Coin vendor gap already reported)."
+  ],
+  "pageIssues": [
+   "P5 FULL, while the look-alike 'Recipe: Feast of Spinach Burgers' (same shape: food + Elonian Wine + Mystic Crystal + Mystic Coin) is COMPACT_WITH_STEP. Only one ingredient (Bowl of Seaweed Salad, Chef 400, TP) needs preparing; FULL comes from the Chef recipe's deeper tree. A player sees two layouts for the same kind of recipe.",
+   "P6 Mystic Coin origin placeholder (TP price exists)."
+  ],
+  "correctedEntries": null,
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": null,
+  "nonForgeRoute": null,
+  "notes": null
+ },
+ {
+  "page": "Gift of Aurene's Horn#recipe1",
+  "kind": "recheck",
+  "dataVerdict": "ok",
+  "pageVerdict": "issue",
+  "wikiRevision": 2540686,
+  "findings": [
+   "Page checks only; batch 2 data ok."
+  ],
+  "pageIssues": [
+   "P5 FULL fits (Poem, Gift of Research, Gift of the Mists all crafted).",
+   "P6 Mystic Runestone (100, account bound) origin is the OTHER placeholder while the wiki names 1 gold vendors (batch 2 gap); unless the price comes from verified-facts (it lists 79418 at 10000 copper), the page shows '?' for the largest cost."
+  ],
+  "correctedEntries": null,
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": null,
+  "nonForgeRoute": null,
+  "notes": null
+ },
+ {
+  "page": "Sabetha's Assaulter Crucible (Infused)#recipe1",
+  "kind": "recheck",
+  "dataVerdict": "ok",
+  "pageVerdict": "ok",
+  "wikiRevision": 3159690,
+  "findings": [
+   "Page checks only; batch 2 data ok (Glob of Ectoplasm vendor gap already reported)."
+  ],
+  "pageIssues": [
+   "P5 COMPACT fits by rule (Shard of Crystallized Mists Essence is a material-storage item); its own Forge recipe is optional.",
+   "P8 player sees the right inputs and a certain output; the Crucible itself costs Magnetite Shards + gold at a raid vendor."
+  ],
+  "correctedEntries": null,
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": null,
+  "nonForgeRoute": null,
+  "notes": null
+ }
+]

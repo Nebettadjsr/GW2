@@ -1,0 +1,589 @@
+[
+ {
+  "page": "Cured Thick Leather Square#recipe2",
+  "kind": "new",
+  "unit": "Cured Thick Leather Square [MATERIALS]",
+  "dataVerdict": "ok",
+  "pageVerdict": "ok",
+  "wikiRevision": 3116846,
+  "proposedLabel": null,
+  "findings": [
+   "D1 revision matches",
+   "D2 range 40-190 (wiki quantity/upper quantity), mean 86.34 (WIKI)",
+   "D3 250 Cured Rugged Leather Square, 1 Cured Thick Leather Square, 5 Pile of Incandescent Dust, 8 Philosopher's Stone - matches",
+   "D4 all leaves TP-tradeable material-storage items or Philosopher's Stone (Miyani, 1 Spirit Shard)",
+   "D5 none",
+   "D6 also refined from 4 Thick Leather Section (all leather crafters, 300); not random, so no concern"
+  ],
+  "pageIssues": [
+   "P1 no dropdown",
+   "P5 COMPACT fits (all material-storage / vendor items)",
+   "P6 none",
+   "P8 correct: range with average shown"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": null,
+  "nonForgeRoute": "also refined from 4 Thick Leather Section (all leather crafters, 300); not random, so no concern",
+  "notes": ""
+ },
+ {
+  "page": "Linen Scrap#recipe1",
+  "kind": "new",
+  "unit": "Linen Scrap [MATERIALS]",
+  "dataVerdict": "ok",
+  "pageVerdict": "ok",
+  "wikiRevision": 2589737,
+  "proposedLabel": null,
+  "findings": [
+   "D1 revision matches",
+   "D2 range 40-200 (wiki quantity/upper quantity), mean 86.34 (WIKI)",
+   "D3 250 Cotton Scrap, 1 Linen Scrap, 5 Pile of Radiant Dust, 3 Philosopher's Stone - matches",
+   "D4 all leaves TP-tradeable material-storage items or Philosopher's Stone (Miyani, 1 Spirit Shard)",
+   "D5 none",
+   "D6 none"
+  ],
+  "pageIssues": [
+   "P1 no dropdown",
+   "P5 COMPACT fits (all material-storage / vendor items)",
+   "P6 none",
+   "P8 correct: range with average shown"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": null,
+  "nonForgeRoute": null,
+  "notes": ""
+ },
+ {
+  "page": "Attuned Lost Seal of Usoku (Infused)#recipe1",
+  "kind": "new",
+  "unit": "Attuned Lost Seal of Usoku (Infused) [OTHER]",
+  "dataVerdict": "ok",
+  "pageVerdict": "ok",
+  "wikiRevision": 2809851,
+  "proposedLabel": "From infused ring · 1 Agonized Essence",
+  "findings": [
+   "D1 revision matches",
+   "D2 fixed 1 (prefix fixed Soldier)",
+   "D3 1 Lost Seal of Usoku (Infused), 1 Agonized Essence, 1 +1 Agony Infusion, 1 Philosopher's Stone - matches",
+   "D4 +1 Agony Infusion vendor Fractal Reliquary (catalogue has it); Agonized Essence known gap; Lost Seal (Infused) has its own Forge recipe",
+   "D5 none",
+   "D6 none"
+  ],
+  "pageIssues": [
+   "P1 siblings differ in the starting ring (infused vs attuned) and its add-ons; current 'From ...' labels tell it",
+   "P5 COMPACT_WITH_STEP fits (Lost Seal (Infused) is one Forge step)",
+   "P6 none new",
+   "P8 correct picture"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": "none (Soldier only)",
+  "nonForgeRoute": null,
+  "notes": ""
+ },
+ {
+  "page": "Attuned Lost Seal of Usoku (Infused)#recipe2",
+  "kind": "new",
+  "unit": "Attuned Lost Seal of Usoku (Infused) [OTHER]",
+  "dataVerdict": "ok",
+  "pageVerdict": "ok",
+  "wikiRevision": 2809851,
+  "proposedLabel": "From attuned ring · 1 Shard of Crystallized Mists Essence",
+  "findings": [
+   "D1 revision matches",
+   "D2 fixed 1",
+   "D3 1 Attuned Lost Seal of Usoku, 1 Shard of Crystallized Mists Essence, 3 Glob of Coagulated Mists Essence, 5 Vial of Condensed Mists Essence - matches",
+   "D4 Mists essences known gap (they form a Forge cycle)",
+   "D5 none",
+   "D6 none"
+  ],
+  "pageIssues": [
+   "P1 see recipe1",
+   "P5 COMPACT_WITH_STEP fits (Attuned Lost Seal is one Forge step; essence cycle does not count)",
+   "P8 correct picture"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": "none (Soldier only)",
+  "nonForgeRoute": null,
+  "notes": ""
+ },
+ {
+  "page": "Ancient Wood Log#recipe1",
+  "kind": "new",
+  "unit": "Ancient Wood Log [MATERIALS]",
+  "dataVerdict": "ok",
+  "pageVerdict": "ok",
+  "wikiRevision": 2378236,
+  "proposedLabel": null,
+  "findings": [
+   "D1 revision matches",
+   "D2 range 10-40 (wiki quantity/upper quantity), mean 18.92 (WIKI)",
+   "D3 250 Elder Wood Log, 1 Ancient Wood Log, 5 Pile of Crystalline Dust, 5 Philosopher's Stone - matches",
+   "D4 all leaves TP-tradeable material-storage items or Philosopher's Stone (Miyani, 1 Spirit Shard)",
+   "D5 none",
+   "D6 none"
+  ],
+  "pageIssues": [
+   "P1 no dropdown",
+   "P5 COMPACT fits (all material-storage / vendor items)",
+   "P6 none",
+   "P8 correct: range with average shown"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": null,
+  "nonForgeRoute": null,
+  "notes": ""
+ },
+ {
+  "page": "Charged Lodestone#recipe1",
+  "kind": "new",
+  "unit": "Charged Lodestone [MATERIALS]",
+  "dataVerdict": "ok",
+  "pageVerdict": "ok",
+  "wikiRevision": 2894646,
+  "proposedLabel": "Coin · 1 Bottle of Elonian Wine",
+  "findings": [
+   "D1 revision matches",
+   "D2 fixed 1 (wiki gives no quantity)",
+   "D3 2 Charged Core, 1 Bottle of Elonian Wine, 1 Pile of Crystalline Dust, 1 Mystic Crystal - matches",
+   "D4 Bottle of Elonian Wine Miyani 25s 4c (catalogue ok); Mystic Crystal Miyani 3 Spirit Shards; Charged Core/Dust TP",
+   "D5 none",
+   "D6 none"
+  ],
+  "pageIssues": [
+   "P1 siblings differ only in wine vs Mystic Binding Agent; current labels name it",
+   "P5 COMPACT fits (Charged Core is material storage = basic)",
+   "P8 correct picture"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": null,
+  "nonForgeRoute": null,
+  "notes": ""
+ },
+ {
+  "page": "Charged Lodestone#recipe2",
+  "kind": "new",
+  "unit": "Charged Lodestone [MATERIALS]",
+  "dataVerdict": "ok",
+  "pageVerdict": "ok",
+  "wikiRevision": 2894646,
+  "proposedLabel": "Laurels · 1 Mystic Binding Agent",
+  "findings": [
+   "D1 revision matches",
+   "D2 fixed 1",
+   "D3 2 Charged Core, 1 Mystic Binding Agent, 1 Pile of Crystalline Dust, 1 Mystic Crystal - matches",
+   "D4 Mystic Binding Agent laurel vendors 10 Laurels (catalogue ok)",
+   "D5 none",
+   "D6 none"
+  ],
+  "pageIssues": [
+   "P1 see recipe1",
+   "P5 COMPACT fits",
+   "P8 correct picture"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": null,
+  "nonForgeRoute": null,
+  "notes": ""
+ },
+ {
+  "page": "Soft Wood Log#recipe1",
+  "kind": "new",
+  "unit": "Soft Wood Log [MATERIALS]",
+  "dataVerdict": "ok",
+  "pageVerdict": "ok",
+  "wikiRevision": 3115738,
+  "proposedLabel": null,
+  "findings": [
+   "D1 revision matches",
+   "D2 range 40-200 (wiki quantity/upper quantity), mean 86.34 (WIKI)",
+   "D3 250 Green Wood Log, 1 Soft Wood Log, 5 Pile of Shimmering Dust, 1 Philosopher's Stone - matches",
+   "D4 all leaves TP-tradeable material-storage items or Philosopher's Stone (Miyani, 1 Spirit Shard)",
+   "D5 none",
+   "D6 none"
+  ],
+  "pageIssues": [
+   "P1 no dropdown",
+   "P5 COMPACT fits (all material-storage / vendor items)",
+   "P6 none",
+   "P8 correct: range with average shown"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [
+   {
+    "itemId": 19723,
+    "name": "Green Wood Log",
+    "wiki": "TP-tradeable (API flags: NoSalvage only); gathered from trees; catalogue acquisition is an OTHER placeholder"
+   }
+  ],
+  "discontinued": null,
+  "statVariants": null,
+  "nonForgeRoute": null,
+  "notes": ""
+ },
+ {
+  "page": "Mystical 9 Agony Infusion#recipe1",
+  "kind": "new",
+  "unit": "Mystical +9 Agony Infusion [OTHER]",
+  "dataVerdict": "ok",
+  "pageVerdict": "ok",
+  "wikiRevision": 2972315,
+  "proposedLabel": "Concentration · from 1 Mighty +9 Agony Infusion",
+  "findings": [
+   "D1 revision matches (page title 'Mystical 9 Agony Infusion', +9 via Correct title)",
+   "D2 fixed 1 Mystical +9 (+5 Concentration)",
+   "D3 2 Integrated Fractal Matrix, 150 Leaf Fossil, 1 Anthology of Heroes, 1 Mighty +9 Agony Infusion - matches wiki recipe 1",
+   "D4 Integrated Fractal Matrix BLING-9009 (catalogue ok); Anthology of Heroes Miyani 10 Spirit Shards (ok); Leaf Fossil TP but catalogue has OTHER placeholder; input +9 infusion: known +9 origin gap",
+   "D5 none",
+   "D6 also sold by INFUZ-5959 (Mistlock Observatory) for 3 +9 Agony Infusion + 20 Integrated Fractal Matrix; recipe is fixed, so no concern"
+  ],
+  "pageIssues": [
+   "P1 7 siblings differ only in the input +9 infusion; current label names it (stat label missing is known)",
+   "P5 FULL under old variant B; variant C gives COMPACT (only Forge-made ingredient is the input infusion, a known cycle) - fine",
+   "P8 correct: one Mystical infusion out per other-stat infusion in"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [
+   {
+    "itemId": 74328,
+    "name": "Leaf Fossil",
+    "wiki": "TP-tradeable (API flags: NoSalvage only); catalogue acquisition is an OTHER placeholder"
+   }
+  ],
+  "discontinued": null,
+  "statVariants": "input stat → Concentration",
+  "nonForgeRoute": "Vendor INFUZ-5959: 3 +9 Agony Infusion + 20 Integrated Fractal Matrix (not random, informational)",
+  "notes": ""
+ },
+ {
+  "page": "Mystical 9 Agony Infusion#recipe2",
+  "kind": "new",
+  "unit": "Mystical +9 Agony Infusion [OTHER]",
+  "dataVerdict": "ok",
+  "pageVerdict": "ok",
+  "wikiRevision": 2972315,
+  "proposedLabel": "Concentration · from 1 Precise +9 Agony Infusion",
+  "findings": [
+   "D1 revision matches (page title 'Mystical 9 Agony Infusion', +9 via Correct title)",
+   "D2 fixed 1 Mystical +9 (+5 Concentration)",
+   "D3 2 Integrated Fractal Matrix, 150 Leaf Fossil, 1 Anthology of Heroes, 1 Precise +9 Agony Infusion - matches wiki recipe 2",
+   "D4 Integrated Fractal Matrix BLING-9009 (catalogue ok); Anthology of Heroes Miyani 10 Spirit Shards (ok); Leaf Fossil TP but catalogue has OTHER placeholder; input +9 infusion: known +9 origin gap",
+   "D5 none",
+   "D6 also sold by INFUZ-5959 (Mistlock Observatory) for 3 +9 Agony Infusion + 20 Integrated Fractal Matrix; recipe is fixed, so no concern"
+  ],
+  "pageIssues": [
+   "P1 7 siblings differ only in the input +9 infusion; current label names it (stat label missing is known)",
+   "P5 FULL under old variant B; variant C gives COMPACT (only Forge-made ingredient is the input infusion, a known cycle) - fine",
+   "P8 correct: one Mystical infusion out per other-stat infusion in"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [
+   {
+    "itemId": 74328,
+    "name": "Leaf Fossil",
+    "wiki": "TP-tradeable (API flags: NoSalvage only); catalogue acquisition is an OTHER placeholder"
+   }
+  ],
+  "discontinued": null,
+  "statVariants": "input stat → Concentration",
+  "nonForgeRoute": "Vendor INFUZ-5959: 3 +9 Agony Infusion + 20 Integrated Fractal Matrix (not random, informational)",
+  "notes": ""
+ },
+ {
+  "page": "Mystical 9 Agony Infusion#recipe3",
+  "kind": "new",
+  "unit": "Mystical +9 Agony Infusion [OTHER]",
+  "dataVerdict": "ok",
+  "pageVerdict": "ok",
+  "wikiRevision": 2972315,
+  "proposedLabel": "Concentration · from 1 Malign +9 Agony Infusion",
+  "findings": [
+   "D1 revision matches (page title 'Mystical 9 Agony Infusion', +9 via Correct title)",
+   "D2 fixed 1 Mystical +9 (+5 Concentration)",
+   "D3 2 Integrated Fractal Matrix, 150 Leaf Fossil, 1 Anthology of Heroes, 1 Malign +9 Agony Infusion - matches wiki recipe 3",
+   "D4 Integrated Fractal Matrix BLING-9009 (catalogue ok); Anthology of Heroes Miyani 10 Spirit Shards (ok); Leaf Fossil TP but catalogue has OTHER placeholder; input +9 infusion: known +9 origin gap",
+   "D5 none",
+   "D6 also sold by INFUZ-5959 (Mistlock Observatory) for 3 +9 Agony Infusion + 20 Integrated Fractal Matrix; recipe is fixed, so no concern"
+  ],
+  "pageIssues": [
+   "P1 7 siblings differ only in the input +9 infusion; current label names it (stat label missing is known)",
+   "P5 FULL under old variant B; variant C gives COMPACT (only Forge-made ingredient is the input infusion, a known cycle) - fine",
+   "P8 correct: one Mystical infusion out per other-stat infusion in"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [
+   {
+    "itemId": 74328,
+    "name": "Leaf Fossil",
+    "wiki": "TP-tradeable (API flags: NoSalvage only); catalogue acquisition is an OTHER placeholder"
+   }
+  ],
+  "discontinued": null,
+  "statVariants": "input stat → Concentration",
+  "nonForgeRoute": "Vendor INFUZ-5959: 3 +9 Agony Infusion + 20 Integrated Fractal Matrix (not random, informational)",
+  "notes": ""
+ },
+ {
+  "page": "Mystical 9 Agony Infusion#recipe4",
+  "kind": "new",
+  "unit": "Mystical +9 Agony Infusion [OTHER]",
+  "dataVerdict": "ok",
+  "pageVerdict": "ok",
+  "wikiRevision": 2972315,
+  "proposedLabel": "Concentration · from 1 Resilient +9 Agony Infusion",
+  "findings": [
+   "D1 revision matches (page title 'Mystical 9 Agony Infusion', +9 via Correct title)",
+   "D2 fixed 1 Mystical +9 (+5 Concentration)",
+   "D3 2 Integrated Fractal Matrix, 150 Leaf Fossil, 1 Anthology of Heroes, 1 Resilient +9 Agony Infusion - matches wiki recipe 4",
+   "D4 Integrated Fractal Matrix BLING-9009 (catalogue ok); Anthology of Heroes Miyani 10 Spirit Shards (ok); Leaf Fossil TP but catalogue has OTHER placeholder; input +9 infusion: known +9 origin gap",
+   "D5 none",
+   "D6 also sold by INFUZ-5959 (Mistlock Observatory) for 3 +9 Agony Infusion + 20 Integrated Fractal Matrix; recipe is fixed, so no concern"
+  ],
+  "pageIssues": [
+   "P1 7 siblings differ only in the input +9 infusion; current label names it (stat label missing is known)",
+   "P5 FULL under old variant B; variant C gives COMPACT (only Forge-made ingredient is the input infusion, a known cycle) - fine",
+   "P8 correct: one Mystical infusion out per other-stat infusion in"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [
+   {
+    "itemId": 74328,
+    "name": "Leaf Fossil",
+    "wiki": "TP-tradeable (API flags: NoSalvage only); catalogue acquisition is an OTHER placeholder"
+   }
+  ],
+  "discontinued": null,
+  "statVariants": "input stat → Concentration",
+  "nonForgeRoute": "Vendor INFUZ-5959: 3 +9 Agony Infusion + 20 Integrated Fractal Matrix (not random, informational)",
+  "notes": ""
+ },
+ {
+  "page": "Mystical 9 Agony Infusion#recipe5",
+  "kind": "new",
+  "unit": "Mystical +9 Agony Infusion [OTHER]",
+  "dataVerdict": "ok",
+  "pageVerdict": "ok",
+  "wikiRevision": 2972315,
+  "proposedLabel": "Concentration · from 1 Vital +9 Agony Infusion",
+  "findings": [
+   "D1 revision matches (page title 'Mystical 9 Agony Infusion', +9 via Correct title)",
+   "D2 fixed 1 Mystical +9 (+5 Concentration)",
+   "D3 2 Integrated Fractal Matrix, 150 Leaf Fossil, 1 Anthology of Heroes, 1 Vital +9 Agony Infusion - matches wiki recipe 5",
+   "D4 Integrated Fractal Matrix BLING-9009 (catalogue ok); Anthology of Heroes Miyani 10 Spirit Shards (ok); Leaf Fossil TP but catalogue has OTHER placeholder; input +9 infusion: known +9 origin gap",
+   "D5 none",
+   "D6 also sold by INFUZ-5959 (Mistlock Observatory) for 3 +9 Agony Infusion + 20 Integrated Fractal Matrix; recipe is fixed, so no concern"
+  ],
+  "pageIssues": [
+   "P1 7 siblings differ only in the input +9 infusion; current label names it (stat label missing is known)",
+   "P5 FULL under old variant B; variant C gives COMPACT (only Forge-made ingredient is the input infusion, a known cycle) - fine",
+   "P8 correct: one Mystical infusion out per other-stat infusion in"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [
+   {
+    "itemId": 74328,
+    "name": "Leaf Fossil",
+    "wiki": "TP-tradeable (API flags: NoSalvage only); catalogue acquisition is an OTHER placeholder"
+   }
+  ],
+  "discontinued": null,
+  "statVariants": "input stat → Concentration",
+  "nonForgeRoute": "Vendor INFUZ-5959: 3 +9 Agony Infusion + 20 Integrated Fractal Matrix (not random, informational)",
+  "notes": ""
+ },
+ {
+  "page": "Mystical 9 Agony Infusion#recipe6",
+  "kind": "new",
+  "unit": "Mystical +9 Agony Infusion [OTHER]",
+  "dataVerdict": "ok",
+  "pageVerdict": "ok",
+  "wikiRevision": 2972315,
+  "proposedLabel": "Concentration · from 1 Healing +9 Agony Infusion",
+  "findings": [
+   "D1 revision matches (page title 'Mystical 9 Agony Infusion', +9 via Correct title)",
+   "D2 fixed 1 Mystical +9 (+5 Concentration)",
+   "D3 2 Integrated Fractal Matrix, 150 Leaf Fossil, 1 Anthology of Heroes, 1 Healing +9 Agony Infusion - matches wiki recipe 6",
+   "D4 Integrated Fractal Matrix BLING-9009 (catalogue ok); Anthology of Heroes Miyani 10 Spirit Shards (ok); Leaf Fossil TP but catalogue has OTHER placeholder; input +9 infusion: known +9 origin gap",
+   "D5 none",
+   "D6 also sold by INFUZ-5959 (Mistlock Observatory) for 3 +9 Agony Infusion + 20 Integrated Fractal Matrix; recipe is fixed, so no concern"
+  ],
+  "pageIssues": [
+   "P1 7 siblings differ only in the input +9 infusion; current label names it (stat label missing is known)",
+   "P5 FULL under old variant B; variant C gives COMPACT (only Forge-made ingredient is the input infusion, a known cycle) - fine",
+   "P8 correct: one Mystical infusion out per other-stat infusion in"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [
+   {
+    "itemId": 74328,
+    "name": "Leaf Fossil",
+    "wiki": "TP-tradeable (API flags: NoSalvage only); catalogue acquisition is an OTHER placeholder"
+   }
+  ],
+  "discontinued": null,
+  "statVariants": "input stat → Concentration",
+  "nonForgeRoute": "Vendor INFUZ-5959: 3 +9 Agony Infusion + 20 Integrated Fractal Matrix (not random, informational)",
+  "notes": ""
+ },
+ {
+  "page": "Mystical 9 Agony Infusion#recipe7",
+  "kind": "new",
+  "unit": "Mystical +9 Agony Infusion [OTHER]",
+  "dataVerdict": "ok",
+  "pageVerdict": "ok",
+  "wikiRevision": 2972315,
+  "proposedLabel": "Concentration · from 1 Spiteful +9 Agony Infusion",
+  "findings": [
+   "D1 revision matches (page title 'Mystical 9 Agony Infusion', +9 via Correct title)",
+   "D2 fixed 1 Mystical +9 (+5 Concentration)",
+   "D3 2 Integrated Fractal Matrix, 150 Leaf Fossil, 1 Anthology of Heroes, 1 Spiteful +9 Agony Infusion - matches wiki recipe 7",
+   "D4 Integrated Fractal Matrix BLING-9009 (catalogue ok); Anthology of Heroes Miyani 10 Spirit Shards (ok); Leaf Fossil TP but catalogue has OTHER placeholder; input +9 infusion: known +9 origin gap",
+   "D5 none",
+   "D6 also sold by INFUZ-5959 (Mistlock Observatory) for 3 +9 Agony Infusion + 20 Integrated Fractal Matrix; recipe is fixed, so no concern"
+  ],
+  "pageIssues": [
+   "P1 7 siblings differ only in the input +9 infusion; current label names it (stat label missing is known)",
+   "P5 FULL under old variant B; variant C gives COMPACT (only Forge-made ingredient is the input infusion, a known cycle) - fine",
+   "P8 correct: one Mystical infusion out per other-stat infusion in"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [
+   {
+    "itemId": 74328,
+    "name": "Leaf Fossil",
+    "wiki": "TP-tradeable (API flags: NoSalvage only); catalogue acquisition is an OTHER placeholder"
+   }
+  ],
+  "discontinued": null,
+  "statVariants": "input stat → Concentration",
+  "nonForgeRoute": "Vendor INFUZ-5959: 3 +9 Agony Infusion + 20 Integrated Fractal Matrix (not random, informational)",
+  "notes": ""
+ },
+ {
+  "page": "Bolt of Wool#recipe2",
+  "kind": "new",
+  "unit": "Bolt of Wool [MATERIALS]",
+  "dataVerdict": "ok",
+  "pageVerdict": "ok",
+  "wikiRevision": 1468101,
+  "proposedLabel": null,
+  "findings": [
+   "D1 revision matches",
+   "D2 range 40-200 (wiki quantity/upper quantity), mean 86.34 (WIKI)",
+   "D3 250 Bolt of Jute, 1 Bolt of Wool, 5 Pile of Shimmering Dust, 2 Philosopher's Stone - matches",
+   "D4 all leaves TP-tradeable material-storage items or Philosopher's Stone (Miyani, 1 Spirit Shard)",
+   "D5 none",
+   "D6 also refined from 2 Wool Scrap (75); not random"
+  ],
+  "pageIssues": [
+   "P1 no dropdown",
+   "P5 COMPACT fits (all material-storage / vendor items)",
+   "P6 none",
+   "P8 correct: range with average shown"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": null,
+  "nonForgeRoute": "also refined from 2 Wool Scrap (75); not random",
+  "notes": ""
+ },
+ {
+  "page": "Attuned Defender's Besieger Ring (Infused)#recipe1",
+  "kind": "new",
+  "unit": "Attuned Defender's Besieger Ring (Infused) [OTHER]",
+  "dataVerdict": "ok",
+  "pageVerdict": "ok",
+  "wikiRevision": 2700662,
+  "proposedLabel": "From infused ring · 1 Agonized Essence",
+  "findings": [
+   "D1 revision matches",
+   "D2 fixed 1, stat-preserving (prefix selectable; stats kept from input ring)",
+   "D3 1 Defender's Besieger Ring (Infused), 1 Agonized Essence, 1 +1 Agony Infusion, 1 Philosopher's Stone - matches",
+   "D4 +1 Agony Infusion vendor ok; Agonized Essence known gap",
+   "D5 none",
+   "D6 none"
+  ],
+  "pageIssues": [
+   "P1 siblings differ in starting ring (infused vs attuned); current labels tell it",
+   "P5 COMPACT_WITH_STEP fits",
+   "P8 correct picture"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": "selectable prefix, kept from input",
+  "nonForgeRoute": null,
+  "notes": ""
+ },
+ {
+  "page": "Attuned Defender's Besieger Ring (Infused)#recipe2",
+  "kind": "new",
+  "unit": "Attuned Defender's Besieger Ring (Infused) [OTHER]",
+  "dataVerdict": "ok",
+  "pageVerdict": "ok",
+  "wikiRevision": 2700662,
+  "proposedLabel": "From attuned ring · 1 Shard of Crystallized Mists Essence",
+  "findings": [
+   "D1 revision matches",
+   "D2 fixed 1, stats kept",
+   "D3 1 Attuned Defender's Besieger Ring, 1 Shard, 3 Glob, 5 Vial Mists Essence - matches",
+   "D4 Mists essences known gap",
+   "D5 none",
+   "D6 none"
+  ],
+  "pageIssues": [
+   "P1 see recipe1",
+   "P5 COMPACT_WITH_STEP fits (essence cycle does not count)",
+   "P8 correct picture"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": "selectable prefix, kept from input",
+  "nonForgeRoute": null,
+  "notes": ""
+ },
+ {
+  "page": "Mithril Ore#recipe1",
+  "kind": "new",
+  "unit": "Mithril Ore [MATERIALS]",
+  "dataVerdict": "ok",
+  "pageVerdict": "ok",
+  "wikiRevision": 2289816,
+  "proposedLabel": null,
+  "findings": [
+   "D1 revision matches",
+   "D2 range 40-200 (wiki quantity/upper quantity), mean 86.34 (WIKI)",
+   "D3 250 Platinum Ore, 1 Mithril Ore, 5 Pile of Incandescent Dust, 4 Philosopher's Stone - matches",
+   "D4 all leaves TP-tradeable material-storage items or Philosopher's Stone (Miyani, 1 Spirit Shard)",
+   "D5 none",
+   "D6 none"
+  ],
+  "pageIssues": [
+   "P1 no dropdown",
+   "P5 COMPACT fits (all material-storage / vendor items)",
+   "P6 none",
+   "P8 correct: range with average shown"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": null,
+  "nonForgeRoute": null,
+  "notes": ""
+ }
+]

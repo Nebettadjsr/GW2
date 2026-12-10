@@ -1,0 +1,555 @@
+[
+ {
+  "page": "Attuned Barbed Signet (Infused)#recipe1",
+  "kind": "new",
+  "unit": "Attuned Barbed Signet (Infused) [OTHER]",
+  "dataVerdict": "ok",
+  "pageVerdict": "ok",
+  "wikiRevision": 2809830,
+  "proposedLabel": "Infused ring · 1 Agonized Essence",
+  "findings": [
+   "D1 revision matches",
+   "D2 fixed 1",
+   "D3 1 Barbed Signet (Infused), 1 Agonized Essence, 1 +1 Agony Infusion, 1 Philosopher's Stone - matches wiki",
+   "D4 +1 Agony Infusion vendor (Fractal Reliquary 25 Fractal Relic), Philosopher's Stone vendor; Agonized Essence known",
+   "D5 none",
+   "D6 none (only Forge routes)"
+  ],
+  "pageIssues": [
+   "P1 siblings differ in the starting ring (infused vs attuned) and the add-ins; current 'From ...' label tells it",
+   "P5 COMPACT_WITH_STEP fits (one Forge step: Barbed Signet (Infused))",
+   "P8 ok: one ring in, same ring attuned out"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": "fixed prefix Rampager (single output id 74343)",
+  "nonForgeRoute": null,
+  "notes": ""
+ },
+ {
+  "page": "Attuned Barbed Signet (Infused)#recipe2",
+  "kind": "new",
+  "unit": "Attuned Barbed Signet (Infused) [OTHER]",
+  "dataVerdict": "ok",
+  "pageVerdict": "ok",
+  "wikiRevision": 2809830,
+  "proposedLabel": "Attuned ring · 5 Vial of Condensed Mists Essence",
+  "findings": [
+   "D1 revision matches",
+   "D2 fixed 1",
+   "D3 1 Attuned Barbed Signet, 1 Shard of Crystallized Mists Essence, 3 Glob of Coagulated Mists Essence, 5 Vial of Condensed Mists Essence - matches wiki",
+   "D4 Mists essences known",
+   "D5 none",
+   "D6 none"
+  ],
+  "pageIssues": [
+   "P1 see recipe1; label tells the difference",
+   "P5 COMPACT_WITH_STEP fits (one Forge step: Attuned Barbed Signet; Mists essences are material storage / cycle)",
+   "P8 ok"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": "fixed prefix Rampager (single output id 74343)",
+  "nonForgeRoute": null,
+  "notes": ""
+ },
+ {
+  "page": "Attuned Gift of the Hidden Scion (Infused)#recipe1",
+  "kind": "new",
+  "unit": "Attuned Gift of the Hidden Scion (Infused) [OTHER]",
+  "dataVerdict": "ok",
+  "pageVerdict": "ok",
+  "wikiRevision": 2102606,
+  "proposedLabel": "Infused ring · 1 Agonized Essence",
+  "findings": [
+   "D1 revision matches",
+   "D2 fixed 1",
+   "D3 1 Gift of the Hidden Scion (Infused), 1 Agonized Essence, 1 +1 Agony Infusion, 1 Philosopher's Stone - matches wiki",
+   "D4 +1 Agony Infusion vendor (Fractal Reliquary 25 Fractal Relic), Philosopher's Stone vendor; Agonized Essence known",
+   "D5 none",
+   "D6 none (only Forge routes)"
+  ],
+  "pageIssues": [
+   "P1 siblings differ in the starting ring (infused vs attuned) and the add-ins; current 'From ...' label tells it",
+   "P5 COMPACT_WITH_STEP fits (one Forge step: Gift of the Hidden Scion (Infused))",
+   "P8 ok: one ring in, same ring attuned out"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": "fixed prefix Grieving (single output id 84577)",
+  "nonForgeRoute": null,
+  "notes": ""
+ },
+ {
+  "page": "Attuned Gift of the Hidden Scion (Infused)#recipe2",
+  "kind": "new",
+  "unit": "Attuned Gift of the Hidden Scion (Infused) [OTHER]",
+  "dataVerdict": "ok",
+  "pageVerdict": "ok",
+  "wikiRevision": 2102606,
+  "proposedLabel": "Attuned ring · 5 Vial of Condensed Mists Essence",
+  "findings": [
+   "D1 revision matches",
+   "D2 fixed 1",
+   "D3 1 Attuned Gift of the Hidden Scion, 1 Shard of Crystallized Mists Essence, 3 Glob of Coagulated Mists Essence, 5 Vial of Condensed Mists Essence - matches wiki",
+   "D4 Mists essences known",
+   "D5 none",
+   "D6 none"
+  ],
+  "pageIssues": [
+   "P1 see recipe1; label tells the difference",
+   "P5 COMPACT_WITH_STEP fits (one Forge step: Attuned Gift of the Hidden Scion; Mists essences are material storage / cycle)",
+   "P8 ok"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": "fixed prefix Grieving (single output id 84577)",
+  "nonForgeRoute": null,
+  "notes": ""
+ },
+ {
+  "page": "Attuned Ring of Rebirth (Infused)#recipe1",
+  "kind": "new",
+  "unit": "Attuned Ring of Rebirth (Infused) [OTHER]",
+  "dataVerdict": "ok",
+  "pageVerdict": "ok",
+  "wikiRevision": 2700731,
+  "proposedLabel": "Infused ring · 1 Agonized Essence",
+  "findings": [
+   "D1 revision matches",
+   "D2 fixed 1",
+   "D3 1 Ring of Rebirth (Infused), 1 Agonized Essence, 1 +1 Agony Infusion, 1 Philosopher's Stone - matches wiki",
+   "D4 +1 Agony Infusion vendor (Fractal Reliquary 25 Fractal Relic), Philosopher's Stone vendor; Agonized Essence known",
+   "D5 none",
+   "D6 none (only Forge routes)",
+   "D1 note: wiki marks this recipe as 'a hard-coded, educated guess. This is NOT pulled from the api'; same pattern as all other attuned (infused) rings"
+  ],
+  "pageIssues": [
+   "P1 siblings differ in the starting ring (infused vs attuned) and the add-ins; current 'From ...' label tells it",
+   "P5 COMPACT_WITH_STEP fits (one Forge step: Ring of Rebirth (Infused))",
+   "P8 ok: one ring in, same ring attuned out"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": "selectable prefix (Dragon's, Ritualist's); stats kept from the input ring, single output id 97237",
+  "nonForgeRoute": null,
+  "notes": ""
+ },
+ {
+  "page": "Attuned Ring of Rebirth (Infused)#recipe2",
+  "kind": "new",
+  "unit": "Attuned Ring of Rebirth (Infused) [OTHER]",
+  "dataVerdict": "ok",
+  "pageVerdict": "ok",
+  "wikiRevision": 2700731,
+  "proposedLabel": "Attuned ring · 5 Vial of Condensed Mists Essence",
+  "findings": [
+   "D1 revision matches",
+   "D2 fixed 1",
+   "D3 1 Attuned Ring of Rebirth, 1 Shard of Crystallized Mists Essence, 3 Glob of Coagulated Mists Essence, 5 Vial of Condensed Mists Essence - matches wiki",
+   "D4 Mists essences known",
+   "D5 none",
+   "D6 none",
+   "D1 note: wiki marks this recipe as 'a hard-coded, educated guess. This is NOT pulled from the api'; same pattern as all other attuned (infused) rings"
+  ],
+  "pageIssues": [
+   "P1 see recipe1; label tells the difference",
+   "P5 COMPACT_WITH_STEP fits (one Forge step: Attuned Ring of Rebirth; Mists essences are material storage / cycle)",
+   "P8 ok"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": "selectable prefix (Dragon's, Ritualist's); stats kept from the input ring, single output id 97237",
+  "nonForgeRoute": null,
+  "notes": ""
+ },
+ {
+  "page": "Attuned Difluorite Band (Infused)#recipe1",
+  "kind": "new",
+  "unit": "Attuned Difluorite Band (Infused) [OTHER]",
+  "dataVerdict": "ok",
+  "pageVerdict": "ok",
+  "wikiRevision": 2809840,
+  "proposedLabel": "Infused ring · 1 Agonized Essence",
+  "findings": [
+   "D1 revision matches",
+   "D2 fixed 1",
+   "D3 1 Difluorite Band (Infused), 1 Agonized Essence, 1 +1 Agony Infusion, 1 Philosopher's Stone - matches wiki",
+   "D4 +1 Agony Infusion vendor (Fractal Reliquary 25 Fractal Relic), Philosopher's Stone vendor; Agonized Essence known",
+   "D5 none",
+   "D6 none (only Forge routes)"
+  ],
+  "pageIssues": [
+   "P1 siblings differ in the starting ring (infused vs attuned) and the add-ins; current 'From ...' label tells it",
+   "P5 COMPACT_WITH_STEP fits (one Forge step: Difluorite Band (Infused))",
+   "P8 ok: one ring in, same ring attuned out"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": "selectable prefix (all ascended trinket); stats kept from the input ring, single output id 87030",
+  "nonForgeRoute": null,
+  "notes": ""
+ },
+ {
+  "page": "Attuned Difluorite Band (Infused)#recipe2",
+  "kind": "new",
+  "unit": "Attuned Difluorite Band (Infused) [OTHER]",
+  "dataVerdict": "ok",
+  "pageVerdict": "ok",
+  "wikiRevision": 2809840,
+  "proposedLabel": "Attuned ring · 5 Vial of Condensed Mists Essence",
+  "findings": [
+   "D1 revision matches",
+   "D2 fixed 1",
+   "D3 1 Attuned Difluorite Band, 1 Shard of Crystallized Mists Essence, 3 Glob of Coagulated Mists Essence, 5 Vial of Condensed Mists Essence - matches wiki",
+   "D4 Mists essences known",
+   "D5 none",
+   "D6 none"
+  ],
+  "pageIssues": [
+   "P1 see recipe1; label tells the difference",
+   "P5 COMPACT_WITH_STEP fits (one Forge step: Attuned Difluorite Band; Mists essences are material storage / cycle)",
+   "P8 ok"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": "selectable prefix (all ascended trinket); stats kept from the input ring, single output id 87030",
+  "nonForgeRoute": null,
+  "notes": ""
+ },
+ {
+  "page": "Attuned Malicious Woven Band (Infused)#recipe1",
+  "kind": "new",
+  "unit": "Attuned Malicious Woven Band (Infused) [OTHER]",
+  "dataVerdict": "ok",
+  "pageVerdict": "ok",
+  "wikiRevision": 2700700,
+  "proposedLabel": "Infused ring · 1 Agonized Essence",
+  "findings": [
+   "D1 revision matches",
+   "D2 fixed 1",
+   "D3 1 Malicious Woven Band (Infused), 1 Agonized Essence, 1 +1 Agony Infusion, 1 Philosopher's Stone - matches wiki",
+   "D4 +1 Agony Infusion vendor (Fractal Reliquary 25 Fractal Relic), Philosopher's Stone vendor; Agonized Essence known",
+   "D5 none",
+   "D6 none (only Forge routes)"
+  ],
+  "pageIssues": [
+   "P1 siblings differ in the starting ring (infused vs attuned) and the add-ins; current 'From ...' label tells it",
+   "P5 COMPACT_WITH_STEP fits (one Forge step: Malicious Woven Band (Infused))",
+   "P8 ok: one ring in, same ring attuned out"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": "selectable prefix (all malicious); stats kept from the input ring, single output id 77890",
+  "nonForgeRoute": null,
+  "notes": ""
+ },
+ {
+  "page": "Attuned Malicious Woven Band (Infused)#recipe2",
+  "kind": "new",
+  "unit": "Attuned Malicious Woven Band (Infused) [OTHER]",
+  "dataVerdict": "ok",
+  "pageVerdict": "ok",
+  "wikiRevision": 2700700,
+  "proposedLabel": "Attuned ring · 5 Vial of Condensed Mists Essence",
+  "findings": [
+   "D1 revision matches",
+   "D2 fixed 1",
+   "D3 1 Attuned Malicious Woven Band, 1 Shard of Crystallized Mists Essence, 3 Glob of Coagulated Mists Essence, 5 Vial of Condensed Mists Essence - matches wiki",
+   "D4 Mists essences known",
+   "D5 none",
+   "D6 none"
+  ],
+  "pageIssues": [
+   "P1 see recipe1; label tells the difference",
+   "P5 COMPACT_WITH_STEP fits (one Forge step: Attuned Malicious Woven Band; Mists essences are material storage / cycle)",
+   "P8 ok"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": "selectable prefix (all malicious); stats kept from the input ring, single output id 77890",
+  "nonForgeRoute": null,
+  "notes": ""
+ },
+ {
+  "page": "Verdarach#recipe1",
+  "kind": "new",
+  "unit": "Verdarach [WEAPONS]",
+  "dataVerdict": "ok",
+  "pageVerdict": "ok",
+  "wikiRevision": 3086045,
+  "proposedLabel": "Maguuma · Gift of Maguuma Mastery",
+  "findings": [
+   "D1 revision matches",
+   "D2 fixed 1",
+   "D3 1 Call of the Void, 1 Gift of Verdarach, 1 Mystic Tribute, 1 Gift of Maguuma Mastery - matches",
+   "D4 Call of the Void: Huntsman crafting (CRAFTING acquisition present); gifts/tribute have Forge recipes",
+   "D5 none",
+   "D6 none (legendary, Forge only)"
+  ],
+  "pageIssues": [
+   "P1 siblings differ only in the mastery gift (Maguuma vs Desert, wiki 'alternatives=y'); current label tells it",
+   "P5 FULL fits (Gift of Verdarach, Mystic Tribute, Gift of Maguuma Mastery are Forge-made)",
+   "P8 ok"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": "selectable prefix (all legendary), single output id",
+  "nonForgeRoute": null,
+  "notes": ""
+ },
+ {
+  "page": "Verdarach#recipe2",
+  "kind": "new",
+  "unit": "Verdarach [WEAPONS]",
+  "dataVerdict": "ok",
+  "pageVerdict": "ok",
+  "wikiRevision": 3086045,
+  "proposedLabel": "Desert · Gift of Desert Mastery",
+  "findings": [
+   "D1 revision matches",
+   "D2 fixed 1",
+   "D3 1 Call of the Void, 1 Gift of Verdarach, 1 Mystic Tribute, 1 Gift of Desert Mastery - matches",
+   "D4 as recipe1",
+   "D5 none",
+   "D6 none"
+  ],
+  "pageIssues": [
+   "P1 see recipe1",
+   "P5 FULL fits",
+   "P8 ok"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": "selectable prefix (all legendary), single output id",
+  "nonForgeRoute": null,
+  "notes": ""
+ },
+ {
+  "page": "Obsidian Shard#recipe1",
+  "kind": "new",
+  "unit": "Obsidian Shard [MATERIALS]",
+  "dataVerdict": "fixed",
+  "pageVerdict": "issue",
+  "wikiRevision": 2900656,
+  "proposedLabel": "3, 5 or 15 · 1 Mini Risen Priest of Balthazar",
+  "findings": [
+   "D1 revision matches",
+   "D2 DISCRETE, not a range: wiki 'quantity = 3 | upper quantity = 15' plus note 'The Mini Risen Priest of Balthazar Mystic Forge recipe has an estimated 12% chance to yield 5 shards, and a 3% chance to yield 15 shards, instead of the normal 3 shards.' Mini page: 'can yield 3, 5, or 15 Obsidian Shards.' Catalogue has MIDPOINT mean 9 (min 3, max 15); expected value is 0.85*3+0.12*5+0.03*15 = 3.6",
+   "D3 1 Obsidian Shard, 1 Mystic Coin, 1 Pile of Putrid Essence, 1 Mini Risen Priest of Balthazar - matches",
+   "D4 Mystic Coin and Pile of Putrid Essence (has Forge recipes) fine; Mini Risen Priest is account bound, catalogue acquisition is an OTHER placeholder; Obsidian Shard (self-ingredient, account bound) has empty acquisition although widely sold",
+   "D5 none",
+   "D6 Obsidian Shard is sold by many vendors (Laurel Merchant 3 for 3 Laurels, Fractal Reliquary 3 for 25 Fractal Relics, karma/mastery vendors): the certain route; the Forge recipe is a gamble that mostly returns 3"
+  ],
+  "pageIssues": [
+   "P6/P8 page shows an average of ~9 (midpoint) and a 3-15 range; real outcome is 3 (85%), 5 (12%) or 15 (3%), average ~3.6, so the player is told the recipe is ~2.5x better than it is",
+   "P5 COMPACT fits",
+   "P1 no siblings"
+  ],
+  "correctedEntries": [
+   {
+    "page": "Obsidian Shard#recipe1",
+    "outputItemId": 19925,
+    "ingredients": [
+     [
+      19925,
+      1
+     ],
+     [
+      19976,
+      1
+     ],
+     [
+      24335,
+      1
+     ],
+     [
+      39090,
+      1
+     ]
+    ],
+    "outputKind": "DISCRETE",
+    "amounts": [
+     3,
+     5,
+     15
+    ],
+    "probabilities": [
+     0.85,
+     0.12,
+     0.03
+    ],
+    "expectedMean": "3.6",
+    "note": "The Mini Risen Priest of Balthazar Mystic Forge recipe has an estimated 12% chance to yield 5 shards, and a 3% chance to yield 15 shards, instead of the normal 3 shards."
+   }
+  ],
+  "acquisitionGaps": [
+   {
+    "itemId": 39090,
+    "name": "Mini Risen Priest of Balthazar",
+    "wiki": "https://wiki.guildwars2.com/wiki/Mini_Risen_Priest_of_Balthazar ('Random drop from mobs in Orr'; account bound, not TP; catalogue acquisition is an OTHER placeholder)"
+   },
+   {
+    "itemId": 19925,
+    "name": "Obsidian Shard",
+    "wiki": "https://wiki.guildwars2.com/wiki/Obsidian_Shard (Sold by: Laurel Merchant / Guest Elder / Jale etc. 3 for 3 Laurels, Fractal Reliquary 3 for 25 Fractal Relics, mastery and karma vendors; account bound; catalogue acquisition empty)"
+   }
+  ],
+  "discontinued": null,
+  "statVariants": null,
+  "nonForgeRoute": "Vendors (Laurel Merchant, Fractal Reliquary, karma/mastery vendors) sell Obsidian Shard directly",
+  "notes": "Not the known dust-promotion midpoint issue: here the amounts are discrete 3/5/15 with stated odds."
+ },
+ {
+  "page": "Destroyer Lodestone#recipe1",
+  "kind": "new",
+  "unit": "Destroyer Lodestone [MATERIALS]",
+  "dataVerdict": "ok",
+  "pageVerdict": "ok",
+  "wikiRevision": 2818100,
+  "proposedLabel": "Coin · 1 Bottle of Elonian Wine",
+  "findings": [
+   "D1 revision matches",
+   "D2 fixed 1 (wiki no quantity)",
+   "D3 2 Destroyer Core, 1 Bottle of Elonian Wine, 1 Pile of Crystalline Dust, 1 Mystic Crystal - matches",
+   "D4 wine/crystal vendors; core and dust TP and Forge-promotable",
+   "D5 none",
+   "D6 TP-tradeable; not random"
+  ],
+  "pageIssues": [
+   "P1 siblings differ only in wine vs Mystic Binding Agent; current label tells it",
+   "P5 COMPACT fits (material-storage items are basic)",
+   "P8 ok"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": null,
+  "nonForgeRoute": null,
+  "notes": ""
+ },
+ {
+  "page": "Destroyer Lodestone#recipe2",
+  "kind": "new",
+  "unit": "Destroyer Lodestone [MATERIALS]",
+  "dataVerdict": "ok",
+  "pageVerdict": "ok",
+  "wikiRevision": 2818100,
+  "proposedLabel": "Laurel · 1 Mystic Binding Agent",
+  "findings": [
+   "D1 revision matches",
+   "D2 fixed 1; Mystic Binding Agent page: '2 cores into 1 lodestone'",
+   "D3 2 Destroyer Core, 1 Mystic Binding Agent, 1 Pile of Crystalline Dust, 1 Mystic Crystal - matches",
+   "D4 Mystic Binding Agent laurel vendors (acquisition present)",
+   "D5 none",
+   "D6 as recipe1"
+  ],
+  "pageIssues": [
+   "P1 see recipe1",
+   "P5 COMPACT fits",
+   "P8 ok"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": null,
+  "nonForgeRoute": null,
+  "notes": ""
+ },
+ {
+  "page": "Pile of Foul Essence#recipe1",
+  "kind": "new",
+  "unit": "Pile of Foul Essence [MATERIALS]",
+  "dataVerdict": "ok",
+  "pageVerdict": "ok",
+  "wikiRevision": 1684306,
+  "proposedLabel": "1 each · 1 Bottle of Elonian Wine",
+  "findings": [
+   "D1 revision matches",
+   "D2 fixed 1",
+   "D3 2 Pile of Soiled Essence, 1 Bottle of Elonian Wine, 1 Pile of Radiant Dust, 1 Mystic Crystal - matches",
+   "D4 Soiled Essence TP-tradeable (catalogue OTHER placeholder, TP covers it); wine/crystal vendors",
+   "D5 none",
+   "D6 TP-tradeable"
+  ],
+  "pageIssues": [
+   "P1 siblings differ in batch size and wine vs Binding Agent; current label tells it",
+   "P5 COMPACT fits",
+   "P8 ok"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": null,
+  "nonForgeRoute": null,
+  "notes": ""
+ },
+ {
+  "page": "Pile of Foul Essence#recipe2",
+  "kind": "new",
+  "unit": "Pile of Foul Essence [MATERIALS]",
+  "dataVerdict": "ok",
+  "pageVerdict": "ok",
+  "wikiRevision": 1684306,
+  "proposedLabel": "4 each · 1 Mystic Binding Agent",
+  "findings": [
+   "D1 revision matches",
+   "D2 fixed 4 (wiki 'quantity = 4')",
+   "D3 8 Pile of Soiled Essence, 1 Mystic Binding Agent, 1 Pile of Radiant Dust, 1 Mystic Crystal - matches",
+   "D4 as recipe1",
+   "D5 none",
+   "D6 TP-tradeable"
+  ],
+  "pageIssues": [
+   "P1 see recipe1",
+   "P5 COMPACT fits",
+   "P8 ok"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": null,
+  "nonForgeRoute": null,
+  "notes": ""
+ },
+ {
+  "page": "Coarse Leather Section#recipe1",
+  "kind": "new",
+  "unit": "Coarse Leather Section [MATERIALS]",
+  "dataVerdict": "ok",
+  "pageVerdict": "ok",
+  "wikiRevision": 2285560,
+  "proposedLabel": "40–200 · 250 Thin Leather Section",
+  "findings": [
+   "D1 revision matches",
+   "D2 range 40-200 (wiki 'quantity = 40 | upper quantity = 200'); mean 86.34 from catalogue category commonLowerTiers (not stated on this page)",
+   "D3 250 Thin Leather Section, 1 Coarse Leather Section, 5 Pile of Radiant Dust, 2 Philosopher's Stone - matches",
+   "D4 leather sections and dust TP-tradeable; Philosopher's Stone vendor",
+   "D5 none",
+   "D6 gathered/salvaged and TP-tradeable; not random item"
+  ],
+  "pageIssues": [
+   "P1 no siblings",
+   "P5 COMPACT fits (material-storage items basic)",
+   "P8 ok"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": null,
+  "nonForgeRoute": null,
+  "notes": ""
+ }
+]

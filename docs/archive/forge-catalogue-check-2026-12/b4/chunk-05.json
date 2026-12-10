@@ -1,0 +1,1728 @@
+[
+ {
+  "unit": "Book of Secrets [OTHER]",
+  "recipes": [
+   {
+    "page": "Book of Secrets#recipe1",
+    "served": {
+     "name": "Book of Secrets",
+     "category": "OTHER",
+     "outcome": "FIXED",
+     "outputCount": 1,
+     "expectedMean": null,
+     "expectedMax": null,
+     "detailLayout": "COMPACT",
+     "pathLabel": "Vial of Condensed Mists Essence",
+     "possibleOutputs": [],
+     "categoryIngredients": [],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Book_of_Secrets"
+    },
+    "ingredientIdsEmpty": false,
+    "wikiLinkTarget": "Book of Secrets",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [
+     {
+      "page": "Book of Secrets#recipe1",
+      "outputItemId": 37009,
+      "outcome": "FIXED",
+      "pathLabel": "Vial of Condensed Mists Essence"
+     },
+     {
+      "page": "Book of Secrets#recipe2",
+      "outputItemId": 37009,
+      "outcome": "FIXED",
+      "pathLabel": "250 × Pile of Bloodstone Dust"
+     }
+    ],
+    "sameIngredientsElsewhere": [],
+    "otherTilesSameName": []
+   },
+   {
+    "page": "Book of Secrets#recipe2",
+    "served": {
+     "name": "Book of Secrets",
+     "category": "OTHER",
+     "outcome": "FIXED",
+     "outputCount": 1,
+     "expectedMean": null,
+     "expectedMax": null,
+     "detailLayout": "COMPACT",
+     "pathLabel": "250 × Pile of Bloodstone Dust",
+     "possibleOutputs": [],
+     "categoryIngredients": [],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Book_of_Secrets"
+    },
+    "ingredientIdsEmpty": false,
+    "wikiLinkTarget": "Book of Secrets",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [
+     {
+      "page": "Book of Secrets#recipe1",
+      "outputItemId": 37009,
+      "outcome": "FIXED",
+      "pathLabel": "Vial of Condensed Mists Essence"
+     },
+     {
+      "page": "Book of Secrets#recipe2",
+      "outputItemId": 37009,
+      "outcome": "FIXED",
+      "pathLabel": "250 × Pile of Bloodstone Dust"
+     }
+    ],
+    "sameIngredientsElsewhere": [],
+    "otherTilesSameName": []
+   }
+  ]
+ },
+ {
+  "unit": "Endless Quiver [OTHER]",
+  "recipes": [
+   {
+    "page": "Endless Quiver#recipe1",
+    "served": {
+     "name": "Endless Quiver",
+     "category": "OTHER",
+     "outcome": "FIXED",
+     "outputCount": 1,
+     "expectedMean": null,
+     "expectedMax": null,
+     "detailLayout": "COMPACT",
+     "pathLabel": "Vial of Condensed Mists Essence",
+     "possibleOutputs": [],
+     "categoryIngredients": [],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Endless_Quiver"
+    },
+    "ingredientIdsEmpty": false,
+    "wikiLinkTarget": "Endless Quiver",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [
+     {
+      "page": "Endless Quiver#recipe1",
+      "outputItemId": 37004,
+      "outcome": "FIXED",
+      "pathLabel": "Vial of Condensed Mists Essence"
+     },
+     {
+      "page": "Endless Quiver#recipe2",
+      "outputItemId": 37004,
+      "outcome": "FIXED",
+      "pathLabel": "250 × Pile of Bloodstone Dust"
+     }
+    ],
+    "sameIngredientsElsewhere": [],
+    "otherTilesSameName": []
+   },
+   {
+    "page": "Endless Quiver#recipe2",
+    "served": {
+     "name": "Endless Quiver",
+     "category": "OTHER",
+     "outcome": "FIXED",
+     "outputCount": 1,
+     "expectedMean": null,
+     "expectedMax": null,
+     "detailLayout": "COMPACT",
+     "pathLabel": "250 × Pile of Bloodstone Dust",
+     "possibleOutputs": [],
+     "categoryIngredients": [],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Endless_Quiver"
+    },
+    "ingredientIdsEmpty": false,
+    "wikiLinkTarget": "Endless Quiver",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [
+     {
+      "page": "Endless Quiver#recipe1",
+      "outputItemId": 37004,
+      "outcome": "FIXED",
+      "pathLabel": "Vial of Condensed Mists Essence"
+     },
+     {
+      "page": "Endless Quiver#recipe2",
+      "outputItemId": 37004,
+      "outcome": "FIXED",
+      "pathLabel": "250 × Pile of Bloodstone Dust"
+     }
+    ],
+    "sameIngredientsElsewhere": [],
+    "otherTilesSameName": []
+   }
+  ]
+ },
+ {
+  "unit": "Mote of Darkness [OTHER]",
+  "recipes": [
+   {
+    "page": "Mote of Darkness#infusion table 1 row 3",
+    "served": {
+     "name": "Mote of Darkness",
+     "category": "OTHER",
+     "outcome": "FIXED",
+     "outputCount": 1,
+     "expectedMean": null,
+     "expectedMax": null,
+     "detailLayout": "COMPACT",
+     "pathLabel": null,
+     "possibleOutputs": [],
+     "categoryIngredients": [
+      "Mote of Darkness"
+     ],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Mote_of_Darkness"
+    },
+    "ingredientIdsEmpty": false,
+    "wikiLinkTarget": "Mote of Darkness",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [
+     {
+      "page": "Mote of Darkness#infusion table 1 row 3",
+      "outputItemId": 99869,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Mote of Darkness#infusion table 1 row 5",
+      "outputItemId": 99878,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Mote of Darkness#infusion table 1 row 2",
+      "outputItemId": 99880,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Mote of Darkness#infusion table 1 row 8",
+      "outputItemId": 99881,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Mote of Darkness#infusion table 1 row 6",
+      "outputItemId": 99882,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Mote of Darkness#infusion table 1 row 4",
+      "outputItemId": 99887,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Mote of Darkness#infusion table 1 row 1",
+      "outputItemId": 99894,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Mote of Darkness#infusion table 1 row 7",
+      "outputItemId": 99898,
+      "outcome": "FIXED",
+      "pathLabel": null
+     }
+    ],
+    "sameIngredientsElsewhere": [
+     "Imperial Everbloom#infusion table 1 row 3"
+    ],
+    "otherTilesSameName": []
+   },
+   {
+    "page": "Mote of Darkness#infusion table 1 row 5",
+    "served": {
+     "name": "Mote of Darkness",
+     "category": "OTHER",
+     "outcome": "FIXED",
+     "outputCount": 1,
+     "expectedMean": null,
+     "expectedMax": null,
+     "detailLayout": "COMPACT",
+     "pathLabel": null,
+     "possibleOutputs": [],
+     "categoryIngredients": [
+      "Mote of Darkness"
+     ],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Mote_of_Darkness"
+    },
+    "ingredientIdsEmpty": false,
+    "wikiLinkTarget": "Mote of Darkness",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [
+     {
+      "page": "Mote of Darkness#infusion table 1 row 3",
+      "outputItemId": 99869,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Mote of Darkness#infusion table 1 row 5",
+      "outputItemId": 99878,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Mote of Darkness#infusion table 1 row 2",
+      "outputItemId": 99880,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Mote of Darkness#infusion table 1 row 8",
+      "outputItemId": 99881,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Mote of Darkness#infusion table 1 row 6",
+      "outputItemId": 99882,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Mote of Darkness#infusion table 1 row 4",
+      "outputItemId": 99887,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Mote of Darkness#infusion table 1 row 1",
+      "outputItemId": 99894,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Mote of Darkness#infusion table 1 row 7",
+      "outputItemId": 99898,
+      "outcome": "FIXED",
+      "pathLabel": null
+     }
+    ],
+    "sameIngredientsElsewhere": [
+     "Imperial Everbloom#infusion table 1 row 5"
+    ],
+    "otherTilesSameName": []
+   },
+   {
+    "page": "Mote of Darkness#infusion table 1 row 2",
+    "served": {
+     "name": "Mote of Darkness",
+     "category": "OTHER",
+     "outcome": "FIXED",
+     "outputCount": 1,
+     "expectedMean": null,
+     "expectedMax": null,
+     "detailLayout": "COMPACT",
+     "pathLabel": null,
+     "possibleOutputs": [],
+     "categoryIngredients": [
+      "Mote of Darkness"
+     ],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Mote_of_Darkness"
+    },
+    "ingredientIdsEmpty": false,
+    "wikiLinkTarget": "Mote of Darkness",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [
+     {
+      "page": "Mote of Darkness#infusion table 1 row 3",
+      "outputItemId": 99869,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Mote of Darkness#infusion table 1 row 5",
+      "outputItemId": 99878,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Mote of Darkness#infusion table 1 row 2",
+      "outputItemId": 99880,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Mote of Darkness#infusion table 1 row 8",
+      "outputItemId": 99881,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Mote of Darkness#infusion table 1 row 6",
+      "outputItemId": 99882,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Mote of Darkness#infusion table 1 row 4",
+      "outputItemId": 99887,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Mote of Darkness#infusion table 1 row 1",
+      "outputItemId": 99894,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Mote of Darkness#infusion table 1 row 7",
+      "outputItemId": 99898,
+      "outcome": "FIXED",
+      "pathLabel": null
+     }
+    ],
+    "sameIngredientsElsewhere": [
+     "Imperial Everbloom#infusion table 1 row 2"
+    ],
+    "otherTilesSameName": []
+   },
+   {
+    "page": "Mote of Darkness#infusion table 1 row 8",
+    "served": {
+     "name": "Mote of Darkness",
+     "category": "OTHER",
+     "outcome": "FIXED",
+     "outputCount": 1,
+     "expectedMean": null,
+     "expectedMax": null,
+     "detailLayout": "COMPACT",
+     "pathLabel": null,
+     "possibleOutputs": [],
+     "categoryIngredients": [
+      "Mote of Darkness"
+     ],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Mote_of_Darkness"
+    },
+    "ingredientIdsEmpty": false,
+    "wikiLinkTarget": "Mote of Darkness",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [
+     {
+      "page": "Mote of Darkness#infusion table 1 row 3",
+      "outputItemId": 99869,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Mote of Darkness#infusion table 1 row 5",
+      "outputItemId": 99878,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Mote of Darkness#infusion table 1 row 2",
+      "outputItemId": 99880,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Mote of Darkness#infusion table 1 row 8",
+      "outputItemId": 99881,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Mote of Darkness#infusion table 1 row 6",
+      "outputItemId": 99882,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Mote of Darkness#infusion table 1 row 4",
+      "outputItemId": 99887,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Mote of Darkness#infusion table 1 row 1",
+      "outputItemId": 99894,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Mote of Darkness#infusion table 1 row 7",
+      "outputItemId": 99898,
+      "outcome": "FIXED",
+      "pathLabel": null
+     }
+    ],
+    "sameIngredientsElsewhere": [
+     "Imperial Everbloom#infusion table 1 row 8"
+    ],
+    "otherTilesSameName": []
+   },
+   {
+    "page": "Mote of Darkness#infusion table 1 row 6",
+    "served": {
+     "name": "Mote of Darkness",
+     "category": "OTHER",
+     "outcome": "FIXED",
+     "outputCount": 1,
+     "expectedMean": null,
+     "expectedMax": null,
+     "detailLayout": "COMPACT",
+     "pathLabel": null,
+     "possibleOutputs": [],
+     "categoryIngredients": [
+      "Mote of Darkness"
+     ],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Mote_of_Darkness"
+    },
+    "ingredientIdsEmpty": false,
+    "wikiLinkTarget": "Mote of Darkness",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [
+     {
+      "page": "Mote of Darkness#infusion table 1 row 3",
+      "outputItemId": 99869,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Mote of Darkness#infusion table 1 row 5",
+      "outputItemId": 99878,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Mote of Darkness#infusion table 1 row 2",
+      "outputItemId": 99880,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Mote of Darkness#infusion table 1 row 8",
+      "outputItemId": 99881,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Mote of Darkness#infusion table 1 row 6",
+      "outputItemId": 99882,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Mote of Darkness#infusion table 1 row 4",
+      "outputItemId": 99887,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Mote of Darkness#infusion table 1 row 1",
+      "outputItemId": 99894,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Mote of Darkness#infusion table 1 row 7",
+      "outputItemId": 99898,
+      "outcome": "FIXED",
+      "pathLabel": null
+     }
+    ],
+    "sameIngredientsElsewhere": [
+     "Imperial Everbloom#infusion table 1 row 6"
+    ],
+    "otherTilesSameName": []
+   },
+   {
+    "page": "Mote of Darkness#infusion table 1 row 4",
+    "served": {
+     "name": "Mote of Darkness",
+     "category": "OTHER",
+     "outcome": "FIXED",
+     "outputCount": 1,
+     "expectedMean": null,
+     "expectedMax": null,
+     "detailLayout": "COMPACT",
+     "pathLabel": null,
+     "possibleOutputs": [],
+     "categoryIngredients": [
+      "Mote of Darkness"
+     ],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Mote_of_Darkness"
+    },
+    "ingredientIdsEmpty": false,
+    "wikiLinkTarget": "Mote of Darkness",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [
+     {
+      "page": "Mote of Darkness#infusion table 1 row 3",
+      "outputItemId": 99869,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Mote of Darkness#infusion table 1 row 5",
+      "outputItemId": 99878,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Mote of Darkness#infusion table 1 row 2",
+      "outputItemId": 99880,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Mote of Darkness#infusion table 1 row 8",
+      "outputItemId": 99881,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Mote of Darkness#infusion table 1 row 6",
+      "outputItemId": 99882,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Mote of Darkness#infusion table 1 row 4",
+      "outputItemId": 99887,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Mote of Darkness#infusion table 1 row 1",
+      "outputItemId": 99894,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Mote of Darkness#infusion table 1 row 7",
+      "outputItemId": 99898,
+      "outcome": "FIXED",
+      "pathLabel": null
+     }
+    ],
+    "sameIngredientsElsewhere": [
+     "Imperial Everbloom#infusion table 1 row 4"
+    ],
+    "otherTilesSameName": []
+   },
+   {
+    "page": "Mote of Darkness#infusion table 1 row 1",
+    "served": {
+     "name": "Mote of Darkness",
+     "category": "OTHER",
+     "outcome": "FIXED",
+     "outputCount": 1,
+     "expectedMean": null,
+     "expectedMax": null,
+     "detailLayout": "COMPACT",
+     "pathLabel": null,
+     "possibleOutputs": [],
+     "categoryIngredients": [
+      "Mote of Darkness"
+     ],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Mote_of_Darkness"
+    },
+    "ingredientIdsEmpty": false,
+    "wikiLinkTarget": "Mote of Darkness",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [
+     {
+      "page": "Mote of Darkness#infusion table 1 row 3",
+      "outputItemId": 99869,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Mote of Darkness#infusion table 1 row 5",
+      "outputItemId": 99878,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Mote of Darkness#infusion table 1 row 2",
+      "outputItemId": 99880,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Mote of Darkness#infusion table 1 row 8",
+      "outputItemId": 99881,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Mote of Darkness#infusion table 1 row 6",
+      "outputItemId": 99882,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Mote of Darkness#infusion table 1 row 4",
+      "outputItemId": 99887,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Mote of Darkness#infusion table 1 row 1",
+      "outputItemId": 99894,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Mote of Darkness#infusion table 1 row 7",
+      "outputItemId": 99898,
+      "outcome": "FIXED",
+      "pathLabel": null
+     }
+    ],
+    "sameIngredientsElsewhere": [
+     "Imperial Everbloom#infusion table 1 row 1"
+    ],
+    "otherTilesSameName": []
+   },
+   {
+    "page": "Mote of Darkness#infusion table 1 row 7",
+    "served": {
+     "name": "Mote of Darkness",
+     "category": "OTHER",
+     "outcome": "FIXED",
+     "outputCount": 1,
+     "expectedMean": null,
+     "expectedMax": null,
+     "detailLayout": "COMPACT",
+     "pathLabel": null,
+     "possibleOutputs": [],
+     "categoryIngredients": [
+      "Mote of Darkness"
+     ],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Mote_of_Darkness"
+    },
+    "ingredientIdsEmpty": false,
+    "wikiLinkTarget": "Mote of Darkness",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [
+     {
+      "page": "Mote of Darkness#infusion table 1 row 3",
+      "outputItemId": 99869,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Mote of Darkness#infusion table 1 row 5",
+      "outputItemId": 99878,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Mote of Darkness#infusion table 1 row 2",
+      "outputItemId": 99880,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Mote of Darkness#infusion table 1 row 8",
+      "outputItemId": 99881,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Mote of Darkness#infusion table 1 row 6",
+      "outputItemId": 99882,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Mote of Darkness#infusion table 1 row 4",
+      "outputItemId": 99887,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Mote of Darkness#infusion table 1 row 1",
+      "outputItemId": 99894,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Mote of Darkness#infusion table 1 row 7",
+      "outputItemId": 99898,
+      "outcome": "FIXED",
+      "pathLabel": null
+     }
+    ],
+    "sameIngredientsElsewhere": [
+     "Imperial Everbloom#infusion table 1 row 7"
+    ],
+    "otherTilesSameName": []
+   }
+  ]
+ },
+ {
+  "unit": "Gold Ore [MATERIALS]",
+  "recipes": [
+   {
+    "page": "Gold Ore#recipe1",
+    "served": {
+     "name": "Gold Ore",
+     "category": "MATERIALS",
+     "outcome": "EXPECTED",
+     "outputCount": 40,
+     "expectedMean": "86.34",
+     "expectedMax": 200,
+     "detailLayout": "COMPACT",
+     "pathLabel": null,
+     "possibleOutputs": [],
+     "categoryIngredients": [],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Gold_Ore"
+    },
+    "ingredientIdsEmpty": true,
+    "wikiLinkTarget": "Gold Ore",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [],
+    "sameIngredientsElsewhere": [],
+    "otherTilesSameName": []
+   }
+  ]
+ },
+ {
+  "unit": "Attuned Nadijeh's Dynastic Signet (Infused) [OTHER]",
+  "recipes": [
+   {
+    "page": "Attuned Nadijeh's Dynastic Signet (Infused)#recipe1",
+    "served": {
+     "name": "Attuned Nadijeh's Dynastic Signet (Infused)",
+     "category": "OTHER",
+     "outcome": "FIXED",
+     "outputCount": 1,
+     "expectedMean": null,
+     "expectedMax": null,
+     "detailLayout": "COMPACT_WITH_STEP",
+     "pathLabel": "From Nadijeh's Dynastic Signet (Infused)",
+     "possibleOutputs": [],
+     "categoryIngredients": [],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Attuned_Nadijeh%27s_Dynastic_Signet_%28Infused%29"
+    },
+    "ingredientIdsEmpty": false,
+    "wikiLinkTarget": "Attuned Nadijeh's Dynastic Signet (Infused)",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [
+     {
+      "page": "Attuned Nadijeh's Dynastic Signet (Infused)#recipe1",
+      "outputItemId": 83321,
+      "outcome": "FIXED",
+      "pathLabel": "From Nadijeh's Dynastic Signet (Infused)"
+     },
+     {
+      "page": "Attuned Nadijeh's Dynastic Signet (Infused)#recipe2",
+      "outputItemId": 83321,
+      "outcome": "FIXED",
+      "pathLabel": "From Attuned Nadijeh's Dynastic Signet"
+     }
+    ],
+    "sameIngredientsElsewhere": [],
+    "otherTilesSameName": []
+   },
+   {
+    "page": "Attuned Nadijeh's Dynastic Signet (Infused)#recipe2",
+    "served": {
+     "name": "Attuned Nadijeh's Dynastic Signet (Infused)",
+     "category": "OTHER",
+     "outcome": "FIXED",
+     "outputCount": 1,
+     "expectedMean": null,
+     "expectedMax": null,
+     "detailLayout": "COMPACT_WITH_STEP",
+     "pathLabel": "From Attuned Nadijeh's Dynastic Signet",
+     "possibleOutputs": [],
+     "categoryIngredients": [],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Attuned_Nadijeh%27s_Dynastic_Signet_%28Infused%29"
+    },
+    "ingredientIdsEmpty": false,
+    "wikiLinkTarget": "Attuned Nadijeh's Dynastic Signet (Infused)",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [
+     {
+      "page": "Attuned Nadijeh's Dynastic Signet (Infused)#recipe1",
+      "outputItemId": 83321,
+      "outcome": "FIXED",
+      "pathLabel": "From Nadijeh's Dynastic Signet (Infused)"
+     },
+     {
+      "page": "Attuned Nadijeh's Dynastic Signet (Infused)#recipe2",
+      "outputItemId": 83321,
+      "outcome": "FIXED",
+      "pathLabel": "From Attuned Nadijeh's Dynastic Signet"
+     }
+    ],
+    "sameIngredientsElsewhere": [],
+    "otherTilesSameName": []
+   }
+  ]
+ },
+ {
+  "unit": "Emerald Condensed Ley-Line Essence [OTHER]",
+  "recipes": [
+   {
+    "page": "Emerald Condensed Ley-Line Essence#recipe1",
+    "served": {
+     "name": "Emerald Condensed Ley-Line Essence",
+     "category": "OTHER",
+     "outcome": "FIXED",
+     "outputCount": 1,
+     "expectedMean": null,
+     "expectedMax": null,
+     "detailLayout": "FULL",
+     "pathLabel": "2 × Azure Condensed Ley-Line Essence",
+     "possibleOutputs": [],
+     "categoryIngredients": [],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Emerald_Condensed_Ley-Line_Essence"
+    },
+    "ingredientIdsEmpty": false,
+    "wikiLinkTarget": "Emerald Condensed Ley-Line Essence",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [
+     {
+      "page": "Emerald Condensed Ley-Line Essence#recipe1",
+      "outputItemId": 91222,
+      "outcome": "FIXED",
+      "pathLabel": "2 × Azure Condensed Ley-Line Essence"
+     },
+     {
+      "page": "Emerald Condensed Ley-Line Essence#recipe2",
+      "outputItemId": 91222,
+      "outcome": "FIXED",
+      "pathLabel": "2 × Crimson Condensed Ley-Line Essence"
+     },
+     {
+      "page": "Emerald Condensed Ley-Line Essence#recipe3",
+      "outputItemId": 91222,
+      "outcome": "FIXED",
+      "pathLabel": "2 × Saffron Condensed Ley-Line Essence"
+     }
+    ],
+    "sameIngredientsElsewhere": [],
+    "otherTilesSameName": []
+   },
+   {
+    "page": "Emerald Condensed Ley-Line Essence#recipe2",
+    "served": {
+     "name": "Emerald Condensed Ley-Line Essence",
+     "category": "OTHER",
+     "outcome": "FIXED",
+     "outputCount": 1,
+     "expectedMean": null,
+     "expectedMax": null,
+     "detailLayout": "FULL",
+     "pathLabel": "2 × Crimson Condensed Ley-Line Essence",
+     "possibleOutputs": [],
+     "categoryIngredients": [],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Emerald_Condensed_Ley-Line_Essence"
+    },
+    "ingredientIdsEmpty": false,
+    "wikiLinkTarget": "Emerald Condensed Ley-Line Essence",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [
+     {
+      "page": "Emerald Condensed Ley-Line Essence#recipe1",
+      "outputItemId": 91222,
+      "outcome": "FIXED",
+      "pathLabel": "2 × Azure Condensed Ley-Line Essence"
+     },
+     {
+      "page": "Emerald Condensed Ley-Line Essence#recipe2",
+      "outputItemId": 91222,
+      "outcome": "FIXED",
+      "pathLabel": "2 × Crimson Condensed Ley-Line Essence"
+     },
+     {
+      "page": "Emerald Condensed Ley-Line Essence#recipe3",
+      "outputItemId": 91222,
+      "outcome": "FIXED",
+      "pathLabel": "2 × Saffron Condensed Ley-Line Essence"
+     }
+    ],
+    "sameIngredientsElsewhere": [],
+    "otherTilesSameName": []
+   },
+   {
+    "page": "Emerald Condensed Ley-Line Essence#recipe3",
+    "served": {
+     "name": "Emerald Condensed Ley-Line Essence",
+     "category": "OTHER",
+     "outcome": "FIXED",
+     "outputCount": 1,
+     "expectedMean": null,
+     "expectedMax": null,
+     "detailLayout": "FULL",
+     "pathLabel": "2 × Saffron Condensed Ley-Line Essence",
+     "possibleOutputs": [],
+     "categoryIngredients": [],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Emerald_Condensed_Ley-Line_Essence"
+    },
+    "ingredientIdsEmpty": false,
+    "wikiLinkTarget": "Emerald Condensed Ley-Line Essence",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [
+     {
+      "page": "Emerald Condensed Ley-Line Essence#recipe1",
+      "outputItemId": 91222,
+      "outcome": "FIXED",
+      "pathLabel": "2 × Azure Condensed Ley-Line Essence"
+     },
+     {
+      "page": "Emerald Condensed Ley-Line Essence#recipe2",
+      "outputItemId": 91222,
+      "outcome": "FIXED",
+      "pathLabel": "2 × Crimson Condensed Ley-Line Essence"
+     },
+     {
+      "page": "Emerald Condensed Ley-Line Essence#recipe3",
+      "outputItemId": 91222,
+      "outcome": "FIXED",
+      "pathLabel": "2 × Saffron Condensed Ley-Line Essence"
+     }
+    ],
+    "sameIngredientsElsewhere": [],
+    "otherTilesSameName": []
+   }
+  ]
+ },
+ {
+  "unit": "Frost Legion Infusion [OTHER]",
+  "recipes": [
+   {
+    "page": "Frost Legion Infusion#recipe1",
+    "served": {
+     "name": "Frost Legion Infusion",
+     "category": "OTHER",
+     "outcome": "FIXED",
+     "outputCount": 1,
+     "expectedMean": null,
+     "expectedMax": null,
+     "detailLayout": "COMPACT_WITH_STEP",
+     "pathLabel": "500 × Tonic of Icebrood Corruption + 5 × Amalgamated Draconic Lodestone + 250 × Glob of Ectoplasm",
+     "possibleOutputs": [],
+     "categoryIngredients": [],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Frost_Legion_Infusion"
+    },
+    "ingredientIdsEmpty": false,
+    "wikiLinkTarget": "Frost Legion Infusion",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [
+     {
+      "page": "Frost Legion Infusion#recipe1",
+      "outputItemId": 93775,
+      "outcome": "FIXED",
+      "pathLabel": "500 × Tonic of Icebrood Corruption + 5 × Amalgamated Draconic Lodestone + 250 × Glob of Ectoplasm"
+     },
+     {
+      "page": "Frost Legion Infusion#infusion table 1 row 2",
+      "outputItemId": 93720,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Frost Legion Infusion#infusion table 1 row 4",
+      "outputItemId": 93758,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Frost Legion Infusion#infusion table 1 row 7",
+      "outputItemId": 93773,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Frost Legion Infusion#infusion table 1 row 1",
+      "outputItemId": 93775,
+      "outcome": "FIXED",
+      "pathLabel": "50 × Shard of Crystallized Blood of Jormag + Anthology of Heroes + 150 × Leaf Fossil"
+     },
+     {
+      "page": "Frost Legion Infusion#infusion table 1 row 5",
+      "outputItemId": 93829,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Frost Legion Infusion#infusion table 1 row 3",
+      "outputItemId": 93858,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Frost Legion Infusion#infusion table 1 row 6",
+      "outputItemId": 93906,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Frost Legion Infusion#infusion table 1 row 8",
+      "outputItemId": 93920,
+      "outcome": "FIXED",
+      "pathLabel": null
+     }
+    ],
+    "sameIngredientsElsewhere": [],
+    "otherTilesSameName": []
+   },
+   {
+    "page": "Frost Legion Infusion#infusion table 1 row 2",
+    "served": {
+     "name": "Frost Legion Infusion",
+     "category": "OTHER",
+     "outcome": "FIXED",
+     "outputCount": 1,
+     "expectedMean": null,
+     "expectedMax": null,
+     "detailLayout": "COMPACT",
+     "pathLabel": null,
+     "possibleOutputs": [],
+     "categoryIngredients": [
+      "Frost Legion Infusion"
+     ],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Frost_Legion_Infusion"
+    },
+    "ingredientIdsEmpty": false,
+    "wikiLinkTarget": "Frost Legion Infusion",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [
+     {
+      "page": "Frost Legion Infusion#recipe1",
+      "outputItemId": 93775,
+      "outcome": "FIXED",
+      "pathLabel": "500 × Tonic of Icebrood Corruption + 5 × Amalgamated Draconic Lodestone + 250 × Glob of Ectoplasm"
+     },
+     {
+      "page": "Frost Legion Infusion#infusion table 1 row 2",
+      "outputItemId": 93720,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Frost Legion Infusion#infusion table 1 row 4",
+      "outputItemId": 93758,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Frost Legion Infusion#infusion table 1 row 7",
+      "outputItemId": 93773,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Frost Legion Infusion#infusion table 1 row 1",
+      "outputItemId": 93775,
+      "outcome": "FIXED",
+      "pathLabel": "50 × Shard of Crystallized Blood of Jormag + Anthology of Heroes + 150 × Leaf Fossil"
+     },
+     {
+      "page": "Frost Legion Infusion#infusion table 1 row 5",
+      "outputItemId": 93829,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Frost Legion Infusion#infusion table 1 row 3",
+      "outputItemId": 93858,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Frost Legion Infusion#infusion table 1 row 6",
+      "outputItemId": 93906,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Frost Legion Infusion#infusion table 1 row 8",
+      "outputItemId": 93920,
+      "outcome": "FIXED",
+      "pathLabel": null
+     }
+    ],
+    "sameIngredientsElsewhere": [],
+    "otherTilesSameName": []
+   },
+   {
+    "page": "Frost Legion Infusion#infusion table 1 row 4",
+    "served": {
+     "name": "Frost Legion Infusion",
+     "category": "OTHER",
+     "outcome": "FIXED",
+     "outputCount": 1,
+     "expectedMean": null,
+     "expectedMax": null,
+     "detailLayout": "COMPACT",
+     "pathLabel": null,
+     "possibleOutputs": [],
+     "categoryIngredients": [
+      "Frost Legion Infusion"
+     ],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Frost_Legion_Infusion"
+    },
+    "ingredientIdsEmpty": false,
+    "wikiLinkTarget": "Frost Legion Infusion",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [
+     {
+      "page": "Frost Legion Infusion#recipe1",
+      "outputItemId": 93775,
+      "outcome": "FIXED",
+      "pathLabel": "500 × Tonic of Icebrood Corruption + 5 × Amalgamated Draconic Lodestone + 250 × Glob of Ectoplasm"
+     },
+     {
+      "page": "Frost Legion Infusion#infusion table 1 row 2",
+      "outputItemId": 93720,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Frost Legion Infusion#infusion table 1 row 4",
+      "outputItemId": 93758,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Frost Legion Infusion#infusion table 1 row 7",
+      "outputItemId": 93773,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Frost Legion Infusion#infusion table 1 row 1",
+      "outputItemId": 93775,
+      "outcome": "FIXED",
+      "pathLabel": "50 × Shard of Crystallized Blood of Jormag + Anthology of Heroes + 150 × Leaf Fossil"
+     },
+     {
+      "page": "Frost Legion Infusion#infusion table 1 row 5",
+      "outputItemId": 93829,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Frost Legion Infusion#infusion table 1 row 3",
+      "outputItemId": 93858,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Frost Legion Infusion#infusion table 1 row 6",
+      "outputItemId": 93906,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Frost Legion Infusion#infusion table 1 row 8",
+      "outputItemId": 93920,
+      "outcome": "FIXED",
+      "pathLabel": null
+     }
+    ],
+    "sameIngredientsElsewhere": [],
+    "otherTilesSameName": []
+   },
+   {
+    "page": "Frost Legion Infusion#infusion table 1 row 7",
+    "served": {
+     "name": "Frost Legion Infusion",
+     "category": "OTHER",
+     "outcome": "FIXED",
+     "outputCount": 1,
+     "expectedMean": null,
+     "expectedMax": null,
+     "detailLayout": "COMPACT",
+     "pathLabel": null,
+     "possibleOutputs": [],
+     "categoryIngredients": [
+      "Frost Legion Infusion"
+     ],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Frost_Legion_Infusion"
+    },
+    "ingredientIdsEmpty": false,
+    "wikiLinkTarget": "Frost Legion Infusion",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [
+     {
+      "page": "Frost Legion Infusion#recipe1",
+      "outputItemId": 93775,
+      "outcome": "FIXED",
+      "pathLabel": "500 × Tonic of Icebrood Corruption + 5 × Amalgamated Draconic Lodestone + 250 × Glob of Ectoplasm"
+     },
+     {
+      "page": "Frost Legion Infusion#infusion table 1 row 2",
+      "outputItemId": 93720,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Frost Legion Infusion#infusion table 1 row 4",
+      "outputItemId": 93758,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Frost Legion Infusion#infusion table 1 row 7",
+      "outputItemId": 93773,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Frost Legion Infusion#infusion table 1 row 1",
+      "outputItemId": 93775,
+      "outcome": "FIXED",
+      "pathLabel": "50 × Shard of Crystallized Blood of Jormag + Anthology of Heroes + 150 × Leaf Fossil"
+     },
+     {
+      "page": "Frost Legion Infusion#infusion table 1 row 5",
+      "outputItemId": 93829,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Frost Legion Infusion#infusion table 1 row 3",
+      "outputItemId": 93858,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Frost Legion Infusion#infusion table 1 row 6",
+      "outputItemId": 93906,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Frost Legion Infusion#infusion table 1 row 8",
+      "outputItemId": 93920,
+      "outcome": "FIXED",
+      "pathLabel": null
+     }
+    ],
+    "sameIngredientsElsewhere": [],
+    "otherTilesSameName": []
+   },
+   {
+    "page": "Frost Legion Infusion#infusion table 1 row 1",
+    "served": {
+     "name": "Frost Legion Infusion",
+     "category": "OTHER",
+     "outcome": "FIXED",
+     "outputCount": 1,
+     "expectedMean": null,
+     "expectedMax": null,
+     "detailLayout": "COMPACT",
+     "pathLabel": "50 × Shard of Crystallized Blood of Jormag + Anthology of Heroes + 150 × Leaf Fossil",
+     "possibleOutputs": [],
+     "categoryIngredients": [
+      "Frost Legion Infusion"
+     ],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Frost_Legion_Infusion"
+    },
+    "ingredientIdsEmpty": false,
+    "wikiLinkTarget": "Frost Legion Infusion",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [
+     {
+      "page": "Frost Legion Infusion#recipe1",
+      "outputItemId": 93775,
+      "outcome": "FIXED",
+      "pathLabel": "500 × Tonic of Icebrood Corruption + 5 × Amalgamated Draconic Lodestone + 250 × Glob of Ectoplasm"
+     },
+     {
+      "page": "Frost Legion Infusion#infusion table 1 row 2",
+      "outputItemId": 93720,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Frost Legion Infusion#infusion table 1 row 4",
+      "outputItemId": 93758,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Frost Legion Infusion#infusion table 1 row 7",
+      "outputItemId": 93773,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Frost Legion Infusion#infusion table 1 row 1",
+      "outputItemId": 93775,
+      "outcome": "FIXED",
+      "pathLabel": "50 × Shard of Crystallized Blood of Jormag + Anthology of Heroes + 150 × Leaf Fossil"
+     },
+     {
+      "page": "Frost Legion Infusion#infusion table 1 row 5",
+      "outputItemId": 93829,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Frost Legion Infusion#infusion table 1 row 3",
+      "outputItemId": 93858,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Frost Legion Infusion#infusion table 1 row 6",
+      "outputItemId": 93906,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Frost Legion Infusion#infusion table 1 row 8",
+      "outputItemId": 93920,
+      "outcome": "FIXED",
+      "pathLabel": null
+     }
+    ],
+    "sameIngredientsElsewhere": [],
+    "otherTilesSameName": []
+   },
+   {
+    "page": "Frost Legion Infusion#infusion table 1 row 5",
+    "served": {
+     "name": "Frost Legion Infusion",
+     "category": "OTHER",
+     "outcome": "FIXED",
+     "outputCount": 1,
+     "expectedMean": null,
+     "expectedMax": null,
+     "detailLayout": "COMPACT",
+     "pathLabel": null,
+     "possibleOutputs": [],
+     "categoryIngredients": [
+      "Frost Legion Infusion"
+     ],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Frost_Legion_Infusion"
+    },
+    "ingredientIdsEmpty": false,
+    "wikiLinkTarget": "Frost Legion Infusion",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [
+     {
+      "page": "Frost Legion Infusion#recipe1",
+      "outputItemId": 93775,
+      "outcome": "FIXED",
+      "pathLabel": "500 × Tonic of Icebrood Corruption + 5 × Amalgamated Draconic Lodestone + 250 × Glob of Ectoplasm"
+     },
+     {
+      "page": "Frost Legion Infusion#infusion table 1 row 2",
+      "outputItemId": 93720,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Frost Legion Infusion#infusion table 1 row 4",
+      "outputItemId": 93758,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Frost Legion Infusion#infusion table 1 row 7",
+      "outputItemId": 93773,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Frost Legion Infusion#infusion table 1 row 1",
+      "outputItemId": 93775,
+      "outcome": "FIXED",
+      "pathLabel": "50 × Shard of Crystallized Blood of Jormag + Anthology of Heroes + 150 × Leaf Fossil"
+     },
+     {
+      "page": "Frost Legion Infusion#infusion table 1 row 5",
+      "outputItemId": 93829,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Frost Legion Infusion#infusion table 1 row 3",
+      "outputItemId": 93858,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Frost Legion Infusion#infusion table 1 row 6",
+      "outputItemId": 93906,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Frost Legion Infusion#infusion table 1 row 8",
+      "outputItemId": 93920,
+      "outcome": "FIXED",
+      "pathLabel": null
+     }
+    ],
+    "sameIngredientsElsewhere": [],
+    "otherTilesSameName": []
+   },
+   {
+    "page": "Frost Legion Infusion#infusion table 1 row 3",
+    "served": {
+     "name": "Frost Legion Infusion",
+     "category": "OTHER",
+     "outcome": "FIXED",
+     "outputCount": 1,
+     "expectedMean": null,
+     "expectedMax": null,
+     "detailLayout": "COMPACT",
+     "pathLabel": null,
+     "possibleOutputs": [],
+     "categoryIngredients": [
+      "Frost Legion Infusion"
+     ],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Frost_Legion_Infusion"
+    },
+    "ingredientIdsEmpty": false,
+    "wikiLinkTarget": "Frost Legion Infusion",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [
+     {
+      "page": "Frost Legion Infusion#recipe1",
+      "outputItemId": 93775,
+      "outcome": "FIXED",
+      "pathLabel": "500 × Tonic of Icebrood Corruption + 5 × Amalgamated Draconic Lodestone + 250 × Glob of Ectoplasm"
+     },
+     {
+      "page": "Frost Legion Infusion#infusion table 1 row 2",
+      "outputItemId": 93720,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Frost Legion Infusion#infusion table 1 row 4",
+      "outputItemId": 93758,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Frost Legion Infusion#infusion table 1 row 7",
+      "outputItemId": 93773,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Frost Legion Infusion#infusion table 1 row 1",
+      "outputItemId": 93775,
+      "outcome": "FIXED",
+      "pathLabel": "50 × Shard of Crystallized Blood of Jormag + Anthology of Heroes + 150 × Leaf Fossil"
+     },
+     {
+      "page": "Frost Legion Infusion#infusion table 1 row 5",
+      "outputItemId": 93829,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Frost Legion Infusion#infusion table 1 row 3",
+      "outputItemId": 93858,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Frost Legion Infusion#infusion table 1 row 6",
+      "outputItemId": 93906,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Frost Legion Infusion#infusion table 1 row 8",
+      "outputItemId": 93920,
+      "outcome": "FIXED",
+      "pathLabel": null
+     }
+    ],
+    "sameIngredientsElsewhere": [],
+    "otherTilesSameName": []
+   },
+   {
+    "page": "Frost Legion Infusion#infusion table 1 row 6",
+    "served": {
+     "name": "Frost Legion Infusion",
+     "category": "OTHER",
+     "outcome": "FIXED",
+     "outputCount": 1,
+     "expectedMean": null,
+     "expectedMax": null,
+     "detailLayout": "COMPACT",
+     "pathLabel": null,
+     "possibleOutputs": [],
+     "categoryIngredients": [
+      "Frost Legion Infusion"
+     ],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Frost_Legion_Infusion"
+    },
+    "ingredientIdsEmpty": false,
+    "wikiLinkTarget": "Frost Legion Infusion",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [
+     {
+      "page": "Frost Legion Infusion#recipe1",
+      "outputItemId": 93775,
+      "outcome": "FIXED",
+      "pathLabel": "500 × Tonic of Icebrood Corruption + 5 × Amalgamated Draconic Lodestone + 250 × Glob of Ectoplasm"
+     },
+     {
+      "page": "Frost Legion Infusion#infusion table 1 row 2",
+      "outputItemId": 93720,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Frost Legion Infusion#infusion table 1 row 4",
+      "outputItemId": 93758,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Frost Legion Infusion#infusion table 1 row 7",
+      "outputItemId": 93773,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Frost Legion Infusion#infusion table 1 row 1",
+      "outputItemId": 93775,
+      "outcome": "FIXED",
+      "pathLabel": "50 × Shard of Crystallized Blood of Jormag + Anthology of Heroes + 150 × Leaf Fossil"
+     },
+     {
+      "page": "Frost Legion Infusion#infusion table 1 row 5",
+      "outputItemId": 93829,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Frost Legion Infusion#infusion table 1 row 3",
+      "outputItemId": 93858,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Frost Legion Infusion#infusion table 1 row 6",
+      "outputItemId": 93906,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Frost Legion Infusion#infusion table 1 row 8",
+      "outputItemId": 93920,
+      "outcome": "FIXED",
+      "pathLabel": null
+     }
+    ],
+    "sameIngredientsElsewhere": [],
+    "otherTilesSameName": []
+   },
+   {
+    "page": "Frost Legion Infusion#infusion table 1 row 8",
+    "served": {
+     "name": "Frost Legion Infusion",
+     "category": "OTHER",
+     "outcome": "FIXED",
+     "outputCount": 1,
+     "expectedMean": null,
+     "expectedMax": null,
+     "detailLayout": "COMPACT",
+     "pathLabel": null,
+     "possibleOutputs": [],
+     "categoryIngredients": [
+      "Frost Legion Infusion"
+     ],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Frost_Legion_Infusion"
+    },
+    "ingredientIdsEmpty": false,
+    "wikiLinkTarget": "Frost Legion Infusion",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [
+     {
+      "page": "Frost Legion Infusion#recipe1",
+      "outputItemId": 93775,
+      "outcome": "FIXED",
+      "pathLabel": "500 × Tonic of Icebrood Corruption + 5 × Amalgamated Draconic Lodestone + 250 × Glob of Ectoplasm"
+     },
+     {
+      "page": "Frost Legion Infusion#infusion table 1 row 2",
+      "outputItemId": 93720,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Frost Legion Infusion#infusion table 1 row 4",
+      "outputItemId": 93758,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Frost Legion Infusion#infusion table 1 row 7",
+      "outputItemId": 93773,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Frost Legion Infusion#infusion table 1 row 1",
+      "outputItemId": 93775,
+      "outcome": "FIXED",
+      "pathLabel": "50 × Shard of Crystallized Blood of Jormag + Anthology of Heroes + 150 × Leaf Fossil"
+     },
+     {
+      "page": "Frost Legion Infusion#infusion table 1 row 5",
+      "outputItemId": 93829,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Frost Legion Infusion#infusion table 1 row 3",
+      "outputItemId": 93858,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Frost Legion Infusion#infusion table 1 row 6",
+      "outputItemId": 93906,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Frost Legion Infusion#infusion table 1 row 8",
+      "outputItemId": 93920,
+      "outcome": "FIXED",
+      "pathLabel": null
+     }
+    ],
+    "sameIngredientsElsewhere": [],
+    "otherTilesSameName": []
+   }
+  ]
+ },
+ {
+  "unit": "Large Fang [MATERIALS]",
+  "recipes": [
+   {
+    "page": "Large Fang#recipe1",
+    "served": {
+     "name": "Large Fang",
+     "category": "MATERIALS",
+     "outcome": "EXPECTED",
+     "outputCount": 7,
+     "expectedMean": "18.51",
+     "expectedMax": 40,
+     "detailLayout": "COMPACT",
+     "pathLabel": null,
+     "possibleOutputs": [],
+     "categoryIngredients": [],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Large_Fang"
+    },
+    "ingredientIdsEmpty": true,
+    "wikiLinkTarget": "Large Fang",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [],
+    "sameIngredientsElsewhere": [],
+    "otherTilesSameName": []
+   }
+  ]
+ }
+]

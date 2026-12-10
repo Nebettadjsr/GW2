@@ -1,0 +1,634 @@
+[
+ {
+  "page": "Decisive Evidence#recipe1",
+  "kind": "new",
+  "unit": "Decisive Evidence [WEAPONS]",
+  "dataVerdict": "ok",
+  "pageVerdict": "issue",
+  "wikiRevision": 2951395,
+  "proposedLabel": "Ring · 1 Aetherblade Signet Ring",
+  "findings": [
+   "D1 revision 2951395 matches",
+   "D2 fixed 1",
+   "D3 1 Aetherblade Signet Ring (99142) + 5 Ancient Pistol Frame + 5 Orichalcum Pistol Barrel + 10 Mystic Coin - matches",
+   "D4 pistol parts Huntsman 400 + TP; Mystic Coin TP; ring account bound, placeholder -> gap",
+   "D5 none",
+   "D6 none (Forge only)"
+  ],
+  "pageIssues": [
+   "P1 siblings differ only in the ring: recipe1 uses Aetherblade Signet Ring 99142 (ring, current), recipe2 uses 98126 (old accessory type). Both labels read 'From Aetherblade Signet Ring' and both ingredients carry the same catalogue name, so a player cannot tell the paths apart; name 98126 'Aetherblade Signet Ring (accessory)' like the wiki page",
+   "P5 FULL under variant B; under variant C the pistol parts are Huntsman crafting (basic) and no Forge step remains, so COMPACT; fits after C"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [
+   {
+    "itemId": 99142,
+    "name": "Aetherblade Signet Ring",
+    "wiki": "Achievement Sky Pirates Mastery (tier 2 reward); sold by Sarettokk, Hooligan's Route, Lion's Arch for 10 gold (requires Sky Pirates Mastery). Catalogue: OTHER placeholder. Account bound."
+   }
+  ],
+  "discontinued": null,
+  "statVariants": null,
+  "nonForgeRoute": null,
+  "notes": null
+ },
+ {
+  "page": "Decisive Evidence#recipe2",
+  "kind": "new",
+  "unit": "Decisive Evidence [WEAPONS]",
+  "dataVerdict": "ok",
+  "pageVerdict": "issue",
+  "wikiRevision": 2951395,
+  "proposedLabel": "Accessory · 1 Aetherblade Signet Ring (accessory)",
+  "findings": [
+   "D1 revision matches",
+   "D2 fixed 1",
+   "D3 wiki '1 Aetherblade Signet Ring (accessory)' = 98126 + same 5/5/10 - matches",
+   "D4 accessory ring account bound, placeholder -> gap",
+   "D5 accessory ring itself only sold now (historical reward); recipe not historical"
+  ],
+  "pageIssues": [
+   "P1 siblings differ only in the ring: recipe1 uses Aetherblade Signet Ring 99142 (ring, current), recipe2 uses 98126 (old accessory type). Both labels read 'From Aetherblade Signet Ring' and both ingredients carry the same catalogue name, so a player cannot tell the paths apart; name 98126 'Aetherblade Signet Ring (accessory)' like the wiki page",
+   "P5 FULL under variant B; under variant C the pistol parts are Huntsman crafting (basic) and no Forge step remains, so COMPACT; fits after C"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [
+   {
+    "itemId": 98126,
+    "name": "Aetherblade Signet Ring (accessory)",
+    "wiki": "Sold by Sarettokk, Hooligan's Route, Lion's Arch for 10 gold (requires Sky Pirates Mastery); historically the achievement reward. Catalogue: OTHER placeholder, and same display name as 99142. Account bound."
+   }
+  ],
+  "discontinued": null,
+  "statVariants": null,
+  "nonForgeRoute": null,
+  "notes": null
+ },
+ {
+  "page": "Attuned Rurik's Royal Signet Ring (Infused)#recipe1",
+  "kind": "new",
+  "unit": "Attuned Rurik's Royal Signet Ring (Infused) [OTHER]",
+  "dataVerdict": "ok",
+  "pageVerdict": "ok",
+  "wikiRevision": 2809876,
+  "proposedLabel": "From infused ring · 1 Rurik's Royal Signet Ring (Infused)",
+  "findings": [
+   "D1 revision 2809876 matches",
+   "D2 fixed 1",
+   "D3 1 Rurik's Royal Signet Ring (Infused) + 1 Agonized Essence + 1 +1 Agony Infusion + 1 Philosopher's Stone - matches",
+   "D4 infused ring has its own Forge recipe; +1 Agony Infusion and Philosopher's Stone vendors present; Agonized Essence known",
+   "D5 none",
+   "D6 none"
+  ],
+  "pageIssues": [
+   "P1 siblings differ in the base ring (infused vs attuned) and the other ingredients; current labels name the base ring, which is the deciding difference",
+   "P5 COMPACT_WITH_STEP fits (one Forge step: infusing the ring)"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": null,
+  "nonForgeRoute": null,
+  "notes": null
+ },
+ {
+  "page": "Attuned Rurik's Royal Signet Ring (Infused)#recipe2",
+  "kind": "new",
+  "unit": "Attuned Rurik's Royal Signet Ring (Infused) [OTHER]",
+  "dataVerdict": "ok",
+  "pageVerdict": "ok",
+  "wikiRevision": 2809876,
+  "proposedLabel": "From attuned ring · 1 Attuned Rurik's Royal Signet Ring",
+  "findings": [
+   "D1 revision matches",
+   "D2 fixed 1",
+   "D3 1 Attuned Rurik's Royal Signet Ring + 1 Shard + 3 Glob + 5 Vial of Mists Essence - matches",
+   "D4 Mists essences known",
+   "D5 none"
+  ],
+  "pageIssues": [
+   "P1 see recipe1",
+   "P5 COMPACT_WITH_STEP fits (one Forge step: attuning the ring)"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": null,
+  "nonForgeRoute": null,
+  "notes": null
+ },
+ {
+  "page": "Powerful Venom Sac#recipe1",
+  "kind": "new",
+  "unit": "Powerful Venom Sac [MATERIALS]",
+  "dataVerdict": "ok",
+  "pageVerdict": "ok",
+  "wikiRevision": 2189789,
+  "proposedLabel": "",
+  "findings": [
+   "D1 revision 2189789 matches",
+   "D2 range 5-12, wiki-based mean 6.91 (meanSource WIKI)",
+   "D3 50 Potent Venom Sac + 1 Powerful Venom Sac + 5 Pile of Crystalline Dust + 5 Philosopher's Stone - matches",
+   "D4 all TP or vendor",
+   "D5 none",
+   "D6 also dropped/gathered; promotion is a material, not a random item"
+  ],
+  "pageIssues": [
+   "P1 no siblings",
+   "P5 COMPACT fits",
+   "P7 skipped (known)"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": null,
+  "nonForgeRoute": null,
+  "notes": null
+ },
+ {
+  "page": "Onyx Core#recipe1",
+  "kind": "new",
+  "unit": "Onyx Core [MATERIALS]",
+  "dataVerdict": "ok",
+  "pageVerdict": "ok",
+  "wikiRevision": 2882856,
+  "proposedLabel": "1 out · 1 Bottle of Elonian Wine",
+  "findings": [
+   "D1 revision 2882856 matches",
+   "D2 fixed 1",
+   "D3 2 Onyx Shard + 1 Bottle of Elonian Wine + 1 Pile of Incandescent Dust + 1 Mystic Crystal - matches",
+   "D4 TP + Miyani vendors",
+   "D5 none"
+  ],
+  "pageIssues": [
+   "P1 siblings differ in wine vs binding agent, shard count (2 vs 4) and output (1 vs 2); current labels show the ingredients but not the output count",
+   "P5 COMPACT fits (Onyx Shard is material storage)"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": null,
+  "nonForgeRoute": null,
+  "notes": null
+ },
+ {
+  "page": "Onyx Core#recipe2",
+  "kind": "new",
+  "unit": "Onyx Core [MATERIALS]",
+  "dataVerdict": "ok",
+  "pageVerdict": "ok",
+  "wikiRevision": 2882856,
+  "proposedLabel": "2 out · 1 Mystic Binding Agent",
+  "findings": [
+   "D1 revision matches",
+   "D2 fixed 2 (wiki quantity = 2)",
+   "D3 4 Onyx Shard + 1 Mystic Binding Agent + 1 Incandescent Dust + 1 Mystic Crystal - matches",
+   "D4 Mystic Binding Agent laurel vendor present"
+  ],
+  "pageIssues": [
+   "P1 see recipe1",
+   "P5 COMPACT fits"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": null,
+  "nonForgeRoute": null,
+  "notes": null
+ },
+ {
+  "page": "Attuned Solaria, Circle of the Sun (Infused)#recipe1",
+  "kind": "new",
+  "unit": "Attuned Solaria, Circle of the Sun (Infused) [OTHER]",
+  "dataVerdict": "ok",
+  "pageVerdict": "ok",
+  "wikiRevision": 2809882,
+  "proposedLabel": "From infused ring · 1 Solaria, Circle of the Sun (Infused)",
+  "findings": [
+   "D1 revision 2809882 matches",
+   "D2 fixed 1",
+   "D3 1 Solaria (Infused) + 1 Agonized Essence + 1 +1 Agony Infusion + 1 Philosopher's Stone - matches",
+   "D4 Agonized Essence known; rest vendor",
+   "D5 none",
+   "D6 none"
+  ],
+  "pageIssues": [
+   "P1 labels name the base ring, the deciding difference",
+   "P5 COMPACT_WITH_STEP fits"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": null,
+  "nonForgeRoute": null,
+  "notes": null
+ },
+ {
+  "page": "Attuned Solaria, Circle of the Sun (Infused)#recipe2",
+  "kind": "new",
+  "unit": "Attuned Solaria, Circle of the Sun (Infused) [OTHER]",
+  "dataVerdict": "ok",
+  "pageVerdict": "ok",
+  "wikiRevision": 2809882,
+  "proposedLabel": "From attuned ring · 1 Attuned Solaria, Circle of the Sun",
+  "findings": [
+   "D1 revision matches",
+   "D2 fixed 1",
+   "D3 1 Attuned Solaria + 1 Shard + 3 Glob + 5 Vial of Mists Essence - matches",
+   "D4 Mists essences known"
+  ],
+  "pageIssues": [
+   "P1 see recipe1",
+   "P5 COMPACT_WITH_STEP fits"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": null,
+  "nonForgeRoute": null,
+  "notes": null
+ },
+ {
+  "page": "Magnanimous Obsidian Crystal#recipe1",
+  "kind": "new",
+  "unit": "Magnanimous Obsidian Crystal [OTHER]",
+  "dataVerdict": "ok",
+  "pageVerdict": "ok",
+  "wikiRevision": 2796999,
+  "proposedLabel": "Bell · 1 Magnanimous Choir Bell",
+  "findings": [
+   "D1 revision 2796999 matches",
+   "D2 fixed 1",
+   "D3 125 Snowflake + 50 Mystic Coin + 50 Obsidian Shard + 1 Magnanimous Choir Bell - matches (historical Flawless Snowflake recipes correctly absent)",
+   "D4 Snowflake and Mystic Coin TP-tradeable (not AccountBound); Obsidian Shard has a catalogue recipe; Choir Bell account bound, placeholder -> gap",
+   "D5 none for current recipes",
+   "D6 none"
+  ],
+  "pageIssues": [
+   "P1 siblings differ only in bell vs bell case (case guaranteed contains the bell); labels name it, fine",
+   "P5 COMPACT fits"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [
+   {
+    "itemId": 68361,
+    "name": "Magnanimous Choir Bell",
+    "wiki": "Sold by Charity Corps Seraph (Wintersday Skins), The Crown Pavilion, for 50 Snowflake + 17,500 karma during Wintersday; Seraph Soldier (Gift Exchange) 500 Ugly Wool Sweater (unavailable); guaranteed from Wintersday Red Musical Bell Case. Catalogue: OTHER placeholder. Account bound."
+   }
+  ],
+  "discontinued": null,
+  "statVariants": null,
+  "nonForgeRoute": null,
+  "notes": "Wiki: unlocking the bell as a novelty consumes it, so it can no longer be used here"
+ },
+ {
+  "page": "Magnanimous Obsidian Crystal#recipe2",
+  "kind": "new",
+  "unit": "Magnanimous Obsidian Crystal [OTHER]",
+  "dataVerdict": "ok",
+  "pageVerdict": "ok",
+  "wikiRevision": 2796999,
+  "proposedLabel": "Bell case · 1 Wintersday Red Musical Bell Case",
+  "findings": [
+   "D1 revision matches",
+   "D2 fixed 1",
+   "D3 125 Snowflake + 50 Mystic Coin + 50 Obsidian Shard + 1 Wintersday Red Musical Bell Case - matches",
+   "D4 bell case is TP-tradeable (flags lack AccountBound), so no gap"
+  ],
+  "pageIssues": [
+   "P1 see recipe1",
+   "P5 COMPACT fits"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": null,
+  "nonForgeRoute": null,
+  "notes": null
+ },
+ {
+  "page": "Empowered Boneskinner's Rib#recipe1",
+  "kind": "new",
+  "unit": "Empowered Boneskinner's Rib [WEAPONS]",
+  "dataVerdict": "ok",
+  "pageVerdict": "ok",
+  "wikiRevision": 2818718,
+  "proposedLabel": "Weapon · 1 Boneskinner's Rib",
+  "findings": [
+   "D1 revision 2818718 matches",
+   "D2 fixed 1 (selectable stats)",
+   "D3 1 Boneskinner's Rib + 45 Boneskinner Ritual Vial + 5 Amalgamated Draconic Lodestone + 1 Gift of Bones - matches",
+   "D4 Boneskinner's Rib bind-on-use, TP-tradeable; Lodestone has Forge recipes; Gift of Bones vendor present; Ritual Vial placeholder -> gap",
+   "D5 none",
+   "D6 none"
+  ],
+  "pageIssues": [
+   "P1 siblings differ only in the rib vs rib remnant; labels name it, fine",
+   "P5 COMPACT_WITH_STEP fits (Lodestone Forge step)"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [
+   {
+    "itemId": 93781,
+    "name": "Boneskinner Ritual Vial",
+    "wiki": "Rewarded by completing the Boneskinner strike/raid encounter (9); chance from Weekly Quickplay Raid Cache (3). Catalogue: OTHER placeholder. Account bound."
+   }
+  ],
+  "discontinued": null,
+  "statVariants": null,
+  "nonForgeRoute": null,
+  "notes": null
+ },
+ {
+  "page": "Empowered Boneskinner's Rib#recipe2",
+  "kind": "new",
+  "unit": "Empowered Boneskinner's Rib [WEAPONS]",
+  "dataVerdict": "ok",
+  "pageVerdict": "ok",
+  "wikiRevision": 2818718,
+  "proposedLabel": "Remnant · 1 Boneskinner Rib Remnant",
+  "findings": [
+   "D1 revision matches",
+   "D2 fixed 1",
+   "D3 1 Boneskinner Rib Remnant + 45 Vial + 5 Lodestone + 1 Gift of Bones - matches",
+   "D4 Rib Remnant and Ritual Vial placeholders -> gaps"
+  ],
+  "pageIssues": [
+   "P1 see recipe1",
+   "P5 COMPACT_WITH_STEP fits"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [
+   {
+    "itemId": 93835,
+    "name": "Boneskinner Rib Remnant",
+    "wiki": "Sold by Crystallographer Smoxxi and Raid Encounters Magnetite Exchange Operative (3 Magnetite Shard + 17,500 karma) and Humble Stone, Bjora Marches (1 gold + 35,000 karma); requires the Boneskinner's Rib skin. Catalogue: OTHER placeholder. Account bound."
+   },
+   {
+    "itemId": 93781,
+    "name": "Boneskinner Ritual Vial",
+    "wiki": "Rewarded by completing the Boneskinner strike/raid encounter (9); chance from Weekly Quickplay Raid Cache (3). Catalogue: OTHER placeholder. Account bound."
+   }
+  ],
+  "discontinued": null,
+  "statVariants": null,
+  "nonForgeRoute": null,
+  "notes": null
+ },
+ {
+  "page": "Precise 9 Agony Infusion#recipe1",
+  "kind": "new",
+  "unit": "Precise +9 Agony Infusion [OTHER]",
+  "dataVerdict": "ok",
+  "pageVerdict": "ok",
+  "wikiRevision": 3099485,
+  "proposedLabel": "From Mighty · 1 Mighty +9 Agony Infusion",
+  "findings": [
+   "D1 revision 3099485 matches",
+   "D2 fixed 1",
+   "D3 2 Integrated Fractal Matrix + 25 Vicious Claw + 1 Anthology of Heroes + 1 Mighty +9 Agony Infusion (37131) - matches",
+   "D4 Matrix and Anthology vendors present; Vicious Claw has a recipe; +9 infusion origin known",
+   "D5 none (Versatile Precise Infusion recipe historical, correctly absent)",
+   "D6 wiki has a Sold by section for this infusion; output fixed, so not misleading"
+  ],
+  "pageIssues": [
+   "P1 siblings differ only in the source infusion; labels name it, fine",
+   "P3 'Precise +9 Agony Infusion' redirects to 'Precise 9 Agony Infusion' (same page), spelling variant only",
+   "P5 FULL under variant B; under variant C the +9 swap is a cycle and the rest is basic -> COMPACT; fits after C"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": null,
+  "nonForgeRoute": "Wiki lists vendors (Sold by); not random",
+  "notes": null
+ },
+ {
+  "page": "Precise 9 Agony Infusion#recipe2",
+  "kind": "new",
+  "unit": "Precise +9 Agony Infusion [OTHER]",
+  "dataVerdict": "ok",
+  "pageVerdict": "ok",
+  "wikiRevision": 3099485,
+  "proposedLabel": "From Malign · 1 Malign +9 Agony Infusion",
+  "findings": [
+   "D1 revision 3099485 matches",
+   "D2 fixed 1",
+   "D3 2 Integrated Fractal Matrix + 25 Vicious Claw + 1 Anthology of Heroes + 1 Malign +9 Agony Infusion (37130) - matches"
+  ],
+  "pageIssues": [
+   "P1 see recipe1",
+   "P3 'Precise +9 Agony Infusion' redirects to 'Precise 9 Agony Infusion' (same page), spelling variant only",
+   "P5 FULL under variant B; under variant C the +9 swap is a cycle and the rest is basic -> COMPACT; fits after C"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": null,
+  "nonForgeRoute": null,
+  "notes": null
+ },
+ {
+  "page": "Precise 9 Agony Infusion#recipe3",
+  "kind": "new",
+  "unit": "Precise +9 Agony Infusion [OTHER]",
+  "dataVerdict": "ok",
+  "pageVerdict": "ok",
+  "wikiRevision": 3099485,
+  "proposedLabel": "From Resilient · 1 Resilient +9 Agony Infusion",
+  "findings": [
+   "D1 revision 3099485 matches",
+   "D2 fixed 1",
+   "D3 2 Integrated Fractal Matrix + 25 Vicious Claw + 1 Anthology of Heroes + 1 Resilient +9 Agony Infusion (37135) - matches"
+  ],
+  "pageIssues": [
+   "P1 see recipe1",
+   "P3 'Precise +9 Agony Infusion' redirects to 'Precise 9 Agony Infusion' (same page), spelling variant only",
+   "P5 FULL under variant B; under variant C the +9 swap is a cycle and the rest is basic -> COMPACT; fits after C"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": null,
+  "nonForgeRoute": null,
+  "notes": null
+ },
+ {
+  "page": "Precise 9 Agony Infusion#recipe4",
+  "kind": "new",
+  "unit": "Precise +9 Agony Infusion [OTHER]",
+  "dataVerdict": "ok",
+  "pageVerdict": "ok",
+  "wikiRevision": 3099485,
+  "proposedLabel": "From Vital · 1 Vital +9 Agony Infusion",
+  "findings": [
+   "D1 revision 3099485 matches",
+   "D2 fixed 1",
+   "D3 2 Integrated Fractal Matrix + 25 Vicious Claw + 1 Anthology of Heroes + 1 Vital +9 Agony Infusion (37136) - matches"
+  ],
+  "pageIssues": [
+   "P1 see recipe1",
+   "P3 'Precise +9 Agony Infusion' redirects to 'Precise 9 Agony Infusion' (same page), spelling variant only",
+   "P5 FULL under variant B; under variant C the +9 swap is a cycle and the rest is basic -> COMPACT; fits after C"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": null,
+  "nonForgeRoute": null,
+  "notes": null
+ },
+ {
+  "page": "Precise 9 Agony Infusion#recipe5",
+  "kind": "new",
+  "unit": "Precise +9 Agony Infusion [OTHER]",
+  "dataVerdict": "ok",
+  "pageVerdict": "ok",
+  "wikiRevision": 3099485,
+  "proposedLabel": "From Healing · 1 Healing +9 Agony Infusion",
+  "findings": [
+   "D1 revision 3099485 matches",
+   "D2 fixed 1",
+   "D3 2 Integrated Fractal Matrix + 25 Vicious Claw + 1 Anthology of Heroes + 1 Healing +9 Agony Infusion (37125) - matches"
+  ],
+  "pageIssues": [
+   "P1 see recipe1",
+   "P3 'Precise +9 Agony Infusion' redirects to 'Precise 9 Agony Infusion' (same page), spelling variant only",
+   "P5 FULL under variant B; under variant C the +9 swap is a cycle and the rest is basic -> COMPACT; fits after C"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": null,
+  "nonForgeRoute": null,
+  "notes": null
+ },
+ {
+  "page": "Precise 9 Agony Infusion#recipe6",
+  "kind": "new",
+  "unit": "Precise +9 Agony Infusion [OTHER]",
+  "dataVerdict": "ok",
+  "pageVerdict": "ok",
+  "wikiRevision": 3099485,
+  "proposedLabel": "From Mystical · 1 Mystical +9 Agony Infusion",
+  "findings": [
+   "D1 revision 3099485 matches",
+   "D2 fixed 1",
+   "D3 2 Integrated Fractal Matrix + 25 Vicious Claw + 1 Anthology of Heroes + 1 Mystical +9 Agony Infusion (86180) - matches"
+  ],
+  "pageIssues": [
+   "P1 see recipe1",
+   "P3 'Precise +9 Agony Infusion' redirects to 'Precise 9 Agony Infusion' (same page), spelling variant only",
+   "P5 FULL under variant B; under variant C the +9 swap is a cycle and the rest is basic -> COMPACT; fits after C"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": null,
+  "nonForgeRoute": null,
+  "notes": null
+ },
+ {
+  "page": "Precise 9 Agony Infusion#recipe7",
+  "kind": "new",
+  "unit": "Precise +9 Agony Infusion [OTHER]",
+  "dataVerdict": "ok",
+  "pageVerdict": "ok",
+  "wikiRevision": 3099485,
+  "proposedLabel": "From Spiteful · 1 Spiteful +9 Agony Infusion",
+  "findings": [
+   "D1 revision 3099485 matches",
+   "D2 fixed 1",
+   "D3 2 Integrated Fractal Matrix + 25 Vicious Claw + 1 Anthology of Heroes + 1 Spiteful +9 Agony Infusion (86113) - matches"
+  ],
+  "pageIssues": [
+   "P1 see recipe1",
+   "P3 'Precise +9 Agony Infusion' redirects to 'Precise 9 Agony Infusion' (same page), spelling variant only",
+   "P5 FULL under variant B; under variant C the +9 swap is a cycle and the rest is basic -> COMPACT; fits after C"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": null,
+  "nonForgeRoute": null,
+  "notes": null
+ },
+ {
+  "page": "Cured Rugged Leather Square#recipe2",
+  "kind": "new",
+  "unit": "Cured Rugged Leather Square [MATERIALS]",
+  "dataVerdict": "ok",
+  "pageVerdict": "ok",
+  "wikiRevision": 2252389,
+  "proposedLabel": "",
+  "findings": [
+   "D1 revision 2252389 matches",
+   "D2 range 40-193, wiki-based mean 86.34",
+   "D3 250 Cured Coarse Leather Square + 1 Cured Rugged Leather Square + 5 Pile of Radiant Dust + 6 Philosopher's Stone - matches",
+   "D4 TP + vendor",
+   "D5 none",
+   "D6 also refined from 2 Rugged Leather Section (all crafting disciplines); promotion output fixed item"
+  ],
+  "pageIssues": [
+   "P1 no siblings",
+   "P5 COMPACT fits",
+   "P7 skipped (known)"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": null,
+  "nonForgeRoute": null,
+  "notes": null
+ },
+ {
+  "page": "Onyx Shard#recipe1",
+  "kind": "new",
+  "unit": "Onyx Shard [MATERIALS]",
+  "dataVerdict": "ok",
+  "pageVerdict": "ok",
+  "wikiRevision": 2217125,
+  "proposedLabel": "1 out · 1 Bottle of Elonian Wine",
+  "findings": [
+   "D1 revision 2217125 matches",
+   "D2 fixed 1",
+   "D3 2 Onyx Fragment + 1 Bottle of Elonian Wine + 1 Pile of Luminous Dust + 1 Mystic Crystal - matches",
+   "D4 TP + vendor",
+   "D5 none"
+  ],
+  "pageIssues": [
+   "P1 siblings differ in wine vs binding agent, fragment count (2 vs 6) and output (1 vs 3); labels show ingredients, not the output count",
+   "P5 COMPACT fits"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": null,
+  "nonForgeRoute": null,
+  "notes": null
+ },
+ {
+  "page": "Onyx Shard#recipe2",
+  "kind": "new",
+  "unit": "Onyx Shard [MATERIALS]",
+  "dataVerdict": "ok",
+  "pageVerdict": "ok",
+  "wikiRevision": 2217125,
+  "proposedLabel": "3 out · 1 Mystic Binding Agent",
+  "findings": [
+   "D1 revision matches",
+   "D2 fixed 3 (wiki quantity = 3)",
+   "D3 6 Onyx Fragment + 1 Mystic Binding Agent + 1 Luminous Dust + 1 Mystic Crystal - matches"
+  ],
+  "pageIssues": [
+   "P1 see recipe1",
+   "P5 COMPACT fits"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": null,
+  "nonForgeRoute": null,
+  "notes": null
+ }
+]

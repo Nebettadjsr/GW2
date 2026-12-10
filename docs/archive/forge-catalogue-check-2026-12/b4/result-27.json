@@ -1,0 +1,743 @@
+[
+ {
+  "page": "Attuned Marriner's Compass (Infused)#recipe1",
+  "kind": "new",
+  "unit": "Attuned Marriner's Compass (Infused) [OTHER]",
+  "dataVerdict": "ok",
+  "pageVerdict": "issue",
+  "wikiRevision": 2713816,
+  "proposedLabel": "Infused ring · Marriner's Compass (Infused)",
+  "findings": [
+   "D1 revision matches",
+   "D2 fixed 1 (wiki recipe has no quantity; prefix selectable, stats kept/selectable)",
+   "D3 1 Marriner's Compass (Infused), 1 Agonized Essence, 1 +1 Agony Infusion, 1 Philosopher's Stone - matches",
+   "D4 Agonized Essence origin gap is known; +1 Agony Infusion Fractal Reliquary 25 Fractal Relic; Philosopher's Stone Miyani",
+   "D5 discontinued (see field)",
+   "D6 none"
+  ],
+  "pageIssues": [
+   "P1 dropdown: siblings differ in the base ring (Infused vs Attuned) and the add-on set; current labels 'From ...' tell that - ok",
+   "P5 served COMPACT, but Marriner's Compass (Infused) is itself a Forge product (Marriner's Compass#recipe1 via Mists essences) -> variant C should be COMPACT_WITH_STEP. The twin Attuned Band of the Brotherhood (Infused)#recipe1 has the same structure and IS served COMPACT_WITH_STEP; inconsistency likely because the intermediate 'Marriner's Compass (Infused)#recipe1' is marked UNKNOWN_QUANTITY (known (Infused) issue) and then treated as a leaf",
+   "P6 none beyond known Agonized Essence gap",
+   "P8 otherwise correct: one infused attuned ring out, certain"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [],
+  "discontinued": "Trinket infobox: '| status = discontinued' (known: marker not shown)",
+  "statVariants": null,
+  "nonForgeRoute": null,
+  "notes": "Layout symptom of the known (Infused) UNKNOWN_QUANTITY marking; check once that fix lands."
+ },
+ {
+  "page": "Attuned Marriner's Compass (Infused)#recipe2",
+  "kind": "new",
+  "unit": "Attuned Marriner's Compass (Infused) [OTHER]",
+  "dataVerdict": "ok",
+  "pageVerdict": "ok",
+  "wikiRevision": 2713816,
+  "proposedLabel": "Attuned ring · Attuned Marriner's Compass",
+  "findings": [
+   "D1 revision matches",
+   "D2 fixed 1",
+   "D3 1 Attuned Marriner's Compass, 1 Shard of Crystallized Mists Essence, 3 Glob of Coagulated Mists Essence, 5 Vial of Condensed Mists Essence - matches",
+   "D4 Mists essences are Advanced Crafting Materials storage (account bound); origin gaps known",
+   "D5 discontinued (see field)",
+   "D6 none"
+  ],
+  "pageIssues": [
+   "P1 see recipe1 - labels ok",
+   "P5 COMPACT_WITH_STEP fits (only Attuned Marriner's Compass is a Forge step; Mists essences are material storage)",
+   "P8 correct"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [],
+  "discontinued": "Trinket infobox: '| status = discontinued' (known: marker not shown)",
+  "statVariants": null,
+  "nonForgeRoute": null,
+  "notes": ""
+ },
+ {
+  "page": "Nougat Center#recipe1",
+  "kind": "new",
+  "unit": "Nougat Center [MATERIALS]",
+  "dataVerdict": "ok",
+  "pageVerdict": "ok",
+  "wikiRevision": 2417269,
+  "proposedLabel": "x2 · Crude Salvage Kit",
+  "findings": [
+   "D1 revision matches",
+   "D2 wiki 'quantity = 2'; amount kind for kits is the known Halloween salvage-kit item, not re-reported",
+   "D3 1 Crude Salvage Kit, 1 Trick-or-Treat Bag, 2 Plastic Fangs, 2 Chattering Skull - matches (wiki: 'Each of the recipes requires a full-charged kit')",
+   "D4 Crude Salvage Kit coin/karma vendor, catalogue placeholder; Trick-or-Treat Bag TP-tradeable; Plastic Fangs/Chattering Skull TP-tradeable",
+   "D5 none",
+   "D6 also drops from Halloween enemies; output is fixed item, no concern"
+  ],
+  "pageIssues": [
+   "P1 7 siblings differ only in the salvage kit and the Fang/Skull count (and output amount); current labels name kit and counts - player can tell. Recipe7 lists Skull before Fangs (wiki order) unlike the other six - cosmetic, solved by proposed labels",
+   "P5 COMPACT fits (Plastic Fangs/Chattering Skull are Festive Materials storage = basic)",
+   "P6 kit price '?' covered by the origin sweep",
+   "P8 correct apart from the known kit-amount question"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [
+   {
+    "itemId": 23038,
+    "name": "Crude Salvage Kit",
+    "wiki": "Salvage kit page: sold by general/crafting merchants and karma vendors for 32 copper or 28 karma; account bound. Catalogue acquisition is an OTHER placeholder."
+   },
+   {
+    "itemId": 36038,
+    "name": "Trick-or-Treat Bag",
+    "wiki": "TP-tradeable (API flags NoSalvage, BulkConsume); Halloween drops/rewards. Catalogue acquisition is an OTHER placeholder (price via TP is fine)."
+   }
+  ],
+  "discontinued": null,
+  "statVariants": null,
+  "nonForgeRoute": null,
+  "notes": ""
+ },
+ {
+  "page": "Nougat Center#recipe2",
+  "kind": "new",
+  "unit": "Nougat Center [MATERIALS]",
+  "dataVerdict": "ok",
+  "pageVerdict": "ok",
+  "wikiRevision": 2417269,
+  "proposedLabel": "x3 · Basic Salvage Kit",
+  "findings": [
+   "D1 revision matches",
+   "D2 wiki 'quantity = 3'; amount kind for kits is the known Halloween salvage-kit item, not re-reported",
+   "D3 1 Basic Salvage Kit, 1 Trick-or-Treat Bag, 2 Plastic Fangs, 2 Chattering Skull - matches (wiki: 'Each of the recipes requires a full-charged kit')",
+   "D4 Basic Salvage Kit coin/karma vendor, catalogue placeholder; Trick-or-Treat Bag TP-tradeable; Plastic Fangs/Chattering Skull TP-tradeable",
+   "D5 none",
+   "D6 also drops from Halloween enemies; output is fixed item, no concern"
+  ],
+  "pageIssues": [
+   "P1 7 siblings differ only in the salvage kit and the Fang/Skull count (and output amount); current labels name kit and counts - player can tell. Recipe7 lists Skull before Fangs (wiki order) unlike the other six - cosmetic, solved by proposed labels",
+   "P5 COMPACT fits (Plastic Fangs/Chattering Skull are Festive Materials storage = basic)",
+   "P6 kit price '?' covered by the origin sweep",
+   "P8 correct apart from the known kit-amount question"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [
+   {
+    "itemId": 23040,
+    "name": "Basic Salvage Kit",
+    "wiki": "Salvage kit page: sold by general/crafting merchants and karma vendors for 88 copper or 77 karma; account bound. Catalogue acquisition is an OTHER placeholder."
+   },
+   {
+    "itemId": 36038,
+    "name": "Trick-or-Treat Bag",
+    "wiki": "TP-tradeable (API flags NoSalvage, BulkConsume); Halloween drops/rewards. Catalogue acquisition is an OTHER placeholder (price via TP is fine)."
+   }
+  ],
+  "discontinued": null,
+  "statVariants": null,
+  "nonForgeRoute": null,
+  "notes": ""
+ },
+ {
+  "page": "Nougat Center#recipe3",
+  "kind": "new",
+  "unit": "Nougat Center [MATERIALS]",
+  "dataVerdict": "ok",
+  "pageVerdict": "ok",
+  "wikiRevision": 2417269,
+  "proposedLabel": "x7 · Research Kit",
+  "findings": [
+   "D1 revision matches",
+   "D2 wiki 'quantity = 7'; amount kind for kits is the known Halloween salvage-kit item, not re-reported",
+   "D3 1 Research Kit, 1 Trick-or-Treat Bag, 5 Plastic Fangs, 5 Chattering Skull - matches (wiki: 'Each of the recipes requires a full-charged kit')",
+   "D4 Research Kit vendor Archaeologist 2 silver (in catalogue); Trick-or-Treat Bag TP-tradeable; Plastic Fangs/Chattering Skull TP-tradeable",
+   "D5 none",
+   "D6 also drops from Halloween enemies; output is fixed item, no concern"
+  ],
+  "pageIssues": [
+   "P1 7 siblings differ only in the salvage kit and the Fang/Skull count (and output amount); current labels name kit and counts - player can tell. Recipe7 lists Skull before Fangs (wiki order) unlike the other six - cosmetic, solved by proposed labels",
+   "P5 COMPACT fits (Plastic Fangs/Chattering Skull are Festive Materials storage = basic)",
+   "P6 kit price '?' covered by the origin sweep",
+   "P8 correct apart from the known kit-amount question"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [
+   {
+    "itemId": 36038,
+    "name": "Trick-or-Treat Bag",
+    "wiki": "TP-tradeable (API flags NoSalvage, BulkConsume); Halloween drops/rewards. Catalogue acquisition is an OTHER placeholder (price via TP is fine)."
+   }
+  ],
+  "discontinued": null,
+  "statVariants": null,
+  "nonForgeRoute": null,
+  "notes": ""
+ },
+ {
+  "page": "Nougat Center#recipe4",
+  "kind": "new",
+  "unit": "Nougat Center [MATERIALS]",
+  "dataVerdict": "ok",
+  "pageVerdict": "ok",
+  "wikiRevision": 2417269,
+  "proposedLabel": "x8 · Fine Salvage Kit",
+  "findings": [
+   "D1 revision matches",
+   "D2 wiki 'quantity = 8'; amount kind for kits is the known Halloween salvage-kit item, not re-reported",
+   "D3 1 Fine Salvage Kit, 1 Trick-or-Treat Bag, 5 Plastic Fangs, 5 Chattering Skull - matches (wiki: 'Each of the recipes requires a full-charged kit')",
+   "D4 Fine Salvage Kit coin/karma vendor, catalogue placeholder; Trick-or-Treat Bag TP-tradeable; Plastic Fangs/Chattering Skull TP-tradeable",
+   "D5 none",
+   "D6 also drops from Halloween enemies; output is fixed item, no concern"
+  ],
+  "pageIssues": [
+   "P1 7 siblings differ only in the salvage kit and the Fang/Skull count (and output amount); current labels name kit and counts - player can tell. Recipe7 lists Skull before Fangs (wiki order) unlike the other six - cosmetic, solved by proposed labels",
+   "P5 COMPACT fits (Plastic Fangs/Chattering Skull are Festive Materials storage = basic)",
+   "P6 kit price '?' covered by the origin sweep",
+   "P8 correct apart from the known kit-amount question"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [
+   {
+    "itemId": 23041,
+    "name": "Fine Salvage Kit",
+    "wiki": "Salvage kit page: sold by general/crafting merchants and karma vendors for 2 silver 88 copper or 252 karma; account bound. Catalogue acquisition is an OTHER placeholder."
+   },
+   {
+    "itemId": 36038,
+    "name": "Trick-or-Treat Bag",
+    "wiki": "TP-tradeable (API flags NoSalvage, BulkConsume); Halloween drops/rewards. Catalogue acquisition is an OTHER placeholder (price via TP is fine)."
+   }
+  ],
+  "discontinued": null,
+  "statVariants": null,
+  "nonForgeRoute": null,
+  "notes": ""
+ },
+ {
+  "page": "Nougat Center#recipe5",
+  "kind": "new",
+  "unit": "Nougat Center [MATERIALS]",
+  "dataVerdict": "ok",
+  "pageVerdict": "ok",
+  "wikiRevision": 2417269,
+  "proposedLabel": "x18 · Journeyman's Salvage Kit",
+  "findings": [
+   "D1 revision matches",
+   "D2 wiki 'quantity = 18'; amount kind for kits is the known Halloween salvage-kit item, not re-reported",
+   "D3 1 Journeyman's Salvage Kit, 1 Trick-or-Treat Bag, 11 Plastic Fangs, 11 Chattering Skull - matches (wiki: 'Each of the recipes requires a full-charged kit')",
+   "D4 Journeyman's Salvage Kit coin/karma vendor, catalogue placeholder; Trick-or-Treat Bag TP-tradeable; Plastic Fangs/Chattering Skull TP-tradeable",
+   "D5 none",
+   "D6 also drops from Halloween enemies; output is fixed item, no concern"
+  ],
+  "pageIssues": [
+   "P1 7 siblings differ only in the salvage kit and the Fang/Skull count (and output amount); current labels name kit and counts - player can tell. Recipe7 lists Skull before Fangs (wiki order) unlike the other six - cosmetic, solved by proposed labels",
+   "P5 COMPACT fits (Plastic Fangs/Chattering Skull are Festive Materials storage = basic)",
+   "P6 kit price '?' covered by the origin sweep",
+   "P8 correct apart from the known kit-amount question"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [
+   {
+    "itemId": 23042,
+    "name": "Journeyman's Salvage Kit",
+    "wiki": "Salvage kit page: sold by general/crafting merchants and karma vendors for 8 silver or 2,800 karma; account bound. Catalogue acquisition is an OTHER placeholder."
+   },
+   {
+    "itemId": 36038,
+    "name": "Trick-or-Treat Bag",
+    "wiki": "TP-tradeable (API flags NoSalvage, BulkConsume); Halloween drops/rewards. Catalogue acquisition is an OTHER placeholder (price via TP is fine)."
+   }
+  ],
+  "discontinued": null,
+  "statVariants": null,
+  "nonForgeRoute": null,
+  "notes": ""
+ },
+ {
+  "page": "Nougat Center#recipe6",
+  "kind": "new",
+  "unit": "Nougat Center [MATERIALS]",
+  "dataVerdict": "ok",
+  "pageVerdict": "ok",
+  "wikiRevision": 2417269,
+  "proposedLabel": "x45 · Master's Salvage Kit",
+  "findings": [
+   "D1 revision matches",
+   "D2 wiki 'quantity = 45'; amount kind for kits is the known Halloween salvage-kit item, not re-reported",
+   "D3 1 Master's Salvage Kit, 1 Trick-or-Treat Bag, 26 Plastic Fangs, 26 Chattering Skull - matches (wiki: 'Each of the recipes requires a full-charged kit')",
+   "D4 Master's Salvage Kit coin/karma vendor, catalogue placeholder; Trick-or-Treat Bag TP-tradeable; Plastic Fangs/Chattering Skull TP-tradeable",
+   "D5 none",
+   "D6 also drops from Halloween enemies; output is fixed item, no concern"
+  ],
+  "pageIssues": [
+   "P1 7 siblings differ only in the salvage kit and the Fang/Skull count (and output amount); current labels name kit and counts - player can tell. Recipe7 lists Skull before Fangs (wiki order) unlike the other six - cosmetic, solved by proposed labels",
+   "P5 COMPACT fits (Plastic Fangs/Chattering Skull are Festive Materials storage = basic)",
+   "P6 kit price '?' covered by the origin sweep",
+   "P8 correct apart from the known kit-amount question"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [
+   {
+    "itemId": 23043,
+    "name": "Master's Salvage Kit",
+    "wiki": "Salvage kit page: sold by general/crafting merchants and karma vendors for 15 silver 36 copper or 5,600 karma; account bound. Catalogue acquisition is an OTHER placeholder."
+   },
+   {
+    "itemId": 36038,
+    "name": "Trick-or-Treat Bag",
+    "wiki": "TP-tradeable (API flags NoSalvage, BulkConsume); Halloween drops/rewards. Catalogue acquisition is an OTHER placeholder (price via TP is fine)."
+   }
+  ],
+  "discontinued": null,
+  "statVariants": null,
+  "nonForgeRoute": null,
+  "notes": ""
+ },
+ {
+  "page": "Nougat Center#recipe7",
+  "kind": "new",
+  "unit": "Nougat Center [MATERIALS]",
+  "dataVerdict": "ok",
+  "pageVerdict": "ok",
+  "wikiRevision": 2417269,
+  "proposedLabel": "x45 · Mystic Salvage Kit",
+  "findings": [
+   "D1 revision matches",
+   "D2 wiki 'quantity = 45'; amount kind for kits is the known Halloween salvage-kit item, not re-reported",
+   "D3 1 Mystic Salvage Kit, 1 Trick-or-Treat Bag, 26 Plastic Fangs, 26 Chattering Skull - matches (wiki: 'Each of the recipes requires a full-charged kit')",
+   "D4 Mystic Salvage Kit has a Forge recipe; Trick-or-Treat Bag TP-tradeable; Plastic Fangs/Chattering Skull TP-tradeable",
+   "D5 none",
+   "D6 also drops from Halloween enemies; output is fixed item, no concern"
+  ],
+  "pageIssues": [
+   "P1 7 siblings differ only in the salvage kit and the Fang/Skull count (and output amount); current labels name kit and counts - player can tell. Recipe7 lists Skull before Fangs (wiki order) unlike the other six - cosmetic, solved by proposed labels",
+   "P5 COMPACT_WITH_STEP fits (Mystic Salvage Kit is a Forge product; Plastic Fangs/Chattering Skull are Festive Materials storage)",
+   "P6 kit price '?' covered by the origin sweep",
+   "P8 correct apart from the known kit-amount question"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [
+   {
+    "itemId": 36038,
+    "name": "Trick-or-Treat Bag",
+    "wiki": "TP-tradeable (API flags NoSalvage, BulkConsume); Halloween drops/rewards. Catalogue acquisition is an OTHER placeholder (price via TP is fine)."
+   }
+  ],
+  "discontinued": null,
+  "statVariants": null,
+  "nonForgeRoute": null,
+  "notes": ""
+ },
+ {
+  "page": "Venom Sac#recipe1",
+  "kind": "new",
+  "unit": "Venom Sac [MATERIALS]",
+  "dataVerdict": "ok",
+  "pageVerdict": "ok",
+  "wikiRevision": 2968985,
+  "proposedLabel": null,
+  "findings": [
+   "D1 revision matches",
+   "D2 range 7-40 (wiki quantity/upper quantity), mean 18.51 (WIKI)",
+   "D3 50 Small Venom Sac, 1 Venom Sac, 5 Pile of Radiant Dust, 2 Philosopher's Stone - matches",
+   "D4 all material-storage TP items or Philosopher's Stone (Miyani)",
+   "D5 none",
+   "D6 drops/containers/map bonus; output item certain, no concern"
+  ],
+  "pageIssues": [
+   "P1 no dropdown",
+   "P5 COMPACT fits (Small Venom Sac is material storage; Venom Sac input is a cycle)",
+   "P6 none",
+   "P8 correct: range with average"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": null,
+  "nonForgeRoute": null,
+  "notes": ""
+ },
+ {
+  "page": "Iron Ingot#recipe2",
+  "kind": "new",
+  "unit": "Iron Ingot [MATERIALS]",
+  "dataVerdict": "ok",
+  "pageVerdict": "ok",
+  "wikiRevision": 3011298,
+  "proposedLabel": null,
+  "findings": [
+   "D1 revision matches",
+   "D2 range 40-200, mean 86.34 (WIKI)",
+   "D3 250 Bronze Ingot, 1 Iron Ingot, 5 Pile of Shimmering Dust, 2 Philosopher's Stone - matches",
+   "D4 Bronze Ingot crafted/TP; dust TP; Philosopher's Stone Miyani",
+   "D5 none",
+   "D6 refined from 3 Iron Ore by all crafters (rating 75); output item certain, no concern"
+  ],
+  "pageIssues": [
+   "P1 no dropdown (recipe1 is not in the unit)",
+   "P5 COMPACT fits (Bronze Ingot is material storage / discipline refinement)",
+   "P6 none",
+   "P8 correct"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": null,
+  "nonForgeRoute": "Refinement: 3 Iron Ore, all crafting disciplines at 75",
+  "notes": ""
+ },
+ {
+  "page": "Charged Shard#recipe1",
+  "kind": "new",
+  "unit": "Charged Shard [MATERIALS]",
+  "dataVerdict": "ok",
+  "pageVerdict": "ok",
+  "wikiRevision": 2378730,
+  "proposedLabel": "x1 · Bottle of Elonian Wine",
+  "findings": [
+   "D1 revision matches",
+   "D2 fixed 1",
+   "D3 2 Charged Fragment, 1 Bottle of Elonian Wine, 1 Pile of Luminous Dust, 1 Mystic Crystal - matches",
+   "D4 Elonian Wine Miyani coin; Mystic Crystal Miyani 3 Spirit Shard; Mystic Binding Agent Brass Nettlemoor 10 Laurel (account bound); fragments/shards and dust TP",
+   "D5 none",
+   "D6 gathered/dropped/map bonus; output fixed, no concern"
+  ],
+  "pageIssues": [
+   "P1 2 siblings differ in Wine vs Binding Agent, the fragment count and the output amount; current label names both - ok",
+   "P5 COMPACT fits (all material storage or vendor)",
+   "P6 none",
+   "P8 correct"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": null,
+  "nonForgeRoute": null,
+  "notes": ""
+ },
+ {
+  "page": "Charged Shard#recipe2",
+  "kind": "new",
+  "unit": "Charged Shard [MATERIALS]",
+  "dataVerdict": "ok",
+  "pageVerdict": "ok",
+  "wikiRevision": 2378730,
+  "proposedLabel": "x3 · Mystic Binding Agent",
+  "findings": [
+   "D1 revision matches",
+   "D2 fixed 3",
+   "D3 6 Charged Fragment, 1 Mystic Binding Agent, 1 Pile of Luminous Dust, 1 Mystic Crystal - matches",
+   "D4 Elonian Wine Miyani coin; Mystic Crystal Miyani 3 Spirit Shard; Mystic Binding Agent Brass Nettlemoor 10 Laurel (account bound); fragments/shards and dust TP",
+   "D5 none",
+   "D6 gathered/dropped/map bonus; output fixed, no concern"
+  ],
+  "pageIssues": [
+   "P1 2 siblings differ in Wine vs Binding Agent, the fragment count and the output amount; current label names both - ok",
+   "P5 COMPACT fits (all material storage or vendor)",
+   "P6 none",
+   "P8 correct"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": null,
+  "nonForgeRoute": null,
+  "notes": ""
+ },
+ {
+  "page": "Crystal Core#recipe1",
+  "kind": "new",
+  "unit": "Crystal Core [MATERIALS]",
+  "dataVerdict": "ok",
+  "pageVerdict": "ok",
+  "wikiRevision": 2904756,
+  "proposedLabel": "x1 · Bottle of Elonian Wine",
+  "findings": [
+   "D1 revision matches",
+   "D2 fixed 1",
+   "D3 2 Crystal Shard, 1 Bottle of Elonian Wine, 1 Pile of Incandescent Dust, 1 Mystic Crystal - matches",
+   "D4 Elonian Wine Miyani coin; Mystic Crystal Miyani 3 Spirit Shard; Mystic Binding Agent Brass Nettlemoor 10 Laurel (account bound); fragments/shards and dust TP",
+   "D5 none",
+   "D6 gathered/dropped/map bonus; output fixed, no concern"
+  ],
+  "pageIssues": [
+   "P1 2 siblings differ in Wine vs Binding Agent, the fragment count and the output amount; current label names both - ok",
+   "P5 COMPACT fits (all material storage or vendor)",
+   "P6 none",
+   "P8 correct"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": null,
+  "nonForgeRoute": null,
+  "notes": ""
+ },
+ {
+  "page": "Crystal Core#recipe2",
+  "kind": "new",
+  "unit": "Crystal Core [MATERIALS]",
+  "dataVerdict": "ok",
+  "pageVerdict": "ok",
+  "wikiRevision": 2904756,
+  "proposedLabel": "x2 · Mystic Binding Agent",
+  "findings": [
+   "D1 revision matches",
+   "D2 fixed 2",
+   "D3 4 Crystal Shard, 1 Mystic Binding Agent, 1 Pile of Incandescent Dust, 1 Mystic Crystal - matches",
+   "D4 Elonian Wine Miyani coin; Mystic Crystal Miyani 3 Spirit Shard; Mystic Binding Agent Brass Nettlemoor 10 Laurel (account bound); fragments/shards and dust TP",
+   "D5 none",
+   "D6 gathered/dropped/map bonus; output fixed, no concern"
+  ],
+  "pageIssues": [
+   "P1 2 siblings differ in Wine vs Binding Agent, the fragment count and the output amount; current label names both - ok",
+   "P5 COMPACT fits (all material storage or vendor)",
+   "P6 none",
+   "P8 correct"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": null,
+  "nonForgeRoute": null,
+  "notes": ""
+ },
+ {
+  "page": "Flames of War#recipe1",
+  "kind": "new",
+  "unit": "Flames of War [WEAPONS]",
+  "dataVerdict": "ok",
+  "pageVerdict": "ok",
+  "wikiRevision": 2800494,
+  "proposedLabel": "Maguuma · Gift of Maguuma Mastery",
+  "findings": [
+   "D1 revision matches",
+   "D2 fixed 1 (legendary, stats selectable - no stat pairs)",
+   "D3 1 Liturgy, 1 Gift of Balthazar, 1 Mystic Tribute, 1 Gift of Maguuma Mastery - matches",
+   "D4 Liturgy precursor crafted by Huntsman (CRAFTING acquisition present); gifts have Forge recipes",
+   "D5 none",
+   "D6 none (only Forge)"
+  ],
+  "pageIssues": [
+   "P1 2 siblings differ only in Gift of Maguuma vs Desert Mastery (wiki: alternatives); label names the gift - ok",
+   "P5 FULL fits (Mystic Tribute, Gift of Balthazar, Gift of Maguuma Mastery are Forge steps; precursor = 'Craft with Huntsman')",
+   "P6 none",
+   "P8 correct"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": null,
+  "nonForgeRoute": null,
+  "notes": ""
+ },
+ {
+  "page": "Flames of War#recipe2",
+  "kind": "new",
+  "unit": "Flames of War [WEAPONS]",
+  "dataVerdict": "ok",
+  "pageVerdict": "ok",
+  "wikiRevision": 2800494,
+  "proposedLabel": "Desert · Gift of Desert Mastery",
+  "findings": [
+   "D1 revision matches",
+   "D2 fixed 1 (legendary, stats selectable - no stat pairs)",
+   "D3 1 Liturgy, 1 Gift of Balthazar, 1 Mystic Tribute, 1 Gift of Desert Mastery - matches",
+   "D4 Liturgy precursor crafted by Huntsman (CRAFTING acquisition present); gifts have Forge recipes",
+   "D5 none",
+   "D6 none (only Forge)"
+  ],
+  "pageIssues": [
+   "P1 2 siblings differ only in Gift of Maguuma vs Desert Mastery (wiki: alternatives); label names the gift - ok",
+   "P5 FULL fits (Mystic Tribute, Gift of Balthazar, Gift of Desert Mastery are Forge steps; precursor = 'Craft with Huntsman')",
+   "P6 none",
+   "P8 correct"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": null,
+  "nonForgeRoute": null,
+  "notes": ""
+ },
+ {
+  "page": "Eureka#recipe1",
+  "kind": "new",
+  "unit": "Eureka [WEAPONS]",
+  "dataVerdict": "ok",
+  "pageVerdict": "ok",
+  "wikiRevision": 2800492,
+  "proposedLabel": "Maguuma · Gift of Maguuma Mastery",
+  "findings": [
+   "D1 revision matches",
+   "D2 fixed 1 (legendary, stats selectable - no stat pairs)",
+   "D3 1 Endeavor, 1 Mystic Tribute, 1 Gift of Eureka, 1 Gift of Maguuma Mastery - matches",
+   "D4 Endeavor precursor crafted by Weaponsmith (CRAFTING acquisition present); gifts have Forge recipes",
+   "D5 none",
+   "D6 none (only Forge)"
+  ],
+  "pageIssues": [
+   "P1 2 siblings differ only in Gift of Maguuma vs Desert Mastery (wiki: alternatives); label names the gift - ok",
+   "P5 FULL fits (Mystic Tribute, Gift of Eureka, Gift of Maguuma Mastery are Forge steps; precursor = 'Craft with Weaponsmith')",
+   "P6 none",
+   "P8 correct"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": null,
+  "nonForgeRoute": null,
+  "notes": ""
+ },
+ {
+  "page": "Eureka#recipe2",
+  "kind": "new",
+  "unit": "Eureka [WEAPONS]",
+  "dataVerdict": "ok",
+  "pageVerdict": "ok",
+  "wikiRevision": 2800492,
+  "proposedLabel": "Desert · Gift of Desert Mastery",
+  "findings": [
+   "D1 revision matches",
+   "D2 fixed 1 (legendary, stats selectable - no stat pairs)",
+   "D3 1 Endeavor, 1 Mystic Tribute, 1 Gift of Eureka, 1 Gift of Desert Mastery - matches",
+   "D4 Endeavor precursor crafted by Weaponsmith (CRAFTING acquisition present); gifts have Forge recipes",
+   "D5 none",
+   "D6 none (only Forge)"
+  ],
+  "pageIssues": [
+   "P1 2 siblings differ only in Gift of Maguuma vs Desert Mastery (wiki: alternatives); label names the gift - ok",
+   "P5 FULL fits (Mystic Tribute, Gift of Eureka, Gift of Desert Mastery are Forge steps; precursor = 'Craft with Weaponsmith')",
+   "P6 none",
+   "P8 correct"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": null,
+  "nonForgeRoute": null,
+  "notes": ""
+ },
+ {
+  "page": "Eternity#recipe1",
+  "kind": "new",
+  "unit": "Eternity [WEAPONS]",
+  "dataVerdict": "ok",
+  "pageVerdict": "ok",
+  "wikiRevision": 3178653,
+  "proposedLabel": "Weapons · Sunrise",
+  "findings": [
+   "D1 revision matches",
+   "D2 fixed 1",
+   "D3 1 Sunrise, 1 Twilight, 5 Pile of Crystalline Dust, 10 Philosopher's Stone - matches",
+   "D4 Sunrise/Twilight Forge; dust TP; Philosopher's Stone Miyani",
+   "D5 none",
+   "D6 none"
+  ],
+  "pageIssues": [
+   "P1 2 siblings differ in Sunrise+Twilight vs Memory of Sunrise+Memory of Twilight; label tells - ok",
+   "P5 FULL fits (Sunrise and Twilight are Forge steps)",
+   "P6 none",
+   "P8 correct"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": null,
+  "nonForgeRoute": null,
+  "notes": ""
+ },
+ {
+  "page": "Eternity#recipe2",
+  "kind": "new",
+  "unit": "Eternity [WEAPONS]",
+  "dataVerdict": "ok",
+  "pageVerdict": "issue",
+  "wikiRevision": 3178653,
+  "proposedLabel": "Armory memories · Memory of Sunrise",
+  "findings": [
+   "D1 revision matches",
+   "D2 fixed 1; wiki note: 'An Eternity created from Memory of Sunrise and Memory of Twilight will be automatically bound to your Legendary Armory and can't be sold.'",
+   "D3 1 Memory of Sunrise, 1 Memory of Twilight, 5 Pile of Crystalline Dust, 10 Philosopher's Stone - matches",
+   "D4 Memories: account bound, OTHER placeholder; wiki origin = adding Sunrise/Twilight to the Legendary Armory",
+   "D5 none",
+   "D6 none"
+  ],
+  "pageIssues": [
+   "P8 misleading: COMPACT page looks like 'throw 4 things in', but each Memory exists only after you have put Sunrise/Twilight in your Legendary Armory, and the Eternity made this way goes into the armory and cannot be sold - a value/profit shown for this path is not realisable; page should say 'needs Sunrise and Twilight in your Legendary Armory' and 'goes to armory, not sellable'",
+   "P6 Memory of Sunrise/Twilight have no price or origin -> '?' (origin sweep), but the real cost is Sunrise/Twilight themselves",
+   "P5 COMPACT technically matches variant C (memories are leaves), see P8"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [
+   {
+    "itemId": 95081,
+    "name": "Memory of Sunrise",
+    "wiki": "'Upon adding Sunrise to the Legendary Armory.' Account bound trophy (rev 3008323)."
+   },
+   {
+    "itemId": 95086,
+    "name": "Memory of Twilight",
+    "wiki": "'Upon adding Twilight to the Legendary Armory.' Account bound (rev 3008324)."
+   }
+  ],
+  "discontinued": null,
+  "statVariants": null,
+  "nonForgeRoute": null,
+  "notes": ""
+ },
+ {
+  "page": "Attuned Band of the Brotherhood (Infused)#recipe1",
+  "kind": "new",
+  "unit": "Attuned Band of the Brotherhood (Infused) [OTHER]",
+  "dataVerdict": "ok",
+  "pageVerdict": "ok",
+  "wikiRevision": 2809828,
+  "proposedLabel": "Infused ring · Band of the Brotherhood (Infused)",
+  "findings": [
+   "D1 revision matches",
+   "D2 fixed 1 (infobox prefix = captain, fixed stats)",
+   "D3 1 Band of the Brotherhood (Infused), 1 Agonized Essence, 1 +1 Agony Infusion, 1 Philosopher's Stone - matches",
+   "D4 Agonized Essence gap known; others vendor",
+   "D5 none",
+   "D6 none"
+  ],
+  "pageIssues": [
+   "P1 siblings differ in base ring (Infused vs Attuned) and add-on set; 'From ...' labels tell it - ok",
+   "P5 COMPACT_WITH_STEP fits (Band of the Brotherhood (Infused) is one Forge step)",
+   "P8 correct"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": null,
+  "nonForgeRoute": null,
+  "notes": ""
+ },
+ {
+  "page": "Attuned Band of the Brotherhood (Infused)#recipe2",
+  "kind": "new",
+  "unit": "Attuned Band of the Brotherhood (Infused) [OTHER]",
+  "dataVerdict": "ok",
+  "pageVerdict": "ok",
+  "wikiRevision": 2809828,
+  "proposedLabel": "Attuned ring · Attuned Band of the Brotherhood",
+  "findings": [
+   "D1 revision matches",
+   "D2 fixed 1",
+   "D3 1 Attuned Band of the Brotherhood, 1 Shard of Crystallized Mists Essence, 3 Glob of Coagulated Mists Essence, 5 Vial of Condensed Mists Essence - matches",
+   "D4 Mists essences material storage, gaps known",
+   "D5 none",
+   "D6 none"
+  ],
+  "pageIssues": [
+   "P1 ok",
+   "P5 COMPACT_WITH_STEP fits",
+   "P8 correct"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": null,
+  "nonForgeRoute": null,
+  "notes": ""
+ }
+]

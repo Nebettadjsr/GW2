@@ -1,0 +1,688 @@
+[
+ {
+  "page": "Attuned Malicious Besieger Ring (Infused)#recipe1",
+  "kind": "new",
+  "unit": "Attuned Malicious Besieger Ring (Infused) [OTHER]",
+  "dataVerdict": "ok",
+  "pageVerdict": "ok",
+  "wikiRevision": 2700696,
+  "proposedLabel": "Attune · Malicious Besieger Ring (Infused)",
+  "findings": [
+   "D1 revision matches",
+   "D2 fixed 1 (output id 79015); stats selectable after creation ('After creation, you get to re-select the prefix' / prefix = selectable)",
+   "D3 1 Malicious Besieger Ring (Infused), 1 Agonized Essence, 1 +1 Agony Infusion, 1 Philosopher's Stone - matches wiki",
+   "D4 Agonized Essence placeholder (known); +1 Agony Infusion vendor; Philosopher's Stone vendor",
+   "D5 none",
+   "D6 none"
+  ],
+  "pageIssues": [
+   "P1 siblings differ in the starting ring (infused ring + Agonized Essence vs attuned ring + Mists essences); current labels say it",
+   "P5 COMPACT_WITH_STEP fits (Malicious Besieger Ring (Infused) is the one Forge step)"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [
+   {
+    "itemId": 73381,
+    "name": "Agonized Essence",
+    "wiki": "Sold by INFUZ-5959 (Mistlock Observatory), 24 silver coin, needs Fractal mastery; catalogue OTHER placeholder (already known)"
+   }
+  ],
+  "discontinued": null,
+  "statVariants": "stat-selectable after forging",
+  "nonForgeRoute": null,
+  "notes": ""
+ },
+ {
+  "page": "Attuned Malicious Besieger Ring (Infused)#recipe2",
+  "kind": "new",
+  "unit": "Attuned Malicious Besieger Ring (Infused) [OTHER]",
+  "dataVerdict": "ok",
+  "pageVerdict": "ok",
+  "wikiRevision": 2700696,
+  "proposedLabel": "Infuse · Attuned Malicious Besieger Ring",
+  "findings": [
+   "D1 revision matches",
+   "D2 fixed 1",
+   "D3 1 Attuned Malicious Besieger Ring, 1 Shard of Crystallized Mists Essence, 3 Glob of Coagulated Mists Essence, 5 Vial of Condensed Mists Essence - matches wiki",
+   "D4 Mists essences origin gap already known",
+   "D5 none",
+   "D6 none"
+  ],
+  "pageIssues": [
+   "P1 labels state the difference",
+   "P5 COMPACT_WITH_STEP fits (Attuned ring is the one Forge step; Mists essences are a cycle / material storage)"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": "stat-selectable after forging",
+  "nonForgeRoute": null,
+  "notes": ""
+ },
+ {
+  "page": "Attuned Defender's Energized Loop (Infused)#recipe1",
+  "kind": "new",
+  "unit": "Attuned Defender's Energized Loop (Infused) [OTHER]",
+  "dataVerdict": "ok",
+  "pageVerdict": "ok",
+  "wikiRevision": 2700664,
+  "proposedLabel": "Attune · Defender's Energized Loop (Infused)",
+  "findings": [
+   "D1 revision matches",
+   "D2 fixed 1 (output id 77915); stats selectable after creation ('After creation, you get to re-select the prefix' / prefix = selectable)",
+   "D3 1 Defender's Energized Loop (Infused), 1 Agonized Essence, 1 +1 Agony Infusion, 1 Philosopher's Stone - matches wiki",
+   "D4 Agonized Essence placeholder (known); +1 Agony Infusion vendor; Philosopher's Stone vendor",
+   "D5 none",
+   "D6 none"
+  ],
+  "pageIssues": [
+   "P1 siblings differ in the starting ring (infused ring + Agonized Essence vs attuned ring + Mists essences); current labels say it",
+   "P5 COMPACT_WITH_STEP fits (Defender's Energized Loop (Infused) is the one Forge step)"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [
+   {
+    "itemId": 73381,
+    "name": "Agonized Essence",
+    "wiki": "Sold by INFUZ-5959 (Mistlock Observatory), 24 silver coin, needs Fractal mastery; catalogue OTHER placeholder (already known)"
+   }
+  ],
+  "discontinued": null,
+  "statVariants": "stat-selectable after forging",
+  "nonForgeRoute": null,
+  "notes": ""
+ },
+ {
+  "page": "Attuned Defender's Energized Loop (Infused)#recipe2",
+  "kind": "new",
+  "unit": "Attuned Defender's Energized Loop (Infused) [OTHER]",
+  "dataVerdict": "ok",
+  "pageVerdict": "ok",
+  "wikiRevision": 2700664,
+  "proposedLabel": "Infuse · Attuned Defender's Energized Loop",
+  "findings": [
+   "D1 revision matches",
+   "D2 fixed 1",
+   "D3 1 Attuned Defender's Energized Loop, 1 Shard of Crystallized Mists Essence, 3 Glob of Coagulated Mists Essence, 5 Vial of Condensed Mists Essence - matches wiki",
+   "D4 Mists essences origin gap already known",
+   "D5 none",
+   "D6 none"
+  ],
+  "pageIssues": [
+   "P1 labels state the difference",
+   "P5 COMPACT_WITH_STEP fits (Attuned ring is the one Forge step; Mists essences are a cycle / material storage)"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": "stat-selectable after forging",
+  "nonForgeRoute": null,
+  "notes": ""
+ },
+ {
+  "page": "Enormous Chest of Legendary Shards#recipe1",
+  "kind": "new",
+  "unit": "Enormous Chest of Legendary Shards [OTHER]",
+  "dataVerdict": "ok",
+  "pageVerdict": "ok",
+  "wikiRevision": 3079591,
+  "proposedLabel": "Shard of Endeavor · 100 Shard of Endeavor",
+  "findings": [
+   "D1 revision matches",
+   "D2 fixed 1 chest (79789); chest 'Contains 75 Legendary Shards of your choice'",
+   "D3 5 Glob of Ectoplasm, 5 Philosopher's Stone, 5 Thermocatalytic Reagent, 100 Shard of Endeavor (79445) - matches wiki",
+   "D4 Shard of Endeavor: account bound, crafted (legendary component recipe sheet, catalogue CRAFTING); Glob TP; Thermocatalytic Reagent TP + master craftsman vendor (placeholder)",
+   "D5 none",
+   "D6 none (chest only from Forge)"
+  ],
+  "pageIssues": [
+   "P1 12 siblings differ only in the shard type put in; current labels '100 x Shard of ...' say it",
+   "P5 COMPACT fits (shards are discipline-crafted = basic under variant C)"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [
+   {
+    "itemId": 46747,
+    "name": "Thermocatalytic Reagent",
+    "wiki": "Thermocatalytic Reagent (rev 2903311): 'Master craftsman - 1496 copper per 10; only at master craftsmen for weaponsmith, huntsman, artificer, armorsmith, leatherworker, and tailor'. Catalogue OTHER placeholder; TP-tradeable so price shows"
+   }
+  ],
+  "discontinued": null,
+  "statVariants": null,
+  "nonForgeRoute": null,
+  "notes": "Optional: the page could say the chest opens to 75 shards of choice (100 in, 75 out); not misleading as is"
+ },
+ {
+  "page": "Enormous Chest of Legendary Shards#recipe2",
+  "kind": "new",
+  "unit": "Enormous Chest of Legendary Shards [OTHER]",
+  "dataVerdict": "ok",
+  "pageVerdict": "ok",
+  "wikiRevision": 3079591,
+  "proposedLabel": "Shard of Friendship · 100 Shard of Friendship",
+  "findings": [
+   "D1 revision matches",
+   "D2 fixed 1 chest (79789); chest 'Contains 75 Legendary Shards of your choice'",
+   "D3 5 Glob of Ectoplasm, 5 Philosopher's Stone, 5 Thermocatalytic Reagent, 100 Shard of Friendship (79784) - matches wiki",
+   "D4 Shard of Friendship: account bound, crafted (legendary component recipe sheet, catalogue CRAFTING); Glob TP; Thermocatalytic Reagent TP + master craftsman vendor (placeholder)",
+   "D5 none",
+   "D6 none (chest only from Forge)"
+  ],
+  "pageIssues": [
+   "P1 12 siblings differ only in the shard type put in; current labels '100 x Shard of ...' say it",
+   "P5 COMPACT fits (shards are discipline-crafted = basic under variant C)"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": null,
+  "nonForgeRoute": null,
+  "notes": "Optional: the page could say the chest opens to 75 shards of choice (100 in, 75 out); not misleading as is"
+ },
+ {
+  "page": "Enormous Chest of Legendary Shards#recipe3",
+  "kind": "new",
+  "unit": "Enormous Chest of Legendary Shards [OTHER]",
+  "dataVerdict": "ok",
+  "pageVerdict": "ok",
+  "wikiRevision": 3079591,
+  "proposedLabel": "Shard o' War · 100 Shard o' War",
+  "findings": [
+   "D1 revision matches",
+   "D2 fixed 1 chest (79789); chest 'Contains 75 Legendary Shards of your choice'",
+   "D3 5 Glob of Ectoplasm, 5 Philosopher's Stone, 5 Thermocatalytic Reagent, 100 Shard o' War (80380) - matches wiki",
+   "D4 Shard o' War: account bound, crafted (legendary component recipe sheet, catalogue CRAFTING); Glob TP; Thermocatalytic Reagent TP + master craftsman vendor (placeholder)",
+   "D5 none",
+   "D6 none (chest only from Forge)"
+  ],
+  "pageIssues": [
+   "P1 12 siblings differ only in the shard type put in; current labels '100 x Shard of ...' say it",
+   "P5 COMPACT fits (shards are discipline-crafted = basic under variant C)"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": null,
+  "nonForgeRoute": null,
+  "notes": "Optional: the page could say the chest opens to 75 shards of choice (100 in, 75 out); not misleading as is"
+ },
+ {
+  "page": "Enormous Chest of Legendary Shards#recipe4",
+  "kind": "new",
+  "unit": "Enormous Chest of Legendary Shards [OTHER]",
+  "dataVerdict": "ok",
+  "pageVerdict": "ok",
+  "wikiRevision": 3079591,
+  "proposedLabel": "Shard of Liturgy · 100 Shard of Liturgy",
+  "findings": [
+   "D1 revision matches",
+   "D2 fixed 1 chest (79789); chest 'Contains 75 Legendary Shards of your choice'",
+   "D3 5 Glob of Ectoplasm, 5 Philosopher's Stone, 5 Thermocatalytic Reagent, 100 Shard of Liturgy (81051) - matches wiki",
+   "D4 Shard of Liturgy: account bound, crafted (legendary component recipe sheet, catalogue CRAFTING); Glob TP; Thermocatalytic Reagent TP + master craftsman vendor (placeholder)",
+   "D5 none",
+   "D6 none (chest only from Forge)"
+  ],
+  "pageIssues": [
+   "P1 12 siblings differ only in the shard type put in; current labels '100 x Shard of ...' say it",
+   "P5 COMPACT fits (shards are discipline-crafted = basic under variant C)"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": null,
+  "nonForgeRoute": null,
+  "notes": "Optional: the page could say the chest opens to 75 shards of choice (100 in, 75 out); not misleading as is"
+ },
+ {
+  "page": "Enormous Chest of Legendary Shards#recipe5",
+  "kind": "new",
+  "unit": "Enormous Chest of Legendary Shards [OTHER]",
+  "dataVerdict": "ok",
+  "pageVerdict": "ok",
+  "wikiRevision": 3079591,
+  "proposedLabel": "Shard of the Crown · 100 Shard of the Crown",
+  "findings": [
+   "D1 revision matches",
+   "D2 fixed 1 chest (79789); chest 'Contains 75 Legendary Shards of your choice'",
+   "D3 5 Glob of Ectoplasm, 5 Philosopher's Stone, 5 Thermocatalytic Reagent, 100 Shard of the Crown (81961) - matches wiki",
+   "D4 Shard of the Crown: account bound, crafted (legendary component recipe sheet, catalogue CRAFTING); Glob TP; Thermocatalytic Reagent TP + master craftsman vendor (placeholder)",
+   "D5 none",
+   "D6 none (chest only from Forge)"
+  ],
+  "pageIssues": [
+   "P1 12 siblings differ only in the shard type put in; current labels '100 x Shard of ...' say it",
+   "P5 COMPACT fits (shards are discipline-crafted = basic under variant C)"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": null,
+  "nonForgeRoute": null,
+  "notes": "Optional: the page could say the chest opens to 75 shards of choice (100 in, 75 out); not misleading as is"
+ },
+ {
+  "page": "Enormous Chest of Legendary Shards#recipe6",
+  "kind": "new",
+  "unit": "Enormous Chest of Legendary Shards [OTHER]",
+  "dataVerdict": "ok",
+  "pageVerdict": "ok",
+  "wikiRevision": 3079591,
+  "proposedLabel": "Shard of Arah · 100 Shard of Arah",
+  "findings": [
+   "D1 revision matches",
+   "D2 fixed 1 chest (79789); chest 'Contains 75 Legendary Shards of your choice'",
+   "D3 5 Glob of Ectoplasm, 5 Philosopher's Stone, 5 Thermocatalytic Reagent, 100 Shard of Arah (82069) - matches wiki",
+   "D4 Shard of Arah: account bound, crafted (legendary component recipe sheet, catalogue CRAFTING); Glob TP; Thermocatalytic Reagent TP + master craftsman vendor (placeholder)",
+   "D5 none",
+   "D6 none (chest only from Forge)"
+  ],
+  "pageIssues": [
+   "P1 12 siblings differ only in the shard type put in; current labels '100 x Shard of ...' say it",
+   "P5 COMPACT fits (shards are discipline-crafted = basic under variant C)"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": null,
+  "nonForgeRoute": null,
+  "notes": "Optional: the page could say the chest opens to 75 shards of choice (100 in, 75 out); not misleading as is"
+ },
+ {
+  "page": "Enormous Chest of Legendary Shards#recipe7",
+  "kind": "new",
+  "unit": "Enormous Chest of Legendary Shards [OTHER]",
+  "dataVerdict": "ok",
+  "pageVerdict": "ok",
+  "wikiRevision": 3079591,
+  "proposedLabel": "Shard of the Dark Arts · 100 Shard of the Dark Arts",
+  "findings": [
+   "D1 revision matches",
+   "D2 fixed 1 chest (79789); chest 'Contains 75 Legendary Shards of your choice'",
+   "D3 5 Glob of Ectoplasm, 5 Philosopher's Stone, 5 Thermocatalytic Reagent, 100 Shard of the Dark Arts (86120) - matches wiki",
+   "D4 Shard of the Dark Arts: account bound, crafted (legendary component recipe sheet, catalogue CRAFTING); Glob TP; Thermocatalytic Reagent TP + master craftsman vendor (placeholder)",
+   "D5 none",
+   "D6 none (chest only from Forge)"
+  ],
+  "pageIssues": [
+   "P1 12 siblings differ only in the shard type put in; current labels '100 x Shard of ...' say it",
+   "P5 COMPACT fits (shards are discipline-crafted = basic under variant C)"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": null,
+  "nonForgeRoute": null,
+  "notes": "Optional: the page could say the chest opens to 75 shards of choice (100 in, 75 out); not misleading as is"
+ },
+ {
+  "page": "Enormous Chest of Legendary Shards#recipe8",
+  "kind": "new",
+  "unit": "Enormous Chest of Legendary Shards [OTHER]",
+  "dataVerdict": "ok",
+  "pageVerdict": "ok",
+  "wikiRevision": 3079591,
+  "proposedLabel": "Shard of Resolution · 100 Shard of Resolution",
+  "findings": [
+   "D1 revision matches",
+   "D2 fixed 1 chest (79789); chest 'Contains 75 Legendary Shards of your choice'",
+   "D3 5 Glob of Ectoplasm, 5 Philosopher's Stone, 5 Thermocatalytic Reagent, 100 Shard of Resolution (87031) - matches wiki",
+   "D4 Shard of Resolution: account bound, crafted (legendary component recipe sheet, catalogue CRAFTING); Glob TP; Thermocatalytic Reagent TP + master craftsman vendor (placeholder)",
+   "D5 none",
+   "D6 none (chest only from Forge)"
+  ],
+  "pageIssues": [
+   "P1 12 siblings differ only in the shard type put in; current labels '100 x Shard of ...' say it",
+   "P5 COMPACT fits (shards are discipline-crafted = basic under variant C)"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": null,
+  "nonForgeRoute": null,
+  "notes": "Optional: the page could say the chest opens to 75 shards of choice (100 in, 75 out); not misleading as is"
+ },
+ {
+  "page": "Enormous Chest of Legendary Shards#recipe9",
+  "kind": "new",
+  "unit": "Enormous Chest of Legendary Shards [OTHER]",
+  "dataVerdict": "ok",
+  "pageVerdict": "ok",
+  "wikiRevision": 3079591,
+  "proposedLabel": "Shard of Call of the Void · 100 Shard of Call of the Void",
+  "findings": [
+   "D1 revision matches",
+   "D2 fixed 1 chest (79789); chest 'Contains 75 Legendary Shards of your choice'",
+   "D3 5 Glob of Ectoplasm, 5 Philosopher's Stone, 5 Thermocatalytic Reagent, 100 Shard of Call of the Void (87711) - matches wiki",
+   "D4 Shard of Call of the Void: account bound, crafted (legendary component recipe sheet, catalogue CRAFTING); Glob TP; Thermocatalytic Reagent TP + master craftsman vendor (placeholder)",
+   "D5 none",
+   "D6 none (chest only from Forge)"
+  ],
+  "pageIssues": [
+   "P1 12 siblings differ only in the shard type put in; current labels '100 x Shard of ...' say it",
+   "P5 COMPACT fits (shards are discipline-crafted = basic under variant C)"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": null,
+  "nonForgeRoute": null,
+  "notes": "Optional: the page could say the chest opens to 75 shards of choice (100 in, 75 out); not misleading as is"
+ },
+ {
+  "page": "Enormous Chest of Legendary Shards#recipe10",
+  "kind": "new",
+  "unit": "Enormous Chest of Legendary Shards [OTHER]",
+  "dataVerdict": "ok",
+  "pageVerdict": "ok",
+  "wikiRevision": 3079591,
+  "proposedLabel": "Shard of Tlehco · 100 Shard of Tlehco",
+  "findings": [
+   "D1 revision matches",
+   "D2 fixed 1 chest (79789); chest 'Contains 75 Legendary Shards of your choice'",
+   "D3 5 Glob of Ectoplasm, 5 Philosopher's Stone, 5 Thermocatalytic Reagent, 100 Shard of Tlehco (88738) - matches wiki",
+   "D4 Shard of Tlehco: account bound, crafted (legendary component recipe sheet, catalogue CRAFTING); Glob TP; Thermocatalytic Reagent TP + master craftsman vendor (placeholder)",
+   "D5 none",
+   "D6 none (chest only from Forge)"
+  ],
+  "pageIssues": [
+   "P1 12 siblings differ only in the shard type put in; current labels '100 x Shard of ...' say it",
+   "P5 COMPACT fits (shards are discipline-crafted = basic under variant C)"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": null,
+  "nonForgeRoute": null,
+  "notes": "Optional: the page could say the chest opens to 75 shards of choice (100 in, 75 out); not misleading as is"
+ },
+ {
+  "page": "Enormous Chest of Legendary Shards#recipe11",
+  "kind": "new",
+  "unit": "Enormous Chest of Legendary Shards [OTHER]",
+  "dataVerdict": "ok",
+  "pageVerdict": "ok",
+  "wikiRevision": 3079591,
+  "proposedLabel": "Shard of Spero · 100 Shard of Spero",
+  "findings": [
+   "D1 revision matches",
+   "D2 fixed 1 chest (79789); chest 'Contains 75 Legendary Shards of your choice'",
+   "D3 5 Glob of Ectoplasm, 5 Philosopher's Stone, 5 Thermocatalytic Reagent, 100 Shard of Spero (89947) - matches wiki",
+   "D4 Shard of Spero: account bound, crafted (legendary component recipe sheet, catalogue CRAFTING); Glob TP; Thermocatalytic Reagent TP + master craftsman vendor (placeholder)",
+   "D5 none",
+   "D6 none (chest only from Forge)"
+  ],
+  "pageIssues": [
+   "P1 12 siblings differ only in the shard type put in; current labels '100 x Shard of ...' say it",
+   "P5 COMPACT fits (shards are discipline-crafted = basic under variant C)"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": null,
+  "nonForgeRoute": null,
+  "notes": "Optional: the page could say the chest opens to 75 shards of choice (100 in, 75 out); not misleading as is"
+ },
+ {
+  "page": "Enormous Chest of Legendary Shards#recipe12",
+  "kind": "new",
+  "unit": "Enormous Chest of Legendary Shards [OTHER]",
+  "dataVerdict": "ok",
+  "pageVerdict": "ok",
+  "wikiRevision": 3079591,
+  "proposedLabel": "Shard of Exitare · 100 Shard of Exitare",
+  "findings": [
+   "D1 revision matches",
+   "D2 fixed 1 chest (79789); chest 'Contains 75 Legendary Shards of your choice'",
+   "D3 5 Glob of Ectoplasm, 5 Philosopher's Stone, 5 Thermocatalytic Reagent, 100 Shard of Exitare (90390) - matches wiki",
+   "D4 Shard of Exitare: account bound, crafted (legendary component recipe sheet, catalogue CRAFTING); Glob TP; Thermocatalytic Reagent TP + master craftsman vendor (placeholder)",
+   "D5 none",
+   "D6 none (chest only from Forge)"
+  ],
+  "pageIssues": [
+   "P1 12 siblings differ only in the shard type put in; current labels '100 x Shard of ...' say it",
+   "P5 COMPACT fits (shards are discipline-crafted = basic under variant C)"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": null,
+  "nonForgeRoute": null,
+  "notes": "Optional: the page could say the chest opens to 75 shards of choice (100 in, 75 out); not misleading as is"
+ },
+ {
+  "page": "Elder Wood Plank#recipe2",
+  "kind": "new",
+  "unit": "Elder Wood Plank [MATERIALS]",
+  "dataVerdict": "ok",
+  "pageVerdict": "ok",
+  "wikiRevision": 3216340,
+  "proposedLabel": null,
+  "findings": [
+   "D1 revision matches",
+   "D2 range 40-190, wiki quantity=40 upper quantity=190, mean 86.34 (WIKI)",
+   "D3 250 Hard Wood Plank, 1 Elder Wood Plank, 5 Pile of Incandescent Dust, 8 Philosopher's Stone - matches wiki",
+   "D4 all TP-tradeable or vendor",
+   "D5 none"
+  ],
+  "pageIssues": [
+   "P1 no siblings",
+   "P5 COMPACT fits"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": null,
+  "nonForgeRoute": "Refinement from 3 Elder Wood Log, artificer/huntsman/scribe/weaponsmith 300 (certain route; Forge is a range promotion)",
+  "notes": ""
+ },
+ {
+  "page": "Potent Venom Sac#recipe1",
+  "kind": "new",
+  "unit": "Potent Venom Sac [MATERIALS]",
+  "dataVerdict": "ok",
+  "pageVerdict": "ok",
+  "wikiRevision": 2894025,
+  "proposedLabel": null,
+  "findings": [
+   "D1 revision matches",
+   "D2 range 7-40, wiki quantity=7 upper quantity=40, mean 18.51 (WIKI)",
+   "D3 50 Full Venom Sac, 1 Potent Venom Sac, 5 Pile of Incandescent Dust, 4 Philosopher's Stone - matches wiki",
+   "D4 all TP-tradeable or vendor",
+   "D5 none"
+  ],
+  "pageIssues": [
+   "P1 no siblings",
+   "P5 COMPACT fits"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": null,
+  "nonForgeRoute": null,
+  "notes": ""
+ },
+ {
+  "page": "Platinum Ingot#recipe2",
+  "kind": "new",
+  "unit": "Platinum Ingot [MATERIALS]",
+  "dataVerdict": "ok",
+  "pageVerdict": "ok",
+  "wikiRevision": 3011302,
+  "proposedLabel": null,
+  "findings": [
+   "D1 revision matches",
+   "D2 range 40-200, wiki quantity=40 upper quantity=200, mean 86.34 (WIKI)",
+   "D3 250 Gold Ingot, 1 Platinum Ingot, 5 Pile of Luminous Dust, 6 Philosopher's Stone - matches wiki",
+   "D4 all TP-tradeable or vendor",
+   "D5 none"
+  ],
+  "pageIssues": [
+   "P1 no siblings",
+   "P5 COMPACT fits"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": null,
+  "nonForgeRoute": "Refinement from 2 Platinum Ore, jeweler/scribe 225 (certain route; Forge is a range promotion)",
+  "notes": ""
+ },
+ {
+  "page": "Iron Ore#recipe1",
+  "kind": "new",
+  "unit": "Iron Ore [MATERIALS]",
+  "dataVerdict": "ok",
+  "pageVerdict": "ok",
+  "wikiRevision": 2288275,
+  "proposedLabel": null,
+  "findings": [
+   "D1 revision matches",
+   "D2 range 40-200, wiki quantity=40 upper quantity=200, mean 86.34 (WIKI)",
+   "D3 250 Copper Ore, 1 Iron Ore, 5 Pile of Shimmering Dust, 1 Philosopher's Stone - matches wiki",
+   "D4 all TP-tradeable or vendor",
+   "D5 none"
+  ],
+  "pageIssues": [
+   "P1 no siblings",
+   "P5 COMPACT fits"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": null,
+  "nonForgeRoute": null,
+  "notes": ""
+ },
+ {
+  "page": "Charged Fragment#recipe1",
+  "kind": "new",
+  "unit": "Charged Fragment [MATERIALS]",
+  "dataVerdict": "ok",
+  "pageVerdict": "ok",
+  "wikiRevision": 2504319,
+  "proposedLabel": "1 out · Bottle of Elonian Wine",
+  "findings": [
+   "D1 revision matches",
+   "D2 fixed 1",
+   "D3 2 Charged Sliver, 1 Bottle of Elonian Wine, 1 Pile of Radiant Dust, 1 Mystic Crystal - matches wiki",
+   "D4 TP or Miyani vendor",
+   "D5 none"
+  ],
+  "pageIssues": [
+   "P1 siblings differ in Wine vs Mystic Binding Agent, Charged Sliver count (2 vs 8) and output (1 vs 4); labels show ingredients, not the output count; acceptable",
+   "P5 COMPACT fits"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": null,
+  "nonForgeRoute": null,
+  "notes": ""
+ },
+ {
+  "page": "Charged Fragment#recipe2",
+  "kind": "new",
+  "unit": "Charged Fragment [MATERIALS]",
+  "dataVerdict": "ok",
+  "pageVerdict": "ok",
+  "wikiRevision": 2504319,
+  "proposedLabel": "4 out · Mystic Binding Agent",
+  "findings": [
+   "D1 revision matches",
+   "D2 fixed 4 (wiki quantity = 4)",
+   "D3 8 Charged Sliver, 1 Mystic Binding Agent, 1 Pile of Radiant Dust, 1 Mystic Crystal - matches wiki",
+   "D4 TP or vendor (Binding Agent: laurel vendor)",
+   "D5 none"
+  ],
+  "pageIssues": [
+   "P1 see recipe1",
+   "P5 COMPACT fits"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": null,
+  "nonForgeRoute": null,
+  "notes": ""
+ },
+ {
+  "page": "Glacial Shard#recipe1",
+  "kind": "new",
+  "unit": "Glacial Shard [MATERIALS]",
+  "dataVerdict": "ok",
+  "pageVerdict": "ok",
+  "wikiRevision": 2978653,
+  "proposedLabel": "1 out · Bottle of Elonian Wine",
+  "findings": [
+   "D1 revision matches",
+   "D2 fixed 1",
+   "D3 2 Glacial Fragment, 1 Bottle of Elonian Wine, 1 Pile of Luminous Dust, 1 Mystic Crystal - matches wiki",
+   "D4 TP or Miyani vendor",
+   "D5 none"
+  ],
+  "pageIssues": [
+   "P1 siblings differ in Wine vs Mystic Binding Agent, Glacial Fragment count (2 vs 6) and output (1 vs 3); labels show ingredients, not the output count; acceptable",
+   "P5 COMPACT fits"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": null,
+  "nonForgeRoute": null,
+  "notes": ""
+ },
+ {
+  "page": "Glacial Shard#recipe2",
+  "kind": "new",
+  "unit": "Glacial Shard [MATERIALS]",
+  "dataVerdict": "ok",
+  "pageVerdict": "ok",
+  "wikiRevision": 2978653,
+  "proposedLabel": "3 out · Mystic Binding Agent",
+  "findings": [
+   "D1 revision matches",
+   "D2 fixed 3 (wiki quantity = 3)",
+   "D3 6 Glacial Fragment, 1 Mystic Binding Agent, 1 Pile of Luminous Dust, 1 Mystic Crystal - matches wiki",
+   "D4 TP or vendor (Binding Agent: laurel vendor)",
+   "D5 none"
+  ],
+  "pageIssues": [
+   "P1 see recipe1",
+   "P5 COMPACT fits"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": null,
+  "nonForgeRoute": null,
+  "notes": ""
+ },
+ {
+  "page": "Symbol of Control#recipe1",
+  "kind": "new",
+  "unit": "Symbol of Control [MATERIALS]",
+  "dataVerdict": "ok",
+  "pageVerdict": "issue",
+  "wikiRevision": 2936319,
+  "proposedLabel": null,
+  "findings": [
+   "D1 revision matches",
+   "D2 random item: Symbol of Control 89098 / Symbol of Enhancement 89141 / Symbol of Pain 89182 (all three already merged into one entry; no sibling pages split)",
+   "D3 3 x Symbol (ingredient) (category, any symbol) + 1 Philosopher's Stone - matches wiki",
+   "D4 symbols TP-tradeable; stone vendor",
+   "D5 none",
+   "D6 symbols also salvaged from sigils (not certain); no certain non-Forge route"
+  ],
+  "pageIssues": [
+   "P2 sameIngredientsElsewhere 'Charm of Brilliance#recipe1' is a false match: that recipe uses 3 x Charm (ingredient), not Symbol; only the id list [Philosopher's Stone] is identical. The matcher should compare category ingredients too",
+   "P8 tile named 'Symbol of Control' while the result is one of three symbols; wiki: 'There is a higher chance to obtain a symbol not used in the recipe, and a lower chance to receive a symbol used in the forge' - the page does not say this weighting, which is the whole point for a player choosing inputs. Propose tile name 'Random Symbol' and a one-line odds note",
+   "P5 COMPACT fits"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": null,
+  "nonForgeRoute": null,
+  "notes": "Same pattern expected for the Charm of Brilliance random recipe"
+ }
+]

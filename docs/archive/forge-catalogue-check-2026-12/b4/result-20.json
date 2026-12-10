@@ -1,0 +1,465 @@
+[
+ {
+  "page": "Sights Be True#recipe1",
+  "kind": "new",
+  "unit": "Sights Be True [OTHER]",
+  "dataVerdict": "ok",
+  "pageVerdict": "ok",
+  "wikiRevision": 3196002,
+  "proposedLabel": "Mists essence · 1 Vial of Condensed Mists Essence",
+  "findings": [
+   "D1 revision matches",
+   "D2 fixed 1 (Cavalier's, fixed stats)",
+   "D3 1 Vial of Condensed Mists Essence, 240 Philosopher's Stone, 50 Glob of Ectoplasm, 250 Armored Scale - matches",
+   "D4 Ecto/Armored Scale TP; Philosopher's Stone Miyani vendor; Vial/Bloodstone account bound with catalogue recipes",
+   "D5 none"
+  ],
+  "pageIssues": [
+   "P1 siblings differ only in one ingredient (Vial vs 250 Bloodstone Dust); current label states it",
+   "P5 COMPACT fits: Vial is in material storage (wiki: material storage = Advanced Crafting Materials), so basic under variant C"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": null,
+  "nonForgeRoute": "none",
+  "notes": ""
+ },
+ {
+  "page": "Sights Be True#recipe2",
+  "kind": "new",
+  "unit": "Sights Be True [OTHER]",
+  "dataVerdict": "ok",
+  "pageVerdict": "ok",
+  "wikiRevision": 3196002,
+  "proposedLabel": "Bloodstone · 250 Pile of Bloodstone Dust",
+  "findings": [
+   "D1 revision matches",
+   "D2 fixed 1 (Cavalier's, fixed stats)",
+   "D3 250 Pile of Bloodstone Dust, 240 Philosopher's Stone, 50 Glob of Ectoplasm, 250 Armored Scale - matches",
+   "D4 Ecto/Armored Scale TP; Philosopher's Stone Miyani vendor; Vial/Bloodstone account bound with catalogue recipes",
+   "D5 none"
+  ],
+  "pageIssues": [
+   "P1 siblings differ only in one ingredient (Vial vs 250 Bloodstone Dust); current label states it",
+   "P5 COMPACT fits: Bloodstone Dust and Armored Scale are material-storage items"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": null,
+  "nonForgeRoute": "none",
+  "notes": ""
+ },
+ {
+  "page": "Cotton Scrap#recipe1",
+  "kind": "new",
+  "unit": "Cotton Scrap [MATERIALS]",
+  "dataVerdict": "ok",
+  "pageVerdict": "ok",
+  "wikiRevision": 2589736,
+  "proposedLabel": "Promotion · 250 Wool Scrap",
+  "findings": [
+   "D1 revision matches",
+   "D2 range 40-200, wiki quantity=40 upper quantity=200, mean 86.34 (WIKI)",
+   "D3 250 Wool Scrap, 1 Cotton Scrap, 5 Pile of Radiant Dust, 2 Philosopher's Stone - matches",
+   "D4 all TP-tradeable or vendor",
+   "D5 none"
+  ],
+  "pageIssues": [
+   "P1 no siblings",
+   "P5 COMPACT fits"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": null,
+  "nonForgeRoute": "gathering, salvage of level 31-50 light armor, map bonus (Forge is a range promotion, not random item)",
+  "notes": ""
+ },
+ {
+  "page": "Attuned Vine of the Pale Tree (Infused)#recipe1",
+  "kind": "new",
+  "unit": "Attuned Vine of the Pale Tree (Infused) [OTHER]",
+  "dataVerdict": "ok",
+  "pageVerdict": "ok",
+  "wikiRevision": 2809888,
+  "proposedLabel": "Attune · 1 Vine of the Pale Tree (Infused)",
+  "findings": [
+   "D1 revision matches",
+   "D2 fixed 1, stats kept from the input ring",
+   "D3 1 Vine of the Pale Tree (Infused), 1 Agonized Essence, 1 +1 Agony Infusion (wiki \"1 1 Agony Infusion\"), 1 Philosopher's Stone - matches",
+   "D4 +1 Agony Infusion Fractal Reliquary vendor; Agonized Essence gap already known",
+   "D5 none"
+  ],
+  "pageIssues": [
+   "P1 siblings differ in the starting ring (infused vs attuned); current labels \"From ...\" state it",
+   "P5 COMPACT_WITH_STEP fits: one Forge step (Vine of the Pale Tree (Infused)); Agonized Essence/infusion basic"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": "stats kept (Berserker/Valkyrie)",
+  "nonForgeRoute": "none",
+  "notes": ""
+ },
+ {
+  "page": "Attuned Vine of the Pale Tree (Infused)#recipe2",
+  "kind": "new",
+  "unit": "Attuned Vine of the Pale Tree (Infused) [OTHER]",
+  "dataVerdict": "ok",
+  "pageVerdict": "ok",
+  "wikiRevision": 2809888,
+  "proposedLabel": "Infuse · 1 Attuned Vine of the Pale Tree",
+  "findings": [
+   "D1 revision matches",
+   "D2 fixed 1, stats kept from the input ring",
+   "D3 1 Attuned Vine of the Pale Tree, 1 Shard of Crystallized Mists Essence, 3 Glob of Coagulated Mists Essence, 5 Vial of Condensed Mists Essence - matches",
+   "D4 Mists essences gap already known",
+   "D5 none"
+  ],
+  "pageIssues": [
+   "P1 siblings differ in the starting ring (infused vs attuned); current labels \"From ...\" state it",
+   "P5 COMPACT_WITH_STEP fits: one Forge step (Attuned Vine of the Pale Tree); Mists essences are material storage (basic)"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": "stats kept (Berserker/Valkyrie)",
+  "nonForgeRoute": "none",
+  "notes": ""
+ },
+ {
+  "page": "Attuned Ouroboros Loop (Infused)#recipe1",
+  "kind": "new",
+  "unit": "Attuned Ouroboros Loop (Infused) [OTHER]",
+  "dataVerdict": "ok",
+  "pageVerdict": "ok",
+  "wikiRevision": 2809861,
+  "proposedLabel": "Attune · 1 Ouroboros Loop (Infused)",
+  "findings": [
+   "D1 revision matches",
+   "D2 fixed 1, stats kept from the input ring",
+   "D3 1 Ouroboros Loop (Infused), 1 Agonized Essence, 1 +1 Agony Infusion (wiki \"1 1 Agony Infusion\"), 1 Philosopher's Stone - matches",
+   "D4 +1 Agony Infusion Fractal Reliquary vendor; Agonized Essence gap already known",
+   "D5 none"
+  ],
+  "pageIssues": [
+   "P1 siblings differ in the starting ring (infused vs attuned); current labels \"From ...\" state it",
+   "P5 COMPACT_WITH_STEP fits: one Forge step (Ouroboros Loop (Infused)); Agonized Essence/infusion basic"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": "stats kept (Rabid)",
+  "nonForgeRoute": "none",
+  "notes": ""
+ },
+ {
+  "page": "Attuned Ouroboros Loop (Infused)#recipe2",
+  "kind": "new",
+  "unit": "Attuned Ouroboros Loop (Infused) [OTHER]",
+  "dataVerdict": "ok",
+  "pageVerdict": "ok",
+  "wikiRevision": 2809861,
+  "proposedLabel": "Infuse · 1 Attuned Ouroboros Loop",
+  "findings": [
+   "D1 revision matches",
+   "D2 fixed 1, stats kept from the input ring",
+   "D3 1 Attuned Ouroboros Loop, 1 Shard of Crystallized Mists Essence, 3 Glob of Coagulated Mists Essence, 5 Vial of Condensed Mists Essence - matches",
+   "D4 Mists essences gap already known",
+   "D5 none"
+  ],
+  "pageIssues": [
+   "P1 siblings differ in the starting ring (infused vs attuned); current labels \"From ...\" state it",
+   "P5 COMPACT_WITH_STEP fits: one Forge step (Attuned Ouroboros Loop); Mists essences are material storage (basic)"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": "stats kept (Rabid)",
+  "nonForgeRoute": "none",
+  "notes": ""
+ },
+ {
+  "page": "Attuned Corsair's Ring (Infused)#recipe1",
+  "kind": "new",
+  "unit": "Attuned Corsair's Ring (Infused) [OTHER]",
+  "dataVerdict": "ok",
+  "pageVerdict": "ok",
+  "wikiRevision": 2761211,
+  "proposedLabel": "Attune · 1 Corsair's Ring (Infused)",
+  "findings": [
+   "D1 revision matches",
+   "D2 fixed 1, stats kept from the input ring",
+   "D3 1 Corsair's Ring (Infused), 1 Agonized Essence, 1 +1 Agony Infusion (wiki \"1 1 Agony Infusion\"), 1 Philosopher's Stone - matches",
+   "D4 +1 Agony Infusion Fractal Reliquary vendor; Agonized Essence gap already known",
+   "D5 none"
+  ],
+  "pageIssues": [
+   "P1 siblings differ in the starting ring (infused vs attuned); current labels \"From ...\" state it",
+   "P5 COMPACT_WITH_STEP fits: one Forge step (Corsair's Ring (Infused)); Agonized Essence/infusion basic"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": "stats kept (Harrier's)",
+  "nonForgeRoute": "none",
+  "notes": "wiki source comment: \"Please note this is a hard-coded, educated guess. This is NOT pulled from the api.\" - recipes follow the same pattern as the other ascended rings"
+ },
+ {
+  "page": "Attuned Corsair's Ring (Infused)#recipe2",
+  "kind": "new",
+  "unit": "Attuned Corsair's Ring (Infused) [OTHER]",
+  "dataVerdict": "ok",
+  "pageVerdict": "ok",
+  "wikiRevision": 2761211,
+  "proposedLabel": "Infuse · 1 Attuned Corsair's Ring",
+  "findings": [
+   "D1 revision matches",
+   "D2 fixed 1, stats kept from the input ring",
+   "D3 1 Attuned Corsair's Ring, 1 Shard of Crystallized Mists Essence, 3 Glob of Coagulated Mists Essence, 5 Vial of Condensed Mists Essence - matches",
+   "D4 Mists essences gap already known",
+   "D5 none"
+  ],
+  "pageIssues": [
+   "P1 siblings differ in the starting ring (infused vs attuned); current labels \"From ...\" state it",
+   "P5 COMPACT_WITH_STEP fits: one Forge step (Attuned Corsair's Ring); Mists essences are material storage (basic)"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": "stats kept (Harrier's)",
+  "nonForgeRoute": "none",
+  "notes": "wiki source comment: \"Please note this is a hard-coded, educated guess. This is NOT pulled from the api.\" - recipes follow the same pattern as the other ascended rings"
+ },
+ {
+  "page": "Trebuchet Blueprint#recipe1",
+  "kind": "new",
+  "unit": "Trebuchet Blueprint [OTHER]",
+  "dataVerdict": "ok",
+  "pageVerdict": "ok",
+  "wikiRevision": 3024753,
+  "proposedLabel": "600 out · 1 Trebuchet Blueprint + 3 Pile of Recycled Siege Equipment",
+  "findings": [
+   "D1 revision matches",
+   "D2 fixed 600 (wiki quantity = 600)",
+   "D3 1 Trebuchet Blueprint, 3 Pile of Recycled Siege Equipment (wiki lists 3 separate 1-piles) - matches",
+   "D4 Pile of Recycled Siege Equipment Caster vendor; Trebuchet Blueprint (input, self-cycle) has empty acquisition, NoSell, vendor source on wiki",
+   "D5 none"
+  ],
+  "pageIssues": [
+   "P1 siblings differ in the ingredient ratio and output (600 vs 200); current labels show the ratio, not the output count",
+   "P5 COMPACT fits (self-cycle ignored)"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [
+   {
+    "itemId": 39717,
+    "name": "Trebuchet Blueprint",
+    "wiki": "Sold by Siege Master (WvW) 20 Badge of Honor or 6 Testimony of Castoran Heroics; Laurel Merchant 5 for 1 Laurel; Guild Commendation Trader 3 for 1 Guild Commendation; also guild storage"
+   }
+  ],
+  "discontinued": null,
+  "statVariants": null,
+  "nonForgeRoute": "Sold by Siege Master / laurel / guild commendation vendors (certain route; Forge recipe is fixed)",
+  "notes": "600 output from 1 blueprint + 3 piles is what the wiki states; looks unusual but matches"
+ },
+ {
+  "page": "Trebuchet Blueprint#recipe2",
+  "kind": "new",
+  "unit": "Trebuchet Blueprint [OTHER]",
+  "dataVerdict": "ok",
+  "pageVerdict": "ok",
+  "wikiRevision": 3024753,
+  "proposedLabel": "200 out · 3 Trebuchet Blueprint + 1 Pile of Recycled Siege Equipment",
+  "findings": [
+   "D1 revision matches",
+   "D2 fixed 200 (wiki quantity = 200)",
+   "D3 3 Trebuchet Blueprint (wiki lists 3 separate 1-blueprints), 1 Pile of Recycled Siege Equipment - matches",
+   "D4 Pile of Recycled Siege Equipment Caster vendor; Trebuchet Blueprint (input, self-cycle) has empty acquisition, NoSell, vendor source on wiki",
+   "D5 none"
+  ],
+  "pageIssues": [
+   "P1 siblings differ in the ingredient ratio and output (600 vs 200); current labels show the ratio, not the output count",
+   "P5 COMPACT fits (self-cycle ignored)"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [
+   {
+    "itemId": 39717,
+    "name": "Trebuchet Blueprint",
+    "wiki": "Sold by Siege Master (WvW) 20 Badge of Honor or 6 Testimony of Castoran Heroics; Laurel Merchant 5 for 1 Laurel; Guild Commendation Trader 3 for 1 Guild Commendation; also guild storage"
+   }
+  ],
+  "discontinued": null,
+  "statVariants": null,
+  "nonForgeRoute": "Sold by Siege Master / laurel / guild commendation vendors (certain route; Forge recipe is fixed)",
+  "notes": "600 output from 1 blueprint + 3 piles is what the wiki states; looks unusual but matches"
+ },
+ {
+  "page": "Bone Shard#recipe1",
+  "kind": "new",
+  "unit": "Bone Shard [MATERIALS]",
+  "dataVerdict": "ok",
+  "pageVerdict": "ok",
+  "wikiRevision": 2110092,
+  "proposedLabel": "Promotion · 50 Bone Chip",
+  "findings": [
+   "D1 revision matches",
+   "D2 range 7-40, wiki quantity=7 upper quantity=40, mean 18.51 (WIKI)",
+   "D3 50 Bone Chip, 1 Bone Shard, 5 Pile of Shimmering Dust, 1 Philosopher's Stone - matches",
+   "D4 Bone Chip TP-tradeable (catalogue placeholder OTHER, but TP covers it); rest TP or vendor",
+   "D5 none"
+  ],
+  "pageIssues": [
+   "P1 no siblings",
+   "P5 COMPACT fits"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": null,
+  "nonForgeRoute": "drops, containers, map bonus, reward tracks (Forge is a range promotion)",
+  "notes": ""
+ },
+ {
+  "page": "Pile of Vile Essence#recipe1",
+  "kind": "new",
+  "unit": "Pile of Vile Essence [MATERIALS]",
+  "dataVerdict": "ok",
+  "pageVerdict": "ok",
+  "wikiRevision": 1858781,
+  "proposedLabel": "1 out · 1 Bottle of Elonian Wine + 2 Pile of Filthy Essence",
+  "findings": [
+   "D1 revision matches",
+   "D2 fixed 1 (no quantity on wiki = 1)",
+   "D3 2 Pile of Filthy Essence, 1 Bottle of Elonian Wine, 1 Pile of Incandescent Dust, 1 Mystic Crystal - matches",
+   "D4 Elonian Wine TP + Miyani; Mystic Crystal Miyani; rest TP",
+   "D5 none"
+  ],
+  "pageIssues": [
+   "P1 siblings differ in ingredients (Wine + 2 Filthy vs Binding Agent + 4 Filthy) and output (1 vs 2); current label states the ingredients",
+   "P5 COMPACT fits"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": null,
+  "nonForgeRoute": "drops, containers, map bonus",
+  "notes": ""
+ },
+ {
+  "page": "Pile of Vile Essence#recipe2",
+  "kind": "new",
+  "unit": "Pile of Vile Essence [MATERIALS]",
+  "dataVerdict": "ok",
+  "pageVerdict": "ok",
+  "wikiRevision": 1858781,
+  "proposedLabel": "2 out · 1 Mystic Binding Agent + 4 Pile of Filthy Essence",
+  "findings": [
+   "D1 revision matches",
+   "D2 fixed 2 (wiki quantity = 2)",
+   "D3 4 Pile of Filthy Essence, 1 Mystic Binding Agent, 1 Pile of Incandescent Dust, 1 Mystic Crystal - matches",
+   "D4 Mystic Binding Agent laurel vendor; Mystic Crystal Miyani; rest TP",
+   "D5 none"
+  ],
+  "pageIssues": [
+   "P1 siblings differ in ingredients and output; current label states the ingredients",
+   "P5 COMPACT fits"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": null,
+  "nonForgeRoute": "drops, containers, map bonus",
+  "notes": ""
+ },
+ {
+  "page": "Mini Steam Minotaur#recipe1",
+  "kind": "new",
+  "unit": "Mini Steam Minotaur [OTHER]",
+  "dataVerdict": "fixed",
+  "pageVerdict": "issue",
+  "wikiRevision": 3060391,
+  "proposedLabel": null,
+  "findings": [
+   "D1 revision matches",
+   "D2 random item from a list: wiki \"Note: this recipe will randomly produce one of three items: [[Mini Steamrider]], [[Mini Steam Hulk]], or Mini Steam Minotaur.\" - catalogue splits it into 3 UNKNOWN_QUANTITY recipes",
+   "D3 1 Mini Twisted Nightmare, 1 Mini Twisted Reaver, 1 Mini Twisted Mender, 1 Mini Twisted Horror - matches",
+   "D4 all four minis NoSell, Black Lion Miniature Claim Ticket vendor in catalogue",
+   "D5 none"
+  ],
+  "pageIssues": [
+   "P2 same ingredient set as Mini Steamrider#recipe1 and Mini Steam Hulk#recipe1: one random recipe split into three (wiki note quoted in D2)",
+   "P6 outcome UNKNOWN_QUANTITY shows \"?\" for the amount although the wiki gives 1 random mini of 3",
+   "P8 a player reads \"throw 4 Twisted minis in, get Mini Steam Minotaur (amount ?)\" but the result is 1 random mini out of Steamrider/Hulk/Minotaur"
+  ],
+  "correctedEntries": [
+   {
+    "pages": [
+     "Mini Steamrider#recipe1",
+     "Mini Steam Hulk#recipe1",
+     "Mini Steam Minotaur#recipe1"
+    ],
+    "outputKind": "RANDOM",
+    "outputCount": 1,
+    "possibleOutputs": [
+     45008,
+     45009,
+     45010
+    ],
+    "ingredients": [
+     [
+      44728,
+      1
+     ],
+     [
+      44726,
+      1
+     ],
+     [
+      44730,
+      1
+     ],
+     [
+      44725,
+      1
+     ]
+    ],
+    "note": "Wiki: \"this recipe will randomly produce one of three items: Mini Steamrider, Mini Steam Hulk, or Mini Steam Minotaur.\""
+   }
+  ],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": null,
+  "nonForgeRoute": "none on the wiki page",
+  "notes": "Mini Steamrider and Mini Steam Hulk pages not fetched; same ingredient set in catalogue"
+ },
+ {
+  "page": "Steel Ingot#recipe2",
+  "kind": "new",
+  "unit": "Steel Ingot [MATERIALS]",
+  "dataVerdict": "ok",
+  "pageVerdict": "ok",
+  "wikiRevision": 3011297,
+  "proposedLabel": "Promotion · 250 Iron Ingot",
+  "findings": [
+   "D1 revision matches",
+   "D2 range 40-190, wiki quantity=40 upper quantity=190, mean 86.34 (WIKI)",
+   "D3 250 Iron Ingot, 1 Steel Ingot, 5 Pile of Radiant Dust, 4 Philosopher's Stone - matches",
+   "D4 all TP-tradeable or vendor",
+   "D5 none"
+  ],
+  "pageIssues": [
+   "P1 no siblings in dropdown",
+   "P5 COMPACT fits"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": null,
+  "nonForgeRoute": "Refinement from 3 Iron Ore + 1 Lump of Coal, all disciplines rating 150 (certain route; Forge is a range promotion)",
+  "notes": ""
+ }
+]

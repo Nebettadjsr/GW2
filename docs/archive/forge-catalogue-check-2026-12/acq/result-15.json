@@ -1,0 +1,83 @@
+[
+  {
+    "itemId": 103793,
+    "name": "Memory of Bearkin's Adversaries",
+    "kind": "ACHIEVEMENT",
+    "summary": "Reward from achievement Klobjarne Geirr: World Boss or Meta-Event Completions",
+    "vendor": null,
+    "discontinued": null,
+    "wikiPage": "https://wiki.guildwars2.com/wiki/Memory_of_Bearkin%27s_Adversaries"
+  },
+  {
+    "itemId": 103833,
+    "name": "Memory of the Bearkin's Victories",
+    "kind": "ACHIEVEMENT",
+    "summary": "Reward from achievement Klobjarne Geirr: Raid or Convergence Victories",
+    "vendor": null,
+    "discontinued": null,
+    "wikiPage": "https://wiki.guildwars2.com/wiki/Memory_of_the_Bearkin%27s_Victories"
+  },
+  {
+    "itemId": 104704,
+    "name": "Askur Camping Cookout Backpiece",
+    "kind": "ACHIEVEMENT",
+    "summary": "Reward from Bava Nisos map achievements (tier 3)",
+    "vendor": null,
+    "discontinued": null,
+    "wikiPage": "https://wiki.guildwars2.com/wiki/Askur_Camping_Cookout_Backpiece"
+  },
+  {
+    "itemId": 105252,
+    "name": "Mini Green Turtle Hatchling",
+    "kind": "OTHER",
+    "summary": "Trading Post",
+    "vendor": null,
+    "discontinued": null,
+    "wikiPage": "https://wiki.guildwars2.com/wiki/Mini_Green_Turtle_Hatchling"
+  },
+  {
+    "itemId": 105438,
+    "name": "Agaleus",
+    "kind": "ACHIEVEMENT",
+    "summary": "Pick from Agaleus Container, reward of the achievement Acquiring Agaleus",
+    "vendor": null,
+    "discontinued": null,
+    "wikiPage": "https://wiki.guildwars2.com/wiki/Agaleus"
+  },
+  {
+    "itemId": 105738,
+    "name": "Agaleus",
+    "kind": "ACHIEVEMENT",
+    "summary": "Pick from Agaleus Container, reward of the achievement Acquiring Agaleus",
+    "vendor": null,
+    "discontinued": null,
+    "wikiPage": "https://wiki.guildwars2.com/wiki/Agaleus"
+  },
+  {
+    "itemId": 106400,
+    "name": "Agaleus",
+    "kind": "ACHIEVEMENT",
+    "summary": "Pick from Agaleus Container, reward of the achievement Acquiring Agaleus",
+    "vendor": null,
+    "discontinued": null,
+    "wikiPage": "https://wiki.guildwars2.com/wiki/Agaleus"
+  },
+  {
+    "itemId": 108835,
+    "name": "Salvaged Dredge Backpack",
+    "kind": "DISCONTINUED",
+    "summary": "Former 1st-place reward from WvW weekly matchups",
+    "vendor": null,
+    "discontinued": "This page contains information about a discontinued Guild Wars 2 item. (November 10, 2026) Players may still possess the item, but it can no longer be acquired. Notes: 1st place match reward was changed to Limited-Use Golden Dolyak.",
+    "wikiPage": "https://wiki.guildwars2.com/wiki/Salvaged_Dredge_Backpack"
+  },
+  {
+    "itemId": 110429,
+    "name": "Mini Brown Terrier Pup",
+    "kind": "OTHER",
+    "summary": "Trading Post",
+    "vendor": null,
+    "discontinued": null,
+    "wikiPage": "https://wiki.guildwars2.com/wiki/Mini_Brown_Terrier_Pup"
+  }
+]

@@ -1,0 +1,935 @@
+[
+ {
+  "page": "Static Tempered Spinal Blades (Infused)#recipe1",
+  "kind": "new",
+  "unit": "Static Tempered Spinal Blades (Infused) [OTHER]",
+  "dataVerdict": "ok",
+  "pageVerdict": "ok",
+  "wikiRevision": 2713591,
+  "proposedLabel": "Infuse colored · 1 Static Tempered Spinal Blades",
+  "findings": [
+   "D1 revision matches",
+   "D2 fixed 1 (wiki quantity = 1)",
+   "D5 none",
+   "D6 no non-Forge route on the wiki",
+   "D3 1 Static Tempered Spinal Blades, 10 Pile of Crystalline Dust, 1 Glob of Coagulated Mists Essence, 1 Gift of Ascension - matches wiki 'Infuse Colored'",
+   "D4 Gift of Ascension vendor BUY-4373 (500 Fractal Relic + coin); dust TP; blades and glob have Forge recipes"
+  ],
+  "pageIssues": [
+   "P1 ok: siblings differ in the starting back item (colored / infused / plain); 'From <item>' tells that",
+   "P5 FULL fits (Static Tempered Spinal Blades and Glob of Coagulated Mists Essence are both Forge-made, account bound)"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": null,
+  "nonForgeRoute": null,
+  "notes": "Output prefix is selectable on the wiki (ascended trinket stats); no stat pairs listed."
+ },
+ {
+  "page": "Static Tempered Spinal Blades (Infused)#recipe2",
+  "kind": "new",
+  "unit": "Static Tempered Spinal Blades (Infused) [OTHER]",
+  "dataVerdict": "ok",
+  "pageVerdict": "ok",
+  "wikiRevision": 2713591,
+  "proposedLabel": "Color infused · 1 Tempered Spinal Blades (Infused)",
+  "findings": [
+   "D1 revision matches",
+   "D2 fixed 1 (wiki quantity = 1)",
+   "D5 none",
+   "D6 no non-Forge route on the wiki",
+   "D3 1 Tempered Spinal Blades (Infused), 10 Static Assault Knight Power Core, 10 Pile of Crystalline Dust, 4 Bottle of Elonian Wine - matches wiki 'Color Infused'",
+   "D4 power core vendor (Black Lion Commemorative Sprocket) and TP-tradeable; wine vendor Miyani; dust TP"
+  ],
+  "pageIssues": [
+   "P1 ok: see recipe1",
+   "P5 FULL fits (Tempered Spinal Blades (Infused) needs a Forge chain: Tempered Spinal Blades + Glob, both Forge-made)"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": null,
+  "nonForgeRoute": null,
+  "notes": ""
+ },
+ {
+  "page": "Static Tempered Spinal Blades (Infused)#recipe3",
+  "kind": "new",
+  "unit": "Static Tempered Spinal Blades (Infused) [OTHER]",
+  "dataVerdict": "ok",
+  "pageVerdict": "ok",
+  "wikiRevision": 2713591,
+  "proposedLabel": "Color and infuse · 1 Tempered Spinal Blades",
+  "findings": [
+   "D1 revision matches",
+   "D2 fixed 1 (wiki quantity = 1)",
+   "D5 none",
+   "D6 no non-Forge route on the wiki",
+   "D3 1 Tempered Spinal Blades, 10 Static Assault Knight Power Core, 1 Glob of Coagulated Mists Essence, 1 Gift of Ascension - matches wiki 'Color and Infuse'",
+   "D4 all leaves vendor or TP"
+  ],
+  "pageIssues": [
+   "P1 ok: see recipe1; the wiki says this path is the cheapest, which a label could also hint",
+   "P5 FULL fits (Tempered Spinal Blades and Glob are Forge-made)"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": null,
+  "nonForgeRoute": null,
+  "notes": ""
+ },
+ {
+  "page": "Recipe: Satchel of Hunter's Noble Armor (Rare) (level 35)#recipe1",
+  "kind": "new",
+  "unit": "Recipe: Satchel of Hunter's Noble Armor (Rare) [OTHER]",
+  "dataVerdict": "ok",
+  "pageVerdict": "issue",
+  "wikiRevision": 2325721,
+  "proposedLabel": "Level 35 · Hunter's Noble Coat (level 35)",
+  "findings": [
+   "D1 revision matches",
+   "D2 fixed 1",
+   "D3 2 Bottle of Elonian Wine, 17 Mystic Coin, 9 Mystic Crystal, 1 Hunter's Noble Coat id 45769 (API level 35) - matches wiki #ask game id 45769",
+   "D4 wine and crystal vendor Miyani, Mystic Coin and coat TP-tradeable (coat SoulBindOnUse only)",
+   "D5 none",
+   "D6 no other route for the sheet (Forge only; sheet TP-tradeable)"
+  ],
+  "pageIssues": [
+   "P1 siblings differ in output item (sheet 10185 vs 10201, same name and icon) and in coat level (35 vs 50); labels null -> 'Recipe N' do not tell this",
+   "P5 FULL does not fit variant C: no ingredient is Forge-made (wine/crystal vendor, coin TP, coat TP or ordinary crafting) -> COMPACT",
+   "P8 the coat shows only as 'Hunter's Noble Coat' while two coats of that name exist; the player cannot see that level 35 is needed"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": null,
+  "nonForgeRoute": null,
+  "notes": ""
+ },
+ {
+  "page": "Recipe: Satchel of Hunter's Noble Armor (Rare)#recipe1",
+  "kind": "new",
+  "unit": "Recipe: Satchel of Hunter's Noble Armor (Rare) [OTHER]",
+  "dataVerdict": "ok",
+  "pageVerdict": "issue",
+  "wikiRevision": 2325737,
+  "proposedLabel": "Level 50 · Hunter's Noble Coat (level 50)",
+  "findings": [
+   "D1 revision matches",
+   "D2 fixed 1",
+   "D3 3 Bottle of Elonian Wine, 26 Mystic Coin, 12 Mystic Crystal, 1 Hunter's Noble Coat id 45772 (API level 50) - matches wiki #ask game id 45772",
+   "D4 wine and crystal vendor Miyani, Mystic Coin and coat TP-tradeable (coat SoulBindOnUse only)",
+   "D5 none",
+   "D6 no other route for the sheet (Forge only; sheet TP-tradeable)"
+  ],
+  "pageIssues": [
+   "P1 siblings differ in output item (sheet 10201 vs 10185, same name and icon) and in coat level (50 vs 35); labels null -> 'Recipe N' do not tell this",
+   "P5 FULL does not fit variant C: no ingredient is Forge-made (wine/crystal vendor, coin TP, coat TP or ordinary crafting) -> COMPACT",
+   "P8 the coat shows only as 'Hunter's Noble Coat' while two coats of that name exist; the player cannot see that level 50 is needed"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": null,
+  "nonForgeRoute": null,
+  "notes": ""
+ },
+ {
+  "page": "Recipe: Box of Assassin's Gladiator Armor (Rare) (level 65)#recipe1",
+  "kind": "new",
+  "unit": "Recipe: Box of Assassin's Gladiator Armor (Rare) [OTHER]",
+  "dataVerdict": "ok",
+  "pageVerdict": "issue",
+  "wikiRevision": 2324671,
+  "proposedLabel": "Level 65 · Assassin's Gladiator Chestplate (level 65)",
+  "findings": [
+   "D1 revision matches",
+   "D2 fixed 1",
+   "D3 3 Bottle of Elonian Wine, 35 Mystic Coin, 15 Mystic Crystal, 1 Assassin's Gladiator Chestplate id 45658 (API level 65) - matches wiki #ask game id 45658",
+   "D4 wine and crystal vendor Miyani, Mystic Coin and coat TP-tradeable (coat SoulBindOnUse only)",
+   "D5 none",
+   "D6 no other route for the sheet (Forge only; sheet TP-tradeable)"
+  ],
+  "pageIssues": [
+   "P1 siblings differ in output item (sheet 10130 vs 10140, same name and icon) and in coat level (65 vs 80); labels null -> 'Recipe N' do not tell this",
+   "P5 FULL does not fit variant C: no ingredient is Forge-made (wine/crystal vendor, coin TP, coat TP or ordinary crafting) -> COMPACT",
+   "P8 the coat shows only as 'Assassin's Gladiator Chestplate' while two coats of that name exist; the player cannot see that level 65 is needed"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": null,
+  "nonForgeRoute": null,
+  "notes": ""
+ },
+ {
+  "page": "Recipe: Box of Assassin's Gladiator Armor (Rare)#recipe1",
+  "kind": "new",
+  "unit": "Recipe: Box of Assassin's Gladiator Armor (Rare) [OTHER]",
+  "dataVerdict": "ok",
+  "pageVerdict": "issue",
+  "wikiRevision": 2324670,
+  "proposedLabel": "Level 80 · Assassin's Gladiator Chestplate (level 80)",
+  "findings": [
+   "D1 revision matches",
+   "D2 fixed 1",
+   "D3 4 Bottle of Elonian Wine, 47 Mystic Coin, 19 Mystic Crystal, 1 Assassin's Gladiator Chestplate id 45662 (API level 80) - matches wiki #ask game id 45662",
+   "D4 wine and crystal vendor Miyani, Mystic Coin and coat TP-tradeable (coat SoulBindOnUse only)",
+   "D5 none",
+   "D6 no other route for the sheet (Forge only; sheet TP-tradeable)"
+  ],
+  "pageIssues": [
+   "P1 siblings differ in output item (sheet 10140 vs 10130, same name and icon) and in coat level (80 vs 65); labels null -> 'Recipe N' do not tell this",
+   "P5 FULL does not fit variant C: no ingredient is Forge-made (wine/crystal vendor, coin TP, coat TP or ordinary crafting) -> COMPACT",
+   "P8 the coat shows only as 'Assassin's Gladiator Chestplate' while two coats of that name exist; the player cannot see that level 80 is needed"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": null,
+  "nonForgeRoute": null,
+  "notes": ""
+ },
+ {
+  "page": "Recipe: Satchel of Strong Noble Armor (Rare) (level 35)#recipe1",
+  "kind": "new",
+  "unit": "Recipe: Satchel of Strong Noble Armor (Rare) [OTHER]",
+  "dataVerdict": "ok",
+  "pageVerdict": "issue",
+  "wikiRevision": 2325723,
+  "proposedLabel": "Level 35 · Strong Noble Coat (level 35)",
+  "findings": [
+   "D1 revision matches",
+   "D2 fixed 1",
+   "D3 2 Bottle of Elonian Wine, 17 Mystic Coin, 9 Mystic Crystal, 1 Strong Noble Coat id 12027 (API level 35) - matches wiki #ask game id 12027",
+   "D4 wine and crystal vendor Miyani, Mystic Coin and coat TP-tradeable (coat SoulBindOnUse only)",
+   "D5 none",
+   "D6 no other route for the sheet (Forge only; sheet TP-tradeable)"
+  ],
+  "pageIssues": [
+   "P1 siblings differ in output item (sheet 10187 vs 10203, same name and icon) and in coat level (35 vs 50); labels null -> 'Recipe N' do not tell this",
+   "P5 FULL does not fit variant C: no ingredient is Forge-made (wine/crystal vendor, coin TP, coat TP or ordinary crafting) -> COMPACT",
+   "P8 the coat shows only as 'Strong Noble Coat' while two coats of that name exist; the player cannot see that level 35 is needed"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": null,
+  "nonForgeRoute": null,
+  "notes": ""
+ },
+ {
+  "page": "Recipe: Satchel of Strong Noble Armor (Rare)#recipe1",
+  "kind": "new",
+  "unit": "Recipe: Satchel of Strong Noble Armor (Rare) [OTHER]",
+  "dataVerdict": "ok",
+  "pageVerdict": "issue",
+  "wikiRevision": 2325739,
+  "proposedLabel": "Level 50 · Strong Noble Coat (level 50)",
+  "findings": [
+   "D1 revision matches",
+   "D2 fixed 1",
+   "D3 3 Bottle of Elonian Wine, 26 Mystic Coin, 12 Mystic Crystal, 1 Strong Noble Coat id 12034 (API level 50) - matches wiki #ask game id 12034",
+   "D4 wine and crystal vendor Miyani, Mystic Coin and coat TP-tradeable (coat SoulBindOnUse only)",
+   "D5 none",
+   "D6 no other route for the sheet (Forge only; sheet TP-tradeable)"
+  ],
+  "pageIssues": [
+   "P1 siblings differ in output item (sheet 10203 vs 10187, same name and icon) and in coat level (50 vs 35); labels null -> 'Recipe N' do not tell this",
+   "P5 FULL does not fit variant C: no ingredient is Forge-made (wine/crystal vendor, coin TP, coat TP or ordinary crafting) -> COMPACT",
+   "P8 the coat shows only as 'Strong Noble Coat' while two coats of that name exist; the player cannot see that level 50 is needed"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": null,
+  "nonForgeRoute": null,
+  "notes": ""
+ },
+ {
+  "page": "Fang#recipe1",
+  "kind": "new",
+  "unit": "Fang [MATERIALS]",
+  "dataVerdict": "ok",
+  "pageVerdict": "ok",
+  "wikiRevision": 2968983,
+  "proposedLabel": "Promotion · 50 Small Fang",
+  "findings": [
+   "D1 revision matches",
+   "D2 range 7-40 (wiki quantity 7, upper quantity 40), mean 18.51 (WIKI)",
+   "D3 50 Small Fang, 1 Fang, 5 Pile of Radiant Dust, 2 Philosopher's Stone - matches",
+   "D4 all TP-tradeable or vendor (stone Miyani)",
+   "D5 none"
+  ],
+  "pageIssues": [
+   "P5 COMPACT fits"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": null,
+  "nonForgeRoute": "Gathered, dropped, containers, map bonus reward (certain sources; Forge is a range promotion, not a random item)",
+  "notes": ""
+ },
+ {
+  "page": "Hardened Leather Section#recipe1",
+  "kind": "new",
+  "unit": "Hardened Leather Section [MATERIALS]",
+  "dataVerdict": "ok",
+  "pageVerdict": "ok",
+  "wikiRevision": 2287771,
+  "proposedLabel": "Promotion · 250 Thick Leather Section",
+  "findings": [
+   "D1 revision matches",
+   "D2 range 10-40 (wiki quantity 10, upper quantity 40), mean 18.92 (WIKI)",
+   "D3 250 Thick Leather Section, 1 Hardened Leather Section, 5 Pile of Crystalline Dust, 5 Philosopher's Stone - matches",
+   "D4 all TP-tradeable or vendor (stone Miyani)",
+   "D5 none"
+  ],
+  "pageIssues": [
+   "P5 COMPACT fits"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": null,
+  "nonForgeRoute": "Salvage level 74-80 medium armor, gathering, map bonus reward (Forge is a range promotion)",
+  "notes": ""
+ },
+ {
+  "page": "Siege Golem Blueprint#recipe1",
+  "kind": "new",
+  "unit": "Siege Golem Blueprint [OTHER]",
+  "dataVerdict": "ok",
+  "pageVerdict": "ok",
+  "wikiRevision": 3101097,
+  "proposedLabel": "Makes 600 · 3 Pile of Recycled Siege Equipment",
+  "findings": [
+   "D1 revision matches",
+   "D2 fixed 600 (wiki quantity = 600)",
+   "D3 1 Siege Golem Blueprint, 3 Pile of Recycled Siege Equipment - matches (wiki lists the piles as 3 rows of 1)",
+   "D4 Pile of Recycled Siege Equipment vendor Caster (250 Catapult Blueprint etc.); Siege Golem Blueprint has no catalogue acquisition (only the self-cycle recipes)",
+   "D5 none",
+   "D6 Siege Golem Blueprint is sold by vendors (Caster and guild vendors), a certain non-Forge route; Forge recipe is fixed, so no random issue"
+  ],
+  "pageIssues": [
+   "P1 ok: siblings differ in the ingredient mix and output amount; current label tells it",
+   "P5 COMPACT fits"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [
+   {
+    "itemId": 21259,
+    "name": "Siege Golem Blueprint",
+    "wiki": "Guild Siege Suit (guild storage); gathered from Enormous Mistwrought Chest / Eternal Chest; Sold by Caster (Eternal Battlegrounds) and many guild/WvW vendors (ACLM-0403, Guild Commendation Trader, Guild Promoter, ...; '3 for 1' / '5 for 1', currency icon not readable in text)"
+   }
+  ],
+  "discontinued": null,
+  "statVariants": null,
+  "nonForgeRoute": "Sold by Caster and guild/WvW vendors; guild storage",
+  "notes": ""
+ },
+ {
+  "page": "Siege Golem Blueprint#recipe2",
+  "kind": "new",
+  "unit": "Siege Golem Blueprint [OTHER]",
+  "dataVerdict": "ok",
+  "pageVerdict": "ok",
+  "wikiRevision": 3101097,
+  "proposedLabel": "Makes 200 · 3 Siege Golem Blueprint",
+  "findings": [
+   "D1 revision matches",
+   "D2 fixed 200 (wiki quantity = 200)",
+   "D3 3 Siege Golem Blueprint, 1 Pile of Recycled Siege Equipment - matches",
+   "D4 see recipe1",
+   "D5 none",
+   "D6 see recipe1"
+  ],
+  "pageIssues": [
+   "P1 ok: see recipe1",
+   "P5 COMPACT fits"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [
+   {
+    "itemId": 21259,
+    "name": "Siege Golem Blueprint",
+    "wiki": "Guild Siege Suit (guild storage); gathered from Enormous Mistwrought Chest / Eternal Chest; Sold by Caster (Eternal Battlegrounds) and many guild/WvW vendors (ACLM-0403, Guild Commendation Trader, Guild Promoter, ...; '3 for 1' / '5 for 1', currency icon not readable in text)"
+   }
+  ],
+  "discontinued": null,
+  "statVariants": null,
+  "nonForgeRoute": "Sold by Caster and guild/WvW vendors; guild storage",
+  "notes": ""
+ },
+ {
+  "page": "Jormag Left Eye Infusion#infusion table 1 row 5",
+  "kind": "new",
+  "unit": "Jormag Left Eye Infusion [OTHER]",
+  "dataVerdict": "ok",
+  "pageVerdict": "issue",
+  "wikiRevision": 2690982,
+  "proposedLabel": "Power · 25 Vial of Powerful Blood",
+  "findings": [
+   "D1 revision matches",
+   "D2 fixed 1, output id 94929 = Power per wiki 'item id = 94929 | stat = Power'",
+   "D3 1 Jormag Left Eye Infusion (any stat), 5 Mystic Coin, 1 Anthology of Heroes, 25 Vial of Powerful Blood - matches; wiki: 'Once obtained, any infusion can be stat changed as follows' with 'ingredient1 = 1 Jormag Left Eye Infusion'",
+   "D4 Anthology of Heroes vendor Miyani (10 Spirit Shard); material TP-tradeable",
+   "D5 none",
+   "D6 none for the stat version",
+   "UNIT: the base recipe (1 Pristine Dragon's Left Eye, 250 Glob of Ectoplasm, 50 Corrupted Lodestone, 1 Amalgamated Draconic Lodestone -> 1) is NOT in the catalogue; Pristine Dragon's Left Eye is not even in items (wiki infobox has no id)"
+  ],
+  "pageIssues": [
+   "P1 8 siblings differ in output stat and in the stat ingredient; labels null -> 'Recipe N' do not tell which stat comes out",
+   "P2 ok: same id set elsewhere only because the category ingredient (the infusion itself) has no id; those are other infusions, not a split random recipe",
+   "P5 COMPACT fits",
+   "P8 without stat labels a player sees 8 identical-looking recipes and cannot tell which stat each makes; the base recipe for getting the infusion is missing"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": [
+   {
+    "stat": "Power",
+    "ingredient": "25 Vial of Powerful Blood",
+    "outputItemId": 94929
+   },
+   {
+    "stat": "Concentration",
+    "ingredient": "150 Leaf Fossil",
+    "outputItemId": 94937
+   },
+   {
+    "stat": "Vitality",
+    "ingredient": "25 Ancient Bone",
+    "outputItemId": 94944
+   },
+   {
+    "stat": "Healing Power",
+    "ingredient": "25 Elaborate Totem",
+    "outputItemId": 94949
+   },
+   {
+    "stat": "Condition Damage",
+    "ingredient": "25 Powerful Venom Sac",
+    "outputItemId": 94954
+   },
+   {
+    "stat": "Toughness",
+    "ingredient": "25 Armored Scale",
+    "outputItemId": 94963
+   },
+   {
+    "stat": "Expertise",
+    "ingredient": "150 Barbed Thorn",
+    "outputItemId": 94969
+   },
+   {
+    "stat": "Precision",
+    "ingredient": "25 Vicious Claw",
+    "outputItemId": 94980
+   }
+  ],
+  "nonForgeRoute": null,
+  "notes": "Wiki craft table says rarity Ascended, infobox and API say Exotic (wiki inconsistency, no impact)."
+ },
+ {
+  "page": "Jormag Left Eye Infusion#infusion table 1 row 1",
+  "kind": "new",
+  "unit": "Jormag Left Eye Infusion [OTHER]",
+  "dataVerdict": "ok",
+  "pageVerdict": "issue",
+  "wikiRevision": 2690982,
+  "proposedLabel": "Concentration · 150 Leaf Fossil",
+  "findings": [
+   "D1 revision matches",
+   "D2 fixed 1, output id 94937 = Concentration per wiki 'item id = 94937 | stat = Concentration'",
+   "D3 1 Jormag Left Eye Infusion (any stat), 5 Mystic Coin, 1 Anthology of Heroes, 150 Leaf Fossil - matches; wiki: 'Once obtained, any infusion can be stat changed as follows' with 'ingredient1 = 1 Jormag Left Eye Infusion'",
+   "D4 Anthology of Heroes vendor Miyani (10 Spirit Shard); material TP-tradeable",
+   "D5 none",
+   "D6 none for the stat version",
+   "UNIT: the base recipe (1 Pristine Dragon's Left Eye, 250 Glob of Ectoplasm, 50 Corrupted Lodestone, 1 Amalgamated Draconic Lodestone -> 1) is NOT in the catalogue; Pristine Dragon's Left Eye is not even in items (wiki infobox has no id)"
+  ],
+  "pageIssues": [
+   "P1 8 siblings differ in output stat and in the stat ingredient; labels null -> 'Recipe N' do not tell which stat comes out",
+   "P2 ok: same id set elsewhere only because the category ingredient (the infusion itself) has no id; those are other infusions, not a split random recipe",
+   "P5 COMPACT fits",
+   "P8 without stat labels a player sees 8 identical-looking recipes and cannot tell which stat each makes; the base recipe for getting the infusion is missing"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": [
+   {
+    "stat": "Power",
+    "ingredient": "25 Vial of Powerful Blood",
+    "outputItemId": 94929
+   },
+   {
+    "stat": "Concentration",
+    "ingredient": "150 Leaf Fossil",
+    "outputItemId": 94937
+   },
+   {
+    "stat": "Vitality",
+    "ingredient": "25 Ancient Bone",
+    "outputItemId": 94944
+   },
+   {
+    "stat": "Healing Power",
+    "ingredient": "25 Elaborate Totem",
+    "outputItemId": 94949
+   },
+   {
+    "stat": "Condition Damage",
+    "ingredient": "25 Powerful Venom Sac",
+    "outputItemId": 94954
+   },
+   {
+    "stat": "Toughness",
+    "ingredient": "25 Armored Scale",
+    "outputItemId": 94963
+   },
+   {
+    "stat": "Expertise",
+    "ingredient": "150 Barbed Thorn",
+    "outputItemId": 94969
+   },
+   {
+    "stat": "Precision",
+    "ingredient": "25 Vicious Claw",
+    "outputItemId": 94980
+   }
+  ],
+  "nonForgeRoute": null,
+  "notes": "Wiki craft table says rarity Ascended, infobox and API say Exotic (wiki inconsistency, no impact)."
+ },
+ {
+  "page": "Jormag Left Eye Infusion#infusion table 1 row 8",
+  "kind": "new",
+  "unit": "Jormag Left Eye Infusion [OTHER]",
+  "dataVerdict": "ok",
+  "pageVerdict": "issue",
+  "wikiRevision": 2690982,
+  "proposedLabel": "Vitality · 25 Ancient Bone",
+  "findings": [
+   "D1 revision matches",
+   "D2 fixed 1, output id 94944 = Vitality per wiki 'item id = 94944 | stat = Vitality'",
+   "D3 1 Jormag Left Eye Infusion (any stat), 5 Mystic Coin, 1 Anthology of Heroes, 25 Ancient Bone - matches; wiki: 'Once obtained, any infusion can be stat changed as follows' with 'ingredient1 = 1 Jormag Left Eye Infusion'",
+   "D4 Anthology of Heroes vendor Miyani (10 Spirit Shard); material TP-tradeable",
+   "D5 none",
+   "D6 none for the stat version",
+   "UNIT: the base recipe (1 Pristine Dragon's Left Eye, 250 Glob of Ectoplasm, 50 Corrupted Lodestone, 1 Amalgamated Draconic Lodestone -> 1) is NOT in the catalogue; Pristine Dragon's Left Eye is not even in items (wiki infobox has no id)"
+  ],
+  "pageIssues": [
+   "P1 8 siblings differ in output stat and in the stat ingredient; labels null -> 'Recipe N' do not tell which stat comes out",
+   "P2 ok: same id set elsewhere only because the category ingredient (the infusion itself) has no id; those are other infusions, not a split random recipe",
+   "P5 COMPACT fits",
+   "P8 without stat labels a player sees 8 identical-looking recipes and cannot tell which stat each makes; the base recipe for getting the infusion is missing"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": [
+   {
+    "stat": "Power",
+    "ingredient": "25 Vial of Powerful Blood",
+    "outputItemId": 94929
+   },
+   {
+    "stat": "Concentration",
+    "ingredient": "150 Leaf Fossil",
+    "outputItemId": 94937
+   },
+   {
+    "stat": "Vitality",
+    "ingredient": "25 Ancient Bone",
+    "outputItemId": 94944
+   },
+   {
+    "stat": "Healing Power",
+    "ingredient": "25 Elaborate Totem",
+    "outputItemId": 94949
+   },
+   {
+    "stat": "Condition Damage",
+    "ingredient": "25 Powerful Venom Sac",
+    "outputItemId": 94954
+   },
+   {
+    "stat": "Toughness",
+    "ingredient": "25 Armored Scale",
+    "outputItemId": 94963
+   },
+   {
+    "stat": "Expertise",
+    "ingredient": "150 Barbed Thorn",
+    "outputItemId": 94969
+   },
+   {
+    "stat": "Precision",
+    "ingredient": "25 Vicious Claw",
+    "outputItemId": 94980
+   }
+  ],
+  "nonForgeRoute": null,
+  "notes": "Wiki craft table says rarity Ascended, infobox and API say Exotic (wiki inconsistency, no impact)."
+ },
+ {
+  "page": "Jormag Left Eye Infusion#infusion table 1 row 4",
+  "kind": "new",
+  "unit": "Jormag Left Eye Infusion [OTHER]",
+  "dataVerdict": "ok",
+  "pageVerdict": "issue",
+  "wikiRevision": 2690982,
+  "proposedLabel": "Healing Power · 25 Elaborate Totem",
+  "findings": [
+   "D1 revision matches",
+   "D2 fixed 1, output id 94949 = Healing Power per wiki 'item id = 94949 | stat = Healing Power'",
+   "D3 1 Jormag Left Eye Infusion (any stat), 5 Mystic Coin, 1 Anthology of Heroes, 25 Elaborate Totem - matches; wiki: 'Once obtained, any infusion can be stat changed as follows' with 'ingredient1 = 1 Jormag Left Eye Infusion'",
+   "D4 Anthology of Heroes vendor Miyani (10 Spirit Shard); material TP-tradeable",
+   "D5 none",
+   "D6 none for the stat version",
+   "UNIT: the base recipe (1 Pristine Dragon's Left Eye, 250 Glob of Ectoplasm, 50 Corrupted Lodestone, 1 Amalgamated Draconic Lodestone -> 1) is NOT in the catalogue; Pristine Dragon's Left Eye is not even in items (wiki infobox has no id)"
+  ],
+  "pageIssues": [
+   "P1 8 siblings differ in output stat and in the stat ingredient; labels null -> 'Recipe N' do not tell which stat comes out",
+   "P2 ok: same id set elsewhere only because the category ingredient (the infusion itself) has no id; those are other infusions, not a split random recipe",
+   "P5 COMPACT fits",
+   "P8 without stat labels a player sees 8 identical-looking recipes and cannot tell which stat each makes; the base recipe for getting the infusion is missing"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": [
+   {
+    "stat": "Power",
+    "ingredient": "25 Vial of Powerful Blood",
+    "outputItemId": 94929
+   },
+   {
+    "stat": "Concentration",
+    "ingredient": "150 Leaf Fossil",
+    "outputItemId": 94937
+   },
+   {
+    "stat": "Vitality",
+    "ingredient": "25 Ancient Bone",
+    "outputItemId": 94944
+   },
+   {
+    "stat": "Healing Power",
+    "ingredient": "25 Elaborate Totem",
+    "outputItemId": 94949
+   },
+   {
+    "stat": "Condition Damage",
+    "ingredient": "25 Powerful Venom Sac",
+    "outputItemId": 94954
+   },
+   {
+    "stat": "Toughness",
+    "ingredient": "25 Armored Scale",
+    "outputItemId": 94963
+   },
+   {
+    "stat": "Expertise",
+    "ingredient": "150 Barbed Thorn",
+    "outputItemId": 94969
+   },
+   {
+    "stat": "Precision",
+    "ingredient": "25 Vicious Claw",
+    "outputItemId": 94980
+   }
+  ],
+  "nonForgeRoute": null,
+  "notes": "Wiki craft table says rarity Ascended, infobox and API say Exotic (wiki inconsistency, no impact)."
+ },
+ {
+  "page": "Jormag Left Eye Infusion#infusion table 1 row 2",
+  "kind": "new",
+  "unit": "Jormag Left Eye Infusion [OTHER]",
+  "dataVerdict": "ok",
+  "pageVerdict": "issue",
+  "wikiRevision": 2690982,
+  "proposedLabel": "Condition Damage · 25 Powerful Venom Sac",
+  "findings": [
+   "D1 revision matches",
+   "D2 fixed 1, output id 94954 = Condition Damage per wiki 'item id = 94954 | stat = Condition Damage'",
+   "D3 1 Jormag Left Eye Infusion (any stat), 5 Mystic Coin, 1 Anthology of Heroes, 25 Powerful Venom Sac - matches; wiki: 'Once obtained, any infusion can be stat changed as follows' with 'ingredient1 = 1 Jormag Left Eye Infusion'",
+   "D4 Anthology of Heroes vendor Miyani (10 Spirit Shard); material TP-tradeable",
+   "D5 none",
+   "D6 none for the stat version",
+   "UNIT: the base recipe (1 Pristine Dragon's Left Eye, 250 Glob of Ectoplasm, 50 Corrupted Lodestone, 1 Amalgamated Draconic Lodestone -> 1) is NOT in the catalogue; Pristine Dragon's Left Eye is not even in items (wiki infobox has no id)"
+  ],
+  "pageIssues": [
+   "P1 8 siblings differ in output stat and in the stat ingredient; labels null -> 'Recipe N' do not tell which stat comes out",
+   "P2 ok: same id set elsewhere only because the category ingredient (the infusion itself) has no id; those are other infusions, not a split random recipe",
+   "P5 COMPACT fits",
+   "P8 without stat labels a player sees 8 identical-looking recipes and cannot tell which stat each makes; the base recipe for getting the infusion is missing"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": [
+   {
+    "stat": "Power",
+    "ingredient": "25 Vial of Powerful Blood",
+    "outputItemId": 94929
+   },
+   {
+    "stat": "Concentration",
+    "ingredient": "150 Leaf Fossil",
+    "outputItemId": 94937
+   },
+   {
+    "stat": "Vitality",
+    "ingredient": "25 Ancient Bone",
+    "outputItemId": 94944
+   },
+   {
+    "stat": "Healing Power",
+    "ingredient": "25 Elaborate Totem",
+    "outputItemId": 94949
+   },
+   {
+    "stat": "Condition Damage",
+    "ingredient": "25 Powerful Venom Sac",
+    "outputItemId": 94954
+   },
+   {
+    "stat": "Toughness",
+    "ingredient": "25 Armored Scale",
+    "outputItemId": 94963
+   },
+   {
+    "stat": "Expertise",
+    "ingredient": "150 Barbed Thorn",
+    "outputItemId": 94969
+   },
+   {
+    "stat": "Precision",
+    "ingredient": "25 Vicious Claw",
+    "outputItemId": 94980
+   }
+  ],
+  "nonForgeRoute": null,
+  "notes": "Wiki craft table says rarity Ascended, infobox and API say Exotic (wiki inconsistency, no impact)."
+ },
+ {
+  "page": "Jormag Left Eye Infusion#infusion table 1 row 7",
+  "kind": "new",
+  "unit": "Jormag Left Eye Infusion [OTHER]",
+  "dataVerdict": "ok",
+  "pageVerdict": "issue",
+  "wikiRevision": 2690982,
+  "proposedLabel": "Toughness · 25 Armored Scale",
+  "findings": [
+   "D1 revision matches",
+   "D2 fixed 1, output id 94963 = Toughness per wiki 'item id = 94963 | stat = Toughness'",
+   "D3 1 Jormag Left Eye Infusion (any stat), 5 Mystic Coin, 1 Anthology of Heroes, 25 Armored Scale - matches; wiki: 'Once obtained, any infusion can be stat changed as follows' with 'ingredient1 = 1 Jormag Left Eye Infusion'",
+   "D4 Anthology of Heroes vendor Miyani (10 Spirit Shard); material TP-tradeable",
+   "D5 none",
+   "D6 none for the stat version",
+   "UNIT: the base recipe (1 Pristine Dragon's Left Eye, 250 Glob of Ectoplasm, 50 Corrupted Lodestone, 1 Amalgamated Draconic Lodestone -> 1) is NOT in the catalogue; Pristine Dragon's Left Eye is not even in items (wiki infobox has no id)"
+  ],
+  "pageIssues": [
+   "P1 8 siblings differ in output stat and in the stat ingredient; labels null -> 'Recipe N' do not tell which stat comes out",
+   "P2 ok: same id set elsewhere only because the category ingredient (the infusion itself) has no id; those are other infusions, not a split random recipe",
+   "P5 COMPACT fits",
+   "P8 without stat labels a player sees 8 identical-looking recipes and cannot tell which stat each makes; the base recipe for getting the infusion is missing"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": [
+   {
+    "stat": "Power",
+    "ingredient": "25 Vial of Powerful Blood",
+    "outputItemId": 94929
+   },
+   {
+    "stat": "Concentration",
+    "ingredient": "150 Leaf Fossil",
+    "outputItemId": 94937
+   },
+   {
+    "stat": "Vitality",
+    "ingredient": "25 Ancient Bone",
+    "outputItemId": 94944
+   },
+   {
+    "stat": "Healing Power",
+    "ingredient": "25 Elaborate Totem",
+    "outputItemId": 94949
+   },
+   {
+    "stat": "Condition Damage",
+    "ingredient": "25 Powerful Venom Sac",
+    "outputItemId": 94954
+   },
+   {
+    "stat": "Toughness",
+    "ingredient": "25 Armored Scale",
+    "outputItemId": 94963
+   },
+   {
+    "stat": "Expertise",
+    "ingredient": "150 Barbed Thorn",
+    "outputItemId": 94969
+   },
+   {
+    "stat": "Precision",
+    "ingredient": "25 Vicious Claw",
+    "outputItemId": 94980
+   }
+  ],
+  "nonForgeRoute": null,
+  "notes": "Wiki craft table says rarity Ascended, infobox and API say Exotic (wiki inconsistency, no impact)."
+ },
+ {
+  "page": "Jormag Left Eye Infusion#infusion table 1 row 3",
+  "kind": "new",
+  "unit": "Jormag Left Eye Infusion [OTHER]",
+  "dataVerdict": "ok",
+  "pageVerdict": "issue",
+  "wikiRevision": 2690982,
+  "proposedLabel": "Expertise · 150 Barbed Thorn",
+  "findings": [
+   "D1 revision matches",
+   "D2 fixed 1, output id 94969 = Expertise per wiki 'item id = 94969 | stat = Expertise'",
+   "D3 1 Jormag Left Eye Infusion (any stat), 5 Mystic Coin, 1 Anthology of Heroes, 150 Barbed Thorn - matches; wiki: 'Once obtained, any infusion can be stat changed as follows' with 'ingredient1 = 1 Jormag Left Eye Infusion'",
+   "D4 Anthology of Heroes vendor Miyani (10 Spirit Shard); material TP-tradeable",
+   "D5 none",
+   "D6 none for the stat version",
+   "UNIT: the base recipe (1 Pristine Dragon's Left Eye, 250 Glob of Ectoplasm, 50 Corrupted Lodestone, 1 Amalgamated Draconic Lodestone -> 1) is NOT in the catalogue; Pristine Dragon's Left Eye is not even in items (wiki infobox has no id)"
+  ],
+  "pageIssues": [
+   "P1 8 siblings differ in output stat and in the stat ingredient; labels null -> 'Recipe N' do not tell which stat comes out",
+   "P2 ok: same id set elsewhere only because the category ingredient (the infusion itself) has no id; those are other infusions, not a split random recipe",
+   "P5 COMPACT fits",
+   "P8 without stat labels a player sees 8 identical-looking recipes and cannot tell which stat each makes; the base recipe for getting the infusion is missing"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": [
+   {
+    "stat": "Power",
+    "ingredient": "25 Vial of Powerful Blood",
+    "outputItemId": 94929
+   },
+   {
+    "stat": "Concentration",
+    "ingredient": "150 Leaf Fossil",
+    "outputItemId": 94937
+   },
+   {
+    "stat": "Vitality",
+    "ingredient": "25 Ancient Bone",
+    "outputItemId": 94944
+   },
+   {
+    "stat": "Healing Power",
+    "ingredient": "25 Elaborate Totem",
+    "outputItemId": 94949
+   },
+   {
+    "stat": "Condition Damage",
+    "ingredient": "25 Powerful Venom Sac",
+    "outputItemId": 94954
+   },
+   {
+    "stat": "Toughness",
+    "ingredient": "25 Armored Scale",
+    "outputItemId": 94963
+   },
+   {
+    "stat": "Expertise",
+    "ingredient": "150 Barbed Thorn",
+    "outputItemId": 94969
+   },
+   {
+    "stat": "Precision",
+    "ingredient": "25 Vicious Claw",
+    "outputItemId": 94980
+   }
+  ],
+  "nonForgeRoute": null,
+  "notes": "Wiki craft table says rarity Ascended, infobox and API say Exotic (wiki inconsistency, no impact)."
+ },
+ {
+  "page": "Jormag Left Eye Infusion#infusion table 1 row 6",
+  "kind": "new",
+  "unit": "Jormag Left Eye Infusion [OTHER]",
+  "dataVerdict": "ok",
+  "pageVerdict": "issue",
+  "wikiRevision": 2690982,
+  "proposedLabel": "Precision · 25 Vicious Claw",
+  "findings": [
+   "D1 revision matches",
+   "D2 fixed 1, output id 94980 = Precision per wiki 'item id = 94980 | stat = Precision'",
+   "D3 1 Jormag Left Eye Infusion (any stat), 5 Mystic Coin, 1 Anthology of Heroes, 25 Vicious Claw - matches; wiki: 'Once obtained, any infusion can be stat changed as follows' with 'ingredient1 = 1 Jormag Left Eye Infusion'",
+   "D4 Anthology of Heroes vendor Miyani (10 Spirit Shard); material TP-tradeable",
+   "D5 none",
+   "D6 none for the stat version",
+   "UNIT: the base recipe (1 Pristine Dragon's Left Eye, 250 Glob of Ectoplasm, 50 Corrupted Lodestone, 1 Amalgamated Draconic Lodestone -> 1) is NOT in the catalogue; Pristine Dragon's Left Eye is not even in items (wiki infobox has no id)"
+  ],
+  "pageIssues": [
+   "P1 8 siblings differ in output stat and in the stat ingredient; labels null -> 'Recipe N' do not tell which stat comes out",
+   "P2 ok: same id set elsewhere only because the category ingredient (the infusion itself) has no id; those are other infusions, not a split random recipe",
+   "P5 COMPACT fits",
+   "P8 without stat labels a player sees 8 identical-looking recipes and cannot tell which stat each makes; the base recipe for getting the infusion is missing"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": [
+   {
+    "stat": "Power",
+    "ingredient": "25 Vial of Powerful Blood",
+    "outputItemId": 94929
+   },
+   {
+    "stat": "Concentration",
+    "ingredient": "150 Leaf Fossil",
+    "outputItemId": 94937
+   },
+   {
+    "stat": "Vitality",
+    "ingredient": "25 Ancient Bone",
+    "outputItemId": 94944
+   },
+   {
+    "stat": "Healing Power",
+    "ingredient": "25 Elaborate Totem",
+    "outputItemId": 94949
+   },
+   {
+    "stat": "Condition Damage",
+    "ingredient": "25 Powerful Venom Sac",
+    "outputItemId": 94954
+   },
+   {
+    "stat": "Toughness",
+    "ingredient": "25 Armored Scale",
+    "outputItemId": 94963
+   },
+   {
+    "stat": "Expertise",
+    "ingredient": "150 Barbed Thorn",
+    "outputItemId": 94969
+   },
+   {
+    "stat": "Precision",
+    "ingredient": "25 Vicious Claw",
+    "outputItemId": 94980
+   }
+  ],
+  "nonForgeRoute": null,
+  "notes": "Wiki craft table says rarity Ascended, infobox and API say Exotic (wiki inconsistency, no impact)."
+ }
+]

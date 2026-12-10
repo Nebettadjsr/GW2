@@ -1,0 +1,2540 @@
+[
+ {
+  "itemId": 8941,
+  "name": "Leather Bag",
+  "kind": "VENDOR",
+  "summary": "Sold by any merchant (price not listed on the wiki page)",
+  "vendor": {
+   "name": "Any merchant",
+   "cost": []
+  },
+  "discontinued": null,
+  "wikiPage": "https://wiki.guildwars2.com/wiki/Leather_Bag"
+ },
+ {
+  "itemId": 19677,
+  "name": "Gift of Exploration",
+  "kind": "ACHIEVEMENT",
+  "summary": "2 per character for World Completion (map completion of all Central Tyria zones)",
+  "vendor": null,
+  "discontinued": null,
+  "wikiPage": "https://wiki.guildwars2.com/wiki/Gift_of_Exploration"
+ },
+ {
+  "itemId": 19678,
+  "name": "Gift of Battle",
+  "kind": "REWARD_TRACK",
+  "summary": "Reward from the Gift of Battle Item Reward Track (WvW only)",
+  "vendor": null,
+  "discontinued": null,
+  "wikiPage": "https://wiki.guildwars2.com/wiki/Gift_of_Battle"
+ },
+ {
+  "itemId": 20001,
+  "name": "Karma Booster",
+  "kind": "CONTAINER",
+  "summary": "From Booster Multipack and other bundles; level-38 reward choice",
+  "vendor": null,
+  "discontinued": null,
+  "wikiPage": "https://wiki.guildwars2.com/wiki/Karma_Booster"
+ },
+ {
+  "itemId": 20006,
+  "name": "Magic Find Booster",
+  "kind": "CONTAINER",
+  "summary": "From Booster Multipack; other sources are historical",
+  "vendor": null,
+  "discontinued": null,
+  "wikiPage": "https://wiki.guildwars2.com/wiki/Magic_Find_Booster"
+ },
+ {
+  "itemId": 20318,
+  "name": "Mystery Tonic",
+  "kind": "CRAFTED_ELSEWHERE",
+  "summary": "Crafted by Artificer (400), recipe by discovery (beast tonic)",
+  "vendor": null,
+  "discontinued": null,
+  "wikiPage": "https://wiki.guildwars2.com/wiki/Mystery_Tonic_(beast)"
+ },
+ {
+  "itemId": 20801,
+  "name": "Arcane Powder",
+  "kind": "DISCONTINUED",
+  "summary": "Was salvaged from PvP gear with a PvP Salvage Kit (old PvP material)",
+  "vendor": null,
+  "discontinued": "It was the most common of the PvP crafting materials and was used in most recipes at the Mystic Forge to create new PvP rewards.",
+  "wikiPage": "https://wiki.guildwars2.com/wiki/Arcane_Powder"
+ },
+ {
+  "itemId": 20838,
+  "name": "Consumable Token",
+  "kind": "DISCONTINUED",
+  "summary": "Was sold by Glory Vendors for 200 Glory (vendor unavailable)",
+  "vendor": {
+   "name": "Rank 1 Glory Vendor",
+   "cost": [
+    {
+     "count": 200,
+     "currency": "Glory"
+    }
+   ]
+  },
+  "discontinued": "Rank 1 Glory Vendor (vendor currently unavailable) ... It was a PvP crafting material",
+  "wikiPage": "https://wiki.guildwars2.com/wiki/Consumable_Token"
+ },
+ {
+  "itemId": 21159,
+  "name": "Alpha Siege Golem Blueprint",
+  "kind": "DISCONTINUED",
+  "summary": "Was sold by WvW siege vendors for 1 gold + 100 Badges of Honor (unavailable)",
+  "vendor": {
+   "name": "Caster",
+   "cost": [
+    {
+     "count": 10000,
+     "currency": "Coin"
+    },
+    {
+     "count": 100,
+     "currency": "Badge of Honor"
+    }
+   ]
+  },
+  "discontinued": "Caster (item currently unavailable)",
+  "wikiPage": "https://wiki.guildwars2.com/wiki/Alpha_Siege_Golem_Blueprint"
+ },
+ {
+  "itemId": 29167,
+  "name": "Spark",
+  "kind": "CRAFTED_ELSEWHERE",
+  "summary": "Crafted by Weaponsmith (500) once per account after the Incinerator III: Spark collection; rare drop",
+  "vendor": null,
+  "discontinued": null,
+  "wikiPage": "https://wiki.guildwars2.com/wiki/Spark_(weapon)"
+ },
+ {
+  "itemId": 29179,
+  "name": "Rage",
+  "kind": "CRAFTED_ELSEWHERE",
+  "summary": "Crafted by Huntsman (500) once per account after the Frenzy III: Rage collection; rare drop",
+  "vendor": null,
+  "discontinued": null,
+  "wikiPage": "https://wiki.guildwars2.com/wiki/Rage_(weapon)"
+ },
+ {
+  "itemId": 29183,
+  "name": "Venom",
+  "kind": "CRAFTED_ELSEWHERE",
+  "summary": "Crafted by Artificer (500) once per account after the Kraitkin III: Venom collection; rare drop",
+  "vendor": null,
+  "discontinued": null,
+  "wikiPage": "https://wiki.guildwars2.com/wiki/Venom_(weapon)"
+ },
+ {
+  "itemId": 35730,
+  "name": "Mystic Casing",
+  "kind": "CONTAINER",
+  "summary": "Chance from Unidentifiable Goo-Covered Object",
+  "vendor": null,
+  "discontinued": null,
+  "wikiPage": "https://wiki.guildwars2.com/wiki/Mystic_Casing"
+ },
+ {
+  "itemId": 35731,
+  "name": "Mystic Core",
+  "kind": "CONTAINER",
+  "summary": "Chance from Unidentifiable Goo-Covered Object",
+  "vendor": null,
+  "discontinued": null,
+  "wikiPage": "https://wiki.guildwars2.com/wiki/Mystic_Core"
+ },
+ {
+  "itemId": 35732,
+  "name": "Mystic Tube",
+  "kind": "CONTAINER",
+  "summary": "Chance from Unidentifiable Goo-Covered Object",
+  "vendor": null,
+  "discontinued": null,
+  "wikiPage": "https://wiki.guildwars2.com/wiki/Mystic_Tube"
+ },
+ {
+  "itemId": 35733,
+  "name": "Mystic Essence",
+  "kind": "CONTAINER",
+  "summary": "Chance from an Unidentifiable Goo-Covered Object",
+  "vendor": null,
+  "discontinued": null,
+  "wikiPage": "https://wiki.guildwars2.com/wiki/Mystic_Essence"
+ },
+ {
+  "itemId": 35734,
+  "name": "Mystic Nexus",
+  "kind": "CONTAINER",
+  "summary": "Chance from an Unidentifiable Goo-Covered Object",
+  "vendor": null,
+  "discontinued": null,
+  "wikiPage": "https://wiki.guildwars2.com/wiki/Mystic_Nexus"
+ },
+ {
+  "itemId": 35735,
+  "name": "Mystic Frame",
+  "kind": "CONTAINER",
+  "summary": "Chance from an Unidentifiable Goo-Covered Object",
+  "vendor": null,
+  "discontinued": null,
+  "wikiPage": "https://wiki.guildwars2.com/wiki/Mystic_Frame"
+ },
+ {
+  "itemId": 36041,
+  "name": "Piece of Candy Corn",
+  "kind": "DROP",
+  "summary": "Gathered from candy corn nodes and dropped by candy corn elementals during Halloween; also in trick-or-treat bags",
+  "vendor": null,
+  "discontinued": null,
+  "wikiPage": "https://wiki.guildwars2.com/wiki/Piece_of_Candy_Corn"
+ },
+ {
+  "itemId": 36317,
+  "name": "Mini Spooky Ghost",
+  "kind": "VENDOR",
+  "summary": "Bought with 2 Black Lion Miniature Claim Tickets",
+  "vendor": {
+   "name": "Black Lion Miniature Claim Ticket",
+   "cost": [
+    {
+     "count": 2,
+     "currency": "Black Lion Miniature Claim Ticket"
+    }
+   ]
+  },
+  "discontinued": null,
+  "wikiPage": "https://wiki.guildwars2.com/wiki/Mini_Spooky_Ghost"
+ },
+ {
+  "itemId": 36319,
+  "name": "Mini Spooky Spider",
+  "kind": "VENDOR",
+  "summary": "Bought with 2 Black Lion Miniature Claim Tickets",
+  "vendor": {
+   "name": "Black Lion Miniature Claim Ticket",
+   "cost": [
+    {
+     "count": 2,
+     "currency": "Black Lion Miniature Claim Ticket"
+    }
+   ]
+  },
+  "discontinued": null,
+  "wikiPage": "https://wiki.guildwars2.com/wiki/Mini_Spooky_Spider"
+ },
+ {
+  "itemId": 36321,
+  "name": "Mini Spooky Skeleton",
+  "kind": "VENDOR",
+  "summary": "Bought with 2 Black Lion Miniature Claim Tickets",
+  "vendor": {
+   "name": "Black Lion Miniature Claim Ticket",
+   "cost": [
+    {
+     "count": 2,
+     "currency": "Black Lion Miniature Claim Ticket"
+    }
+   ]
+  },
+  "discontinued": null,
+  "wikiPage": "https://wiki.guildwars2.com/wiki/Mini_Spooky_Skeleton"
+ },
+ {
+  "itemId": 36710,
+  "name": "Arcane Converter",
+  "kind": "DISCONTINUED",
+  "summary": "No longer obtainable; was sold by the PvP Glory vendors for 1,000 Glory",
+  "vendor": null,
+  "discontinued": "This page contains information about a Guild Wars 2 element, mechanic, or feature that has been removed or replaced. The information on this page does not apply to the current version of the game or the content is no longer available.",
+  "wikiPage": "https://wiki.guildwars2.com/wiki/Arcane_Converter"
+ },
+ {
+  "itemId": 37081,
+  "name": "Marriner's Compass",
+  "kind": "DISCONTINUED",
+  "summary": "No longer obtainable since September 2013",
+  "vendor": null,
+  "discontinued": "This item can no longer be acquired since the September 3, 2013 update",
+  "wikiPage": "https://wiki.guildwars2.com/wiki/Marriner's_Compass"
+ },
+ {
+  "itemId": 37083,
+  "name": "Yakkington's Ring",
+  "kind": "DISCONTINUED",
+  "summary": "No longer obtainable since September 2013",
+  "vendor": null,
+  "discontinued": "This item can no longer be acquired since the September 3, 2013 update",
+  "wikiPage": "https://wiki.guildwars2.com/wiki/Yakkington's_Ring"
+ },
+ {
+  "itemId": 37084,
+  "name": "Circle of Light",
+  "kind": "DISCONTINUED",
+  "summary": "No longer obtainable since September 2013",
+  "vendor": null,
+  "discontinued": "This item can no longer be acquired since the September 3, 2013 update",
+  "wikiPage": "https://wiki.guildwars2.com/wiki/Circle_of_Light"
+ },
+ {
+  "itemId": 37093,
+  "name": "Snaff's Gyre",
+  "kind": "DISCONTINUED",
+  "summary": "No longer obtainable since September 2013",
+  "vendor": null,
+  "discontinued": "This item can no longer be acquired since the September 3, 2013 update",
+  "wikiPage": "https://wiki.guildwars2.com/wiki/Snaff's_Gyre"
+ },
+ {
+  "itemId": 38046,
+  "name": "Mini Festive Golem",
+  "kind": "CONTAINER",
+  "summary": "Chance from Wintersday Gifts",
+  "vendor": null,
+  "discontinued": null,
+  "wikiPage": "https://wiki.guildwars2.com/wiki/Mini_Festive_Golem"
+ },
+ {
+  "itemId": 38048,
+  "name": "Mini Snowman",
+  "kind": "VENDOR",
+  "summary": "Bought with 2 Black Lion Miniature Claim Tickets; also a chance from Wintersday Gifts",
+  "vendor": {
+   "name": "Black Lion Miniature Claim Ticket",
+   "cost": [
+    {
+     "count": 2,
+     "currency": "Black Lion Miniature Claim Ticket"
+    }
+   ]
+  },
+  "discontinued": null,
+  "wikiPage": "https://wiki.guildwars2.com/wiki/Mini_Snowman"
+ },
+ {
+  "itemId": 38049,
+  "name": "Mini Infinirarium",
+  "kind": "VENDOR",
+  "summary": "Bought with 2 Black Lion Miniature Claim Tickets; also a chance from Wintersday Gifts",
+  "vendor": {
+   "name": "Black Lion Miniature Claim Ticket",
+   "cost": [
+    {
+     "count": 2,
+     "currency": "Black Lion Miniature Claim Ticket"
+    }
+   ]
+  },
+  "discontinued": null,
+  "wikiPage": "https://wiki.guildwars2.com/wiki/Mini_Infinirarium"
+ },
+ {
+  "itemId": 38128,
+  "name": "Choir Bell",
+  "kind": "CONTAINER",
+  "summary": "Chance from Wintersday Gifts during Wintersday; also sold by Festive Lionguard for 30 Ugly Wool Socks",
+  "vendor": {
+   "name": "Festive Lionguard",
+   "cost": [
+    {
+     "count": 30,
+     "currency": "Ugly Wool Sock"
+    }
+   ]
+  },
+  "discontinued": null,
+  "wikiPage": "https://wiki.guildwars2.com/wiki/Choir_Bell"
+ },
+ {
+  "itemId": 38300,
+  "name": "Mystical Cog",
+  "kind": "OTHER",
+  "summary": "100 per day for the first Tixx's Infinirarium run during Wintersday",
+  "vendor": null,
+  "discontinued": null,
+  "wikiPage": "https://wiki.guildwars2.com/wiki/Mystical_Cog"
+ },
+ {
+  "itemId": 38303,
+  "name": "Princess Doll Frame",
+  "kind": "VENDOR",
+  "summary": "Sold by Festive Lionguard (Lion's Arch, Wintersday only) for 250 Ugly Wool Socks, Hats or Sweaters",
+  "vendor": {
+   "name": "Festive Lionguard",
+   "cost": [
+    {
+     "count": 250,
+     "currency": "Ugly Wool Sock"
+    }
+   ]
+  },
+  "discontinued": null,
+  "wikiPage": "https://wiki.guildwars2.com/wiki/Princess_Doll_Frame"
+ },
+ {
+  "itemId": 38304,
+  "name": "Toy Soldier Frame",
+  "kind": "VENDOR",
+  "summary": "Sold by Festive Lionguard (Lion's Arch, Wintersday only) for 250 Ugly Wool Socks, Hats or Sweaters",
+  "vendor": {
+   "name": "Festive Lionguard",
+   "cost": [
+    {
+     "count": 250,
+     "currency": "Ugly Wool Sock"
+    }
+   ]
+  },
+  "discontinued": null,
+  "wikiPage": "https://wiki.guildwars2.com/wiki/Toy_Soldier_Frame"
+ },
+ {
+  "itemId": 38305,
+  "name": "Plush Griffon Frame",
+  "kind": "VENDOR",
+  "summary": "Sold by Festive Lionguard (Lion's Arch, Wintersday only) for 250 Ugly Wool Socks, Hats or Sweaters",
+  "vendor": {
+   "name": "Festive Lionguard",
+   "cost": [
+    {
+     "count": 250,
+     "currency": "Ugly Wool Sock"
+    }
+   ]
+  },
+  "discontinued": null,
+  "wikiPage": "https://wiki.guildwars2.com/wiki/Plush_Griffon_Frame"
+ },
+ {
+  "itemId": 38306,
+  "name": "Ventari Frame",
+  "kind": "VENDOR",
+  "summary": "Sold by Festive Lionguard (Lion's Arch, Wintersday only) for 250 Ugly Wool Socks, Hats or Sweaters",
+  "vendor": {
+   "name": "Festive Lionguard",
+   "cost": [
+    {
+     "count": 250,
+     "currency": "Ugly Wool Sock"
+    }
+   ]
+  },
+  "discontinued": null,
+  "wikiPage": "https://wiki.guildwars2.com/wiki/Ventari_Frame"
+ },
+ {
+  "itemId": 38307,
+  "name": "Toy Golem Frame",
+  "kind": "VENDOR",
+  "summary": "Sold by Festive Lionguard (Lion's Arch, Wintersday only) for 250 Ugly Wool Socks, Hats or Sweaters",
+  "vendor": {
+   "name": "Festive Lionguard",
+   "cost": [
+    {
+     "count": 250,
+     "currency": "Ugly Wool Sock"
+    }
+   ]
+  },
+  "discontinued": null,
+  "wikiPage": "https://wiki.guildwars2.com/wiki/Toy_Golem_Frame"
+ },
+ {
+  "itemId": 38448,
+  "name": "Ugly Wool Sock",
+  "kind": "DISCONTINUED",
+  "summary": "Was in Wintersday Gifts and salvaged from Beautiful Knit Sock; no current source",
+  "vendor": null,
+  "discontinued": "Contained in: all Wintersday gifts marked (chance, historical); Salvaged from: Beautiful Knit Sock (discontinued)",
+  "wikiPage": "https://wiki.guildwars2.com/wiki/Ugly_Wool_Sock"
+ },
+ {
+  "itemId": 38449,
+  "name": "Ugly Wool Hat",
+  "kind": "DISCONTINUED",
+  "summary": "Was in Wintersday Gifts and salvaged from Beautiful Knit Hat; no current source",
+  "vendor": null,
+  "discontinued": "Contained in: all Wintersday gifts marked (chance, historical); Salvaged from: Beautiful Knit Hat (discontinued)",
+  "wikiPage": "https://wiki.guildwars2.com/wiki/Ugly_Wool_Hat"
+ },
+ {
+  "itemId": 38450,
+  "name": "Ugly Wool Sweater",
+  "kind": "DISCONTINUED",
+  "summary": "Was in Wintersday Gifts and salvaged from Beautiful Knit Sweater; no current source",
+  "vendor": null,
+  "discontinued": "Contained in: all Wintersday gifts marked (chance, historical); Salvaged from: Beautiful Knit Sweater (discontinued)",
+  "wikiPage": "https://wiki.guildwars2.com/wiki/Ugly_Wool_Sweater"
+ },
+ {
+  "itemId": 39090,
+  "name": "Mini Risen Priest of Balthazar",
+  "kind": "DROP",
+  "summary": "Random drop from Risen in Orr; chance from Lost Orrian Jewelry Box",
+  "vendor": null,
+  "discontinued": null,
+  "wikiPage": "https://wiki.guildwars2.com/wiki/Mini_Risen_Priest_of_Balthazar"
+ },
+ {
+  "itemId": 39597,
+  "name": "Healing Signet",
+  "kind": "VENDOR",
+  "summary": "Sold by Laurel Merchants for 35 Laurels; also WvW/PvP reward chance",
+  "vendor": {
+   "name": "Aori Brightcrest",
+   "cost": [
+    {
+     "count": 25,
+     "currency": "Laurel"
+    },
+    {
+     "count": 250,
+     "currency": "Badge of Honor"
+    }
+   ]
+  },
+  "discontinued": null,
+  "wikiPage": "https://wiki.guildwars2.com/wiki/Healing_Signet_(ring)"
+ },
+ {
+  "itemId": 41908,
+  "name": "Mini Super Spider",
+  "kind": "CONTAINER",
+  "summary": "Guaranteed from Mini Super Trio; chance from Guaranteed Wardrobe Unlock",
+  "vendor": null,
+  "discontinued": null,
+  "wikiPage": "https://wiki.guildwars2.com/wiki/Mini_Super_Spider"
+ },
+ {
+  "itemId": 41909,
+  "name": "Mini Super Bee Dog",
+  "kind": "CONTAINER",
+  "summary": "Guaranteed from Mini Super Trio; chance from Guaranteed Wardrobe Unlock",
+  "vendor": null,
+  "discontinued": null,
+  "wikiPage": "https://wiki.guildwars2.com/wiki/Mini_Super_Bee_Dog"
+ },
+ {
+  "itemId": 41910,
+  "name": "Mini Super Monkey",
+  "kind": "CONTAINER",
+  "summary": "Guaranteed from Mini Super Trio; chance from Guaranteed Wardrobe Unlock",
+  "vendor": null,
+  "discontinued": null,
+  "wikiPage": "https://wiki.guildwars2.com/wiki/Mini_Super_Monkey"
+ },
+ {
+  "itemId": 42953,
+  "name": "Mini Aetherblade Admiral",
+  "kind": "VENDOR",
+  "summary": "Bought with 2 Black Lion Miniature Claim Tickets, or from Scarlet's Champions Mini 3-Pack",
+  "vendor": {
+   "name": "Black Lion Miniature Claim Ticket",
+   "cost": [
+    {
+     "count": 2,
+     "currency": "Black Lion Miniature Claim Ticket"
+    }
+   ]
+  },
+  "discontinued": null,
+  "wikiPage": "https://wiki.guildwars2.com/wiki/Mini_Aetherblade_Admiral"
+ },
+ {
+  "itemId": 42954,
+  "name": "Mini Toxic Warlock",
+  "kind": "VENDOR",
+  "summary": "Bought with 2 Black Lion Miniature Claim Tickets, or from Scarlet's Champions Mini 3-Pack",
+  "vendor": {
+   "name": "Black Lion Miniature Claim Ticket",
+   "cost": [
+    {
+     "count": 2,
+     "currency": "Black Lion Miniature Claim Ticket"
+    }
+   ]
+  },
+  "discontinued": null,
+  "wikiPage": "https://wiki.guildwars2.com/wiki/Mini_Toxic_Warlock"
+ },
+ {
+  "itemId": 42955,
+  "name": "Mini Molten Berserker",
+  "kind": "VENDOR",
+  "summary": "Bought with 2 Black Lion Miniature Claim Tickets, or from Scarlet's Champions Mini 3-Pack",
+  "vendor": {
+   "name": "Black Lion Miniature Claim Ticket",
+   "cost": [
+    {
+     "count": 2,
+     "currency": "Black Lion Miniature Claim Ticket"
+    }
+   ]
+  },
+  "discontinued": null,
+  "wikiPage": "https://wiki.guildwars2.com/wiki/Mini_Molten_Berserker"
+ },
+ {
+  "itemId": 43244,
+  "name": "Gift of Heroes",
+  "kind": "DISCONTINUED",
+  "summary": "Was sold by the Battle Historian in WvW for 200 WvW Tournament Claim Tickets; no longer available",
+  "vendor": {
+   "name": "Battle Historian",
+   "cost": [
+    {
+     "count": 200,
+     "currency": "WvW Tournament Claim Ticket"
+    }
+   ]
+  },
+  "discontinued": "This page contains information about a discontinued Guild Wars 2 item. Players may still possess the item, but it can no longer be acquired.",
+  "wikiPage": "https://wiki.guildwars2.com/wiki/Gift_of_Heroes"
+ },
+ {
+  "itemId": 43425,
+  "name": "Mini Holographic Branded Minotaur",
+  "kind": "CONTAINER",
+  "summary": "Chance from Dragon Coffers (Dragon Bash) or a Guaranteed Wardrobe Unlock",
+  "vendor": null,
+  "discontinued": null,
+  "wikiPage": "https://wiki.guildwars2.com/wiki/Mini_Holographic_Branded_Minotaur"
+ },
+ {
+  "itemId": 43426,
+  "name": "Mini Holographic Axe-Wielding Destroyer",
+  "kind": "CONTAINER",
+  "summary": "Chance from Dragon Coffers (Dragon Bash) or a Guaranteed Wardrobe Unlock",
+  "vendor": null,
+  "discontinued": null,
+  "wikiPage": "https://wiki.guildwars2.com/wiki/Mini_Holographic_Axe-Wielding_Destroyer"
+ },
+ {
+  "itemId": 43427,
+  "name": "Mini Holographic Corrupted Wolf",
+  "kind": "CONTAINER",
+  "summary": "Chance from Dragon Coffers (Dragon Bash) or a Guaranteed Wardrobe Unlock",
+  "vendor": null,
+  "discontinued": null,
+  "wikiPage": "https://wiki.guildwars2.com/wiki/Mini_Holographic_Corrupted_Wolf"
+ },
+ {
+  "itemId": 43429,
+  "name": "Mini Holographic Risen Knight",
+  "kind": "CONTAINER",
+  "summary": "Chance from Dragon Coffers (Dragon Bash) or a Guaranteed Wardrobe Unlock",
+  "vendor": null,
+  "discontinued": null,
+  "wikiPage": "https://wiki.guildwars2.com/wiki/Mini_Holographic_Risen_Knight"
+ },
+ {
+  "itemId": 43772,
+  "name": "Charged Quartz Crystal",
+  "kind": "CRAFTED_ELSEWHERE",
+  "summary": "Daily from a Place of Power (25 Quartz Crystal)",
+  "vendor": null,
+  "discontinued": null,
+  "wikiPage": "https://wiki.guildwars2.com/wiki/Charged_Quartz_Crystal"
+ },
+ {
+  "itemId": 44725,
+  "name": "Mini Twisted Horror",
+  "kind": "VENDOR",
+  "summary": "Bought with 2 Black Lion Miniature Claim Tickets, or from a Mini Egg",
+  "vendor": {
+   "name": "Black Lion Miniature Claim Ticket",
+   "cost": [
+    {
+     "count": 2,
+     "currency": "Black Lion Miniature Claim Ticket"
+    }
+   ]
+  },
+  "discontinued": null,
+  "wikiPage": "https://wiki.guildwars2.com/wiki/Mini_Twisted_Horror"
+ },
+ {
+  "itemId": 44726,
+  "name": "Mini Twisted Reaver",
+  "kind": "VENDOR",
+  "summary": "Bought with 1 Black Lion Miniature Claim Ticket, or from a Mini Egg",
+  "vendor": {
+   "name": "Black Lion Miniature Claim Ticket",
+   "cost": [
+    {
+     "count": 1,
+     "currency": "Black Lion Miniature Claim Ticket"
+    }
+   ]
+  },
+  "discontinued": null,
+  "wikiPage": "https://wiki.guildwars2.com/wiki/Mini_Twisted_Reaver"
+ },
+ {
+  "itemId": 44728,
+  "name": "Mini Twisted Nightmare",
+  "kind": "VENDOR",
+  "summary": "Bought with 5 Black Lion Miniature Claim Tickets, or from a Mini Egg",
+  "vendor": {
+   "name": "Black Lion Miniature Claim Ticket",
+   "cost": [
+    {
+     "count": 5,
+     "currency": "Black Lion Miniature Claim Ticket"
+    }
+   ]
+  },
+  "discontinued": null,
+  "wikiPage": "https://wiki.guildwars2.com/wiki/Mini_Twisted_Nightmare"
+ },
+ {
+  "itemId": 44730,
+  "name": "Mini Twisted Mender",
+  "kind": "VENDOR",
+  "summary": "Bought with 1 Black Lion Miniature Claim Ticket, or from a Mini Egg",
+  "vendor": {
+   "name": "Black Lion Miniature Claim Ticket",
+   "cost": [
+    {
+     "count": 1,
+     "currency": "Black Lion Miniature Claim Ticket"
+    }
+   ]
+  },
+  "discontinued": null,
+  "wikiPage": "https://wiki.guildwars2.com/wiki/Mini_Twisted_Mender"
+ },
+ {
+  "itemId": 45175,
+  "name": "Fine Essence of Luck",
+  "kind": "DROP",
+  "summary": "Salvaged from Fine or Masterwork gear; also from many chests and bags",
+  "vendor": null,
+  "discontinued": null,
+  "wikiPage": "https://wiki.guildwars2.com/wiki/Fine_Essence_of_Luck"
+ },
+ {
+  "itemId": 46494,
+  "name": "Mini Super Banana",
+  "kind": "CONTAINER",
+  "summary": "From the Mini Super Trio—World 2 (gem store), or a Guaranteed Wardrobe Unlock",
+  "vendor": null,
+  "discontinued": null,
+  "wikiPage": "https://wiki.guildwars2.com/wiki/Mini_Super_Banana"
+ },
+ {
+  "itemId": 46495,
+  "name": "Mini Super Raccoon",
+  "kind": "CONTAINER",
+  "summary": "From the Mini Super Trio—World 2 pack (Gem Store); also a chance from Guaranteed Wardrobe Unlock",
+  "vendor": null,
+  "discontinued": null,
+  "wikiPage": "Mini Super Raccoon"
+ },
+ {
+  "itemId": 46496,
+  "name": "Mini Super Yeti",
+  "kind": "CONTAINER",
+  "summary": "From the Mini Super Trio—World 2 pack (Gem Store); also a chance from Guaranteed Wardrobe Unlock",
+  "vendor": null,
+  "discontinued": null,
+  "wikiPage": "Mini Super Yeti"
+ },
+ {
+  "itemId": 46506,
+  "name": "King Toad Z-1",
+  "kind": "OTHER",
+  "summary": "Reward for Super Adventure Box World 1 Zone 1 in Tribulation Mode",
+  "vendor": null,
+  "discontinued": null,
+  "wikiPage": "King Toad Z-1"
+ },
+ {
+  "itemId": 46507,
+  "name": "Storm Wizard Z-1",
+  "kind": "OTHER",
+  "summary": "Reward for Super Adventure Box World 2 Zone 1 in Tribulation Mode",
+  "vendor": null,
+  "discontinued": null,
+  "wikiPage": "Storm Wizard Z-1"
+ },
+ {
+  "itemId": 46508,
+  "name": "King Toad Z-2",
+  "kind": "OTHER",
+  "summary": "Reward for Super Adventure Box World 1 Zone 2 in Tribulation Mode",
+  "vendor": null,
+  "discontinued": null,
+  "wikiPage": "King Toad Z-2"
+ },
+ {
+  "itemId": 46509,
+  "name": "King Toad Z-3",
+  "kind": "OTHER",
+  "summary": "Chest reward for Super Adventure Box World 1 Zone 3 in Tribulation Mode",
+  "vendor": null,
+  "discontinued": null,
+  "wikiPage": "King Toad Z-3"
+ },
+ {
+  "itemId": 46510,
+  "name": "Storm Wizard Z-2",
+  "kind": "OTHER",
+  "summary": "Reward for Super Adventure Box World 2 Zone 2 in Tribulation Mode",
+  "vendor": null,
+  "discontinued": null,
+  "wikiPage": "Storm Wizard Z-2"
+ },
+ {
+  "itemId": 46511,
+  "name": "Storm Wizard Z-3",
+  "kind": "OTHER",
+  "summary": "Reward for Super Adventure Box World 2 Zone 3 in Tribulation Mode",
+  "vendor": null,
+  "discontinued": null,
+  "wikiPage": "Storm Wizard Z-3"
+ },
+ {
+  "itemId": 46644,
+  "name": "Princess Miya's Wig",
+  "kind": "DISCONTINUED",
+  "summary": "Was a random drop in Tyria; no longer obtainable",
+  "vendor": null,
+  "discontinued": "Historically, dropped randomly in Tyria.",
+  "wikiPage": "Princess Miya's Wig"
+ },
+ {
+  "itemId": 46645,
+  "name": "Princess Miya's Dress",
+  "kind": "DISCONTINUED",
+  "summary": "Was a random drop from jumping puzzle and world boss chests; no longer obtainable",
+  "vendor": null,
+  "discontinued": "Historically, dropped randomly from jumping puzzle and world boss chests.",
+  "wikiPage": "Princess Miya's Dress"
+ },
+ {
+  "itemId": 46646,
+  "name": "Princess Miya's Tiara",
+  "kind": "DISCONTINUED",
+  "summary": "Was a random drop from world boss chests, dungeon bonus chests and Champion bags; no longer obtainable",
+  "vendor": null,
+  "discontinued": "Historically, dropped randomly from world boss chests, dungeon bonus chests or Champion loot bags.",
+  "wikiPage": "Princess Miya's Tiara"
+ },
+ {
+  "itemId": 46681,
+  "name": "Glob of Dark Matter",
+  "kind": "OTHER",
+  "summary": "Salvage level 68+ exotic gear (0-3 per item)",
+  "vendor": null,
+  "discontinued": null,
+  "wikiPage": "Glob of Dark Matter"
+ },
+ {
+  "itemId": 46733,
+  "name": "Dragonite Ore",
+  "kind": "DROP",
+  "summary": "From world boss, meta event and raid chests",
+  "vendor": null,
+  "discontinued": null,
+  "wikiPage": "Dragonite Ore"
+ },
+ {
+  "itemId": 46735,
+  "name": "Empyreal Fragment",
+  "kind": "DROP",
+  "summary": "From open-world, jumping puzzle and dungeon chests (2-9 each, mostly level 80)",
+  "vendor": null,
+  "discontinued": null,
+  "wikiPage": "Empyreal Fragment"
+ },
+ {
+  "itemId": 47841,
+  "name": "Mini Risen Thrall",
+  "kind": "VENDOR",
+  "summary": "Exchange for 2 Black Lion Miniature Claim Tickets; also in the Tequatl Rising Mini Pack",
+  "vendor": {
+   "name": "Black Lion Miniature Claim Ticket",
+   "cost": [
+    {
+     "count": 2,
+     "currency": "Black Lion Miniature Claim Ticket"
+    }
+   ]
+  },
+  "discontinued": null,
+  "wikiPage": "Mini Risen Thrall"
+ },
+ {
+  "itemId": 47842,
+  "name": "Mini Risen Brute",
+  "kind": "VENDOR",
+  "summary": "Exchange 2 Black Lion Miniature Claim Tickets; also from Guaranteed Wardrobe Unlock (chance)",
+  "vendor": [
+   {
+    "name": "Black Lion Miniature Claim Ticket",
+    "cost": [
+     {
+      "count": 2,
+      "currency": "Black Lion Miniature Claim Ticket"
+     }
+    ]
+   }
+  ],
+  "discontinued": null,
+  "wikiPage": "https://wiki.guildwars2.com/wiki/Mini_Risen_Brute"
+ },
+ {
+  "itemId": 47843,
+  "name": "Mini Risen Plague Carrier",
+  "kind": "VENDOR",
+  "summary": "Exchange 2 Black Lion Miniature Claim Tickets; also from Guaranteed Wardrobe Unlock (chance)",
+  "vendor": [
+   {
+    "name": "Black Lion Miniature Claim Ticket",
+    "cost": [
+     {
+      "count": 2,
+      "currency": "Black Lion Miniature Claim Ticket"
+     }
+    ]
+   }
+  ],
+  "discontinued": null,
+  "wikiPage": "https://wiki.guildwars2.com/wiki/Mini_Risen_Plague_Carrier"
+ },
+ {
+  "itemId": 48753,
+  "name": "Mini Quaggan Ghost Trick-or-Treater",
+  "kind": "VENDOR",
+  "summary": "Exchange 2 Black Lion Miniature Claim Tickets; also from Guaranteed Wardrobe Unlock (chance)",
+  "vendor": [
+   {
+    "name": "Black Lion Miniature Claim Ticket",
+    "cost": [
+     {
+      "count": 2,
+      "currency": "Black Lion Miniature Claim Ticket"
+     }
+    ]
+   }
+  ],
+  "discontinued": null,
+  "wikiPage": "https://wiki.guildwars2.com/wiki/Mini_Quaggan_Ghost_Trick-or-Treater"
+ },
+ {
+  "itemId": 48754,
+  "name": "Mini Assassin Trick-or-Treater",
+  "kind": "VENDOR",
+  "summary": "Exchange 2 Black Lion Miniature Claim Tickets; also from Guaranteed Wardrobe Unlock (chance)",
+  "vendor": [
+   {
+    "name": "Black Lion Miniature Claim Ticket",
+    "cost": [
+     {
+      "count": 2,
+      "currency": "Black Lion Miniature Claim Ticket"
+     }
+    ]
+   }
+  ],
+  "discontinued": null,
+  "wikiPage": "https://wiki.guildwars2.com/wiki/Mini_Assassin_Trick-or-Treater"
+ },
+ {
+  "itemId": 48755,
+  "name": "Mini Aviator Trick-or-Treater",
+  "kind": "VENDOR",
+  "summary": "Exchange 2 Black Lion Miniature Claim Tickets; also from Guaranteed Wardrobe Unlock (chance)",
+  "vendor": [
+   {
+    "name": "Black Lion Miniature Claim Ticket",
+    "cost": [
+     {
+      "count": 2,
+      "currency": "Black Lion Miniature Claim Ticket"
+     }
+    ]
+   }
+  ],
+  "discontinued": null,
+  "wikiPage": "https://wiki.guildwars2.com/wiki/Mini_Aviator_Trick-or-Treater"
+ },
+ {
+  "itemId": 49257,
+  "name": "Fractal Axe",
+  "kind": "CONTAINER",
+  "summary": "Pick from a Fractal Weapon Crate; chance from Fractal Adept's/Initiate's Chest",
+  "vendor": null,
+  "discontinued": null,
+  "wikiPage": "https://wiki.guildwars2.com/wiki/Fractal_Axe"
+ },
+ {
+  "itemId": 49258,
+  "name": "Fractal Longbow",
+  "kind": "CONTAINER",
+  "summary": "Pick from a Fractal Weapon Crate; chance from Fractal Adept's/Initiate's Chest",
+  "vendor": null,
+  "discontinued": null,
+  "wikiPage": "https://wiki.guildwars2.com/wiki/Fractal_Longbow"
+ },
+ {
+  "itemId": 49259,
+  "name": "Fractal Short Bow",
+  "kind": "CONTAINER",
+  "summary": "Pick from a Fractal Weapon Crate; chance from Fractal Adept's/Initiate's Chest",
+  "vendor": null,
+  "discontinued": null,
+  "wikiPage": "https://wiki.guildwars2.com/wiki/Fractal_Short_Bow"
+ },
+ {
+  "itemId": 49260,
+  "name": "Fractal Dagger",
+  "kind": "CONTAINER",
+  "summary": "Pick from a Fractal Weapon Crate; chance from Fractal Adept's/Initiate's Chest",
+  "vendor": null,
+  "discontinued": null,
+  "wikiPage": "https://wiki.guildwars2.com/wiki/Fractal_Dagger"
+ },
+ {
+  "itemId": 49261,
+  "name": "Fractal Focus",
+  "kind": "CONTAINER",
+  "summary": "Pick from a Fractal Weapon Crate; chance from Fractal Adept's/Initiate's Chest",
+  "vendor": null,
+  "discontinued": null,
+  "wikiPage": "https://wiki.guildwars2.com/wiki/Fractal_Focus"
+ },
+ {
+  "itemId": 49262,
+  "name": "Fractal Greatsword",
+  "kind": "CONTAINER",
+  "summary": "Pick from a Fractal Weapon Crate; chance from Fractal Adept's/Initiate's Chest",
+  "vendor": null,
+  "discontinued": null,
+  "wikiPage": "https://wiki.guildwars2.com/wiki/Fractal_Greatsword"
+ },
+ {
+  "itemId": 49263,
+  "name": "Fractal Hammer",
+  "kind": "CONTAINER",
+  "summary": "Pick from a Fractal Weapon Crate; chance from Fractal Adept's/Initiate's Chest",
+  "vendor": null,
+  "discontinued": null,
+  "wikiPage": "https://wiki.guildwars2.com/wiki/Fractal_Hammer"
+ },
+ {
+  "itemId": 49264,
+  "name": "Fractal Mace",
+  "kind": "CONTAINER",
+  "summary": "Pick from a Fractal Weapon Crate; chance from Fractal Adept's/Initiate's Chest",
+  "vendor": null,
+  "discontinued": null,
+  "wikiPage": "https://wiki.guildwars2.com/wiki/Fractal_Mace"
+ },
+ {
+  "itemId": 49265,
+  "name": "Fractal Pistol",
+  "kind": "CONTAINER",
+  "summary": "Pick from a Fractal Weapon Crate; chance from Fractal Adept's/Initiate's Chest",
+  "vendor": null,
+  "discontinued": null,
+  "wikiPage": "https://wiki.guildwars2.com/wiki/Fractal_Pistol"
+ },
+ {
+  "itemId": 49266,
+  "name": "Fractal Rifle",
+  "kind": "CONTAINER",
+  "summary": "Pick from a Fractal Weapon Crate; chance from Fractal Adept's/Initiate's Chest",
+  "vendor": null,
+  "discontinued": null,
+  "wikiPage": "https://wiki.guildwars2.com/wiki/Fractal_Rifle"
+ },
+ {
+  "itemId": 49267,
+  "name": "Fractal Scepter",
+  "kind": "CONTAINER",
+  "summary": "Choice from a Fractal Weapon Crate; chance from Fractal Adept's or Initiate's Chest",
+  "vendor": null,
+  "discontinued": null,
+  "wikiPage": "https://wiki.guildwars2.com/wiki/Fractal_Scepter"
+ },
+ {
+  "itemId": 49268,
+  "name": "Fractal Shield",
+  "kind": "CONTAINER",
+  "summary": "Choice from a Fractal Weapon Crate; chance from Fractal Adept's or Initiate's Chest",
+  "vendor": null,
+  "discontinued": null,
+  "wikiPage": "https://wiki.guildwars2.com/wiki/Fractal_Shield"
+ },
+ {
+  "itemId": 49269,
+  "name": "Fractal Harpoon",
+  "kind": "CONTAINER",
+  "summary": "Choice from a Fractal Weapon Crate; chance from Fractal Adept's or Initiate's Chest",
+  "vendor": null,
+  "discontinued": null,
+  "wikiPage": "https://wiki.guildwars2.com/wiki/Fractal_Harpoon"
+ },
+ {
+  "itemId": 49270,
+  "name": "Fractal Speargun",
+  "kind": "CONTAINER",
+  "summary": "Choice from a Fractal Weapon Crate; chance from Fractal Adept's or Initiate's Chest",
+  "vendor": null,
+  "discontinued": null,
+  "wikiPage": "https://wiki.guildwars2.com/wiki/Fractal_Speargun"
+ },
+ {
+  "itemId": 49271,
+  "name": "Fractal Staff",
+  "kind": "CONTAINER",
+  "summary": "Choice from a Fractal Weapon Crate; chance from Fractal Adept's or Initiate's Chest",
+  "vendor": null,
+  "discontinued": null,
+  "wikiPage": "https://wiki.guildwars2.com/wiki/Fractal_Staff"
+ },
+ {
+  "itemId": 49272,
+  "name": "Fractal Sword",
+  "kind": "CONTAINER",
+  "summary": "Choice from a Fractal Weapon Crate; chance from Fractal Adept's or Initiate's Chest",
+  "vendor": null,
+  "discontinued": null,
+  "wikiPage": "https://wiki.guildwars2.com/wiki/Fractal_Sword"
+ },
+ {
+  "itemId": 49273,
+  "name": "Fractal Torch",
+  "kind": "CONTAINER",
+  "summary": "Choice from a Fractal Weapon Crate; chance from Fractal Adept's or Initiate's Chest",
+  "vendor": null,
+  "discontinued": null,
+  "wikiPage": "https://wiki.guildwars2.com/wiki/Fractal_Torch"
+ },
+ {
+  "itemId": 49274,
+  "name": "Fractal Trident",
+  "kind": "CONTAINER",
+  "summary": "Choice from a Fractal Weapon Crate; chance from Fractal Adept's or Initiate's Chest",
+  "vendor": null,
+  "discontinued": null,
+  "wikiPage": "https://wiki.guildwars2.com/wiki/Fractal_Trident"
+ },
+ {
+  "itemId": 49275,
+  "name": "Fractal Warhorn",
+  "kind": "CONTAINER",
+  "summary": "Choice from a Fractal Weapon Crate; chance from Fractal Adept's or Initiate's Chest",
+  "vendor": null,
+  "discontinued": null,
+  "wikiPage": "https://wiki.guildwars2.com/wiki/Fractal_Warhorn"
+ },
+ {
+  "itemId": 49291,
+  "name": "Mini Fawn",
+  "kind": "VENDOR",
+  "summary": "Bought with 2 Black Lion Miniature Claim Tickets",
+  "vendor": {
+   "name": "Black Lion Miniature Claim Ticket",
+   "cost": [
+    {
+     "count": 2,
+     "currency": "Black Lion Miniature Claim Ticket"
+    }
+   ]
+  },
+  "discontinued": null,
+  "wikiPage": "https://wiki.guildwars2.com/wiki/Mini_Fawn"
+ },
+ {
+  "itemId": 49292,
+  "name": "Mini Arctic Fox Kit",
+  "kind": "VENDOR",
+  "summary": "Bought with 2 Black Lion Miniature Claim Tickets",
+  "vendor": {
+   "name": "Black Lion Miniature Claim Ticket",
+   "cost": [
+    {
+     "count": 2,
+     "currency": "Black Lion Miniature Claim Ticket"
+    }
+   ]
+  },
+  "discontinued": null,
+  "wikiPage": "https://wiki.guildwars2.com/wiki/Mini_Arctic_Fox_Kit"
+ },
+ {
+  "itemId": 49293,
+  "name": "Mini Puppy",
+  "kind": "VENDOR",
+  "summary": "Bought with 2 Black Lion Miniature Claim Tickets",
+  "vendor": {
+   "name": "Black Lion Miniature Claim Ticket",
+   "cost": [
+    {
+     "count": 2,
+     "currency": "Black Lion Miniature Claim Ticket"
+    }
+   ]
+  },
+  "discontinued": null,
+  "wikiPage": "https://wiki.guildwars2.com/wiki/Mini_Puppy"
+ },
+ {
+  "itemId": 49950,
+  "name": "Mini Mai Trin",
+  "kind": "OTHER",
+  "summary": "Trading Post",
+  "vendor": null,
+  "discontinued": null,
+  "wikiPage": "https://wiki.guildwars2.com/wiki/Mini_Mai_Trin"
+ },
+ {
+  "itemId": 50042,
+  "name": "Endless Blue Quaggan Tonic",
+  "kind": "OTHER",
+  "summary": "Trading Post",
+  "vendor": null,
+  "discontinued": null,
+  "wikiPage": "https://wiki.guildwars2.com/wiki/Endless_Blue_Quaggan_Tonic"
+ },
+ {
+  "itemId": 50043,
+  "name": "Endless Pink Quaggan Tonic",
+  "kind": "OTHER",
+  "summary": "Trading Post",
+  "vendor": null,
+  "discontinued": null,
+  "wikiPage": "https://wiki.guildwars2.com/wiki/Endless_Pink_Quaggan_Tonic"
+ },
+ {
+  "itemId": 50046,
+  "name": "Endless Black Quaggan Tonic",
+  "kind": "OTHER",
+  "summary": "Trading Post",
+  "vendor": null,
+  "discontinued": null,
+  "wikiPage": "https://wiki.guildwars2.com/wiki/Endless_Black_Quaggan_Tonic"
+ },
+ {
+  "itemId": 50047,
+  "name": "Endless Green Quaggan Tonic",
+  "kind": "OTHER",
+  "summary": "Trading Post",
+  "vendor": null,
+  "discontinued": null,
+  "wikiPage": "https://wiki.guildwars2.com/wiki/Endless_Green_Quaggan_Tonic"
+ },
+ {
+  "itemId": 64283,
+  "name": "Hero's Harpoon Gun",
+  "kind": "REWARD_TRACK",
+  "summary": "Choice from a Hero Weapon Box (WvW Hero Weapon reward track)",
+  "vendor": null,
+  "discontinued": null,
+  "wikiPage": "https://wiki.guildwars2.com/wiki/Hero's_Harpoon_Gun"
+ },
+ {
+  "itemId": 64285,
+  "name": "Hero's Trident",
+  "kind": "REWARD_TRACK",
+  "summary": "Choice from a Hero Weapon Box (WvW Hero Weapon reward track)",
+  "vendor": null,
+  "discontinued": null,
+  "wikiPage": "https://wiki.guildwars2.com/wiki/Hero's_Trident"
+ },
+ {
+  "itemId": 66608,
+  "name": "Pile of Silky Sand",
+  "kind": "DROP",
+  "summary": "Drops from enemies, cacti and caches in Dry Top (Maguuma Wastes)",
+  "vendor": null,
+  "discontinued": null,
+  "wikiPage": "https://wiki.guildwars2.com/wiki/Pile_of_Silky_Sand"
+ },
+ {
+  "itemId": 66914,
+  "name": "Polarized Ley Line Infused Stone",
+  "kind": "OTHER",
+  "summary": "Polarize a Ley Line Infused Stone at the Breachmaker wreck in Lion's Arch",
+  "vendor": null,
+  "discontinued": null,
+  "wikiPage": "https://wiki.guildwars2.com/wiki/Polarized_Ley_Line_Infused_Stone"
+ },
+ {
+  "itemId": 66919,
+  "name": "Purified Vial of Sacred Glacial Water",
+  "kind": "OTHER",
+  "summary": "Purify a Vial of Sacred Glacial Water at the Shattered Ice Ruins jumping puzzle, Frostgorge Sound",
+  "vendor": null,
+  "discontinued": null,
+  "wikiPage": "https://wiki.guildwars2.com/wiki/Purified_Vial_of_Sacred_Glacial_Water"
+ },
+ {
+  "itemId": 66921,
+  "name": "Weirded Phantasmal Residue",
+  "kind": "OTHER",
+  "summary": "Imbue a Pile of Phantasmal Residue at the Ascalonian Aqueduct hero challenge, Diessa Plateau",
+  "vendor": null,
+  "discontinued": null,
+  "wikiPage": "https://wiki.guildwars2.com/wiki/Weirded_Phantasmal_Residue"
+ },
+ {
+  "itemId": 66983,
+  "name": "Resonating Chaos Orb",
+  "kind": "OTHER",
+  "summary": "Convert a Chaos Orb at Concentrated Chaotic Radiation in Metrica Province",
+  "vendor": null,
+  "discontinued": null,
+  "wikiPage": "https://wiki.guildwars2.com/wiki/Resonating_Chaos_Orb"
+ },
+ {
+  "itemId": 66986,
+  "name": "Pile of Crackling Ley Line Dust",
+  "kind": "OTHER",
+  "summary": "Convert a Pile of Ley Line Dust in Vexa's Lab (Waypoint Research Material)",
+  "vendor": null,
+  "discontinued": null,
+  "wikiPage": "https://wiki.guildwars2.com/wiki/Pile_of_Crackling_Ley_Line_Dust"
+ },
+ {
+  "itemId": 66991,
+  "name": "Vial of Mending Oasis Water",
+  "kind": "OTHER",
+  "summary": "Fill an Empty Vial at an Oasis Waterfall in Dry Top",
+  "vendor": null,
+  "discontinued": null,
+  "wikiPage": "https://wiki.guildwars2.com/wiki/Vial_of_Mending_Oasis_Water"
+ },
+ {
+  "itemId": 66994,
+  "name": "Germinated Foxfire Cluster",
+  "kind": "OTHER",
+  "summary": "Convert an Enormous Foxfire Cluster at the Pollen-Rich Zephyr in Aurora's Remains",
+  "vendor": null,
+  "discontinued": null,
+  "wikiPage": "https://wiki.guildwars2.com/wiki/Germinated_Foxfire_Cluster"
+ },
+ {
+  "itemId": 67004,
+  "name": "Mawdrey",
+  "kind": "CRAFTED_ELSEWHERE",
+  "summary": "Grown from a Pet Seed through the Mawdrey scavenger hunt",
+  "vendor": null,
+  "discontinued": null,
+  "wikiPage": "https://wiki.guildwars2.com/wiki/Mawdrey"
+ },
+ {
+  "itemId": 67009,
+  "name": "Pile of Elemental Essence",
+  "kind": "OTHER",
+  "summary": "Taken from a Cluster in the Hidden Garden jumping puzzle, Mount Maelstrom",
+  "vendor": null,
+  "discontinued": null,
+  "wikiPage": "https://wiki.guildwars2.com/wiki/Pile_of_Elemental_Essence"
+ },
+ {
+  "itemId": 67011,
+  "name": "Water of Rhand",
+  "kind": "OTHER",
+  "summary": "Bottle the Fresh Water in the Font of Rhand mini-dungeon, Diessa Plateau",
+  "vendor": null,
+  "discontinued": null,
+  "wikiPage": "https://wiki.guildwars2.com/wiki/Water_of_Rhand"
+ },
+ {
+  "itemId": 67013,
+  "name": "Box of Captured Light",
+  "kind": "OTHER",
+  "summary": "Found in the Forsaken Fortune mini-dungeon (Dredgehaunt Cliffs) after using the Ray of Light",
+  "vendor": null,
+  "discontinued": null,
+  "wikiPage": "https://wiki.guildwars2.com/wiki/Box_of_Captured_Light"
+ },
+ {
+  "itemId": 67017,
+  "name": "Heart of the Destroyer",
+  "kind": "OTHER",
+  "summary": "Interact with the Heart of the Destroyer over the lava at Maelstrom's Core, Mount Maelstrom",
+  "vendor": null,
+  "discontinued": null,
+  "wikiPage": "https://wiki.guildwars2.com/wiki/Heart_of_the_Destroyer"
+ },
+ {
+  "itemId": 67116,
+  "name": "Glorious Hero's Cap",
+  "kind": "CONTAINER",
+  "summary": "Choice from Glorious Victor's Armor Box, sold by Harald (Hall of Memories) for 10 PvP Tournament Vouchers",
+  "vendor": [
+   {
+    "name": "Harald (Glorious Victor's Armor Box)",
+    "cost": [
+     {
+      "count": 10,
+      "currency": "PvP Tournament Voucher"
+     }
+    ]
+   }
+  ],
+  "discontinued": null,
+  "wikiPage": "https://wiki.guildwars2.com/wiki/Glorious_Hero's_Cap"
+ },
+ {
+  "itemId": 67119,
+  "name": "Glorious Hero's Legguards",
+  "kind": "CONTAINER",
+  "summary": "Choice from Glorious Victor's Armor Box, sold by Harald (Hall of Memories) for 10 PvP Tournament Vouchers",
+  "vendor": [
+   {
+    "name": "Harald (Glorious Victor's Armor Box)",
+    "cost": [
+     {
+      "count": 10,
+      "currency": "PvP Tournament Voucher"
+     }
+    ]
+   }
+  ],
+  "discontinued": null,
+  "wikiPage": "https://wiki.guildwars2.com/wiki/Glorious_Hero's_Legguards"
+ },
+ {
+  "itemId": 67120,
+  "name": "Glorious Hero's Shoulderguards",
+  "kind": "CONTAINER",
+  "summary": "Choice from Glorious Victor's Armor Box, sold by Harald (Hall of Memories) for 10 PvP Tournament Vouchers",
+  "vendor": [
+   {
+    "name": "Harald (Glorious Victor's Armor Box)",
+    "cost": [
+     {
+      "count": 10,
+      "currency": "PvP Tournament Voucher"
+     }
+    ]
+   }
+  ],
+  "discontinued": null,
+  "wikiPage": "https://wiki.guildwars2.com/wiki/Glorious_Hero's_Shoulderguards"
+ },
+ {
+  "itemId": 67121,
+  "name": "Glorious Hero's Wristplates",
+  "kind": "CONTAINER",
+  "summary": "Choice from Glorious Victor's Armor Box, sold by Harald (Hall of Memories) for 10 PvP Tournament Vouchers",
+  "vendor": [
+   {
+    "name": "Harald (Glorious Victor's Armor Box)",
+    "cost": [
+     {
+      "count": 10,
+      "currency": "PvP Tournament Voucher"
+     }
+    ]
+   }
+  ],
+  "discontinued": null,
+  "wikiPage": "https://wiki.guildwars2.com/wiki/Glorious_Hero's_Wristplates"
+ },
+ {
+  "itemId": 67122,
+  "name": "Glorious Hero's Brigandine",
+  "kind": "CONTAINER",
+  "summary": "Choice from Glorious Victor's Armor Box, sold by Harald (Hall of Memories) for 10 PvP Tournament Vouchers",
+  "vendor": [
+   {
+    "name": "Harald (Glorious Victor's Armor Box)",
+    "cost": [
+     {
+      "count": 10,
+      "currency": "PvP Tournament Voucher"
+     }
+    ]
+   }
+  ],
+  "discontinued": null,
+  "wikiPage": "https://wiki.guildwars2.com/wiki/Glorious_Hero's_Brigandine"
+ },
+ {
+  "itemId": 67123,
+  "name": "Glorious Hero's Shinplates",
+  "kind": "CONTAINER",
+  "summary": "Choice from Glorious Victor's Armor Box, sold by Harald (Hall of Memories) for 10 PvP Tournament Vouchers",
+  "vendor": [
+   {
+    "name": "Harald (Glorious Victor's Armor Box)",
+    "cost": [
+     {
+      "count": 10,
+      "currency": "PvP Tournament Voucher"
+     }
+    ]
+   }
+  ],
+  "discontinued": null,
+  "wikiPage": "https://wiki.guildwars2.com/wiki/Glorious_Hero's_Shinplates"
+ },
+ {
+  "itemId": 67124,
+  "name": "Glorious Hero's Epaulets",
+  "kind": "CONTAINER",
+  "summary": "Choice from Glorious Victor's Armor Box, sold by Harald (Hall of Memories) for 10 PvP Tournament Vouchers",
+  "vendor": [
+   {
+    "name": "Harald (Glorious Victor's Armor Box)",
+    "cost": [
+     {
+      "count": 10,
+      "currency": "PvP Tournament Voucher"
+     }
+    ]
+   }
+  ],
+  "discontinued": null,
+  "wikiPage": "https://wiki.guildwars2.com/wiki/Glorious_Hero's_Epaulets"
+ },
+ {
+  "itemId": 67125,
+  "name": "Glorious Hero's Leggings",
+  "kind": "CONTAINER",
+  "summary": "Choice from Glorious Victor's Armor Box, sold by Harald (Hall of Memories) for 10 PvP Tournament Vouchers",
+  "vendor": [
+   {
+    "name": "Harald (Glorious Victor's Armor Box)",
+    "cost": [
+     {
+      "count": 10,
+      "currency": "PvP Tournament Voucher"
+     }
+    ]
+   }
+  ],
+  "discontinued": null,
+  "wikiPage": "https://wiki.guildwars2.com/wiki/Glorious_Hero's_Leggings"
+ },
+ {
+  "itemId": 67126,
+  "name": "Glorious Hero's Crown",
+  "kind": "CONTAINER",
+  "summary": "Choice from Glorious Victor's Armor Box, sold by Harald (Hall of Memories) for 10 PvP Tournament Vouchers",
+  "vendor": [
+   {
+    "name": "Harald (Glorious Victor's Armor Box)",
+    "cost": [
+     {
+      "count": 10,
+      "currency": "PvP Tournament Voucher"
+     }
+    ]
+   }
+  ],
+  "discontinued": null,
+  "wikiPage": "https://wiki.guildwars2.com/wiki/Glorious_Hero's_Crown"
+ },
+ {
+  "itemId": 67127,
+  "name": "Glorious Hero's Armguards",
+  "kind": "CONTAINER",
+  "summary": "Choice from Glorious Victor's Armor Box, sold by Harald (Hall of Memories) for 10 PvP Tournament Vouchers",
+  "vendor": [
+   {
+    "name": "Harald (Glorious Victor's Armor Box)",
+    "cost": [
+     {
+      "count": 10,
+      "currency": "PvP Tournament Voucher"
+     }
+    ]
+   }
+  ],
+  "discontinued": null,
+  "wikiPage": "https://wiki.guildwars2.com/wiki/Glorious_Hero's_Armguards"
+ },
+ {
+  "itemId": 67129,
+  "name": "Glorious Hero's Raiment",
+  "kind": "CONTAINER",
+  "summary": "Choice from Glorious Victor's Armor Box, sold by Harald (Hall of Memories) for 10 PvP Tournament Vouchers",
+  "vendor": [
+   {
+    "name": "Harald (Glorious Victor's Armor Box)",
+    "cost": [
+     {
+      "count": 10,
+      "currency": "PvP Tournament Voucher"
+     }
+    ]
+   }
+  ],
+  "discontinued": null,
+  "wikiPage": "https://wiki.guildwars2.com/wiki/Glorious_Hero's_Raiment"
+ },
+ {
+  "itemId": 67130,
+  "name": "Glorious Hero's Footgear",
+  "kind": "CONTAINER",
+  "summary": "Choice from Glorious Victor's Armor Box, sold by Harald (Hall of Memories) for 10 PvP Tournament Vouchers",
+  "vendor": [
+   {
+    "name": "Harald (Glorious Victor's Armor Box)",
+    "cost": [
+     {
+      "count": 10,
+      "currency": "PvP Tournament Voucher"
+     }
+    ]
+   }
+  ],
+  "discontinued": null,
+  "wikiPage": "https://wiki.guildwars2.com/wiki/Glorious_Hero's_Footgear"
+ },
+ {
+  "itemId": 67132,
+  "name": "Glorious Hero's Gauntlets",
+  "kind": "CONTAINER",
+  "summary": "Choice from Glorious Victor's Armor Box, sold by Harald (Hall of Memories) for 10 PvP Tournament Vouchers",
+  "vendor": [
+   {
+    "name": "Harald (Glorious Victor's Armor Box)",
+    "cost": [
+     {
+      "count": 10,
+      "currency": "PvP Tournament Voucher"
+     }
+    ]
+   }
+  ],
+  "discontinued": null,
+  "wikiPage": "https://wiki.guildwars2.com/wiki/Glorious_Hero's_Gauntlets"
+ },
+ {
+  "itemId": 67133,
+  "name": "Glorious Hero's Breastplate",
+  "kind": "CONTAINER",
+  "summary": "Choice from Glorious Victor's Armor Box (10 PvP Tournament Vouchers from Harald, Hall of Memories)",
+  "vendor": null,
+  "discontinued": null,
+  "wikiPage": "https://wiki.guildwars2.com/wiki/Glorious_Hero's_Breastplate"
+ },
+ {
+  "itemId": 67134,
+  "name": "Glorious Hero's Wargreaves",
+  "kind": "CONTAINER",
+  "summary": "Choice from Glorious Victor's Armor Box (10 PvP Tournament Vouchers from Harald, Hall of Memories)",
+  "vendor": null,
+  "discontinued": null,
+  "wikiPage": "https://wiki.guildwars2.com/wiki/Glorious_Hero's_Wargreaves"
+ },
+ {
+  "itemId": 67149,
+  "name": "Glorious Hero's Pauldrons",
+  "kind": "CONTAINER",
+  "summary": "Choice from Glorious Victor's Armor Box (10 PvP Tournament Vouchers from Harald, Hall of Memories)",
+  "vendor": null,
+  "discontinued": null,
+  "wikiPage": "https://wiki.guildwars2.com/wiki/Glorious_Hero's_Pauldrons"
+ },
+ {
+  "itemId": 67153,
+  "name": "Glorious Hero's Plate Helm",
+  "kind": "CONTAINER",
+  "summary": "Choice from Glorious Victor's Armor Box (10 PvP Tournament Vouchers from Harald, Hall of Memories)",
+  "vendor": null,
+  "discontinued": null,
+  "wikiPage": "https://wiki.guildwars2.com/wiki/Glorious_Hero's_Plate_Helm"
+ },
+ {
+  "itemId": 67154,
+  "name": "Glorious Hero's Legplates",
+  "kind": "CONTAINER",
+  "summary": "Choice from Glorious Victor's Armor Box (10 PvP Tournament Vouchers from Harald, Hall of Memories)",
+  "vendor": null,
+  "discontinued": null,
+  "wikiPage": "https://wiki.guildwars2.com/wiki/Glorious_Hero's_Legplates"
+ },
+ {
+  "itemId": 67362,
+  "name": "Endless Bottle of Batwing Brew",
+  "kind": "CONTAINER",
+  "summary": "Opened from Unopened Endless Bottle of Batwing Brew (Trading Post)",
+  "vendor": null,
+  "discontinued": null,
+  "wikiPage": "https://wiki.guildwars2.com/wiki/Endless_Bottle_of_Batwing_Brew"
+ },
+ {
+  "itemId": 67386,
+  "name": "Unopened Endless Bottle of Batwing Brew",
+  "kind": "OTHER",
+  "summary": "Trading Post",
+  "vendor": null,
+  "discontinued": null,
+  "wikiPage": "https://wiki.guildwars2.com/wiki/Unopened_Endless_Bottle_of_Batwing_Brew"
+ },
+ {
+  "itemId": 67906,
+  "name": "Plague Signet",
+  "kind": "VENDOR",
+  "summary": "Sold by Laurel Merchants for 35 Laurels (needs Tangled Paths mastery)",
+  "vendor": [
+   {
+    "name": "Aori Brightcrest",
+    "cost": [
+     {
+      "count": 35,
+      "currency": "Laurel"
+     },
+     {
+      "count": 495,
+      "currency": "Badge of Honor"
+     }
+    ]
+   }
+  ],
+  "discontinued": null,
+  "wikiPage": "https://wiki.guildwars2.com/wiki/Plague_Signet_(ring)"
+ },
+ {
+  "itemId": 68047,
+  "name": "Essence of Time",
+  "kind": "OTHER",
+  "summary": "Trading Post",
+  "vendor": null,
+  "discontinued": null,
+  "wikiPage": "https://wiki.guildwars2.com/wiki/Essence_of_Time"
+ },
+ {
+  "itemId": 68362,
+  "name": "Wintersday Red Musical Bell Case",
+  "kind": "OTHER",
+  "summary": "Trading Post",
+  "vendor": null,
+  "discontinued": null,
+  "wikiPage": "https://wiki.guildwars2.com/wiki/Wintersday_Red_Musical_Bell_Case"
+ },
+ {
+  "itemId": 70698,
+  "name": "Gift of the Jungle",
+  "kind": "OTHER",
+  "summary": "Map completion reward for Dragon's Stand",
+  "vendor": null,
+  "discontinued": null,
+  "wikiPage": "https://wiki.guildwars2.com/wiki/Gift_of_the_Jungle"
+ },
+ {
+  "itemId": 70797,
+  "name": "Gift of the Fleet",
+  "kind": "OTHER",
+  "summary": "Map completion reward for Verdant Brink",
+  "vendor": null,
+  "discontinued": null,
+  "wikiPage": "https://wiki.guildwars2.com/wiki/Gift_of_the_Fleet"
+ },
+ {
+  "itemId": 70915,
+  "name": "Essence of Hoelbrak",
+  "kind": "OTHER",
+  "summary": "Trading Post",
+  "vendor": null,
+  "discontinued": null,
+  "wikiPage": "https://wiki.guildwars2.com/wiki/Essence_of_Hoelbrak"
+ },
+ {
+  "itemId": 71581,
+  "name": "Memory of Battle",
+  "kind": "OTHER",
+  "summary": "Trading Post",
+  "vendor": null,
+  "discontinued": null,
+  "wikiPage": "https://wiki.guildwars2.com/wiki/Memory_of_Battle"
+ },
+ {
+  "itemId": 71641,
+  "name": "Pile of Coarse Sand",
+  "kind": "OTHER",
+  "summary": "Trading Post",
+  "vendor": null,
+  "discontinued": null,
+  "wikiPage": "https://wiki.guildwars2.com/wiki/Pile_of_Coarse_Sand"
+ },
+ {
+  "itemId": 71739,
+  "name": "Endless Mushroom King Tonic",
+  "kind": "CONTAINER",
+  "summary": "From the Endless Mushroom King Tonic container (guaranteed)",
+  "vendor": null,
+  "discontinued": null,
+  "wikiPage": "https://wiki.guildwars2.com/wiki/Endless_Mushroom_King_Tonic"
+ },
+ {
+  "itemId": 71943,
+  "name": "Gift of Tarir",
+  "kind": "OTHER",
+  "summary": "Reward for completing the Auric Basin map",
+  "vendor": null,
+  "discontinued": null,
+  "wikiPage": "https://wiki.guildwars2.com/wiki/Gift_of_Tarir"
+ },
+ {
+  "itemId": 71994,
+  "name": "Ball of Dark Energy",
+  "kind": "OTHER",
+  "summary": "Salvaged from ascended weapons and armor with an ascended salvage kit",
+  "vendor": null,
+  "discontinued": null,
+  "wikiPage": "https://wiki.guildwars2.com/wiki/Ball_of_Dark_Energy"
+ },
+ {
+  "itemId": 72353,
+  "name": "Essence of Divinity's Reach",
+  "kind": "OTHER",
+  "summary": "Trading Post",
+  "vendor": null,
+  "discontinued": null,
+  "wikiPage": "https://wiki.guildwars2.com/wiki/Essence_of_Divinity's_Reach"
+ },
+ {
+  "itemId": 72427,
+  "name": "Essence of Black Citadel",
+  "kind": "OTHER",
+  "summary": "Trading Post",
+  "vendor": null,
+  "discontinued": null,
+  "wikiPage": "https://wiki.guildwars2.com/wiki/Essence_of_Black_Citadel"
+ },
+ {
+  "itemId": 73248,
+  "name": "Stabilizing Matrix",
+  "kind": "OTHER",
+  "summary": "Trading Post",
+  "vendor": null,
+  "discontinued": null,
+  "wikiPage": "https://wiki.guildwars2.com/wiki/Stabilizing_Matrix"
+ },
+ {
+  "itemId": 73310,
+  "name": "Endless Mushroom Queen Tonic",
+  "kind": "CONTAINER",
+  "summary": "From the Endless Mushroom Queen Tonic container (guaranteed)",
+  "vendor": null,
+  "discontinued": null,
+  "wikiPage": "https://wiki.guildwars2.com/wiki/Endless_Mushroom_Queen_Tonic"
+ },
+ {
+  "itemId": 74107,
+  "name": "Essence of the Grove",
+  "kind": "OTHER",
+  "summary": "Trading Post",
+  "vendor": null,
+  "discontinued": null,
+  "wikiPage": "https://wiki.guildwars2.com/wiki/Essence_of_the_Grove"
+ },
+ {
+  "itemId": 74377,
+  "name": "Gift of Infinity",
+  "kind": "ACHIEVEMENT",
+  "summary": "Reward from the Legendary Backpack: Ad Infinitum collection",
+  "vendor": null,
+  "discontinued": null,
+  "wikiPage": "https://wiki.guildwars2.com/wiki/Gift_of_Infinity"
+ },
+ {
+  "itemId": 74390,
+  "name": "Essence of Rata Sum",
+  "kind": "OTHER",
+  "summary": "Trading Post",
+  "vendor": null,
+  "discontinued": null,
+  "wikiPage": "https://wiki.guildwars2.com/wiki/Essence_of_Rata_Sum"
+ },
+ {
+  "itemId": 74528,
+  "name": "Gift of the Chak",
+  "kind": "OTHER",
+  "summary": "Reward for completing the Tangled Depths map",
+  "vendor": null,
+  "discontinued": null,
+  "wikiPage": "https://wiki.guildwars2.com/wiki/Gift_of_the_Chak"
+ },
+ {
+  "itemId": 74549,
+  "name": "Essence of Lion's Arch",
+  "kind": "OTHER",
+  "summary": "Trading Post",
+  "vendor": null,
+  "discontinued": null,
+  "wikiPage": "https://wiki.guildwars2.com/wiki/Essence_of_Lion's_Arch"
+ },
+ {
+  "itemId": 75208,
+  "name": "Mystic Keystone Crystal",
+  "kind": "OTHER",
+  "summary": "Trading Post",
+  "vendor": null,
+  "discontinued": null,
+  "wikiPage": "https://wiki.guildwars2.com/wiki/Mystic_Keystone_Crystal"
+ },
+ {
+  "itemId": 75636,
+  "name": "Endless Mushroom Tonic",
+  "kind": "CONTAINER",
+  "summary": "From the Endless Mushroom Tonic container (guaranteed)",
+  "vendor": null,
+  "discontinued": null,
+  "wikiPage": "https://wiki.guildwars2.com/wiki/Endless_Mushroom_Tonic"
+ },
+ {
+  "itemId": 76423,
+  "name": "Pile of Mystic Dust",
+  "kind": "OTHER",
+  "summary": "Trading Post",
+  "vendor": null,
+  "discontinued": null,
+  "wikiPage": "https://wiki.guildwars2.com/wiki/Pile_of_Mystic_Dust"
+ },
+ {
+  "itemId": 76597,
+  "name": "Essence of Ebonhawke",
+  "kind": "OTHER",
+  "summary": "Trading Post",
+  "vendor": null,
+  "discontinued": null,
+  "wikiPage": "https://wiki.guildwars2.com/wiki/Essence_of_Ebonhawke"
+ },
+ {
+  "itemId": 77493,
+  "name": "The Thrill of Battle",
+  "kind": "ACHIEVEMENT",
+  "summary": "Reward from PvP achievement Path of the Ascension I: The Thrill of Battle",
+  "vendor": null,
+  "discontinued": null,
+  "wikiPage": "https://wiki.guildwars2.com/wiki/The_Thrill_of_Battle"
+ },
+ {
+  "itemId": 77497,
+  "name": "Tapestry of Sacrifice",
+  "kind": "ACHIEVEMENT",
+  "summary": "Reward from PvP achievement Path of the Ascension II: Tapestry of Sacrifice",
+  "vendor": null,
+  "discontinued": null,
+  "wikiPage": "https://wiki.guildwars2.com/wiki/Tapestry_of_Sacrifice"
+ },
+ {
+  "itemId": 77520,
+  "name": "Perfect Mist Core",
+  "kind": "CRAFTED_ELSEWHERE",
+  "summary": "Combine 4 Mist Core Fragments (double-click)",
+  "vendor": null,
+  "discontinued": null,
+  "wikiPage": "https://wiki.guildwars2.com/wiki/Perfect_Mist_Core"
+ },
+ {
+  "itemId": 77538,
+  "name": "Monument of Legends",
+  "kind": "ACHIEVEMENT",
+  "summary": "Reward from PvP achievement Path of the Ascension III: Monument of Legends",
+  "vendor": null,
+  "discontinued": null,
+  "wikiPage": "https://wiki.guildwars2.com/wiki/Monument_of_Legends"
+ },
+ {
+  "itemId": 77548,
+  "name": "Hymn of Glory",
+  "kind": "ACHIEVEMENT",
+  "summary": "Reward from PvP achievement Path of the Ascension IV: Hymn of Glory",
+  "vendor": null,
+  "discontinued": null,
+  "wikiPage": "https://wiki.guildwars2.com/wiki/Hymn_of_Glory"
+ },
+ {
+  "itemId": 77655,
+  "name": "Mini Gift Skritt",
+  "kind": "OTHER",
+  "summary": "Trading Post",
+  "vendor": null,
+  "discontinued": null,
+  "wikiPage": "https://wiki.guildwars2.com/wiki/Mini_Gift_Skritt"
+ },
+ {
+  "itemId": 77699,
+  "name": "Lucky New Year Firework",
+  "kind": "OTHER",
+  "summary": "Trading Post",
+  "vendor": null,
+  "discontinued": null,
+  "wikiPage": "https://wiki.guildwars2.com/wiki/Lucky_New_Year_Firework"
+ },
+ {
+  "itemId": 79446,
+  "name": "Rurik's Engagement Ring",
+  "kind": "OTHER",
+  "summary": "Throw the Soot-Covered Ring into the lava below the Sealed Entrance",
+  "vendor": null,
+  "discontinued": null,
+  "wikiPage": "https://wiki.guildwars2.com/wiki/Rurik's_Engagement_Ring"
+ },
+ {
+  "itemId": 79673,
+  "name": "Gargoyle Tonic",
+  "kind": "OTHER",
+  "summary": "Trading Post",
+  "vendor": null,
+  "discontinued": null,
+  "wikiPage": "https://wiki.guildwars2.com/wiki/Gargoyle_Tonic"
+ },
+ {
+  "itemId": 79677,
+  "name": "Shadow Raven Tonic",
+  "kind": "OTHER",
+  "summary": "Trading Post",
+  "vendor": null,
+  "discontinued": null,
+  "wikiPage": "https://wiki.guildwars2.com/wiki/Shadow_Raven_Tonic"
+ },
+ {
+  "itemId": 79679,
+  "name": "Hellfire Skeleton Tonic",
+  "kind": "OTHER",
+  "summary": "Trading Post",
+  "vendor": null,
+  "discontinued": null,
+  "wikiPage": "https://wiki.guildwars2.com/wiki/Hellfire_Skeleton_Tonic"
+ },
+ {
+  "itemId": 80059,
+  "name": "Mini Tiny Snowball",
+  "kind": "OTHER",
+  "summary": "Trading Post",
+  "vendor": null,
+  "discontinued": null,
+  "wikiPage": "https://wiki.guildwars2.com/wiki/Mini_Tiny_Snowball"
+ },
+ {
+  "itemId": 80883,
+  "name": "Mini Super Goat",
+  "kind": "CONTAINER",
+  "summary": "From Mini Super Trio—Series 3 (guaranteed)",
+  "vendor": null,
+  "discontinued": null,
+  "wikiPage": "https://wiki.guildwars2.com/wiki/Mini_Super_Goat"
+ },
+ {
+  "itemId": 80884,
+  "name": "Mini Super Snake",
+  "kind": "CONTAINER",
+  "summary": "From Mini Super Trio—Series 3 (guaranteed)",
+  "vendor": null,
+  "discontinued": null,
+  "wikiPage": "https://wiki.guildwars2.com/wiki/Mini_Super_Snake"
+ },
+ {
+  "itemId": 80903,
+  "name": "Mini Super Frog",
+  "kind": "CONTAINER",
+  "summary": "From a Mini Super Trio—Series 3 box",
+  "vendor": null,
+  "discontinued": null,
+  "wikiPage": "https://wiki.guildwars2.com/wiki/Mini_Super_Frog"
+ },
+ {
+  "itemId": 81097,
+  "name": "The Wayfarer's Henge",
+  "kind": "ACHIEVEMENT",
+  "summary": "Reward from the A Henge Away from Home collection (Flashpoint)",
+  "vendor": null,
+  "discontinued": null,
+  "wikiPage": "https://wiki.guildwars2.com/wiki/The_Wayfarer's_Henge"
+ },
+ {
+  "itemId": 81296,
+  "name": "Legendary Spike",
+  "kind": "DROP",
+  "summary": "Drops from enemy players and NPCs in World vs. World",
+  "vendor": null,
+  "discontinued": null,
+  "wikiPage": "https://wiki.guildwars2.com/wiki/Legendary_Spike"
+ },
+ {
+  "itemId": 81733,
+  "name": "Relic of Dwayna",
+  "kind": "VENDOR",
+  "summary": "Sold by King Zoran in Siren's Landing for 200 Orrian Pearls + 315,000 Karma",
+  "vendor": [
+   {
+    "count": 200,
+    "currency": "Orrian Pearl"
+   },
+   {
+    "count": 315000,
+    "currency": "Karma"
+   }
+  ],
+  "discontinued": null,
+  "wikiPage": "https://wiki.guildwars2.com/wiki/Relic_of_Dwayna_(back_item)"
+ },
+ {
+  "itemId": 82008,
+  "name": "Gift of Valor",
+  "kind": "ACHIEVEMENT",
+  "summary": "Reward from the Aurora: Awakening collection (Legendary Trinkets)",
+  "vendor": null,
+  "discontinued": null,
+  "wikiPage": "https://wiki.guildwars2.com/wiki/Gift_of_Valor"
+ },
+ {
+  "itemId": 86733,
+  "name": "Mini Tiny Angry Snowball",
+  "kind": "OTHER",
+  "summary": "Trading Post",
+  "vendor": null,
+  "discontinued": null,
+  "wikiPage": "https://wiki.guildwars2.com/wiki/Mini_Tiny_Angry_Snowball"
+ },
+ {
+  "itemId": 87010,
+  "name": "Mini Frost Hydra Head",
+  "kind": "OTHER",
+  "summary": "Trading Post",
+  "vendor": null,
+  "discontinued": null,
+  "wikiPage": "https://wiki.guildwars2.com/wiki/Mini_Frost_Hydra_Head"
+ },
+ {
+  "itemId": 87066,
+  "name": "Mini Lightning Hydra Head",
+  "kind": "OTHER",
+  "summary": "Trading Post",
+  "vendor": null,
+  "discontinued": null,
+  "wikiPage": "https://wiki.guildwars2.com/wiki/Mini_Lightning_Hydra_Head"
+ },
+ {
+  "itemId": 87267,
+  "name": "Mini Fire Hydra Head",
+  "kind": "OTHER",
+  "summary": "Trading Post",
+  "vendor": null,
+  "discontinued": null,
+  "wikiPage": "https://wiki.guildwars2.com/wiki/Mini_Fire_Hydra_Head"
+ },
+ {
+  "itemId": 87309,
+  "name": "Mini Super Turtle",
+  "kind": "CONTAINER",
+  "summary": "From a Mini Super Trio—Series 4 box",
+  "vendor": null,
+  "discontinued": null,
+  "wikiPage": "https://wiki.guildwars2.com/wiki/Mini_Super_Turtle"
+ },
+ {
+  "itemId": 87343,
+  "name": "Mini Super Bunny",
+  "kind": "CONTAINER",
+  "summary": "From a Mini Super Trio—Series 4 box",
+  "vendor": null,
+  "discontinued": null,
+  "wikiPage": "https://wiki.guildwars2.com/wiki/Mini_Super_Bunny"
+ },
+ {
+  "itemId": 87366,
+  "name": "Mini Super Piranha",
+  "kind": "CONTAINER",
+  "summary": "From a Mini Super Trio—Series 4 box",
+  "vendor": null,
+  "discontinued": null,
+  "wikiPage": "https://wiki.guildwars2.com/wiki/Mini_Super_Piranha"
+ },
+ {
+  "itemId": 88998,
+  "name": "Mini Pumpkin Jack",
+  "kind": "OTHER",
+  "summary": "Trading Post",
+  "vendor": null,
+  "discontinued": null,
+  "wikiPage": "https://wiki.guildwars2.com/wiki/Mini_Pumpkin_Jack"
+ },
+ {
+  "itemId": 90001,
+  "name": "Mini Festive Lantern",
+  "kind": "OTHER",
+  "summary": "Trading Post",
+  "vendor": null,
+  "discontinued": null,
+  "wikiPage": "https://wiki.guildwars2.com/wiki/Mini_Festive_Lantern"
+ },
+ {
+  "itemId": 91010,
+  "name": "Shattered Gift of Prescience",
+  "kind": "ACHIEVEMENT",
+  "summary": "Reward from the Vision I: Awakening collection (Legendary Trinkets)",
+  "vendor": null,
+  "discontinued": null,
+  "wikiPage": "https://wiki.guildwars2.com/wiki/Shattered_Gift_of_Prescience"
+ },
+ {
+  "itemId": 93012,
+  "name": "Emblem of Tournament Victory",
+  "kind": "ACHIEVEMENT",
+  "summary": "Reward from the PvP Conqueror achievement (win 20 PvP tournament matches)",
+  "vendor": null,
+  "discontinued": null,
+  "wikiPage": "https://wiki.guildwars2.com/wiki/Emblem_of_Tournament_Victory"
+ },
+ {
+  "itemId": 93022,
+  "name": "Emblem of Victory",
+  "kind": "ACHIEVEMENT",
+  "summary": "Reward from the PvP Conqueror achievement (win 120 ranked matches in a PvP season)",
+  "vendor": null,
+  "discontinued": null,
+  "wikiPage": "https://wiki.guildwars2.com/wiki/Emblem_of_Victory"
+ },
+ {
+  "itemId": 93128,
+  "name": "Slumbering Conflux",
+  "kind": "DISCONTINUED",
+  "summary": "No longer obtainable since the Legendary Armory release; the recipe now makes Conflux",
+  "vendor": null,
+  "discontinued": "This item can no longer be obtained after the July 13, 2021 (Legendary Armory release) as the recipe crafts now Conflux directly.",
+  "wikiPage": "https://wiki.guildwars2.com/wiki/Slumbering_Conflux"
+ },
+ {
+  "itemId": 93140,
+  "name": "Slumbering Transcendence",
+  "kind": "DISCONTINUED",
+  "summary": "No longer obtainable since the Legendary Armory release; the recipe now makes Transcendence",
+  "vendor": null,
+  "discontinued": "This item can no longer be obtained after the July 13, 2021 (Legendary Armory release) as the recipe crafts Transcendence directly now.",
+  "wikiPage": "https://wiki.guildwars2.com/wiki/Slumbering_Transcendence"
+ },
+ {
+  "itemId": 93734,
+  "name": "Shard of Crystallized Blood of Jormag",
+  "kind": "OTHER",
+  "summary": "Trading Post",
+  "vendor": null,
+  "discontinued": null,
+  "wikiPage": "https://wiki.guildwars2.com/wiki/Shard_of_Crystallized_Blood_of_Jormag"
+ },
+ {
+  "itemId": 93781,
+  "name": "Boneskinner Ritual Vial",
+  "kind": "DROP",
+  "summary": "Reward for completing the Boneskinner raid encounter",
+  "vendor": null,
+  "discontinued": null,
+  "wikiPage": "https://wiki.guildwars2.com/wiki/Boneskinner_Ritual_Vial"
+ },
+ {
+  "itemId": 94947,
+  "name": "Dragonscale Cape",
+  "kind": "ACHIEVEMENT",
+  "summary": "Reward from the Cloaked in Scales collection achievement",
+  "vendor": null,
+  "discontinued": null,
+  "wikiPage": "https://wiki.guildwars2.com/wiki/Dragonscale_Cape"
+ },
+ {
+  "itemId": 95081,
+  "name": "Memory of Sunrise",
+  "kind": "OTHER",
+  "summary": "Received when Sunrise is added to the Legendary Armory",
+  "vendor": null,
+  "discontinued": null,
+  "wikiPage": "https://wiki.guildwars2.com/wiki/Memory_of_Sunrise"
+ },
+ {
+  "itemId": 95086,
+  "name": "Memory of Twilight",
+  "kind": "OTHER",
+  "summary": "Received when Twilight is added to the Legendary Armory",
+  "vendor": null,
+  "discontinued": null,
+  "wikiPage": "https://wiki.guildwars2.com/wiki/Memory_of_Twilight"
+ },
+ {
+  "itemId": 95621,
+  "name": "Gift of New Kaineng City",
+  "kind": "CONTAINER",
+  "summary": "From the Chest of the Jade Explorer, the map completion reward for New Kaineng City",
+  "vendor": null,
+  "discontinued": null,
+  "wikiPage": "https://wiki.guildwars2.com/wiki/Gift_of_New_Kaineng_City"
+ },
+ {
+  "itemId": 95642,
+  "name": "Dolphin Tonic",
+  "kind": "OTHER",
+  "summary": "Trading Post",
+  "vendor": null,
+  "discontinued": null,
+  "wikiPage": "https://wiki.guildwars2.com/wiki/Dolphin_Tonic"
+ },
+ {
+  "itemId": 95698,
+  "name": "Koi Tonic",
+  "kind": "OTHER",
+  "summary": "Trading Post",
+  "vendor": null,
+  "discontinued": null,
+  "wikiPage": "https://wiki.guildwars2.com/wiki/Koi_Tonic"
+ },
+ {
+  "itemId": 95720,
+  "name": "Cave Crab Tonic",
+  "kind": "OTHER",
+  "summary": "Trading Post",
+  "vendor": null,
+  "discontinued": null,
+  "wikiPage": "https://wiki.guildwars2.com/wiki/Cave_Crab_Tonic"
+ },
+ {
+  "itemId": 95813,
+  "name": "Hydrocatalytic Reagent",
+  "kind": "VENDOR",
+  "summary": "Sold by master craftspeople (not chef or jeweler) for 50 Research Notes per 10",
+  "vendor": [
+   {
+    "name": "Master craftsman",
+    "cost": [
+     {
+      "count": 50,
+      "currency": "Research Note"
+     }
+    ]
+   }
+  ],
+  "discontinued": null,
+  "wikiPage": "https://wiki.guildwars2.com/wiki/Hydrocatalytic_Reagent"
+ },
+ {
+  "itemId": 95967,
+  "name": "Dragon's Claw",
+  "kind": "CRAFTED_ELSEWHERE",
+  "summary": "Crafted by a 500 Weaponsmith (precursor recipe); also a chance from Cantha strike coffers",
+  "vendor": null,
+  "discontinued": null,
+  "wikiPage": "https://wiki.guildwars2.com/wiki/Dragon's_Claw_(weapon)"
+ },
+ {
+  "itemId": 96083,
+  "name": "Gift of Dragon's End",
+  "kind": "OTHER",
+  "summary": "Reward for completing the Dragon's End map; also in Chest of the Jade Explorer",
+  "vendor": null,
+  "discontinued": null,
+  "wikiPage": "https://wiki.guildwars2.com/wiki/Gift_of_Dragon's_End"
+ },
+ {
+  "itemId": 96167,
+  "name": "Ring of Rebirth",
+  "kind": "ACHIEVEMENT",
+  "summary": "Reward from achievement End of Dragons: Act 5 Mastery",
+  "vendor": null,
+  "discontinued": null,
+  "wikiPage": "https://wiki.guildwars2.com/wiki/Ring_of_Rebirth"
+ },
+ {
+  "itemId": 96334,
+  "name": "Shark Tonic",
+  "kind": "OTHER",
+  "summary": "Trading Post",
+  "vendor": null,
+  "discontinued": null,
+  "wikiPage": "https://wiki.guildwars2.com/wiki/Shark_Tonic"
+ },
+ {
+  "itemId": 96410,
+  "name": "Stained Glass Shard",
+  "kind": "DROP",
+  "summary": "Dropped in Echovald Wilds after getting the Echovald Spire Backpiece; also Bounty of Echovald Wilds",
+  "vendor": null,
+  "discontinued": null,
+  "wikiPage": "https://wiki.guildwars2.com/wiki/Stained_Glass_Shard"
+ },
+ {
+  "itemId": 96837,
+  "name": "Thundershrimp Tonic",
+  "kind": "OTHER",
+  "summary": "Trading Post",
+  "vendor": null,
+  "discontinued": null,
+  "wikiPage": "https://wiki.guildwars2.com/wiki/Thundershrimp_Tonic"
+ },
+ {
+  "itemId": 96993,
+  "name": "Gift of Seitung Province",
+  "kind": "OTHER",
+  "summary": "Reward for completing the Seitung Province map; also in Chest of the Jade Explorer",
+  "vendor": null,
+  "discontinued": null,
+  "wikiPage": "https://wiki.guildwars2.com/wiki/Gift_of_Seitung_Province"
+ },
+ {
+  "itemId": 97129,
+  "name": "Antique Dragon's Drape",
+  "kind": "ACHIEVEMENT",
+  "summary": "Reward from collection Antique Canthan Armor Collector (tier 4)",
+  "vendor": null,
+  "discontinued": null,
+  "wikiPage": "https://wiki.guildwars2.com/wiki/Antique_Dragon's_Drape"
+ },
+ {
+  "itemId": 97232,
+  "name": "Gift of the Echovald Forest",
+  "kind": "OTHER",
+  "summary": "Reward for completing the Echovald Wilds map; also in Chest of the Jade Explorer",
+  "vendor": null,
+  "discontinued": null,
+  "wikiPage": "https://wiki.guildwars2.com/wiki/Gift_of_the_Echovald_Forest"
+ },
+ {
+  "itemId": 97501,
+  "name": "Hermit Crab Tonic",
+  "kind": "OTHER",
+  "summary": "Trading Post",
+  "vendor": null,
+  "discontinued": null,
+  "wikiPage": "https://wiki.guildwars2.com/wiki/Hermit_Crab_Tonic"
+ },
+ {
+  "itemId": 102367,
+  "name": "Salmon of Knowledge Backpiece",
+  "kind": "ACHIEVEMENT",
+  "summary": "Reward from achievement Mistburned Barrens Mastery",
+  "vendor": null,
+  "discontinued": null,
+  "wikiPage": "https://wiki.guildwars2.com/wiki/Salmon_of_Knowledge_Backpiece"
+ },
+ {
+  "itemId": 102848,
+  "name": "Valkyrie Bearkin War Helm",
+  "kind": "CONTAINER",
+  "summary": "From Bearkin War Helm Choice Box (choice), reward of Janthir Syntri Mastery achievement",
+  "vendor": null,
+  "discontinued": null,
+  "wikiPage": "https://wiki.guildwars2.com/wiki/Bearkin_War_Helm_Choice_Box"
+ },
+ {
+  "itemId": 103110,
+  "name": "Valkyrie Bearkin War Helm",
+  "kind": "CONTAINER",
+  "summary": "From Bearkin War Helm Choice Box (choice), reward of Janthir Syntri Mastery achievement",
+  "vendor": null,
+  "discontinued": null,
+  "wikiPage": "https://wiki.guildwars2.com/wiki/Bearkin_War_Helm_Choice_Box"
+ },
+ {
+  "itemId": 103257,
+  "name": "Valkyrie Bearkin War Helm",
+  "kind": "CONTAINER",
+  "summary": "From Bearkin War Helm Choice Box (choice), reward of Janthir Syntri Mastery achievement",
+  "vendor": null,
+  "discontinued": null,
+  "wikiPage": "https://wiki.guildwars2.com/wiki/Valkyrie_Bearkin_War_Helm_(heavy)"
+ },
+ {
+  "itemId": 103578,
+  "name": "Standing Stones Timepiece",
+  "kind": "ACHIEVEMENT",
+  "summary": "Reward from achievement Lowland Shore Mastery",
+  "vendor": null,
+  "discontinued": null,
+  "wikiPage": "https://wiki.guildwars2.com/wiki/Standing_Stones_Timepiece"
+ },
+ {
+  "itemId": 103766,
+  "name": "Memory of the Bearkin's Hunts",
+  "kind": "ACHIEVEMENT",
+  "summary": "Reward from achievement Klobjarne Geirr: Janthir Spear Kills (repeatable)",
+  "vendor": null,
+  "discontinued": null,
+  "wikiPage": "https://wiki.guildwars2.com/wiki/Memory_of_the_Bearkin's_Hunts"
+ },
+ {
+  "itemId": 103793,
+  "name": "Memory of Bearkin's Adversaries",
+  "kind": "ACHIEVEMENT",
+  "summary": "Reward from achievement Klobjarne Geirr: World Boss or Meta-Event Completions",
+  "vendor": null,
+  "discontinued": null,
+  "wikiPage": "https://wiki.guildwars2.com/wiki/Memory_of_Bearkin%27s_Adversaries"
+ },
+ {
+  "itemId": 103833,
+  "name": "Memory of the Bearkin's Victories",
+  "kind": "ACHIEVEMENT",
+  "summary": "Reward from achievement Klobjarne Geirr: Raid or Convergence Victories",
+  "vendor": null,
+  "discontinued": null,
+  "wikiPage": "https://wiki.guildwars2.com/wiki/Memory_of_the_Bearkin%27s_Victories"
+ },
+ {
+  "itemId": 104704,
+  "name": "Askur Camping Cookout Backpiece",
+  "kind": "ACHIEVEMENT",
+  "summary": "Reward from Bava Nisos map achievements (tier 3)",
+  "vendor": null,
+  "discontinued": null,
+  "wikiPage": "https://wiki.guildwars2.com/wiki/Askur_Camping_Cookout_Backpiece"
+ },
+ {
+  "itemId": 105252,
+  "name": "Mini Green Turtle Hatchling",
+  "kind": "OTHER",
+  "summary": "Trading Post",
+  "vendor": null,
+  "discontinued": null,
+  "wikiPage": "https://wiki.guildwars2.com/wiki/Mini_Green_Turtle_Hatchling"
+ },
+ {
+  "itemId": 105438,
+  "name": "Agaleus",
+  "kind": "ACHIEVEMENT",
+  "summary": "Pick from Agaleus Container, reward of the achievement Acquiring Agaleus",
+  "vendor": null,
+  "discontinued": null,
+  "wikiPage": "https://wiki.guildwars2.com/wiki/Agaleus"
+ },
+ {
+  "itemId": 105738,
+  "name": "Agaleus",
+  "kind": "ACHIEVEMENT",
+  "summary": "Pick from Agaleus Container, reward of the achievement Acquiring Agaleus",
+  "vendor": null,
+  "discontinued": null,
+  "wikiPage": "https://wiki.guildwars2.com/wiki/Agaleus"
+ },
+ {
+  "itemId": 106400,
+  "name": "Agaleus",
+  "kind": "ACHIEVEMENT",
+  "summary": "Pick from Agaleus Container, reward of the achievement Acquiring Agaleus",
+  "vendor": null,
+  "discontinued": null,
+  "wikiPage": "https://wiki.guildwars2.com/wiki/Agaleus"
+ },
+ {
+  "itemId": 108835,
+  "name": "Salvaged Dredge Backpack",
+  "kind": "DISCONTINUED",
+  "summary": "Former 1st-place reward from WvW weekly matchups",
+  "vendor": null,
+  "discontinued": "This page contains information about a discontinued Guild Wars 2 item. (November 10, 2026) Players may still possess the item, but it can no longer be acquired. Notes: 1st place match reward was changed to Limited-Use Golden Dolyak.",
+  "wikiPage": "https://wiki.guildwars2.com/wiki/Salvaged_Dredge_Backpack"
+ },
+ {
+  "itemId": 110429,
+  "name": "Mini Brown Terrier Pup",
+  "kind": "OTHER",
+  "summary": "Trading Post",
+  "vendor": null,
+  "discontinued": null,
+  "wikiPage": "https://wiki.guildwars2.com/wiki/Mini_Brown_Terrier_Pup"
+ }
+]
