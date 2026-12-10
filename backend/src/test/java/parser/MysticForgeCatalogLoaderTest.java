@@ -88,6 +88,9 @@ class MysticForgeCatalogLoaderTest {
                 assertTrue(means.contains(r.expectedYield.mean().toPlainString()), r.expectedYield.toString());
                 assertTrue(r.selfSeedUnits() == 1, "promotion consumes exactly one self seed");
                 assertNotEquals(0, r.expectedYield.mean().compareTo(midpoint), "a verified mean is never the midpoint");
+            } else if (r.expectedYield.meanSource() == ExpectedYield.MeanSource.DISCRETE
+                    || r.expectedYield.meanSource() == ExpectedYield.MeanSource.TYPICAL) {
+                assertFalse(r.expectedYield.amounts().isEmpty(), "verified correction carries its amounts");
             } else {
                 midpoints++;
                 assertEquals(0, r.expectedYield.mean().compareTo(midpoint), r.expectedYield.toString());
@@ -100,7 +103,7 @@ class MysticForgeCatalogLoaderTest {
     void bundledCatalogListsUnknownQuantityRecipesWithTheirKnownMinimumOnly() {
         MysticForgeCatalog c = MysticForgeCatalogLoader.bundled();
         List<Recipe> unknown = c.recipes().stream().filter(r -> r.unknownQuantity).toList();
-        assertTrue(unknown.size() > 40, "the 53 numberless rows are listed: " + unknown.size());
+        assertTrue(unknown.size() > 3, "the numberless rows are listed: " + unknown.size());
         unknown.forEach(r -> assertNull(r.expectedYield));
         assertEquals(c.coverage().includedRecipes(), c.coverage().fixedOutput() + c.coverage().expectedYield() + unknown.size()
                 + c.recipes().stream().filter(Recipe::isRandomItem).count());
@@ -321,18 +324,86 @@ class MysticForgeCatalogLoaderTest {
         assertNotEquals(of(rec("1", "")).fingerprint(), of(rec("1", ",\"outputKind\":\"UNKNOWN_QUANTITY\"")).fingerprint());
     }
 
+    private static String discrete(String source, String mean, String amounts) {
+        return ",\"yield\":{\"mean\":\"" + mean + "\",\"meanSource\":\"" + source + "\",\"min\":1,\"max\":5,\"amounts\":" + amounts + "}";
+    }
+
+    @Test
+    void validDiscreteAndTypicalYieldsLoadWithTheirAmounts() throws Exception {
+        String chances = "[{\"count\":1,\"chance\":\"0.8\"},{\"count\":5,\"chance\":\"0.2\"}]";
+        String rare = "[{\"count\":1},{\"count\":5,\"rare\":true}]";
+        MysticForgeCatalog c = of(String.join(",",
+                rec("1", discrete("DISCRETE", "1.80", chances)),
+                rec("2", discrete("DISCRETE", "1", rare)),
+                rec("3", discrete("TYPICAL", "1", "[{\"count\":1,\"approximate\":true}]").replace("\"max\":5", "\"max\":1"))));
+        assertEquals(3, c.recipes().size());
+        ExpectedYield y = c.recipes().get(0).expectedYield;
+        assertEquals(ExpectedYield.MeanSource.DISCRETE, y.meanSource());
+        assertEquals(2, y.amounts().size());
+        assertEquals(0, new java.math.BigDecimal("0.8").compareTo(y.amounts().get(0).chance()));
+        assertTrue(c.recipes().get(1).expectedYield.amounts().get(1).rare());
+        assertTrue(c.recipes().get(2).expectedYield.amounts().get(0).approximate());
+        assertEquals(ExpectedYield.MeanSource.TYPICAL, c.recipes().get(2).expectedYield.meanSource());
+    }
+
+    @Test
+    void invalidDiscreteAndTypicalYieldsAreRejectedWithCountedReasons() throws Exception {
+        String chances = "[{\"count\":1,\"chance\":\"0.8\"},{\"count\":5,\"chance\":\"0.2\"}]";
+        String two = "[{\"count\":1},{\"count\":5}]";
+        MysticForgeCatalog c = of(String.join(",",
+                rec("1", discrete("DISCRETE", "2.80", chances)),
+                rec("2", discrete("DISCRETE", "1.80", chances.replace("0.2", "0.3"))),
+                rec("3", discrete("DISCRETE", "1", "[{\"count\":1}]")),
+                rec("4", discrete("TYPICAL", "1", two)),
+                rec("5", discrete("DISCRETE", "1", "[{\"count\":5},{\"count\":1}]")),
+                rec("6", discrete("DISCRETE", "1", "[{\"count\":1,\"chance\":\"0.5\"},{\"count\":5}]")),
+                rec("7", discrete("DISCRETE", "1", "[{\"count\":1,\"chance\":\"0\"},{\"count\":5,\"chance\":\"1\"}]")),
+                rec("8", ",\"yield\":{\"mean\":\"2.5\",\"meanSource\":\"MIDPOINT\",\"min\":1,\"max\":4,\"amounts\":" + two + "}")));
+        assertTrue(c.recipes().isEmpty());
+        var by = c.coverage().excludedByReason();
+        assertEquals(1, by.get("rejected at load: yield mean differs from its amounts"));
+        assertEquals(1, by.get("rejected at load: yield chances do not sum to 1"));
+        assertEquals(3, by.get("rejected at load: malformed yield amounts"), "one DISCRETE amount, TYPICAL with two, zero chance");
+        assertEquals(1, by.get("rejected at load: yield amounts are not distinct ascending positive counts"));
+        assertEquals(1, by.get("rejected at load: yield amounts mix chances and no chances"));
+        assertEquals(1, by.get("rejected at load: amounts on a yield that is not DISCRETE or TYPICAL"));
+    }
+
+    @Test
+    void amountsArePartOfTheFingerprint() throws Exception {
+        String a = "[{\"count\":1},{\"count\":5,\"rare\":true}]";
+        assertNotEquals(of(rec("1", discrete("DISCRETE", "1", a))).fingerprint(),
+                of(rec("1", discrete("DISCRETE", "1", a.replace(",\"rare\":true", "")))).fingerprint());
+    }
+
+    @Test
+    void bundledCatalogCarriesTheVerifiedCorrections() {
+        MysticForgeCatalog c = MysticForgeCatalogLoader.bundled();
+        assertEquals(1, c.recipes().stream().filter(r -> c.provenance(r.recipeId).page().equals("Recipe: Major Rune of the Mad King#recipe1"))
+                .filter(r -> r.isRandomItem() && r.possibleOutputs.size() == 12).count());
+        assertEquals(8, c.recipes().stream().filter(r -> c.provenance(r.recipeId).page().startsWith("Nyr Hrammr#")).count());
+        assertEquals(8, c.recipes().stream().filter(r -> c.provenance(r.recipeId).page().startsWith("Prototype Fractal Capacitor (Ascended)#")).count());
+        Recipe sliver = byOutputPage(c, "Arcane Sliver#recipe1");
+        assertEquals(11, sliver.outputCount);
+        assertFalse(sliver.unknownQuantity);
+        assertFalse(sliver.hasExpectedYield());
+        ExpectedYield shard = byOutputPage(c, "Obsidian Shard#recipe1").expectedYield;
+        assertEquals(ExpectedYield.MeanSource.DISCRETE, shard.meanSource());
+        assertEquals(0, new java.math.BigDecimal("3.60").compareTo(shard.mean()));
+    }
+
     private static final String OUTPUTS = ",\"outputKind\":\"RANDOM_ITEM\",\"outputs\":%s";
 
     @Test
     void bundledCatalogListsTheCapacitorsCharmsAndSymbolsAsRandomItems() {
         MysticForgeCatalog c = MysticForgeCatalogLoader.bundled();
         List<Recipe> random = c.recipes().stream().filter(Recipe::isRandomItem).toList();
-        // two Prototype Fractal Capacitors plus the random Charm and Symbol recipes (STORY-CRAFT-436)
-        assertEquals(4, random.size());
-        assertEquals(4, c.coverage().includedRecipes() - c.coverage().fixedOutput() - c.coverage().expectedYield()
+        // Mad King runes/sigils (1), toy tonics (5), Steam minis (1), Charm and Symbol groups (2): STORY-CRAFT-436/451;
+        // the capacitors are no random item any more, each stat pair is its own fixed recipe
+        assertEquals(9, random.size());
+        assertEquals(9, c.coverage().includedRecipes() - c.coverage().fixedOutput() - c.coverage().expectedYield()
                 - c.recipes().stream().filter(r -> r.unknownQuantity).count());
-        assertEquals(List.of(37029, 37025, 37028, 37027), random.getFirst().possibleOutputs);
-        assertEquals(37029, random.getFirst().outputItemId);
+        assertTrue(random.stream().noneMatch(r -> c.provenance(r.recipeId).page().startsWith("Prototype Fractal Capacitor")));
         assertTrue(c.itemIds().containsAll(random.getFirst().possibleOutputs));
         assertTrue(MysticForgeCatalogLoader.referencedItemIds().containsAll(random.get(1).possibleOutputs));
     }

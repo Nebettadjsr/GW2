@@ -197,8 +197,8 @@ public final class ForgeProjectPlanner {
             if (r.outputItemId == CurrencyProduction.PEER_REVIEWED_RESEARCH_ITEM_ID
                     && ResearchNoteEstimate.VARIANT_RECIPE_IDS.contains(r.recipeId)) noteRecipes.put(r.recipeId, r);
             if (r.outputCount <= 0 || !r.categories.isEmpty()) continue; // a category recipe is never a producer
-            // Unknown quantities and midpoint estimates are listed, never relied on: not a producer of anything.
-            if (r.unknownQuantity || r.isRandomItem() || r.hasExpectedYield() && r.expectedYield.meanSource() == ExpectedYield.MeanSource.MIDPOINT) continue;
+            // Unknown quantities and estimates (midpoint, discrete, typical) are listed, never relied on: not a producer of anything.
+            if (r.unknownQuantity || r.isRandomItem() || r.hasExpectedYield() && r.expectedYield.meanSource() != ExpectedYield.MeanSource.WIKI) continue;
             // Random outcomes never feed a guaranteed plan, except a verified self-seeded promotion whose
             // guaranteed MINIMUM (net of the reused seed) is the only stock it ever claims.
             if (r.hasExpectedYield() && !CraftingResolver.isPromotion(r)) continue;

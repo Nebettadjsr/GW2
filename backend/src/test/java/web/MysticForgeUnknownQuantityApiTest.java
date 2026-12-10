@@ -26,6 +26,27 @@ class MysticForgeUnknownQuantityApiTest {
     private static final Recipe VERIFIED = Recipe.forgeWithExpectedYield(-3, 700,
             ExpectedYield.of("18.92", 10, 40), List.of(new Ingredient(700, 1)));
 
+    private static final Recipe DISCRETE = Recipe.forgeWithExpectedYield(-6, 800,
+            new ExpectedYield(new java.math.BigDecimal("1"), 1, 5, ExpectedYield.MeanSource.DISCRETE,
+                    List.of(new ExpectedYield.Amount(1, null, false, false), new ExpectedYield.Amount(5, null, true, false))),
+            List.of(new Ingredient(800, 1)));
+
+    @Test
+    void expectedAmountsArePresentForDiscreteRowsAndNullOtherwise() throws Exception {
+        var catalog = new MysticForgeCatalog(List.of(MIDPOINT, DISCRETE), 0, "test");
+        var tp = new TpPriceRepository() {
+            @Override public Map<Integer, PriceQuote> loadCurrentTradeableQuotes(Set<Integer> ids) { return Map.of(); }
+        };
+        var rows = new MysticForgeApiController(null, null, () -> ForgeTestCatalogs.withItems(catalog, Map.of()), tp).recipes().recipes();
+        var discrete = rows.stream().filter(r -> r.recipeId() == -6).findFirst().orElseThrow();
+        assertEquals("EXPECTED", discrete.outcome());
+        assertEquals("DISCRETE", discrete.meanSource());
+        assertEquals(2, discrete.expectedAmounts().size());
+        assertTrue(discrete.expectedAmounts().get(1).rare());
+        assertNull(discrete.expectedAmounts().get(0).chance());
+        assertNull(rows.stream().filter(r -> r.recipeId() == -2).findFirst().orElseThrow().expectedAmounts());
+    }
+
     @Test
     void catalogueRowsCarryTheOutcomeMeanSourceAndNoClaimedPriceForUnknownQuantity() throws Exception {
         var catalog = new MysticForgeCatalog(List.of(UNKNOWN, MIDPOINT, VERIFIED), 0, "test");

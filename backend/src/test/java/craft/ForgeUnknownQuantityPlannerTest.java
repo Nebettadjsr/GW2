@@ -56,4 +56,22 @@ class ForgeUnknownQuantityPlannerTest {
         assertEquals(0, new java.math.BigDecimal("12").compareTo(project.seed().grossExpectedOutput()), "3 batches x mean 4");
         assertNotNull(project.economics());
     }
+
+    @Test
+    void discreteRecipePlansWithItsMeanAndIsNeverAProducerInsideAnotherProject() {
+        Recipe discrete = Recipe.forgeWithExpectedYield(-4, OUT,
+                new ExpectedYield(new java.math.BigDecimal("10"), 10, 25, ExpectedYield.MeanSource.DISCRETE,
+                        List.of(new ExpectedYield.Amount(10, null, false, false), new ExpectedYield.Amount(25, null, true, false))),
+                List.of(new Ingredient(A, 1)));
+        var own = new ForgeProjectPlanner(List.of(discrete)).plan(discrete, 3, true,
+                ForgeProjectPlanner.Inventory.shared(Map.of(A, 3L)), ForgeProjectPlanner.Context.NONE, Map.of(),
+                Map.of(A, new PriceQuote(1, 1), OUT, new PriceQuote(10, 10)));
+        assertEquals(0, new java.math.BigDecimal("30").compareTo(own.seed().grossExpectedOutput()), "3 batches x mean 10");
+        assertEquals(30, own.guaranteedOutput(), "the minimum is the only guaranteed stock");
+        Recipe needsOut = new Recipe(-5, 5000, 1, 0, "", List.of(new Ingredient(OUT, 1)), List.of(), RecipeSource.MYSTIC_FORGE);
+        var project = new ForgeProjectPlanner(List.of(discrete, needsOut)).plan(needsOut, 1, true,
+                ForgeProjectPlanner.Inventory.shared(Map.of()), ForgeProjectPlanner.Context.NONE, Map.of(), Map.of());
+        assertTrue(project.steps().stream().allMatch(s -> s.recipeId() == needsOut.recipeId), "acquire-leaf: " + project.steps());
+        assertEquals(1, project.items().stream().filter(l -> l.itemId() == OUT).findFirst().orElseThrow().missing());
+    }
 }

@@ -28,6 +28,7 @@ CRAFTING or OTHER entries (display only; never quantities or costs) and the gene
   python3 backend/tools/mystic-forge/generate_catalog.py --refresh-acquisition   # network, one request per item page (long)
 Source data is untrusted: it is only parsed, never executed or followed.
 """
+from decimal import Decimal
 import argparse, gzip, hashlib, html, json, os, re, sys, tempfile, time, urllib.error, urllib.parse, urllib.request
 from collections import Counter, defaultdict
 
@@ -292,7 +293,93 @@ def plain_row_output(page, lookup):
     return ids[0] if len(ids) == 1 and ids[0] > 0 else None
 
 
-def build(raw, pages, facts, rawsha, tplsha, name_ids=None, item_meta=None):
+changed_since_verification = []  # (page, verified revision, current revision) of corrected pages; printed by main()
+
+
+def load_corrections(path):
+    with open(path, encoding="utf-8") as f:
+        data = json.load(f)
+    if data.get("schema") != 1:
+        raise SystemExit("verified-corrections.json: unsupported schema")
+    return data["corrections"]
+
+
+def amounts_yield(amounts):
+    """{min, max, mean, meanSource, amounts}: mean = sum(count*chance) rounded to 2 decimals when every amount has a
+    chance, else the first non-rare count (a single approximate amount is its own mean)."""
+    counts = [a["count"] for a in amounts]
+    if all("chance" in a for a in amounts):
+        mean = sum((Decimal(a["count"]) * Decimal(a["chance"]) for a in amounts), Decimal(0)).quantize(Decimal("0.01"))
+    else:
+        mean = Decimal(next(a["count"] for a in amounts if not a.get("rare")))
+    source = "TYPICAL" if len(amounts) == 1 and amounts[0].get("approximate") else "DISCRETE"
+    return {"min": min(counts), "max": max(counts), "mean": str(mean), "meanSource": source,
+            "amounts": [dict(a) for a in amounts]}
+
+
+def apply_corrections(recipes, corrections, excluded, exreasons):
+    """Hand-verified corrections keyed by recipe page, applied after the generated rows exist (see verified-corrections.json).
+    Returns the corrected recipe list; an unknown page aborts, a page whose revision moved on is listed in changed_since_verification."""
+    by_page = {r["page"]: r for r in recipes}
+    excluded_pages = {key for key, _ in exreasons}
+    done = Counter()
+    for c in corrections:
+        pages = c["pages"] if c["action"] == "randomMerge" else [c["revisionOf"] if c["action"] == "add" else c["page"]]
+        for page in pages:
+            if page not in by_page and page not in excluded_pages:
+                raise SystemExit("verified-corrections.json: page %r is neither in the catalogue nor an excluded row" % page)
+        if c["action"] != "add":
+            current = by_page.get(pages[0] if c["action"] != "randomMerge" else c["keep"])
+            if current is not None and current["revision"] != c["source"]["revision"]:
+                changed_since_verification.append((current["page"], c["source"]["revision"], current["revision"]))
+        done[c["action"]] += 1
+        if c["action"] == "fixed":
+            r = by_page.get(c["page"])
+            if r is None:
+                continue
+            r.pop("outputKind", None)
+            r.pop("yield", None)
+            r["outputCount"] = c["outputCount"]
+        elif c["action"] == "amounts":
+            r = by_page.get(c["page"])
+            if r is None:
+                continue
+            r.pop("outputKind", None)
+            r["yield"] = amounts_yield(c["amounts"])
+            r["outputCount"] = r["yield"]["min"]
+        elif c["action"] == "randomMerge":
+            keep = by_page[c["keep"]]
+            if keep["outputItemId"] not in c["outputs"]:
+                raise SystemExit("verified-corrections.json: %r outputs lack its own output %d" % (c["keep"], keep["outputItemId"]))
+            keep["outputKind"] = RANDOM_ITEM
+            keep["outputs"] = [{"itemId": i} for i in c["outputs"]]
+            keep.pop("yield", None)
+            reason = "merged into " + c["keep"]
+            for page in pages:
+                if page != c["keep"] and page in by_page:
+                    recipes.remove(by_page.pop(page))
+                    excluded[reason] += 1
+                    exreasons.append((page, reason))
+        elif c["action"] == "statPairs":
+            old = by_page.pop(c["page"])
+            recipes.remove(old)
+            for pair in c["pairs"]:
+                new = dict(old, forgeId=pair["forgeId"], page="%s (%s)" % (old["page"], pair["label"]), outputItemId=pair["output"])
+                new["ingredients"] = [[pair["input"] if i == c["statIngredient"] else i, n] for i, n in old["ingredients"]]
+                new.pop("outputKind", None)
+                new.pop("outputs", None)
+                new.pop("yield", None)
+                recipes.append(new)
+        elif c["action"] == "add":
+            recipes.append({"forgeId": c["forgeId"], "page": c["page"], "revision": by_page[c["revisionOf"]]["revision"],
+                            "outputItemId": c["outputItemId"], "outputCount": c["outputCount"], "ingredients": c["ingredients"]})
+        else:
+            raise SystemExit("verified-corrections.json: unknown action %r" % c["action"])
+    print("corrections applied: " + ", ".join("%s %d" % kv for kv in sorted(done.items())))
+    return recipes
+
+
+def build(raw, pages, facts, rawsha, tplsha, name_ids=None, item_meta=None, corrections=()):
     lookup = name_lookup(name_ids or {})
     means = facts["promotionMeans"]
     excluded = Counter()
@@ -421,6 +508,7 @@ def build(raw, pages, facts, rawsha, tplsha, name_ids=None, item_meta=None):
             del r["_tpl"]
             recipes.append(r)
     recipes = unique_infusion(recipes, infusion_recipes(pages, lookup, excluded, exreasons), excluded, exreasons)
+    recipes = apply_corrections(recipes, corrections, excluded, exreasons)
     recipes.sort(key=lambda r: r["forgeId"])
     ey = sum(1 for r in recipes if "yield" in r)
     unknown = sum(1 for r in recipes if r.get("outputKind") == UNKNOWN)
@@ -585,7 +673,7 @@ def capture_items(ids, fetch_api=fetch_api_items, fetch_wiki=fetch_json, pause=t
 def refresh_items(facts):
     """Re-captures only source/item-metadata.json.gz for the ids the current sources use; prints the hash to pin."""
     pages, raw, name_ids = load_sources()
-    cat, _ = build(raw, pages, facts, "", "", name_ids)
+    cat, _ = build(raw, pages, facts, "", "", name_ids, None, load_corrections(os.path.join(SRC, "verified-corrections.json")))
     items = capture_items(used_item_ids(cat["recipes"], facts))
     now = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
     data = gzip.compress(json.dumps({"retrievedUtc": now, "items": items}, sort_keys=True).encode(), mtime=0)
@@ -1199,7 +1287,10 @@ def main():
     item_meta = {"sha": facts["capture"]["itemMetadataSha256"],
                  "items": json.load(gzip.open(os.path.join(SRC, "item-metadata.json.gz")))["items"]}
     cat, exreasons = build(raw, pages, facts, facts["capture"]["rawRecipesSha256"],
-                           facts["capture"]["pageTemplatesSha256"], name_ids, item_meta)
+                           facts["capture"]["pageTemplatesSha256"], name_ids, item_meta,
+                           load_corrections(os.path.join(SRC, "verified-corrections.json")))
+    for page, verified, current in changed_since_verification:
+        print("corrected page changed since verification: %s (verified revision %s, now %s)" % (page, verified, current))
     snapshot = load_acquisition(facts)
     found = apply_acquisition(cat, snapshot) if snapshot else {}
     data = compact_json(cat)

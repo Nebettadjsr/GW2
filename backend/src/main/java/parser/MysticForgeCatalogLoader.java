@@ -279,6 +279,8 @@ public final class MysticForgeCatalogLoader {
             ExpectedYield.MeanSource source = meanSource(y);
             if (source == null) return "unknown meanSource";
             if (source == ExpectedYield.MeanSource.WIKI && !y.path("category").isTextual()) return "malformed expected yield";
+            String amountsProblem = amountsProblem(y, source);
+            if (amountsProblem != null) return amountsProblem;
             if (y.path("min").intValue() != r.path("outputCount").intValue()) return "yield min differs from outputCount";
             try {
                 ExpectedYield.of(y.path("mean").textValue(), y.path("min").intValue(), y.path("max").intValue(), source);
@@ -287,6 +289,56 @@ public final class MysticForgeCatalogLoader {
             }
         }
         return null;
+    }
+
+    /** Reason the amounts of a DISCRETE/TYPICAL yield are invalid (also: amounts on any other source, a wrong mean), or null. */
+    private static String amountsProblem(JsonNode y, ExpectedYield.MeanSource source) {
+        boolean discrete = source == ExpectedYield.MeanSource.DISCRETE;
+        if (!discrete && source != ExpectedYield.MeanSource.TYPICAL) return y.has("amounts") ? "amounts on a yield that is not DISCRETE or TYPICAL" : null;
+        List<ExpectedYield.Amount> amounts = amounts(y.get("amounts"));
+        if (amounts == null || amounts.size() < (discrete ? 2 : 1) || !discrete && amounts.size() != 1) return "malformed yield amounts";
+        boolean chances = amounts.get(0).chance() != null;
+        BigDecimal sum = BigDecimal.ZERO;
+        int previous = 0;
+        for (ExpectedYield.Amount a : amounts) {
+            if (a.count() <= previous) return "yield amounts are not distinct ascending positive counts";
+            previous = a.count();
+            if ((a.chance() != null) != chances) return "yield amounts mix chances and no chances";
+            if (chances) sum = sum.add(a.chance());
+        }
+        if (chances && sum.subtract(BigDecimal.ONE).abs().compareTo(new BigDecimal("0.001")) > 0) return "yield chances do not sum to 1";
+        if (y.path("mean").textValue() == null || new BigDecimal(y.path("mean").textValue()).compareTo(amountsMean(amounts)) != 0) {
+            return "yield mean differs from its amounts";
+        }
+        return null;
+    }
+
+    /** Mean rule: sum(count x chance) to 2 decimals when every amount has a chance, else the first non-rare count. */
+    private static BigDecimal amountsMean(List<ExpectedYield.Amount> amounts) {
+        if (amounts.get(0).chance() != null) {
+            BigDecimal sum = BigDecimal.ZERO;
+            for (ExpectedYield.Amount a : amounts) sum = sum.add(BigDecimal.valueOf(a.count()).multiply(a.chance()));
+            return sum.setScale(2, java.math.RoundingMode.HALF_UP);
+        }
+        return BigDecimal.valueOf(amounts.stream().filter(a -> !a.rare()).findFirst().orElse(amounts.get(0)).count());
+    }
+
+    /** The amounts array, or null when it is missing or any entry is malformed (chance a decimal string in (0, 1]). */
+    private static List<ExpectedYield.Amount> amounts(JsonNode node) {
+        if (node == null || !node.isArray()) return null;
+        List<ExpectedYield.Amount> out = new ArrayList<>();
+        for (JsonNode a : node) {
+            if (!a.isObject() || !posInt(a.path("count"))) return null;
+            BigDecimal chance = null;
+            if (a.has("chance")) {
+                if (!a.path("chance").isTextual() || !DECIMAL.matcher(a.path("chance").textValue()).matches()) return null;
+                chance = new BigDecimal(a.path("chance").textValue());
+                if (chance.signum() <= 0 || chance.compareTo(BigDecimal.ONE) > 0) return null;
+            }
+            if (a.has("rare") && !a.path("rare").isBoolean() || a.has("approximate") && !a.path("approximate").isBoolean()) return null;
+            out.add(new ExpectedYield.Amount(a.path("count").intValue(), chance, a.path("rare").asBoolean(), a.path("approximate").asBoolean()));
+        }
+        return out;
     }
 
     /** Reason the optional category ingredients ({@code [{"name", "count", "wikiPage", optional "rule"}]}) are invalid, or null. */
@@ -347,7 +399,7 @@ public final class MysticForgeCatalogLoader {
         if (y != null) {
             return Recipe.forgeWithExpectedYield(id, r.path("outputItemId").intValue(),
                     new ExpectedYield(new BigDecimal(y.path("mean").textValue()), y.path("min").intValue(),
-                            y.path("max").intValue(), meanSource(y)),
+                            y.path("max").intValue(), meanSource(y), y.has("amounts") ? amounts(y.get("amounts")) : List.of()),
                     ingredients);
         }
         if (RANDOM_ITEM.equals(r.path("outputKind").textValue())) {
