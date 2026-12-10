@@ -24,7 +24,7 @@
     "rawRecipesSha256": "8f832224ba020bbb0adde12b9e99eb233a13c1577678d3329740e0b2efac7b8d",
     "pageTemplatesSha256": "2d721804a800f917d6d666419e19d6f5dc5ef306eb0af5480d7777dc12c06197",
     "nameIdsSha256": "74fbb5bfe421b37db829198ec6621b71fcb765f2673007d9aa7cbf4a07b58635",
-    "itemMetadataSha256": "78b9efb29fd68e746a0008f741a7ad0f9b03d515661d8d109fffa5bb64599e2d",
+    "itemMetadataSha256": "2567133dadf0a9695769dca0fd54694211cb413e273d1af7b60f60ef83363309",
     "acquisitionPagesSha256": "33e6a04f63be56cbf9fec94778238513d5edc5ecbd93a5e0dca0127eec2f52d6"
   },
   "proofSemantics": "Template text contains only Recipe facts extracted from comment-stripped source with balanced template capture; each template carries sectionRandom, the RANDOM_WORDS test over the prose of its own page section (other recipe templates excluded). Randomness is classified per template, never per page. Match source templates to SMW slots/quantities; unknown or ambiguous matches stay unsupported. Empty source fields, duplicate slot indices or nonpositive ingredient IDs are not valid facts."

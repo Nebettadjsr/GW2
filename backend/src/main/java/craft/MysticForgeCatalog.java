@@ -17,7 +17,19 @@ import java.util.TreeMap;
 public final class MysticForgeCatalog {
 
     /** Where one recipe came from: its Wiki page/subobject and the page revision the facts were captured at. */
-    public record Provenance(String page, long revision) { }
+    public record Provenance(String page, long revision) {
+        /** The catalogue page title without the "#recipeN" section. */
+        public String pageTitle() { return page.split("#")[0]; }
+
+        /** The wiki link of the recipe's catalogue page (title with its level, rarity or weight suffix). */
+        public String wikiUrl() { return MysticForgeCatalog.wikiUrl(pageTitle()); }
+    }
+
+    /** The one place a wiki page title becomes a link. */
+    public static String wikiUrl(String title) {
+        return "https://wiki.guildwars2.com/wiki/" + java.net.URLEncoder.encode(title.replace(' ', '_'),
+                java.nio.charset.StandardCharsets.UTF_8);
+    }
 
     /** Source row accounting: strict totals plus the reason every excluded row was left out. */
     public record Coverage(int sourceRows, int includedRecipes, int fixedOutput, int expectedYield,
@@ -28,7 +40,13 @@ public final class MysticForgeCatalog {
     }
 
     /** Name, icon, rarity, type and gear subtype of one item as captured in the catalogue; unknown fields are null. */
-    public record CatalogItem(String name, String icon, String rarity, String type, String subtype, String weightClass, String source) { }
+    /** {@code level} and {@code stats} (API infix attribute ids such as Precision, in API order) are null when unknown. */
+    public record CatalogItem(String name, String icon, String rarity, String type, String subtype, String weightClass,
+                              Integer level, List<String> stats, String source) {
+        public CatalogItem(String name, String icon, String rarity, String type, String subtype, String weightClass, String source) {
+            this(name, icon, rarity, type, subtype, weightClass, null, null, source);
+        }
+    }
 
     public static final String STATUS_OK = "ok";
 

@@ -24,8 +24,6 @@ import repo.tp.TpPriceRepository;
 import web.dto.CalculationFreshnessDto;
 import web.dto.MysticForgeDtos.*;
 
-import java.net.URLEncoder;
-import java.nio.charset.StandardCharsets;
 import java.time.Clock;
 import java.util.ArrayList;
 import java.util.HashSet;
@@ -136,7 +134,12 @@ public class MysticForgeApiController {
         Set<Integer> ids = new HashSet<>();
         for (Recipe r : c.recipes()) ids.add(r.outputItemId);
         for (var ref : ForgeReferenceRecipes.all()) ids.add(ref.outputItemId());
-        var paths = ForgeRecipePaths.differences(c.recipes());
+        Set<Integer> referenceIngredientIds = new HashSet<>();
+        for (var ref : ForgeReferenceRecipes.all()) referenceIngredientIds.addAll(directIngredientIds(ref.ingredients()));
+        Map<Integer, ItemRepository.ItemInfo> outputInfo = application.ForgeCatalogItems.infos(c, ids);
+        var tiles = ForgeRecipePaths.tiles(c.recipes(), r -> ForgeRecipePaths.tileKey(
+                category(outcome(r), pageOf(c, r), outputInfo.get(r.outputItemId)), outputInfo.get(r.outputItemId), r.outputItemId));
+        var paths = ForgeRecipePaths.differences(tiles);
         Set<Integer> pathItemIds = new HashSet<>();
         paths.values().forEach(ingredients -> ingredients.forEach(ingredient -> pathItemIds.add(ingredient.itemId)));
         Map<Integer, Set<Integer>> listItems = new java.util.HashMap<>();
@@ -146,18 +149,23 @@ public class MysticForgeApiController {
         metadataIds.addAll(pathItemIds);
         for (Recipe r : c.recipes()) metadataIds.addAll(r.possibleOutputs);
         listItems.values().forEach(metadataIds::addAll);
+        metadataIds.addAll(referenceIngredientIds);
         Map<Integer, ItemRepository.ItemInfo> info = application.ForgeCatalogItems.infos(c, metadataIds, storedItems);
+        Map<Integer, String> labels = ForgeRecipePaths.labels(tiles, paths, info, r -> {
+            String page = pageOf(c, r);
+            return page == null ? null : page.split("#")[0];
+        });
         Map<Integer, PriceQuote> quotes = tp.loadCurrentTradeableQuotes(ids);
         Map<Integer, String> layouts = detailLayouts(c);
         List<RecipeRow> rows = new ArrayList<>();
         for (Recipe r : c.recipes()) {
             ExpectedYield y = r.expectedYield;
             MysticForgeCatalog.Provenance p = c.provenance(r.recipeId);
-            String outcome = r.unknownQuantity ? "UNKNOWN_QUANTITY" : r.isRandomItem() ? "RANDOM_ITEM" : y != null ? "EXPECTED" : "FIXED";
+            String outcome = outcome(r);
             rows.add(row(r.recipeId, r.outputItemId, outcome, r.outputCount,
                     y == null ? null : y.mean().toPlainString(), y == null ? null : y.max(), r.ingredients.size(),
-                    p == null ? null : p.page(), p == null ? null : p.revision(), info, quotes,
-                    ForgeRecipePaths.label(paths.get(r.recipeId), info, r.outputItemId),
+                    p == null ? null : p.page(), p == null ? null : p.revision(), p == null ? null : p.wikiUrl(), info, quotes,
+                    labels.get(r.recipeId),
                     ingredientNames(listItems.get(r.recipeId), listCurrencies.get(r.recipeId), info),
                     searchableIngredientIds(listItems, r.recipeId), y == null ? null : y.meanSource().name(),
                     r.possibleOutputs.stream().map(id -> item(id, info)).toList(),
@@ -166,8 +174,10 @@ public class MysticForgeApiController {
         }
         for (var ref : ForgeReferenceRecipes.all()) {
             rows.add(row(ref.recipeId(), ref.outputItemId(), "REFERENCE_RANDOM", 0, null, null, ref.ingredients().size(),
-                    ForgeReferenceRecipes.SOURCE_PAGE, ref.revision(), info, quotes,
-                    ref.possibleOutputs() == 1 ? "Single-Clover recipe" : "Ten-Clover recipe", List.of(), List.of(), null, List.of(), List.of(),
+                    ForgeReferenceRecipes.SOURCE_PAGE, ref.revision(), null, info, quotes,
+                    ref.possibleOutputs() == 1 ? "Single-Clover recipe" : "Ten-Clover recipe",
+                    ingredientNames(directIngredientIds(ref.ingredients()), Set.of(), info),
+                    List.copyOf(directIngredientIds(ref.ingredients())), null, List.of(), List.of(),
                     ForgeDetailLayout.COMPACT.name(), null));
         }
         // Prices stay live: stale or missing tradeable quotes are demanded on the shared run (best effort; the rows are
@@ -243,7 +253,10 @@ public class MysticForgeApiController {
             forge.add(r.outputItemId);
             forge.addAll(r.possibleOutputs);
         }
-        for (var ref : ForgeReferenceRecipes.all()) forge.add(ref.outputItemId());
+        for (var ref : ForgeReferenceRecipes.all()) {
+            forge.add(ref.outputItemId());
+            forge.addAll(directIngredientIds(ref.ingredients()));
+        }
         Map<Integer, Set<Integer>> listItems = new java.util.HashMap<>();
         collectMaterialListIds(c.recipes(), listItems, new java.util.HashMap<>());
         for (Recipe r : c.recipes()) forge.addAll(searchableIngredientIds(listItems, r.recipeId));
@@ -259,7 +272,7 @@ public class MysticForgeApiController {
     }
 
     private static RecipeRow row(int recipeId, int out, String outcome, int count, String mean, Integer max, int kinds,
-                                 String page, Long revision, Map<Integer, ItemRepository.ItemInfo> info,
+                                 String page, Long revision, String wikiUrl, Map<Integer, ItemRepository.ItemInfo> info,
                                  Map<Integer, PriceQuote> quotes, String pathLabel, List<String> ingredientNames,
                                  List<Integer> ingredientIds, String meanSource,
                                  List<Item> possibleOutputs, List<String> categoryIngredients, String detailLayout,
@@ -268,20 +281,35 @@ public class MysticForgeApiController {
         // An unknown quantity or random item has no price: no value is implied.
         PriceQuote q = "UNKNOWN_QUANTITY".equals(outcome) || "RANDOM_ITEM".equals(outcome) ? null : quotes.get(out);
         String type = it == null ? null : it.type;
-        boolean gift = page != null && page.startsWith("Gift of ")
-                || it != null && it.name != null && it.name.startsWith("Gift of ");
-        String category = gift ? "OTHER"
-                : "EXPECTED".equals(outcome) || "REFERENCE_RANDOM".equals(outcome) || "CraftingMaterial".equals(type)
-                ? "MATERIALS"
-                : "Weapon".equals(type) ? "WEAPONS" : "Armor".equals(type) ? "ARMOR" : "OTHER";
+        String category = category(outcome, page, it);
         return new RecipeRow(recipeId, out, it == null ? null : it.name, it == null ? null : domain.icons.ItemIconUrls.iconUrlFor(out, it.iconUrl), type,
                 it == null ? null : it.subtype, category, outcome, count, mean, max,
                 q == null || q.buyUnit == null || q.buyUnit <= 0 ? null : q.buyUnit,
                 q == null || q.sellUnit == null || q.sellUnit <= 0 ? null : q.sellUnit,
-                page, revision, wiki(it == null ? null : it.name), kinds,
+                page, revision, wikiUrl == null ? wiki(it == null ? null : it.name) : wikiUrl, kinds,
                 it == null ? null : it.rarity, it == null ? null : it.weightClass, pathLabel,
                 "MATERIALS".equals(category) ? craft.MaterialTier.of(out) : null, ingredientNames, ingredientIds, meanSource,
                 possibleOutputs, categoryIngredients, detailLayout, expectedAmounts);
+    }
+
+    /** The browse category of a row; shared with the path labels, which group recipes the way the frontend tiles do. */
+    private static String category(String outcome, String page, ItemRepository.ItemInfo it) {
+        String type = it == null ? null : it.type;
+        boolean gift = page != null && page.startsWith("Gift of ")
+                || it != null && it.name != null && it.name.startsWith("Gift of ");
+        return gift ? "OTHER"
+                : "EXPECTED".equals(outcome) || "REFERENCE_RANDOM".equals(outcome) || "CraftingMaterial".equals(type)
+                ? "MATERIALS"
+                : "Weapon".equals(type) ? "WEAPONS" : "Armor".equals(type) ? "ARMOR" : "OTHER";
+    }
+
+    private static String outcome(Recipe r) {
+        return r.unknownQuantity ? "UNKNOWN_QUANTITY" : r.isRandomItem() ? "RANDOM_ITEM" : r.expectedYield != null ? "EXPECTED" : "FIXED";
+    }
+
+    private static String pageOf(MysticForgeCatalog c, Recipe r) {
+        MysticForgeCatalog.Provenance p = c.provenance(r.recipeId);
+        return p == null ? null : p.page();
     }
 
     private static List<ExpectedAmountDto> projectAmounts(int recipeId) {
@@ -300,7 +328,7 @@ public class MysticForgeApiController {
      * Item ids and currency ids the project's "Full material list" names for each fixed-output recipe, from the same
      * planner tree with progress switched off: structure only, so no prices, owned stock, wallet or account data.
      * The table shows every node below the target, plus the currencies of the second level; a target with no
-     * ingredients shows itself. Expected-yield recipes have no list (batch targets), so they carry no names.
+     * ingredients shows itself. Expected-yield recipes have no list (batch targets): they carry their direct ingredients.
      */
     private void collectMaterialListIds(List<Recipe> recipes, Map<Integer, Set<Integer>> itemIds,
                                         Map<Integer, Set<Integer>> currencyIds) throws Exception {
@@ -309,7 +337,12 @@ public class MysticForgeApiController {
         producers.addAll(craft.VendorAcquisitions.forgeProjectRecipes());
         ForgeProjectPlanner planner = new ForgeProjectPlanner(producers);
         for (Recipe r : recipes) {
-            if (r.hasExpectedYield()) continue;
+            if (r.hasExpectedYield()) {
+                // Batch targets have no material list tree: the search ids are the direct ingredients.
+                itemIds.put(r.recipeId, directIngredientIds(r.ingredients));
+                currencyIds.put(r.recipeId, Set.of());
+                continue;
+            }
             ForgeProjectPlanner.RecipePart tree = planner.recipeTree(r, 1,
                     new ForgeProjectPlanner.Inventory(Map.of(), Map.of(), Map.of()), null, false);
             Set<Integer> items = new java.util.LinkedHashSet<>();
@@ -322,6 +355,12 @@ public class MysticForgeApiController {
             itemIds.put(r.recipeId, items);
             currencyIds.put(r.recipeId, currencies);
         }
+    }
+
+    private static Set<Integer> directIngredientIds(List<craft.Ingredient> ingredients) {
+        Set<Integer> ids = new java.util.LinkedHashSet<>();
+        ingredients.forEach(ingredient -> ids.add(ingredient.itemId));
+        return ids;
     }
 
     private static void collectItems(ForgeProjectPlanner.RecipePart part, Set<Integer> out) {
@@ -346,8 +385,7 @@ public class MysticForgeApiController {
     }
 
     static String wiki(String name) {
-        return name == null || name.isBlank() ? null
-                : "https://wiki.guildwars2.com/wiki/" + URLEncoder.encode(name.replace(' ', '_'), StandardCharsets.UTF_8);
+        return name == null || name.isBlank() ? null : MysticForgeCatalog.wikiUrl(name);
     }
 
     @PostMapping(path = "/project", produces = MediaType.APPLICATION_JSON_VALUE)

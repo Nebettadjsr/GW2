@@ -417,8 +417,14 @@ class Items(unittest.TestCase):
         api = lambda ids: [{"id": 5, "name": "A", "icon": "u", "rarity": "Rare", "type": "Weapon", "details": {"type": "Axe", "weight_class": "Heavy"}}]
         wiki = lambda params: {"query": {"results": {}}}  # the wiki does not know id 6 either
         items = g.capture_items([5, 6], api, wiki, lambda s: None)
-        self.assertEqual(items["5"], {"name": "A", "icon": "u", "rarity": "Rare", "type": "Weapon", "subtype": "Axe", "weightClass": "Heavy", "source": "API"})
-        self.assertEqual(items["6"], {"name": None, "icon": None, "rarity": None, "type": None, "subtype": None, "weightClass": None, "source": "WIKI"})
+        self.assertEqual(items["5"], {"name": "A", "icon": "u", "rarity": "Rare", "type": "Weapon", "subtype": "Axe", "weightClass": "Heavy", "level": None, "stats": None, "source": "API"})
+        self.assertEqual(items["6"], {"name": None, "icon": None, "rarity": None, "type": None, "subtype": None, "weightClass": None, "level": None, "stats": None, "source": "WIKI"})
+
+    def test_api_item_captures_level_and_infix_stats_without_agony_resistance(self):
+        entry = {"id": 5, "name": "A", "level": 80, "details": {"infix_upgrade": {"attributes": [
+            {"attribute": "Precision", "modifier": 1}, {"attribute": "AgonyResistance", "modifier": 5}, {"attribute": "Healing", "modifier": 2}]}}}
+        item = g.api_item(entry)
+        self.assertEqual((item["level"], item["stats"]), (80, ["Precision", "Healing"]))
 
     def test_wiki_item_reads_name_rarity_and_resolves_the_icon_url(self):
         def wiki(p):
@@ -429,10 +435,10 @@ class Items(unittest.TestCase):
             self.assertEqual(p["titles"], "File:Pic.png")
             return {"query": {"pages": {"2": {"imageinfo": [{"url": "https://w/Pic.png"}]}}}}
         self.assertEqual(g.wiki_item(7, wiki), {"name": "Page (Stat)", "icon": "https://w/Pic.png", "rarity": "Exotic",
-                                               "type": None, "subtype": None, "weightClass": None, "source": "WIKI"})
+                                               "type": None, "subtype": None, "weightClass": None, "level": None, "stats": None, "source": "WIKI"})
 
     def test_item_table_requires_an_entry_for_every_used_id_and_is_written_into_the_catalog(self):
-        entry = {"name": "n", "icon": None, "rarity": None, "type": None, "subtype": None, "weightClass": None, "source": "WIKI"}
+        entry = {"name": "n", "icon": None, "rarity": None, "type": None, "subtype": None, "weightClass": None, "level": None, "stats": None, "source": "WIKI"}
         every = {str(i): entry for i in g.used_item_ids(self.RECIPES, {})}
         self.assertEqual(set(g.item_table(self.RECIPES, {}, {"items": every})), set(every))
         del every["6"]

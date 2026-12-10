@@ -40,7 +40,7 @@ public final class ForgeCatalogItems {
             MysticForgeCatalog.CatalogItem item = catalog.items().get(id);
             if (item == null) continue;
             out.put(id, new ItemRepository.ItemInfo(id, item.name(), item.icon(), 0, item.type(), item.subtype(),
-                    item.rarity(), item.weightClass()));
+                    item.rarity(), item.weightClass(), null, item.level(), item.stats()));
         }
         return out;
     }

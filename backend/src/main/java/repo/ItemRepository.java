@@ -1,6 +1,7 @@
 package repo;
 
 import java.sql.*;
+import java.util.List;
 import java.util.Collection;
 import java.util.HashMap;
 import java.util.Map;
@@ -33,6 +34,10 @@ public class ItemRepository {
         public final String rarity;
         public final String weightClass;
 
+        /** Required item level and the API names of the infix attributes; null when unknown (Mystic Forge catalogue only). */
+        public final Integer level;
+        public final List<String> stats;
+
         /** True when the item is account bound or soulbound on acquire (cannot be sold on the Trading Post); null when not fetched yet. */
         public final Boolean accountBound;
 
@@ -51,6 +56,13 @@ public class ItemRepository {
 
         public ItemInfo(int itemId, String name, String iconUrl, int vendorValue, String type, String subtype,
                         String rarity, String weightClass, Boolean accountBound) {
+            this(itemId, name, iconUrl, vendorValue, type, subtype, rarity, weightClass, accountBound, null, null);
+        }
+
+        public ItemInfo(int itemId, String name, String iconUrl, int vendorValue, String type, String subtype,
+                        String rarity, String weightClass, Boolean accountBound, Integer level, List<String> stats) {
+            this.level = level;
+            this.stats = stats;
             this.accountBound = accountBound;
             this.type = type;
             this.subtype = subtype;
