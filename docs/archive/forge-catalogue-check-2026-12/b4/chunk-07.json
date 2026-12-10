@@ -1,0 +1,2625 @@
+[
+ {
+  "unit": "Recipe: Satchel of Giver's Noble Armor [OTHER]",
+  "recipes": [
+   {
+    "page": "Recipe: Satchel of Giver's Noble Armor (level 65)#recipe1",
+    "served": {
+     "name": "Recipe: Satchel of Giver's Noble Armor",
+     "category": "OTHER",
+     "outcome": "FIXED",
+     "outputCount": 1,
+     "expectedMean": null,
+     "expectedMax": null,
+     "detailLayout": "FULL",
+     "pathLabel": null,
+     "possibleOutputs": [],
+     "categoryIngredients": [],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Recipe%3A_Satchel_of_Giver%27s_Noble_Armor"
+    },
+    "ingredientIdsEmpty": false,
+    "wikiLinkTarget": "Recipe: Satchel of Giver's Noble Armor",
+    "wikiLinkMatchesPage": false,
+    "dropdownSiblings": [
+     {
+      "page": "Recipe: Satchel of Giver's Noble Armor (level 65)#recipe1",
+      "outputItemId": 39457,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Recipe: Satchel of Giver's Noble Armor#recipe1",
+      "outputItemId": 39458,
+      "outcome": "FIXED",
+      "pathLabel": null
+     }
+    ],
+    "sameIngredientsElsewhere": [],
+    "otherTilesSameName": []
+   },
+   {
+    "page": "Recipe: Satchel of Giver's Noble Armor#recipe1",
+    "served": {
+     "name": "Recipe: Satchel of Giver's Noble Armor",
+     "category": "OTHER",
+     "outcome": "FIXED",
+     "outputCount": 1,
+     "expectedMean": null,
+     "expectedMax": null,
+     "detailLayout": "FULL",
+     "pathLabel": null,
+     "possibleOutputs": [],
+     "categoryIngredients": [],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Recipe%3A_Satchel_of_Giver%27s_Noble_Armor"
+    },
+    "ingredientIdsEmpty": false,
+    "wikiLinkTarget": "Recipe: Satchel of Giver's Noble Armor",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [
+     {
+      "page": "Recipe: Satchel of Giver's Noble Armor (level 65)#recipe1",
+      "outputItemId": 39457,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Recipe: Satchel of Giver's Noble Armor#recipe1",
+      "outputItemId": 39458,
+      "outcome": "FIXED",
+      "pathLabel": null
+     }
+    ],
+    "sameIngredientsElsewhere": [],
+    "otherTilesSameName": []
+   }
+  ]
+ },
+ {
+  "unit": "Liquid Aurillium Infusion [OTHER]",
+  "recipes": [
+   {
+    "page": "Liquid Aurillium Infusion#infusion table 1 row 5",
+    "served": {
+     "name": "Liquid Aurillium Infusion",
+     "category": "OTHER",
+     "outcome": "FIXED",
+     "outputCount": 1,
+     "expectedMean": null,
+     "expectedMax": null,
+     "detailLayout": "FULL",
+     "pathLabel": "Vial of Liquid Aurillium + 5 × Mystic Crystal + Glob of Coagulated Mists Essence + Mighty +9 Agony Infusion",
+     "possibleOutputs": [],
+     "categoryIngredients": [],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Liquid_Aurillium_Infusion"
+    },
+    "ingredientIdsEmpty": false,
+    "wikiLinkTarget": "Liquid Aurillium Infusion",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [
+     {
+      "page": "Liquid Aurillium Infusion#infusion table 1 row 5",
+      "outputItemId": 81715,
+      "outcome": "FIXED",
+      "pathLabel": "Vial of Liquid Aurillium + 5 × Mystic Crystal + Glob of Coagulated Mists Essence + Mighty +9 Agony Infusion"
+     },
+     {
+      "page": "Liquid Aurillium Infusion#infusion table 1 row 6",
+      "outputItemId": 81875,
+      "outcome": "FIXED",
+      "pathLabel": "Vial of Liquid Aurillium + 5 × Mystic Crystal + Glob of Coagulated Mists Essence + Precise +9 Agony Infusion"
+     },
+     {
+      "page": "Liquid Aurillium Infusion#infusion table 1 row 4",
+      "outputItemId": 81889,
+      "outcome": "FIXED",
+      "pathLabel": "Vial of Liquid Aurillium + 5 × Mystic Crystal + Glob of Coagulated Mists Essence + Healing +9 Agony Infusion"
+     },
+     {
+      "page": "Liquid Aurillium Infusion#infusion table 1 row 7",
+      "outputItemId": 81918,
+      "outcome": "FIXED",
+      "pathLabel": "Vial of Liquid Aurillium + 5 × Mystic Crystal + Glob of Coagulated Mists Essence + Resilient +9 Agony Infusion"
+     },
+     {
+      "page": "Liquid Aurillium Infusion#infusion table 1 row 8",
+      "outputItemId": 81975,
+      "outcome": "FIXED",
+      "pathLabel": "Vial of Liquid Aurillium + 5 × Mystic Crystal + Glob of Coagulated Mists Essence + Vital +9 Agony Infusion"
+     },
+     {
+      "page": "Liquid Aurillium Infusion#infusion table 1 row 2",
+      "outputItemId": 82006,
+      "outcome": "FIXED",
+      "pathLabel": "Vial of Liquid Aurillium + 5 × Mystic Crystal + Glob of Coagulated Mists Essence + Malign +9 Agony Infusion"
+     },
+     {
+      "page": "Liquid Aurillium Infusion#infusion table 1 row 1",
+      "outputItemId": 86275,
+      "outcome": "FIXED",
+      "pathLabel": "Vial of Liquid Aurillium + 5 × Mystic Crystal + Glob of Coagulated Mists Essence + Mystical +9 Agony Infusion"
+     },
+     {
+      "page": "Liquid Aurillium Infusion#infusion table 1 row 3",
+      "outputItemId": 86291,
+      "outcome": "FIXED",
+      "pathLabel": "Vial of Liquid Aurillium + 5 × Mystic Crystal + Glob of Coagulated Mists Essence + Spiteful +9 Agony Infusion"
+     },
+     {
+      "page": "Liquid Aurillium Infusion#infusion table 2 row 5",
+      "outputItemId": 81715,
+      "outcome": "FIXED",
+      "pathLabel": "5 × Mystic Coin + Anthology of Heroes + 25 × Vial of Powerful Blood"
+     },
+     {
+      "page": "Liquid Aurillium Infusion#infusion table 2 row 6",
+      "outputItemId": 81875,
+      "outcome": "FIXED",
+      "pathLabel": "5 × Mystic Coin + Anthology of Heroes + 25 × Vicious Claw"
+     },
+     {
+      "page": "Liquid Aurillium Infusion#infusion table 2 row 4",
+      "outputItemId": 81889,
+      "outcome": "FIXED",
+      "pathLabel": "5 × Mystic Coin + Anthology of Heroes + 25 × Elaborate Totem"
+     },
+     {
+      "page": "Liquid Aurillium Infusion#infusion table 2 row 7",
+      "outputItemId": 81918,
+      "outcome": "FIXED",
+      "pathLabel": "5 × Mystic Coin + Anthology of Heroes + 25 × Armored Scale"
+     },
+     {
+      "page": "Liquid Aurillium Infusion#infusion table 2 row 8",
+      "outputItemId": 81975,
+      "outcome": "FIXED",
+      "pathLabel": "5 × Mystic Coin + Anthology of Heroes + 25 × Ancient Bone"
+     },
+     {
+      "page": "Liquid Aurillium Infusion#infusion table 2 row 2",
+      "outputItemId": 82006,
+      "outcome": "FIXED",
+      "pathLabel": "5 × Mystic Coin + Anthology of Heroes + 25 × Powerful Venom Sac"
+     },
+     {
+      "page": "Liquid Aurillium Infusion#infusion table 2 row 1",
+      "outputItemId": 86275,
+      "outcome": "FIXED",
+      "pathLabel": "5 × Mystic Coin + Anthology of Heroes + 150 × Leaf Fossil"
+     },
+     {
+      "page": "Liquid Aurillium Infusion#infusion table 2 row 3",
+      "outputItemId": 86291,
+      "outcome": "FIXED",
+      "pathLabel": "5 × Mystic Coin + Anthology of Heroes + 150 × Barbed Thorn"
+     }
+    ],
+    "sameIngredientsElsewhere": [],
+    "otherTilesSameName": []
+   },
+   {
+    "page": "Liquid Aurillium Infusion#infusion table 1 row 6",
+    "served": {
+     "name": "Liquid Aurillium Infusion",
+     "category": "OTHER",
+     "outcome": "FIXED",
+     "outputCount": 1,
+     "expectedMean": null,
+     "expectedMax": null,
+     "detailLayout": "FULL",
+     "pathLabel": "Vial of Liquid Aurillium + 5 × Mystic Crystal + Glob of Coagulated Mists Essence + Precise +9 Agony Infusion",
+     "possibleOutputs": [],
+     "categoryIngredients": [],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Liquid_Aurillium_Infusion"
+    },
+    "ingredientIdsEmpty": false,
+    "wikiLinkTarget": "Liquid Aurillium Infusion",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [
+     {
+      "page": "Liquid Aurillium Infusion#infusion table 1 row 5",
+      "outputItemId": 81715,
+      "outcome": "FIXED",
+      "pathLabel": "Vial of Liquid Aurillium + 5 × Mystic Crystal + Glob of Coagulated Mists Essence + Mighty +9 Agony Infusion"
+     },
+     {
+      "page": "Liquid Aurillium Infusion#infusion table 1 row 6",
+      "outputItemId": 81875,
+      "outcome": "FIXED",
+      "pathLabel": "Vial of Liquid Aurillium + 5 × Mystic Crystal + Glob of Coagulated Mists Essence + Precise +9 Agony Infusion"
+     },
+     {
+      "page": "Liquid Aurillium Infusion#infusion table 1 row 4",
+      "outputItemId": 81889,
+      "outcome": "FIXED",
+      "pathLabel": "Vial of Liquid Aurillium + 5 × Mystic Crystal + Glob of Coagulated Mists Essence + Healing +9 Agony Infusion"
+     },
+     {
+      "page": "Liquid Aurillium Infusion#infusion table 1 row 7",
+      "outputItemId": 81918,
+      "outcome": "FIXED",
+      "pathLabel": "Vial of Liquid Aurillium + 5 × Mystic Crystal + Glob of Coagulated Mists Essence + Resilient +9 Agony Infusion"
+     },
+     {
+      "page": "Liquid Aurillium Infusion#infusion table 1 row 8",
+      "outputItemId": 81975,
+      "outcome": "FIXED",
+      "pathLabel": "Vial of Liquid Aurillium + 5 × Mystic Crystal + Glob of Coagulated Mists Essence + Vital +9 Agony Infusion"
+     },
+     {
+      "page": "Liquid Aurillium Infusion#infusion table 1 row 2",
+      "outputItemId": 82006,
+      "outcome": "FIXED",
+      "pathLabel": "Vial of Liquid Aurillium + 5 × Mystic Crystal + Glob of Coagulated Mists Essence + Malign +9 Agony Infusion"
+     },
+     {
+      "page": "Liquid Aurillium Infusion#infusion table 1 row 1",
+      "outputItemId": 86275,
+      "outcome": "FIXED",
+      "pathLabel": "Vial of Liquid Aurillium + 5 × Mystic Crystal + Glob of Coagulated Mists Essence + Mystical +9 Agony Infusion"
+     },
+     {
+      "page": "Liquid Aurillium Infusion#infusion table 1 row 3",
+      "outputItemId": 86291,
+      "outcome": "FIXED",
+      "pathLabel": "Vial of Liquid Aurillium + 5 × Mystic Crystal + Glob of Coagulated Mists Essence + Spiteful +9 Agony Infusion"
+     },
+     {
+      "page": "Liquid Aurillium Infusion#infusion table 2 row 5",
+      "outputItemId": 81715,
+      "outcome": "FIXED",
+      "pathLabel": "5 × Mystic Coin + Anthology of Heroes + 25 × Vial of Powerful Blood"
+     },
+     {
+      "page": "Liquid Aurillium Infusion#infusion table 2 row 6",
+      "outputItemId": 81875,
+      "outcome": "FIXED",
+      "pathLabel": "5 × Mystic Coin + Anthology of Heroes + 25 × Vicious Claw"
+     },
+     {
+      "page": "Liquid Aurillium Infusion#infusion table 2 row 4",
+      "outputItemId": 81889,
+      "outcome": "FIXED",
+      "pathLabel": "5 × Mystic Coin + Anthology of Heroes + 25 × Elaborate Totem"
+     },
+     {
+      "page": "Liquid Aurillium Infusion#infusion table 2 row 7",
+      "outputItemId": 81918,
+      "outcome": "FIXED",
+      "pathLabel": "5 × Mystic Coin + Anthology of Heroes + 25 × Armored Scale"
+     },
+     {
+      "page": "Liquid Aurillium Infusion#infusion table 2 row 8",
+      "outputItemId": 81975,
+      "outcome": "FIXED",
+      "pathLabel": "5 × Mystic Coin + Anthology of Heroes + 25 × Ancient Bone"
+     },
+     {
+      "page": "Liquid Aurillium Infusion#infusion table 2 row 2",
+      "outputItemId": 82006,
+      "outcome": "FIXED",
+      "pathLabel": "5 × Mystic Coin + Anthology of Heroes + 25 × Powerful Venom Sac"
+     },
+     {
+      "page": "Liquid Aurillium Infusion#infusion table 2 row 1",
+      "outputItemId": 86275,
+      "outcome": "FIXED",
+      "pathLabel": "5 × Mystic Coin + Anthology of Heroes + 150 × Leaf Fossil"
+     },
+     {
+      "page": "Liquid Aurillium Infusion#infusion table 2 row 3",
+      "outputItemId": 86291,
+      "outcome": "FIXED",
+      "pathLabel": "5 × Mystic Coin + Anthology of Heroes + 150 × Barbed Thorn"
+     }
+    ],
+    "sameIngredientsElsewhere": [],
+    "otherTilesSameName": []
+   },
+   {
+    "page": "Liquid Aurillium Infusion#infusion table 1 row 4",
+    "served": {
+     "name": "Liquid Aurillium Infusion",
+     "category": "OTHER",
+     "outcome": "FIXED",
+     "outputCount": 1,
+     "expectedMean": null,
+     "expectedMax": null,
+     "detailLayout": "FULL",
+     "pathLabel": "Vial of Liquid Aurillium + 5 × Mystic Crystal + Glob of Coagulated Mists Essence + Healing +9 Agony Infusion",
+     "possibleOutputs": [],
+     "categoryIngredients": [],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Liquid_Aurillium_Infusion"
+    },
+    "ingredientIdsEmpty": false,
+    "wikiLinkTarget": "Liquid Aurillium Infusion",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [
+     {
+      "page": "Liquid Aurillium Infusion#infusion table 1 row 5",
+      "outputItemId": 81715,
+      "outcome": "FIXED",
+      "pathLabel": "Vial of Liquid Aurillium + 5 × Mystic Crystal + Glob of Coagulated Mists Essence + Mighty +9 Agony Infusion"
+     },
+     {
+      "page": "Liquid Aurillium Infusion#infusion table 1 row 6",
+      "outputItemId": 81875,
+      "outcome": "FIXED",
+      "pathLabel": "Vial of Liquid Aurillium + 5 × Mystic Crystal + Glob of Coagulated Mists Essence + Precise +9 Agony Infusion"
+     },
+     {
+      "page": "Liquid Aurillium Infusion#infusion table 1 row 4",
+      "outputItemId": 81889,
+      "outcome": "FIXED",
+      "pathLabel": "Vial of Liquid Aurillium + 5 × Mystic Crystal + Glob of Coagulated Mists Essence + Healing +9 Agony Infusion"
+     },
+     {
+      "page": "Liquid Aurillium Infusion#infusion table 1 row 7",
+      "outputItemId": 81918,
+      "outcome": "FIXED",
+      "pathLabel": "Vial of Liquid Aurillium + 5 × Mystic Crystal + Glob of Coagulated Mists Essence + Resilient +9 Agony Infusion"
+     },
+     {
+      "page": "Liquid Aurillium Infusion#infusion table 1 row 8",
+      "outputItemId": 81975,
+      "outcome": "FIXED",
+      "pathLabel": "Vial of Liquid Aurillium + 5 × Mystic Crystal + Glob of Coagulated Mists Essence + Vital +9 Agony Infusion"
+     },
+     {
+      "page": "Liquid Aurillium Infusion#infusion table 1 row 2",
+      "outputItemId": 82006,
+      "outcome": "FIXED",
+      "pathLabel": "Vial of Liquid Aurillium + 5 × Mystic Crystal + Glob of Coagulated Mists Essence + Malign +9 Agony Infusion"
+     },
+     {
+      "page": "Liquid Aurillium Infusion#infusion table 1 row 1",
+      "outputItemId": 86275,
+      "outcome": "FIXED",
+      "pathLabel": "Vial of Liquid Aurillium + 5 × Mystic Crystal + Glob of Coagulated Mists Essence + Mystical +9 Agony Infusion"
+     },
+     {
+      "page": "Liquid Aurillium Infusion#infusion table 1 row 3",
+      "outputItemId": 86291,
+      "outcome": "FIXED",
+      "pathLabel": "Vial of Liquid Aurillium + 5 × Mystic Crystal + Glob of Coagulated Mists Essence + Spiteful +9 Agony Infusion"
+     },
+     {
+      "page": "Liquid Aurillium Infusion#infusion table 2 row 5",
+      "outputItemId": 81715,
+      "outcome": "FIXED",
+      "pathLabel": "5 × Mystic Coin + Anthology of Heroes + 25 × Vial of Powerful Blood"
+     },
+     {
+      "page": "Liquid Aurillium Infusion#infusion table 2 row 6",
+      "outputItemId": 81875,
+      "outcome": "FIXED",
+      "pathLabel": "5 × Mystic Coin + Anthology of Heroes + 25 × Vicious Claw"
+     },
+     {
+      "page": "Liquid Aurillium Infusion#infusion table 2 row 4",
+      "outputItemId": 81889,
+      "outcome": "FIXED",
+      "pathLabel": "5 × Mystic Coin + Anthology of Heroes + 25 × Elaborate Totem"
+     },
+     {
+      "page": "Liquid Aurillium Infusion#infusion table 2 row 7",
+      "outputItemId": 81918,
+      "outcome": "FIXED",
+      "pathLabel": "5 × Mystic Coin + Anthology of Heroes + 25 × Armored Scale"
+     },
+     {
+      "page": "Liquid Aurillium Infusion#infusion table 2 row 8",
+      "outputItemId": 81975,
+      "outcome": "FIXED",
+      "pathLabel": "5 × Mystic Coin + Anthology of Heroes + 25 × Ancient Bone"
+     },
+     {
+      "page": "Liquid Aurillium Infusion#infusion table 2 row 2",
+      "outputItemId": 82006,
+      "outcome": "FIXED",
+      "pathLabel": "5 × Mystic Coin + Anthology of Heroes + 25 × Powerful Venom Sac"
+     },
+     {
+      "page": "Liquid Aurillium Infusion#infusion table 2 row 1",
+      "outputItemId": 86275,
+      "outcome": "FIXED",
+      "pathLabel": "5 × Mystic Coin + Anthology of Heroes + 150 × Leaf Fossil"
+     },
+     {
+      "page": "Liquid Aurillium Infusion#infusion table 2 row 3",
+      "outputItemId": 86291,
+      "outcome": "FIXED",
+      "pathLabel": "5 × Mystic Coin + Anthology of Heroes + 150 × Barbed Thorn"
+     }
+    ],
+    "sameIngredientsElsewhere": [],
+    "otherTilesSameName": []
+   },
+   {
+    "page": "Liquid Aurillium Infusion#infusion table 1 row 7",
+    "served": {
+     "name": "Liquid Aurillium Infusion",
+     "category": "OTHER",
+     "outcome": "FIXED",
+     "outputCount": 1,
+     "expectedMean": null,
+     "expectedMax": null,
+     "detailLayout": "FULL",
+     "pathLabel": "Vial of Liquid Aurillium + 5 × Mystic Crystal + Glob of Coagulated Mists Essence + Resilient +9 Agony Infusion",
+     "possibleOutputs": [],
+     "categoryIngredients": [],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Liquid_Aurillium_Infusion"
+    },
+    "ingredientIdsEmpty": false,
+    "wikiLinkTarget": "Liquid Aurillium Infusion",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [
+     {
+      "page": "Liquid Aurillium Infusion#infusion table 1 row 5",
+      "outputItemId": 81715,
+      "outcome": "FIXED",
+      "pathLabel": "Vial of Liquid Aurillium + 5 × Mystic Crystal + Glob of Coagulated Mists Essence + Mighty +9 Agony Infusion"
+     },
+     {
+      "page": "Liquid Aurillium Infusion#infusion table 1 row 6",
+      "outputItemId": 81875,
+      "outcome": "FIXED",
+      "pathLabel": "Vial of Liquid Aurillium + 5 × Mystic Crystal + Glob of Coagulated Mists Essence + Precise +9 Agony Infusion"
+     },
+     {
+      "page": "Liquid Aurillium Infusion#infusion table 1 row 4",
+      "outputItemId": 81889,
+      "outcome": "FIXED",
+      "pathLabel": "Vial of Liquid Aurillium + 5 × Mystic Crystal + Glob of Coagulated Mists Essence + Healing +9 Agony Infusion"
+     },
+     {
+      "page": "Liquid Aurillium Infusion#infusion table 1 row 7",
+      "outputItemId": 81918,
+      "outcome": "FIXED",
+      "pathLabel": "Vial of Liquid Aurillium + 5 × Mystic Crystal + Glob of Coagulated Mists Essence + Resilient +9 Agony Infusion"
+     },
+     {
+      "page": "Liquid Aurillium Infusion#infusion table 1 row 8",
+      "outputItemId": 81975,
+      "outcome": "FIXED",
+      "pathLabel": "Vial of Liquid Aurillium + 5 × Mystic Crystal + Glob of Coagulated Mists Essence + Vital +9 Agony Infusion"
+     },
+     {
+      "page": "Liquid Aurillium Infusion#infusion table 1 row 2",
+      "outputItemId": 82006,
+      "outcome": "FIXED",
+      "pathLabel": "Vial of Liquid Aurillium + 5 × Mystic Crystal + Glob of Coagulated Mists Essence + Malign +9 Agony Infusion"
+     },
+     {
+      "page": "Liquid Aurillium Infusion#infusion table 1 row 1",
+      "outputItemId": 86275,
+      "outcome": "FIXED",
+      "pathLabel": "Vial of Liquid Aurillium + 5 × Mystic Crystal + Glob of Coagulated Mists Essence + Mystical +9 Agony Infusion"
+     },
+     {
+      "page": "Liquid Aurillium Infusion#infusion table 1 row 3",
+      "outputItemId": 86291,
+      "outcome": "FIXED",
+      "pathLabel": "Vial of Liquid Aurillium + 5 × Mystic Crystal + Glob of Coagulated Mists Essence + Spiteful +9 Agony Infusion"
+     },
+     {
+      "page": "Liquid Aurillium Infusion#infusion table 2 row 5",
+      "outputItemId": 81715,
+      "outcome": "FIXED",
+      "pathLabel": "5 × Mystic Coin + Anthology of Heroes + 25 × Vial of Powerful Blood"
+     },
+     {
+      "page": "Liquid Aurillium Infusion#infusion table 2 row 6",
+      "outputItemId": 81875,
+      "outcome": "FIXED",
+      "pathLabel": "5 × Mystic Coin + Anthology of Heroes + 25 × Vicious Claw"
+     },
+     {
+      "page": "Liquid Aurillium Infusion#infusion table 2 row 4",
+      "outputItemId": 81889,
+      "outcome": "FIXED",
+      "pathLabel": "5 × Mystic Coin + Anthology of Heroes + 25 × Elaborate Totem"
+     },
+     {
+      "page": "Liquid Aurillium Infusion#infusion table 2 row 7",
+      "outputItemId": 81918,
+      "outcome": "FIXED",
+      "pathLabel": "5 × Mystic Coin + Anthology of Heroes + 25 × Armored Scale"
+     },
+     {
+      "page": "Liquid Aurillium Infusion#infusion table 2 row 8",
+      "outputItemId": 81975,
+      "outcome": "FIXED",
+      "pathLabel": "5 × Mystic Coin + Anthology of Heroes + 25 × Ancient Bone"
+     },
+     {
+      "page": "Liquid Aurillium Infusion#infusion table 2 row 2",
+      "outputItemId": 82006,
+      "outcome": "FIXED",
+      "pathLabel": "5 × Mystic Coin + Anthology of Heroes + 25 × Powerful Venom Sac"
+     },
+     {
+      "page": "Liquid Aurillium Infusion#infusion table 2 row 1",
+      "outputItemId": 86275,
+      "outcome": "FIXED",
+      "pathLabel": "5 × Mystic Coin + Anthology of Heroes + 150 × Leaf Fossil"
+     },
+     {
+      "page": "Liquid Aurillium Infusion#infusion table 2 row 3",
+      "outputItemId": 86291,
+      "outcome": "FIXED",
+      "pathLabel": "5 × Mystic Coin + Anthology of Heroes + 150 × Barbed Thorn"
+     }
+    ],
+    "sameIngredientsElsewhere": [],
+    "otherTilesSameName": []
+   },
+   {
+    "page": "Liquid Aurillium Infusion#infusion table 1 row 8",
+    "served": {
+     "name": "Liquid Aurillium Infusion",
+     "category": "OTHER",
+     "outcome": "FIXED",
+     "outputCount": 1,
+     "expectedMean": null,
+     "expectedMax": null,
+     "detailLayout": "FULL",
+     "pathLabel": "Vial of Liquid Aurillium + 5 × Mystic Crystal + Glob of Coagulated Mists Essence + Vital +9 Agony Infusion",
+     "possibleOutputs": [],
+     "categoryIngredients": [],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Liquid_Aurillium_Infusion"
+    },
+    "ingredientIdsEmpty": false,
+    "wikiLinkTarget": "Liquid Aurillium Infusion",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [
+     {
+      "page": "Liquid Aurillium Infusion#infusion table 1 row 5",
+      "outputItemId": 81715,
+      "outcome": "FIXED",
+      "pathLabel": "Vial of Liquid Aurillium + 5 × Mystic Crystal + Glob of Coagulated Mists Essence + Mighty +9 Agony Infusion"
+     },
+     {
+      "page": "Liquid Aurillium Infusion#infusion table 1 row 6",
+      "outputItemId": 81875,
+      "outcome": "FIXED",
+      "pathLabel": "Vial of Liquid Aurillium + 5 × Mystic Crystal + Glob of Coagulated Mists Essence + Precise +9 Agony Infusion"
+     },
+     {
+      "page": "Liquid Aurillium Infusion#infusion table 1 row 4",
+      "outputItemId": 81889,
+      "outcome": "FIXED",
+      "pathLabel": "Vial of Liquid Aurillium + 5 × Mystic Crystal + Glob of Coagulated Mists Essence + Healing +9 Agony Infusion"
+     },
+     {
+      "page": "Liquid Aurillium Infusion#infusion table 1 row 7",
+      "outputItemId": 81918,
+      "outcome": "FIXED",
+      "pathLabel": "Vial of Liquid Aurillium + 5 × Mystic Crystal + Glob of Coagulated Mists Essence + Resilient +9 Agony Infusion"
+     },
+     {
+      "page": "Liquid Aurillium Infusion#infusion table 1 row 8",
+      "outputItemId": 81975,
+      "outcome": "FIXED",
+      "pathLabel": "Vial of Liquid Aurillium + 5 × Mystic Crystal + Glob of Coagulated Mists Essence + Vital +9 Agony Infusion"
+     },
+     {
+      "page": "Liquid Aurillium Infusion#infusion table 1 row 2",
+      "outputItemId": 82006,
+      "outcome": "FIXED",
+      "pathLabel": "Vial of Liquid Aurillium + 5 × Mystic Crystal + Glob of Coagulated Mists Essence + Malign +9 Agony Infusion"
+     },
+     {
+      "page": "Liquid Aurillium Infusion#infusion table 1 row 1",
+      "outputItemId": 86275,
+      "outcome": "FIXED",
+      "pathLabel": "Vial of Liquid Aurillium + 5 × Mystic Crystal + Glob of Coagulated Mists Essence + Mystical +9 Agony Infusion"
+     },
+     {
+      "page": "Liquid Aurillium Infusion#infusion table 1 row 3",
+      "outputItemId": 86291,
+      "outcome": "FIXED",
+      "pathLabel": "Vial of Liquid Aurillium + 5 × Mystic Crystal + Glob of Coagulated Mists Essence + Spiteful +9 Agony Infusion"
+     },
+     {
+      "page": "Liquid Aurillium Infusion#infusion table 2 row 5",
+      "outputItemId": 81715,
+      "outcome": "FIXED",
+      "pathLabel": "5 × Mystic Coin + Anthology of Heroes + 25 × Vial of Powerful Blood"
+     },
+     {
+      "page": "Liquid Aurillium Infusion#infusion table 2 row 6",
+      "outputItemId": 81875,
+      "outcome": "FIXED",
+      "pathLabel": "5 × Mystic Coin + Anthology of Heroes + 25 × Vicious Claw"
+     },
+     {
+      "page": "Liquid Aurillium Infusion#infusion table 2 row 4",
+      "outputItemId": 81889,
+      "outcome": "FIXED",
+      "pathLabel": "5 × Mystic Coin + Anthology of Heroes + 25 × Elaborate Totem"
+     },
+     {
+      "page": "Liquid Aurillium Infusion#infusion table 2 row 7",
+      "outputItemId": 81918,
+      "outcome": "FIXED",
+      "pathLabel": "5 × Mystic Coin + Anthology of Heroes + 25 × Armored Scale"
+     },
+     {
+      "page": "Liquid Aurillium Infusion#infusion table 2 row 8",
+      "outputItemId": 81975,
+      "outcome": "FIXED",
+      "pathLabel": "5 × Mystic Coin + Anthology of Heroes + 25 × Ancient Bone"
+     },
+     {
+      "page": "Liquid Aurillium Infusion#infusion table 2 row 2",
+      "outputItemId": 82006,
+      "outcome": "FIXED",
+      "pathLabel": "5 × Mystic Coin + Anthology of Heroes + 25 × Powerful Venom Sac"
+     },
+     {
+      "page": "Liquid Aurillium Infusion#infusion table 2 row 1",
+      "outputItemId": 86275,
+      "outcome": "FIXED",
+      "pathLabel": "5 × Mystic Coin + Anthology of Heroes + 150 × Leaf Fossil"
+     },
+     {
+      "page": "Liquid Aurillium Infusion#infusion table 2 row 3",
+      "outputItemId": 86291,
+      "outcome": "FIXED",
+      "pathLabel": "5 × Mystic Coin + Anthology of Heroes + 150 × Barbed Thorn"
+     }
+    ],
+    "sameIngredientsElsewhere": [],
+    "otherTilesSameName": []
+   },
+   {
+    "page": "Liquid Aurillium Infusion#infusion table 1 row 2",
+    "served": {
+     "name": "Liquid Aurillium Infusion",
+     "category": "OTHER",
+     "outcome": "FIXED",
+     "outputCount": 1,
+     "expectedMean": null,
+     "expectedMax": null,
+     "detailLayout": "FULL",
+     "pathLabel": "Vial of Liquid Aurillium + 5 × Mystic Crystal + Glob of Coagulated Mists Essence + Malign +9 Agony Infusion",
+     "possibleOutputs": [],
+     "categoryIngredients": [],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Liquid_Aurillium_Infusion"
+    },
+    "ingredientIdsEmpty": false,
+    "wikiLinkTarget": "Liquid Aurillium Infusion",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [
+     {
+      "page": "Liquid Aurillium Infusion#infusion table 1 row 5",
+      "outputItemId": 81715,
+      "outcome": "FIXED",
+      "pathLabel": "Vial of Liquid Aurillium + 5 × Mystic Crystal + Glob of Coagulated Mists Essence + Mighty +9 Agony Infusion"
+     },
+     {
+      "page": "Liquid Aurillium Infusion#infusion table 1 row 6",
+      "outputItemId": 81875,
+      "outcome": "FIXED",
+      "pathLabel": "Vial of Liquid Aurillium + 5 × Mystic Crystal + Glob of Coagulated Mists Essence + Precise +9 Agony Infusion"
+     },
+     {
+      "page": "Liquid Aurillium Infusion#infusion table 1 row 4",
+      "outputItemId": 81889,
+      "outcome": "FIXED",
+      "pathLabel": "Vial of Liquid Aurillium + 5 × Mystic Crystal + Glob of Coagulated Mists Essence + Healing +9 Agony Infusion"
+     },
+     {
+      "page": "Liquid Aurillium Infusion#infusion table 1 row 7",
+      "outputItemId": 81918,
+      "outcome": "FIXED",
+      "pathLabel": "Vial of Liquid Aurillium + 5 × Mystic Crystal + Glob of Coagulated Mists Essence + Resilient +9 Agony Infusion"
+     },
+     {
+      "page": "Liquid Aurillium Infusion#infusion table 1 row 8",
+      "outputItemId": 81975,
+      "outcome": "FIXED",
+      "pathLabel": "Vial of Liquid Aurillium + 5 × Mystic Crystal + Glob of Coagulated Mists Essence + Vital +9 Agony Infusion"
+     },
+     {
+      "page": "Liquid Aurillium Infusion#infusion table 1 row 2",
+      "outputItemId": 82006,
+      "outcome": "FIXED",
+      "pathLabel": "Vial of Liquid Aurillium + 5 × Mystic Crystal + Glob of Coagulated Mists Essence + Malign +9 Agony Infusion"
+     },
+     {
+      "page": "Liquid Aurillium Infusion#infusion table 1 row 1",
+      "outputItemId": 86275,
+      "outcome": "FIXED",
+      "pathLabel": "Vial of Liquid Aurillium + 5 × Mystic Crystal + Glob of Coagulated Mists Essence + Mystical +9 Agony Infusion"
+     },
+     {
+      "page": "Liquid Aurillium Infusion#infusion table 1 row 3",
+      "outputItemId": 86291,
+      "outcome": "FIXED",
+      "pathLabel": "Vial of Liquid Aurillium + 5 × Mystic Crystal + Glob of Coagulated Mists Essence + Spiteful +9 Agony Infusion"
+     },
+     {
+      "page": "Liquid Aurillium Infusion#infusion table 2 row 5",
+      "outputItemId": 81715,
+      "outcome": "FIXED",
+      "pathLabel": "5 × Mystic Coin + Anthology of Heroes + 25 × Vial of Powerful Blood"
+     },
+     {
+      "page": "Liquid Aurillium Infusion#infusion table 2 row 6",
+      "outputItemId": 81875,
+      "outcome": "FIXED",
+      "pathLabel": "5 × Mystic Coin + Anthology of Heroes + 25 × Vicious Claw"
+     },
+     {
+      "page": "Liquid Aurillium Infusion#infusion table 2 row 4",
+      "outputItemId": 81889,
+      "outcome": "FIXED",
+      "pathLabel": "5 × Mystic Coin + Anthology of Heroes + 25 × Elaborate Totem"
+     },
+     {
+      "page": "Liquid Aurillium Infusion#infusion table 2 row 7",
+      "outputItemId": 81918,
+      "outcome": "FIXED",
+      "pathLabel": "5 × Mystic Coin + Anthology of Heroes + 25 × Armored Scale"
+     },
+     {
+      "page": "Liquid Aurillium Infusion#infusion table 2 row 8",
+      "outputItemId": 81975,
+      "outcome": "FIXED",
+      "pathLabel": "5 × Mystic Coin + Anthology of Heroes + 25 × Ancient Bone"
+     },
+     {
+      "page": "Liquid Aurillium Infusion#infusion table 2 row 2",
+      "outputItemId": 82006,
+      "outcome": "FIXED",
+      "pathLabel": "5 × Mystic Coin + Anthology of Heroes + 25 × Powerful Venom Sac"
+     },
+     {
+      "page": "Liquid Aurillium Infusion#infusion table 2 row 1",
+      "outputItemId": 86275,
+      "outcome": "FIXED",
+      "pathLabel": "5 × Mystic Coin + Anthology of Heroes + 150 × Leaf Fossil"
+     },
+     {
+      "page": "Liquid Aurillium Infusion#infusion table 2 row 3",
+      "outputItemId": 86291,
+      "outcome": "FIXED",
+      "pathLabel": "5 × Mystic Coin + Anthology of Heroes + 150 × Barbed Thorn"
+     }
+    ],
+    "sameIngredientsElsewhere": [],
+    "otherTilesSameName": []
+   },
+   {
+    "page": "Liquid Aurillium Infusion#infusion table 1 row 1",
+    "served": {
+     "name": "Liquid Aurillium Infusion",
+     "category": "OTHER",
+     "outcome": "FIXED",
+     "outputCount": 1,
+     "expectedMean": null,
+     "expectedMax": null,
+     "detailLayout": "FULL",
+     "pathLabel": "Vial of Liquid Aurillium + 5 × Mystic Crystal + Glob of Coagulated Mists Essence + Mystical +9 Agony Infusion",
+     "possibleOutputs": [],
+     "categoryIngredients": [],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Liquid_Aurillium_Infusion"
+    },
+    "ingredientIdsEmpty": false,
+    "wikiLinkTarget": "Liquid Aurillium Infusion",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [
+     {
+      "page": "Liquid Aurillium Infusion#infusion table 1 row 5",
+      "outputItemId": 81715,
+      "outcome": "FIXED",
+      "pathLabel": "Vial of Liquid Aurillium + 5 × Mystic Crystal + Glob of Coagulated Mists Essence + Mighty +9 Agony Infusion"
+     },
+     {
+      "page": "Liquid Aurillium Infusion#infusion table 1 row 6",
+      "outputItemId": 81875,
+      "outcome": "FIXED",
+      "pathLabel": "Vial of Liquid Aurillium + 5 × Mystic Crystal + Glob of Coagulated Mists Essence + Precise +9 Agony Infusion"
+     },
+     {
+      "page": "Liquid Aurillium Infusion#infusion table 1 row 4",
+      "outputItemId": 81889,
+      "outcome": "FIXED",
+      "pathLabel": "Vial of Liquid Aurillium + 5 × Mystic Crystal + Glob of Coagulated Mists Essence + Healing +9 Agony Infusion"
+     },
+     {
+      "page": "Liquid Aurillium Infusion#infusion table 1 row 7",
+      "outputItemId": 81918,
+      "outcome": "FIXED",
+      "pathLabel": "Vial of Liquid Aurillium + 5 × Mystic Crystal + Glob of Coagulated Mists Essence + Resilient +9 Agony Infusion"
+     },
+     {
+      "page": "Liquid Aurillium Infusion#infusion table 1 row 8",
+      "outputItemId": 81975,
+      "outcome": "FIXED",
+      "pathLabel": "Vial of Liquid Aurillium + 5 × Mystic Crystal + Glob of Coagulated Mists Essence + Vital +9 Agony Infusion"
+     },
+     {
+      "page": "Liquid Aurillium Infusion#infusion table 1 row 2",
+      "outputItemId": 82006,
+      "outcome": "FIXED",
+      "pathLabel": "Vial of Liquid Aurillium + 5 × Mystic Crystal + Glob of Coagulated Mists Essence + Malign +9 Agony Infusion"
+     },
+     {
+      "page": "Liquid Aurillium Infusion#infusion table 1 row 1",
+      "outputItemId": 86275,
+      "outcome": "FIXED",
+      "pathLabel": "Vial of Liquid Aurillium + 5 × Mystic Crystal + Glob of Coagulated Mists Essence + Mystical +9 Agony Infusion"
+     },
+     {
+      "page": "Liquid Aurillium Infusion#infusion table 1 row 3",
+      "outputItemId": 86291,
+      "outcome": "FIXED",
+      "pathLabel": "Vial of Liquid Aurillium + 5 × Mystic Crystal + Glob of Coagulated Mists Essence + Spiteful +9 Agony Infusion"
+     },
+     {
+      "page": "Liquid Aurillium Infusion#infusion table 2 row 5",
+      "outputItemId": 81715,
+      "outcome": "FIXED",
+      "pathLabel": "5 × Mystic Coin + Anthology of Heroes + 25 × Vial of Powerful Blood"
+     },
+     {
+      "page": "Liquid Aurillium Infusion#infusion table 2 row 6",
+      "outputItemId": 81875,
+      "outcome": "FIXED",
+      "pathLabel": "5 × Mystic Coin + Anthology of Heroes + 25 × Vicious Claw"
+     },
+     {
+      "page": "Liquid Aurillium Infusion#infusion table 2 row 4",
+      "outputItemId": 81889,
+      "outcome": "FIXED",
+      "pathLabel": "5 × Mystic Coin + Anthology of Heroes + 25 × Elaborate Totem"
+     },
+     {
+      "page": "Liquid Aurillium Infusion#infusion table 2 row 7",
+      "outputItemId": 81918,
+      "outcome": "FIXED",
+      "pathLabel": "5 × Mystic Coin + Anthology of Heroes + 25 × Armored Scale"
+     },
+     {
+      "page": "Liquid Aurillium Infusion#infusion table 2 row 8",
+      "outputItemId": 81975,
+      "outcome": "FIXED",
+      "pathLabel": "5 × Mystic Coin + Anthology of Heroes + 25 × Ancient Bone"
+     },
+     {
+      "page": "Liquid Aurillium Infusion#infusion table 2 row 2",
+      "outputItemId": 82006,
+      "outcome": "FIXED",
+      "pathLabel": "5 × Mystic Coin + Anthology of Heroes + 25 × Powerful Venom Sac"
+     },
+     {
+      "page": "Liquid Aurillium Infusion#infusion table 2 row 1",
+      "outputItemId": 86275,
+      "outcome": "FIXED",
+      "pathLabel": "5 × Mystic Coin + Anthology of Heroes + 150 × Leaf Fossil"
+     },
+     {
+      "page": "Liquid Aurillium Infusion#infusion table 2 row 3",
+      "outputItemId": 86291,
+      "outcome": "FIXED",
+      "pathLabel": "5 × Mystic Coin + Anthology of Heroes + 150 × Barbed Thorn"
+     }
+    ],
+    "sameIngredientsElsewhere": [],
+    "otherTilesSameName": []
+   },
+   {
+    "page": "Liquid Aurillium Infusion#infusion table 1 row 3",
+    "served": {
+     "name": "Liquid Aurillium Infusion",
+     "category": "OTHER",
+     "outcome": "FIXED",
+     "outputCount": 1,
+     "expectedMean": null,
+     "expectedMax": null,
+     "detailLayout": "FULL",
+     "pathLabel": "Vial of Liquid Aurillium + 5 × Mystic Crystal + Glob of Coagulated Mists Essence + Spiteful +9 Agony Infusion",
+     "possibleOutputs": [],
+     "categoryIngredients": [],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Liquid_Aurillium_Infusion"
+    },
+    "ingredientIdsEmpty": false,
+    "wikiLinkTarget": "Liquid Aurillium Infusion",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [
+     {
+      "page": "Liquid Aurillium Infusion#infusion table 1 row 5",
+      "outputItemId": 81715,
+      "outcome": "FIXED",
+      "pathLabel": "Vial of Liquid Aurillium + 5 × Mystic Crystal + Glob of Coagulated Mists Essence + Mighty +9 Agony Infusion"
+     },
+     {
+      "page": "Liquid Aurillium Infusion#infusion table 1 row 6",
+      "outputItemId": 81875,
+      "outcome": "FIXED",
+      "pathLabel": "Vial of Liquid Aurillium + 5 × Mystic Crystal + Glob of Coagulated Mists Essence + Precise +9 Agony Infusion"
+     },
+     {
+      "page": "Liquid Aurillium Infusion#infusion table 1 row 4",
+      "outputItemId": 81889,
+      "outcome": "FIXED",
+      "pathLabel": "Vial of Liquid Aurillium + 5 × Mystic Crystal + Glob of Coagulated Mists Essence + Healing +9 Agony Infusion"
+     },
+     {
+      "page": "Liquid Aurillium Infusion#infusion table 1 row 7",
+      "outputItemId": 81918,
+      "outcome": "FIXED",
+      "pathLabel": "Vial of Liquid Aurillium + 5 × Mystic Crystal + Glob of Coagulated Mists Essence + Resilient +9 Agony Infusion"
+     },
+     {
+      "page": "Liquid Aurillium Infusion#infusion table 1 row 8",
+      "outputItemId": 81975,
+      "outcome": "FIXED",
+      "pathLabel": "Vial of Liquid Aurillium + 5 × Mystic Crystal + Glob of Coagulated Mists Essence + Vital +9 Agony Infusion"
+     },
+     {
+      "page": "Liquid Aurillium Infusion#infusion table 1 row 2",
+      "outputItemId": 82006,
+      "outcome": "FIXED",
+      "pathLabel": "Vial of Liquid Aurillium + 5 × Mystic Crystal + Glob of Coagulated Mists Essence + Malign +9 Agony Infusion"
+     },
+     {
+      "page": "Liquid Aurillium Infusion#infusion table 1 row 1",
+      "outputItemId": 86275,
+      "outcome": "FIXED",
+      "pathLabel": "Vial of Liquid Aurillium + 5 × Mystic Crystal + Glob of Coagulated Mists Essence + Mystical +9 Agony Infusion"
+     },
+     {
+      "page": "Liquid Aurillium Infusion#infusion table 1 row 3",
+      "outputItemId": 86291,
+      "outcome": "FIXED",
+      "pathLabel": "Vial of Liquid Aurillium + 5 × Mystic Crystal + Glob of Coagulated Mists Essence + Spiteful +9 Agony Infusion"
+     },
+     {
+      "page": "Liquid Aurillium Infusion#infusion table 2 row 5",
+      "outputItemId": 81715,
+      "outcome": "FIXED",
+      "pathLabel": "5 × Mystic Coin + Anthology of Heroes + 25 × Vial of Powerful Blood"
+     },
+     {
+      "page": "Liquid Aurillium Infusion#infusion table 2 row 6",
+      "outputItemId": 81875,
+      "outcome": "FIXED",
+      "pathLabel": "5 × Mystic Coin + Anthology of Heroes + 25 × Vicious Claw"
+     },
+     {
+      "page": "Liquid Aurillium Infusion#infusion table 2 row 4",
+      "outputItemId": 81889,
+      "outcome": "FIXED",
+      "pathLabel": "5 × Mystic Coin + Anthology of Heroes + 25 × Elaborate Totem"
+     },
+     {
+      "page": "Liquid Aurillium Infusion#infusion table 2 row 7",
+      "outputItemId": 81918,
+      "outcome": "FIXED",
+      "pathLabel": "5 × Mystic Coin + Anthology of Heroes + 25 × Armored Scale"
+     },
+     {
+      "page": "Liquid Aurillium Infusion#infusion table 2 row 8",
+      "outputItemId": 81975,
+      "outcome": "FIXED",
+      "pathLabel": "5 × Mystic Coin + Anthology of Heroes + 25 × Ancient Bone"
+     },
+     {
+      "page": "Liquid Aurillium Infusion#infusion table 2 row 2",
+      "outputItemId": 82006,
+      "outcome": "FIXED",
+      "pathLabel": "5 × Mystic Coin + Anthology of Heroes + 25 × Powerful Venom Sac"
+     },
+     {
+      "page": "Liquid Aurillium Infusion#infusion table 2 row 1",
+      "outputItemId": 86275,
+      "outcome": "FIXED",
+      "pathLabel": "5 × Mystic Coin + Anthology of Heroes + 150 × Leaf Fossil"
+     },
+     {
+      "page": "Liquid Aurillium Infusion#infusion table 2 row 3",
+      "outputItemId": 86291,
+      "outcome": "FIXED",
+      "pathLabel": "5 × Mystic Coin + Anthology of Heroes + 150 × Barbed Thorn"
+     }
+    ],
+    "sameIngredientsElsewhere": [],
+    "otherTilesSameName": []
+   },
+   {
+    "page": "Liquid Aurillium Infusion#infusion table 2 row 5",
+    "served": {
+     "name": "Liquid Aurillium Infusion",
+     "category": "OTHER",
+     "outcome": "FIXED",
+     "outputCount": 1,
+     "expectedMean": null,
+     "expectedMax": null,
+     "detailLayout": "COMPACT",
+     "pathLabel": "5 × Mystic Coin + Anthology of Heroes + 25 × Vial of Powerful Blood",
+     "possibleOutputs": [],
+     "categoryIngredients": [
+      "Liquid Aurillium Infusion"
+     ],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Liquid_Aurillium_Infusion"
+    },
+    "ingredientIdsEmpty": false,
+    "wikiLinkTarget": "Liquid Aurillium Infusion",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [
+     {
+      "page": "Liquid Aurillium Infusion#infusion table 1 row 5",
+      "outputItemId": 81715,
+      "outcome": "FIXED",
+      "pathLabel": "Vial of Liquid Aurillium + 5 × Mystic Crystal + Glob of Coagulated Mists Essence + Mighty +9 Agony Infusion"
+     },
+     {
+      "page": "Liquid Aurillium Infusion#infusion table 1 row 6",
+      "outputItemId": 81875,
+      "outcome": "FIXED",
+      "pathLabel": "Vial of Liquid Aurillium + 5 × Mystic Crystal + Glob of Coagulated Mists Essence + Precise +9 Agony Infusion"
+     },
+     {
+      "page": "Liquid Aurillium Infusion#infusion table 1 row 4",
+      "outputItemId": 81889,
+      "outcome": "FIXED",
+      "pathLabel": "Vial of Liquid Aurillium + 5 × Mystic Crystal + Glob of Coagulated Mists Essence + Healing +9 Agony Infusion"
+     },
+     {
+      "page": "Liquid Aurillium Infusion#infusion table 1 row 7",
+      "outputItemId": 81918,
+      "outcome": "FIXED",
+      "pathLabel": "Vial of Liquid Aurillium + 5 × Mystic Crystal + Glob of Coagulated Mists Essence + Resilient +9 Agony Infusion"
+     },
+     {
+      "page": "Liquid Aurillium Infusion#infusion table 1 row 8",
+      "outputItemId": 81975,
+      "outcome": "FIXED",
+      "pathLabel": "Vial of Liquid Aurillium + 5 × Mystic Crystal + Glob of Coagulated Mists Essence + Vital +9 Agony Infusion"
+     },
+     {
+      "page": "Liquid Aurillium Infusion#infusion table 1 row 2",
+      "outputItemId": 82006,
+      "outcome": "FIXED",
+      "pathLabel": "Vial of Liquid Aurillium + 5 × Mystic Crystal + Glob of Coagulated Mists Essence + Malign +9 Agony Infusion"
+     },
+     {
+      "page": "Liquid Aurillium Infusion#infusion table 1 row 1",
+      "outputItemId": 86275,
+      "outcome": "FIXED",
+      "pathLabel": "Vial of Liquid Aurillium + 5 × Mystic Crystal + Glob of Coagulated Mists Essence + Mystical +9 Agony Infusion"
+     },
+     {
+      "page": "Liquid Aurillium Infusion#infusion table 1 row 3",
+      "outputItemId": 86291,
+      "outcome": "FIXED",
+      "pathLabel": "Vial of Liquid Aurillium + 5 × Mystic Crystal + Glob of Coagulated Mists Essence + Spiteful +9 Agony Infusion"
+     },
+     {
+      "page": "Liquid Aurillium Infusion#infusion table 2 row 5",
+      "outputItemId": 81715,
+      "outcome": "FIXED",
+      "pathLabel": "5 × Mystic Coin + Anthology of Heroes + 25 × Vial of Powerful Blood"
+     },
+     {
+      "page": "Liquid Aurillium Infusion#infusion table 2 row 6",
+      "outputItemId": 81875,
+      "outcome": "FIXED",
+      "pathLabel": "5 × Mystic Coin + Anthology of Heroes + 25 × Vicious Claw"
+     },
+     {
+      "page": "Liquid Aurillium Infusion#infusion table 2 row 4",
+      "outputItemId": 81889,
+      "outcome": "FIXED",
+      "pathLabel": "5 × Mystic Coin + Anthology of Heroes + 25 × Elaborate Totem"
+     },
+     {
+      "page": "Liquid Aurillium Infusion#infusion table 2 row 7",
+      "outputItemId": 81918,
+      "outcome": "FIXED",
+      "pathLabel": "5 × Mystic Coin + Anthology of Heroes + 25 × Armored Scale"
+     },
+     {
+      "page": "Liquid Aurillium Infusion#infusion table 2 row 8",
+      "outputItemId": 81975,
+      "outcome": "FIXED",
+      "pathLabel": "5 × Mystic Coin + Anthology of Heroes + 25 × Ancient Bone"
+     },
+     {
+      "page": "Liquid Aurillium Infusion#infusion table 2 row 2",
+      "outputItemId": 82006,
+      "outcome": "FIXED",
+      "pathLabel": "5 × Mystic Coin + Anthology of Heroes + 25 × Powerful Venom Sac"
+     },
+     {
+      "page": "Liquid Aurillium Infusion#infusion table 2 row 1",
+      "outputItemId": 86275,
+      "outcome": "FIXED",
+      "pathLabel": "5 × Mystic Coin + Anthology of Heroes + 150 × Leaf Fossil"
+     },
+     {
+      "page": "Liquid Aurillium Infusion#infusion table 2 row 3",
+      "outputItemId": 86291,
+      "outcome": "FIXED",
+      "pathLabel": "5 × Mystic Coin + Anthology of Heroes + 150 × Barbed Thorn"
+     }
+    ],
+    "sameIngredientsElsewhere": [
+     "Ghostly Infusion#infusion table 1 row 5",
+     "Moto's Unstable Bauble Infusion: Red#infusion table 1 row 5",
+     "Moto's Unstable Bauble Infusion: Blue#infusion table 1 row 5",
+     "Crystal Infusion#infusion table 1 row 5",
+     "Peerless Infusion#infusion table 1 row 5",
+     "Deldrimor Stoneskin Infusion#infusion table 1 row 5",
+     "Jormag Left Eye Infusion#infusion table 1 row 5",
+     "Jormag Right Eye Infusion#infusion table 1 row 5",
+     "Primordus Right Eye Infusion#infusion table 1 row 5",
+     "Primordus Left Eye Infusion#infusion table 1 row 5",
+     "Possession Infusion#infusion table 1 row 5",
+     "Arcane Flow Infusion#infusion table 1 row 5",
+     "Jotun Infusion#infusion table 1 row 5",
+     "Bloodstone Infusion#infusion table 1 row 5",
+     "Polyluminescent Undulating Infusion (Teal)#infusion table 2 row 5",
+     "Queen Bee Infusion#infusion table 2 row 5",
+     "Polyluminescent Undulating Infusion (Green)#infusion table 2 row 5",
+     "Chak Infusion#infusion table 2 row 5",
+     "Polyluminescent Undulating Infusion (Orange)#infusion table 2 row 5",
+     "Polyluminescent Undulating Infusion (Black)#infusion table 2 row 5"
+    ],
+    "otherTilesSameName": []
+   },
+   {
+    "page": "Liquid Aurillium Infusion#infusion table 2 row 6",
+    "served": {
+     "name": "Liquid Aurillium Infusion",
+     "category": "OTHER",
+     "outcome": "FIXED",
+     "outputCount": 1,
+     "expectedMean": null,
+     "expectedMax": null,
+     "detailLayout": "COMPACT",
+     "pathLabel": "5 × Mystic Coin + Anthology of Heroes + 25 × Vicious Claw",
+     "possibleOutputs": [],
+     "categoryIngredients": [
+      "Liquid Aurillium Infusion"
+     ],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Liquid_Aurillium_Infusion"
+    },
+    "ingredientIdsEmpty": false,
+    "wikiLinkTarget": "Liquid Aurillium Infusion",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [
+     {
+      "page": "Liquid Aurillium Infusion#infusion table 1 row 5",
+      "outputItemId": 81715,
+      "outcome": "FIXED",
+      "pathLabel": "Vial of Liquid Aurillium + 5 × Mystic Crystal + Glob of Coagulated Mists Essence + Mighty +9 Agony Infusion"
+     },
+     {
+      "page": "Liquid Aurillium Infusion#infusion table 1 row 6",
+      "outputItemId": 81875,
+      "outcome": "FIXED",
+      "pathLabel": "Vial of Liquid Aurillium + 5 × Mystic Crystal + Glob of Coagulated Mists Essence + Precise +9 Agony Infusion"
+     },
+     {
+      "page": "Liquid Aurillium Infusion#infusion table 1 row 4",
+      "outputItemId": 81889,
+      "outcome": "FIXED",
+      "pathLabel": "Vial of Liquid Aurillium + 5 × Mystic Crystal + Glob of Coagulated Mists Essence + Healing +9 Agony Infusion"
+     },
+     {
+      "page": "Liquid Aurillium Infusion#infusion table 1 row 7",
+      "outputItemId": 81918,
+      "outcome": "FIXED",
+      "pathLabel": "Vial of Liquid Aurillium + 5 × Mystic Crystal + Glob of Coagulated Mists Essence + Resilient +9 Agony Infusion"
+     },
+     {
+      "page": "Liquid Aurillium Infusion#infusion table 1 row 8",
+      "outputItemId": 81975,
+      "outcome": "FIXED",
+      "pathLabel": "Vial of Liquid Aurillium + 5 × Mystic Crystal + Glob of Coagulated Mists Essence + Vital +9 Agony Infusion"
+     },
+     {
+      "page": "Liquid Aurillium Infusion#infusion table 1 row 2",
+      "outputItemId": 82006,
+      "outcome": "FIXED",
+      "pathLabel": "Vial of Liquid Aurillium + 5 × Mystic Crystal + Glob of Coagulated Mists Essence + Malign +9 Agony Infusion"
+     },
+     {
+      "page": "Liquid Aurillium Infusion#infusion table 1 row 1",
+      "outputItemId": 86275,
+      "outcome": "FIXED",
+      "pathLabel": "Vial of Liquid Aurillium + 5 × Mystic Crystal + Glob of Coagulated Mists Essence + Mystical +9 Agony Infusion"
+     },
+     {
+      "page": "Liquid Aurillium Infusion#infusion table 1 row 3",
+      "outputItemId": 86291,
+      "outcome": "FIXED",
+      "pathLabel": "Vial of Liquid Aurillium + 5 × Mystic Crystal + Glob of Coagulated Mists Essence + Spiteful +9 Agony Infusion"
+     },
+     {
+      "page": "Liquid Aurillium Infusion#infusion table 2 row 5",
+      "outputItemId": 81715,
+      "outcome": "FIXED",
+      "pathLabel": "5 × Mystic Coin + Anthology of Heroes + 25 × Vial of Powerful Blood"
+     },
+     {
+      "page": "Liquid Aurillium Infusion#infusion table 2 row 6",
+      "outputItemId": 81875,
+      "outcome": "FIXED",
+      "pathLabel": "5 × Mystic Coin + Anthology of Heroes + 25 × Vicious Claw"
+     },
+     {
+      "page": "Liquid Aurillium Infusion#infusion table 2 row 4",
+      "outputItemId": 81889,
+      "outcome": "FIXED",
+      "pathLabel": "5 × Mystic Coin + Anthology of Heroes + 25 × Elaborate Totem"
+     },
+     {
+      "page": "Liquid Aurillium Infusion#infusion table 2 row 7",
+      "outputItemId": 81918,
+      "outcome": "FIXED",
+      "pathLabel": "5 × Mystic Coin + Anthology of Heroes + 25 × Armored Scale"
+     },
+     {
+      "page": "Liquid Aurillium Infusion#infusion table 2 row 8",
+      "outputItemId": 81975,
+      "outcome": "FIXED",
+      "pathLabel": "5 × Mystic Coin + Anthology of Heroes + 25 × Ancient Bone"
+     },
+     {
+      "page": "Liquid Aurillium Infusion#infusion table 2 row 2",
+      "outputItemId": 82006,
+      "outcome": "FIXED",
+      "pathLabel": "5 × Mystic Coin + Anthology of Heroes + 25 × Powerful Venom Sac"
+     },
+     {
+      "page": "Liquid Aurillium Infusion#infusion table 2 row 1",
+      "outputItemId": 86275,
+      "outcome": "FIXED",
+      "pathLabel": "5 × Mystic Coin + Anthology of Heroes + 150 × Leaf Fossil"
+     },
+     {
+      "page": "Liquid Aurillium Infusion#infusion table 2 row 3",
+      "outputItemId": 86291,
+      "outcome": "FIXED",
+      "pathLabel": "5 × Mystic Coin + Anthology of Heroes + 150 × Barbed Thorn"
+     }
+    ],
+    "sameIngredientsElsewhere": [
+     "Ghostly Infusion#infusion table 1 row 6",
+     "Moto's Unstable Bauble Infusion: Red#infusion table 1 row 6",
+     "Moto's Unstable Bauble Infusion: Blue#infusion table 1 row 6",
+     "Crystal Infusion#infusion table 1 row 6",
+     "Peerless Infusion#infusion table 1 row 6",
+     "Deldrimor Stoneskin Infusion#infusion table 1 row 6",
+     "Primordus Left Eye Infusion#infusion table 1 row 6",
+     "Primordus Right Eye Infusion#infusion table 1 row 6",
+     "Jormag Right Eye Infusion#infusion table 1 row 6",
+     "Jormag Left Eye Infusion#infusion table 1 row 6",
+     "Possession Infusion#infusion table 1 row 6",
+     "Jotun Infusion#infusion table 1 row 6",
+     "Arcane Flow Infusion#infusion table 1 row 6",
+     "Bloodstone Infusion#infusion table 1 row 6",
+     "Chak Infusion#infusion table 2 row 6",
+     "Queen Bee Infusion#infusion table 2 row 6",
+     "Polyluminescent Undulating Infusion (Teal)#infusion table 2 row 6",
+     "Polyluminescent Undulating Infusion (Black)#infusion table 2 row 6",
+     "Polyluminescent Undulating Infusion (Orange)#infusion table 2 row 6",
+     "Polyluminescent Undulating Infusion (Green)#infusion table 2 row 6"
+    ],
+    "otherTilesSameName": []
+   },
+   {
+    "page": "Liquid Aurillium Infusion#infusion table 2 row 4",
+    "served": {
+     "name": "Liquid Aurillium Infusion",
+     "category": "OTHER",
+     "outcome": "FIXED",
+     "outputCount": 1,
+     "expectedMean": null,
+     "expectedMax": null,
+     "detailLayout": "COMPACT",
+     "pathLabel": "5 × Mystic Coin + Anthology of Heroes + 25 × Elaborate Totem",
+     "possibleOutputs": [],
+     "categoryIngredients": [
+      "Liquid Aurillium Infusion"
+     ],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Liquid_Aurillium_Infusion"
+    },
+    "ingredientIdsEmpty": false,
+    "wikiLinkTarget": "Liquid Aurillium Infusion",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [
+     {
+      "page": "Liquid Aurillium Infusion#infusion table 1 row 5",
+      "outputItemId": 81715,
+      "outcome": "FIXED",
+      "pathLabel": "Vial of Liquid Aurillium + 5 × Mystic Crystal + Glob of Coagulated Mists Essence + Mighty +9 Agony Infusion"
+     },
+     {
+      "page": "Liquid Aurillium Infusion#infusion table 1 row 6",
+      "outputItemId": 81875,
+      "outcome": "FIXED",
+      "pathLabel": "Vial of Liquid Aurillium + 5 × Mystic Crystal + Glob of Coagulated Mists Essence + Precise +9 Agony Infusion"
+     },
+     {
+      "page": "Liquid Aurillium Infusion#infusion table 1 row 4",
+      "outputItemId": 81889,
+      "outcome": "FIXED",
+      "pathLabel": "Vial of Liquid Aurillium + 5 × Mystic Crystal + Glob of Coagulated Mists Essence + Healing +9 Agony Infusion"
+     },
+     {
+      "page": "Liquid Aurillium Infusion#infusion table 1 row 7",
+      "outputItemId": 81918,
+      "outcome": "FIXED",
+      "pathLabel": "Vial of Liquid Aurillium + 5 × Mystic Crystal + Glob of Coagulated Mists Essence + Resilient +9 Agony Infusion"
+     },
+     {
+      "page": "Liquid Aurillium Infusion#infusion table 1 row 8",
+      "outputItemId": 81975,
+      "outcome": "FIXED",
+      "pathLabel": "Vial of Liquid Aurillium + 5 × Mystic Crystal + Glob of Coagulated Mists Essence + Vital +9 Agony Infusion"
+     },
+     {
+      "page": "Liquid Aurillium Infusion#infusion table 1 row 2",
+      "outputItemId": 82006,
+      "outcome": "FIXED",
+      "pathLabel": "Vial of Liquid Aurillium + 5 × Mystic Crystal + Glob of Coagulated Mists Essence + Malign +9 Agony Infusion"
+     },
+     {
+      "page": "Liquid Aurillium Infusion#infusion table 1 row 1",
+      "outputItemId": 86275,
+      "outcome": "FIXED",
+      "pathLabel": "Vial of Liquid Aurillium + 5 × Mystic Crystal + Glob of Coagulated Mists Essence + Mystical +9 Agony Infusion"
+     },
+     {
+      "page": "Liquid Aurillium Infusion#infusion table 1 row 3",
+      "outputItemId": 86291,
+      "outcome": "FIXED",
+      "pathLabel": "Vial of Liquid Aurillium + 5 × Mystic Crystal + Glob of Coagulated Mists Essence + Spiteful +9 Agony Infusion"
+     },
+     {
+      "page": "Liquid Aurillium Infusion#infusion table 2 row 5",
+      "outputItemId": 81715,
+      "outcome": "FIXED",
+      "pathLabel": "5 × Mystic Coin + Anthology of Heroes + 25 × Vial of Powerful Blood"
+     },
+     {
+      "page": "Liquid Aurillium Infusion#infusion table 2 row 6",
+      "outputItemId": 81875,
+      "outcome": "FIXED",
+      "pathLabel": "5 × Mystic Coin + Anthology of Heroes + 25 × Vicious Claw"
+     },
+     {
+      "page": "Liquid Aurillium Infusion#infusion table 2 row 4",
+      "outputItemId": 81889,
+      "outcome": "FIXED",
+      "pathLabel": "5 × Mystic Coin + Anthology of Heroes + 25 × Elaborate Totem"
+     },
+     {
+      "page": "Liquid Aurillium Infusion#infusion table 2 row 7",
+      "outputItemId": 81918,
+      "outcome": "FIXED",
+      "pathLabel": "5 × Mystic Coin + Anthology of Heroes + 25 × Armored Scale"
+     },
+     {
+      "page": "Liquid Aurillium Infusion#infusion table 2 row 8",
+      "outputItemId": 81975,
+      "outcome": "FIXED",
+      "pathLabel": "5 × Mystic Coin + Anthology of Heroes + 25 × Ancient Bone"
+     },
+     {
+      "page": "Liquid Aurillium Infusion#infusion table 2 row 2",
+      "outputItemId": 82006,
+      "outcome": "FIXED",
+      "pathLabel": "5 × Mystic Coin + Anthology of Heroes + 25 × Powerful Venom Sac"
+     },
+     {
+      "page": "Liquid Aurillium Infusion#infusion table 2 row 1",
+      "outputItemId": 86275,
+      "outcome": "FIXED",
+      "pathLabel": "5 × Mystic Coin + Anthology of Heroes + 150 × Leaf Fossil"
+     },
+     {
+      "page": "Liquid Aurillium Infusion#infusion table 2 row 3",
+      "outputItemId": 86291,
+      "outcome": "FIXED",
+      "pathLabel": "5 × Mystic Coin + Anthology of Heroes + 150 × Barbed Thorn"
+     }
+    ],
+    "sameIngredientsElsewhere": [
+     "Ghostly Infusion#infusion table 1 row 4",
+     "Moto's Unstable Bauble Infusion: Red#infusion table 1 row 4",
+     "Moto's Unstable Bauble Infusion: Blue#infusion table 1 row 4",
+     "Crystal Infusion#infusion table 1 row 4",
+     "Peerless Infusion#infusion table 1 row 4",
+     "Deldrimor Stoneskin Infusion#infusion table 1 row 4",
+     "Primordus Right Eye Infusion#infusion table 1 row 4",
+     "Jormag Right Eye Infusion#infusion table 1 row 4",
+     "Primordus Left Eye Infusion#infusion table 1 row 4",
+     "Jormag Left Eye Infusion#infusion table 1 row 4",
+     "Possession Infusion#infusion table 1 row 4",
+     "Jotun Infusion#infusion table 1 row 4",
+     "Arcane Flow Infusion#infusion table 1 row 4",
+     "Bloodstone Infusion#infusion table 1 row 4",
+     "Chak Infusion#infusion table 2 row 4",
+     "Queen Bee Infusion#infusion table 2 row 4",
+     "Polyluminescent Undulating Infusion (Green)#infusion table 2 row 4",
+     "Polyluminescent Undulating Infusion (Orange)#infusion table 2 row 4",
+     "Polyluminescent Undulating Infusion (Teal)#infusion table 2 row 4",
+     "Polyluminescent Undulating Infusion (Black)#infusion table 2 row 4"
+    ],
+    "otherTilesSameName": []
+   },
+   {
+    "page": "Liquid Aurillium Infusion#infusion table 2 row 7",
+    "served": {
+     "name": "Liquid Aurillium Infusion",
+     "category": "OTHER",
+     "outcome": "FIXED",
+     "outputCount": 1,
+     "expectedMean": null,
+     "expectedMax": null,
+     "detailLayout": "COMPACT",
+     "pathLabel": "5 × Mystic Coin + Anthology of Heroes + 25 × Armored Scale",
+     "possibleOutputs": [],
+     "categoryIngredients": [
+      "Liquid Aurillium Infusion"
+     ],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Liquid_Aurillium_Infusion"
+    },
+    "ingredientIdsEmpty": false,
+    "wikiLinkTarget": "Liquid Aurillium Infusion",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [
+     {
+      "page": "Liquid Aurillium Infusion#infusion table 1 row 5",
+      "outputItemId": 81715,
+      "outcome": "FIXED",
+      "pathLabel": "Vial of Liquid Aurillium + 5 × Mystic Crystal + Glob of Coagulated Mists Essence + Mighty +9 Agony Infusion"
+     },
+     {
+      "page": "Liquid Aurillium Infusion#infusion table 1 row 6",
+      "outputItemId": 81875,
+      "outcome": "FIXED",
+      "pathLabel": "Vial of Liquid Aurillium + 5 × Mystic Crystal + Glob of Coagulated Mists Essence + Precise +9 Agony Infusion"
+     },
+     {
+      "page": "Liquid Aurillium Infusion#infusion table 1 row 4",
+      "outputItemId": 81889,
+      "outcome": "FIXED",
+      "pathLabel": "Vial of Liquid Aurillium + 5 × Mystic Crystal + Glob of Coagulated Mists Essence + Healing +9 Agony Infusion"
+     },
+     {
+      "page": "Liquid Aurillium Infusion#infusion table 1 row 7",
+      "outputItemId": 81918,
+      "outcome": "FIXED",
+      "pathLabel": "Vial of Liquid Aurillium + 5 × Mystic Crystal + Glob of Coagulated Mists Essence + Resilient +9 Agony Infusion"
+     },
+     {
+      "page": "Liquid Aurillium Infusion#infusion table 1 row 8",
+      "outputItemId": 81975,
+      "outcome": "FIXED",
+      "pathLabel": "Vial of Liquid Aurillium + 5 × Mystic Crystal + Glob of Coagulated Mists Essence + Vital +9 Agony Infusion"
+     },
+     {
+      "page": "Liquid Aurillium Infusion#infusion table 1 row 2",
+      "outputItemId": 82006,
+      "outcome": "FIXED",
+      "pathLabel": "Vial of Liquid Aurillium + 5 × Mystic Crystal + Glob of Coagulated Mists Essence + Malign +9 Agony Infusion"
+     },
+     {
+      "page": "Liquid Aurillium Infusion#infusion table 1 row 1",
+      "outputItemId": 86275,
+      "outcome": "FIXED",
+      "pathLabel": "Vial of Liquid Aurillium + 5 × Mystic Crystal + Glob of Coagulated Mists Essence + Mystical +9 Agony Infusion"
+     },
+     {
+      "page": "Liquid Aurillium Infusion#infusion table 1 row 3",
+      "outputItemId": 86291,
+      "outcome": "FIXED",
+      "pathLabel": "Vial of Liquid Aurillium + 5 × Mystic Crystal + Glob of Coagulated Mists Essence + Spiteful +9 Agony Infusion"
+     },
+     {
+      "page": "Liquid Aurillium Infusion#infusion table 2 row 5",
+      "outputItemId": 81715,
+      "outcome": "FIXED",
+      "pathLabel": "5 × Mystic Coin + Anthology of Heroes + 25 × Vial of Powerful Blood"
+     },
+     {
+      "page": "Liquid Aurillium Infusion#infusion table 2 row 6",
+      "outputItemId": 81875,
+      "outcome": "FIXED",
+      "pathLabel": "5 × Mystic Coin + Anthology of Heroes + 25 × Vicious Claw"
+     },
+     {
+      "page": "Liquid Aurillium Infusion#infusion table 2 row 4",
+      "outputItemId": 81889,
+      "outcome": "FIXED",
+      "pathLabel": "5 × Mystic Coin + Anthology of Heroes + 25 × Elaborate Totem"
+     },
+     {
+      "page": "Liquid Aurillium Infusion#infusion table 2 row 7",
+      "outputItemId": 81918,
+      "outcome": "FIXED",
+      "pathLabel": "5 × Mystic Coin + Anthology of Heroes + 25 × Armored Scale"
+     },
+     {
+      "page": "Liquid Aurillium Infusion#infusion table 2 row 8",
+      "outputItemId": 81975,
+      "outcome": "FIXED",
+      "pathLabel": "5 × Mystic Coin + Anthology of Heroes + 25 × Ancient Bone"
+     },
+     {
+      "page": "Liquid Aurillium Infusion#infusion table 2 row 2",
+      "outputItemId": 82006,
+      "outcome": "FIXED",
+      "pathLabel": "5 × Mystic Coin + Anthology of Heroes + 25 × Powerful Venom Sac"
+     },
+     {
+      "page": "Liquid Aurillium Infusion#infusion table 2 row 1",
+      "outputItemId": 86275,
+      "outcome": "FIXED",
+      "pathLabel": "5 × Mystic Coin + Anthology of Heroes + 150 × Leaf Fossil"
+     },
+     {
+      "page": "Liquid Aurillium Infusion#infusion table 2 row 3",
+      "outputItemId": 86291,
+      "outcome": "FIXED",
+      "pathLabel": "5 × Mystic Coin + Anthology of Heroes + 150 × Barbed Thorn"
+     }
+    ],
+    "sameIngredientsElsewhere": [
+     "Ghostly Infusion#infusion table 1 row 7",
+     "Moto's Unstable Bauble Infusion: Red#infusion table 1 row 7",
+     "Moto's Unstable Bauble Infusion: Blue#infusion table 1 row 7",
+     "Crystal Infusion#infusion table 1 row 7",
+     "Peerless Infusion#infusion table 1 row 7",
+     "Deldrimor Stoneskin Infusion#infusion table 1 row 7",
+     "Primordus Left Eye Infusion#infusion table 1 row 7",
+     "Jormag Right Eye Infusion#infusion table 1 row 7",
+     "Jormag Left Eye Infusion#infusion table 1 row 7",
+     "Primordus Right Eye Infusion#infusion table 1 row 7",
+     "Possession Infusion#infusion table 1 row 7",
+     "Jotun Infusion#infusion table 1 row 7",
+     "Arcane Flow Infusion#infusion table 1 row 7",
+     "Bloodstone Infusion#infusion table 1 row 7",
+     "Polyluminescent Undulating Infusion (Black)#infusion table 2 row 7",
+     "Queen Bee Infusion#infusion table 2 row 7",
+     "Chak Infusion#infusion table 2 row 7",
+     "Polyluminescent Undulating Infusion (Teal)#infusion table 2 row 7",
+     "Polyluminescent Undulating Infusion (Orange)#infusion table 2 row 7",
+     "Polyluminescent Undulating Infusion (Green)#infusion table 2 row 7"
+    ],
+    "otherTilesSameName": []
+   },
+   {
+    "page": "Liquid Aurillium Infusion#infusion table 2 row 8",
+    "served": {
+     "name": "Liquid Aurillium Infusion",
+     "category": "OTHER",
+     "outcome": "FIXED",
+     "outputCount": 1,
+     "expectedMean": null,
+     "expectedMax": null,
+     "detailLayout": "COMPACT",
+     "pathLabel": "5 × Mystic Coin + Anthology of Heroes + 25 × Ancient Bone",
+     "possibleOutputs": [],
+     "categoryIngredients": [
+      "Liquid Aurillium Infusion"
+     ],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Liquid_Aurillium_Infusion"
+    },
+    "ingredientIdsEmpty": false,
+    "wikiLinkTarget": "Liquid Aurillium Infusion",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [
+     {
+      "page": "Liquid Aurillium Infusion#infusion table 1 row 5",
+      "outputItemId": 81715,
+      "outcome": "FIXED",
+      "pathLabel": "Vial of Liquid Aurillium + 5 × Mystic Crystal + Glob of Coagulated Mists Essence + Mighty +9 Agony Infusion"
+     },
+     {
+      "page": "Liquid Aurillium Infusion#infusion table 1 row 6",
+      "outputItemId": 81875,
+      "outcome": "FIXED",
+      "pathLabel": "Vial of Liquid Aurillium + 5 × Mystic Crystal + Glob of Coagulated Mists Essence + Precise +9 Agony Infusion"
+     },
+     {
+      "page": "Liquid Aurillium Infusion#infusion table 1 row 4",
+      "outputItemId": 81889,
+      "outcome": "FIXED",
+      "pathLabel": "Vial of Liquid Aurillium + 5 × Mystic Crystal + Glob of Coagulated Mists Essence + Healing +9 Agony Infusion"
+     },
+     {
+      "page": "Liquid Aurillium Infusion#infusion table 1 row 7",
+      "outputItemId": 81918,
+      "outcome": "FIXED",
+      "pathLabel": "Vial of Liquid Aurillium + 5 × Mystic Crystal + Glob of Coagulated Mists Essence + Resilient +9 Agony Infusion"
+     },
+     {
+      "page": "Liquid Aurillium Infusion#infusion table 1 row 8",
+      "outputItemId": 81975,
+      "outcome": "FIXED",
+      "pathLabel": "Vial of Liquid Aurillium + 5 × Mystic Crystal + Glob of Coagulated Mists Essence + Vital +9 Agony Infusion"
+     },
+     {
+      "page": "Liquid Aurillium Infusion#infusion table 1 row 2",
+      "outputItemId": 82006,
+      "outcome": "FIXED",
+      "pathLabel": "Vial of Liquid Aurillium + 5 × Mystic Crystal + Glob of Coagulated Mists Essence + Malign +9 Agony Infusion"
+     },
+     {
+      "page": "Liquid Aurillium Infusion#infusion table 1 row 1",
+      "outputItemId": 86275,
+      "outcome": "FIXED",
+      "pathLabel": "Vial of Liquid Aurillium + 5 × Mystic Crystal + Glob of Coagulated Mists Essence + Mystical +9 Agony Infusion"
+     },
+     {
+      "page": "Liquid Aurillium Infusion#infusion table 1 row 3",
+      "outputItemId": 86291,
+      "outcome": "FIXED",
+      "pathLabel": "Vial of Liquid Aurillium + 5 × Mystic Crystal + Glob of Coagulated Mists Essence + Spiteful +9 Agony Infusion"
+     },
+     {
+      "page": "Liquid Aurillium Infusion#infusion table 2 row 5",
+      "outputItemId": 81715,
+      "outcome": "FIXED",
+      "pathLabel": "5 × Mystic Coin + Anthology of Heroes + 25 × Vial of Powerful Blood"
+     },
+     {
+      "page": "Liquid Aurillium Infusion#infusion table 2 row 6",
+      "outputItemId": 81875,
+      "outcome": "FIXED",
+      "pathLabel": "5 × Mystic Coin + Anthology of Heroes + 25 × Vicious Claw"
+     },
+     {
+      "page": "Liquid Aurillium Infusion#infusion table 2 row 4",
+      "outputItemId": 81889,
+      "outcome": "FIXED",
+      "pathLabel": "5 × Mystic Coin + Anthology of Heroes + 25 × Elaborate Totem"
+     },
+     {
+      "page": "Liquid Aurillium Infusion#infusion table 2 row 7",
+      "outputItemId": 81918,
+      "outcome": "FIXED",
+      "pathLabel": "5 × Mystic Coin + Anthology of Heroes + 25 × Armored Scale"
+     },
+     {
+      "page": "Liquid Aurillium Infusion#infusion table 2 row 8",
+      "outputItemId": 81975,
+      "outcome": "FIXED",
+      "pathLabel": "5 × Mystic Coin + Anthology of Heroes + 25 × Ancient Bone"
+     },
+     {
+      "page": "Liquid Aurillium Infusion#infusion table 2 row 2",
+      "outputItemId": 82006,
+      "outcome": "FIXED",
+      "pathLabel": "5 × Mystic Coin + Anthology of Heroes + 25 × Powerful Venom Sac"
+     },
+     {
+      "page": "Liquid Aurillium Infusion#infusion table 2 row 1",
+      "outputItemId": 86275,
+      "outcome": "FIXED",
+      "pathLabel": "5 × Mystic Coin + Anthology of Heroes + 150 × Leaf Fossil"
+     },
+     {
+      "page": "Liquid Aurillium Infusion#infusion table 2 row 3",
+      "outputItemId": 86291,
+      "outcome": "FIXED",
+      "pathLabel": "5 × Mystic Coin + Anthology of Heroes + 150 × Barbed Thorn"
+     }
+    ],
+    "sameIngredientsElsewhere": [
+     "Ghostly Infusion#infusion table 1 row 8",
+     "Moto's Unstable Bauble Infusion: Blue#infusion table 1 row 8",
+     "Moto's Unstable Bauble Infusion: Red#infusion table 1 row 8",
+     "Crystal Infusion#infusion table 1 row 8",
+     "Peerless Infusion#infusion table 1 row 8",
+     "Deldrimor Stoneskin Infusion#infusion table 1 row 8",
+     "Jormag Right Eye Infusion#infusion table 1 row 8",
+     "Jormag Left Eye Infusion#infusion table 1 row 8",
+     "Primordus Right Eye Infusion#infusion table 1 row 8",
+     "Primordus Left Eye Infusion#infusion table 1 row 8",
+     "Possession Infusion#infusion table 1 row 8",
+     "Jotun Infusion#infusion table 1 row 8",
+     "Arcane Flow Infusion#infusion table 1 row 8",
+     "Bloodstone Infusion#infusion table 1 row 8",
+     "Polyluminescent Undulating Infusion (Green)#infusion table 2 row 8",
+     "Polyluminescent Undulating Infusion (Teal)#infusion table 2 row 8",
+     "Polyluminescent Undulating Infusion (Black)#infusion table 2 row 8",
+     "Queen Bee Infusion#infusion table 2 row 8",
+     "Polyluminescent Undulating Infusion (Orange)#infusion table 2 row 8",
+     "Chak Infusion#infusion table 2 row 8"
+    ],
+    "otherTilesSameName": []
+   },
+   {
+    "page": "Liquid Aurillium Infusion#infusion table 2 row 2",
+    "served": {
+     "name": "Liquid Aurillium Infusion",
+     "category": "OTHER",
+     "outcome": "FIXED",
+     "outputCount": 1,
+     "expectedMean": null,
+     "expectedMax": null,
+     "detailLayout": "COMPACT",
+     "pathLabel": "5 × Mystic Coin + Anthology of Heroes + 25 × Powerful Venom Sac",
+     "possibleOutputs": [],
+     "categoryIngredients": [
+      "Liquid Aurillium Infusion"
+     ],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Liquid_Aurillium_Infusion"
+    },
+    "ingredientIdsEmpty": false,
+    "wikiLinkTarget": "Liquid Aurillium Infusion",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [
+     {
+      "page": "Liquid Aurillium Infusion#infusion table 1 row 5",
+      "outputItemId": 81715,
+      "outcome": "FIXED",
+      "pathLabel": "Vial of Liquid Aurillium + 5 × Mystic Crystal + Glob of Coagulated Mists Essence + Mighty +9 Agony Infusion"
+     },
+     {
+      "page": "Liquid Aurillium Infusion#infusion table 1 row 6",
+      "outputItemId": 81875,
+      "outcome": "FIXED",
+      "pathLabel": "Vial of Liquid Aurillium + 5 × Mystic Crystal + Glob of Coagulated Mists Essence + Precise +9 Agony Infusion"
+     },
+     {
+      "page": "Liquid Aurillium Infusion#infusion table 1 row 4",
+      "outputItemId": 81889,
+      "outcome": "FIXED",
+      "pathLabel": "Vial of Liquid Aurillium + 5 × Mystic Crystal + Glob of Coagulated Mists Essence + Healing +9 Agony Infusion"
+     },
+     {
+      "page": "Liquid Aurillium Infusion#infusion table 1 row 7",
+      "outputItemId": 81918,
+      "outcome": "FIXED",
+      "pathLabel": "Vial of Liquid Aurillium + 5 × Mystic Crystal + Glob of Coagulated Mists Essence + Resilient +9 Agony Infusion"
+     },
+     {
+      "page": "Liquid Aurillium Infusion#infusion table 1 row 8",
+      "outputItemId": 81975,
+      "outcome": "FIXED",
+      "pathLabel": "Vial of Liquid Aurillium + 5 × Mystic Crystal + Glob of Coagulated Mists Essence + Vital +9 Agony Infusion"
+     },
+     {
+      "page": "Liquid Aurillium Infusion#infusion table 1 row 2",
+      "outputItemId": 82006,
+      "outcome": "FIXED",
+      "pathLabel": "Vial of Liquid Aurillium + 5 × Mystic Crystal + Glob of Coagulated Mists Essence + Malign +9 Agony Infusion"
+     },
+     {
+      "page": "Liquid Aurillium Infusion#infusion table 1 row 1",
+      "outputItemId": 86275,
+      "outcome": "FIXED",
+      "pathLabel": "Vial of Liquid Aurillium + 5 × Mystic Crystal + Glob of Coagulated Mists Essence + Mystical +9 Agony Infusion"
+     },
+     {
+      "page": "Liquid Aurillium Infusion#infusion table 1 row 3",
+      "outputItemId": 86291,
+      "outcome": "FIXED",
+      "pathLabel": "Vial of Liquid Aurillium + 5 × Mystic Crystal + Glob of Coagulated Mists Essence + Spiteful +9 Agony Infusion"
+     },
+     {
+      "page": "Liquid Aurillium Infusion#infusion table 2 row 5",
+      "outputItemId": 81715,
+      "outcome": "FIXED",
+      "pathLabel": "5 × Mystic Coin + Anthology of Heroes + 25 × Vial of Powerful Blood"
+     },
+     {
+      "page": "Liquid Aurillium Infusion#infusion table 2 row 6",
+      "outputItemId": 81875,
+      "outcome": "FIXED",
+      "pathLabel": "5 × Mystic Coin + Anthology of Heroes + 25 × Vicious Claw"
+     },
+     {
+      "page": "Liquid Aurillium Infusion#infusion table 2 row 4",
+      "outputItemId": 81889,
+      "outcome": "FIXED",
+      "pathLabel": "5 × Mystic Coin + Anthology of Heroes + 25 × Elaborate Totem"
+     },
+     {
+      "page": "Liquid Aurillium Infusion#infusion table 2 row 7",
+      "outputItemId": 81918,
+      "outcome": "FIXED",
+      "pathLabel": "5 × Mystic Coin + Anthology of Heroes + 25 × Armored Scale"
+     },
+     {
+      "page": "Liquid Aurillium Infusion#infusion table 2 row 8",
+      "outputItemId": 81975,
+      "outcome": "FIXED",
+      "pathLabel": "5 × Mystic Coin + Anthology of Heroes + 25 × Ancient Bone"
+     },
+     {
+      "page": "Liquid Aurillium Infusion#infusion table 2 row 2",
+      "outputItemId": 82006,
+      "outcome": "FIXED",
+      "pathLabel": "5 × Mystic Coin + Anthology of Heroes + 25 × Powerful Venom Sac"
+     },
+     {
+      "page": "Liquid Aurillium Infusion#infusion table 2 row 1",
+      "outputItemId": 86275,
+      "outcome": "FIXED",
+      "pathLabel": "5 × Mystic Coin + Anthology of Heroes + 150 × Leaf Fossil"
+     },
+     {
+      "page": "Liquid Aurillium Infusion#infusion table 2 row 3",
+      "outputItemId": 86291,
+      "outcome": "FIXED",
+      "pathLabel": "5 × Mystic Coin + Anthology of Heroes + 150 × Barbed Thorn"
+     }
+    ],
+    "sameIngredientsElsewhere": [
+     "Ghostly Infusion#infusion table 1 row 2",
+     "Moto's Unstable Bauble Infusion: Blue#infusion table 1 row 2",
+     "Moto's Unstable Bauble Infusion: Red#infusion table 1 row 2",
+     "Crystal Infusion#infusion table 1 row 2",
+     "Peerless Infusion#infusion table 1 row 2",
+     "Deldrimor Stoneskin Infusion#infusion table 1 row 2",
+     "Primordus Right Eye Infusion#infusion table 1 row 2",
+     "Jormag Left Eye Infusion#infusion table 1 row 2",
+     "Jormag Right Eye Infusion#infusion table 1 row 2",
+     "Primordus Left Eye Infusion#infusion table 1 row 2",
+     "Possession Infusion#infusion table 1 row 2",
+     "Jotun Infusion#infusion table 1 row 2",
+     "Arcane Flow Infusion#infusion table 1 row 2",
+     "Bloodstone Infusion#infusion table 1 row 2",
+     "Queen Bee Infusion#infusion table 2 row 2",
+     "Polyluminescent Undulating Infusion (Teal)#infusion table 2 row 2",
+     "Chak Infusion#infusion table 2 row 2",
+     "Polyluminescent Undulating Infusion (Orange)#infusion table 2 row 2",
+     "Polyluminescent Undulating Infusion (Black)#infusion table 2 row 2",
+     "Polyluminescent Undulating Infusion (Green)#infusion table 2 row 2"
+    ],
+    "otherTilesSameName": []
+   },
+   {
+    "page": "Liquid Aurillium Infusion#infusion table 2 row 1",
+    "served": {
+     "name": "Liquid Aurillium Infusion",
+     "category": "OTHER",
+     "outcome": "FIXED",
+     "outputCount": 1,
+     "expectedMean": null,
+     "expectedMax": null,
+     "detailLayout": "COMPACT",
+     "pathLabel": "5 × Mystic Coin + Anthology of Heroes + 150 × Leaf Fossil",
+     "possibleOutputs": [],
+     "categoryIngredients": [
+      "Liquid Aurillium Infusion"
+     ],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Liquid_Aurillium_Infusion"
+    },
+    "ingredientIdsEmpty": false,
+    "wikiLinkTarget": "Liquid Aurillium Infusion",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [
+     {
+      "page": "Liquid Aurillium Infusion#infusion table 1 row 5",
+      "outputItemId": 81715,
+      "outcome": "FIXED",
+      "pathLabel": "Vial of Liquid Aurillium + 5 × Mystic Crystal + Glob of Coagulated Mists Essence + Mighty +9 Agony Infusion"
+     },
+     {
+      "page": "Liquid Aurillium Infusion#infusion table 1 row 6",
+      "outputItemId": 81875,
+      "outcome": "FIXED",
+      "pathLabel": "Vial of Liquid Aurillium + 5 × Mystic Crystal + Glob of Coagulated Mists Essence + Precise +9 Agony Infusion"
+     },
+     {
+      "page": "Liquid Aurillium Infusion#infusion table 1 row 4",
+      "outputItemId": 81889,
+      "outcome": "FIXED",
+      "pathLabel": "Vial of Liquid Aurillium + 5 × Mystic Crystal + Glob of Coagulated Mists Essence + Healing +9 Agony Infusion"
+     },
+     {
+      "page": "Liquid Aurillium Infusion#infusion table 1 row 7",
+      "outputItemId": 81918,
+      "outcome": "FIXED",
+      "pathLabel": "Vial of Liquid Aurillium + 5 × Mystic Crystal + Glob of Coagulated Mists Essence + Resilient +9 Agony Infusion"
+     },
+     {
+      "page": "Liquid Aurillium Infusion#infusion table 1 row 8",
+      "outputItemId": 81975,
+      "outcome": "FIXED",
+      "pathLabel": "Vial of Liquid Aurillium + 5 × Mystic Crystal + Glob of Coagulated Mists Essence + Vital +9 Agony Infusion"
+     },
+     {
+      "page": "Liquid Aurillium Infusion#infusion table 1 row 2",
+      "outputItemId": 82006,
+      "outcome": "FIXED",
+      "pathLabel": "Vial of Liquid Aurillium + 5 × Mystic Crystal + Glob of Coagulated Mists Essence + Malign +9 Agony Infusion"
+     },
+     {
+      "page": "Liquid Aurillium Infusion#infusion table 1 row 1",
+      "outputItemId": 86275,
+      "outcome": "FIXED",
+      "pathLabel": "Vial of Liquid Aurillium + 5 × Mystic Crystal + Glob of Coagulated Mists Essence + Mystical +9 Agony Infusion"
+     },
+     {
+      "page": "Liquid Aurillium Infusion#infusion table 1 row 3",
+      "outputItemId": 86291,
+      "outcome": "FIXED",
+      "pathLabel": "Vial of Liquid Aurillium + 5 × Mystic Crystal + Glob of Coagulated Mists Essence + Spiteful +9 Agony Infusion"
+     },
+     {
+      "page": "Liquid Aurillium Infusion#infusion table 2 row 5",
+      "outputItemId": 81715,
+      "outcome": "FIXED",
+      "pathLabel": "5 × Mystic Coin + Anthology of Heroes + 25 × Vial of Powerful Blood"
+     },
+     {
+      "page": "Liquid Aurillium Infusion#infusion table 2 row 6",
+      "outputItemId": 81875,
+      "outcome": "FIXED",
+      "pathLabel": "5 × Mystic Coin + Anthology of Heroes + 25 × Vicious Claw"
+     },
+     {
+      "page": "Liquid Aurillium Infusion#infusion table 2 row 4",
+      "outputItemId": 81889,
+      "outcome": "FIXED",
+      "pathLabel": "5 × Mystic Coin + Anthology of Heroes + 25 × Elaborate Totem"
+     },
+     {
+      "page": "Liquid Aurillium Infusion#infusion table 2 row 7",
+      "outputItemId": 81918,
+      "outcome": "FIXED",
+      "pathLabel": "5 × Mystic Coin + Anthology of Heroes + 25 × Armored Scale"
+     },
+     {
+      "page": "Liquid Aurillium Infusion#infusion table 2 row 8",
+      "outputItemId": 81975,
+      "outcome": "FIXED",
+      "pathLabel": "5 × Mystic Coin + Anthology of Heroes + 25 × Ancient Bone"
+     },
+     {
+      "page": "Liquid Aurillium Infusion#infusion table 2 row 2",
+      "outputItemId": 82006,
+      "outcome": "FIXED",
+      "pathLabel": "5 × Mystic Coin + Anthology of Heroes + 25 × Powerful Venom Sac"
+     },
+     {
+      "page": "Liquid Aurillium Infusion#infusion table 2 row 1",
+      "outputItemId": 86275,
+      "outcome": "FIXED",
+      "pathLabel": "5 × Mystic Coin + Anthology of Heroes + 150 × Leaf Fossil"
+     },
+     {
+      "page": "Liquid Aurillium Infusion#infusion table 2 row 3",
+      "outputItemId": 86291,
+      "outcome": "FIXED",
+      "pathLabel": "5 × Mystic Coin + Anthology of Heroes + 150 × Barbed Thorn"
+     }
+    ],
+    "sameIngredientsElsewhere": [
+     "Ghostly Infusion#infusion table 1 row 1",
+     "Moto's Unstable Bauble Infusion: Red#infusion table 1 row 1",
+     "Moto's Unstable Bauble Infusion: Blue#infusion table 1 row 1",
+     "Crystal Infusion#infusion table 1 row 1",
+     "Peerless Infusion#infusion table 1 row 1",
+     "Deldrimor Stoneskin Infusion#infusion table 1 row 1",
+     "Primordus Right Eye Infusion#infusion table 1 row 1",
+     "Jormag Left Eye Infusion#infusion table 1 row 1",
+     "Jormag Right Eye Infusion#infusion table 1 row 1",
+     "Primordus Left Eye Infusion#infusion table 1 row 1",
+     "Possession Infusion#infusion table 1 row 1",
+     "Jotun Infusion#infusion table 1 row 1",
+     "Arcane Flow Infusion#infusion table 1 row 1",
+     "Bloodstone Infusion#infusion table 1 row 1",
+     "Polyluminescent Undulating Infusion (Green)#infusion table 2 row 1",
+     "Queen Bee Infusion#infusion table 2 row 1",
+     "Polyluminescent Undulating Infusion (Teal)#infusion table 2 row 1",
+     "Polyluminescent Undulating Infusion (Black)#infusion table 2 row 1",
+     "Chak Infusion#infusion table 2 row 1",
+     "Polyluminescent Undulating Infusion (Orange)#infusion table 2 row 1"
+    ],
+    "otherTilesSameName": []
+   },
+   {
+    "page": "Liquid Aurillium Infusion#infusion table 2 row 3",
+    "served": {
+     "name": "Liquid Aurillium Infusion",
+     "category": "OTHER",
+     "outcome": "FIXED",
+     "outputCount": 1,
+     "expectedMean": null,
+     "expectedMax": null,
+     "detailLayout": "COMPACT",
+     "pathLabel": "5 × Mystic Coin + Anthology of Heroes + 150 × Barbed Thorn",
+     "possibleOutputs": [],
+     "categoryIngredients": [
+      "Liquid Aurillium Infusion"
+     ],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Liquid_Aurillium_Infusion"
+    },
+    "ingredientIdsEmpty": false,
+    "wikiLinkTarget": "Liquid Aurillium Infusion",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [
+     {
+      "page": "Liquid Aurillium Infusion#infusion table 1 row 5",
+      "outputItemId": 81715,
+      "outcome": "FIXED",
+      "pathLabel": "Vial of Liquid Aurillium + 5 × Mystic Crystal + Glob of Coagulated Mists Essence + Mighty +9 Agony Infusion"
+     },
+     {
+      "page": "Liquid Aurillium Infusion#infusion table 1 row 6",
+      "outputItemId": 81875,
+      "outcome": "FIXED",
+      "pathLabel": "Vial of Liquid Aurillium + 5 × Mystic Crystal + Glob of Coagulated Mists Essence + Precise +9 Agony Infusion"
+     },
+     {
+      "page": "Liquid Aurillium Infusion#infusion table 1 row 4",
+      "outputItemId": 81889,
+      "outcome": "FIXED",
+      "pathLabel": "Vial of Liquid Aurillium + 5 × Mystic Crystal + Glob of Coagulated Mists Essence + Healing +9 Agony Infusion"
+     },
+     {
+      "page": "Liquid Aurillium Infusion#infusion table 1 row 7",
+      "outputItemId": 81918,
+      "outcome": "FIXED",
+      "pathLabel": "Vial of Liquid Aurillium + 5 × Mystic Crystal + Glob of Coagulated Mists Essence + Resilient +9 Agony Infusion"
+     },
+     {
+      "page": "Liquid Aurillium Infusion#infusion table 1 row 8",
+      "outputItemId": 81975,
+      "outcome": "FIXED",
+      "pathLabel": "Vial of Liquid Aurillium + 5 × Mystic Crystal + Glob of Coagulated Mists Essence + Vital +9 Agony Infusion"
+     },
+     {
+      "page": "Liquid Aurillium Infusion#infusion table 1 row 2",
+      "outputItemId": 82006,
+      "outcome": "FIXED",
+      "pathLabel": "Vial of Liquid Aurillium + 5 × Mystic Crystal + Glob of Coagulated Mists Essence + Malign +9 Agony Infusion"
+     },
+     {
+      "page": "Liquid Aurillium Infusion#infusion table 1 row 1",
+      "outputItemId": 86275,
+      "outcome": "FIXED",
+      "pathLabel": "Vial of Liquid Aurillium + 5 × Mystic Crystal + Glob of Coagulated Mists Essence + Mystical +9 Agony Infusion"
+     },
+     {
+      "page": "Liquid Aurillium Infusion#infusion table 1 row 3",
+      "outputItemId": 86291,
+      "outcome": "FIXED",
+      "pathLabel": "Vial of Liquid Aurillium + 5 × Mystic Crystal + Glob of Coagulated Mists Essence + Spiteful +9 Agony Infusion"
+     },
+     {
+      "page": "Liquid Aurillium Infusion#infusion table 2 row 5",
+      "outputItemId": 81715,
+      "outcome": "FIXED",
+      "pathLabel": "5 × Mystic Coin + Anthology of Heroes + 25 × Vial of Powerful Blood"
+     },
+     {
+      "page": "Liquid Aurillium Infusion#infusion table 2 row 6",
+      "outputItemId": 81875,
+      "outcome": "FIXED",
+      "pathLabel": "5 × Mystic Coin + Anthology of Heroes + 25 × Vicious Claw"
+     },
+     {
+      "page": "Liquid Aurillium Infusion#infusion table 2 row 4",
+      "outputItemId": 81889,
+      "outcome": "FIXED",
+      "pathLabel": "5 × Mystic Coin + Anthology of Heroes + 25 × Elaborate Totem"
+     },
+     {
+      "page": "Liquid Aurillium Infusion#infusion table 2 row 7",
+      "outputItemId": 81918,
+      "outcome": "FIXED",
+      "pathLabel": "5 × Mystic Coin + Anthology of Heroes + 25 × Armored Scale"
+     },
+     {
+      "page": "Liquid Aurillium Infusion#infusion table 2 row 8",
+      "outputItemId": 81975,
+      "outcome": "FIXED",
+      "pathLabel": "5 × Mystic Coin + Anthology of Heroes + 25 × Ancient Bone"
+     },
+     {
+      "page": "Liquid Aurillium Infusion#infusion table 2 row 2",
+      "outputItemId": 82006,
+      "outcome": "FIXED",
+      "pathLabel": "5 × Mystic Coin + Anthology of Heroes + 25 × Powerful Venom Sac"
+     },
+     {
+      "page": "Liquid Aurillium Infusion#infusion table 2 row 1",
+      "outputItemId": 86275,
+      "outcome": "FIXED",
+      "pathLabel": "5 × Mystic Coin + Anthology of Heroes + 150 × Leaf Fossil"
+     },
+     {
+      "page": "Liquid Aurillium Infusion#infusion table 2 row 3",
+      "outputItemId": 86291,
+      "outcome": "FIXED",
+      "pathLabel": "5 × Mystic Coin + Anthology of Heroes + 150 × Barbed Thorn"
+     }
+    ],
+    "sameIngredientsElsewhere": [
+     "Ghostly Infusion#infusion table 1 row 3",
+     "Moto's Unstable Bauble Infusion: Red#infusion table 1 row 3",
+     "Moto's Unstable Bauble Infusion: Blue#infusion table 1 row 3",
+     "Crystal Infusion#infusion table 1 row 3",
+     "Peerless Infusion#infusion table 1 row 3",
+     "Deldrimor Stoneskin Infusion#infusion table 1 row 3",
+     "Primordus Right Eye Infusion#infusion table 1 row 3",
+     "Primordus Left Eye Infusion#infusion table 1 row 3",
+     "Jormag Left Eye Infusion#infusion table 1 row 3",
+     "Jormag Right Eye Infusion#infusion table 1 row 3",
+     "Possession Infusion#infusion table 1 row 3",
+     "Arcane Flow Infusion#infusion table 1 row 3",
+     "Jotun Infusion#infusion table 1 row 3",
+     "Bloodstone Infusion#infusion table 1 row 3",
+     "Chak Infusion#infusion table 2 row 3",
+     "Polyluminescent Undulating Infusion (Orange)#infusion table 2 row 3",
+     "Polyluminescent Undulating Infusion (Black)#infusion table 2 row 3",
+     "Polyluminescent Undulating Infusion (Green)#infusion table 2 row 3",
+     "Queen Bee Infusion#infusion table 2 row 3",
+     "Polyluminescent Undulating Infusion (Teal)#infusion table 2 row 3"
+    ],
+    "otherTilesSameName": []
+   }
+  ]
+ },
+ {
+  "unit": "Synergetic Tempered Spinal Blades (Infused) [OTHER]",
+  "recipes": [
+   {
+    "page": "Synergetic Tempered Spinal Blades (Infused)#recipe1",
+    "served": {
+     "name": "Synergetic Tempered Spinal Blades (Infused)",
+     "category": "OTHER",
+     "outcome": "FIXED",
+     "outputCount": 1,
+     "expectedMean": null,
+     "expectedMax": null,
+     "detailLayout": "FULL",
+     "pathLabel": "From Synergetic Tempered Spinal Blades",
+     "possibleOutputs": [],
+     "categoryIngredients": [],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Synergetic_Tempered_Spinal_Blades_%28Infused%29"
+    },
+    "ingredientIdsEmpty": false,
+    "wikiLinkTarget": "Synergetic Tempered Spinal Blades (Infused)",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [
+     {
+      "page": "Synergetic Tempered Spinal Blades (Infused)#recipe1",
+      "outputItemId": 50052,
+      "outcome": "FIXED",
+      "pathLabel": "From Synergetic Tempered Spinal Blades"
+     },
+     {
+      "page": "Synergetic Tempered Spinal Blades (Infused)#recipe2",
+      "outputItemId": 50052,
+      "outcome": "FIXED",
+      "pathLabel": "From Tempered Spinal Blades (Infused)"
+     },
+     {
+      "page": "Synergetic Tempered Spinal Blades (Infused)#recipe3",
+      "outputItemId": 50052,
+      "outcome": "FIXED",
+      "pathLabel": "From Tempered Spinal Blades"
+     }
+    ],
+    "sameIngredientsElsewhere": [],
+    "otherTilesSameName": []
+   },
+   {
+    "page": "Synergetic Tempered Spinal Blades (Infused)#recipe2",
+    "served": {
+     "name": "Synergetic Tempered Spinal Blades (Infused)",
+     "category": "OTHER",
+     "outcome": "FIXED",
+     "outputCount": 1,
+     "expectedMean": null,
+     "expectedMax": null,
+     "detailLayout": "FULL",
+     "pathLabel": "From Tempered Spinal Blades (Infused)",
+     "possibleOutputs": [],
+     "categoryIngredients": [],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Synergetic_Tempered_Spinal_Blades_%28Infused%29"
+    },
+    "ingredientIdsEmpty": false,
+    "wikiLinkTarget": "Synergetic Tempered Spinal Blades (Infused)",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [
+     {
+      "page": "Synergetic Tempered Spinal Blades (Infused)#recipe1",
+      "outputItemId": 50052,
+      "outcome": "FIXED",
+      "pathLabel": "From Synergetic Tempered Spinal Blades"
+     },
+     {
+      "page": "Synergetic Tempered Spinal Blades (Infused)#recipe2",
+      "outputItemId": 50052,
+      "outcome": "FIXED",
+      "pathLabel": "From Tempered Spinal Blades (Infused)"
+     },
+     {
+      "page": "Synergetic Tempered Spinal Blades (Infused)#recipe3",
+      "outputItemId": 50052,
+      "outcome": "FIXED",
+      "pathLabel": "From Tempered Spinal Blades"
+     }
+    ],
+    "sameIngredientsElsewhere": [],
+    "otherTilesSameName": []
+   },
+   {
+    "page": "Synergetic Tempered Spinal Blades (Infused)#recipe3",
+    "served": {
+     "name": "Synergetic Tempered Spinal Blades (Infused)",
+     "category": "OTHER",
+     "outcome": "FIXED",
+     "outputCount": 1,
+     "expectedMean": null,
+     "expectedMax": null,
+     "detailLayout": "FULL",
+     "pathLabel": "From Tempered Spinal Blades",
+     "possibleOutputs": [],
+     "categoryIngredients": [],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Synergetic_Tempered_Spinal_Blades_%28Infused%29"
+    },
+    "ingredientIdsEmpty": false,
+    "wikiLinkTarget": "Synergetic Tempered Spinal Blades (Infused)",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [
+     {
+      "page": "Synergetic Tempered Spinal Blades (Infused)#recipe1",
+      "outputItemId": 50052,
+      "outcome": "FIXED",
+      "pathLabel": "From Synergetic Tempered Spinal Blades"
+     },
+     {
+      "page": "Synergetic Tempered Spinal Blades (Infused)#recipe2",
+      "outputItemId": 50052,
+      "outcome": "FIXED",
+      "pathLabel": "From Tempered Spinal Blades (Infused)"
+     },
+     {
+      "page": "Synergetic Tempered Spinal Blades (Infused)#recipe3",
+      "outputItemId": 50052,
+      "outcome": "FIXED",
+      "pathLabel": "From Tempered Spinal Blades"
+     }
+    ],
+    "sameIngredientsElsewhere": [],
+    "otherTilesSameName": []
+   }
+  ]
+ },
+ {
+  "unit": "Pile of Filthy Essence [MATERIALS]",
+  "recipes": [
+   {
+    "page": "Pile of Filthy Essence#recipe1",
+    "served": {
+     "name": "Pile of Filthy Essence",
+     "category": "MATERIALS",
+     "outcome": "FIXED",
+     "outputCount": 1,
+     "expectedMean": null,
+     "expectedMax": null,
+     "detailLayout": "COMPACT",
+     "pathLabel": "2 × Pile of Foul Essence + Bottle of Elonian Wine",
+     "possibleOutputs": [],
+     "categoryIngredients": [],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Pile_of_Filthy_Essence"
+    },
+    "ingredientIdsEmpty": false,
+    "wikiLinkTarget": "Pile of Filthy Essence",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [
+     {
+      "page": "Pile of Filthy Essence#recipe1",
+      "outputItemId": 24333,
+      "outcome": "FIXED",
+      "pathLabel": "2 × Pile of Foul Essence + Bottle of Elonian Wine"
+     },
+     {
+      "page": "Pile of Filthy Essence#recipe2",
+      "outputItemId": 24333,
+      "outcome": "FIXED",
+      "pathLabel": "6 × Pile of Foul Essence + Mystic Binding Agent"
+     }
+    ],
+    "sameIngredientsElsewhere": [],
+    "otherTilesSameName": []
+   },
+   {
+    "page": "Pile of Filthy Essence#recipe2",
+    "served": {
+     "name": "Pile of Filthy Essence",
+     "category": "MATERIALS",
+     "outcome": "FIXED",
+     "outputCount": 3,
+     "expectedMean": null,
+     "expectedMax": null,
+     "detailLayout": "COMPACT",
+     "pathLabel": "6 × Pile of Foul Essence + Mystic Binding Agent",
+     "possibleOutputs": [],
+     "categoryIngredients": [],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Pile_of_Filthy_Essence"
+    },
+    "ingredientIdsEmpty": false,
+    "wikiLinkTarget": "Pile of Filthy Essence",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [
+     {
+      "page": "Pile of Filthy Essence#recipe1",
+      "outputItemId": 24333,
+      "outcome": "FIXED",
+      "pathLabel": "2 × Pile of Foul Essence + Bottle of Elonian Wine"
+     },
+     {
+      "page": "Pile of Filthy Essence#recipe2",
+      "outputItemId": 24333,
+      "outcome": "FIXED",
+      "pathLabel": "6 × Pile of Foul Essence + Mystic Binding Agent"
+     }
+    ],
+    "sameIngredientsElsewhere": [],
+    "otherTilesSameName": []
+   }
+  ]
+ },
+ {
+  "unit": "Tonic of Icebrood Corruption [OTHER]",
+  "recipes": [
+   {
+    "page": "Tonic of Icebrood Corruption#recipe1",
+    "served": {
+     "name": "Tonic of Icebrood Corruption",
+     "category": "OTHER",
+     "outcome": "FIXED",
+     "outputCount": 10,
+     "expectedMean": null,
+     "expectedMax": null,
+     "detailLayout": "COMPACT",
+     "pathLabel": "500 × Shard of Crystallized Blood of Jormag + 200 × Glob of Ectoplasm + 250 × Lump of Glass",
+     "possibleOutputs": [],
+     "categoryIngredients": [],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Tonic_of_Icebrood_Corruption"
+    },
+    "ingredientIdsEmpty": false,
+    "wikiLinkTarget": "Tonic of Icebrood Corruption",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [
+     {
+      "page": "Tonic of Icebrood Corruption#recipe1",
+      "outputItemId": 93751,
+      "outcome": "FIXED",
+      "pathLabel": "500 × Shard of Crystallized Blood of Jormag + 200 × Glob of Ectoplasm + 250 × Lump of Glass"
+     },
+     {
+      "page": "Tonic of Icebrood Corruption#recipe2",
+      "outputItemId": 93751,
+      "outcome": "FIXED",
+      "pathLabel": "50 × Shard of Crystallized Blood of Jormag + 20 × Glob of Ectoplasm + 25 × Lump of Glass"
+     }
+    ],
+    "sameIngredientsElsewhere": [],
+    "otherTilesSameName": []
+   },
+   {
+    "page": "Tonic of Icebrood Corruption#recipe2",
+    "served": {
+     "name": "Tonic of Icebrood Corruption",
+     "category": "OTHER",
+     "outcome": "FIXED",
+     "outputCount": 1,
+     "expectedMean": null,
+     "expectedMax": null,
+     "detailLayout": "COMPACT",
+     "pathLabel": "50 × Shard of Crystallized Blood of Jormag + 20 × Glob of Ectoplasm + 25 × Lump of Glass",
+     "possibleOutputs": [],
+     "categoryIngredients": [],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Tonic_of_Icebrood_Corruption"
+    },
+    "ingredientIdsEmpty": false,
+    "wikiLinkTarget": "Tonic of Icebrood Corruption",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [
+     {
+      "page": "Tonic of Icebrood Corruption#recipe1",
+      "outputItemId": 93751,
+      "outcome": "FIXED",
+      "pathLabel": "500 × Shard of Crystallized Blood of Jormag + 200 × Glob of Ectoplasm + 250 × Lump of Glass"
+     },
+     {
+      "page": "Tonic of Icebrood Corruption#recipe2",
+      "outputItemId": 93751,
+      "outcome": "FIXED",
+      "pathLabel": "50 × Shard of Crystallized Blood of Jormag + 20 × Glob of Ectoplasm + 25 × Lump of Glass"
+     }
+    ],
+    "sameIngredientsElsewhere": [],
+    "otherTilesSameName": []
+   }
+  ]
+ },
+ {
+  "unit": "Claw [MATERIALS]",
+  "recipes": [
+   {
+    "page": "Claw#recipe1",
+    "served": {
+     "name": "Claw",
+     "category": "MATERIALS",
+     "outcome": "EXPECTED",
+     "outputCount": 7,
+     "expectedMean": "18.51",
+     "expectedMax": 40,
+     "detailLayout": "COMPACT",
+     "pathLabel": null,
+     "possibleOutputs": [],
+     "categoryIngredients": [],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Claw"
+    },
+    "ingredientIdsEmpty": true,
+    "wikiLinkTarget": "Claw",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [],
+    "sameIngredientsElsewhere": [],
+    "otherTilesSameName": []
+   }
+  ]
+ },
+ {
+  "unit": "Sharur [WEAPONS]",
+  "recipes": [
+   {
+    "page": "Sharur#recipe1",
+    "served": {
+     "name": "Sharur",
+     "category": "WEAPONS",
+     "outcome": "FIXED",
+     "outputCount": 1,
+     "expectedMean": null,
+     "expectedMax": null,
+     "detailLayout": "FULL",
+     "pathLabel": "Gift of Maguuma Mastery",
+     "possibleOutputs": [],
+     "categoryIngredients": [],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Sharur"
+    },
+    "ingredientIdsEmpty": false,
+    "wikiLinkTarget": "Sharur",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [
+     {
+      "page": "Sharur#recipe1",
+      "outputItemId": 81839,
+      "outcome": "FIXED",
+      "pathLabel": "Gift of Maguuma Mastery"
+     },
+     {
+      "page": "Sharur#recipe2",
+      "outputItemId": 81839,
+      "outcome": "FIXED",
+      "pathLabel": "Gift of Desert Mastery"
+     }
+    ],
+    "sameIngredientsElsewhere": [],
+    "otherTilesSameName": []
+   },
+   {
+    "page": "Sharur#recipe2",
+    "served": {
+     "name": "Sharur",
+     "category": "WEAPONS",
+     "outcome": "FIXED",
+     "outputCount": 1,
+     "expectedMean": null,
+     "expectedMax": null,
+     "detailLayout": "FULL",
+     "pathLabel": "Gift of Desert Mastery",
+     "possibleOutputs": [],
+     "categoryIngredients": [],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Sharur"
+    },
+    "ingredientIdsEmpty": false,
+    "wikiLinkTarget": "Sharur",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [
+     {
+      "page": "Sharur#recipe1",
+      "outputItemId": 81839,
+      "outcome": "FIXED",
+      "pathLabel": "Gift of Maguuma Mastery"
+     },
+     {
+      "page": "Sharur#recipe2",
+      "outputItemId": 81839,
+      "outcome": "FIXED",
+      "pathLabel": "Gift of Desert Mastery"
+     }
+    ],
+    "sameIngredientsElsewhere": [],
+    "otherTilesSameName": []
+   }
+  ]
+ },
+ {
+  "unit": "Empowered Boneskinner's Totem [WEAPONS]",
+  "recipes": [
+   {
+    "page": "Empowered Boneskinner's Totem#recipe1",
+    "served": {
+     "name": "Empowered Boneskinner's Totem",
+     "category": "WEAPONS",
+     "outcome": "FIXED",
+     "outputCount": 1,
+     "expectedMean": null,
+     "expectedMax": null,
+     "detailLayout": "COMPACT_WITH_STEP",
+     "pathLabel": "Boneskinner's Totem + Gift of Bones",
+     "possibleOutputs": [],
+     "categoryIngredients": [],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Empowered_Boneskinner%27s_Totem"
+    },
+    "ingredientIdsEmpty": false,
+    "wikiLinkTarget": "Empowered Boneskinner's Totem",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [
+     {
+      "page": "Empowered Boneskinner's Totem#recipe1",
+      "outputItemId": 93804,
+      "outcome": "FIXED",
+      "pathLabel": "Boneskinner's Totem + Gift of Bones"
+     },
+     {
+      "page": "Empowered Boneskinner's Totem#recipe2",
+      "outputItemId": 93804,
+      "outcome": "FIXED",
+      "pathLabel": "Boneskinner Totem Remnant + 2 × Gift of Bones"
+     }
+    ],
+    "sameIngredientsElsewhere": [],
+    "otherTilesSameName": []
+   },
+   {
+    "page": "Empowered Boneskinner's Totem#recipe2",
+    "served": {
+     "name": "Empowered Boneskinner's Totem",
+     "category": "WEAPONS",
+     "outcome": "FIXED",
+     "outputCount": 1,
+     "expectedMean": null,
+     "expectedMax": null,
+     "detailLayout": "COMPACT_WITH_STEP",
+     "pathLabel": "Boneskinner Totem Remnant + 2 × Gift of Bones",
+     "possibleOutputs": [],
+     "categoryIngredients": [],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Empowered_Boneskinner%27s_Totem"
+    },
+    "ingredientIdsEmpty": false,
+    "wikiLinkTarget": "Empowered Boneskinner's Totem",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [
+     {
+      "page": "Empowered Boneskinner's Totem#recipe1",
+      "outputItemId": 93804,
+      "outcome": "FIXED",
+      "pathLabel": "Boneskinner's Totem + Gift of Bones"
+     },
+     {
+      "page": "Empowered Boneskinner's Totem#recipe2",
+      "outputItemId": 93804,
+      "outcome": "FIXED",
+      "pathLabel": "Boneskinner Totem Remnant + 2 × Gift of Bones"
+     }
+    ],
+    "sameIngredientsElsewhere": [],
+    "otherTilesSameName": []
+   }
+  ]
+ }
+]

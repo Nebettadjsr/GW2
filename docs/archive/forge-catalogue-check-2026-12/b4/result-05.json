@@ -1,0 +1,818 @@
+[
+ {
+  "page": "Book of Secrets#recipe1",
+  "kind": "new",
+  "unit": "Book of Secrets [OTHER]",
+  "dataVerdict": "ok",
+  "pageVerdict": "ok",
+  "wikiRevision": 3221643,
+  "proposedLabel": "Mists essence · 1 Vial of Condensed Mists Essence",
+  "findings": [
+   "D1 revision matches",
+   "D2 fixed 1",
+   "D3 1 Vial of Condensed Mists Essence, 40 Mystic Crystal, 50 Glob of Ectoplasm, 250 Vial of Powerful Blood - matches wiki",
+   "D4 Mystic Crystal vendor (spirit shards); ecto and blood TP-tradeable; Vial of Condensed Mists Essence account bound, material storage, no acquisition in catalogue",
+   "D5 none",
+   "D6 none (ascended back item, Forge only)"
+  ],
+  "pageIssues": [
+   "P1 siblings differ in one ingredient (Vial vs 250 Bloodstone Dust); current label tells it",
+   "P5 COMPACT fits under variant C (Vial and Bloodstone Dust are material storage)"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [
+   {
+    "itemId": 38014,
+    "name": "Vial of Condensed Mists Essence",
+    "wiki": "https://wiki.guildwars2.com/wiki/Vial_of_Condensed_Mists_Essence (dropped in Fractals of the Mists, rewards/containers; material storage; catalogue acquisition empty, only a demotion recipe)"
+   }
+  ],
+  "discontinued": null,
+  "statVariants": null,
+  "nonForgeRoute": null,
+  "notes": ""
+ },
+ {
+  "page": "Book of Secrets#recipe2",
+  "kind": "new",
+  "unit": "Book of Secrets [OTHER]",
+  "dataVerdict": "ok",
+  "pageVerdict": "ok",
+  "wikiRevision": 3221643,
+  "proposedLabel": "Bloodstone · 250 Pile of Bloodstone Dust",
+  "findings": [
+   "D1 revision matches",
+   "D2 fixed 1",
+   "D3 250 Pile of Bloodstone Dust, 40 Mystic Crystal, 50 Glob of Ectoplasm, 250 Vial of Powerful Blood - matches wiki",
+   "D4 Mystic Crystal vendor (spirit shards); ecto and blood TP-tradeable; Pile of Bloodstone Dust account bound, material storage, no acquisition in catalogue",
+   "D5 none",
+   "D6 none (ascended back item, Forge only)"
+  ],
+  "pageIssues": [
+   "P1 siblings differ in one ingredient (Vial vs 250 Bloodstone Dust); current label tells it",
+   "P5 COMPACT fits under variant C (Vial and Bloodstone Dust are material storage)"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [
+   {
+    "itemId": 46731,
+    "name": "Pile of Bloodstone Dust",
+    "wiki": "https://wiki.guildwars2.com/wiki/Pile_of_Bloodstone_Dust (gathered, contained in many containers, rewards; material storage; catalogue acquisition empty, only a demotion recipe)"
+   }
+  ],
+  "discontinued": null,
+  "statVariants": null,
+  "nonForgeRoute": null,
+  "notes": ""
+ },
+ {
+  "page": "Endless Quiver#recipe1",
+  "kind": "new",
+  "unit": "Endless Quiver [OTHER]",
+  "dataVerdict": "ok",
+  "pageVerdict": "ok",
+  "wikiRevision": 2155270,
+  "proposedLabel": "Mists essence · 1 Vial of Condensed Mists Essence",
+  "findings": [
+   "D1 revision matches",
+   "D2 fixed 1",
+   "D3 1 Vial of Condensed Mists Essence, 240 Philosopher's Stone, 50 Glob of Ectoplasm, 250 Ancient Bone - matches wiki",
+   "D4 Philosopher's Stone vendor (spirit shards); ecto and bone TP-tradeable; Vial of Condensed Mists Essence account bound, material storage, no acquisition in catalogue",
+   "D5 none",
+   "D6 none (Forge only)"
+  ],
+  "pageIssues": [
+   "P1 siblings differ in one ingredient; current label tells it",
+   "P5 COMPACT fits under variant C"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [
+   {
+    "itemId": 38014,
+    "name": "Vial of Condensed Mists Essence",
+    "wiki": "https://wiki.guildwars2.com/wiki/Vial_of_Condensed_Mists_Essence (dropped in Fractals of the Mists, rewards/containers; material storage; catalogue acquisition empty, only a demotion recipe)"
+   }
+  ],
+  "discontinued": null,
+  "statVariants": null,
+  "nonForgeRoute": null,
+  "notes": ""
+ },
+ {
+  "page": "Endless Quiver#recipe2",
+  "kind": "new",
+  "unit": "Endless Quiver [OTHER]",
+  "dataVerdict": "ok",
+  "pageVerdict": "ok",
+  "wikiRevision": 2155270,
+  "proposedLabel": "Bloodstone · 250 Pile of Bloodstone Dust",
+  "findings": [
+   "D1 revision matches",
+   "D2 fixed 1",
+   "D3 250 Pile of Bloodstone Dust (wiki: 'Piles'), 240 Philosopher's Stone, 50 Glob of Ectoplasm, 250 Ancient Bone - matches wiki",
+   "D4 Philosopher's Stone vendor (spirit shards); ecto and bone TP-tradeable; Pile of Bloodstone Dust account bound, material storage, no acquisition in catalogue",
+   "D5 none",
+   "D6 none (Forge only)"
+  ],
+  "pageIssues": [
+   "P1 siblings differ in one ingredient; current label tells it",
+   "P5 COMPACT fits under variant C"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [
+   {
+    "itemId": 46731,
+    "name": "Pile of Bloodstone Dust",
+    "wiki": "https://wiki.guildwars2.com/wiki/Pile_of_Bloodstone_Dust (gathered, contained in many containers, rewards; material storage; catalogue acquisition empty, only a demotion recipe)"
+   }
+  ],
+  "discontinued": null,
+  "statVariants": null,
+  "nonForgeRoute": null,
+  "notes": ""
+ },
+ {
+  "page": "Mote of Darkness#infusion table 1 row 1",
+  "kind": "new",
+  "unit": "Mote of Darkness [OTHER]",
+  "dataVerdict": "ok",
+  "pageVerdict": "issue",
+  "wikiRevision": 2970971,
+  "proposedLabel": "Concentration · 150 Leaf Fossil",
+  "findings": [
+   "D1 revision matches",
+   "D2 fixed 1, output 99894 = Concentration (API attribute matches wiki stat)",
+   "D3 (any) 1 Mote of Darkness + 1 Stabilized Prophet Crystal + 1 Anthology of Heroes + 150 Leaf Fossil - matches. Wiki: 'Once obtained, any infusion can be stat changed as follows' with ingredient1 = 1 Mote of Darkness",
+   "D4 Stabilized Prophet Crystal and stat material TP-tradeable; Anthology of Heroes vendor (10 spirit shards)",
+   "D5 none",
+   "D6 drop from Silent Surf Fractal / BLING-9009 vendor (stat as dropped); Forge is a deterministic stat change"
+  ],
+  "pageIssues": [
+   "P1 8 siblings differ only in output stat and the stat material; pathLabel null -> 'Recipe N' does not tell the stat",
+   "P2 sameIngredientsElsewhere = Imperial Everbloom row: same item ingredients but a different (any) infusion input, not a split random recipe",
+   "P5 COMPACT fits"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": "any Mote of Darkness -> Concentration (99894)",
+  "nonForgeRoute": null,
+  "notes": "Mote of Darkness is account bound, so the (any) input has no price; expected."
+ },
+ {
+  "page": "Mote of Darkness#infusion table 1 row 2",
+  "kind": "new",
+  "unit": "Mote of Darkness [OTHER]",
+  "dataVerdict": "ok",
+  "pageVerdict": "issue",
+  "wikiRevision": 2970971,
+  "proposedLabel": "Condition Damage · 25 Powerful Venom Sac",
+  "findings": [
+   "D1 revision matches",
+   "D2 fixed 1, output 99880 = Condition Damage (API attribute matches wiki stat)",
+   "D3 (any) 1 Mote of Darkness + 1 Stabilized Prophet Crystal + 1 Anthology of Heroes + 25 Powerful Venom Sac - matches. Wiki: 'Once obtained, any infusion can be stat changed as follows' with ingredient1 = 1 Mote of Darkness",
+   "D4 Stabilized Prophet Crystal and stat material TP-tradeable; Anthology of Heroes vendor (10 spirit shards)",
+   "D5 none",
+   "D6 drop from Silent Surf Fractal / BLING-9009 vendor (stat as dropped); Forge is a deterministic stat change"
+  ],
+  "pageIssues": [
+   "P1 8 siblings differ only in output stat and the stat material; pathLabel null -> 'Recipe N' does not tell the stat",
+   "P2 sameIngredientsElsewhere = Imperial Everbloom row: same item ingredients but a different (any) infusion input, not a split random recipe",
+   "P5 COMPACT fits"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": "any Mote of Darkness -> Condition Damage (99880)",
+  "nonForgeRoute": null,
+  "notes": "Mote of Darkness is account bound, so the (any) input has no price; expected."
+ },
+ {
+  "page": "Mote of Darkness#infusion table 1 row 3",
+  "kind": "new",
+  "unit": "Mote of Darkness [OTHER]",
+  "dataVerdict": "ok",
+  "pageVerdict": "issue",
+  "wikiRevision": 2970971,
+  "proposedLabel": "Expertise · 150 Barbed Thorn",
+  "findings": [
+   "D1 revision matches",
+   "D2 fixed 1, output 99869 = Expertise (API attribute matches wiki stat)",
+   "D3 (any) 1 Mote of Darkness + 1 Stabilized Prophet Crystal + 1 Anthology of Heroes + 150 Barbed Thorn - matches. Wiki: 'Once obtained, any infusion can be stat changed as follows' with ingredient1 = 1 Mote of Darkness",
+   "D4 Stabilized Prophet Crystal and stat material TP-tradeable; Anthology of Heroes vendor (10 spirit shards)",
+   "D5 none",
+   "D6 drop from Silent Surf Fractal / BLING-9009 vendor (stat as dropped); Forge is a deterministic stat change"
+  ],
+  "pageIssues": [
+   "P1 8 siblings differ only in output stat and the stat material; pathLabel null -> 'Recipe N' does not tell the stat",
+   "P2 sameIngredientsElsewhere = Imperial Everbloom row: same item ingredients but a different (any) infusion input, not a split random recipe",
+   "P5 COMPACT fits"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": "any Mote of Darkness -> Expertise (99869)",
+  "nonForgeRoute": null,
+  "notes": "Mote of Darkness is account bound, so the (any) input has no price; expected."
+ },
+ {
+  "page": "Mote of Darkness#infusion table 1 row 4",
+  "kind": "new",
+  "unit": "Mote of Darkness [OTHER]",
+  "dataVerdict": "ok",
+  "pageVerdict": "issue",
+  "wikiRevision": 2970971,
+  "proposedLabel": "Healing Power · 25 Elaborate Totem",
+  "findings": [
+   "D1 revision matches",
+   "D2 fixed 1, output 99887 = Healing Power (API attribute matches wiki stat)",
+   "D3 (any) 1 Mote of Darkness + 1 Stabilized Prophet Crystal + 1 Anthology of Heroes + 25 Elaborate Totem - matches. Wiki: 'Once obtained, any infusion can be stat changed as follows' with ingredient1 = 1 Mote of Darkness",
+   "D4 Stabilized Prophet Crystal and stat material TP-tradeable; Anthology of Heroes vendor (10 spirit shards)",
+   "D5 none",
+   "D6 drop from Silent Surf Fractal / BLING-9009 vendor (stat as dropped); Forge is a deterministic stat change"
+  ],
+  "pageIssues": [
+   "P1 8 siblings differ only in output stat and the stat material; pathLabel null -> 'Recipe N' does not tell the stat",
+   "P2 sameIngredientsElsewhere = Imperial Everbloom row: same item ingredients but a different (any) infusion input, not a split random recipe",
+   "P5 COMPACT fits"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": "any Mote of Darkness -> Healing Power (99887)",
+  "nonForgeRoute": null,
+  "notes": "Mote of Darkness is account bound, so the (any) input has no price; expected."
+ },
+ {
+  "page": "Mote of Darkness#infusion table 1 row 5",
+  "kind": "new",
+  "unit": "Mote of Darkness [OTHER]",
+  "dataVerdict": "ok",
+  "pageVerdict": "issue",
+  "wikiRevision": 2970971,
+  "proposedLabel": "Power · 25 Vial of Powerful Blood",
+  "findings": [
+   "D1 revision matches",
+   "D2 fixed 1, output 99878 = Power (API attribute matches wiki stat)",
+   "D3 (any) 1 Mote of Darkness + 1 Stabilized Prophet Crystal + 1 Anthology of Heroes + 25 Vial of Powerful Blood - matches. Wiki: 'Once obtained, any infusion can be stat changed as follows' with ingredient1 = 1 Mote of Darkness",
+   "D4 Stabilized Prophet Crystal and stat material TP-tradeable; Anthology of Heroes vendor (10 spirit shards)",
+   "D5 none",
+   "D6 drop from Silent Surf Fractal / BLING-9009 vendor (stat as dropped); Forge is a deterministic stat change"
+  ],
+  "pageIssues": [
+   "P1 8 siblings differ only in output stat and the stat material; pathLabel null -> 'Recipe N' does not tell the stat",
+   "P2 sameIngredientsElsewhere = Imperial Everbloom row: same item ingredients but a different (any) infusion input, not a split random recipe",
+   "P5 COMPACT fits"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": "any Mote of Darkness -> Power (99878)",
+  "nonForgeRoute": null,
+  "notes": "Mote of Darkness is account bound, so the (any) input has no price; expected."
+ },
+ {
+  "page": "Mote of Darkness#infusion table 1 row 6",
+  "kind": "new",
+  "unit": "Mote of Darkness [OTHER]",
+  "dataVerdict": "ok",
+  "pageVerdict": "issue",
+  "wikiRevision": 2970971,
+  "proposedLabel": "Precision · 25 Vicious Claw",
+  "findings": [
+   "D1 revision matches",
+   "D2 fixed 1, output 99882 = Precision (API attribute matches wiki stat)",
+   "D3 (any) 1 Mote of Darkness + 1 Stabilized Prophet Crystal + 1 Anthology of Heroes + 25 Vicious Claw - matches. Wiki: 'Once obtained, any infusion can be stat changed as follows' with ingredient1 = 1 Mote of Darkness",
+   "D4 Stabilized Prophet Crystal and stat material TP-tradeable; Anthology of Heroes vendor (10 spirit shards)",
+   "D5 none",
+   "D6 drop from Silent Surf Fractal / BLING-9009 vendor (stat as dropped); Forge is a deterministic stat change"
+  ],
+  "pageIssues": [
+   "P1 8 siblings differ only in output stat and the stat material; pathLabel null -> 'Recipe N' does not tell the stat",
+   "P2 sameIngredientsElsewhere = Imperial Everbloom row: same item ingredients but a different (any) infusion input, not a split random recipe",
+   "P5 COMPACT fits"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": "any Mote of Darkness -> Precision (99882)",
+  "nonForgeRoute": null,
+  "notes": "Mote of Darkness is account bound, so the (any) input has no price; expected."
+ },
+ {
+  "page": "Mote of Darkness#infusion table 1 row 7",
+  "kind": "new",
+  "unit": "Mote of Darkness [OTHER]",
+  "dataVerdict": "ok",
+  "pageVerdict": "issue",
+  "wikiRevision": 2970971,
+  "proposedLabel": "Toughness · 25 Armored Scale",
+  "findings": [
+   "D1 revision matches",
+   "D2 fixed 1, output 99898 = Toughness (API attribute matches wiki stat)",
+   "D3 (any) 1 Mote of Darkness + 1 Stabilized Prophet Crystal + 1 Anthology of Heroes + 25 Armored Scale - matches. Wiki: 'Once obtained, any infusion can be stat changed as follows' with ingredient1 = 1 Mote of Darkness",
+   "D4 Stabilized Prophet Crystal and stat material TP-tradeable; Anthology of Heroes vendor (10 spirit shards)",
+   "D5 none",
+   "D6 drop from Silent Surf Fractal / BLING-9009 vendor (stat as dropped); Forge is a deterministic stat change"
+  ],
+  "pageIssues": [
+   "P1 8 siblings differ only in output stat and the stat material; pathLabel null -> 'Recipe N' does not tell the stat",
+   "P2 sameIngredientsElsewhere = Imperial Everbloom row: same item ingredients but a different (any) infusion input, not a split random recipe",
+   "P5 COMPACT fits"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": "any Mote of Darkness -> Toughness (99898)",
+  "nonForgeRoute": null,
+  "notes": "Mote of Darkness is account bound, so the (any) input has no price; expected."
+ },
+ {
+  "page": "Mote of Darkness#infusion table 1 row 8",
+  "kind": "new",
+  "unit": "Mote of Darkness [OTHER]",
+  "dataVerdict": "ok",
+  "pageVerdict": "issue",
+  "wikiRevision": 2970971,
+  "proposedLabel": "Vitality · 25 Ancient Bone",
+  "findings": [
+   "D1 revision matches",
+   "D2 fixed 1, output 99881 = Vitality (API attribute matches wiki stat)",
+   "D3 (any) 1 Mote of Darkness + 1 Stabilized Prophet Crystal + 1 Anthology of Heroes + 25 Ancient Bone - matches. Wiki: 'Once obtained, any infusion can be stat changed as follows' with ingredient1 = 1 Mote of Darkness",
+   "D4 Stabilized Prophet Crystal and stat material TP-tradeable; Anthology of Heroes vendor (10 spirit shards)",
+   "D5 none",
+   "D6 drop from Silent Surf Fractal / BLING-9009 vendor (stat as dropped); Forge is a deterministic stat change"
+  ],
+  "pageIssues": [
+   "P1 8 siblings differ only in output stat and the stat material; pathLabel null -> 'Recipe N' does not tell the stat",
+   "P2 sameIngredientsElsewhere = Imperial Everbloom row: same item ingredients but a different (any) infusion input, not a split random recipe",
+   "P5 COMPACT fits"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": "any Mote of Darkness -> Vitality (99881)",
+  "nonForgeRoute": null,
+  "notes": "Mote of Darkness is account bound, so the (any) input has no price; expected."
+ },
+ {
+  "page": "Gold Ore#recipe1",
+  "kind": "new",
+  "unit": "Gold Ore [MATERIALS]",
+  "dataVerdict": "ok",
+  "pageVerdict": "ok",
+  "wikiRevision": 2287517,
+  "proposedLabel": "Promotion · 250 Silver Ore",
+  "findings": [
+   "D1 revision matches",
+   "D2 range 40-200 (wiki quantity=40, upper quantity=200), mean 86.34 (WIKI)",
+   "D3 250 Silver Ore, 1 Gold Ore, 5 Pile of Radiant Dust, 2 Philosopher's Stone - matches",
+   "D4 all TP-tradeable or vendor",
+   "D5 none"
+  ],
+  "pageIssues": [
+   "P1 no siblings",
+   "P5 COMPACT fits"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": null,
+  "nonForgeRoute": "Mined from gold ore nodes, TP (Forge is a range promotion, not random item)",
+  "notes": ""
+ },
+ {
+  "page": "Large Fang#recipe1",
+  "kind": "new",
+  "unit": "Large Fang [MATERIALS]",
+  "dataVerdict": "ok",
+  "pageVerdict": "ok",
+  "wikiRevision": 2661830,
+  "proposedLabel": "Promotion · 50 Sharp Fang",
+  "findings": [
+   "D1 revision matches",
+   "D2 range 7-40 (wiki quantity=7, upper quantity=40), mean 18.51 (WIKI)",
+   "D3 50 Sharp Fang, 1 Large Fang, 5 Pile of Incandescent Dust, 4 Philosopher's Stone - matches",
+   "D4 all TP-tradeable or vendor",
+   "D5 none"
+  ],
+  "pageIssues": [
+   "P1 no siblings",
+   "P5 COMPACT fits"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": null,
+  "nonForgeRoute": "Drops, gathering, TP (Forge is a range promotion)",
+  "notes": ""
+ },
+ {
+  "page": "Attuned Nadijeh's Dynastic Signet (Infused)#recipe1",
+  "kind": "new",
+  "unit": "Attuned Nadijeh's Dynastic Signet (Infused) [OTHER]",
+  "dataVerdict": "ok",
+  "pageVerdict": "ok",
+  "wikiRevision": 2761221,
+  "proposedLabel": "Attune the infused ring · Nadijeh's Dynastic Signet (Infused)",
+  "findings": [
+   "D1 revision matches",
+   "D2 fixed 1",
+   "D3 1 Nadijeh's Dynastic Signet (Infused), 1 Agonized Essence, 1 +1 Agony Infusion (wiki '1 1 Agony Infusion'), 1 Philosopher's Stone - matches",
+   "D4 Agonized Essence account bound, vendor in Fractals (catalogue placeholder OTHER); +1 Agony Infusion Fractal Reliquary 25 relics (also tradeable, only NoSell flag); stone vendor",
+   "D5 none",
+   "D6 none"
+  ],
+  "pageIssues": [
+   "P1 siblings differ in the ring you start from (infused vs attuned) and the matching materials; current labels tell it",
+   "P5 COMPACT_WITH_STEP fits (one Forge step: the infused ring; Mists essences are material storage)"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [
+   {
+    "itemId": 73381,
+    "name": "Agonized Essence",
+    "wiki": "https://wiki.guildwars2.com/wiki/Agonized_Essence (Sold by fractal vendor after training Follows Advice / Agony Channeler; catalogue has OTHER placeholder)"
+   }
+  ],
+  "discontinued": null,
+  "statVariants": null,
+  "nonForgeRoute": null,
+  "notes": "Wiki comment on the recipes: 'Please note this is a hard-coded, educated guess. This is NOT pulled from the api.'"
+ },
+ {
+  "page": "Attuned Nadijeh's Dynastic Signet (Infused)#recipe2",
+  "kind": "new",
+  "unit": "Attuned Nadijeh's Dynastic Signet (Infused) [OTHER]",
+  "dataVerdict": "ok",
+  "pageVerdict": "ok",
+  "wikiRevision": 2761221,
+  "proposedLabel": "Infuse the attuned ring · Attuned Nadijeh's Dynastic Signet",
+  "findings": [
+   "D1 revision matches",
+   "D2 fixed 1",
+   "D3 1 Attuned Nadijeh's Dynastic Signet, 1 Shard of Crystallized Mists Essence, 3 Glob of Coagulated Mists Essence, 5 Vial of Condensed Mists Essence - matches",
+   "D4 Mists essences account bound, Fractal drops; Vial listed under acquisitionGaps (catalogue empty)",
+   "D5 none",
+   "D6 none"
+  ],
+  "pageIssues": [
+   "P1 see recipe1; labels tell the difference",
+   "P5 COMPACT_WITH_STEP fits (one Forge step: the attuned ring)"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [
+   {
+    "itemId": 38014,
+    "name": "Vial of Condensed Mists Essence",
+    "wiki": "https://wiki.guildwars2.com/wiki/Vial_of_Condensed_Mists_Essence (dropped in Fractals of the Mists, rewards/containers; material storage; catalogue acquisition empty, only a demotion recipe)"
+   }
+  ],
+  "discontinued": null,
+  "statVariants": null,
+  "nonForgeRoute": null,
+  "notes": "Same wiki 'educated guess' comment. Shard/Glob of Mists essence acquisition also empty in catalogue (same family as Vial)."
+ },
+ {
+  "page": "Emerald Condensed Ley-Line Essence#recipe1",
+  "kind": "new",
+  "unit": "Emerald Condensed Ley-Line Essence [OTHER]",
+  "dataVerdict": "ok",
+  "pageVerdict": "issue",
+  "wikiRevision": 2375785,
+  "proposedLabel": "From Azure · 2 Azure Condensed Ley-Line Essence",
+  "findings": [
+   "D1 revision matches",
+   "D2 fixed 1",
+   "D3 1 Pile of Glittering Dust, 2 Azure Condensed Ley-Line Essence, 1 Malachite Pebble, 1 Crystal Sliver - matches",
+   "D4 dust, pebble, sliver TP-tradeable; Azure essence account bound, gathered from Azure Ley-Line Nodes, catalogue acquisition empty",
+   "D5 none",
+   "D6 Emerald essence is mined from Emerald Ley-Line Nodes (Destabilized Magic) and has a {{Sold by}} section (not queried); Forge recipe is fixed, not random"
+  ],
+  "pageIssues": [
+   "P1 siblings differ in the source essence colour; current label tells it",
+   "P5 FULL does not fit: the only Forge-made ingredient is Azure essence, whose Forge recipe is a colour-swap cycle (it is made from Emerald); under variant C this is COMPACT"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [
+   {
+    "itemId": 91224,
+    "name": "Azure Condensed Ley-Line Essence",
+    "wiki": "https://wiki.guildwars2.com/wiki/Azure_Condensed_Ley-Line_Essence (gathered from Azure Ley-Line Nodes; not fetched, pattern from Emerald page)"
+   }
+  ],
+  "discontinued": null,
+  "statVariants": null,
+  "nonForgeRoute": null,
+  "notes": ""
+ },
+ {
+  "page": "Emerald Condensed Ley-Line Essence#recipe2",
+  "kind": "new",
+  "unit": "Emerald Condensed Ley-Line Essence [OTHER]",
+  "dataVerdict": "ok",
+  "pageVerdict": "issue",
+  "wikiRevision": 2375785,
+  "proposedLabel": "From Crimson · 2 Crimson Condensed Ley-Line Essence",
+  "findings": [
+   "D1 revision matches",
+   "D2 fixed 1",
+   "D3 1 Pile of Glittering Dust, 2 Crimson Condensed Ley-Line Essence, 1 Malachite Pebble, 1 Crystal Sliver - matches",
+   "D4 dust, pebble, sliver TP-tradeable; Crimson essence account bound, gathered from Crimson Ley-Line Nodes, catalogue acquisition empty",
+   "D5 none",
+   "D6 Emerald essence is mined from Emerald Ley-Line Nodes (Destabilized Magic) and has a {{Sold by}} section (not queried); Forge recipe is fixed, not random"
+  ],
+  "pageIssues": [
+   "P1 siblings differ in the source essence colour; current label tells it",
+   "P5 FULL does not fit: the only Forge-made ingredient is Crimson essence, whose Forge recipe is a colour-swap cycle (it is made from Emerald); under variant C this is COMPACT"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [
+   {
+    "itemId": 91137,
+    "name": "Crimson Condensed Ley-Line Essence",
+    "wiki": "https://wiki.guildwars2.com/wiki/Crimson_Condensed_Ley-Line_Essence (gathered from Crimson Ley-Line Nodes; not fetched, pattern from Emerald page)"
+   }
+  ],
+  "discontinued": null,
+  "statVariants": null,
+  "nonForgeRoute": null,
+  "notes": ""
+ },
+ {
+  "page": "Emerald Condensed Ley-Line Essence#recipe3",
+  "kind": "new",
+  "unit": "Emerald Condensed Ley-Line Essence [OTHER]",
+  "dataVerdict": "ok",
+  "pageVerdict": "issue",
+  "wikiRevision": 2375785,
+  "proposedLabel": "From Saffron · 2 Saffron Condensed Ley-Line Essence",
+  "findings": [
+   "D1 revision matches",
+   "D2 fixed 1",
+   "D3 1 Pile of Glittering Dust, 2 Saffron Condensed Ley-Line Essence, 1 Malachite Pebble, 1 Crystal Sliver - matches",
+   "D4 dust, pebble, sliver TP-tradeable; Saffron essence account bound, gathered from Saffron Ley-Line Nodes, catalogue acquisition empty",
+   "D5 none",
+   "D6 Emerald essence is mined from Emerald Ley-Line Nodes (Destabilized Magic) and has a {{Sold by}} section (not queried); Forge recipe is fixed, not random"
+  ],
+  "pageIssues": [
+   "P1 siblings differ in the source essence colour; current label tells it",
+   "P5 FULL does not fit: the only Forge-made ingredient is Saffron essence, whose Forge recipe is a colour-swap cycle (it is made from Emerald); under variant C this is COMPACT"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [
+   {
+    "itemId": 91171,
+    "name": "Saffron Condensed Ley-Line Essence",
+    "wiki": "https://wiki.guildwars2.com/wiki/Saffron_Condensed_Ley-Line_Essence (gathered from Saffron Ley-Line Nodes; not fetched, pattern from Emerald page)"
+   }
+  ],
+  "discontinued": null,
+  "statVariants": null,
+  "nonForgeRoute": null,
+  "notes": ""
+ },
+ {
+  "page": "Frost Legion Infusion#recipe1",
+  "kind": "new",
+  "unit": "Frost Legion Infusion [OTHER]",
+  "dataVerdict": "ok",
+  "pageVerdict": "issue",
+  "wikiRevision": 3001024,
+  "proposedLabel": "Concentration · 500 Tonic of Icebrood Corruption",
+  "findings": [
+   "D1 revision matches",
+   "D2 fixed 1, output 93775 = Concentration (API BoonDuration; wiki recipe name 'Frost Legion Infusion (Concentration)'). Wiki intro text says Forge gives Power - contradicts the recipe box and API; catalogue follows the recipe box",
+   "D3 wiki lists 250 + 250 Tonic of Icebrood Corruption (two slots), 5 Amalgamated Draconic Lodestone, 250 Glob of Ectoplasm; catalogue 500 tonic merged - matches",
+   "D4 Tonic account bound, Forge-made (catalogue recipes); lodestone TP-tradeable and Forge-made; ecto TP",
+   "D5 none",
+   "D6 Concentration variant only via Forge or stat change; drops give other stats"
+  ],
+  "pageIssues": [
+   "P1 dropdown mixes the base craft with 8 stat-change rows; this one and row 1 both output Concentration; label should say the stat",
+   "P5 COMPACT_WITH_STEP: under variant C two ingredients have Forge steps (Tonic of Icebrood Corruption and Amalgamated Draconic Lodestone, unless the lodestone counts as basic because it is TP-tradeable) -> FULL"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": "Concentration (93775)",
+  "nonForgeRoute": null,
+  "notes": ""
+ },
+ {
+  "page": "Frost Legion Infusion#infusion table 1 row 1",
+  "kind": "new",
+  "unit": "Frost Legion Infusion [OTHER]",
+  "dataVerdict": "ok",
+  "pageVerdict": "issue",
+  "wikiRevision": 3001024,
+  "proposedLabel": "Concentration · 150 Leaf Fossil",
+  "findings": [
+   "D1 revision matches",
+   "D2 fixed 1, output 93775 = Concentration (API attribute matches wiki)",
+   "D3 (any) 1 Frost Legion Infusion + 50 Shard of Crystallized Blood of Jormag + 1 Anthology of Heroes + 150 Leaf Fossil - matches. Wiki: 'Once obtained, any infusion can be stat changed as follows' with ingredient1 = 1 Frost Legion Infusion",
+   "D4 shard has vendor in catalogue (flags NoSell only); Anthology vendor; stat material TP",
+   "D5 none",
+   "D6 deterministic stat change"
+  ],
+  "pageIssues": [
+   "P1 stat-change siblings differ only in output stat and stat material; pathLabel lists ingredients but not the stat",
+   "P5 COMPACT fits"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": "any Frost Legion Infusion -> Concentration (93775)",
+  "nonForgeRoute": null,
+  "notes": "Frost Legion Infusion is not account bound (NoSell only), so the (any) input could be priced from the cheapest variant. Same output as recipe1 (base craft)."
+ },
+ {
+  "page": "Frost Legion Infusion#infusion table 1 row 2",
+  "kind": "new",
+  "unit": "Frost Legion Infusion [OTHER]",
+  "dataVerdict": "ok",
+  "pageVerdict": "issue",
+  "wikiRevision": 3001024,
+  "proposedLabel": "Condition Damage · 25 Powerful Venom Sac",
+  "findings": [
+   "D1 revision matches",
+   "D2 fixed 1, output 93720 = Condition Damage (API attribute matches wiki)",
+   "D3 (any) 1 Frost Legion Infusion + 50 Shard of Crystallized Blood of Jormag + 1 Anthology of Heroes + 25 Powerful Venom Sac - matches. Wiki: 'Once obtained, any infusion can be stat changed as follows' with ingredient1 = 1 Frost Legion Infusion",
+   "D4 shard has vendor in catalogue (flags NoSell only); Anthology vendor; stat material TP",
+   "D5 none",
+   "D6 deterministic stat change"
+  ],
+  "pageIssues": [
+   "P1 stat-change siblings differ only in output stat and stat material; pathLabel null -> 'Recipe N' does not tell the stat",
+   "P5 COMPACT fits"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": "any Frost Legion Infusion -> Condition Damage (93720)",
+  "nonForgeRoute": null,
+  "notes": "Frost Legion Infusion is not account bound (NoSell only), so the (any) input could be priced from the cheapest variant."
+ },
+ {
+  "page": "Frost Legion Infusion#infusion table 1 row 3",
+  "kind": "new",
+  "unit": "Frost Legion Infusion [OTHER]",
+  "dataVerdict": "ok",
+  "pageVerdict": "issue",
+  "wikiRevision": 3001024,
+  "proposedLabel": "Expertise · 150 Barbed Thorn",
+  "findings": [
+   "D1 revision matches",
+   "D2 fixed 1, output 93858 = Expertise (API attribute matches wiki)",
+   "D3 (any) 1 Frost Legion Infusion + 50 Shard of Crystallized Blood of Jormag + 1 Anthology of Heroes + 150 Barbed Thorn - matches. Wiki: 'Once obtained, any infusion can be stat changed as follows' with ingredient1 = 1 Frost Legion Infusion",
+   "D4 shard has vendor in catalogue (flags NoSell only); Anthology vendor; stat material TP",
+   "D5 none",
+   "D6 deterministic stat change"
+  ],
+  "pageIssues": [
+   "P1 stat-change siblings differ only in output stat and stat material; pathLabel null -> 'Recipe N' does not tell the stat",
+   "P5 COMPACT fits"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": "any Frost Legion Infusion -> Expertise (93858)",
+  "nonForgeRoute": null,
+  "notes": "Frost Legion Infusion is not account bound (NoSell only), so the (any) input could be priced from the cheapest variant."
+ },
+ {
+  "page": "Frost Legion Infusion#infusion table 1 row 4",
+  "kind": "new",
+  "unit": "Frost Legion Infusion [OTHER]",
+  "dataVerdict": "ok",
+  "pageVerdict": "issue",
+  "wikiRevision": 3001024,
+  "proposedLabel": "Healing Power · 25 Elaborate Totem",
+  "findings": [
+   "D1 revision matches",
+   "D2 fixed 1, output 93758 = Healing Power (API attribute matches wiki)",
+   "D3 (any) 1 Frost Legion Infusion + 50 Shard of Crystallized Blood of Jormag + 1 Anthology of Heroes + 25 Elaborate Totem - matches. Wiki: 'Once obtained, any infusion can be stat changed as follows' with ingredient1 = 1 Frost Legion Infusion",
+   "D4 shard has vendor in catalogue (flags NoSell only); Anthology vendor; stat material TP",
+   "D5 none",
+   "D6 deterministic stat change"
+  ],
+  "pageIssues": [
+   "P1 stat-change siblings differ only in output stat and stat material; pathLabel null -> 'Recipe N' does not tell the stat",
+   "P5 COMPACT fits"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": "any Frost Legion Infusion -> Healing Power (93758)",
+  "nonForgeRoute": null,
+  "notes": "Frost Legion Infusion is not account bound (NoSell only), so the (any) input could be priced from the cheapest variant."
+ },
+ {
+  "page": "Frost Legion Infusion#infusion table 1 row 5",
+  "kind": "new",
+  "unit": "Frost Legion Infusion [OTHER]",
+  "dataVerdict": "ok",
+  "pageVerdict": "issue",
+  "wikiRevision": 3001024,
+  "proposedLabel": "Power · 25 Vial of Powerful Blood",
+  "findings": [
+   "D1 revision matches",
+   "D2 fixed 1, output 93829 = Power (API attribute matches wiki)",
+   "D3 (any) 1 Frost Legion Infusion + 50 Shard of Crystallized Blood of Jormag + 1 Anthology of Heroes + 25 Vial of Powerful Blood - matches. Wiki: 'Once obtained, any infusion can be stat changed as follows' with ingredient1 = 1 Frost Legion Infusion",
+   "D4 shard has vendor in catalogue (flags NoSell only); Anthology vendor; stat material TP",
+   "D5 none",
+   "D6 deterministic stat change"
+  ],
+  "pageIssues": [
+   "P1 stat-change siblings differ only in output stat and stat material; pathLabel null -> 'Recipe N' does not tell the stat",
+   "P5 COMPACT fits"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": "any Frost Legion Infusion -> Power (93829)",
+  "nonForgeRoute": null,
+  "notes": "Frost Legion Infusion is not account bound (NoSell only), so the (any) input could be priced from the cheapest variant."
+ },
+ {
+  "page": "Frost Legion Infusion#infusion table 1 row 6",
+  "kind": "new",
+  "unit": "Frost Legion Infusion [OTHER]",
+  "dataVerdict": "ok",
+  "pageVerdict": "issue",
+  "wikiRevision": 3001024,
+  "proposedLabel": "Precision · 25 Vicious Claw",
+  "findings": [
+   "D1 revision matches",
+   "D2 fixed 1, output 93906 = Precision (API attribute matches wiki)",
+   "D3 (any) 1 Frost Legion Infusion + 50 Shard of Crystallized Blood of Jormag + 1 Anthology of Heroes + 25 Vicious Claw - matches. Wiki: 'Once obtained, any infusion can be stat changed as follows' with ingredient1 = 1 Frost Legion Infusion",
+   "D4 shard has vendor in catalogue (flags NoSell only); Anthology vendor; stat material TP",
+   "D5 none",
+   "D6 deterministic stat change"
+  ],
+  "pageIssues": [
+   "P1 stat-change siblings differ only in output stat and stat material; pathLabel null -> 'Recipe N' does not tell the stat",
+   "P5 COMPACT fits"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": "any Frost Legion Infusion -> Precision (93906)",
+  "nonForgeRoute": null,
+  "notes": "Frost Legion Infusion is not account bound (NoSell only), so the (any) input could be priced from the cheapest variant."
+ },
+ {
+  "page": "Frost Legion Infusion#infusion table 1 row 7",
+  "kind": "new",
+  "unit": "Frost Legion Infusion [OTHER]",
+  "dataVerdict": "ok",
+  "pageVerdict": "issue",
+  "wikiRevision": 3001024,
+  "proposedLabel": "Toughness · 25 Armored Scale",
+  "findings": [
+   "D1 revision matches",
+   "D2 fixed 1, output 93773 = Toughness (API attribute matches wiki)",
+   "D3 (any) 1 Frost Legion Infusion + 50 Shard of Crystallized Blood of Jormag + 1 Anthology of Heroes + 25 Armored Scale - matches. Wiki: 'Once obtained, any infusion can be stat changed as follows' with ingredient1 = 1 Frost Legion Infusion",
+   "D4 shard has vendor in catalogue (flags NoSell only); Anthology vendor; stat material TP",
+   "D5 none",
+   "D6 deterministic stat change"
+  ],
+  "pageIssues": [
+   "P1 stat-change siblings differ only in output stat and stat material; pathLabel null -> 'Recipe N' does not tell the stat",
+   "P5 COMPACT fits"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": "any Frost Legion Infusion -> Toughness (93773)",
+  "nonForgeRoute": null,
+  "notes": "Frost Legion Infusion is not account bound (NoSell only), so the (any) input could be priced from the cheapest variant."
+ },
+ {
+  "page": "Frost Legion Infusion#infusion table 1 row 8",
+  "kind": "new",
+  "unit": "Frost Legion Infusion [OTHER]",
+  "dataVerdict": "ok",
+  "pageVerdict": "issue",
+  "wikiRevision": 3001024,
+  "proposedLabel": "Vitality · 25 Ancient Bone",
+  "findings": [
+   "D1 revision matches",
+   "D2 fixed 1, output 93920 = Vitality (API attribute matches wiki)",
+   "D3 (any) 1 Frost Legion Infusion + 50 Shard of Crystallized Blood of Jormag + 1 Anthology of Heroes + 25 Ancient Bone - matches. Wiki: 'Once obtained, any infusion can be stat changed as follows' with ingredient1 = 1 Frost Legion Infusion",
+   "D4 shard has vendor in catalogue (flags NoSell only); Anthology vendor; stat material TP",
+   "D5 none",
+   "D6 deterministic stat change"
+  ],
+  "pageIssues": [
+   "P1 stat-change siblings differ only in output stat and stat material; pathLabel null -> 'Recipe N' does not tell the stat",
+   "P5 COMPACT fits"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": "any Frost Legion Infusion -> Vitality (93920)",
+  "nonForgeRoute": null,
+  "notes": "Frost Legion Infusion is not account bound (NoSell only), so the (any) input could be priced from the cheapest variant."
+ }
+]

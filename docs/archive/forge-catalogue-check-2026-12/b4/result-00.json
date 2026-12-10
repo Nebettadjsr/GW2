@@ -1,0 +1,421 @@
+[
+ {
+  "page": "Mithril Ingot#recipe2",
+  "kind": "new",
+  "unit": "Mithril Ingot [MATERIALS]",
+  "dataVerdict": "ok",
+  "pageVerdict": "ok",
+  "wikiRevision": 3011306,
+  "proposedLabel": "Darksteel · 250 Darksteel Ingot",
+  "findings": [
+   "D1 revision matches",
+   "D2 range 40-190, wiki quantity=40 upper quantity=190, mean 86.34 (WIKI)",
+   "D3 250 Darksteel Ingot, 1 Mithril Ingot, 5 Pile of Luminous Dust, 6 Philosopher's Stone - matches",
+   "D4 all TP-tradeable or vendor",
+   "D5 none"
+  ],
+  "pageIssues": [
+   "P1 siblings differ in the main ingredient (Darksteel vs Platinum + dust tier + stone count); current label states it",
+   "P5 COMPACT fits"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": null,
+  "nonForgeRoute": "Refinement from 2 Mithril Ore, all disciplines rating 300 (certain route; Forge is a range promotion, not random item)",
+  "notes": ""
+ },
+ {
+  "page": "Mithril Ingot#recipe3",
+  "kind": "new",
+  "unit": "Mithril Ingot [MATERIALS]",
+  "dataVerdict": "ok",
+  "pageVerdict": "ok",
+  "wikiRevision": 3011306,
+  "proposedLabel": "Platinum · 250 Platinum Ingot",
+  "findings": [
+   "D1 revision matches",
+   "D2 range 40-190, mean 86.34 (WIKI)",
+   "D3 250 Platinum Ingot, 1 Mithril Ingot, 5 Pile of Incandescent Dust, 8 Philosopher's Stone - matches",
+   "D4 all TP-tradeable or vendor",
+   "D5 none"
+  ],
+  "pageIssues": [
+   "P1 see recipe2; label tells the difference",
+   "P5 COMPACT fits"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": null,
+  "nonForgeRoute": "Refinement from Mithril Ore",
+  "notes": ""
+ },
+ {
+  "page": "Recipe: Satchel of Hearty Noble Armor (Rare) (level 50)#recipe1",
+  "kind": "new",
+  "unit": "Recipe: Satchel of Hearty Noble Armor (Rare) [OTHER]",
+  "dataVerdict": "ok",
+  "pageVerdict": "issue",
+  "wikiRevision": 2325743,
+  "proposedLabel": "Level 50 · Hearty Noble Coat (level 50)",
+  "findings": [
+   "D1 revision matches",
+   "D2 fixed 1",
+   "D3 3 Bottle of Elonian Wine, 26 Mystic Coin, 12 Mystic Crystal, 1 coat id 12036 (API level 50) - matches wiki",
+   "D4 wine/crystal vendor, coin and coat TP-tradeable",
+   "D5 none",
+   "D6 no other route (recipe sheet, forge only; TP-tradeable)"
+  ],
+  "pageIssues": [
+   "P1 siblings differ in output item (two different recipe sheets with the same name and icon) and in the coat level; labels are null -> 'Recipe N', so a player cannot tell which sheet or which coat level each path is",
+   "P8 the coat is shown only as '<Stat> Noble Coat' while two coats of that name exist; the player cannot see which level to throw in"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": null,
+  "nonForgeRoute": null,
+  "notes": ""
+ },
+ {
+  "page": "Recipe: Satchel of Hearty Noble Armor (Rare)#recipe1",
+  "kind": "new",
+  "unit": "Recipe: Satchel of Hearty Noble Armor (Rare) [OTHER]",
+  "dataVerdict": "ok",
+  "pageVerdict": "issue",
+  "wikiRevision": 2325799,
+  "proposedLabel": "Level 35 · Hearty Noble Coat (level 35)",
+  "findings": [
+   "D1 revision matches",
+   "D2 fixed 1",
+   "D3 2 Bottle of Elonian Wine, 17 Mystic Coin, 9 Mystic Crystal, 1 coat id 12029 (API level 35) - matches wiki",
+   "D4 wine/crystal vendor, coin and coat TP-tradeable",
+   "D5 none",
+   "D6 no other route (recipe sheet, forge only; TP-tradeable)"
+  ],
+  "pageIssues": [
+   "P1 siblings differ in output item (two different recipe sheets with the same name and icon) and in the coat level; labels are null -> 'Recipe N', so a player cannot tell which sheet or which coat level each path is",
+   "P8 the coat is shown only as '<Stat> Noble Coat' while two coats of that name exist; the player cannot see which level to throw in"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": null,
+  "nonForgeRoute": null,
+  "notes": ""
+ },
+ {
+  "page": "Quiver of Swift Flight#recipe1",
+  "kind": "new",
+  "unit": "Quiver of Swift Flight [OTHER]",
+  "dataVerdict": "ok",
+  "pageVerdict": "issue",
+  "wikiRevision": 2155272,
+  "proposedLabel": "Mists Essence · 1 Vial of Condensed Mists Essence",
+  "findings": [
+   "D1 revision matches",
+   "D2 fixed 1 (berserker prefix)",
+   "D3 1 Vial of Condensed Mists Essence, 240 Philosopher's Stone, 50 Glob of Ectoplasm, 250 Vial of Powerful Blood - matches",
+   "D4 Vial of Condensed Mists Essence is account bound and has its own Forge recipe; others TP/vendor",
+   "D5 none",
+   "D6 none"
+  ],
+  "pageIssues": [
+   "P1 siblings differ in one ingredient (Mists Essence vs 250 Bloodstone Dust); label tells it",
+   "P5 COMPACT but Vial of Condensed Mists Essence is account bound and made in the Forge -> under variant C this needs COMPACT_WITH_STEP"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": null,
+  "nonForgeRoute": null,
+  "notes": ""
+ },
+ {
+  "page": "Quiver of Swift Flight#recipe2",
+  "kind": "new",
+  "unit": "Quiver of Swift Flight [OTHER]",
+  "dataVerdict": "ok",
+  "pageVerdict": "ok",
+  "wikiRevision": 2155272,
+  "proposedLabel": "Bloodstone Dust · 250 Pile of Bloodstone Dust",
+  "findings": [
+   "D1 revision matches",
+   "D2 fixed 1",
+   "D3 250 Pile of Bloodstone Dust, 240 Philosopher's Stone, 50 Glob of Ectoplasm, 250 Vial of Powerful Blood - matches",
+   "D4 Bloodstone Dust account bound (has a Forge recipe in catalogue, mostly a drop)",
+   "D5 none"
+  ],
+  "pageIssues": [
+   "P1 label tells the difference",
+   "P5 COMPACT fits if Bloodstone Dust counts as gathered; if variant C counts its Forge recipe it would show a step for 250 dust, which would mislead"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": null,
+  "nonForgeRoute": null,
+  "notes": ""
+ },
+ {
+  "page": "Empowered Boneskinner's Spine#recipe1",
+  "kind": "new",
+  "unit": "Empowered Boneskinner's Spine [WEAPONS]",
+  "dataVerdict": "ok",
+  "pageVerdict": "issue",
+  "wikiRevision": 3034738,
+  "proposedLabel": "Spine · 1 Boneskinner's Spine",
+  "findings": [
+   "D1 revision matches",
+   "D2 fixed 1, stats selectable (21 prefixes)",
+   "D3 1 Boneskinner's Spine, 45 Boneskinner Ritual Vial, 5 Amalgamated Draconic Lodestone, 1 Gift of Bones - matches",
+   "D4 Ritual Vial account bound, placeholder origin (gap)",
+   "D5 none",
+   "D6 none"
+  ],
+  "pageIssues": [
+   "P1 siblings differ in one ingredient (Spine vs Spine Remnant); label tells it",
+   "P5 FULL, but only one Forge step (Boneskinner's Spine; lodestone TP-tradeable, Gift of Bones crafted/vendor) -> variant C should give COMPACT_WITH_STEP"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [
+   {
+    "itemId": 93781,
+    "name": "Boneskinner Ritual Vial",
+    "wiki": "Account bound; rewarded by the Boneskinner strike mission (wiki trivia: 9 vials for Gold time since 2020-08-11) and containers. Catalogue acquisition is an OTHER placeholder."
+   }
+  ],
+  "discontinued": null,
+  "statVariants": null,
+  "nonForgeRoute": null,
+  "notes": ""
+ },
+ {
+  "page": "Empowered Boneskinner's Spine#recipe2",
+  "kind": "new",
+  "unit": "Empowered Boneskinner's Spine [WEAPONS]",
+  "dataVerdict": "ok",
+  "pageVerdict": "ok",
+  "wikiRevision": 3034738,
+  "proposedLabel": "Remnant · 1 Boneskinner Spine Remnant",
+  "findings": [
+   "D1 revision matches",
+   "D2 fixed 1, stats selectable",
+   "D3 1 Boneskinner Spine Remnant, 45 Ritual Vial, 5 Amalgamated Draconic Lodestone, 1 Gift of Bones - matches",
+   "D4 Remnant vendor-sold (gap), Ritual Vial gap",
+   "D5 none"
+  ],
+  "pageIssues": [
+   "P1 label tells it",
+   "P5 no Forge step under variant C -> COMPACT expected; nothing wrong to report"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [
+   {
+    "itemId": 93781,
+    "name": "Boneskinner Ritual Vial",
+    "wiki": "Account bound; rewarded by the Boneskinner strike mission (wiki trivia: 9 vials for Gold time since 2020-08-11) and containers. Catalogue acquisition is an OTHER placeholder."
+   },
+   {
+    "itemId": 93796,
+    "name": "Boneskinner Spine Remnant",
+    "wiki": "Sold by Crystallographer Smoxxi (160 Magnetite Shard + 17,500 Karma), Humble Stone, Spirits' Refuge, Bjora Marches (Gold coin + 35,000 Karma), Magnetite Exchange Operative, Lion's Arch Aerodrome (160 Magnetite Shard + 17,500 Karma, limit 1/account); all require the Boneskinner's Spine skin unlocked. Catalogue acquisition is an OTHER placeholder."
+   }
+  ],
+  "discontinued": null,
+  "statVariants": null,
+  "nonForgeRoute": null,
+  "notes": ""
+ },
+ {
+  "page": "Large Claw#recipe1",
+  "kind": "new",
+  "unit": "Large Claw [MATERIALS]",
+  "dataVerdict": "ok",
+  "pageVerdict": "ok",
+  "wikiRevision": 2661829,
+  "proposedLabel": "",
+  "findings": [
+   "D1 revision matches",
+   "D2 range 7-40, mean 18.51 (WIKI)",
+   "D3 50 Sharp Claw, 1 Large Claw, 5 Pile of Incandescent Dust, 4 Philosopher's Stone - matches",
+   "D4 TP/vendor",
+   "D5 none"
+  ],
+  "pageIssues": [
+   "P1 no siblings",
+   "P5 COMPACT fits"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": null,
+  "nonForgeRoute": "Gathered/dropped/salvage (wiki: gathered from, dropped by, contained in); Forge is a range promotion",
+  "notes": ""
+ },
+ {
+  "page": "Triforge Pendant#recipe1",
+  "kind": "new",
+  "unit": "Triforge Pendant [OTHER]",
+  "dataVerdict": "ok",
+  "pageVerdict": "issue",
+  "wikiRevision": 2701219,
+  "proposedLabel": "Exotic · Emerald + Ruby + Sapphire Pendant",
+  "findings": [
+   "D1 revision matches",
+   "D2 fixed 1 (exotic, Celestial)",
+   "D3 1 Emerald Pendant, 1 Ruby Pendant, 1 Sapphire Pendant, 50 Mystic Crystal - matches",
+   "D4 pendants are Forge-made; crystal vendor",
+   "D5 none",
+   "D6 TP-tradeable (SoulBindOnUse)"
+  ],
+  "pageIssues": [
+   "P1 siblings differ in output item (exotic 23095 vs ascended 39341), same name; labels null -> 'Recipe N' do not say exotic/ascended",
+   "P5 FULL fits (three Forge-made pendants)"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": null,
+  "nonForgeRoute": null,
+  "notes": ""
+ },
+ {
+  "page": "Triforge Pendant (ascended)#recipe1",
+  "kind": "new",
+  "unit": "Triforge Pendant [OTHER]",
+  "dataVerdict": "ok",
+  "pageVerdict": "issue",
+  "wikiRevision": 2713959,
+  "proposedLabel": "Ascended · 1 Triforge Pendant (exotic)",
+  "findings": [
+   "D1 revision matches",
+   "D2 fixed 1 (ascended, Celestial)",
+   "D3 1 Triforge Pendant (exotic 23095), 1 Glob of Ectoplasm, 1 Mystic Coin, 1 Pile of Crystalline Dust - matches",
+   "D4 TP-tradeable/Forge",
+   "D5 none",
+   "D6 none (wiki: same stats as Syzygy, a different item)"
+  ],
+  "pageIssues": [
+   "P1 see recipe1: label must say ascended",
+   "P8 the ingredient 'Triforge Pendant' has the same name as the output; without 'exotic' a player reads it as a circular recipe",
+   "P5 FULL fits (nested Forge steps)",
+   "P3 link opens the exotic page; covered by the decided page-title link fix"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": null,
+  "nonForgeRoute": null,
+  "notes": ""
+ },
+ {
+  "page": "Recipe: Satchel of Valkyrie Noble Armor (Rare) (level 65)#recipe1",
+  "kind": "new",
+  "unit": "Recipe: Satchel of Valkyrie Noble Armor (Rare) [OTHER]",
+  "dataVerdict": "ok",
+  "pageVerdict": "issue",
+  "wikiRevision": 2325756,
+  "proposedLabel": "Level 65 · Valkyrie Noble Coat (level 65)",
+  "findings": [
+   "D1 revision matches",
+   "D2 fixed 1",
+   "D3 3 Bottle of Elonian Wine, 35 Mystic Coin, 15 Mystic Crystal, 1 coat id 12040 (API level 65) - matches wiki",
+   "D4 wine/crystal vendor, coin and coat TP-tradeable",
+   "D5 none",
+   "D6 no other route (recipe sheet, forge only; TP-tradeable)"
+  ],
+  "pageIssues": [
+   "P1 siblings differ in output item (two different recipe sheets with the same name and icon) and in the coat level; labels are null -> 'Recipe N', so a player cannot tell which sheet or which coat level each path is",
+   "P8 the coat is shown only as '<Stat> Noble Coat' while two coats of that name exist; the player cannot see which level to throw in"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": null,
+  "nonForgeRoute": null,
+  "notes": ""
+ },
+ {
+  "page": "Recipe: Satchel of Valkyrie Noble Armor (Rare)#recipe1",
+  "kind": "new",
+  "unit": "Recipe: Satchel of Valkyrie Noble Armor (Rare) [OTHER]",
+  "dataVerdict": "ok",
+  "pageVerdict": "issue",
+  "wikiRevision": 2325782,
+  "proposedLabel": "Level 80 · Valkyrie Noble Coat (level 80)",
+  "findings": [
+   "D1 revision matches",
+   "D2 fixed 1",
+   "D3 4 Bottle of Elonian Wine, 47 Mystic Coin, 19 Mystic Crystal, 1 coat id 11798 (API level 80) - matches wiki",
+   "D4 wine/crystal vendor, coin and coat TP-tradeable",
+   "D5 none",
+   "D6 no other route (recipe sheet, forge only; TP-tradeable)"
+  ],
+  "pageIssues": [
+   "P1 siblings differ in output item (two different recipe sheets with the same name and icon) and in the coat level; labels are null -> 'Recipe N', so a player cannot tell which sheet or which coat level each path is",
+   "P8 the coat is shown only as '<Stat> Noble Coat' while two coats of that name exist; the player cannot see which level to throw in"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": null,
+  "nonForgeRoute": null,
+  "notes": ""
+ },
+ {
+  "page": "Recipe: Satchel of Cleric's Noble Armor (Rare)#recipe1",
+  "kind": "new",
+  "unit": "Recipe: Satchel of Cleric's Noble Armor (Rare) [OTHER]",
+  "dataVerdict": "recheck",
+  "pageVerdict": "issue",
+  "wikiRevision": 2325752,
+  "proposedLabel": "Level 80 · Cleric's Noble Coat (level 65 per wiki)",
+  "findings": [
+   "D1 revision matches",
+   "D2 fixed 1",
+   "D3 4 Bottle of Elonian Wine, 47 Mystic Coin, 19 Mystic Crystal, 1 coat id 12038 (API level 65) - matches wiki",
+   "D4 wine/crystal vendor, coin and coat TP-tradeable",
+   "D5 none",
+   "D6 no other route (recipe sheet, forge only; TP-tradeable)"
+  ],
+  "pageIssues": [
+   "P1 siblings differ in output item (two different recipe sheets with the same name and icon) and in the coat level; labels are null -> 'Recipe N', so a player cannot tell which sheet or which coat level each path is",
+   "P8 the coat is shown only as '<Stat> Noble Coat' while two coats of that name exist; the player cannot see which level to throw in"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": null,
+  "nonForgeRoute": null,
+  "notes": "Catalogue matches the wiki, but the wiki looks swapped: the '(level 65)' sheet asks for coat 11793 (API level 80) at the low cost, the level-80 sheet asks for coat 12038 (API level 65) at the high cost. Valkyrie and Hearty pair the coat level with the sheet level. Needs an in-game check or another source."
+ },
+ {
+  "page": "Recipe: Satchel of Cleric's Noble Armor (Rare) (level 65)#recipe1",
+  "kind": "new",
+  "unit": "Recipe: Satchel of Cleric's Noble Armor (Rare) [OTHER]",
+  "dataVerdict": "recheck",
+  "pageVerdict": "issue",
+  "wikiRevision": 2325778,
+  "proposedLabel": "Level 65 · Cleric's Noble Coat (level 80 per wiki)",
+  "findings": [
+   "D1 revision matches",
+   "D2 fixed 1",
+   "D3 3 Bottle of Elonian Wine, 35 Mystic Coin, 15 Mystic Crystal, 1 coat id 11793 (API level 80) - matches wiki",
+   "D4 wine/crystal vendor, coin and coat TP-tradeable",
+   "D5 none",
+   "D6 no other route (recipe sheet, forge only; TP-tradeable)"
+  ],
+  "pageIssues": [
+   "P1 siblings differ in output item (two different recipe sheets with the same name and icon) and in the coat level; labels are null -> 'Recipe N', so a player cannot tell which sheet or which coat level each path is",
+   "P8 the coat is shown only as '<Stat> Noble Coat' while two coats of that name exist; the player cannot see which level to throw in"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": null,
+  "nonForgeRoute": null,
+  "notes": "Catalogue matches the wiki, but the wiki looks swapped: the '(level 65)' sheet asks for coat 11793 (API level 80) at the low cost, the level-80 sheet asks for coat 12038 (API level 65) at the high cost. Valkyrie and Hearty pair the coat level with the sheet level. Needs an in-game check or another source."
+ }
+]

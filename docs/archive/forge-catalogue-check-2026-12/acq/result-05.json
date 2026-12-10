@@ -1,0 +1,187 @@
+[
+ {
+  "itemId": 47842,
+  "name": "Mini Risen Brute",
+  "kind": "VENDOR",
+  "summary": "Exchange 2 Black Lion Miniature Claim Tickets; also from Guaranteed Wardrobe Unlock (chance)",
+  "vendor": [
+   {
+    "name": "Black Lion Miniature Claim Ticket",
+    "cost": [
+     {
+      "count": 2,
+      "currency": "Black Lion Miniature Claim Ticket"
+     }
+    ]
+   }
+  ],
+  "discontinued": null,
+  "wikiPage": "https://wiki.guildwars2.com/wiki/Mini_Risen_Brute"
+ },
+ {
+  "itemId": 47843,
+  "name": "Mini Risen Plague Carrier",
+  "kind": "VENDOR",
+  "summary": "Exchange 2 Black Lion Miniature Claim Tickets; also from Guaranteed Wardrobe Unlock (chance)",
+  "vendor": [
+   {
+    "name": "Black Lion Miniature Claim Ticket",
+    "cost": [
+     {
+      "count": 2,
+      "currency": "Black Lion Miniature Claim Ticket"
+     }
+    ]
+   }
+  ],
+  "discontinued": null,
+  "wikiPage": "https://wiki.guildwars2.com/wiki/Mini_Risen_Plague_Carrier"
+ },
+ {
+  "itemId": 48753,
+  "name": "Mini Quaggan Ghost Trick-or-Treater",
+  "kind": "VENDOR",
+  "summary": "Exchange 2 Black Lion Miniature Claim Tickets; also from Guaranteed Wardrobe Unlock (chance)",
+  "vendor": [
+   {
+    "name": "Black Lion Miniature Claim Ticket",
+    "cost": [
+     {
+      "count": 2,
+      "currency": "Black Lion Miniature Claim Ticket"
+     }
+    ]
+   }
+  ],
+  "discontinued": null,
+  "wikiPage": "https://wiki.guildwars2.com/wiki/Mini_Quaggan_Ghost_Trick-or-Treater"
+ },
+ {
+  "itemId": 48754,
+  "name": "Mini Assassin Trick-or-Treater",
+  "kind": "VENDOR",
+  "summary": "Exchange 2 Black Lion Miniature Claim Tickets; also from Guaranteed Wardrobe Unlock (chance)",
+  "vendor": [
+   {
+    "name": "Black Lion Miniature Claim Ticket",
+    "cost": [
+     {
+      "count": 2,
+      "currency": "Black Lion Miniature Claim Ticket"
+     }
+    ]
+   }
+  ],
+  "discontinued": null,
+  "wikiPage": "https://wiki.guildwars2.com/wiki/Mini_Assassin_Trick-or-Treater"
+ },
+ {
+  "itemId": 48755,
+  "name": "Mini Aviator Trick-or-Treater",
+  "kind": "VENDOR",
+  "summary": "Exchange 2 Black Lion Miniature Claim Tickets; also from Guaranteed Wardrobe Unlock (chance)",
+  "vendor": [
+   {
+    "name": "Black Lion Miniature Claim Ticket",
+    "cost": [
+     {
+      "count": 2,
+      "currency": "Black Lion Miniature Claim Ticket"
+     }
+    ]
+   }
+  ],
+  "discontinued": null,
+  "wikiPage": "https://wiki.guildwars2.com/wiki/Mini_Aviator_Trick-or-Treater"
+ },
+ {
+  "itemId": 49257,
+  "name": "Fractal Axe",
+  "kind": "CONTAINER",
+  "summary": "Pick from a Fractal Weapon Crate; chance from Fractal Adept's/Initiate's Chest",
+  "vendor": null,
+  "discontinued": null,
+  "wikiPage": "https://wiki.guildwars2.com/wiki/Fractal_Axe"
+ },
+ {
+  "itemId": 49258,
+  "name": "Fractal Longbow",
+  "kind": "CONTAINER",
+  "summary": "Pick from a Fractal Weapon Crate; chance from Fractal Adept's/Initiate's Chest",
+  "vendor": null,
+  "discontinued": null,
+  "wikiPage": "https://wiki.guildwars2.com/wiki/Fractal_Longbow"
+ },
+ {
+  "itemId": 49259,
+  "name": "Fractal Short Bow",
+  "kind": "CONTAINER",
+  "summary": "Pick from a Fractal Weapon Crate; chance from Fractal Adept's/Initiate's Chest",
+  "vendor": null,
+  "discontinued": null,
+  "wikiPage": "https://wiki.guildwars2.com/wiki/Fractal_Short_Bow"
+ },
+ {
+  "itemId": 49260,
+  "name": "Fractal Dagger",
+  "kind": "CONTAINER",
+  "summary": "Pick from a Fractal Weapon Crate; chance from Fractal Adept's/Initiate's Chest",
+  "vendor": null,
+  "discontinued": null,
+  "wikiPage": "https://wiki.guildwars2.com/wiki/Fractal_Dagger"
+ },
+ {
+  "itemId": 49261,
+  "name": "Fractal Focus",
+  "kind": "CONTAINER",
+  "summary": "Pick from a Fractal Weapon Crate; chance from Fractal Adept's/Initiate's Chest",
+  "vendor": null,
+  "discontinued": null,
+  "wikiPage": "https://wiki.guildwars2.com/wiki/Fractal_Focus"
+ },
+ {
+  "itemId": 49262,
+  "name": "Fractal Greatsword",
+  "kind": "CONTAINER",
+  "summary": "Pick from a Fractal Weapon Crate; chance from Fractal Adept's/Initiate's Chest",
+  "vendor": null,
+  "discontinued": null,
+  "wikiPage": "https://wiki.guildwars2.com/wiki/Fractal_Greatsword"
+ },
+ {
+  "itemId": 49263,
+  "name": "Fractal Hammer",
+  "kind": "CONTAINER",
+  "summary": "Pick from a Fractal Weapon Crate; chance from Fractal Adept's/Initiate's Chest",
+  "vendor": null,
+  "discontinued": null,
+  "wikiPage": "https://wiki.guildwars2.com/wiki/Fractal_Hammer"
+ },
+ {
+  "itemId": 49264,
+  "name": "Fractal Mace",
+  "kind": "CONTAINER",
+  "summary": "Pick from a Fractal Weapon Crate; chance from Fractal Adept's/Initiate's Chest",
+  "vendor": null,
+  "discontinued": null,
+  "wikiPage": "https://wiki.guildwars2.com/wiki/Fractal_Mace"
+ },
+ {
+  "itemId": 49265,
+  "name": "Fractal Pistol",
+  "kind": "CONTAINER",
+  "summary": "Pick from a Fractal Weapon Crate; chance from Fractal Adept's/Initiate's Chest",
+  "vendor": null,
+  "discontinued": null,
+  "wikiPage": "https://wiki.guildwars2.com/wiki/Fractal_Pistol"
+ },
+ {
+  "itemId": 49266,
+  "name": "Fractal Rifle",
+  "kind": "CONTAINER",
+  "summary": "Pick from a Fractal Weapon Crate; chance from Fractal Adept's/Initiate's Chest",
+  "vendor": null,
+  "discontinued": null,
+  "wikiPage": "https://wiki.guildwars2.com/wiki/Fractal_Rifle"
+ }
+]

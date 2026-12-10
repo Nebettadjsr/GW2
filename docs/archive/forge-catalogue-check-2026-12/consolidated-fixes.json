@@ -1,0 +1,1390 @@
+[
+ {
+  "page": "Nyr Hrammr#recipe4",
+  "unit": "Nyr Hrammr [WEAPONS]",
+  "kind": "new",
+  "dataVerdict": "fixed",
+  "pageVerdict": "issue",
+  "wikiRevision": 3112891,
+  "findings": [
+   "FIXED 1; Gift of Sharpened Tip, Gift of Metal, Standing Stones Timepiece Remnant, Bearkin War Helm Remnant = wiki",
+   "Wiki (rev 3112891): 'You can mix & match the original items and the Remnant items. You do not have to have both originals or both Remnant for the recipe to work.'",
+   "Catalogue has 4 of the 8 valid combinations; missing: Timepiece + Helm Remnant, Timepiece Remnant + helm heavy/medium/light"
+  ],
+  "pageIssues": [
+   "P1: recipes 1-3 differ only in the helm weight class (103257 heavy, 102848 medium, 103110 light), all labelled 'From Standing Stones Timepiece' - a player cannot tell them apart, and the weight does not matter (wiki: 'Any weight class ... may be used'). Better: one recipe with alternative ingredients 'Standing Stones Timepiece or Remnant' and 'Valkyrie Bearkin War Helm (any weight) or Bearkin War Helm Remnant'.",
+   "P5: variant B FULL; under variant C only Gift of Sharpened Tip is Forge-made (Gift of Metal is vendor/crafting, Timepiece/Helm/Remnants are leaves) -> COMPACT_WITH_STEP; fits if the step shows the Gift's sub-recipe",
+   "P8: missing mix-and-match combos mean a player holding Timepiece + Helm Remnant (or Remnant + helm) is not shown that this works"
+  ],
+  "correctedEntries": [
+   {
+    "page": "Nyr Hrammr#recipe1",
+    "outputItemId": 103973,
+    "outputKind": "FIXED",
+    "outputCount": 1,
+    "ingredients": [
+     [
+      103308,
+      1
+     ],
+     [
+      19621,
+      1
+     ],
+     [
+      103578,
+      1
+     ],
+     [
+      103257,
+      1
+     ]
+    ],
+    "note": "Standing Stones Timepiece + Valkyrie Bearkin War Helm (heavy)"
+   },
+   {
+    "page": "Nyr Hrammr#recipe2",
+    "outputItemId": 103973,
+    "outputKind": "FIXED",
+    "outputCount": 1,
+    "ingredients": [
+     [
+      103308,
+      1
+     ],
+     [
+      19621,
+      1
+     ],
+     [
+      103578,
+      1
+     ],
+     [
+      102848,
+      1
+     ]
+    ],
+    "note": "Standing Stones Timepiece + Valkyrie Bearkin War Helm (medium)"
+   },
+   {
+    "page": "Nyr Hrammr#recipe3",
+    "outputItemId": 103973,
+    "outputKind": "FIXED",
+    "outputCount": 1,
+    "ingredients": [
+     [
+      103308,
+      1
+     ],
+     [
+      19621,
+      1
+     ],
+     [
+      103578,
+      1
+     ],
+     [
+      103110,
+      1
+     ]
+    ],
+    "note": "Standing Stones Timepiece + Valkyrie Bearkin War Helm (light)"
+   },
+   {
+    "page": "Nyr Hrammr#recipe4",
+    "outputItemId": 103973,
+    "outputKind": "FIXED",
+    "outputCount": 1,
+    "ingredients": [
+     [
+      103308,
+      1
+     ],
+     [
+      19621,
+      1
+     ],
+     [
+      103578,
+      1
+     ],
+     [
+      103450,
+      1
+     ]
+    ],
+    "note": "Standing Stones Timepiece + Bearkin War Helm Remnant"
+   },
+   {
+    "page": "Nyr Hrammr#recipe5",
+    "outputItemId": 103973,
+    "outputKind": "FIXED",
+    "outputCount": 1,
+    "ingredients": [
+     [
+      103308,
+      1
+     ],
+     [
+      19621,
+      1
+     ],
+     [
+      103435,
+      1
+     ],
+     [
+      103257,
+      1
+     ]
+    ],
+    "note": "Standing Stones Timepiece Remnant + Valkyrie Bearkin War Helm (heavy)"
+   },
+   {
+    "page": "Nyr Hrammr#recipe6",
+    "outputItemId": 103973,
+    "outputKind": "FIXED",
+    "outputCount": 1,
+    "ingredients": [
+     [
+      103308,
+      1
+     ],
+     [
+      19621,
+      1
+     ],
+     [
+      103435,
+      1
+     ],
+     [
+      102848,
+      1
+     ]
+    ],
+    "note": "Standing Stones Timepiece Remnant + Valkyrie Bearkin War Helm (medium)"
+   },
+   {
+    "page": "Nyr Hrammr#recipe7",
+    "outputItemId": 103973,
+    "outputKind": "FIXED",
+    "outputCount": 1,
+    "ingredients": [
+     [
+      103308,
+      1
+     ],
+     [
+      19621,
+      1
+     ],
+     [
+      103435,
+      1
+     ],
+     [
+      103110,
+      1
+     ]
+    ],
+    "note": "Standing Stones Timepiece Remnant + Valkyrie Bearkin War Helm (light)"
+   },
+   {
+    "page": "Nyr Hrammr#recipe8",
+    "outputItemId": 103973,
+    "outputKind": "FIXED",
+    "outputCount": 1,
+    "ingredients": [
+     [
+      103308,
+      1
+     ],
+     [
+      19621,
+      1
+     ],
+     [
+      103435,
+      1
+     ],
+     [
+      103450,
+      1
+     ]
+    ],
+    "note": "Standing Stones Timepiece Remnant + Bearkin War Helm Remnant"
+   }
+  ],
+  "acquisitionGaps": [
+   {
+    "itemId": 103435,
+    "name": "Standing Stones Timepiece Remnant",
+    "wiki": "rev 2918196 '{{sold by}}'; Timepiece notes: 'Remnant ... can be bought from renown heart vendors in Lowland Shore'. Catalogue: OTHER placeholder."
+   },
+   {
+    "itemId": 103450,
+    "name": "Bearkin War Helm Remnant",
+    "wiki": "rev 2918195 '{{sold by}}' (Lowland Shore heart vendors per Timepiece flavor text). Catalogue: OTHER placeholder."
+   }
+  ],
+  "discontinued": null,
+  "statVariants": "selectable prefix on output",
+  "nonForgeRoute": null,
+  "proposedLabel": "Remnants · Bearkin War Helm Remnant",
+  "notes": "correctedEntries = full set of 8 combinations (Timepiece{orig,Remnant} x Helm{heavy,medium,light,Remnant}); preferable: model as one recipe with alternative ingredients."
+ },
+ {
+  "page": "Mystic Facet#recipe1",
+  "kind": "new",
+  "unit": "Mystic Facet [MATERIALS]",
+  "dataVerdict": "fixed",
+  "pageVerdict": "issue",
+  "wikiRevision": 3155720,
+  "proposedLabel": null,
+  "findings": [
+   "D1 revision matches 3155720",
+   "D2 DISCRETE 1 or 5: wiki 'The recipe has a rare chance to output 5 Facets instead of 1.' Recipe template quantity=1, upper quantity=5. Catalogue models it as a range with MIDPOINT mean 3, which is wrong",
+   "D3 wiki 1 Relic + 3x250 Pile of Lucent Crystal; catalogue [89271,750] + category Relic x1: same totals, ok",
+   "D4 Pile of Lucent Crystal TP-tradeable (flags NoSalvage only); Relic is a category ingredient",
+   "D5 not discontinued",
+   "D6 no non-Forge route"
+  ],
+  "pageIssues": [
+   "P6 page shows an expected amount of 3 (midpoint of 1-5); the true expectation is close to 1 with a rare 5. With DISCRETE the page should say '1 (rarely 5)'",
+   "P6 category ingredient 'Relic' (any relic) has no price; wiki gives no specific relic, so the page should say 'any Relic' rather than '?'",
+   "P8 a player would think a Facet run yields about 3 on average; it yields 1 almost always"
+  ],
+  "correctedEntries": [
+   {
+    "page": "Mystic Facet#recipe1",
+    "outputItemId": 101540,
+    "ingredients": [
+     [
+      89271,
+      750
+     ]
+    ],
+    "categoryIngredients": [
+     {
+      "name": "Relic",
+      "count": 1,
+      "wikiPage": "Relic"
+     }
+    ],
+    "outputKind": "DISCRETE",
+    "amounts": [
+     1,
+     5
+    ],
+    "note": "The recipe has a rare chance to output 5 Facets instead of 1."
+   }
+  ],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": null,
+  "nonForgeRoute": null,
+  "notes": "P5 COMPACT fits (Pile of Lucent Crystal is a material-storage item, basic under variant C)."
+ },
+ {
+  "page": "Chattering Skull#recipe1",
+  "kind": "new",
+  "unit": "Chattering Skull [MATERIALS]",
+  "dataVerdict": "fixed",
+  "pageVerdict": "issue",
+  "wikiRevision": 2417274,
+  "proposedLabel": "×2 · Crude Salvage Kit",
+  "findings": [
+   "D1 revision matches",
+   "D2 fixed 2: wiki quantity = 2, and only kits above Basic may give a random quantity; catalogue has UNKNOWN_QUANTITY",
+   "D3 1 Crude Salvage Kit, 1 Trick-or-Treat Bag, 2 Nougat Center, 2 Plastic Fangs - matches",
+   "D4 kit and Trick-or-Treat Bag placeholders (see gaps)",
+   "D5 none"
+  ],
+  "pageIssues": [
+   "P1 siblings differ in the kit and the amounts; current label names the kit but every entry shows '→ ? (random)', so the yield difference is invisible",
+   "P6 page shows '? per batch' and no value although the wiki gives a fixed 2",
+   "P5 COMPACT fits (festive materials count as basic; cycle ignored)",
+   "P8 page does not say the kit must be fully charged (wiki: 'Each of the recipes requires a full-charged kit')"
+  ],
+  "correctedEntries": [
+   {
+    "page": "Chattering Skull#recipe1",
+    "outputItemId": 36060,
+    "outputCount": 2,
+    "outputKind": "FIXED",
+    "note": "Each of the recipes requires a full-charged kit. Kits above Basic disburse their results in multiple groups of 2 or 3, and may produce a random quantity."
+   }
+  ],
+  "acquisitionGaps": [
+   {
+    "itemId": 36038,
+    "name": "Trick-or-Treat Bag",
+    "wiki": "TP-tradeable (API flags NoSalvage, BulkConsume); Halloween drops/rewards. Catalogue acquisition is an OTHER placeholder."
+   },
+   {
+    "itemId": 23038,
+    "name": "Crude Salvage Kit",
+    "wiki": "Salvage kit page: sold by general/crafting merchants and karma vendors for 32 copper or 28 karma; account bound. Catalogue acquisition is an OTHER placeholder."
+   }
+  ],
+  "discontinued": null,
+  "statVariants": null,
+  "nonForgeRoute": null,
+  "notes": "Plastic Fangs <-> Chattering Skull <-> Nougat Center form a cycle; layout ignores it."
+ },
+ {
+  "page": "Chattering Skull#recipe2",
+  "kind": "new",
+  "unit": "Chattering Skull [MATERIALS]",
+  "dataVerdict": "fixed",
+  "pageVerdict": "issue",
+  "wikiRevision": 2417274,
+  "proposedLabel": "×3 · Basic Salvage Kit",
+  "findings": [
+   "D1 revision matches",
+   "D2 fixed 3: wiki quantity = 3, and only kits above Basic may give a random quantity; catalogue has UNKNOWN_QUANTITY",
+   "D3 1 Basic Salvage Kit, 1 Trick-or-Treat Bag, 2 Nougat Center, 2 Plastic Fangs - matches",
+   "D4 kit and Trick-or-Treat Bag placeholders (see gaps)",
+   "D5 none"
+  ],
+  "pageIssues": [
+   "P1 siblings differ in the kit and the amounts; current label names the kit but every entry shows '→ ? (random)', so the yield difference is invisible",
+   "P6 page shows '? per batch' and no value although the wiki gives a fixed 3",
+   "P5 COMPACT fits (festive materials count as basic; cycle ignored)",
+   "P8 page does not say the kit must be fully charged (wiki: 'Each of the recipes requires a full-charged kit')"
+  ],
+  "correctedEntries": [
+   {
+    "page": "Chattering Skull#recipe2",
+    "outputItemId": 36060,
+    "outputCount": 3,
+    "outputKind": "FIXED",
+    "note": "Each of the recipes requires a full-charged kit. Kits above Basic disburse their results in multiple groups of 2 or 3, and may produce a random quantity."
+   }
+  ],
+  "acquisitionGaps": [
+   {
+    "itemId": 36038,
+    "name": "Trick-or-Treat Bag",
+    "wiki": "TP-tradeable (API flags NoSalvage, BulkConsume); Halloween drops/rewards. Catalogue acquisition is an OTHER placeholder."
+   },
+   {
+    "itemId": 23040,
+    "name": "Basic Salvage Kit",
+    "wiki": "Salvage kit page: sold by general/crafting merchants and karma vendors for 88 copper or 77 karma; account bound. Catalogue acquisition is an OTHER placeholder."
+   }
+  ],
+  "discontinued": null,
+  "statVariants": null,
+  "nonForgeRoute": null,
+  "notes": "Plastic Fangs <-> Chattering Skull <-> Nougat Center form a cycle; layout ignores it."
+ },
+ {
+  "page": "Plastic Fangs#recipe2",
+  "kind": "new",
+  "unit": "Plastic Fangs [MATERIALS]",
+  "dataVerdict": "fixed",
+  "pageVerdict": "issue",
+  "wikiRevision": 2417271,
+  "proposedLabel": "×3 · Basic Salvage Kit",
+  "findings": [
+   "D1 revision matches",
+   "D2 fixed 3: wiki quantity = 3, and only kits above Basic may give a random quantity; catalogue has UNKNOWN_QUANTITY",
+   "D3 1 Basic Salvage Kit, 1 Trick-or-Treat Bag, 2 Chattering Skull, 2 Nougat Center - matches",
+   "D4 kit and Trick-or-Treat Bag placeholders (see gaps)",
+   "D5 none"
+  ],
+  "pageIssues": [
+   "P1 siblings differ in the kit and the amounts; current label names the kit but every entry shows '→ ? (random)', so the yield difference is invisible",
+   "P6 page shows '? per batch' and no value although the wiki gives a fixed 3",
+   "P5 COMPACT fits (festive materials count as basic; cycle ignored)",
+   "P8 page does not say the kit must be fully charged (wiki: 'Each of the recipes requires a full-charged kit')"
+  ],
+  "correctedEntries": [
+   {
+    "page": "Plastic Fangs#recipe2",
+    "outputItemId": 36059,
+    "outputCount": 3,
+    "outputKind": "FIXED",
+    "note": "Each of the recipes requires a full-charged kit. Kits above Basic disburse their results in multiple groups of 2 or 3, and may produce a random quantity."
+   }
+  ],
+  "acquisitionGaps": [
+   {
+    "itemId": 36038,
+    "name": "Trick-or-Treat Bag",
+    "wiki": "TP-tradeable (API flags NoSalvage, BulkConsume); Halloween drops/rewards. Catalogue acquisition is an OTHER placeholder."
+   },
+   {
+    "itemId": 23040,
+    "name": "Basic Salvage Kit",
+    "wiki": "Salvage kit page: sold by general/crafting merchants and karma vendors for 88 copper or 77 karma; account bound. Catalogue acquisition is an OTHER placeholder."
+   }
+  ],
+  "discontinued": null,
+  "statVariants": null,
+  "nonForgeRoute": null,
+  "notes": "Plastic Fangs <-> Chattering Skull <-> Nougat Center form a cycle; layout ignores it."
+ },
+ {
+  "page": "Circle of Light (Infused)#recipe1",
+  "kind": "new",
+  "unit": "Circle of Light (Infused) [OTHER]",
+  "dataVerdict": "fixed",
+  "pageVerdict": "issue",
+  "wikiRevision": 2713810,
+  "proposedLabel": "Infuse · Circle of Light",
+  "findings": [
+   "D1 revision matches",
+   "D2 stat-preserving fixed 1: wiki 'The selected attributes will be carried over from the non-infused version.' Circle of Light 37084 (selectable stats) -> Circle of Light (Infused) 49397, same stats. Catalogue has UNKNOWN_QUANTITY",
+   "D3 1 Circle of Light, 1 Shard of Crystallized Mists Essence, 3 Glob of Coagulated Mists Essence, 5 Vial of Condensed Mists Essence - matches",
+   "D4 Circle of Light placeholder (account bound, historical fractal reward)",
+   "D5 infobox '| status = discontinued'; non-infused ring was only a historical fractal chest reward"
+  ],
+  "pageIssues": [
+   "P6 page shows '? per batch' for a certain 1 ring",
+   "P8 page does not say the ring keeps its chosen stats, nor that the ring can no longer be obtained (discontinued)",
+   "P5 COMPACT fits (essence cycle ignored)"
+  ],
+  "correctedEntries": [
+   {
+    "page": "Circle of Light (Infused)#recipe1",
+    "outputItemId": 49397,
+    "outputCount": 1,
+    "outputKind": "FIXED",
+    "note": "The selected attributes will be carried over from the non-infused version."
+   }
+  ],
+  "acquisitionGaps": [
+   {
+    "itemId": 37084,
+    "name": "Circle of Light",
+    "wiki": "Account bound; historical: 'Chance from the daily bonus reward chest following completion of a boss fractal at tier 21 and greater'. Catalogue acquisition is an OTHER placeholder."
+   }
+  ],
+  "discontinued": "| status = discontinued",
+  "statVariants": "selectable ascended trinket stats, carried over 1:1",
+  "nonForgeRoute": null,
+  "notes": ""
+ },
+ {
+  "page": "Yakkington's Ring (Infused)#recipe1",
+  "kind": "new",
+  "unit": "Yakkington's Ring (Infused) [OTHER]",
+  "dataVerdict": "fixed",
+  "pageVerdict": "issue",
+  "wikiRevision": 2713818,
+  "proposedLabel": null,
+  "findings": [
+   "D1 revision matches",
+   "D2 wiki recipe has no quantity -> fixed 1; catalogue says UNKNOWN_QUANTITY. Stat-preserving: wiki 'The selected attributes will be carried over from the the non-infused version.' (selectable prefix, same output id)",
+   "D3 1 Yakkington's Ring, 1 Shard of Crystallized Mists Essence, 3 Glob of Coagulated Mists Essence, 5 Vial of Condensed Mists Essence - matches",
+   "D4 Yakkington's Ring (37083) account bound, placeholder acquisition; wiki: 'This item can no longer be acquired since the September 3, 2013 update'",
+   "D5 output infobox 'status = discontinued'; input ring discontinued since 2013-09-03",
+   "D6 none"
+  ],
+  "pageIssues": [
+   "P6 outcome UNKNOWN_QUANTITY shows '?' for the output amount where the wiki recipe means 1 (same pattern as the Attuned rings, which are FIXED 1)",
+   "P8 player is not told the base Yakkington's Ring can no longer be obtained, so the recipe only helps owners of an old ring",
+   "P5 COMPACT fits (Mists essences cycle)"
+  ],
+  "correctedEntries": [
+   {
+    "forgeId": 3711201,
+    "page": "Yakkington's Ring (Infused)#recipe1",
+    "outputItemId": 37112,
+    "outputCount": 1,
+    "outputKind": "FIXED",
+    "ingredients": [
+     [
+      37083,
+      1
+     ],
+     [
+      38024,
+      1
+     ],
+     [
+      38023,
+      3
+     ],
+     [
+      38014,
+      5
+     ]
+    ],
+    "note": "wiki {{recipe}} has no quantity (=1); 'The selected attributes will be carried over from the the non-infused version.'"
+   }
+  ],
+  "acquisitionGaps": [
+   {
+    "itemId": 37083,
+    "name": "Yakkington's Ring",
+    "wiki": "Discontinued: 'This item can no longer be acquired since the September 3, 2013 update' (historical: fractal chest, WvW rank rewards, Laurel Merchant 35 laurels)"
+   }
+  ],
+  "discontinued": "Output: 'status = discontinued'; input Yakkington's Ring: 'This item can no longer be acquired since the [[Game updates/2013-09-03|September 3, 2013 update]]'",
+  "statVariants": "selectable prefix carried over; one output id 37112 (wiki also lists 49410)",
+  "nonForgeRoute": "none",
+  "notes": ""
+ },
+ {
+  "page": "Recipe: Major Sigil of the Night#recipe1",
+  "kind": "new",
+  "unit": "Recipe: Major Sigil of the Night [OTHER]",
+  "dataVerdict": "fixed",
+  "pageVerdict": "issue",
+  "wikiRevision": 2323812,
+  "proposedLabel": "Random · 250 Piece of Candy Corn",
+  "findings": [
+   "D1 revision matches",
+   "D2 random: wiki 'the following item combination randomly creates 1 out of 12 possible recipe items: Recipe: Major Sigil of the Night, Recipe: Superior Sigil of the Night, Recipe: Major Rune of the Mad King and Recipe: Superior Rune of the Mad King. Each recipe item has 3 variants'",
+   "D3 250 Piece of Candy Corn, 25 Chattering Skull, 25 Nougat Center, 25 Plastic Fangs - matches",
+   "D4 Piece of Candy Corn placeholder (TP-tradeable)",
+   "D5 none",
+   "Part of the already-known Mad King rune/sigil random group; catalogue has only 6 of the 12 output ids (Night: 36062, 36063; Mad King: 36045, 36046, 36047, 36049). Wiki infobox lists Major Sigil of the Night ids 36062, 36064, 36066."
+  ],
+  "pageIssues": [
+   "P2 same ingredient set in 5 other entries = one random recipe split (known group)",
+   "P8 page says you get this recipe sheet; actually 1 of 12 random recipe sheets"
+  ],
+  "correctedEntries": [
+   {
+    "outputKind": "RANDOM",
+    "ingredients": [
+     [
+      36041,
+      250
+     ],
+     [
+      36060,
+      25
+     ],
+     [
+      36061,
+      25
+     ],
+     [
+      36059,
+      25
+     ]
+    ],
+    "possibleOutputs": [
+     36062,
+     36064,
+     36066,
+     36063,
+     36045,
+     36046,
+     36047,
+     36049
+    ],
+    "note": "wiki: randomly creates 1 out of 12 possible recipe items; remaining 4 variant ids not in catalogue, read from the sibling pages' infoboxes"
+   }
+  ],
+  "acquisitionGaps": [
+   {
+    "itemId": 36041,
+    "name": "Piece of Candy Corn",
+    "wiki": "TP-tradeable (API flags NoSalvage, NoSell, BulkConsume; not AccountBound); Halloween drops/bags. Catalogue acquisition is an OTHER placeholder."
+   }
+  ],
+  "discontinued": null,
+  "statVariants": null,
+  "nonForgeRoute": null,
+  "notes": "Known group (Mad King runes/sigils); only the Candy Corn gap is new."
+ },
+ {
+  "page": "Endless Gift Dolyak Tonic#recipe1",
+  "kind": "new",
+  "unit": "Endless Gift Dolyak Tonic [OTHER]",
+  "dataVerdict": "fixed",
+  "pageVerdict": "issue",
+  "wikiRevision": 2749679,
+  "proposedLabel": "Random · without Endless Toy Ventari Tonic",
+  "findings": [
+   "D1 revision matches",
+   "D2 random: wiki 'The Mystic Forge has a chance to produce an Endless Gift Dolyak Tonic, an Endless Toymaker's Tonic or the fifth tonic you didn't use'",
+   "D3 1 Endless Plush Griffon Tonic, 1 Endless Princess Doll Tonic, 1 Endless Toy Golem Tonic, 1 Endless Toy Soldier Tonic - matches",
+   "D4 all ingredients have catalogue Forge recipes",
+   "D5 none",
+   "Known toy-tonic group; catalogue also lists the same set under Endless Toy Ventari Tonic#recipe2"
+  ],
+  "pageIssues": [
+   "P1 siblings differ in which tonic is left out; label lists all four, hard to read - propose naming the missing one",
+   "P8 page claims a Gift Dolyak Tonic; result is 1 of 3 random (known group)"
+  ],
+  "correctedEntries": [
+   {
+    "outputKind": "RANDOM",
+    "ingredients": [
+     [
+      38117,
+      1
+     ],
+     [
+      38120,
+      1
+     ],
+     [
+      38118,
+      1
+     ],
+     [
+      38119,
+      1
+     ]
+    ],
+    "possibleOutputs": [
+     38121,
+     "Endless Toymaker's Tonic (id not in catalogue)",
+     38116
+    ],
+    "note": "wiki quote above"
+   }
+  ],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": null,
+  "nonForgeRoute": null,
+  "notes": "Known group (toy tonics); no new issue beyond the proposed label."
+ },
+ {
+  "page": "Endless Gift Dolyak Tonic#recipe2",
+  "kind": "new",
+  "unit": "Endless Gift Dolyak Tonic [OTHER]",
+  "dataVerdict": "fixed",
+  "pageVerdict": "issue",
+  "wikiRevision": 2749679,
+  "proposedLabel": "Random · without Endless Toy Soldier Tonic",
+  "findings": [
+   "D1 revision matches",
+   "D2 random: wiki 'The Mystic Forge has a chance to produce an Endless Gift Dolyak Tonic, an Endless Toymaker's Tonic or the fifth tonic you didn't use'",
+   "D3 1 Endless Plush Griffon Tonic, 1 Endless Princess Doll Tonic, 1 Endless Toy Golem Tonic, 1 Endless Toy Ventari Tonic - matches",
+   "D4 all ingredients have catalogue Forge recipes",
+   "D5 none",
+   "Known toy-tonic group; catalogue also lists the same set under Endless Toy Soldier Tonic#recipe2"
+  ],
+  "pageIssues": [
+   "P1 siblings differ in which tonic is left out; label lists all four, hard to read - propose naming the missing one",
+   "P8 page claims a Gift Dolyak Tonic; result is 1 of 3 random (known group)"
+  ],
+  "correctedEntries": [
+   {
+    "outputKind": "RANDOM",
+    "ingredients": [
+     [
+      38117,
+      1
+     ],
+     [
+      38120,
+      1
+     ],
+     [
+      38118,
+      1
+     ],
+     [
+      38116,
+      1
+     ]
+    ],
+    "possibleOutputs": [
+     38121,
+     "Endless Toymaker's Tonic (id not in catalogue)",
+     38119
+    ],
+    "note": "wiki quote above"
+   }
+  ],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": null,
+  "nonForgeRoute": null,
+  "notes": "Known group (toy tonics); no new issue beyond the proposed label."
+ },
+ {
+  "page": "Endless Gift Dolyak Tonic#recipe3",
+  "kind": "new",
+  "unit": "Endless Gift Dolyak Tonic [OTHER]",
+  "dataVerdict": "fixed",
+  "pageVerdict": "issue",
+  "wikiRevision": 2749679,
+  "proposedLabel": "Random · without Endless Toy Golem Tonic",
+  "findings": [
+   "D1 revision matches",
+   "D2 random: wiki 'The Mystic Forge has a chance to produce an Endless Gift Dolyak Tonic, an Endless Toymaker's Tonic or the fifth tonic you didn't use'",
+   "D3 1 Endless Plush Griffon Tonic, 1 Endless Princess Doll Tonic, 1 Endless Toy Soldier Tonic, 1 Endless Toy Ventari Tonic - matches",
+   "D4 all ingredients have catalogue Forge recipes",
+   "D5 none",
+   "Known toy-tonic group; catalogue also lists the same set under Endless Toy Golem Tonic#recipe2"
+  ],
+  "pageIssues": [
+   "P1 siblings differ in which tonic is left out; label lists all four, hard to read - propose naming the missing one",
+   "P8 page claims a Gift Dolyak Tonic; result is 1 of 3 random (known group)"
+  ],
+  "correctedEntries": [
+   {
+    "outputKind": "RANDOM",
+    "ingredients": [
+     [
+      38117,
+      1
+     ],
+     [
+      38120,
+      1
+     ],
+     [
+      38119,
+      1
+     ],
+     [
+      38116,
+      1
+     ]
+    ],
+    "possibleOutputs": [
+     38121,
+     "Endless Toymaker's Tonic (id not in catalogue)",
+     38118
+    ],
+    "note": "wiki quote above"
+   }
+  ],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": null,
+  "nonForgeRoute": null,
+  "notes": "Known group (toy tonics); no new issue beyond the proposed label."
+ },
+ {
+  "page": "Endless Gift Dolyak Tonic#recipe4",
+  "kind": "new",
+  "unit": "Endless Gift Dolyak Tonic [OTHER]",
+  "dataVerdict": "fixed",
+  "pageVerdict": "issue",
+  "wikiRevision": 2749679,
+  "proposedLabel": "Random · without Endless Princess Doll Tonic",
+  "findings": [
+   "D1 revision matches",
+   "D2 random: wiki 'The Mystic Forge has a chance to produce an Endless Gift Dolyak Tonic, an Endless Toymaker's Tonic or the fifth tonic you didn't use'",
+   "D3 1 Endless Plush Griffon Tonic, 1 Endless Toy Golem Tonic, 1 Endless Toy Soldier Tonic, 1 Endless Toy Ventari Tonic - matches",
+   "D4 all ingredients have catalogue Forge recipes",
+   "D5 none",
+   "Known toy-tonic group; catalogue also lists the same set under Endless Princess Doll Tonic#recipe2"
+  ],
+  "pageIssues": [
+   "P1 siblings differ in which tonic is left out; label lists all four, hard to read - propose naming the missing one",
+   "P8 page claims a Gift Dolyak Tonic; result is 1 of 3 random (known group)"
+  ],
+  "correctedEntries": [
+   {
+    "outputKind": "RANDOM",
+    "ingredients": [
+     [
+      38117,
+      1
+     ],
+     [
+      38118,
+      1
+     ],
+     [
+      38119,
+      1
+     ],
+     [
+      38116,
+      1
+     ]
+    ],
+    "possibleOutputs": [
+     38121,
+     "Endless Toymaker's Tonic (id not in catalogue)",
+     38120
+    ],
+    "note": "wiki quote above"
+   }
+  ],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": null,
+  "nonForgeRoute": null,
+  "notes": "Known group (toy tonics); no new issue beyond the proposed label."
+ },
+ {
+  "page": "Endless Gift Dolyak Tonic#recipe5",
+  "kind": "new",
+  "unit": "Endless Gift Dolyak Tonic [OTHER]",
+  "dataVerdict": "fixed",
+  "pageVerdict": "issue",
+  "wikiRevision": 2749679,
+  "proposedLabel": "Random · without Endless Plush Griffon Tonic",
+  "findings": [
+   "D1 revision matches",
+   "D2 random: wiki 'The Mystic Forge has a chance to produce an Endless Gift Dolyak Tonic, an Endless Toymaker's Tonic or the fifth tonic you didn't use'",
+   "D3 1 Endless Princess Doll Tonic, 1 Endless Toy Golem Tonic, 1 Endless Toy Soldier Tonic, 1 Endless Toy Ventari Tonic - matches",
+   "D4 all ingredients have catalogue Forge recipes",
+   "D5 none",
+   "Known toy-tonic group; catalogue also lists the same set under Endless Plush Griffon Tonic#recipe2"
+  ],
+  "pageIssues": [
+   "P1 siblings differ in which tonic is left out; label lists all four, hard to read - propose naming the missing one",
+   "P8 page claims a Gift Dolyak Tonic; result is 1 of 3 random (known group)"
+  ],
+  "correctedEntries": [
+   {
+    "outputKind": "RANDOM",
+    "ingredients": [
+     [
+      38120,
+      1
+     ],
+     [
+      38118,
+      1
+     ],
+     [
+      38119,
+      1
+     ],
+     [
+      38116,
+      1
+     ]
+    ],
+    "possibleOutputs": [
+     38121,
+     "Endless Toymaker's Tonic (id not in catalogue)",
+     38117
+    ],
+    "note": "wiki quote above"
+   }
+  ],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": null,
+  "nonForgeRoute": null,
+  "notes": "Known group (toy tonics); no new issue beyond the proposed label."
+ },
+ {
+  "page": "Mini Steam Hulk#recipe1",
+  "kind": "new",
+  "unit": "Mini Steam Hulk [OTHER]",
+  "dataVerdict": "fixed",
+  "pageVerdict": "issue",
+  "wikiRevision": 2758944,
+  "proposedLabel": "Random · 4 Twisted minis",
+  "findings": [
+   "D1 revision matches",
+   "D2 random: wiki 'Note: this recipe will randomly produce one of three items: Mini Steamrider, Mini Steam Hulk, or Mini Steam Minotaur.' No odds given.",
+   "D3 1 Mini Twisted Nightmare, 1 Mini Twisted Reaver, 1 Mini Twisted Mender, 1 Mini Twisted Horror - matches",
+   "D4 the 4 minis: catalogue vendor Black Lion Miniature Claim Ticket; NoSell (not TP) - ok",
+   "D5 none",
+   "D6 none",
+   "Catalogue splits it into 3 entries (Mini Steamrider#recipe1, Mini Steam Hulk#recipe1, Mini Steam Minotaur#recipe1), each UNKNOWN_QUANTITY"
+  ],
+  "pageIssues": [
+   "P2 identical ingredients on Mini Steamrider and Mini Steam Minotaur = one random recipe split into three",
+   "P6 page shows '?' amount; the wiki says it is 1 of 3 random minis",
+   "P8 misleading: player thinks these 4 minis give a Steam Hulk; it is a 1-in-3 random mini"
+  ],
+  "correctedEntries": [
+   {
+    "outputKind": "RANDOM",
+    "outputCount": 1,
+    "ingredients": [
+     [
+      44728,
+      1
+     ],
+     [
+      44726,
+      1
+     ],
+     [
+      44730,
+      1
+     ],
+     [
+      44725,
+      1
+     ]
+    ],
+    "possibleOutputs": [
+     45008,
+     45009,
+     45010
+    ],
+    "note": "wiki: randomly produce one of three items; replaces Mini Steamrider#recipe1, Mini Steam Hulk#recipe1, Mini Steam Minotaur#recipe1"
+   }
+  ],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": null,
+  "nonForgeRoute": null,
+  "notes": ""
+ },
+ {
+  "page": "Obsidian Shard#recipe1",
+  "kind": "new",
+  "unit": "Obsidian Shard [MATERIALS]",
+  "dataVerdict": "fixed",
+  "pageVerdict": "issue",
+  "wikiRevision": 2900656,
+  "proposedLabel": "3, 5 or 15 · 1 Mini Risen Priest of Balthazar",
+  "findings": [
+   "D1 revision matches",
+   "D2 DISCRETE, not a range: wiki 'quantity = 3 | upper quantity = 15' plus note 'The Mini Risen Priest of Balthazar Mystic Forge recipe has an estimated 12% chance to yield 5 shards, and a 3% chance to yield 15 shards, instead of the normal 3 shards.' Mini page: 'can yield 3, 5, or 15 Obsidian Shards.' Catalogue has MIDPOINT mean 9 (min 3, max 15); expected value is 0.85*3+0.12*5+0.03*15 = 3.6",
+   "D3 1 Obsidian Shard, 1 Mystic Coin, 1 Pile of Putrid Essence, 1 Mini Risen Priest of Balthazar - matches",
+   "D4 Mystic Coin and Pile of Putrid Essence (has Forge recipes) fine; Mini Risen Priest is account bound, catalogue acquisition is an OTHER placeholder; Obsidian Shard (self-ingredient, account bound) has empty acquisition although widely sold",
+   "D5 none",
+   "D6 Obsidian Shard is sold by many vendors (Laurel Merchant 3 for 3 Laurels, Fractal Reliquary 3 for 25 Fractal Relics, karma/mastery vendors): the certain route; the Forge recipe is a gamble that mostly returns 3"
+  ],
+  "pageIssues": [
+   "P6/P8 page shows an average of ~9 (midpoint) and a 3-15 range; real outcome is 3 (85%), 5 (12%) or 15 (3%), average ~3.6, so the player is told the recipe is ~2.5x better than it is",
+   "P5 COMPACT fits",
+   "P1 no siblings"
+  ],
+  "correctedEntries": [
+   {
+    "page": "Obsidian Shard#recipe1",
+    "outputItemId": 19925,
+    "ingredients": [
+     [
+      19925,
+      1
+     ],
+     [
+      19976,
+      1
+     ],
+     [
+      24335,
+      1
+     ],
+     [
+      39090,
+      1
+     ]
+    ],
+    "outputKind": "DISCRETE",
+    "amounts": [
+     3,
+     5,
+     15
+    ],
+    "probabilities": [
+     0.85,
+     0.12,
+     0.03
+    ],
+    "expectedMean": "3.6",
+    "note": "The Mini Risen Priest of Balthazar Mystic Forge recipe has an estimated 12% chance to yield 5 shards, and a 3% chance to yield 15 shards, instead of the normal 3 shards."
+   }
+  ],
+  "acquisitionGaps": [
+   {
+    "itemId": 39090,
+    "name": "Mini Risen Priest of Balthazar",
+    "wiki": "https://wiki.guildwars2.com/wiki/Mini_Risen_Priest_of_Balthazar ('Random drop from mobs in Orr'; account bound, not TP; catalogue acquisition is an OTHER placeholder)"
+   },
+   {
+    "itemId": 19925,
+    "name": "Obsidian Shard",
+    "wiki": "https://wiki.guildwars2.com/wiki/Obsidian_Shard (Sold by: Laurel Merchant / Guest Elder / Jale etc. 3 for 3 Laurels, Fractal Reliquary 3 for 25 Fractal Relics, mastery and karma vendors; account bound; catalogue acquisition empty)"
+   }
+  ],
+  "discontinued": null,
+  "statVariants": null,
+  "nonForgeRoute": "Vendors (Laurel Merchant, Fractal Reliquary, karma/mastery vendors) sell Obsidian Shard directly",
+  "notes": "Not the known dust-promotion midpoint issue: here the amounts are discrete 3/5/15 with stated odds."
+ },
+ {
+  "page": "Mini Steam Minotaur#recipe1",
+  "kind": "new",
+  "unit": "Mini Steam Minotaur [OTHER]",
+  "dataVerdict": "fixed",
+  "pageVerdict": "issue",
+  "wikiRevision": 3060391,
+  "proposedLabel": null,
+  "findings": [
+   "D1 revision matches",
+   "D2 random item from a list: wiki \"Note: this recipe will randomly produce one of three items: [[Mini Steamrider]], [[Mini Steam Hulk]], or Mini Steam Minotaur.\" - catalogue splits it into 3 UNKNOWN_QUANTITY recipes",
+   "D3 1 Mini Twisted Nightmare, 1 Mini Twisted Reaver, 1 Mini Twisted Mender, 1 Mini Twisted Horror - matches",
+   "D4 all four minis NoSell, Black Lion Miniature Claim Ticket vendor in catalogue",
+   "D5 none"
+  ],
+  "pageIssues": [
+   "P2 same ingredient set as Mini Steamrider#recipe1 and Mini Steam Hulk#recipe1: one random recipe split into three (wiki note quoted in D2)",
+   "P6 outcome UNKNOWN_QUANTITY shows \"?\" for the amount although the wiki gives 1 random mini of 3",
+   "P8 a player reads \"throw 4 Twisted minis in, get Mini Steam Minotaur (amount ?)\" but the result is 1 random mini out of Steamrider/Hulk/Minotaur"
+  ],
+  "correctedEntries": [
+   {
+    "pages": [
+     "Mini Steamrider#recipe1",
+     "Mini Steam Hulk#recipe1",
+     "Mini Steam Minotaur#recipe1"
+    ],
+    "outputKind": "RANDOM",
+    "outputCount": 1,
+    "possibleOutputs": [
+     45008,
+     45009,
+     45010
+    ],
+    "ingredients": [
+     [
+      44728,
+      1
+     ],
+     [
+      44726,
+      1
+     ],
+     [
+      44730,
+      1
+     ],
+     [
+      44725,
+      1
+     ]
+    ],
+    "note": "Wiki: \"this recipe will randomly produce one of three items: Mini Steamrider, Mini Steam Hulk, or Mini Steam Minotaur.\""
+   }
+  ],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": null,
+  "nonForgeRoute": "none on the wiki page",
+  "notes": "Mini Steamrider and Mini Steam Hulk pages not fetched; same ingredient set in catalogue"
+ },
+ {
+  "page": "Prototype Fractal Capacitor (Ascended)#recipe1",
+  "kind": "new",
+  "unit": "Prototype Fractal Capacitor [OTHER]",
+  "dataVerdict": "fixed",
+  "pageVerdict": "issue",
+  "wikiRevision": 3153021,
+  "proposedLabel": "Stats kept · 40 Mystic Crystal",
+  "findings": [
+   "D1 revision matches",
+   "D2 stat-preserving: wiki output item id = 37029,37025,37028,37027; catalogue has only Soldier 37050 -> 37025 FIXED (Cavalier/Rabid/Berserker missing)",
+   "D3 1 Vial of Condensed Mists Essence, 1 Gift of Ascension, 40 Mystic Crystal, 1 Prototype Fractal Capacitor - matches (exotic id 37050 = Soldier only)",
+   "D4 Gift of Ascension and exotic capacitor: BUY-4373 vendor in catalogue; crystal vendor; Vial = known Mists essences gap",
+   "D5 none",
+   "D6 none"
+  ],
+  "pageIssues": [
+   "P1 siblings differ only in one ingredient (40 Mystic Crystal vs 240 Philosopher's Stone) and in the duplicate output ids; labels null -> 'Recipe N' do not say it",
+   "P3 Wiki link opens 'Prototype Fractal Capacitor' = the EXOTIC item page (sold by BUY-4373), not 'Prototype Fractal Capacitor (Ascended)'; different page, not a spelling variant",
+   "P8 the ingredient 'Prototype Fractal Capacitor' has the same name as the output; without 'Exotic'/'Ascended' a player reads it as a circular recipe; tile suffix '(Ascended)' would help",
+   "P5 COMPACT fits"
+  ],
+  "correctedEntries": [
+   {
+    "outputKind": "STAT_PRESERVING",
+    "outputCount": 1,
+    "ingredients": [
+     [
+      38014,
+      1
+     ],
+     [
+      37070,
+      1
+     ],
+     [
+      20799,
+      40
+     ],
+     [
+      37050,
+      1
+     ]
+    ],
+    "outputItemId": 37025,
+    "stat": "Soldier",
+    "note": "Wiki (Prototype Fractal Capacitor (Ascended), rev 3153021): \"The item retains the attribute bonuses from the Prototype Fractal Capacitor used to craft it. For historical reasons, there are two identical versions for each set of stats.\" Exotic ids from Prototype Fractal Capacitor rev 3153019: Soldier 37050, Cavalier 37052, Rabid 37053, Berserker 37054. Mystic Crystal path."
+   },
+   {
+    "outputKind": "STAT_PRESERVING",
+    "outputCount": 1,
+    "ingredients": [
+     [
+      38014,
+      1
+     ],
+     [
+      37070,
+      1
+     ],
+     [
+      20799,
+      40
+     ],
+     [
+      37052,
+      1
+     ]
+    ],
+    "outputItemId": 37027,
+    "stat": "Cavalier",
+    "note": "Wiki (Prototype Fractal Capacitor (Ascended), rev 3153021): \"The item retains the attribute bonuses from the Prototype Fractal Capacitor used to craft it. For historical reasons, there are two identical versions for each set of stats.\" Exotic ids from Prototype Fractal Capacitor rev 3153019: Soldier 37050, Cavalier 37052, Rabid 37053, Berserker 37054. Mystic Crystal path."
+   },
+   {
+    "outputKind": "STAT_PRESERVING",
+    "outputCount": 1,
+    "ingredients": [
+     [
+      38014,
+      1
+     ],
+     [
+      37070,
+      1
+     ],
+     [
+      20799,
+      40
+     ],
+     [
+      37053,
+      1
+     ]
+    ],
+    "outputItemId": 37028,
+    "stat": "Rabid",
+    "note": "Wiki (Prototype Fractal Capacitor (Ascended), rev 3153021): \"The item retains the attribute bonuses from the Prototype Fractal Capacitor used to craft it. For historical reasons, there are two identical versions for each set of stats.\" Exotic ids from Prototype Fractal Capacitor rev 3153019: Soldier 37050, Cavalier 37052, Rabid 37053, Berserker 37054. Mystic Crystal path."
+   },
+   {
+    "outputKind": "STAT_PRESERVING",
+    "outputCount": 1,
+    "ingredients": [
+     [
+      38014,
+      1
+     ],
+     [
+      37070,
+      1
+     ],
+     [
+      20799,
+      40
+     ],
+     [
+      37054,
+      1
+     ]
+    ],
+    "outputItemId": 37029,
+    "stat": "Berserker",
+    "note": "Wiki (Prototype Fractal Capacitor (Ascended), rev 3153021): \"The item retains the attribute bonuses from the Prototype Fractal Capacitor used to craft it. For historical reasons, there are two identical versions for each set of stats.\" Exotic ids from Prototype Fractal Capacitor rev 3153019: Soldier 37050, Cavalier 37052, Rabid 37053, Berserker 37054. Mystic Crystal path."
+   }
+  ],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": "Soldier 37050->37025, Cavalier 37052->37027, Rabid 37053->37028, Berserker 37054->37029",
+  "nonForgeRoute": null,
+  "notes": ""
+ },
+ {
+  "page": "Prototype Fractal Capacitor (Ascended)#recipe2",
+  "kind": "new",
+  "unit": "Prototype Fractal Capacitor [OTHER]",
+  "dataVerdict": "fixed",
+  "pageVerdict": "issue",
+  "wikiRevision": 3153021,
+  "proposedLabel": "Stats kept · 240 Philosopher's Stone",
+  "findings": [
+   "D1 revision matches",
+   "D2 WRONG kind: catalogue RANDOM_ITEM over 37059/37055/37058/37057 with input Soldier 37050; wiki says stats are kept, so Soldier 37050 gives only 37055 (catalogue outputItemId 37059 is Berserker)",
+   "D3 1 Vial of Condensed Mists Essence, 1 Gift of Ascension, 240 Philosopher's Stone, 1 Prototype Fractal Capacitor - matches",
+   "D4 as recipe1; Philosopher's Stone vendor",
+   "D5 none",
+   "D6 none"
+  ],
+  "pageIssues": [
+   "P1 see recipe1",
+   "P8 misleading: page says a random one of four capacitors comes out; in fact the stats of the capacitor you put in are kept",
+   "P3 Wiki link opens 'Prototype Fractal Capacitor' = the EXOTIC item page (sold by BUY-4373), not 'Prototype Fractal Capacitor (Ascended)'; different page, not a spelling variant",
+   "P8 the ingredient 'Prototype Fractal Capacitor' has the same name as the output; without 'Exotic'/'Ascended' a player reads it as a circular recipe; tile suffix '(Ascended)' would help",
+   "P5 COMPACT fits"
+  ],
+  "correctedEntries": [
+   {
+    "outputKind": "STAT_PRESERVING",
+    "outputCount": 1,
+    "ingredients": [
+     [
+      38014,
+      1
+     ],
+     [
+      37070,
+      1
+     ],
+     [
+      20796,
+      240
+     ],
+     [
+      37050,
+      1
+     ]
+    ],
+    "outputItemId": 37055,
+    "stat": "Soldier",
+    "note": "Wiki (Prototype Fractal Capacitor (Ascended), rev 3153021): \"The item retains the attribute bonuses from the Prototype Fractal Capacitor used to craft it. For historical reasons, there are two identical versions for each set of stats.\" Exotic ids from Prototype Fractal Capacitor rev 3153019: Soldier 37050, Cavalier 37052, Rabid 37053, Berserker 37054. Philosopher's Stone path."
+   },
+   {
+    "outputKind": "STAT_PRESERVING",
+    "outputCount": 1,
+    "ingredients": [
+     [
+      38014,
+      1
+     ],
+     [
+      37070,
+      1
+     ],
+     [
+      20796,
+      240
+     ],
+     [
+      37052,
+      1
+     ]
+    ],
+    "outputItemId": 37057,
+    "stat": "Cavalier",
+    "note": "Wiki (Prototype Fractal Capacitor (Ascended), rev 3153021): \"The item retains the attribute bonuses from the Prototype Fractal Capacitor used to craft it. For historical reasons, there are two identical versions for each set of stats.\" Exotic ids from Prototype Fractal Capacitor rev 3153019: Soldier 37050, Cavalier 37052, Rabid 37053, Berserker 37054. Philosopher's Stone path."
+   },
+   {
+    "outputKind": "STAT_PRESERVING",
+    "outputCount": 1,
+    "ingredients": [
+     [
+      38014,
+      1
+     ],
+     [
+      37070,
+      1
+     ],
+     [
+      20796,
+      240
+     ],
+     [
+      37053,
+      1
+     ]
+    ],
+    "outputItemId": 37058,
+    "stat": "Rabid",
+    "note": "Wiki (Prototype Fractal Capacitor (Ascended), rev 3153021): \"The item retains the attribute bonuses from the Prototype Fractal Capacitor used to craft it. For historical reasons, there are two identical versions for each set of stats.\" Exotic ids from Prototype Fractal Capacitor rev 3153019: Soldier 37050, Cavalier 37052, Rabid 37053, Berserker 37054. Philosopher's Stone path."
+   },
+   {
+    "outputKind": "STAT_PRESERVING",
+    "outputCount": 1,
+    "ingredients": [
+     [
+      38014,
+      1
+     ],
+     [
+      37070,
+      1
+     ],
+     [
+      20796,
+      240
+     ],
+     [
+      37054,
+      1
+     ]
+    ],
+    "outputItemId": 37059,
+    "stat": "Berserker",
+    "note": "Wiki (Prototype Fractal Capacitor (Ascended), rev 3153021): \"The item retains the attribute bonuses from the Prototype Fractal Capacitor used to craft it. For historical reasons, there are two identical versions for each set of stats.\" Exotic ids from Prototype Fractal Capacitor rev 3153019: Soldier 37050, Cavalier 37052, Rabid 37053, Berserker 37054. Philosopher's Stone path."
+   }
+  ],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": "Soldier 37050->37055, Cavalier 37052->37057, Rabid 37053->37058, Berserker 37054->37059",
+  "nonForgeRoute": null,
+  "notes": ""
+ },
+ {
+  "page": "Mini Steamrider#recipe1",
+  "kind": "new",
+  "unit": "Mini Steamrider [OTHER]",
+  "dataVerdict": "fixed",
+  "pageVerdict": "issue",
+  "wikiRevision": 2758942,
+  "proposedLabel": "Random · 4 Twisted minis",
+  "findings": [
+   "D1 revision matches",
+   "D2 random (ALREADY KNOWN: Steam minis random recipe) - wiki: 'this recipe will randomly produce one of three items: Mini Steamrider, Mini Steam Hulk, or Mini Steam Minotaur.'",
+   "D3 1 Mini Twisted Nightmare, 1 Mini Twisted Reaver, 1 Mini Twisted Mender, 1 Mini Twisted Horror - matches",
+   "D4 the 4 minis: Black Lion Miniature Claim Ticket vendor in catalogue",
+   "D5 none",
+   "D6 none"
+  ],
+  "pageIssues": [
+   "P2/P6/P8 already known (Steam minis random recipe), not re-reported"
+  ],
+  "correctedEntries": [
+   {
+    "pages": [
+     "Mini Steamrider#recipe1",
+     "Mini Steam Hulk#recipe1",
+     "Mini Steam Minotaur#recipe1"
+    ],
+    "outputKind": "RANDOM",
+    "outputCount": 1,
+    "possibleOutputs": [
+     45008,
+     45009,
+     45010
+    ],
+    "ingredients": [
+     [
+      44728,
+      1
+     ],
+     [
+      44726,
+      1
+     ],
+     [
+      44730,
+      1
+     ],
+     [
+      44725,
+      1
+     ]
+    ],
+    "note": "known; same as earlier chunks"
+   }
+  ],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": null,
+  "nonForgeRoute": null,
+  "notes": "Known issue; counted but not a new finding."
+ }
+]

@@ -1,0 +1,1803 @@
+[
+ {
+  "unit": "Attuned Circle of Light (Infused) [OTHER]",
+  "recipes": [
+   {
+    "page": "Attuned Circle of Light (Infused)#recipe1",
+    "served": {
+     "name": "Attuned Circle of Light (Infused)",
+     "category": "OTHER",
+     "outcome": "FIXED",
+     "outputCount": 1,
+     "expectedMean": null,
+     "expectedMax": null,
+     "detailLayout": "COMPACT",
+     "pathLabel": "From Circle of Light (Infused)",
+     "possibleOutputs": [],
+     "categoryIngredients": [],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Attuned_Circle_of_Light_%28Infused%29"
+    },
+    "ingredientIdsEmpty": false,
+    "wikiLinkTarget": "Attuned Circle of Light (Infused)",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [
+     {
+      "page": "Attuned Circle of Light (Infused)#recipe1",
+      "outputItemId": 79072,
+      "outcome": "FIXED",
+      "pathLabel": "From Circle of Light (Infused)"
+     },
+     {
+      "page": "Attuned Circle of Light (Infused)#recipe2",
+      "outputItemId": 79072,
+      "outcome": "FIXED",
+      "pathLabel": "From Attuned Circle of Light"
+     }
+    ],
+    "sameIngredientsElsewhere": [],
+    "otherTilesSameName": []
+   },
+   {
+    "page": "Attuned Circle of Light (Infused)#recipe2",
+    "served": {
+     "name": "Attuned Circle of Light (Infused)",
+     "category": "OTHER",
+     "outcome": "FIXED",
+     "outputCount": 1,
+     "expectedMean": null,
+     "expectedMax": null,
+     "detailLayout": "COMPACT_WITH_STEP",
+     "pathLabel": "From Attuned Circle of Light",
+     "possibleOutputs": [],
+     "categoryIngredients": [],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Attuned_Circle_of_Light_%28Infused%29"
+    },
+    "ingredientIdsEmpty": false,
+    "wikiLinkTarget": "Attuned Circle of Light (Infused)",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [
+     {
+      "page": "Attuned Circle of Light (Infused)#recipe1",
+      "outputItemId": 79072,
+      "outcome": "FIXED",
+      "pathLabel": "From Circle of Light (Infused)"
+     },
+     {
+      "page": "Attuned Circle of Light (Infused)#recipe2",
+      "outputItemId": 79072,
+      "outcome": "FIXED",
+      "pathLabel": "From Attuned Circle of Light"
+     }
+    ],
+    "sameIngredientsElsewhere": [],
+    "otherTilesSameName": []
+   }
+  ]
+ },
+ {
+  "unit": "Ballista Blueprint [OTHER]",
+  "recipes": [
+   {
+    "page": "Ballista Blueprint#recipe1",
+    "served": {
+     "name": "Ballista Blueprint",
+     "category": "OTHER",
+     "outcome": "FIXED",
+     "outputCount": 600,
+     "expectedMean": null,
+     "expectedMax": null,
+     "detailLayout": "COMPACT",
+     "pathLabel": "Ballista Blueprint + 3 × Pile of Recycled Siege Equipment",
+     "possibleOutputs": [],
+     "categoryIngredients": [],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Ballista_Blueprint"
+    },
+    "ingredientIdsEmpty": false,
+    "wikiLinkTarget": "Ballista Blueprint",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [
+     {
+      "page": "Ballista Blueprint#recipe1",
+      "outputItemId": 42003,
+      "outcome": "FIXED",
+      "pathLabel": "Ballista Blueprint + 3 × Pile of Recycled Siege Equipment"
+     },
+     {
+      "page": "Ballista Blueprint#recipe2",
+      "outputItemId": 42003,
+      "outcome": "FIXED",
+      "pathLabel": "3 × Ballista Blueprint + Pile of Recycled Siege Equipment"
+     }
+    ],
+    "sameIngredientsElsewhere": [],
+    "otherTilesSameName": []
+   },
+   {
+    "page": "Ballista Blueprint#recipe2",
+    "served": {
+     "name": "Ballista Blueprint",
+     "category": "OTHER",
+     "outcome": "FIXED",
+     "outputCount": 200,
+     "expectedMean": null,
+     "expectedMax": null,
+     "detailLayout": "COMPACT",
+     "pathLabel": "3 × Ballista Blueprint + Pile of Recycled Siege Equipment",
+     "possibleOutputs": [],
+     "categoryIngredients": [],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Ballista_Blueprint"
+    },
+    "ingredientIdsEmpty": false,
+    "wikiLinkTarget": "Ballista Blueprint",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [
+     {
+      "page": "Ballista Blueprint#recipe1",
+      "outputItemId": 42003,
+      "outcome": "FIXED",
+      "pathLabel": "Ballista Blueprint + 3 × Pile of Recycled Siege Equipment"
+     },
+     {
+      "page": "Ballista Blueprint#recipe2",
+      "outputItemId": 42003,
+      "outcome": "FIXED",
+      "pathLabel": "3 × Ballista Blueprint + Pile of Recycled Siege Equipment"
+     }
+    ],
+    "sameIngredientsElsewhere": [],
+    "otherTilesSameName": []
+   }
+  ]
+ },
+ {
+  "unit": "Vicious Claw [MATERIALS]",
+  "recipes": [
+   {
+    "page": "Vicious Claw#recipe1",
+    "served": {
+     "name": "Vicious Claw",
+     "category": "MATERIALS",
+     "outcome": "EXPECTED",
+     "outputCount": 5,
+     "expectedMean": "6.91",
+     "expectedMax": 12,
+     "detailLayout": "COMPACT",
+     "pathLabel": null,
+     "possibleOutputs": [],
+     "categoryIngredients": [],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Vicious_Claw"
+    },
+    "ingredientIdsEmpty": true,
+    "wikiLinkTarget": "Vicious Claw",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [],
+    "sameIngredientsElsewhere": [],
+    "otherTilesSameName": []
+   }
+  ]
+ },
+ {
+  "unit": "Mystic Infusion [OTHER]",
+  "recipes": [
+   {
+    "page": "Mystic Infusion#infusion table 1 row 8",
+    "served": {
+     "name": "Mystic Infusion",
+     "category": "OTHER",
+     "outcome": "FIXED",
+     "outputCount": 1,
+     "expectedMean": null,
+     "expectedMax": null,
+     "detailLayout": "COMPACT",
+     "pathLabel": null,
+     "possibleOutputs": [],
+     "categoryIngredients": [
+      "Mystic Infusion"
+     ],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Mystic_Infusion"
+    },
+    "ingredientIdsEmpty": false,
+    "wikiLinkTarget": "Mystic Infusion",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [
+     {
+      "page": "Mystic Infusion#infusion table 1 row 8",
+      "outputItemId": 90966,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Mystic Infusion#infusion table 1 row 1",
+      "outputItemId": 90977,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Mystic Infusion#infusion table 1 row 2",
+      "outputItemId": 90982,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Mystic Infusion#infusion table 1 row 6",
+      "outputItemId": 91050,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Mystic Infusion#infusion table 1 row 7",
+      "outputItemId": 91054,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Mystic Infusion#infusion table 1 row 4",
+      "outputItemId": 91086,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Mystic Infusion#infusion table 1 row 3",
+      "outputItemId": 91099,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Mystic Infusion#infusion table 1 row 5",
+      "outputItemId": 91111,
+      "outcome": "FIXED",
+      "pathLabel": null
+     }
+    ],
+    "sameIngredientsElsewhere": [],
+    "otherTilesSameName": []
+   },
+   {
+    "page": "Mystic Infusion#infusion table 1 row 1",
+    "served": {
+     "name": "Mystic Infusion",
+     "category": "OTHER",
+     "outcome": "FIXED",
+     "outputCount": 1,
+     "expectedMean": null,
+     "expectedMax": null,
+     "detailLayout": "COMPACT",
+     "pathLabel": null,
+     "possibleOutputs": [],
+     "categoryIngredients": [
+      "Mystic Infusion"
+     ],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Mystic_Infusion"
+    },
+    "ingredientIdsEmpty": false,
+    "wikiLinkTarget": "Mystic Infusion",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [
+     {
+      "page": "Mystic Infusion#infusion table 1 row 8",
+      "outputItemId": 90966,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Mystic Infusion#infusion table 1 row 1",
+      "outputItemId": 90977,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Mystic Infusion#infusion table 1 row 2",
+      "outputItemId": 90982,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Mystic Infusion#infusion table 1 row 6",
+      "outputItemId": 91050,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Mystic Infusion#infusion table 1 row 7",
+      "outputItemId": 91054,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Mystic Infusion#infusion table 1 row 4",
+      "outputItemId": 91086,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Mystic Infusion#infusion table 1 row 3",
+      "outputItemId": 91099,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Mystic Infusion#infusion table 1 row 5",
+      "outputItemId": 91111,
+      "outcome": "FIXED",
+      "pathLabel": null
+     }
+    ],
+    "sameIngredientsElsewhere": [],
+    "otherTilesSameName": []
+   },
+   {
+    "page": "Mystic Infusion#infusion table 1 row 2",
+    "served": {
+     "name": "Mystic Infusion",
+     "category": "OTHER",
+     "outcome": "FIXED",
+     "outputCount": 1,
+     "expectedMean": null,
+     "expectedMax": null,
+     "detailLayout": "COMPACT",
+     "pathLabel": null,
+     "possibleOutputs": [],
+     "categoryIngredients": [
+      "Mystic Infusion"
+     ],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Mystic_Infusion"
+    },
+    "ingredientIdsEmpty": false,
+    "wikiLinkTarget": "Mystic Infusion",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [
+     {
+      "page": "Mystic Infusion#infusion table 1 row 8",
+      "outputItemId": 90966,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Mystic Infusion#infusion table 1 row 1",
+      "outputItemId": 90977,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Mystic Infusion#infusion table 1 row 2",
+      "outputItemId": 90982,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Mystic Infusion#infusion table 1 row 6",
+      "outputItemId": 91050,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Mystic Infusion#infusion table 1 row 7",
+      "outputItemId": 91054,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Mystic Infusion#infusion table 1 row 4",
+      "outputItemId": 91086,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Mystic Infusion#infusion table 1 row 3",
+      "outputItemId": 91099,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Mystic Infusion#infusion table 1 row 5",
+      "outputItemId": 91111,
+      "outcome": "FIXED",
+      "pathLabel": null
+     }
+    ],
+    "sameIngredientsElsewhere": [],
+    "otherTilesSameName": []
+   },
+   {
+    "page": "Mystic Infusion#infusion table 1 row 6",
+    "served": {
+     "name": "Mystic Infusion",
+     "category": "OTHER",
+     "outcome": "FIXED",
+     "outputCount": 1,
+     "expectedMean": null,
+     "expectedMax": null,
+     "detailLayout": "COMPACT",
+     "pathLabel": null,
+     "possibleOutputs": [],
+     "categoryIngredients": [
+      "Mystic Infusion"
+     ],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Mystic_Infusion"
+    },
+    "ingredientIdsEmpty": false,
+    "wikiLinkTarget": "Mystic Infusion",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [
+     {
+      "page": "Mystic Infusion#infusion table 1 row 8",
+      "outputItemId": 90966,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Mystic Infusion#infusion table 1 row 1",
+      "outputItemId": 90977,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Mystic Infusion#infusion table 1 row 2",
+      "outputItemId": 90982,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Mystic Infusion#infusion table 1 row 6",
+      "outputItemId": 91050,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Mystic Infusion#infusion table 1 row 7",
+      "outputItemId": 91054,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Mystic Infusion#infusion table 1 row 4",
+      "outputItemId": 91086,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Mystic Infusion#infusion table 1 row 3",
+      "outputItemId": 91099,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Mystic Infusion#infusion table 1 row 5",
+      "outputItemId": 91111,
+      "outcome": "FIXED",
+      "pathLabel": null
+     }
+    ],
+    "sameIngredientsElsewhere": [],
+    "otherTilesSameName": []
+   },
+   {
+    "page": "Mystic Infusion#infusion table 1 row 7",
+    "served": {
+     "name": "Mystic Infusion",
+     "category": "OTHER",
+     "outcome": "FIXED",
+     "outputCount": 1,
+     "expectedMean": null,
+     "expectedMax": null,
+     "detailLayout": "COMPACT",
+     "pathLabel": null,
+     "possibleOutputs": [],
+     "categoryIngredients": [
+      "Mystic Infusion"
+     ],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Mystic_Infusion"
+    },
+    "ingredientIdsEmpty": false,
+    "wikiLinkTarget": "Mystic Infusion",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [
+     {
+      "page": "Mystic Infusion#infusion table 1 row 8",
+      "outputItemId": 90966,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Mystic Infusion#infusion table 1 row 1",
+      "outputItemId": 90977,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Mystic Infusion#infusion table 1 row 2",
+      "outputItemId": 90982,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Mystic Infusion#infusion table 1 row 6",
+      "outputItemId": 91050,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Mystic Infusion#infusion table 1 row 7",
+      "outputItemId": 91054,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Mystic Infusion#infusion table 1 row 4",
+      "outputItemId": 91086,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Mystic Infusion#infusion table 1 row 3",
+      "outputItemId": 91099,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Mystic Infusion#infusion table 1 row 5",
+      "outputItemId": 91111,
+      "outcome": "FIXED",
+      "pathLabel": null
+     }
+    ],
+    "sameIngredientsElsewhere": [],
+    "otherTilesSameName": []
+   },
+   {
+    "page": "Mystic Infusion#infusion table 1 row 4",
+    "served": {
+     "name": "Mystic Infusion",
+     "category": "OTHER",
+     "outcome": "FIXED",
+     "outputCount": 1,
+     "expectedMean": null,
+     "expectedMax": null,
+     "detailLayout": "COMPACT",
+     "pathLabel": null,
+     "possibleOutputs": [],
+     "categoryIngredients": [
+      "Mystic Infusion"
+     ],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Mystic_Infusion"
+    },
+    "ingredientIdsEmpty": false,
+    "wikiLinkTarget": "Mystic Infusion",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [
+     {
+      "page": "Mystic Infusion#infusion table 1 row 8",
+      "outputItemId": 90966,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Mystic Infusion#infusion table 1 row 1",
+      "outputItemId": 90977,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Mystic Infusion#infusion table 1 row 2",
+      "outputItemId": 90982,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Mystic Infusion#infusion table 1 row 6",
+      "outputItemId": 91050,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Mystic Infusion#infusion table 1 row 7",
+      "outputItemId": 91054,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Mystic Infusion#infusion table 1 row 4",
+      "outputItemId": 91086,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Mystic Infusion#infusion table 1 row 3",
+      "outputItemId": 91099,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Mystic Infusion#infusion table 1 row 5",
+      "outputItemId": 91111,
+      "outcome": "FIXED",
+      "pathLabel": null
+     }
+    ],
+    "sameIngredientsElsewhere": [],
+    "otherTilesSameName": []
+   },
+   {
+    "page": "Mystic Infusion#infusion table 1 row 3",
+    "served": {
+     "name": "Mystic Infusion",
+     "category": "OTHER",
+     "outcome": "FIXED",
+     "outputCount": 1,
+     "expectedMean": null,
+     "expectedMax": null,
+     "detailLayout": "COMPACT",
+     "pathLabel": null,
+     "possibleOutputs": [],
+     "categoryIngredients": [
+      "Mystic Infusion"
+     ],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Mystic_Infusion"
+    },
+    "ingredientIdsEmpty": false,
+    "wikiLinkTarget": "Mystic Infusion",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [
+     {
+      "page": "Mystic Infusion#infusion table 1 row 8",
+      "outputItemId": 90966,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Mystic Infusion#infusion table 1 row 1",
+      "outputItemId": 90977,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Mystic Infusion#infusion table 1 row 2",
+      "outputItemId": 90982,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Mystic Infusion#infusion table 1 row 6",
+      "outputItemId": 91050,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Mystic Infusion#infusion table 1 row 7",
+      "outputItemId": 91054,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Mystic Infusion#infusion table 1 row 4",
+      "outputItemId": 91086,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Mystic Infusion#infusion table 1 row 3",
+      "outputItemId": 91099,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Mystic Infusion#infusion table 1 row 5",
+      "outputItemId": 91111,
+      "outcome": "FIXED",
+      "pathLabel": null
+     }
+    ],
+    "sameIngredientsElsewhere": [],
+    "otherTilesSameName": []
+   },
+   {
+    "page": "Mystic Infusion#infusion table 1 row 5",
+    "served": {
+     "name": "Mystic Infusion",
+     "category": "OTHER",
+     "outcome": "FIXED",
+     "outputCount": 1,
+     "expectedMean": null,
+     "expectedMax": null,
+     "detailLayout": "COMPACT",
+     "pathLabel": null,
+     "possibleOutputs": [],
+     "categoryIngredients": [
+      "Mystic Infusion"
+     ],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Mystic_Infusion"
+    },
+    "ingredientIdsEmpty": false,
+    "wikiLinkTarget": "Mystic Infusion",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [
+     {
+      "page": "Mystic Infusion#infusion table 1 row 8",
+      "outputItemId": 90966,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Mystic Infusion#infusion table 1 row 1",
+      "outputItemId": 90977,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Mystic Infusion#infusion table 1 row 2",
+      "outputItemId": 90982,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Mystic Infusion#infusion table 1 row 6",
+      "outputItemId": 91050,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Mystic Infusion#infusion table 1 row 7",
+      "outputItemId": 91054,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Mystic Infusion#infusion table 1 row 4",
+      "outputItemId": 91086,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Mystic Infusion#infusion table 1 row 3",
+      "outputItemId": 91099,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Mystic Infusion#infusion table 1 row 5",
+      "outputItemId": 91111,
+      "outcome": "FIXED",
+      "pathLabel": null
+     }
+    ],
+    "sameIngredientsElsewhere": [],
+    "otherTilesSameName": []
+   }
+  ]
+ },
+ {
+  "unit": "Bloodstone Infusion [OTHER]",
+  "recipes": [
+   {
+    "page": "Bloodstone Infusion#infusion table 1 row 4",
+    "served": {
+     "name": "Bloodstone Infusion",
+     "category": "OTHER",
+     "outcome": "FIXED",
+     "outputCount": 1,
+     "expectedMean": null,
+     "expectedMax": null,
+     "detailLayout": "COMPACT",
+     "pathLabel": null,
+     "possibleOutputs": [],
+     "categoryIngredients": [
+      "Bloodstone Infusion"
+     ],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Bloodstone_Infusion"
+    },
+    "ingredientIdsEmpty": false,
+    "wikiLinkTarget": "Bloodstone Infusion",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [
+     {
+      "page": "Bloodstone Infusion#infusion table 1 row 4",
+      "outputItemId": 104340,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Bloodstone Infusion#infusion table 1 row 8",
+      "outputItemId": 104348,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Bloodstone Infusion#infusion table 1 row 6",
+      "outputItemId": 104349,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Bloodstone Infusion#infusion table 1 row 5",
+      "outputItemId": 104357,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Bloodstone Infusion#infusion table 1 row 2",
+      "outputItemId": 104386,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Bloodstone Infusion#infusion table 1 row 7",
+      "outputItemId": 104456,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Bloodstone Infusion#infusion table 1 row 1",
+      "outputItemId": 104472,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Bloodstone Infusion#infusion table 1 row 3",
+      "outputItemId": 104481,
+      "outcome": "FIXED",
+      "pathLabel": null
+     }
+    ],
+    "sameIngredientsElsewhere": [
+     "Ghostly Infusion#infusion table 1 row 4",
+     "Moto's Unstable Bauble Infusion: Red#infusion table 1 row 4",
+     "Moto's Unstable Bauble Infusion: Blue#infusion table 1 row 4",
+     "Crystal Infusion#infusion table 1 row 4",
+     "Peerless Infusion#infusion table 1 row 4",
+     "Deldrimor Stoneskin Infusion#infusion table 1 row 4",
+     "Primordus Right Eye Infusion#infusion table 1 row 4",
+     "Jormag Right Eye Infusion#infusion table 1 row 4",
+     "Primordus Left Eye Infusion#infusion table 1 row 4",
+     "Jormag Left Eye Infusion#infusion table 1 row 4",
+     "Possession Infusion#infusion table 1 row 4",
+     "Jotun Infusion#infusion table 1 row 4",
+     "Arcane Flow Infusion#infusion table 1 row 4",
+     "Chak Infusion#infusion table 2 row 4",
+     "Queen Bee Infusion#infusion table 2 row 4",
+     "Polyluminescent Undulating Infusion (Green)#infusion table 2 row 4",
+     "Liquid Aurillium Infusion#infusion table 2 row 4",
+     "Polyluminescent Undulating Infusion (Orange)#infusion table 2 row 4",
+     "Polyluminescent Undulating Infusion (Teal)#infusion table 2 row 4",
+     "Polyluminescent Undulating Infusion (Black)#infusion table 2 row 4"
+    ],
+    "otherTilesSameName": []
+   },
+   {
+    "page": "Bloodstone Infusion#infusion table 1 row 8",
+    "served": {
+     "name": "Bloodstone Infusion",
+     "category": "OTHER",
+     "outcome": "FIXED",
+     "outputCount": 1,
+     "expectedMean": null,
+     "expectedMax": null,
+     "detailLayout": "COMPACT",
+     "pathLabel": null,
+     "possibleOutputs": [],
+     "categoryIngredients": [
+      "Bloodstone Infusion"
+     ],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Bloodstone_Infusion"
+    },
+    "ingredientIdsEmpty": false,
+    "wikiLinkTarget": "Bloodstone Infusion",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [
+     {
+      "page": "Bloodstone Infusion#infusion table 1 row 4",
+      "outputItemId": 104340,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Bloodstone Infusion#infusion table 1 row 8",
+      "outputItemId": 104348,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Bloodstone Infusion#infusion table 1 row 6",
+      "outputItemId": 104349,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Bloodstone Infusion#infusion table 1 row 5",
+      "outputItemId": 104357,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Bloodstone Infusion#infusion table 1 row 2",
+      "outputItemId": 104386,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Bloodstone Infusion#infusion table 1 row 7",
+      "outputItemId": 104456,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Bloodstone Infusion#infusion table 1 row 1",
+      "outputItemId": 104472,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Bloodstone Infusion#infusion table 1 row 3",
+      "outputItemId": 104481,
+      "outcome": "FIXED",
+      "pathLabel": null
+     }
+    ],
+    "sameIngredientsElsewhere": [
+     "Ghostly Infusion#infusion table 1 row 8",
+     "Moto's Unstable Bauble Infusion: Blue#infusion table 1 row 8",
+     "Moto's Unstable Bauble Infusion: Red#infusion table 1 row 8",
+     "Crystal Infusion#infusion table 1 row 8",
+     "Peerless Infusion#infusion table 1 row 8",
+     "Deldrimor Stoneskin Infusion#infusion table 1 row 8",
+     "Jormag Right Eye Infusion#infusion table 1 row 8",
+     "Jormag Left Eye Infusion#infusion table 1 row 8",
+     "Primordus Right Eye Infusion#infusion table 1 row 8",
+     "Primordus Left Eye Infusion#infusion table 1 row 8",
+     "Possession Infusion#infusion table 1 row 8",
+     "Jotun Infusion#infusion table 1 row 8",
+     "Arcane Flow Infusion#infusion table 1 row 8",
+     "Polyluminescent Undulating Infusion (Green)#infusion table 2 row 8",
+     "Polyluminescent Undulating Infusion (Teal)#infusion table 2 row 8",
+     "Polyluminescent Undulating Infusion (Black)#infusion table 2 row 8",
+     "Queen Bee Infusion#infusion table 2 row 8",
+     "Polyluminescent Undulating Infusion (Orange)#infusion table 2 row 8",
+     "Liquid Aurillium Infusion#infusion table 2 row 8",
+     "Chak Infusion#infusion table 2 row 8"
+    ],
+    "otherTilesSameName": []
+   },
+   {
+    "page": "Bloodstone Infusion#infusion table 1 row 6",
+    "served": {
+     "name": "Bloodstone Infusion",
+     "category": "OTHER",
+     "outcome": "FIXED",
+     "outputCount": 1,
+     "expectedMean": null,
+     "expectedMax": null,
+     "detailLayout": "COMPACT",
+     "pathLabel": null,
+     "possibleOutputs": [],
+     "categoryIngredients": [
+      "Bloodstone Infusion"
+     ],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Bloodstone_Infusion"
+    },
+    "ingredientIdsEmpty": false,
+    "wikiLinkTarget": "Bloodstone Infusion",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [
+     {
+      "page": "Bloodstone Infusion#infusion table 1 row 4",
+      "outputItemId": 104340,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Bloodstone Infusion#infusion table 1 row 8",
+      "outputItemId": 104348,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Bloodstone Infusion#infusion table 1 row 6",
+      "outputItemId": 104349,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Bloodstone Infusion#infusion table 1 row 5",
+      "outputItemId": 104357,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Bloodstone Infusion#infusion table 1 row 2",
+      "outputItemId": 104386,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Bloodstone Infusion#infusion table 1 row 7",
+      "outputItemId": 104456,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Bloodstone Infusion#infusion table 1 row 1",
+      "outputItemId": 104472,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Bloodstone Infusion#infusion table 1 row 3",
+      "outputItemId": 104481,
+      "outcome": "FIXED",
+      "pathLabel": null
+     }
+    ],
+    "sameIngredientsElsewhere": [
+     "Ghostly Infusion#infusion table 1 row 6",
+     "Moto's Unstable Bauble Infusion: Red#infusion table 1 row 6",
+     "Moto's Unstable Bauble Infusion: Blue#infusion table 1 row 6",
+     "Crystal Infusion#infusion table 1 row 6",
+     "Peerless Infusion#infusion table 1 row 6",
+     "Deldrimor Stoneskin Infusion#infusion table 1 row 6",
+     "Primordus Left Eye Infusion#infusion table 1 row 6",
+     "Primordus Right Eye Infusion#infusion table 1 row 6",
+     "Jormag Right Eye Infusion#infusion table 1 row 6",
+     "Jormag Left Eye Infusion#infusion table 1 row 6",
+     "Possession Infusion#infusion table 1 row 6",
+     "Jotun Infusion#infusion table 1 row 6",
+     "Arcane Flow Infusion#infusion table 1 row 6",
+     "Chak Infusion#infusion table 2 row 6",
+     "Queen Bee Infusion#infusion table 2 row 6",
+     "Polyluminescent Undulating Infusion (Teal)#infusion table 2 row 6",
+     "Polyluminescent Undulating Infusion (Black)#infusion table 2 row 6",
+     "Polyluminescent Undulating Infusion (Orange)#infusion table 2 row 6",
+     "Liquid Aurillium Infusion#infusion table 2 row 6",
+     "Polyluminescent Undulating Infusion (Green)#infusion table 2 row 6"
+    ],
+    "otherTilesSameName": []
+   },
+   {
+    "page": "Bloodstone Infusion#infusion table 1 row 5",
+    "served": {
+     "name": "Bloodstone Infusion",
+     "category": "OTHER",
+     "outcome": "FIXED",
+     "outputCount": 1,
+     "expectedMean": null,
+     "expectedMax": null,
+     "detailLayout": "COMPACT",
+     "pathLabel": null,
+     "possibleOutputs": [],
+     "categoryIngredients": [
+      "Bloodstone Infusion"
+     ],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Bloodstone_Infusion"
+    },
+    "ingredientIdsEmpty": false,
+    "wikiLinkTarget": "Bloodstone Infusion",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [
+     {
+      "page": "Bloodstone Infusion#infusion table 1 row 4",
+      "outputItemId": 104340,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Bloodstone Infusion#infusion table 1 row 8",
+      "outputItemId": 104348,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Bloodstone Infusion#infusion table 1 row 6",
+      "outputItemId": 104349,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Bloodstone Infusion#infusion table 1 row 5",
+      "outputItemId": 104357,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Bloodstone Infusion#infusion table 1 row 2",
+      "outputItemId": 104386,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Bloodstone Infusion#infusion table 1 row 7",
+      "outputItemId": 104456,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Bloodstone Infusion#infusion table 1 row 1",
+      "outputItemId": 104472,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Bloodstone Infusion#infusion table 1 row 3",
+      "outputItemId": 104481,
+      "outcome": "FIXED",
+      "pathLabel": null
+     }
+    ],
+    "sameIngredientsElsewhere": [
+     "Ghostly Infusion#infusion table 1 row 5",
+     "Moto's Unstable Bauble Infusion: Red#infusion table 1 row 5",
+     "Moto's Unstable Bauble Infusion: Blue#infusion table 1 row 5",
+     "Crystal Infusion#infusion table 1 row 5",
+     "Peerless Infusion#infusion table 1 row 5",
+     "Deldrimor Stoneskin Infusion#infusion table 1 row 5",
+     "Jormag Left Eye Infusion#infusion table 1 row 5",
+     "Jormag Right Eye Infusion#infusion table 1 row 5",
+     "Primordus Right Eye Infusion#infusion table 1 row 5",
+     "Primordus Left Eye Infusion#infusion table 1 row 5",
+     "Possession Infusion#infusion table 1 row 5",
+     "Arcane Flow Infusion#infusion table 1 row 5",
+     "Jotun Infusion#infusion table 1 row 5",
+     "Polyluminescent Undulating Infusion (Teal)#infusion table 2 row 5",
+     "Queen Bee Infusion#infusion table 2 row 5",
+     "Polyluminescent Undulating Infusion (Green)#infusion table 2 row 5",
+     "Liquid Aurillium Infusion#infusion table 2 row 5",
+     "Chak Infusion#infusion table 2 row 5",
+     "Polyluminescent Undulating Infusion (Orange)#infusion table 2 row 5",
+     "Polyluminescent Undulating Infusion (Black)#infusion table 2 row 5"
+    ],
+    "otherTilesSameName": []
+   },
+   {
+    "page": "Bloodstone Infusion#infusion table 1 row 2",
+    "served": {
+     "name": "Bloodstone Infusion",
+     "category": "OTHER",
+     "outcome": "FIXED",
+     "outputCount": 1,
+     "expectedMean": null,
+     "expectedMax": null,
+     "detailLayout": "COMPACT",
+     "pathLabel": null,
+     "possibleOutputs": [],
+     "categoryIngredients": [
+      "Bloodstone Infusion"
+     ],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Bloodstone_Infusion"
+    },
+    "ingredientIdsEmpty": false,
+    "wikiLinkTarget": "Bloodstone Infusion",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [
+     {
+      "page": "Bloodstone Infusion#infusion table 1 row 4",
+      "outputItemId": 104340,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Bloodstone Infusion#infusion table 1 row 8",
+      "outputItemId": 104348,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Bloodstone Infusion#infusion table 1 row 6",
+      "outputItemId": 104349,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Bloodstone Infusion#infusion table 1 row 5",
+      "outputItemId": 104357,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Bloodstone Infusion#infusion table 1 row 2",
+      "outputItemId": 104386,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Bloodstone Infusion#infusion table 1 row 7",
+      "outputItemId": 104456,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Bloodstone Infusion#infusion table 1 row 1",
+      "outputItemId": 104472,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Bloodstone Infusion#infusion table 1 row 3",
+      "outputItemId": 104481,
+      "outcome": "FIXED",
+      "pathLabel": null
+     }
+    ],
+    "sameIngredientsElsewhere": [
+     "Ghostly Infusion#infusion table 1 row 2",
+     "Moto's Unstable Bauble Infusion: Blue#infusion table 1 row 2",
+     "Moto's Unstable Bauble Infusion: Red#infusion table 1 row 2",
+     "Crystal Infusion#infusion table 1 row 2",
+     "Peerless Infusion#infusion table 1 row 2",
+     "Deldrimor Stoneskin Infusion#infusion table 1 row 2",
+     "Primordus Right Eye Infusion#infusion table 1 row 2",
+     "Jormag Left Eye Infusion#infusion table 1 row 2",
+     "Jormag Right Eye Infusion#infusion table 1 row 2",
+     "Primordus Left Eye Infusion#infusion table 1 row 2",
+     "Possession Infusion#infusion table 1 row 2",
+     "Jotun Infusion#infusion table 1 row 2",
+     "Arcane Flow Infusion#infusion table 1 row 2",
+     "Queen Bee Infusion#infusion table 2 row 2",
+     "Polyluminescent Undulating Infusion (Teal)#infusion table 2 row 2",
+     "Chak Infusion#infusion table 2 row 2",
+     "Polyluminescent Undulating Infusion (Orange)#infusion table 2 row 2",
+     "Polyluminescent Undulating Infusion (Black)#infusion table 2 row 2",
+     "Liquid Aurillium Infusion#infusion table 2 row 2",
+     "Polyluminescent Undulating Infusion (Green)#infusion table 2 row 2"
+    ],
+    "otherTilesSameName": []
+   },
+   {
+    "page": "Bloodstone Infusion#infusion table 1 row 7",
+    "served": {
+     "name": "Bloodstone Infusion",
+     "category": "OTHER",
+     "outcome": "FIXED",
+     "outputCount": 1,
+     "expectedMean": null,
+     "expectedMax": null,
+     "detailLayout": "COMPACT",
+     "pathLabel": null,
+     "possibleOutputs": [],
+     "categoryIngredients": [
+      "Bloodstone Infusion"
+     ],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Bloodstone_Infusion"
+    },
+    "ingredientIdsEmpty": false,
+    "wikiLinkTarget": "Bloodstone Infusion",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [
+     {
+      "page": "Bloodstone Infusion#infusion table 1 row 4",
+      "outputItemId": 104340,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Bloodstone Infusion#infusion table 1 row 8",
+      "outputItemId": 104348,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Bloodstone Infusion#infusion table 1 row 6",
+      "outputItemId": 104349,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Bloodstone Infusion#infusion table 1 row 5",
+      "outputItemId": 104357,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Bloodstone Infusion#infusion table 1 row 2",
+      "outputItemId": 104386,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Bloodstone Infusion#infusion table 1 row 7",
+      "outputItemId": 104456,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Bloodstone Infusion#infusion table 1 row 1",
+      "outputItemId": 104472,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Bloodstone Infusion#infusion table 1 row 3",
+      "outputItemId": 104481,
+      "outcome": "FIXED",
+      "pathLabel": null
+     }
+    ],
+    "sameIngredientsElsewhere": [
+     "Ghostly Infusion#infusion table 1 row 7",
+     "Moto's Unstable Bauble Infusion: Red#infusion table 1 row 7",
+     "Moto's Unstable Bauble Infusion: Blue#infusion table 1 row 7",
+     "Crystal Infusion#infusion table 1 row 7",
+     "Peerless Infusion#infusion table 1 row 7",
+     "Deldrimor Stoneskin Infusion#infusion table 1 row 7",
+     "Primordus Left Eye Infusion#infusion table 1 row 7",
+     "Jormag Right Eye Infusion#infusion table 1 row 7",
+     "Jormag Left Eye Infusion#infusion table 1 row 7",
+     "Primordus Right Eye Infusion#infusion table 1 row 7",
+     "Possession Infusion#infusion table 1 row 7",
+     "Jotun Infusion#infusion table 1 row 7",
+     "Arcane Flow Infusion#infusion table 1 row 7",
+     "Polyluminescent Undulating Infusion (Black)#infusion table 2 row 7",
+     "Queen Bee Infusion#infusion table 2 row 7",
+     "Chak Infusion#infusion table 2 row 7",
+     "Polyluminescent Undulating Infusion (Teal)#infusion table 2 row 7",
+     "Polyluminescent Undulating Infusion (Orange)#infusion table 2 row 7",
+     "Liquid Aurillium Infusion#infusion table 2 row 7",
+     "Polyluminescent Undulating Infusion (Green)#infusion table 2 row 7"
+    ],
+    "otherTilesSameName": []
+   },
+   {
+    "page": "Bloodstone Infusion#infusion table 1 row 1",
+    "served": {
+     "name": "Bloodstone Infusion",
+     "category": "OTHER",
+     "outcome": "FIXED",
+     "outputCount": 1,
+     "expectedMean": null,
+     "expectedMax": null,
+     "detailLayout": "COMPACT",
+     "pathLabel": null,
+     "possibleOutputs": [],
+     "categoryIngredients": [
+      "Bloodstone Infusion"
+     ],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Bloodstone_Infusion"
+    },
+    "ingredientIdsEmpty": false,
+    "wikiLinkTarget": "Bloodstone Infusion",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [
+     {
+      "page": "Bloodstone Infusion#infusion table 1 row 4",
+      "outputItemId": 104340,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Bloodstone Infusion#infusion table 1 row 8",
+      "outputItemId": 104348,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Bloodstone Infusion#infusion table 1 row 6",
+      "outputItemId": 104349,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Bloodstone Infusion#infusion table 1 row 5",
+      "outputItemId": 104357,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Bloodstone Infusion#infusion table 1 row 2",
+      "outputItemId": 104386,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Bloodstone Infusion#infusion table 1 row 7",
+      "outputItemId": 104456,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Bloodstone Infusion#infusion table 1 row 1",
+      "outputItemId": 104472,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Bloodstone Infusion#infusion table 1 row 3",
+      "outputItemId": 104481,
+      "outcome": "FIXED",
+      "pathLabel": null
+     }
+    ],
+    "sameIngredientsElsewhere": [
+     "Ghostly Infusion#infusion table 1 row 1",
+     "Moto's Unstable Bauble Infusion: Red#infusion table 1 row 1",
+     "Moto's Unstable Bauble Infusion: Blue#infusion table 1 row 1",
+     "Crystal Infusion#infusion table 1 row 1",
+     "Peerless Infusion#infusion table 1 row 1",
+     "Deldrimor Stoneskin Infusion#infusion table 1 row 1",
+     "Primordus Right Eye Infusion#infusion table 1 row 1",
+     "Jormag Left Eye Infusion#infusion table 1 row 1",
+     "Jormag Right Eye Infusion#infusion table 1 row 1",
+     "Primordus Left Eye Infusion#infusion table 1 row 1",
+     "Possession Infusion#infusion table 1 row 1",
+     "Jotun Infusion#infusion table 1 row 1",
+     "Arcane Flow Infusion#infusion table 1 row 1",
+     "Polyluminescent Undulating Infusion (Green)#infusion table 2 row 1",
+     "Queen Bee Infusion#infusion table 2 row 1",
+     "Polyluminescent Undulating Infusion (Teal)#infusion table 2 row 1",
+     "Polyluminescent Undulating Infusion (Black)#infusion table 2 row 1",
+     "Chak Infusion#infusion table 2 row 1",
+     "Liquid Aurillium Infusion#infusion table 2 row 1",
+     "Polyluminescent Undulating Infusion (Orange)#infusion table 2 row 1"
+    ],
+    "otherTilesSameName": []
+   },
+   {
+    "page": "Bloodstone Infusion#infusion table 1 row 3",
+    "served": {
+     "name": "Bloodstone Infusion",
+     "category": "OTHER",
+     "outcome": "FIXED",
+     "outputCount": 1,
+     "expectedMean": null,
+     "expectedMax": null,
+     "detailLayout": "COMPACT",
+     "pathLabel": null,
+     "possibleOutputs": [],
+     "categoryIngredients": [
+      "Bloodstone Infusion"
+     ],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Bloodstone_Infusion"
+    },
+    "ingredientIdsEmpty": false,
+    "wikiLinkTarget": "Bloodstone Infusion",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [
+     {
+      "page": "Bloodstone Infusion#infusion table 1 row 4",
+      "outputItemId": 104340,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Bloodstone Infusion#infusion table 1 row 8",
+      "outputItemId": 104348,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Bloodstone Infusion#infusion table 1 row 6",
+      "outputItemId": 104349,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Bloodstone Infusion#infusion table 1 row 5",
+      "outputItemId": 104357,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Bloodstone Infusion#infusion table 1 row 2",
+      "outputItemId": 104386,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Bloodstone Infusion#infusion table 1 row 7",
+      "outputItemId": 104456,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Bloodstone Infusion#infusion table 1 row 1",
+      "outputItemId": 104472,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Bloodstone Infusion#infusion table 1 row 3",
+      "outputItemId": 104481,
+      "outcome": "FIXED",
+      "pathLabel": null
+     }
+    ],
+    "sameIngredientsElsewhere": [
+     "Ghostly Infusion#infusion table 1 row 3",
+     "Moto's Unstable Bauble Infusion: Red#infusion table 1 row 3",
+     "Moto's Unstable Bauble Infusion: Blue#infusion table 1 row 3",
+     "Crystal Infusion#infusion table 1 row 3",
+     "Peerless Infusion#infusion table 1 row 3",
+     "Deldrimor Stoneskin Infusion#infusion table 1 row 3",
+     "Primordus Right Eye Infusion#infusion table 1 row 3",
+     "Primordus Left Eye Infusion#infusion table 1 row 3",
+     "Jormag Left Eye Infusion#infusion table 1 row 3",
+     "Jormag Right Eye Infusion#infusion table 1 row 3",
+     "Possession Infusion#infusion table 1 row 3",
+     "Arcane Flow Infusion#infusion table 1 row 3",
+     "Jotun Infusion#infusion table 1 row 3",
+     "Chak Infusion#infusion table 2 row 3",
+     "Polyluminescent Undulating Infusion (Orange)#infusion table 2 row 3",
+     "Polyluminescent Undulating Infusion (Black)#infusion table 2 row 3",
+     "Polyluminescent Undulating Infusion (Green)#infusion table 2 row 3",
+     "Liquid Aurillium Infusion#infusion table 2 row 3",
+     "Queen Bee Infusion#infusion table 2 row 3",
+     "Polyluminescent Undulating Infusion (Teal)#infusion table 2 row 3"
+    ],
+    "otherTilesSameName": []
+   }
+  ]
+ },
+ {
+  "unit": "Recipe: Satchel of Vigorous Noble Armor (Rare) [OTHER]",
+  "recipes": [
+   {
+    "page": "Recipe: Satchel of Vigorous Noble Armor (Rare) (level 35)#recipe1",
+    "served": {
+     "name": "Recipe: Satchel of Vigorous Noble Armor (Rare)",
+     "category": "OTHER",
+     "outcome": "FIXED",
+     "outputCount": 1,
+     "expectedMean": null,
+     "expectedMax": null,
+     "detailLayout": "FULL",
+     "pathLabel": null,
+     "possibleOutputs": [],
+     "categoryIngredients": [],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Recipe%3A_Satchel_of_Vigorous_Noble_Armor_%28Rare%29"
+    },
+    "ingredientIdsEmpty": false,
+    "wikiLinkTarget": "Recipe: Satchel of Vigorous Noble Armor (Rare)",
+    "wikiLinkMatchesPage": false,
+    "dropdownSiblings": [
+     {
+      "page": "Recipe: Satchel of Vigorous Noble Armor (Rare) (level 35)#recipe1",
+      "outputItemId": 10189,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Recipe: Satchel of Vigorous Noble Armor (Rare)#recipe1",
+      "outputItemId": 10205,
+      "outcome": "FIXED",
+      "pathLabel": null
+     }
+    ],
+    "sameIngredientsElsewhere": [],
+    "otherTilesSameName": []
+   },
+   {
+    "page": "Recipe: Satchel of Vigorous Noble Armor (Rare)#recipe1",
+    "served": {
+     "name": "Recipe: Satchel of Vigorous Noble Armor (Rare)",
+     "category": "OTHER",
+     "outcome": "FIXED",
+     "outputCount": 1,
+     "expectedMean": null,
+     "expectedMax": null,
+     "detailLayout": "FULL",
+     "pathLabel": null,
+     "possibleOutputs": [],
+     "categoryIngredients": [],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Recipe%3A_Satchel_of_Vigorous_Noble_Armor_%28Rare%29"
+    },
+    "ingredientIdsEmpty": false,
+    "wikiLinkTarget": "Recipe: Satchel of Vigorous Noble Armor (Rare)",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [
+     {
+      "page": "Recipe: Satchel of Vigorous Noble Armor (Rare) (level 35)#recipe1",
+      "outputItemId": 10189,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Recipe: Satchel of Vigorous Noble Armor (Rare)#recipe1",
+      "outputItemId": 10205,
+      "outcome": "FIXED",
+      "pathLabel": null
+     }
+    ],
+    "sameIngredientsElsewhere": [],
+    "otherTilesSameName": []
+   }
+  ]
+ },
+ {
+  "unit": "Mini Dolyak Calf [OTHER]",
+  "recipes": [
+   {
+    "page": "Mini Dolyak Calf#recipe1",
+    "served": {
+     "name": "Mini Dolyak Calf",
+     "category": "OTHER",
+     "outcome": "FIXED",
+     "outputCount": 1,
+     "expectedMean": null,
+     "expectedMax": null,
+     "detailLayout": "COMPACT",
+     "pathLabel": "25 × Ugly Wool Sweater",
+     "possibleOutputs": [],
+     "categoryIngredients": [],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Mini_Dolyak_Calf"
+    },
+    "ingredientIdsEmpty": false,
+    "wikiLinkTarget": "Mini Dolyak Calf",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [
+     {
+      "page": "Mini Dolyak Calf#recipe1",
+      "outputItemId": 49294,
+      "outcome": "FIXED",
+      "pathLabel": "25 × Ugly Wool Sweater"
+     },
+     {
+      "page": "Mini Dolyak Calf#recipe2",
+      "outputItemId": 49294,
+      "outcome": "FIXED",
+      "pathLabel": "50 × Ugly Wool Hat"
+     },
+     {
+      "page": "Mini Dolyak Calf#recipe3",
+      "outputItemId": 49294,
+      "outcome": "FIXED",
+      "pathLabel": "100 × Ugly Wool Sock"
+     }
+    ],
+    "sameIngredientsElsewhere": [],
+    "otherTilesSameName": []
+   },
+   {
+    "page": "Mini Dolyak Calf#recipe2",
+    "served": {
+     "name": "Mini Dolyak Calf",
+     "category": "OTHER",
+     "outcome": "FIXED",
+     "outputCount": 1,
+     "expectedMean": null,
+     "expectedMax": null,
+     "detailLayout": "COMPACT",
+     "pathLabel": "50 × Ugly Wool Hat",
+     "possibleOutputs": [],
+     "categoryIngredients": [],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Mini_Dolyak_Calf"
+    },
+    "ingredientIdsEmpty": false,
+    "wikiLinkTarget": "Mini Dolyak Calf",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [
+     {
+      "page": "Mini Dolyak Calf#recipe1",
+      "outputItemId": 49294,
+      "outcome": "FIXED",
+      "pathLabel": "25 × Ugly Wool Sweater"
+     },
+     {
+      "page": "Mini Dolyak Calf#recipe2",
+      "outputItemId": 49294,
+      "outcome": "FIXED",
+      "pathLabel": "50 × Ugly Wool Hat"
+     },
+     {
+      "page": "Mini Dolyak Calf#recipe3",
+      "outputItemId": 49294,
+      "outcome": "FIXED",
+      "pathLabel": "100 × Ugly Wool Sock"
+     }
+    ],
+    "sameIngredientsElsewhere": [],
+    "otherTilesSameName": []
+   },
+   {
+    "page": "Mini Dolyak Calf#recipe3",
+    "served": {
+     "name": "Mini Dolyak Calf",
+     "category": "OTHER",
+     "outcome": "FIXED",
+     "outputCount": 1,
+     "expectedMean": null,
+     "expectedMax": null,
+     "detailLayout": "COMPACT",
+     "pathLabel": "100 × Ugly Wool Sock",
+     "possibleOutputs": [],
+     "categoryIngredients": [],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Mini_Dolyak_Calf"
+    },
+    "ingredientIdsEmpty": false,
+    "wikiLinkTarget": "Mini Dolyak Calf",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [
+     {
+      "page": "Mini Dolyak Calf#recipe1",
+      "outputItemId": 49294,
+      "outcome": "FIXED",
+      "pathLabel": "25 × Ugly Wool Sweater"
+     },
+     {
+      "page": "Mini Dolyak Calf#recipe2",
+      "outputItemId": 49294,
+      "outcome": "FIXED",
+      "pathLabel": "50 × Ugly Wool Hat"
+     },
+     {
+      "page": "Mini Dolyak Calf#recipe3",
+      "outputItemId": 49294,
+      "outcome": "FIXED",
+      "pathLabel": "100 × Ugly Wool Sock"
+     }
+    ],
+    "sameIngredientsElsewhere": [],
+    "otherTilesSameName": []
+   }
+  ]
+ },
+ {
+  "unit": "Attuned Bagh Nakh (Infused) [OTHER]",
+  "recipes": [
+   {
+    "page": "Attuned Bagh Nakh (Infused)#recipe1",
+    "served": {
+     "name": "Attuned Bagh Nakh (Infused)",
+     "category": "OTHER",
+     "outcome": "FIXED",
+     "outputCount": 1,
+     "expectedMean": null,
+     "expectedMax": null,
+     "detailLayout": "COMPACT_WITH_STEP",
+     "pathLabel": "From Bagh Nakh (Infused)",
+     "possibleOutputs": [],
+     "categoryIngredients": [],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Attuned_Bagh_Nakh_%28Infused%29"
+    },
+    "ingredientIdsEmpty": false,
+    "wikiLinkTarget": "Attuned Bagh Nakh (Infused)",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [
+     {
+      "page": "Attuned Bagh Nakh (Infused)#recipe1",
+      "outputItemId": 75315,
+      "outcome": "FIXED",
+      "pathLabel": "From Bagh Nakh (Infused)"
+     },
+     {
+      "page": "Attuned Bagh Nakh (Infused)#recipe2",
+      "outputItemId": 75315,
+      "outcome": "FIXED",
+      "pathLabel": "From Attuned Bagh Nakh"
+     }
+    ],
+    "sameIngredientsElsewhere": [],
+    "otherTilesSameName": []
+   },
+   {
+    "page": "Attuned Bagh Nakh (Infused)#recipe2",
+    "served": {
+     "name": "Attuned Bagh Nakh (Infused)",
+     "category": "OTHER",
+     "outcome": "FIXED",
+     "outputCount": 1,
+     "expectedMean": null,
+     "expectedMax": null,
+     "detailLayout": "COMPACT_WITH_STEP",
+     "pathLabel": "From Attuned Bagh Nakh",
+     "possibleOutputs": [],
+     "categoryIngredients": [],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Attuned_Bagh_Nakh_%28Infused%29"
+    },
+    "ingredientIdsEmpty": false,
+    "wikiLinkTarget": "Attuned Bagh Nakh (Infused)",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [
+     {
+      "page": "Attuned Bagh Nakh (Infused)#recipe1",
+      "outputItemId": 75315,
+      "outcome": "FIXED",
+      "pathLabel": "From Bagh Nakh (Infused)"
+     },
+     {
+      "page": "Attuned Bagh Nakh (Infused)#recipe2",
+      "outputItemId": 75315,
+      "outcome": "FIXED",
+      "pathLabel": "From Attuned Bagh Nakh"
+     }
+    ],
+    "sameIngredientsElsewhere": [],
+    "otherTilesSameName": []
+   }
+  ]
+ }
+]

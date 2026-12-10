@@ -1,0 +1,576 @@
+[
+ {
+  "page": "Attuned Ring of the Crustacean (Infused)#recipe1",
+  "kind": "new",
+  "unit": "Attuned Ring of the Crustacean (Infused) [OTHER]",
+  "dataVerdict": "ok",
+  "pageVerdict": "ok",
+  "wikiRevision": 2981182,
+  "proposedLabel": "Attune · Ring of the Crustacean (Infused)",
+  "findings": [
+   "D1 revision matches",
+   "D2 fixed 1",
+   "D3 1 Ring of the Crustacean (Infused), 1 Agonized Essence, 1 +1 Agony Infusion, 1 Philosopher's Stone - matches wiki",
+   "D4 Agonized Essence placeholder (known); +1 Agony Infusion and Philosopher's Stone vendors present",
+   "D5 none",
+   "D6 none"
+  ],
+  "pageIssues": [
+   "P1 siblings differ in the starting ring (infused ring + Agonized Essence vs attuned ring + Mists essences); current labels say it",
+   "P5 COMPACT_WITH_STEP fits (Ring of the Crustacean (Infused) is the one Forge step)"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [
+   {
+    "itemId": 73381,
+    "name": "Agonized Essence",
+    "wiki": "Sold by INFUZ-5959 (Mistlock Observatory); catalogue OTHER placeholder (already known)"
+   }
+  ],
+  "discontinued": null,
+  "statVariants": "stat-selectable after forging (prefix = selectable)",
+  "nonForgeRoute": null,
+  "notes": ""
+ },
+ {
+  "page": "Attuned Ring of the Crustacean (Infused)#recipe2",
+  "kind": "new",
+  "unit": "Attuned Ring of the Crustacean (Infused) [OTHER]",
+  "dataVerdict": "ok",
+  "pageVerdict": "ok",
+  "wikiRevision": 2981182,
+  "proposedLabel": "Infuse · Attuned Ring of the Crustacean",
+  "findings": [
+   "D1 revision matches",
+   "D2 fixed 1",
+   "D3 1 Attuned Ring of the Crustacean, 1 Shard of Crystallized Mists Essence, 3 Glob of Coagulated Mists Essence, 5 Vial of Condensed Mists Essence - matches wiki",
+   "D4 Mists essences origin gap already known",
+   "D5 none",
+   "D6 none"
+  ],
+  "pageIssues": [
+   "P1 labels state the difference",
+   "P5 COMPACT_WITH_STEP fits (Attuned Ring of the Crustacean is the one Forge step; Mists essences are material storage)"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": "stat-selectable after forging (prefix = selectable)",
+  "nonForgeRoute": null,
+  "notes": ""
+ },
+ {
+  "page": "Cirque of Arah (Infused)#recipe1",
+  "kind": "new",
+  "unit": "Cirque of Arah (Infused) [OTHER]",
+  "dataVerdict": "ok",
+  "pageVerdict": "ok",
+  "wikiRevision": 2777194,
+  "proposedLabel": "Infuse · Cirque of Arah",
+  "findings": [
+   "D1 revision matches",
+   "D2 wiki recipe has no quantity = 1; catalogue UNKNOWN_QUANTITY is the known (Infused) ring issue, not re-reported",
+   "D3 1 Cirque of Arah, 1 Shard of Crystallized Mists Essence, 3 Glob of Coagulated Mists Essence, 5 Vial of Condensed Mists Essence - matches wiki",
+   "D4 Cirque of Arah: vendor Aori Brightcrest 25 Laurels (present); Mists essences known",
+   "D5 none",
+   "D6 also 'Chance from the daily bonus reward chest' at fractal tier 21+; Forge recipe is certain, so no conflict"
+  ],
+  "pageIssues": [
+   "P1 no siblings",
+   "P5 COMPACT fits (all inputs basic under variant C)"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": "fixed Captain's (prefix = captain)",
+  "nonForgeRoute": "chance from fractal daily boss chest (tier 21+)",
+  "notes": ""
+ },
+ {
+  "page": "Full Venom Sac#recipe1",
+  "kind": "new",
+  "unit": "Full Venom Sac [MATERIALS]",
+  "dataVerdict": "ok",
+  "pageVerdict": "ok",
+  "wikiRevision": 1858713,
+  "proposedLabel": "Promote · 50 Venom Sac",
+  "findings": [
+   "D1 revision matches",
+   "D2 range 7-40, catalogue mean 18.51 (WIKI source); wiki quantity 7 / upper quantity 40",
+   "D3 50 Venom Sac, 1 Full Venom Sac, 5 Pile of Luminous Dust, 3 Philosopher's Stone - matches wiki",
+   "D4 Venom Sac and Luminous Dust TP-tradeable; Philosopher's Stone vendor",
+   "D5 none",
+   "D6 none"
+  ],
+  "pageIssues": [
+   "P1 no siblings",
+   "P5 COMPACT fits (material-storage inputs count as basic)"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": null,
+  "nonForgeRoute": null,
+  "notes": ""
+ },
+ {
+  "page": "Destroyer Shard#recipe1",
+  "kind": "new",
+  "unit": "Destroyer Shard [MATERIALS]",
+  "dataVerdict": "ok",
+  "pageVerdict": "ok",
+  "wikiRevision": 2895384,
+  "proposedLabel": "1 Shard · Bottle of Elonian Wine",
+  "findings": [
+   "D1 revision matches",
+   "D2 fixed 1",
+   "D3 2 Destroyer Fragment, 1 Bottle of Elonian Wine, 1 Pile of Luminous Dust, 1 Mystic Crystal - matches wiki",
+   "D4 Destroyer Fragment / Luminous Dust TP-tradeable; Elonian Wine (Miyani 25 silver) and Mystic Crystal vendors present",
+   "D5 none",
+   "D6 none"
+  ],
+  "pageIssues": [
+   "P1 siblings differ in fragment count, the fourth ingredient and output (1 vs 3); current labels name the ingredient difference, output count shows on the page",
+   "P5 COMPACT fits"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": null,
+  "nonForgeRoute": null,
+  "notes": ""
+ },
+ {
+  "page": "Destroyer Shard#recipe2",
+  "kind": "new",
+  "unit": "Destroyer Shard [MATERIALS]",
+  "dataVerdict": "ok",
+  "pageVerdict": "ok",
+  "wikiRevision": 2895384,
+  "proposedLabel": "3 Shards · Mystic Binding Agent",
+  "findings": [
+   "D1 revision matches",
+   "D2 fixed 3 (wiki quantity = 3)",
+   "D3 6 Destroyer Fragment, 1 Mystic Binding Agent, 1 Pile of Luminous Dust, 1 Mystic Crystal - matches wiki",
+   "D4 Mystic Binding Agent vendor (Laurels) present",
+   "D5 none",
+   "D6 none"
+  ],
+  "pageIssues": [
+   "P1 labels state the difference",
+   "P5 COMPACT fits"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": null,
+  "nonForgeRoute": null,
+  "notes": ""
+ },
+ {
+  "page": "Attuned Gilded Orchid Band (Infused)#recipe1",
+  "kind": "new",
+  "unit": "Attuned Gilded Orchid Band (Infused) [OTHER]",
+  "dataVerdict": "ok",
+  "pageVerdict": "ok",
+  "wikiRevision": 2700676,
+  "proposedLabel": "Attune · Gilded Orchid Band (Infused)",
+  "findings": [
+   "D1 revision matches",
+   "D2 fixed 1",
+   "D3 1 Gilded Orchid Band (Infused), 1 Agonized Essence, 1 +1 Agony Infusion, 1 Philosopher's Stone - matches wiki",
+   "D4 Agonized Essence placeholder (known); +1 Agony Infusion and Philosopher's Stone vendors present",
+   "D5 none",
+   "D6 none"
+  ],
+  "pageIssues": [
+   "P1 siblings differ in the starting ring (infused ring + Agonized Essence vs attuned ring + Mists essences); current labels say it",
+   "P5 COMPACT_WITH_STEP fits (Gilded Orchid Band (Infused) is the one Forge step)"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [
+   {
+    "itemId": 73381,
+    "name": "Agonized Essence",
+    "wiki": "Sold by INFUZ-5959 (Mistlock Observatory); catalogue OTHER placeholder (already known)"
+   }
+  ],
+  "discontinued": null,
+  "statVariants": "stat-selectable after forging (prefix = selectable)",
+  "nonForgeRoute": null,
+  "notes": ""
+ },
+ {
+  "page": "Attuned Gilded Orchid Band (Infused)#recipe2",
+  "kind": "new",
+  "unit": "Attuned Gilded Orchid Band (Infused) [OTHER]",
+  "dataVerdict": "ok",
+  "pageVerdict": "ok",
+  "wikiRevision": 2700676,
+  "proposedLabel": "Infuse · Attuned Gilded Orchid Band",
+  "findings": [
+   "D1 revision matches",
+   "D2 fixed 1",
+   "D3 1 Attuned Gilded Orchid Band, 1 Shard of Crystallized Mists Essence, 3 Glob of Coagulated Mists Essence, 5 Vial of Condensed Mists Essence - matches wiki",
+   "D4 Mists essences origin gap already known",
+   "D5 none",
+   "D6 none"
+  ],
+  "pageIssues": [
+   "P1 labels state the difference",
+   "P5 COMPACT_WITH_STEP fits (Attuned Gilded Orchid Band is the one Forge step; Mists essences are material storage)"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": "stat-selectable after forging (prefix = selectable)",
+  "nonForgeRoute": null,
+  "notes": ""
+ },
+ {
+  "page": "Glob of Coagulated Mists Essence#recipe1",
+  "kind": "new",
+  "unit": "Glob of Coagulated Mists Essence [MATERIALS]",
+  "dataVerdict": "ok",
+  "pageVerdict": "ok",
+  "wikiRevision": 2711001,
+  "proposedLabel": "Promote · 5 Vial of Condensed Mists Essence",
+  "findings": [
+   "D1 revision matches",
+   "D2 fixed 1",
+   "D3 5 Vial of Condensed Mists Essence, 1 Glob of Ectoplasm, 1 Mystic Coin, 1 Pile of Crystalline Dust - matches wiki",
+   "D4 Ectoplasm and Mystic Coin OTHER placeholders but TP-tradeable (no '?'); Mists essences known",
+   "D5 none",
+   "D6 none"
+  ],
+  "pageIssues": [
+   "P1 siblings differ in the main input (5 Vials vs 1 Shard + Master's Salvage Kit) and output 1 vs 3; labels say it",
+   "P5 COMPACT fits"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": null,
+  "nonForgeRoute": null,
+  "notes": ""
+ },
+ {
+  "page": "Glob of Coagulated Mists Essence#recipe2",
+  "kind": "new",
+  "unit": "Glob of Coagulated Mists Essence [MATERIALS]",
+  "dataVerdict": "ok",
+  "pageVerdict": "issue",
+  "wikiRevision": 2711001,
+  "proposedLabel": "Demote · Shard of Crystallized Mists Essence",
+  "findings": [
+   "D1 revision matches",
+   "D2 fixed 3 (wiki quantity = 3, type = Demotion)",
+   "D3 1 Shard of Crystallized Mists Essence, 1 Master's Salvage Kit, 1 Mystic Coin, 1 Pile of Crystalline Dust - matches wiki",
+   "D3 wiki: 'The Master's Salvage Kit must have all 25 uses left.'",
+   "D4 Master's Salvage Kit: OTHER placeholder; wiki 'Any merchant or Master craftsman for {{coin|1536}}' (account bound, so no TP price)",
+   "D5 none",
+   "D6 none"
+  ],
+  "pageIssues": [
+   "P8 page does not say the Master's Salvage Kit must be unused (all 25 uses left); a player with a used kit will fail the recipe",
+   "P5 COMPACT fits"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [
+   {
+    "itemId": 23043,
+    "name": "Master's Salvage Kit",
+    "wiki": "'Any merchant or Master craftsman for {{coin|1536}}'; Zephyrite merchants 800 copper + 10 Geodes; karma vendors. Account bound, catalogue has an OTHER placeholder, so no price"
+   }
+  ],
+  "discontinued": null,
+  "statVariants": null,
+  "nonForgeRoute": null,
+  "notes": ""
+ },
+ {
+  "page": "Rurik's Engagement Ring (attuned and infused)#recipe1",
+  "kind": "new",
+  "unit": "Rurik's Engagement Ring [OTHER]",
+  "dataVerdict": "ok",
+  "pageVerdict": "issue",
+  "wikiRevision": 2713826,
+  "proposedLabel": "Attuned + Infused · Infused ring + Agonized Essence",
+  "findings": [
+   "D1 revision matches",
+   "D2 fixed 1 (id 79460), prefix selectable",
+   "D3 1 Rurik's Engagement Ring (infused, 79587), 1 Agonized Essence, 1 +1 Agony Infusion, 1 Philosopher's Stone - matches wiki",
+   "D4 Agonized Essence known",
+   "D5 none",
+   "D6 none"
+  ],
+  "pageIssues": [
+   "P1 one dropdown mixes three different items (79460 attuned+infused, 79477 attuned, 79587 infused), all shown as 'Rurik's Engagement Ring'; labels never say which version comes out, and (attuned)/(infused) rows have no label ('Recipe N')",
+   "P1 the input ring shows as 'Rurik's Engagement Ring (Ring)' in every row although it is a different version each time (infused, attuned or plain)",
+   "P4 propose separate tiles or suffixes: 'Rurik's Engagement Ring (Attuned)', '(Infused)', '(Attuned, Infused)'",
+   "P8 a player sees 'ring + stuff -> same ring' and cannot tell which ring to put in or what he gets",
+   "P5 COMPACT_WITH_STEP fits (infused ring is the one Forge step)",
+   "P3 link goes to the plain ring page; covered by the decided page-title link rule"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [
+   {
+    "itemId": 73381,
+    "name": "Agonized Essence",
+    "wiki": "Sold by INFUZ-5959 (Mistlock Observatory); catalogue OTHER placeholder (already known)"
+   }
+  ],
+  "discontinued": null,
+  "statVariants": "stat-selectable",
+  "nonForgeRoute": null,
+  "notes": ""
+ },
+ {
+  "page": "Rurik's Engagement Ring (attuned and infused)#recipe2",
+  "kind": "new",
+  "unit": "Rurik's Engagement Ring [OTHER]",
+  "dataVerdict": "ok",
+  "pageVerdict": "issue",
+  "wikiRevision": 2713826,
+  "proposedLabel": "Attuned + Infused · Attuned ring + Mists essences",
+  "findings": [
+   "D1 revision matches",
+   "D2 fixed 1 (id 79460)",
+   "D3 1 Rurik's Engagement Ring (attuned, 79477), 1 Shard, 3 Glob, 5 Vial of Mists Essence - matches wiki",
+   "D4 Mists essences known",
+   "D5 none",
+   "D6 none"
+  ],
+  "pageIssues": [
+   "P1 one dropdown mixes three different items (79460 attuned+infused, 79477 attuned, 79587 infused), all shown as 'Rurik's Engagement Ring'; labels never say which version comes out, and (attuned)/(infused) rows have no label ('Recipe N')",
+   "P1 the input ring shows as 'Rurik's Engagement Ring (Ring)' in every row although it is a different version each time (infused, attuned or plain)",
+   "P5 COMPACT_WITH_STEP fits (attuned ring is the one Forge step)"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": "stat-selectable",
+  "nonForgeRoute": null,
+  "notes": ""
+ },
+ {
+  "page": "Rurik's Engagement Ring (attuned)#recipe1",
+  "kind": "new",
+  "unit": "Rurik's Engagement Ring [OTHER]",
+  "dataVerdict": "ok",
+  "pageVerdict": "issue",
+  "wikiRevision": 2713824,
+  "proposedLabel": "Attuned · Agonized Essence",
+  "findings": [
+   "D1 revision matches",
+   "D2 fixed 1 (id 79477)",
+   "D3 1 Rurik's Engagement Ring (79446), 1 Agonized Essence, 1 +1 Agony Infusion, 1 Philosopher's Stone - matches wiki",
+   "D4 Rurik's Engagement Ring 79446: OTHER placeholder; wiki: thrown Soot-Covered Ring into lava (LS3)",
+   "D5 none",
+   "D6 none"
+  ],
+  "pageIssues": [
+   "P1 one dropdown mixes three different items (79460 attuned+infused, 79477 attuned, 79587 infused), all shown as 'Rurik's Engagement Ring'; labels never say which version comes out, and (attuned)/(infused) rows have no label ('Recipe N')",
+   "P1 the input ring shows as 'Rurik's Engagement Ring (Ring)' in every row although it is a different version each time (infused, attuned or plain)",
+   "P5 COMPACT fits"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [
+   {
+    "itemId": 73381,
+    "name": "Agonized Essence",
+    "wiki": "Sold by INFUZ-5959 (Mistlock Observatory); catalogue OTHER placeholder (already known)"
+   },
+   {
+    "itemId": 79446,
+    "name": "Rurik's Engagement Ring",
+    "wiki": "'Throwing the Soot-Covered Ring into the lava below the Sealed Entrance' (Living World S3); catalogue OTHER placeholder without text"
+   }
+  ],
+  "discontinued": null,
+  "statVariants": "stat-selectable",
+  "nonForgeRoute": null,
+  "notes": ""
+ },
+ {
+  "page": "Rurik's Engagement Ring (infused)#recipe1",
+  "kind": "new",
+  "unit": "Rurik's Engagement Ring [OTHER]",
+  "dataVerdict": "ok",
+  "pageVerdict": "issue",
+  "wikiRevision": 2713825,
+  "proposedLabel": "Infused · Mists essences",
+  "findings": [
+   "D1 revision matches",
+   "D2 fixed 1 (id 79587)",
+   "D3 1 Rurik's Engagement Ring (79446), 1 Shard, 3 Glob, 5 Vial of Mists Essence - matches wiki",
+   "D4 base ring placeholder (see attuned row)",
+   "D5 none",
+   "D6 none"
+  ],
+  "pageIssues": [
+   "P1 one dropdown mixes three different items (79460 attuned+infused, 79477 attuned, 79587 infused), all shown as 'Rurik's Engagement Ring'; labels never say which version comes out, and (attuned)/(infused) rows have no label ('Recipe N')",
+   "P1 the input ring shows as 'Rurik's Engagement Ring (Ring)' in every row although it is a different version each time (infused, attuned or plain)",
+   "P5 COMPACT fits"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [
+   {
+    "itemId": 79446,
+    "name": "Rurik's Engagement Ring",
+    "wiki": "'Throwing the Soot-Covered Ring into the lava below the Sealed Entrance' (Living World S3); catalogue OTHER placeholder without text"
+   }
+  ],
+  "discontinued": null,
+  "statVariants": "stat-selectable",
+  "nonForgeRoute": null,
+  "notes": ""
+ },
+ {
+  "page": "Pile of Incandescent Dust#recipe1",
+  "kind": "new",
+  "unit": "Pile of Incandescent Dust [MATERIALS]",
+  "dataVerdict": "ok",
+  "pageVerdict": "ok",
+  "wikiRevision": 2107401,
+  "proposedLabel": "Promote · 250 Pile of Luminous Dust",
+  "findings": [
+   "D1 revision matches",
+   "D2 range 40-200 (wiki quantity 40 / upper quantity 200); mean 120 is the known midpoint case",
+   "D3 250 Pile of Luminous Dust, 1 Pile of Incandescent Dust, 4 Mystic Crystal, 4 Philosopher's Stone - matches wiki",
+   "D4 all present",
+   "D5 none",
+   "D6 none"
+  ],
+  "pageIssues": [
+   "P1 no siblings",
+   "P5 COMPACT fits"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": null,
+  "nonForgeRoute": null,
+  "notes": ""
+ },
+ {
+  "page": "Attuned Assaulter's Energized Loop (Infused)#recipe1",
+  "kind": "new",
+  "unit": "Attuned Assaulter's Energized Loop (Infused) [OTHER]",
+  "dataVerdict": "ok",
+  "pageVerdict": "ok",
+  "wikiRevision": 2700642,
+  "proposedLabel": "Attune · Assaulter's Energized Loop (Infused)",
+  "findings": [
+   "D1 revision matches",
+   "D2 fixed 1",
+   "D3 1 Assaulter's Energized Loop (Infused), 1 Agonized Essence, 1 +1 Agony Infusion, 1 Philosopher's Stone - matches wiki",
+   "D4 Agonized Essence placeholder (known); +1 Agony Infusion and Philosopher's Stone vendors present",
+   "D5 none",
+   "D6 none"
+  ],
+  "pageIssues": [
+   "P1 siblings differ in the starting ring (infused ring + Agonized Essence vs attuned ring + Mists essences); current labels say it",
+   "P5 COMPACT_WITH_STEP fits (Assaulter's Energized Loop (Infused) is the one Forge step)"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [
+   {
+    "itemId": 73381,
+    "name": "Agonized Essence",
+    "wiki": "Sold by INFUZ-5959 (Mistlock Observatory); catalogue OTHER placeholder (already known)"
+   }
+  ],
+  "discontinued": null,
+  "statVariants": "selectable among Assaulter's stats",
+  "nonForgeRoute": null,
+  "notes": ""
+ },
+ {
+  "page": "Attuned Assaulter's Energized Loop (Infused)#recipe2",
+  "kind": "new",
+  "unit": "Attuned Assaulter's Energized Loop (Infused) [OTHER]",
+  "dataVerdict": "ok",
+  "pageVerdict": "ok",
+  "wikiRevision": 2700642,
+  "proposedLabel": "Infuse · Attuned Assaulter's Energized Loop",
+  "findings": [
+   "D1 revision matches",
+   "D2 fixed 1",
+   "D3 1 Attuned Assaulter's Energized Loop, 1 Shard of Crystallized Mists Essence, 3 Glob of Coagulated Mists Essence, 5 Vial of Condensed Mists Essence - matches wiki",
+   "D4 Mists essences origin gap already known",
+   "D5 none",
+   "D6 none"
+  ],
+  "pageIssues": [
+   "P1 labels state the difference",
+   "P5 COMPACT_WITH_STEP fits (Attuned Assaulter's Energized Loop is the one Forge step; Mists essences are material storage)"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": "selectable among Assaulter's stats",
+  "nonForgeRoute": null,
+  "notes": ""
+ },
+ {
+  "page": "Attuned Healing Signet (Infused)#recipe1",
+  "kind": "new",
+  "unit": "Attuned Healing Signet (Infused) [OTHER]",
+  "dataVerdict": "ok",
+  "pageVerdict": "ok",
+  "wikiRevision": 2809848,
+  "proposedLabel": "Attune · Healing Signet (Infused)",
+  "findings": [
+   "D1 revision matches",
+   "D2 fixed 1",
+   "D3 1 Healing Signet (Infused), 1 Agonized Essence, 1 +1 Agony Infusion, 1 Philosopher's Stone - matches wiki",
+   "D4 Agonized Essence placeholder (known); +1 Agony Infusion and Philosopher's Stone vendors present",
+   "D5 none",
+   "D6 none"
+  ],
+  "pageIssues": [
+   "P1 siblings differ in the starting ring (infused ring + Agonized Essence vs attuned ring + Mists essences); current labels say it",
+   "P5 COMPACT_WITH_STEP fits (Healing Signet (Infused) is the one Forge step)"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [
+   {
+    "itemId": 73381,
+    "name": "Agonized Essence",
+    "wiki": "Sold by INFUZ-5959 (Mistlock Observatory); catalogue OTHER placeholder (already known)"
+   }
+  ],
+  "discontinued": null,
+  "statVariants": "fixed Cleric's (prefix = cleric)",
+  "nonForgeRoute": null,
+  "notes": ""
+ },
+ {
+  "page": "Attuned Healing Signet (Infused)#recipe2",
+  "kind": "new",
+  "unit": "Attuned Healing Signet (Infused) [OTHER]",
+  "dataVerdict": "ok",
+  "pageVerdict": "ok",
+  "wikiRevision": 2809848,
+  "proposedLabel": "Infuse · Attuned Healing Signet",
+  "findings": [
+   "D1 revision matches",
+   "D2 fixed 1",
+   "D3 1 Attuned Healing Signet, 1 Shard of Crystallized Mists Essence, 3 Glob of Coagulated Mists Essence, 5 Vial of Condensed Mists Essence - matches wiki",
+   "D4 Mists essences origin gap already known",
+   "D5 none",
+   "D6 none"
+  ],
+  "pageIssues": [
+   "P1 labels state the difference",
+   "P5 COMPACT_WITH_STEP fits (Attuned Healing Signet is the one Forge step; Mists essences are material storage)"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": "fixed Cleric's (prefix = cleric)",
+  "nonForgeRoute": null,
+  "notes": ""
+ }
+]

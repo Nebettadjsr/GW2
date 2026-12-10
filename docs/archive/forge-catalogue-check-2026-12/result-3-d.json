@@ -1,0 +1,439 @@
+[
+ {
+  "page": "Recipe: Satchel of Vigorous Outlaw Armor#recipe1",
+  "kind": "new",
+  "dataVerdict": "ok",
+  "pageVerdict": "issue",
+  "wikiRevision": 2325711,
+  "findings": [
+   "D1 revision 2325711 matches catalogue.",
+   "D2 fixed 1 (recipe sheet item Recipe: Satchel of Vigorous Outlaw Armor).",
+   "D3 wiki: 1 Bottle of Elonian Wine, 11 Mystic Coin, 7 Mystic Crystal + 1 item by game id 11550 (Vigorous Outlaw Coat); catalogue identical.",
+   "D4 Bottle of Elonian Wine: vendor 25s 4c (Miyani/Mystic Forge Attendant/Keeper) ok; Mystic Coin: TP (NoSell only); Mystic Crystal: vendor 3 Spirit Shard ok; Vigorous Outlaw Coat: TP-tradeable per API (none), catalogue acquisition is an OTHER placeholder.",
+   "D5 no discontinued marker in wikitext.",
+   "D6 output not random; the recipe sheet itself has no bound flags, so it is also TP-tradeable. Teaches a Leatherworker recipe."
+  ],
+  "pageIssues": [
+   "P5 FULL does not fit: all four ingredients are bought (vendor/TP); COMPACT fits.",
+   "P6 Vigorous Outlaw Coat has only a placeholder origin; if no TP price is shown the page would show '?' although the API marks it tradeable."
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [
+   {
+    "itemId": 11550,
+    "name": "Vigorous Outlaw Coat",
+    "wiki": "No wiki page under this exact name (wiki resolves it by game id); API flags none = TP-tradeable; catalogue has OTHER placeholder"
+   }
+  ],
+  "discontinued": null,
+  "statVariants": [],
+  "nonForgeRoute": "Recipe sheet tradeable on TP (no bound flags); not random so no warning needed",
+  "notes": "P1-P4 n/a (no siblings, same-ingredients, link ok, unique tile). P7 ids present. P8: player sees correctly 4 inputs -> 1 recipe sheet, but the page name alone ('Recipe: ...') is the only hint that a recipe sheet, not armor, comes out."
+ },
+ {
+  "page": "Recipe: Satchel of Valkyrie Feathered Armor (Master)#recipe1",
+  "kind": "new",
+  "dataVerdict": "ok",
+  "pageVerdict": "issue",
+  "wikiRevision": 2325595,
+  "findings": [
+   "D1 revision 2325595 matches catalogue.",
+   "D2 fixed 1 (recipe sheet item Recipe: Satchel of Valkyrie Feathered Armor (Master)).",
+   "D3 wiki: 4 Bottle of Elonian Wine, 44 Mystic Coin, 18 Mystic Crystal + 1 item by game id 11277 (Valkyrie Feathered Vestments); catalogue identical.",
+   "D4 Bottle of Elonian Wine: vendor 25s 4c (Miyani/Mystic Forge Attendant/Keeper) ok; Mystic Coin: TP (NoSell only); Mystic Crystal: vendor 3 Spirit Shard ok; Valkyrie Feathered Vestments: TP-tradeable per API (SoulBindOnUse), catalogue acquisition is an OTHER placeholder.",
+   "D5 no discontinued marker in wikitext.",
+   "D6 output not random; the recipe sheet itself has no bound flags, so it is also TP-tradeable. Teaches a Tailor recipe."
+  ],
+  "pageIssues": [
+   "P5 FULL does not fit: all four ingredients are bought (vendor/TP); COMPACT fits.",
+   "P6 Valkyrie Feathered Vestments has only a placeholder origin; if no TP price is shown the page would show '?' although the API marks it tradeable."
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [
+   {
+    "itemId": 11277,
+    "name": "Valkyrie Feathered Vestments",
+    "wiki": "No wiki page under this exact name (wiki resolves it by game id); API flags SoulBindOnUse = TP-tradeable; catalogue has OTHER placeholder"
+   }
+  ],
+  "discontinued": null,
+  "statVariants": [],
+  "nonForgeRoute": "Recipe sheet tradeable on TP (no bound flags); not random so no warning needed",
+  "notes": "P1-P4 n/a (no siblings, same-ingredients, link ok, unique tile). P7 ids present. P8: player sees correctly 4 inputs -> 1 recipe sheet, but the page name alone ('Recipe: ...') is the only hint that a recipe sheet, not armor, comes out."
+ },
+ {
+  "page": "Queen Bee Infusion#infusion table 1 row 6",
+  "kind": "new",
+  "dataVerdict": "ok",
+  "pageVerdict": "issue",
+  "wikiRevision": 3195409,
+  "findings": [
+   "D1 revision 3195409 matches.",
+   "D2 stat-selected by the Agony Infusion used (not random): row 6 Precise +9 -> 81638 (Precision), matches catalogue.",
+   "D3 wiki: '1 Preserved Queen Bee, 5 Mystic Crystal, 1 Glob of Coagulated Mists Essence' + '1 Precise 9 Agony Infusion | item id = 81638'; catalogue identical (Preserved Queen Bee as SAME_NAME category).",
+   "D3 Preserved Queen Bee has two ids on the wiki: 'id = 68440, 77594' - this is why it is a category ingredient.",
+   "D4 Mystic Crystal vendor 3 Spirit Shard ok; Glob and Precise +9 have catalogue recipes; Preserved Queen Bee: super rare drop from Vinewrath Chest (wiki), no acquisition in catalogue.",
+   "D5 none. D6 none (only Forge or containers: 'may contain this item as super rare drop')."
+  ],
+  "pageIssues": [
+   "P1 16 siblings in one dropdown: 8 'create from Preserved Queen Bee' rows and 8 'stat change' rows. Labels list ingredients but omit the deciding inputs: table-1 labels omit Preserved Queen Bee, table-2 labels omit the existing Queen Bee Infusion; no label names the resulting stat (e.g. '25 x Vicious Claw' gives Precision). Suggest labels like 'Precision - from Preserved Queen Bee' / 'Precision - stat change'.",
+   "P6 Preserved Queen Bee is a category ingredient: page likely shows '?' price although both ids (68440, 77594) are known and it is a known drop.",
+   "P8 A player can see in/out but cannot tell which dropdown entry is the first craft vs a stat swap, nor which stat each gives."
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [
+   {
+    "itemId": 68440,
+    "name": "Preserved Queen Bee",
+    "wiki": "super rare drop from Vinewrath Chest (Mordrem Vinewrath meta); ids 68440, 77594"
+   }
+  ],
+  "discontinued": null,
+  "statVariants": [
+   [
+    "Mystical +9 (Concentration)",
+    86055
+   ],
+   [
+    "Malign +9 (Condition Damage)",
+    81701
+   ],
+   [
+    "Spiteful +9 (Expertise)",
+    86303
+   ],
+   [
+    "Healing +9 (Healing Power)",
+    81679
+   ],
+   [
+    "Mighty +9 (Power)",
+    81663
+   ],
+   [
+    "Precise +9 (Precision)",
+    81638
+   ],
+   [
+    "Resilient +9 (Toughness)",
+    81818
+   ],
+   [
+    "Vital +9 (Vitality)",
+    81897
+   ]
+  ],
+  "nonForgeRoute": null,
+  "notes": "P2 n/a; P3 ok; P4 n/a; P5 FULL fits (Glob and +9 Agony Infusion need crafting); P7 ids present."
+ },
+ {
+  "page": "Recipe: Superior Rune of the Mad King#recipe1",
+  "kind": "new",
+  "dataVerdict": "fixed",
+  "pageVerdict": "issue",
+  "wikiRevision": 2323813,
+  "findings": [
+   "D1 revision 2323813 matches.",
+   "D2 random item from a list. Wiki (all four sibling pages): 'the following item combination randomly creates 1 out of 12 possible recipe items: Recipe: Major Sigil of the Night, Recipe: Superior Sigil of the Night, Recipe: Major Rune of the Mad King and Recipe: Superior Rune of the Mad King ... Each recipe item has 3 variants'.",
+   "D2 output ids: Major Sigil of the Night 36062/36064/36066; Superior Sigil of the Night 36063/36065/36067; Major Rune of the Mad King 36045/36047/36049; Superior Rune of the Mad King 36046/36048/36050. Catalogue has only 36046 here and served outcome UNKNOWN_QUANTITY.",
+   "D2 odds: only community research page 'Halloween Upgrade Recipe Crafting/Drop rate' (SDRH table, sample data); Major recipes look far more common than Superior.",
+   "D3 250 Piece of Candy Corn, 25 Chattering Skull, 25 Nougat Center, 25 Plastic Fangs: matches.",
+   "D4 Piece of Candy Corn: TP-tradeable (NoSell only), catalogue OTHER placeholder; others have catalogue recipes.",
+   "D5 none. D6 YES: the recipe sheet 36046 is TP-tradeable (NoSell only) and also 'Contained in'; a player wanting exactly this sheet should buy it, not forge it (Superior Rune is a rare result)."
+  ],
+  "pageIssues": [
+   "P2 one random recipe split into 6 catalogue entries (Major Rune x3, Major Sigil, Superior Sigil, Superior Rune); confirmed by the wiki quote above.",
+   "P6 outcome UNKNOWN_QUANTITY shows '?' although the wiki states quantity = 1; the uncertainty is WHICH item, not how many.",
+   "P8 Misleading: page suggests these ingredients make Recipe: Superior Rune of the Mad King; actually 1 of 12 recipe sheets at random, most often a Major one."
+  ],
+  "correctedEntries": [
+   {
+    "page": "Recipe: Superior Rune of the Mad King#recipe1 (merge with Recipe: Major Rune of the Mad King#recipe1-3, Recipe: Major Sigil of the Night#recipe1, Recipe: Superior Sigil of the Night#recipe1)",
+    "outcome": "RANDOM",
+    "outputCount": 1,
+    "possibleOutputs": [
+     36062,
+     36064,
+     36066,
+     36063,
+     36065,
+     36067,
+     36045,
+     36047,
+     36049,
+     36046,
+     36048,
+     36050
+    ],
+    "ingredients": [
+     [
+      36041,
+      250
+     ],
+     [
+      36060,
+      25
+     ],
+     [
+      36061,
+      25
+     ],
+     [
+      36059,
+      25
+     ]
+    ],
+    "oddsSource": "https://wiki.guildwars2.com/wiki/Halloween_Upgrade_Recipe_Crafting/Drop_rate (community sample)"
+   }
+  ],
+  "acquisitionGaps": [
+   {
+    "itemId": 36041,
+    "name": "Piece of Candy Corn",
+    "wiki": "TP-tradeable (API NoSell only); Halloween drops"
+   }
+  ],
+  "discontinued": null,
+  "statVariants": [],
+  "nonForgeRoute": "Recipe sheet tradeable on TP and contained in containers; Forge result is random",
+  "notes": "P3 ok; P4 n/a; P5 COMPACT fits; P7 ids present."
+ },
+ {
+  "page": "Gift of Chuka and Champawat#recipe1",
+  "kind": "new",
+  "dataVerdict": "ok",
+  "pageVerdict": "issue",
+  "wikiRevision": 2726998,
+  "findings": [
+   "D1 revision 2726998 matches.",
+   "D2 fixed 1.",
+   "D3 1 Gift of the Mists, 100 Icy Runestone, 1 Gift of Family, 1 Gift of Wood: matches.",
+   "D4 Icy Runestone: vendor Rojan the Penitent (Frostgorge Sound) - catalogue ok; also guaranteed 10 from Jormag Defender's Kit. Gift of Wood: crafting (account bound). Gift of Family: account bound; wiki 'Sold by' vendor after an achievement + achievement reward; catalogue has OTHER placeholder.",
+   "D5 none. D6 none."
+  ],
+  "pageIssues": [
+   "P6 Gift of Family has only a placeholder origin while the wiki gives achievement + vendor (after achievement); page shows no source/price."
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [
+   {
+    "itemId": 78344,
+    "name": "Gift of Family",
+    "wiki": "'The following vendor will only offer this item once the achievement has been completed' {{Sold by}} + {{achievement list|reward=Gift of Family}}"
+   }
+  ],
+  "discontinued": null,
+  "statVariants": [],
+  "nonForgeRoute": null,
+  "notes": "P1-P4 n/a; P5 FULL fits (Gift of the Mists, Gift of Wood, Gift of Family each need their own work); P7 ids present; P8 otherwise correct."
+ },
+ {
+  "page": "Mini Sesame Shiba Inu#recipe1",
+  "kind": "new",
+  "dataVerdict": "ok",
+  "pageVerdict": "issue",
+  "wikiRevision": 2757342,
+  "findings": [
+   "D1 revision 2757342 matches.",
+   "D2 fixed 1.",
+   "D3 wiki 1 Mini Black and Tan Shiba Inu, 1+1 Mini Red Shiba Inu, 4 Unidentified Dye; catalogue [95205x1, 95197x2, 20323x4] matches.",
+   "D4 Mini Red Shiba Inu: NoSell only (TP-tradeable); Black Lion Statuette vendors ok. Unidentified Dye: TP + laurel vendors ok. Black and Tan has a catalogue recipe.",
+   "D5 none. D6 none certain (Black Lion Chest miniature set)."
+  ],
+  "pageIssues": [
+   "P8 vendor lists contain non-vendors: Mini Red Shiba Inu lists vendor 'Black Lion Statuette' (cost 5 Black Lion Statuette), Unidentified Dye lists vendor 'Skirmish Chest' (cost 1 Skirmish Chest) - nonsense rows for a player (parser picked up containers/currency as vendors)."
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": [],
+  "nonForgeRoute": null,
+  "notes": "P1-P4 n/a; P5 COMPACT_WITH_STEP fits (Black and Tan needs one forge step); P7 ids present. Wiki note: whole chain = 5 Mini Red + 6 dye."
+ },
+ {
+  "page": "The Anomaly#recipe1",
+  "kind": "new",
+  "dataVerdict": "ok",
+  "pageVerdict": "ok",
+  "wikiRevision": 2705102,
+  "findings": [
+   "D1 revision 2705102 matches.",
+   "D2 fixed 1 (Berserker's focus).",
+   "D3 1 Eldritch Scroll, 100 Mystic Coin, 250 Glob of Ectoplasm, 1 Bloodstone Shard: matches.",
+   "D4 Eldritch Scroll 50 SS and Bloodstone Shard 200 SS vendors ok; Mystic Coin and Glob of Ectoplasm TP-tradeable (Ecto also from salvaging rares; catalogue OTHER placeholder but TP price exists).",
+   "D5 none.",
+   "D6 output is SoulBindOnUse -> TP-tradeable; Forge recipe is not random."
+  ],
+  "pageIssues": [],
+  "correctedEntries": [],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": [],
+  "nonForgeRoute": "TP (not random, no warning needed)",
+  "notes": "P1-P4 n/a; P5 COMPACT fits; P6 none; P7 ids present; P8 correct."
+ },
+ {
+  "page": "Recipe: Satchel of Berserker's Rascal Armor (Master)#recipe1",
+  "kind": "new",
+  "dataVerdict": "ok",
+  "pageVerdict": "issue",
+  "wikiRevision": 2325757,
+  "findings": [
+   "D1 revision 2325757 matches catalogue.",
+   "D2 fixed 1 (recipe sheet item Recipe: Satchel of Berserker's Rascal Armor (Master)).",
+   "D3 wiki: 3 Bottle of Elonian Wine, 35 Mystic Coin, 15 Mystic Crystal + 1 item by game id 11771 (Berserker's Rascal Coat); catalogue identical.",
+   "D4 Bottle of Elonian Wine: vendor 25s 4c (Miyani/Mystic Forge Attendant/Keeper) ok; Mystic Coin: TP (NoSell only); Mystic Crystal: vendor 3 Spirit Shard ok; Berserker's Rascal Coat: TP-tradeable per API (SoulBindOnUse), catalogue acquisition is an OTHER placeholder.",
+   "D5 no discontinued marker in wikitext.",
+   "D6 output not random; the recipe sheet itself has no bound flags, so it is also TP-tradeable. Teaches a Leatherworker recipe."
+  ],
+  "pageIssues": [
+   "P5 FULL does not fit: all four ingredients are bought (vendor/TP); COMPACT fits.",
+   "P6 Berserker's Rascal Coat has only a placeholder origin; if no TP price is shown the page would show '?' although the API marks it tradeable."
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [
+   {
+    "itemId": 11771,
+    "name": "Berserker's Rascal Coat",
+    "wiki": "No wiki page under this exact name (wiki resolves it by game id); API flags SoulBindOnUse = TP-tradeable; catalogue has OTHER placeholder"
+   }
+  ],
+  "discontinued": null,
+  "statVariants": [],
+  "nonForgeRoute": "Recipe sheet tradeable on TP (no bound flags); not random so no warning needed",
+  "notes": "P1-P4 n/a (no siblings, same-ingredients, link ok, unique tile). P7 ids present. P8: player sees correctly 4 inputs -> 1 recipe sheet, but the page name alone ('Recipe: ...') is the only hint that a recipe sheet, not armor, comes out."
+ },
+ {
+  "page": "Attuned Ring of Red Death (Infused)#recipe2",
+  "kind": "new",
+  "dataVerdict": "ok",
+  "pageVerdict": "ok",
+  "wikiRevision": 2809872,
+  "findings": [
+   "D1 revision 2809872 matches.",
+   "D2 fixed 1.",
+   "D3 second wiki recipe: 1 Attuned Ring of Red Death, 1 Shard of Crystallized Mists Essence, 3 Glob of Coagulated Mists Essence, 5 Vial of Condensed Mists Essence: matches.",
+   "D4 all ingredients have catalogue recipes.",
+   "D5 none.",
+   "D6 none (account bound)."
+  ],
+  "pageIssues": [],
+  "correctedEntries": [],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": [],
+  "nonForgeRoute": null,
+  "notes": "P1 siblings differ by the main input (Ring of Red Death (Infused) vs Attuned Ring of Red Death); labels 'From ...' say exactly that. P5 COMPACT_WITH_STEP fits (Attuned Ring needs one step; Mists essences are usually bought). P7 ids present. Side note for sibling recipe1: wiki lists '1 Agonized Essence' and '1 1 Agony Infusion' - looks like stale wiki data, worth a look when recipe1 is checked."
+ },
+ {
+  "page": "Large Bone#recipe1",
+  "kind": "new",
+  "dataVerdict": "ok",
+  "pageVerdict": "ok",
+  "wikiRevision": 2661828,
+  "findings": [
+   "D1 revision 2661828 matches.",
+   "D2 range: wiki 'quantity = 7 | upper quantity = 40'; catalogue min 7 max 40, mean 18.51 (meanSource WIKI; not on this page - comes from the promotion yield data).",
+   "D3 50 Heavy Bone, 1 Large Bone, 5 Pile of Incandescent Dust, 4 Philosopher's Stone: matches.",
+   "D4 Philosopher's Stone vendor 1 SS ok; others TP materials with catalogue recipes.",
+   "D5 none.",
+   "D6 Large Bone is TP-tradeable; promotion is not a random item."
+  ],
+  "pageIssues": [],
+  "correctedEntries": [],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": [],
+  "nonForgeRoute": "TP",
+  "notes": "P5 COMPACT fits; P6 none (mean and max known); P7 ingredientIdsEmpty true for EXPECTED row - known, confirmed; P8 correct (7-40, avg 18.51)."
+ },
+ {
+  "page": "Poem on Short Bows#recipe1",
+  "kind": "recheck",
+  "dataVerdict": "ok",
+  "pageVerdict": "ok",
+  "wikiRevision": 2668583,
+  "findings": [],
+  "pageIssues": [],
+  "correctedEntries": [],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": [],
+  "nonForgeRoute": null,
+  "notes": "P1-P4 n/a. P5 COMPACT_WITH_STEP fits: only Spiritwood Short-Bow Stave (account bound, Huntsman) must be crafted; Premium Paper, Tale of Adventure, Lamplighter's Badge are TP-tradeable. P7 ids present. P8 correct. Side note: Lamplighter's Badge vendor rows cost 'Gift of the Echovald Forest' etc. look odd but it is TP-tradeable."
+ },
+ {
+  "page": "Possession Infusion#infusion table 1 row 6",
+  "kind": "recheck",
+  "dataVerdict": "ok",
+  "pageVerdict": "issue",
+  "wikiRevision": 3161857,
+  "findings": [
+   "wiki row 6: '25 ... | item id = 100302 | stat = Precision' matches catalogue."
+  ],
+  "pageIssues": [
+   "P1 8 siblings, all pathLabel null -> 'Recipe N -> 1 each'. They differ in the stat-ingredient and resulting stat; the label tells the player nothing. Suggest label = stat (e.g. 'Precision').",
+   "P2 not a split random recipe: the other pages are stat swaps of OTHER infusions; the detector ignores the category ingredient (the infusion itself), which is what differs.",
+   "P6 category ingredient 'Possession Infusion' (any stat): wiki gives a source (rare drop Temple of Febe CM; {{Sold by|id=100008}}; Jar of Dangerous Spirits); page likely shows '?' price/origin.",
+   "P8 Wiki: 'Once obtained, any infusion can be stat changed as follows: 1 Possession Infusion ...' - page must say this is a stat swap needing one already; otherwise a player may think this creates the infusion."
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": [],
+  "nonForgeRoute": null,
+  "notes": "P3 ok; P4 n/a; P5 COMPACT fits; P7 ids present."
+ },
+ {
+  "page": "Jotun Infusion#infusion table 1 row 5",
+  "kind": "recheck",
+  "dataVerdict": "ok",
+  "pageVerdict": "issue",
+  "wikiRevision": 3161856,
+  "findings": [
+   "wiki row 5: '25 ... | item id = 101276 | stat = Power' matches catalogue."
+  ],
+  "pageIssues": [
+   "P1 8 siblings, all pathLabel null -> 'Recipe N -> 1 each'. They differ in the stat-ingredient and resulting stat; the label tells the player nothing. Suggest label = stat (e.g. 'Power').",
+   "P2 not a split random recipe: the other pages are stat swaps of OTHER infusions; the detector ignores the category ingredient (the infusion itself), which is what differs.",
+   "P6 category ingredient 'Jotun Infusion' (any stat): wiki gives a source (rare drop Cosmic Observatory CM; {{Sold by|id=101276}}; Vial of Cosmic Energies is TP-tradeable); page likely shows '?' price/origin.",
+   "P8 Wiki: 'Once obtained, any infusion can be stat changed as follows: 1 Jotun Infusion ...' - page must say this is a stat swap needing one already; otherwise a player may think this creates the infusion."
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": [],
+  "nonForgeRoute": null,
+  "notes": "P3 ok; P4 n/a; P5 COMPACT fits; P7 ids present."
+ },
+ {
+  "page": "Transcendence#recipe1",
+  "kind": "recheck",
+  "dataVerdict": "ok",
+  "pageVerdict": "ok",
+  "wikiRevision": 3182783,
+  "findings": [],
+  "pageIssues": [],
+  "correctedEntries": [],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": [],
+  "nonForgeRoute": null,
+  "notes": "P1 siblings differ in one ingredient (Mist Pendant vs Slumbering Transcendence); labels 'From ...' say so. P5 FULL fits (Gift of the Champion, Mystic Tribute, Gift of Skirmishing). P7 ids present. P8 correct."
+ },
+ {
+  "page": "Crystal Lodestone#recipe2",
+  "kind": "recheck",
+  "dataVerdict": "ok",
+  "pageVerdict": "ok",
+  "wikiRevision": 2285765,
+  "findings": [],
+  "pageIssues": [],
+  "correctedEntries": [],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": [],
+  "nonForgeRoute": null,
+  "notes": "P1 siblings differ in one ingredient (Bottle of Elonian Wine vs Mystic Binding Agent); labels name exactly that ingredient. P5 COMPACT fits. P7 ids present. P8 correct."
+ }
+]

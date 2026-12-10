@@ -1,0 +1,1956 @@
+[
+ {
+  "unit": "Attuned Cirque of Arah (Infused) [OTHER]",
+  "recipes": [
+   {
+    "page": "Attuned Cirque of Arah (Infused)#recipe1",
+    "served": {
+     "name": "Attuned Cirque of Arah (Infused)",
+     "category": "OTHER",
+     "outcome": "FIXED",
+     "outputCount": 1,
+     "expectedMean": null,
+     "expectedMax": null,
+     "detailLayout": "COMPACT",
+     "pathLabel": "From Cirque of Arah (Infused)",
+     "possibleOutputs": [],
+     "categoryIngredients": [],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Attuned_Cirque_of_Arah_%28Infused%29"
+    },
+    "ingredientIdsEmpty": false,
+    "wikiLinkTarget": "Attuned Cirque of Arah (Infused)",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [
+     {
+      "page": "Attuned Cirque of Arah (Infused)#recipe1",
+      "outputItemId": 75438,
+      "outcome": "FIXED",
+      "pathLabel": "From Cirque of Arah (Infused)"
+     },
+     {
+      "page": "Attuned Cirque of Arah (Infused)#recipe2",
+      "outputItemId": 75438,
+      "outcome": "FIXED",
+      "pathLabel": "From Attuned Cirque of Arah"
+     }
+    ],
+    "sameIngredientsElsewhere": [],
+    "otherTilesSameName": []
+   },
+   {
+    "page": "Attuned Cirque of Arah (Infused)#recipe2",
+    "served": {
+     "name": "Attuned Cirque of Arah (Infused)",
+     "category": "OTHER",
+     "outcome": "FIXED",
+     "outputCount": 1,
+     "expectedMean": null,
+     "expectedMax": null,
+     "detailLayout": "COMPACT_WITH_STEP",
+     "pathLabel": "From Attuned Cirque of Arah",
+     "possibleOutputs": [],
+     "categoryIngredients": [],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Attuned_Cirque_of_Arah_%28Infused%29"
+    },
+    "ingredientIdsEmpty": false,
+    "wikiLinkTarget": "Attuned Cirque of Arah (Infused)",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [
+     {
+      "page": "Attuned Cirque of Arah (Infused)#recipe1",
+      "outputItemId": 75438,
+      "outcome": "FIXED",
+      "pathLabel": "From Cirque of Arah (Infused)"
+     },
+     {
+      "page": "Attuned Cirque of Arah (Infused)#recipe2",
+      "outputItemId": 75438,
+      "outcome": "FIXED",
+      "pathLabel": "From Attuned Cirque of Arah"
+     }
+    ],
+    "sameIngredientsElsewhere": [],
+    "otherTilesSameName": []
+   }
+  ]
+ },
+ {
+  "unit": "Nyr Hrammr [WEAPONS]",
+  "recipes": [
+   {
+    "page": "Nyr Hrammr#recipe1",
+    "served": {
+     "name": "Nyr Hrammr",
+     "category": "WEAPONS",
+     "outcome": "FIXED",
+     "outputCount": 1,
+     "expectedMean": null,
+     "expectedMax": null,
+     "detailLayout": "FULL",
+     "pathLabel": "From Standing Stones Timepiece",
+     "possibleOutputs": [],
+     "categoryIngredients": [],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Nyr_Hrammr"
+    },
+    "ingredientIdsEmpty": false,
+    "wikiLinkTarget": "Nyr Hrammr",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [
+     {
+      "page": "Nyr Hrammr#recipe1",
+      "outputItemId": 103973,
+      "outcome": "FIXED",
+      "pathLabel": "From Standing Stones Timepiece"
+     },
+     {
+      "page": "Nyr Hrammr#recipe2",
+      "outputItemId": 103973,
+      "outcome": "FIXED",
+      "pathLabel": "From Standing Stones Timepiece"
+     },
+     {
+      "page": "Nyr Hrammr#recipe3",
+      "outputItemId": 103973,
+      "outcome": "FIXED",
+      "pathLabel": "From Standing Stones Timepiece"
+     },
+     {
+      "page": "Nyr Hrammr#recipe4",
+      "outputItemId": 103973,
+      "outcome": "FIXED",
+      "pathLabel": "Standing Stones Timepiece Remnant + Bearkin War Helm Remnant"
+     }
+    ],
+    "sameIngredientsElsewhere": [],
+    "otherTilesSameName": []
+   },
+   {
+    "page": "Nyr Hrammr#recipe2",
+    "served": {
+     "name": "Nyr Hrammr",
+     "category": "WEAPONS",
+     "outcome": "FIXED",
+     "outputCount": 1,
+     "expectedMean": null,
+     "expectedMax": null,
+     "detailLayout": "FULL",
+     "pathLabel": "From Standing Stones Timepiece",
+     "possibleOutputs": [],
+     "categoryIngredients": [],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Nyr_Hrammr"
+    },
+    "ingredientIdsEmpty": false,
+    "wikiLinkTarget": "Nyr Hrammr",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [
+     {
+      "page": "Nyr Hrammr#recipe1",
+      "outputItemId": 103973,
+      "outcome": "FIXED",
+      "pathLabel": "From Standing Stones Timepiece"
+     },
+     {
+      "page": "Nyr Hrammr#recipe2",
+      "outputItemId": 103973,
+      "outcome": "FIXED",
+      "pathLabel": "From Standing Stones Timepiece"
+     },
+     {
+      "page": "Nyr Hrammr#recipe3",
+      "outputItemId": 103973,
+      "outcome": "FIXED",
+      "pathLabel": "From Standing Stones Timepiece"
+     },
+     {
+      "page": "Nyr Hrammr#recipe4",
+      "outputItemId": 103973,
+      "outcome": "FIXED",
+      "pathLabel": "Standing Stones Timepiece Remnant + Bearkin War Helm Remnant"
+     }
+    ],
+    "sameIngredientsElsewhere": [],
+    "otherTilesSameName": []
+   },
+   {
+    "page": "Nyr Hrammr#recipe3",
+    "served": {
+     "name": "Nyr Hrammr",
+     "category": "WEAPONS",
+     "outcome": "FIXED",
+     "outputCount": 1,
+     "expectedMean": null,
+     "expectedMax": null,
+     "detailLayout": "FULL",
+     "pathLabel": "From Standing Stones Timepiece",
+     "possibleOutputs": [],
+     "categoryIngredients": [],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Nyr_Hrammr"
+    },
+    "ingredientIdsEmpty": false,
+    "wikiLinkTarget": "Nyr Hrammr",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [
+     {
+      "page": "Nyr Hrammr#recipe1",
+      "outputItemId": 103973,
+      "outcome": "FIXED",
+      "pathLabel": "From Standing Stones Timepiece"
+     },
+     {
+      "page": "Nyr Hrammr#recipe2",
+      "outputItemId": 103973,
+      "outcome": "FIXED",
+      "pathLabel": "From Standing Stones Timepiece"
+     },
+     {
+      "page": "Nyr Hrammr#recipe3",
+      "outputItemId": 103973,
+      "outcome": "FIXED",
+      "pathLabel": "From Standing Stones Timepiece"
+     },
+     {
+      "page": "Nyr Hrammr#recipe4",
+      "outputItemId": 103973,
+      "outcome": "FIXED",
+      "pathLabel": "Standing Stones Timepiece Remnant + Bearkin War Helm Remnant"
+     }
+    ],
+    "sameIngredientsElsewhere": [],
+    "otherTilesSameName": []
+   },
+   {
+    "page": "Nyr Hrammr#recipe4",
+    "served": {
+     "name": "Nyr Hrammr",
+     "category": "WEAPONS",
+     "outcome": "FIXED",
+     "outputCount": 1,
+     "expectedMean": null,
+     "expectedMax": null,
+     "detailLayout": "FULL",
+     "pathLabel": "Standing Stones Timepiece Remnant + Bearkin War Helm Remnant",
+     "possibleOutputs": [],
+     "categoryIngredients": [],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Nyr_Hrammr"
+    },
+    "ingredientIdsEmpty": false,
+    "wikiLinkTarget": "Nyr Hrammr",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [
+     {
+      "page": "Nyr Hrammr#recipe1",
+      "outputItemId": 103973,
+      "outcome": "FIXED",
+      "pathLabel": "From Standing Stones Timepiece"
+     },
+     {
+      "page": "Nyr Hrammr#recipe2",
+      "outputItemId": 103973,
+      "outcome": "FIXED",
+      "pathLabel": "From Standing Stones Timepiece"
+     },
+     {
+      "page": "Nyr Hrammr#recipe3",
+      "outputItemId": 103973,
+      "outcome": "FIXED",
+      "pathLabel": "From Standing Stones Timepiece"
+     },
+     {
+      "page": "Nyr Hrammr#recipe4",
+      "outputItemId": 103973,
+      "outcome": "FIXED",
+      "pathLabel": "Standing Stones Timepiece Remnant + Bearkin War Helm Remnant"
+     }
+    ],
+    "sameIngredientsElsewhere": [],
+    "otherTilesSameName": []
+   }
+  ]
+ },
+ {
+  "unit": "Bowyer's Delight [OTHER]",
+  "recipes": [
+   {
+    "page": "Bowyer's Delight#recipe1",
+    "served": {
+     "name": "Bowyer's Delight",
+     "category": "OTHER",
+     "outcome": "FIXED",
+     "outputCount": 1,
+     "expectedMean": null,
+     "expectedMax": null,
+     "detailLayout": "COMPACT",
+     "pathLabel": "Vial of Condensed Mists Essence",
+     "possibleOutputs": [],
+     "categoryIngredients": [],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Bowyer%27s_Delight"
+    },
+    "ingredientIdsEmpty": false,
+    "wikiLinkTarget": "Bowyer's Delight",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [
+     {
+      "page": "Bowyer's Delight#recipe1",
+      "outputItemId": 37006,
+      "outcome": "FIXED",
+      "pathLabel": "Vial of Condensed Mists Essence"
+     },
+     {
+      "page": "Bowyer's Delight#recipe2",
+      "outputItemId": 37006,
+      "outcome": "FIXED",
+      "pathLabel": "250 × Pile of Bloodstone Dust"
+     }
+    ],
+    "sameIngredientsElsewhere": [],
+    "otherTilesSameName": []
+   },
+   {
+    "page": "Bowyer's Delight#recipe2",
+    "served": {
+     "name": "Bowyer's Delight",
+     "category": "OTHER",
+     "outcome": "FIXED",
+     "outputCount": 1,
+     "expectedMean": null,
+     "expectedMax": null,
+     "detailLayout": "COMPACT",
+     "pathLabel": "250 × Pile of Bloodstone Dust",
+     "possibleOutputs": [],
+     "categoryIngredients": [],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Bowyer%27s_Delight"
+    },
+    "ingredientIdsEmpty": false,
+    "wikiLinkTarget": "Bowyer's Delight",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [
+     {
+      "page": "Bowyer's Delight#recipe1",
+      "outputItemId": 37006,
+      "outcome": "FIXED",
+      "pathLabel": "Vial of Condensed Mists Essence"
+     },
+     {
+      "page": "Bowyer's Delight#recipe2",
+      "outputItemId": 37006,
+      "outcome": "FIXED",
+      "pathLabel": "250 × Pile of Bloodstone Dust"
+     }
+    ],
+    "sameIngredientsElsewhere": [],
+    "otherTilesSameName": []
+   }
+  ]
+ },
+ {
+  "unit": "Ghostly Infusion [OTHER]",
+  "recipes": [
+   {
+    "page": "Ghostly Infusion#infusion table 1 row 4",
+    "served": {
+     "name": "Ghostly Infusion",
+     "category": "OTHER",
+     "outcome": "FIXED",
+     "outputCount": 1,
+     "expectedMean": null,
+     "expectedMax": null,
+     "detailLayout": "COMPACT",
+     "pathLabel": null,
+     "possibleOutputs": [],
+     "categoryIngredients": [
+      "Ghostly Infusion"
+     ],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Ghostly_Infusion"
+    },
+    "ingredientIdsEmpty": false,
+    "wikiLinkTarget": "Ghostly Infusion",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [
+     {
+      "page": "Ghostly Infusion#infusion table 1 row 4",
+      "outputItemId": 77274,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Ghostly Infusion#infusion table 1 row 8",
+      "outputItemId": 77303,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Ghostly Infusion#infusion table 1 row 5",
+      "outputItemId": 77310,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Ghostly Infusion#infusion table 1 row 6",
+      "outputItemId": 77316,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Ghostly Infusion#infusion table 1 row 2",
+      "outputItemId": 77366,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Ghostly Infusion#infusion table 1 row 7",
+      "outputItemId": 77394,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Ghostly Infusion#infusion table 1 row 3",
+      "outputItemId": 85644,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Ghostly Infusion#infusion table 1 row 1",
+      "outputItemId": 85945,
+      "outcome": "FIXED",
+      "pathLabel": null
+     }
+    ],
+    "sameIngredientsElsewhere": [
+     "Moto's Unstable Bauble Infusion: Red#infusion table 1 row 4",
+     "Moto's Unstable Bauble Infusion: Blue#infusion table 1 row 4",
+     "Crystal Infusion#infusion table 1 row 4",
+     "Peerless Infusion#infusion table 1 row 4",
+     "Deldrimor Stoneskin Infusion#infusion table 1 row 4",
+     "Primordus Right Eye Infusion#infusion table 1 row 4",
+     "Jormag Right Eye Infusion#infusion table 1 row 4",
+     "Primordus Left Eye Infusion#infusion table 1 row 4",
+     "Jormag Left Eye Infusion#infusion table 1 row 4",
+     "Possession Infusion#infusion table 1 row 4",
+     "Jotun Infusion#infusion table 1 row 4",
+     "Arcane Flow Infusion#infusion table 1 row 4",
+     "Bloodstone Infusion#infusion table 1 row 4",
+     "Chak Infusion#infusion table 2 row 4",
+     "Queen Bee Infusion#infusion table 2 row 4",
+     "Polyluminescent Undulating Infusion (Green)#infusion table 2 row 4",
+     "Liquid Aurillium Infusion#infusion table 2 row 4",
+     "Polyluminescent Undulating Infusion (Orange)#infusion table 2 row 4",
+     "Polyluminescent Undulating Infusion (Teal)#infusion table 2 row 4",
+     "Polyluminescent Undulating Infusion (Black)#infusion table 2 row 4"
+    ],
+    "otherTilesSameName": []
+   },
+   {
+    "page": "Ghostly Infusion#infusion table 1 row 8",
+    "served": {
+     "name": "Ghostly Infusion",
+     "category": "OTHER",
+     "outcome": "FIXED",
+     "outputCount": 1,
+     "expectedMean": null,
+     "expectedMax": null,
+     "detailLayout": "COMPACT",
+     "pathLabel": null,
+     "possibleOutputs": [],
+     "categoryIngredients": [
+      "Ghostly Infusion"
+     ],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Ghostly_Infusion"
+    },
+    "ingredientIdsEmpty": false,
+    "wikiLinkTarget": "Ghostly Infusion",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [
+     {
+      "page": "Ghostly Infusion#infusion table 1 row 4",
+      "outputItemId": 77274,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Ghostly Infusion#infusion table 1 row 8",
+      "outputItemId": 77303,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Ghostly Infusion#infusion table 1 row 5",
+      "outputItemId": 77310,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Ghostly Infusion#infusion table 1 row 6",
+      "outputItemId": 77316,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Ghostly Infusion#infusion table 1 row 2",
+      "outputItemId": 77366,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Ghostly Infusion#infusion table 1 row 7",
+      "outputItemId": 77394,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Ghostly Infusion#infusion table 1 row 3",
+      "outputItemId": 85644,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Ghostly Infusion#infusion table 1 row 1",
+      "outputItemId": 85945,
+      "outcome": "FIXED",
+      "pathLabel": null
+     }
+    ],
+    "sameIngredientsElsewhere": [
+     "Moto's Unstable Bauble Infusion: Blue#infusion table 1 row 8",
+     "Moto's Unstable Bauble Infusion: Red#infusion table 1 row 8",
+     "Crystal Infusion#infusion table 1 row 8",
+     "Peerless Infusion#infusion table 1 row 8",
+     "Deldrimor Stoneskin Infusion#infusion table 1 row 8",
+     "Jormag Right Eye Infusion#infusion table 1 row 8",
+     "Jormag Left Eye Infusion#infusion table 1 row 8",
+     "Primordus Right Eye Infusion#infusion table 1 row 8",
+     "Primordus Left Eye Infusion#infusion table 1 row 8",
+     "Possession Infusion#infusion table 1 row 8",
+     "Jotun Infusion#infusion table 1 row 8",
+     "Arcane Flow Infusion#infusion table 1 row 8",
+     "Bloodstone Infusion#infusion table 1 row 8",
+     "Polyluminescent Undulating Infusion (Green)#infusion table 2 row 8",
+     "Polyluminescent Undulating Infusion (Teal)#infusion table 2 row 8",
+     "Polyluminescent Undulating Infusion (Black)#infusion table 2 row 8",
+     "Queen Bee Infusion#infusion table 2 row 8",
+     "Polyluminescent Undulating Infusion (Orange)#infusion table 2 row 8",
+     "Liquid Aurillium Infusion#infusion table 2 row 8",
+     "Chak Infusion#infusion table 2 row 8"
+    ],
+    "otherTilesSameName": []
+   },
+   {
+    "page": "Ghostly Infusion#infusion table 1 row 5",
+    "served": {
+     "name": "Ghostly Infusion",
+     "category": "OTHER",
+     "outcome": "FIXED",
+     "outputCount": 1,
+     "expectedMean": null,
+     "expectedMax": null,
+     "detailLayout": "COMPACT",
+     "pathLabel": null,
+     "possibleOutputs": [],
+     "categoryIngredients": [
+      "Ghostly Infusion"
+     ],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Ghostly_Infusion"
+    },
+    "ingredientIdsEmpty": false,
+    "wikiLinkTarget": "Ghostly Infusion",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [
+     {
+      "page": "Ghostly Infusion#infusion table 1 row 4",
+      "outputItemId": 77274,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Ghostly Infusion#infusion table 1 row 8",
+      "outputItemId": 77303,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Ghostly Infusion#infusion table 1 row 5",
+      "outputItemId": 77310,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Ghostly Infusion#infusion table 1 row 6",
+      "outputItemId": 77316,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Ghostly Infusion#infusion table 1 row 2",
+      "outputItemId": 77366,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Ghostly Infusion#infusion table 1 row 7",
+      "outputItemId": 77394,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Ghostly Infusion#infusion table 1 row 3",
+      "outputItemId": 85644,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Ghostly Infusion#infusion table 1 row 1",
+      "outputItemId": 85945,
+      "outcome": "FIXED",
+      "pathLabel": null
+     }
+    ],
+    "sameIngredientsElsewhere": [
+     "Moto's Unstable Bauble Infusion: Red#infusion table 1 row 5",
+     "Moto's Unstable Bauble Infusion: Blue#infusion table 1 row 5",
+     "Crystal Infusion#infusion table 1 row 5",
+     "Peerless Infusion#infusion table 1 row 5",
+     "Deldrimor Stoneskin Infusion#infusion table 1 row 5",
+     "Jormag Left Eye Infusion#infusion table 1 row 5",
+     "Jormag Right Eye Infusion#infusion table 1 row 5",
+     "Primordus Right Eye Infusion#infusion table 1 row 5",
+     "Primordus Left Eye Infusion#infusion table 1 row 5",
+     "Possession Infusion#infusion table 1 row 5",
+     "Arcane Flow Infusion#infusion table 1 row 5",
+     "Jotun Infusion#infusion table 1 row 5",
+     "Bloodstone Infusion#infusion table 1 row 5",
+     "Polyluminescent Undulating Infusion (Teal)#infusion table 2 row 5",
+     "Queen Bee Infusion#infusion table 2 row 5",
+     "Polyluminescent Undulating Infusion (Green)#infusion table 2 row 5",
+     "Liquid Aurillium Infusion#infusion table 2 row 5",
+     "Chak Infusion#infusion table 2 row 5",
+     "Polyluminescent Undulating Infusion (Orange)#infusion table 2 row 5",
+     "Polyluminescent Undulating Infusion (Black)#infusion table 2 row 5"
+    ],
+    "otherTilesSameName": []
+   },
+   {
+    "page": "Ghostly Infusion#infusion table 1 row 6",
+    "served": {
+     "name": "Ghostly Infusion",
+     "category": "OTHER",
+     "outcome": "FIXED",
+     "outputCount": 1,
+     "expectedMean": null,
+     "expectedMax": null,
+     "detailLayout": "COMPACT",
+     "pathLabel": null,
+     "possibleOutputs": [],
+     "categoryIngredients": [
+      "Ghostly Infusion"
+     ],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Ghostly_Infusion"
+    },
+    "ingredientIdsEmpty": false,
+    "wikiLinkTarget": "Ghostly Infusion",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [
+     {
+      "page": "Ghostly Infusion#infusion table 1 row 4",
+      "outputItemId": 77274,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Ghostly Infusion#infusion table 1 row 8",
+      "outputItemId": 77303,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Ghostly Infusion#infusion table 1 row 5",
+      "outputItemId": 77310,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Ghostly Infusion#infusion table 1 row 6",
+      "outputItemId": 77316,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Ghostly Infusion#infusion table 1 row 2",
+      "outputItemId": 77366,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Ghostly Infusion#infusion table 1 row 7",
+      "outputItemId": 77394,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Ghostly Infusion#infusion table 1 row 3",
+      "outputItemId": 85644,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Ghostly Infusion#infusion table 1 row 1",
+      "outputItemId": 85945,
+      "outcome": "FIXED",
+      "pathLabel": null
+     }
+    ],
+    "sameIngredientsElsewhere": [
+     "Moto's Unstable Bauble Infusion: Red#infusion table 1 row 6",
+     "Moto's Unstable Bauble Infusion: Blue#infusion table 1 row 6",
+     "Crystal Infusion#infusion table 1 row 6",
+     "Peerless Infusion#infusion table 1 row 6",
+     "Deldrimor Stoneskin Infusion#infusion table 1 row 6",
+     "Primordus Left Eye Infusion#infusion table 1 row 6",
+     "Primordus Right Eye Infusion#infusion table 1 row 6",
+     "Jormag Right Eye Infusion#infusion table 1 row 6",
+     "Jormag Left Eye Infusion#infusion table 1 row 6",
+     "Possession Infusion#infusion table 1 row 6",
+     "Jotun Infusion#infusion table 1 row 6",
+     "Arcane Flow Infusion#infusion table 1 row 6",
+     "Bloodstone Infusion#infusion table 1 row 6",
+     "Chak Infusion#infusion table 2 row 6",
+     "Queen Bee Infusion#infusion table 2 row 6",
+     "Polyluminescent Undulating Infusion (Teal)#infusion table 2 row 6",
+     "Polyluminescent Undulating Infusion (Black)#infusion table 2 row 6",
+     "Polyluminescent Undulating Infusion (Orange)#infusion table 2 row 6",
+     "Liquid Aurillium Infusion#infusion table 2 row 6",
+     "Polyluminescent Undulating Infusion (Green)#infusion table 2 row 6"
+    ],
+    "otherTilesSameName": []
+   },
+   {
+    "page": "Ghostly Infusion#infusion table 1 row 2",
+    "served": {
+     "name": "Ghostly Infusion",
+     "category": "OTHER",
+     "outcome": "FIXED",
+     "outputCount": 1,
+     "expectedMean": null,
+     "expectedMax": null,
+     "detailLayout": "COMPACT",
+     "pathLabel": null,
+     "possibleOutputs": [],
+     "categoryIngredients": [
+      "Ghostly Infusion"
+     ],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Ghostly_Infusion"
+    },
+    "ingredientIdsEmpty": false,
+    "wikiLinkTarget": "Ghostly Infusion",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [
+     {
+      "page": "Ghostly Infusion#infusion table 1 row 4",
+      "outputItemId": 77274,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Ghostly Infusion#infusion table 1 row 8",
+      "outputItemId": 77303,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Ghostly Infusion#infusion table 1 row 5",
+      "outputItemId": 77310,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Ghostly Infusion#infusion table 1 row 6",
+      "outputItemId": 77316,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Ghostly Infusion#infusion table 1 row 2",
+      "outputItemId": 77366,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Ghostly Infusion#infusion table 1 row 7",
+      "outputItemId": 77394,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Ghostly Infusion#infusion table 1 row 3",
+      "outputItemId": 85644,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Ghostly Infusion#infusion table 1 row 1",
+      "outputItemId": 85945,
+      "outcome": "FIXED",
+      "pathLabel": null
+     }
+    ],
+    "sameIngredientsElsewhere": [
+     "Moto's Unstable Bauble Infusion: Blue#infusion table 1 row 2",
+     "Moto's Unstable Bauble Infusion: Red#infusion table 1 row 2",
+     "Crystal Infusion#infusion table 1 row 2",
+     "Peerless Infusion#infusion table 1 row 2",
+     "Deldrimor Stoneskin Infusion#infusion table 1 row 2",
+     "Primordus Right Eye Infusion#infusion table 1 row 2",
+     "Jormag Left Eye Infusion#infusion table 1 row 2",
+     "Jormag Right Eye Infusion#infusion table 1 row 2",
+     "Primordus Left Eye Infusion#infusion table 1 row 2",
+     "Possession Infusion#infusion table 1 row 2",
+     "Jotun Infusion#infusion table 1 row 2",
+     "Arcane Flow Infusion#infusion table 1 row 2",
+     "Bloodstone Infusion#infusion table 1 row 2",
+     "Queen Bee Infusion#infusion table 2 row 2",
+     "Polyluminescent Undulating Infusion (Teal)#infusion table 2 row 2",
+     "Chak Infusion#infusion table 2 row 2",
+     "Polyluminescent Undulating Infusion (Orange)#infusion table 2 row 2",
+     "Polyluminescent Undulating Infusion (Black)#infusion table 2 row 2",
+     "Liquid Aurillium Infusion#infusion table 2 row 2",
+     "Polyluminescent Undulating Infusion (Green)#infusion table 2 row 2"
+    ],
+    "otherTilesSameName": []
+   },
+   {
+    "page": "Ghostly Infusion#infusion table 1 row 7",
+    "served": {
+     "name": "Ghostly Infusion",
+     "category": "OTHER",
+     "outcome": "FIXED",
+     "outputCount": 1,
+     "expectedMean": null,
+     "expectedMax": null,
+     "detailLayout": "COMPACT",
+     "pathLabel": null,
+     "possibleOutputs": [],
+     "categoryIngredients": [
+      "Ghostly Infusion"
+     ],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Ghostly_Infusion"
+    },
+    "ingredientIdsEmpty": false,
+    "wikiLinkTarget": "Ghostly Infusion",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [
+     {
+      "page": "Ghostly Infusion#infusion table 1 row 4",
+      "outputItemId": 77274,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Ghostly Infusion#infusion table 1 row 8",
+      "outputItemId": 77303,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Ghostly Infusion#infusion table 1 row 5",
+      "outputItemId": 77310,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Ghostly Infusion#infusion table 1 row 6",
+      "outputItemId": 77316,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Ghostly Infusion#infusion table 1 row 2",
+      "outputItemId": 77366,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Ghostly Infusion#infusion table 1 row 7",
+      "outputItemId": 77394,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Ghostly Infusion#infusion table 1 row 3",
+      "outputItemId": 85644,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Ghostly Infusion#infusion table 1 row 1",
+      "outputItemId": 85945,
+      "outcome": "FIXED",
+      "pathLabel": null
+     }
+    ],
+    "sameIngredientsElsewhere": [
+     "Moto's Unstable Bauble Infusion: Red#infusion table 1 row 7",
+     "Moto's Unstable Bauble Infusion: Blue#infusion table 1 row 7",
+     "Crystal Infusion#infusion table 1 row 7",
+     "Peerless Infusion#infusion table 1 row 7",
+     "Deldrimor Stoneskin Infusion#infusion table 1 row 7",
+     "Primordus Left Eye Infusion#infusion table 1 row 7",
+     "Jormag Right Eye Infusion#infusion table 1 row 7",
+     "Jormag Left Eye Infusion#infusion table 1 row 7",
+     "Primordus Right Eye Infusion#infusion table 1 row 7",
+     "Possession Infusion#infusion table 1 row 7",
+     "Jotun Infusion#infusion table 1 row 7",
+     "Arcane Flow Infusion#infusion table 1 row 7",
+     "Bloodstone Infusion#infusion table 1 row 7",
+     "Polyluminescent Undulating Infusion (Black)#infusion table 2 row 7",
+     "Queen Bee Infusion#infusion table 2 row 7",
+     "Chak Infusion#infusion table 2 row 7",
+     "Polyluminescent Undulating Infusion (Teal)#infusion table 2 row 7",
+     "Polyluminescent Undulating Infusion (Orange)#infusion table 2 row 7",
+     "Liquid Aurillium Infusion#infusion table 2 row 7",
+     "Polyluminescent Undulating Infusion (Green)#infusion table 2 row 7"
+    ],
+    "otherTilesSameName": []
+   },
+   {
+    "page": "Ghostly Infusion#infusion table 1 row 3",
+    "served": {
+     "name": "Ghostly Infusion",
+     "category": "OTHER",
+     "outcome": "FIXED",
+     "outputCount": 1,
+     "expectedMean": null,
+     "expectedMax": null,
+     "detailLayout": "COMPACT",
+     "pathLabel": null,
+     "possibleOutputs": [],
+     "categoryIngredients": [
+      "Ghostly Infusion"
+     ],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Ghostly_Infusion"
+    },
+    "ingredientIdsEmpty": false,
+    "wikiLinkTarget": "Ghostly Infusion",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [
+     {
+      "page": "Ghostly Infusion#infusion table 1 row 4",
+      "outputItemId": 77274,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Ghostly Infusion#infusion table 1 row 8",
+      "outputItemId": 77303,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Ghostly Infusion#infusion table 1 row 5",
+      "outputItemId": 77310,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Ghostly Infusion#infusion table 1 row 6",
+      "outputItemId": 77316,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Ghostly Infusion#infusion table 1 row 2",
+      "outputItemId": 77366,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Ghostly Infusion#infusion table 1 row 7",
+      "outputItemId": 77394,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Ghostly Infusion#infusion table 1 row 3",
+      "outputItemId": 85644,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Ghostly Infusion#infusion table 1 row 1",
+      "outputItemId": 85945,
+      "outcome": "FIXED",
+      "pathLabel": null
+     }
+    ],
+    "sameIngredientsElsewhere": [
+     "Moto's Unstable Bauble Infusion: Red#infusion table 1 row 3",
+     "Moto's Unstable Bauble Infusion: Blue#infusion table 1 row 3",
+     "Crystal Infusion#infusion table 1 row 3",
+     "Peerless Infusion#infusion table 1 row 3",
+     "Deldrimor Stoneskin Infusion#infusion table 1 row 3",
+     "Primordus Right Eye Infusion#infusion table 1 row 3",
+     "Primordus Left Eye Infusion#infusion table 1 row 3",
+     "Jormag Left Eye Infusion#infusion table 1 row 3",
+     "Jormag Right Eye Infusion#infusion table 1 row 3",
+     "Possession Infusion#infusion table 1 row 3",
+     "Arcane Flow Infusion#infusion table 1 row 3",
+     "Jotun Infusion#infusion table 1 row 3",
+     "Bloodstone Infusion#infusion table 1 row 3",
+     "Chak Infusion#infusion table 2 row 3",
+     "Polyluminescent Undulating Infusion (Orange)#infusion table 2 row 3",
+     "Polyluminescent Undulating Infusion (Black)#infusion table 2 row 3",
+     "Polyluminescent Undulating Infusion (Green)#infusion table 2 row 3",
+     "Liquid Aurillium Infusion#infusion table 2 row 3",
+     "Queen Bee Infusion#infusion table 2 row 3",
+     "Polyluminescent Undulating Infusion (Teal)#infusion table 2 row 3"
+    ],
+    "otherTilesSameName": []
+   },
+   {
+    "page": "Ghostly Infusion#infusion table 1 row 1",
+    "served": {
+     "name": "Ghostly Infusion",
+     "category": "OTHER",
+     "outcome": "FIXED",
+     "outputCount": 1,
+     "expectedMean": null,
+     "expectedMax": null,
+     "detailLayout": "COMPACT",
+     "pathLabel": null,
+     "possibleOutputs": [],
+     "categoryIngredients": [
+      "Ghostly Infusion"
+     ],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Ghostly_Infusion"
+    },
+    "ingredientIdsEmpty": false,
+    "wikiLinkTarget": "Ghostly Infusion",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [
+     {
+      "page": "Ghostly Infusion#infusion table 1 row 4",
+      "outputItemId": 77274,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Ghostly Infusion#infusion table 1 row 8",
+      "outputItemId": 77303,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Ghostly Infusion#infusion table 1 row 5",
+      "outputItemId": 77310,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Ghostly Infusion#infusion table 1 row 6",
+      "outputItemId": 77316,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Ghostly Infusion#infusion table 1 row 2",
+      "outputItemId": 77366,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Ghostly Infusion#infusion table 1 row 7",
+      "outputItemId": 77394,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Ghostly Infusion#infusion table 1 row 3",
+      "outputItemId": 85644,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Ghostly Infusion#infusion table 1 row 1",
+      "outputItemId": 85945,
+      "outcome": "FIXED",
+      "pathLabel": null
+     }
+    ],
+    "sameIngredientsElsewhere": [
+     "Moto's Unstable Bauble Infusion: Red#infusion table 1 row 1",
+     "Moto's Unstable Bauble Infusion: Blue#infusion table 1 row 1",
+     "Crystal Infusion#infusion table 1 row 1",
+     "Peerless Infusion#infusion table 1 row 1",
+     "Deldrimor Stoneskin Infusion#infusion table 1 row 1",
+     "Primordus Right Eye Infusion#infusion table 1 row 1",
+     "Jormag Left Eye Infusion#infusion table 1 row 1",
+     "Jormag Right Eye Infusion#infusion table 1 row 1",
+     "Primordus Left Eye Infusion#infusion table 1 row 1",
+     "Possession Infusion#infusion table 1 row 1",
+     "Jotun Infusion#infusion table 1 row 1",
+     "Arcane Flow Infusion#infusion table 1 row 1",
+     "Bloodstone Infusion#infusion table 1 row 1",
+     "Polyluminescent Undulating Infusion (Green)#infusion table 2 row 1",
+     "Queen Bee Infusion#infusion table 2 row 1",
+     "Polyluminescent Undulating Infusion (Teal)#infusion table 2 row 1",
+     "Polyluminescent Undulating Infusion (Black)#infusion table 2 row 1",
+     "Chak Infusion#infusion table 2 row 1",
+     "Liquid Aurillium Infusion#infusion table 2 row 1",
+     "Polyluminescent Undulating Infusion (Orange)#infusion table 2 row 1"
+    ],
+    "otherTilesSameName": []
+   }
+  ]
+ },
+ {
+  "unit": "Corrupted Shard [MATERIALS]",
+  "recipes": [
+   {
+    "page": "Corrupted Shard#recipe1",
+    "served": {
+     "name": "Corrupted Shard",
+     "category": "MATERIALS",
+     "outcome": "FIXED",
+     "outputCount": 1,
+     "expectedMean": null,
+     "expectedMax": null,
+     "detailLayout": "COMPACT",
+     "pathLabel": "2 × Corrupted Fragment + Bottle of Elonian Wine",
+     "possibleOutputs": [],
+     "categoryIngredients": [],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Corrupted_Shard"
+    },
+    "ingredientIdsEmpty": false,
+    "wikiLinkTarget": "Corrupted Shard",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [
+     {
+      "page": "Corrupted Shard#recipe1",
+      "outputItemId": 24338,
+      "outcome": "FIXED",
+      "pathLabel": "2 × Corrupted Fragment + Bottle of Elonian Wine"
+     },
+     {
+      "page": "Corrupted Shard#recipe2",
+      "outputItemId": 24338,
+      "outcome": "FIXED",
+      "pathLabel": "6 × Corrupted Fragment + Mystic Binding Agent"
+     }
+    ],
+    "sameIngredientsElsewhere": [],
+    "otherTilesSameName": []
+   },
+   {
+    "page": "Corrupted Shard#recipe2",
+    "served": {
+     "name": "Corrupted Shard",
+     "category": "MATERIALS",
+     "outcome": "FIXED",
+     "outputCount": 3,
+     "expectedMean": null,
+     "expectedMax": null,
+     "detailLayout": "COMPACT",
+     "pathLabel": "6 × Corrupted Fragment + Mystic Binding Agent",
+     "possibleOutputs": [],
+     "categoryIngredients": [],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Corrupted_Shard"
+    },
+    "ingredientIdsEmpty": false,
+    "wikiLinkTarget": "Corrupted Shard",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [
+     {
+      "page": "Corrupted Shard#recipe1",
+      "outputItemId": 24338,
+      "outcome": "FIXED",
+      "pathLabel": "2 × Corrupted Fragment + Bottle of Elonian Wine"
+     },
+     {
+      "page": "Corrupted Shard#recipe2",
+      "outputItemId": 24338,
+      "outcome": "FIXED",
+      "pathLabel": "6 × Corrupted Fragment + Mystic Binding Agent"
+     }
+    ],
+    "sameIngredientsElsewhere": [],
+    "otherTilesSameName": []
+   }
+  ]
+ },
+ {
+  "unit": "Attuned Kole's Tormented Eye (Infused) [OTHER]",
+  "recipes": [
+   {
+    "page": "Attuned Kole's Tormented Eye (Infused)#recipe1",
+    "served": {
+     "name": "Attuned Kole's Tormented Eye (Infused)",
+     "category": "OTHER",
+     "outcome": "FIXED",
+     "outputCount": 1,
+     "expectedMean": null,
+     "expectedMax": null,
+     "detailLayout": "COMPACT_WITH_STEP",
+     "pathLabel": "From Kole's Tormented Eye (Infused)",
+     "possibleOutputs": [],
+     "categoryIngredients": [],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Attuned_Kole%27s_Tormented_Eye_%28Infused%29"
+    },
+    "ingredientIdsEmpty": false,
+    "wikiLinkTarget": "Attuned Kole's Tormented Eye (Infused)",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [
+     {
+      "page": "Attuned Kole's Tormented Eye (Infused)#recipe1",
+      "outputItemId": 84212,
+      "outcome": "FIXED",
+      "pathLabel": "From Kole's Tormented Eye (Infused)"
+     },
+     {
+      "page": "Attuned Kole's Tormented Eye (Infused)#recipe2",
+      "outputItemId": 84212,
+      "outcome": "FIXED",
+      "pathLabel": "From Attuned Kole's Tormented Eye"
+     }
+    ],
+    "sameIngredientsElsewhere": [],
+    "otherTilesSameName": []
+   },
+   {
+    "page": "Attuned Kole's Tormented Eye (Infused)#recipe2",
+    "served": {
+     "name": "Attuned Kole's Tormented Eye (Infused)",
+     "category": "OTHER",
+     "outcome": "FIXED",
+     "outputCount": 1,
+     "expectedMean": null,
+     "expectedMax": null,
+     "detailLayout": "COMPACT_WITH_STEP",
+     "pathLabel": "From Attuned Kole's Tormented Eye",
+     "possibleOutputs": [],
+     "categoryIngredients": [],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Attuned_Kole%27s_Tormented_Eye_%28Infused%29"
+    },
+    "ingredientIdsEmpty": false,
+    "wikiLinkTarget": "Attuned Kole's Tormented Eye (Infused)",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [
+     {
+      "page": "Attuned Kole's Tormented Eye (Infused)#recipe1",
+      "outputItemId": 84212,
+      "outcome": "FIXED",
+      "pathLabel": "From Kole's Tormented Eye (Infused)"
+     },
+     {
+      "page": "Attuned Kole's Tormented Eye (Infused)#recipe2",
+      "outputItemId": 84212,
+      "outcome": "FIXED",
+      "pathLabel": "From Attuned Kole's Tormented Eye"
+     }
+    ],
+    "sameIngredientsElsewhere": [],
+    "otherTilesSameName": []
+   }
+  ]
+ },
+ {
+  "unit": "Phospholuminescent Infusion [OTHER]",
+  "recipes": [
+   {
+    "page": "Phospholuminescent Infusion#infusion table 1 row 6",
+    "served": {
+     "name": "Phospholuminescent Infusion",
+     "category": "OTHER",
+     "outcome": "FIXED",
+     "outputCount": 1,
+     "expectedMean": null,
+     "expectedMax": null,
+     "detailLayout": "COMPACT",
+     "pathLabel": null,
+     "possibleOutputs": [],
+     "categoryIngredients": [
+      "Phospholuminescent Infusion"
+     ],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Phospholuminescent_Infusion"
+    },
+    "ingredientIdsEmpty": false,
+    "wikiLinkTarget": "Phospholuminescent Infusion",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [
+     {
+      "page": "Phospholuminescent Infusion#infusion table 1 row 6",
+      "outputItemId": 79639,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Phospholuminescent Infusion#infusion table 1 row 8",
+      "outputItemId": 79653,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Phospholuminescent Infusion#infusion table 1 row 7",
+      "outputItemId": 79661,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Phospholuminescent Infusion#infusion table 1 row 5",
+      "outputItemId": 79665,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Phospholuminescent Infusion#infusion table 1 row 4",
+      "outputItemId": 79669,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Phospholuminescent Infusion#infusion table 1 row 2",
+      "outputItemId": 79674,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Phospholuminescent Infusion#infusion table 1 row 1",
+      "outputItemId": 85863,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Phospholuminescent Infusion#infusion table 1 row 3",
+      "outputItemId": 85885,
+      "outcome": "FIXED",
+      "pathLabel": null
+     }
+    ],
+    "sameIngredientsElsewhere": [
+     "Polysaturating Reverberating Infusion (Gray)#infusion table 1 row 6",
+     "Polysaturating Reverberating Infusion (Purple)#infusion table 1 row 6",
+     "Polysaturating Reverberating Infusion (Red)#infusion table 1 row 6",
+     "Ember Infusion#infusion table 1 row 6"
+    ],
+    "otherTilesSameName": []
+   },
+   {
+    "page": "Phospholuminescent Infusion#infusion table 1 row 8",
+    "served": {
+     "name": "Phospholuminescent Infusion",
+     "category": "OTHER",
+     "outcome": "FIXED",
+     "outputCount": 1,
+     "expectedMean": null,
+     "expectedMax": null,
+     "detailLayout": "COMPACT",
+     "pathLabel": null,
+     "possibleOutputs": [],
+     "categoryIngredients": [
+      "Phospholuminescent Infusion"
+     ],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Phospholuminescent_Infusion"
+    },
+    "ingredientIdsEmpty": false,
+    "wikiLinkTarget": "Phospholuminescent Infusion",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [
+     {
+      "page": "Phospholuminescent Infusion#infusion table 1 row 6",
+      "outputItemId": 79639,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Phospholuminescent Infusion#infusion table 1 row 8",
+      "outputItemId": 79653,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Phospholuminescent Infusion#infusion table 1 row 7",
+      "outputItemId": 79661,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Phospholuminescent Infusion#infusion table 1 row 5",
+      "outputItemId": 79665,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Phospholuminescent Infusion#infusion table 1 row 4",
+      "outputItemId": 79669,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Phospholuminescent Infusion#infusion table 1 row 2",
+      "outputItemId": 79674,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Phospholuminescent Infusion#infusion table 1 row 1",
+      "outputItemId": 85863,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Phospholuminescent Infusion#infusion table 1 row 3",
+      "outputItemId": 85885,
+      "outcome": "FIXED",
+      "pathLabel": null
+     }
+    ],
+    "sameIngredientsElsewhere": [
+     "Ember Infusion#infusion table 1 row 8",
+     "Polysaturating Reverberating Infusion (Red)#infusion table 1 row 8",
+     "Polysaturating Reverberating Infusion (Purple)#infusion table 1 row 8",
+     "Polysaturating Reverberating Infusion (Gray)#infusion table 1 row 8"
+    ],
+    "otherTilesSameName": []
+   },
+   {
+    "page": "Phospholuminescent Infusion#infusion table 1 row 7",
+    "served": {
+     "name": "Phospholuminescent Infusion",
+     "category": "OTHER",
+     "outcome": "FIXED",
+     "outputCount": 1,
+     "expectedMean": null,
+     "expectedMax": null,
+     "detailLayout": "COMPACT",
+     "pathLabel": null,
+     "possibleOutputs": [],
+     "categoryIngredients": [
+      "Phospholuminescent Infusion"
+     ],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Phospholuminescent_Infusion"
+    },
+    "ingredientIdsEmpty": false,
+    "wikiLinkTarget": "Phospholuminescent Infusion",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [
+     {
+      "page": "Phospholuminescent Infusion#infusion table 1 row 6",
+      "outputItemId": 79639,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Phospholuminescent Infusion#infusion table 1 row 8",
+      "outputItemId": 79653,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Phospholuminescent Infusion#infusion table 1 row 7",
+      "outputItemId": 79661,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Phospholuminescent Infusion#infusion table 1 row 5",
+      "outputItemId": 79665,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Phospholuminescent Infusion#infusion table 1 row 4",
+      "outputItemId": 79669,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Phospholuminescent Infusion#infusion table 1 row 2",
+      "outputItemId": 79674,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Phospholuminescent Infusion#infusion table 1 row 1",
+      "outputItemId": 85863,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Phospholuminescent Infusion#infusion table 1 row 3",
+      "outputItemId": 85885,
+      "outcome": "FIXED",
+      "pathLabel": null
+     }
+    ],
+    "sameIngredientsElsewhere": [
+     "Polysaturating Reverberating Infusion (Purple)#infusion table 1 row 7",
+     "Polysaturating Reverberating Infusion (Gray)#infusion table 1 row 7",
+     "Ember Infusion#infusion table 1 row 7",
+     "Polysaturating Reverberating Infusion (Red)#infusion table 1 row 7"
+    ],
+    "otherTilesSameName": []
+   },
+   {
+    "page": "Phospholuminescent Infusion#infusion table 1 row 5",
+    "served": {
+     "name": "Phospholuminescent Infusion",
+     "category": "OTHER",
+     "outcome": "FIXED",
+     "outputCount": 1,
+     "expectedMean": null,
+     "expectedMax": null,
+     "detailLayout": "COMPACT",
+     "pathLabel": null,
+     "possibleOutputs": [],
+     "categoryIngredients": [
+      "Phospholuminescent Infusion"
+     ],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Phospholuminescent_Infusion"
+    },
+    "ingredientIdsEmpty": false,
+    "wikiLinkTarget": "Phospholuminescent Infusion",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [
+     {
+      "page": "Phospholuminescent Infusion#infusion table 1 row 6",
+      "outputItemId": 79639,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Phospholuminescent Infusion#infusion table 1 row 8",
+      "outputItemId": 79653,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Phospholuminescent Infusion#infusion table 1 row 7",
+      "outputItemId": 79661,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Phospholuminescent Infusion#infusion table 1 row 5",
+      "outputItemId": 79665,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Phospholuminescent Infusion#infusion table 1 row 4",
+      "outputItemId": 79669,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Phospholuminescent Infusion#infusion table 1 row 2",
+      "outputItemId": 79674,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Phospholuminescent Infusion#infusion table 1 row 1",
+      "outputItemId": 85863,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Phospholuminescent Infusion#infusion table 1 row 3",
+      "outputItemId": 85885,
+      "outcome": "FIXED",
+      "pathLabel": null
+     }
+    ],
+    "sameIngredientsElsewhere": [
+     "Polysaturating Reverberating Infusion (Gray)#infusion table 1 row 5",
+     "Polysaturating Reverberating Infusion (Red)#infusion table 1 row 5",
+     "Ember Infusion#infusion table 1 row 5",
+     "Polysaturating Reverberating Infusion (Purple)#infusion table 1 row 5"
+    ],
+    "otherTilesSameName": []
+   },
+   {
+    "page": "Phospholuminescent Infusion#infusion table 1 row 4",
+    "served": {
+     "name": "Phospholuminescent Infusion",
+     "category": "OTHER",
+     "outcome": "FIXED",
+     "outputCount": 1,
+     "expectedMean": null,
+     "expectedMax": null,
+     "detailLayout": "COMPACT",
+     "pathLabel": null,
+     "possibleOutputs": [],
+     "categoryIngredients": [
+      "Phospholuminescent Infusion"
+     ],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Phospholuminescent_Infusion"
+    },
+    "ingredientIdsEmpty": false,
+    "wikiLinkTarget": "Phospholuminescent Infusion",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [
+     {
+      "page": "Phospholuminescent Infusion#infusion table 1 row 6",
+      "outputItemId": 79639,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Phospholuminescent Infusion#infusion table 1 row 8",
+      "outputItemId": 79653,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Phospholuminescent Infusion#infusion table 1 row 7",
+      "outputItemId": 79661,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Phospholuminescent Infusion#infusion table 1 row 5",
+      "outputItemId": 79665,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Phospholuminescent Infusion#infusion table 1 row 4",
+      "outputItemId": 79669,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Phospholuminescent Infusion#infusion table 1 row 2",
+      "outputItemId": 79674,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Phospholuminescent Infusion#infusion table 1 row 1",
+      "outputItemId": 85863,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Phospholuminescent Infusion#infusion table 1 row 3",
+      "outputItemId": 85885,
+      "outcome": "FIXED",
+      "pathLabel": null
+     }
+    ],
+    "sameIngredientsElsewhere": [
+     "Ember Infusion#infusion table 1 row 4",
+     "Polysaturating Reverberating Infusion (Red)#infusion table 1 row 4",
+     "Polysaturating Reverberating Infusion (Purple)#infusion table 1 row 4",
+     "Polysaturating Reverberating Infusion (Gray)#infusion table 1 row 4"
+    ],
+    "otherTilesSameName": []
+   },
+   {
+    "page": "Phospholuminescent Infusion#infusion table 1 row 2",
+    "served": {
+     "name": "Phospholuminescent Infusion",
+     "category": "OTHER",
+     "outcome": "FIXED",
+     "outputCount": 1,
+     "expectedMean": null,
+     "expectedMax": null,
+     "detailLayout": "COMPACT",
+     "pathLabel": null,
+     "possibleOutputs": [],
+     "categoryIngredients": [
+      "Phospholuminescent Infusion"
+     ],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Phospholuminescent_Infusion"
+    },
+    "ingredientIdsEmpty": false,
+    "wikiLinkTarget": "Phospholuminescent Infusion",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [
+     {
+      "page": "Phospholuminescent Infusion#infusion table 1 row 6",
+      "outputItemId": 79639,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Phospholuminescent Infusion#infusion table 1 row 8",
+      "outputItemId": 79653,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Phospholuminescent Infusion#infusion table 1 row 7",
+      "outputItemId": 79661,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Phospholuminescent Infusion#infusion table 1 row 5",
+      "outputItemId": 79665,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Phospholuminescent Infusion#infusion table 1 row 4",
+      "outputItemId": 79669,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Phospholuminescent Infusion#infusion table 1 row 2",
+      "outputItemId": 79674,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Phospholuminescent Infusion#infusion table 1 row 1",
+      "outputItemId": 85863,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Phospholuminescent Infusion#infusion table 1 row 3",
+      "outputItemId": 85885,
+      "outcome": "FIXED",
+      "pathLabel": null
+     }
+    ],
+    "sameIngredientsElsewhere": [
+     "Polysaturating Reverberating Infusion (Gray)#infusion table 1 row 2",
+     "Ember Infusion#infusion table 1 row 2",
+     "Polysaturating Reverberating Infusion (Purple)#infusion table 1 row 2",
+     "Polysaturating Reverberating Infusion (Red)#infusion table 1 row 2"
+    ],
+    "otherTilesSameName": []
+   },
+   {
+    "page": "Phospholuminescent Infusion#infusion table 1 row 1",
+    "served": {
+     "name": "Phospholuminescent Infusion",
+     "category": "OTHER",
+     "outcome": "FIXED",
+     "outputCount": 1,
+     "expectedMean": null,
+     "expectedMax": null,
+     "detailLayout": "COMPACT",
+     "pathLabel": null,
+     "possibleOutputs": [],
+     "categoryIngredients": [
+      "Phospholuminescent Infusion"
+     ],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Phospholuminescent_Infusion"
+    },
+    "ingredientIdsEmpty": false,
+    "wikiLinkTarget": "Phospholuminescent Infusion",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [
+     {
+      "page": "Phospholuminescent Infusion#infusion table 1 row 6",
+      "outputItemId": 79639,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Phospholuminescent Infusion#infusion table 1 row 8",
+      "outputItemId": 79653,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Phospholuminescent Infusion#infusion table 1 row 7",
+      "outputItemId": 79661,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Phospholuminescent Infusion#infusion table 1 row 5",
+      "outputItemId": 79665,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Phospholuminescent Infusion#infusion table 1 row 4",
+      "outputItemId": 79669,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Phospholuminescent Infusion#infusion table 1 row 2",
+      "outputItemId": 79674,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Phospholuminescent Infusion#infusion table 1 row 1",
+      "outputItemId": 85863,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Phospholuminescent Infusion#infusion table 1 row 3",
+      "outputItemId": 85885,
+      "outcome": "FIXED",
+      "pathLabel": null
+     }
+    ],
+    "sameIngredientsElsewhere": [
+     "Polysaturating Reverberating Infusion (Red)#infusion table 1 row 1",
+     "Ember Infusion#infusion table 1 row 1",
+     "Polysaturating Reverberating Infusion (Purple)#infusion table 1 row 1",
+     "Polysaturating Reverberating Infusion (Gray)#infusion table 1 row 1"
+    ],
+    "otherTilesSameName": []
+   },
+   {
+    "page": "Phospholuminescent Infusion#infusion table 1 row 3",
+    "served": {
+     "name": "Phospholuminescent Infusion",
+     "category": "OTHER",
+     "outcome": "FIXED",
+     "outputCount": 1,
+     "expectedMean": null,
+     "expectedMax": null,
+     "detailLayout": "COMPACT",
+     "pathLabel": null,
+     "possibleOutputs": [],
+     "categoryIngredients": [
+      "Phospholuminescent Infusion"
+     ],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Phospholuminescent_Infusion"
+    },
+    "ingredientIdsEmpty": false,
+    "wikiLinkTarget": "Phospholuminescent Infusion",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [
+     {
+      "page": "Phospholuminescent Infusion#infusion table 1 row 6",
+      "outputItemId": 79639,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Phospholuminescent Infusion#infusion table 1 row 8",
+      "outputItemId": 79653,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Phospholuminescent Infusion#infusion table 1 row 7",
+      "outputItemId": 79661,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Phospholuminescent Infusion#infusion table 1 row 5",
+      "outputItemId": 79665,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Phospholuminescent Infusion#infusion table 1 row 4",
+      "outputItemId": 79669,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Phospholuminescent Infusion#infusion table 1 row 2",
+      "outputItemId": 79674,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Phospholuminescent Infusion#infusion table 1 row 1",
+      "outputItemId": 85863,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Phospholuminescent Infusion#infusion table 1 row 3",
+      "outputItemId": 85885,
+      "outcome": "FIXED",
+      "pathLabel": null
+     }
+    ],
+    "sameIngredientsElsewhere": [
+     "Polysaturating Reverberating Infusion (Gray)#infusion table 1 row 3",
+     "Ember Infusion#infusion table 1 row 3",
+     "Polysaturating Reverberating Infusion (Purple)#infusion table 1 row 3",
+     "Polysaturating Reverberating Infusion (Red)#infusion table 1 row 3"
+    ],
+    "otherTilesSameName": []
+   }
+  ]
+ },
+ {
+  "unit": "Shield Generator Blueprint [OTHER]",
+  "recipes": [
+   {
+    "page": "Shield Generator Blueprint#recipe1",
+    "served": {
+     "name": "Shield Generator Blueprint",
+     "category": "OTHER",
+     "outcome": "FIXED",
+     "outputCount": 600,
+     "expectedMean": null,
+     "expectedMax": null,
+     "detailLayout": "COMPACT",
+     "pathLabel": "Shield Generator Blueprint + 3 × Pile of Recycled Siege Equipment",
+     "possibleOutputs": [],
+     "categoryIngredients": [],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Shield_Generator_Blueprint"
+    },
+    "ingredientIdsEmpty": false,
+    "wikiLinkTarget": "Shield Generator Blueprint",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [
+     {
+      "page": "Shield Generator Blueprint#recipe1",
+      "outputItemId": 76483,
+      "outcome": "FIXED",
+      "pathLabel": "Shield Generator Blueprint + 3 × Pile of Recycled Siege Equipment"
+     },
+     {
+      "page": "Shield Generator Blueprint#recipe2",
+      "outputItemId": 76483,
+      "outcome": "FIXED",
+      "pathLabel": "3 × Shield Generator Blueprint + Pile of Recycled Siege Equipment"
+     }
+    ],
+    "sameIngredientsElsewhere": [],
+    "otherTilesSameName": []
+   },
+   {
+    "page": "Shield Generator Blueprint#recipe2",
+    "served": {
+     "name": "Shield Generator Blueprint",
+     "category": "OTHER",
+     "outcome": "FIXED",
+     "outputCount": 200,
+     "expectedMean": null,
+     "expectedMax": null,
+     "detailLayout": "COMPACT",
+     "pathLabel": "3 × Shield Generator Blueprint + Pile of Recycled Siege Equipment",
+     "possibleOutputs": [],
+     "categoryIngredients": [],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Shield_Generator_Blueprint"
+    },
+    "ingredientIdsEmpty": false,
+    "wikiLinkTarget": "Shield Generator Blueprint",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [
+     {
+      "page": "Shield Generator Blueprint#recipe1",
+      "outputItemId": 76483,
+      "outcome": "FIXED",
+      "pathLabel": "Shield Generator Blueprint + 3 × Pile of Recycled Siege Equipment"
+     },
+     {
+      "page": "Shield Generator Blueprint#recipe2",
+      "outputItemId": 76483,
+      "outcome": "FIXED",
+      "pathLabel": "3 × Shield Generator Blueprint + Pile of Recycled Siege Equipment"
+     }
+    ],
+    "sameIngredientsElsewhere": [],
+    "otherTilesSameName": []
+   }
+  ]
+ }
+]

@@ -1,0 +1,591 @@
+[
+ {
+  "page": "Amalgamated Gemstone/Recipes#recipe35",
+  "kind": "new",
+  "dataVerdict": "fixed",
+  "pageVerdict": "issue",
+  "wikiRevision": 3104514,
+  "findings": [
+   "Revision matches (3104514)",
+   "35th recipe block: 5 Glob of Ectoplasm + 3x25 Chrysocola Orb, quantity 10, upper quantity 25: ingredients match (19721x5, 24512x75)",
+   "Amount = discrete alternatives: generic table says 'Output qty. 10 or 25 (rare chance)'; no average stated",
+   "Catalogue yield mean 17.5 meanSource MIDPOINT is wrong (treats rare 25 as equally likely); same defect as batch-2 recipe38",
+   "Leaves: Glob of Ectoplasm and Chrysocola Orb are TP-tradeable (no AccountBound)"
+  ],
+  "pageIssues": [
+   "P1: 25 siblings differ only in the gem/crest/doubloon; labels name it, so they are distinguishable. But the wiki says the three stacks can be mixed ('mix and match'); the 25 entries are examples of one generic recipe, and the page hides that any 3 stacks of 25 work",
+   "P4: same item has a second tile in OTHER (the 1x recipes) while this one is in MATERIALS; player sees two 'Amalgamated Gemstone' tiles in different categories. Prefer one tile; else suffix '(bulk, 75 gems)' vs '(single, 9 gems)'",
+   "P6/P8: page shows expected 17.5 per craft; wiki says 10, rarely 25. Show '10 (rarely 25)' instead of a mean",
+   "P3 ok (wiki link opens the item page, which links /Recipes). P5 COMPACT fits. P7 confirmed (EXPECTED)"
+  ],
+  "correctedEntries": [
+   {
+    "forgeId": 6806335,
+    "page": "Amalgamated Gemstone/Recipes#recipe35",
+    "revision": 3104514,
+    "outputItemId": 68063,
+    "outputCount": 10,
+    "ingredients": [
+     [
+      19721,
+      5
+     ],
+     [
+      24512,
+      75
+     ]
+    ],
+    "yield": {
+     "min": 10,
+     "max": 25,
+     "mean": null,
+     "meanSource": null
+    }
+   }
+  ],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": null,
+  "nonForgeRoute": null,
+  "notes": "Same yield fix applies to all 25 bulk siblings (recipe26-50). Generic 'chance to upgrade' recipes (4 gems, very rare/rare chance of 1) are not catalogued; fine to leave out."
+ },
+ {
+  "page": "Amalgamated Gemstone/Recipes#recipe16",
+  "kind": "new",
+  "dataVerdict": "fixed",
+  "pageVerdict": "issue",
+  "wikiRevision": 3104514,
+  "findings": [
+   "Revision matches (3104514)",
+   "16th block: 1 Pile of Crystalline Dust + 3x3 Maguuma Burl; ingredients match (24277x1, 72315x9)",
+   "Block has no quantity, but the section heading says 'Recipes using 1 Pile of Crystalline Dust (output of 1 Amalgamated Gemstone, and rarely 5)' and the generic table says 'Output qty. 1 or 5 (rare chance)'",
+   "Amount = discrete alternatives 1 or 5 (rare); catalogue has plain fixed 1",
+   "Leaves: Maguuma Burl acquisition is an OTHER placeholder but it is TP-tradeable; Crystalline Dust has a catalogue recipe and is tradeable"
+  ],
+  "pageIssues": [
+   "P1: 25 siblings differ only in the gem/crest/doubloon; labels tell; but mixing three different stacks of 3 is allowed (wiki 'mix and match') and not shown",
+   "P4: second tile for the same item in MATERIALS (bulk recipe); this one is OTHER. Prefer one tile; else suffix '(single)' / '(bulk)'",
+   "P8: page says a certain 1; wiki says 1, rarely 5 (small, in the player's favour)",
+   "P5 COMPACT fits. P3 ok"
+  ],
+  "correctedEntries": [
+   {
+    "forgeId": 6806316,
+    "page": "Amalgamated Gemstone/Recipes#recipe16",
+    "revision": 3104514,
+    "outputItemId": 68063,
+    "outputCount": 1,
+    "ingredients": [
+     [
+      24277,
+      1
+     ],
+     [
+      72315,
+      9
+     ]
+    ],
+    "yield": {
+     "min": 1,
+     "max": 5,
+     "mean": null,
+     "meanSource": null
+    }
+   }
+  ],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": null,
+  "nonForgeRoute": null,
+  "notes": "Applies to all 25 single siblings recipe1-25. The wiki note compares 0.13 vs 0.11 gemstones per upgrade, i.e. it treats the base amounts 10 and 1 as the normal output."
+ },
+ {
+  "page": "Conflux#recipe2",
+  "kind": "new",
+  "dataVerdict": "ok",
+  "pageVerdict": "issue",
+  "wikiRevision": 3161455,
+  "findings": [
+   "Revision matches (3161455)",
+   "Second {{Recipe}}: 1 Gift of the World, 1 Attuned Mist Band (Infused), 1 Mystic Tribute, 1 Gift of Conquering: matches (93190, 80793, 71820, 81371)",
+   "Fixed 1, prefix selectable; no stat pairs",
+   "Not discontinued (recipe3 'Slumbering Conflux' is the historical one)"
+  ],
+  "pageIssues": [
+   "P1: siblings differ in one ingredient (Mist Band vs Attuned Mist Band vs Slumbering Conflux); labels tell it. Sibling recipe3 needs a Slumbering Conflux, which wiki says 'is no longer obtainable'; label should add '(only if you still own one)'",
+   "P6: FULL tree has many account-bound leaves without origin, so '?' shows where the wiki's full material list gives a source: Certificate of Honor (500 Badges of Honor, Legendary Commander War Razor), Certificate of Heroics (250 Testimony of Castoran Heroics), Glob of Condensed Spirit Energy (100 Spirit Shard), Gift of Battle (reward track), Legendary Spike (WvW drop), Mystic Clover, Agonized Essence, Pile of Bloodstone Dust/Dragonite Ore/Empyreal Fragment/Glob of Dark Matter",
+   "P8: inputs and output are right; a player choosing this path may be shown how to craft an Attuned Mist Band first, although recipe1 takes the plain band directly. Fine if the path is only for players who already own the attuned ring",
+   "P5 FULL fits. P3 ok"
+  ],
+  "correctedEntries": null,
+  "acquisitionGaps": [
+   {
+    "itemId": 83620,
+    "name": "Certificate of Honor",
+    "wiki": "Conflux full material list: '{{token|Badges of Honor|500}} (purchased from [[Legendary Commander War Razor]])'"
+   },
+   {
+    "itemId": 84099,
+    "name": "Certificate of Heroics",
+    "wiki": "'{{token|Testimony of Castoran Heroics|250}} (purchased from [[Legendary Commander War Razor]])'"
+   },
+   {
+    "itemId": 83082,
+    "name": "Glob of Condensed Spirit Energy",
+    "wiki": "'{{token|Spirit Shard|100}} (purchased from [[Legendary Commander War Razor]] or [[Ascended Armor League Vendor]])'"
+   },
+   {
+    "itemId": 19678,
+    "name": "Gift of Battle",
+    "wiki": "'Completing [[Gift of Battle Item Reward Track]]'"
+   },
+   {
+    "itemId": 81296,
+    "name": "Legendary Spike",
+    "wiki": "'Chance to drop randomly from enemy players and NPCs in World versus World'"
+   },
+   {
+    "itemId": 19675,
+    "name": "Mystic Clover",
+    "wiki": "not fetched in this batch; batch 2 (b) reported Mystic Clover vendors missing. Catalogue OTHER only, account bound."
+   },
+   {
+    "itemId": 73381,
+    "name": "Agonized Essence",
+    "wiki": "batch 2: sold in Fractals of the Mists (Agony Channeler); catalogue OTHER"
+   },
+   {
+    "itemId": 46731,
+    "name": "Pile of Bloodstone Dust",
+    "wiki": "account bound, catalogue acquisition empty; source not fetched"
+   },
+   {
+    "itemId": 46733,
+    "name": "Dragonite Ore",
+    "wiki": "account bound, catalogue OTHER; source not fetched"
+   },
+   {
+    "itemId": 46735,
+    "name": "Empyreal Fragment",
+    "wiki": "account bound, catalogue OTHER; source not fetched"
+   },
+   {
+    "itemId": 46681,
+    "name": "Glob of Dark Matter",
+    "wiki": "account bound, catalogue OTHER; source not fetched"
+   }
+  ],
+  "discontinued": null,
+  "statVariants": null,
+  "nonForgeRoute": "Wiki 'Sold by' mentions selling a previously crafted Slumbering Conflux to purchase Conflux; not a general route. Output is fixed anyway.",
+  "notes": "Gap items are deep in the FULL tree (Gift of the World, Gift of Conquering, Mystic Tribute)."
+ },
+ {
+  "page": "Small Venom Sac#recipe1",
+  "kind": "new",
+  "dataVerdict": "ok",
+  "pageVerdict": "ok",
+  "wikiRevision": 2544497,
+  "findings": [
+   "Revision matches (2544497)",
+   "Ingredients match: 50 Tiny Venom Sac, 1 Small Venom Sac, 5 Pile of Shimmering Dust, 1 Philosopher's Stone",
+   "Amount: range 7-40; tier 2 fine material; Mystic Forge/Material Promotion: 'Fine crafting materials: Promotion of tiers 1-4 yield an average return of 18.51 items' = catalogue mean",
+   "Leaves: Tiny Venom Sac TP-tradeable; Philosopher's Stone vendors present"
+  ],
+  "pageIssues": [
+   "P5 COMPACT fits; P6 no '?'; P8 correct: 7-40, about 18.5 on average"
+  ],
+  "correctedEntries": null,
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": null,
+  "nonForgeRoute": "Material; drops/TP. Not random-item, no issue.",
+  "notes": ""
+ },
+ {
+  "page": "Orichalcum Ore#recipe1",
+  "kind": "new",
+  "dataVerdict": "ok",
+  "pageVerdict": "ok",
+  "wikiRevision": 2290233,
+  "findings": [
+   "Revision matches (2290233)",
+   "Ingredients match: 250 Mithril Ore, 1 Orichalcum Ore, 5 Pile of Crystalline Dust, 5 Philosopher's Stone",
+   "Range 10-40; Orichalcum is tier 6, promoted from tier 5: Material Promotion 'Promotion of tier 5 yields an average return of 18.92 items' = catalogue mean",
+   "Leaves: Mithril Ore TP; Philosopher's Stone vendors present"
+  ],
+  "pageIssues": [
+   "P5 COMPACT fits; P6 none; P8 correct"
+  ],
+  "correctedEntries": null,
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": null,
+  "nonForgeRoute": null,
+  "notes": ""
+ },
+ {
+  "page": "Selachimorpha Container#recipe1",
+  "kind": "new",
+  "dataVerdict": "ok",
+  "pageVerdict": "issue",
+  "wikiRevision": 3054065,
+  "findings": [
+   "Revision matches (3054065)",
+   "First recipe: Gift of the Survivors, Gift of the People, Gift of Castoran Mastery, Agaleus (heavy): matches (106712, 105804, 105649, 105738)",
+   "Fixed 1 container; wiki: 'acquire the account-bound legendary aquabreather Selachimorpha in all weights'",
+   "Gift of the Survivors / Gift of the People vendors present"
+  ],
+  "pageIssues": [
+   "P1: siblings differ only in Agaleus weight (heavy/medium/light); labels 'Agaleus (Heavy)' etc. tell it, and the output is the same container: fine",
+   "P6: Agaleus (account bound) has only an OTHER placeholder, so it shows '?'; wiki: Agaleus 'Contained in: Agaleus Container'",
+   "P6: inside Gift of Castoran Mastery, Obsidian Shard has empty acquisition though the wiki lists many vendors; Master's-style karma vendors missed again",
+   "P5 COMPACT_WITH_STEP fits (one crafted step: Gift of Castoran Mastery; the two gifts are vendor exchanges). P8: correct apart from the missing Agaleus/Obsidian Shard sources"
+  ],
+  "correctedEntries": null,
+  "acquisitionGaps": [
+   {
+    "itemId": 105738,
+    "name": "Agaleus",
+    "wiki": "Agaleus page: '=== Contained in === * {{item icon|Agaleus Container}}' (rev 3181187); account bound"
+   },
+   {
+    "itemId": 19925,
+    "name": "Obsidian Shard",
+    "wiki": "Obsidian Shard 'Sold by': Alaleh (Chalon Docks), BUY-4373 (Mistlock Observatory), Brass (Nettlemoor), Crystal Bloom Quartermaster, Ethall, Exalted Mastery Vendor ... (currency shown as icons; karma/other). Catalogue empty"
+   }
+  ],
+  "discontinued": null,
+  "statVariants": null,
+  "nonForgeRoute": "None; container only from the Forge.",
+  "notes": ""
+ },
+ {
+  "page": "Rusttooth#recipe1",
+  "kind": "new",
+  "dataVerdict": "ok",
+  "pageVerdict": "ok",
+  "wikiRevision": 2704635,
+  "findings": [
+   "Revision matches (2704635)",
+   "Ingredients match: 1 Eldritch Scroll, 10 Mystic Coin, 10 Steel Ingot, 10 Seasoned Wood Plank",
+   "Fixed 1 exotic sword, prefix carrion (fixed)",
+   "Leaves: Eldritch Scroll vendors (50 Spirit Shard) present; Mystic Coin, Steel Ingot, Seasoned Wood Plank TP-tradeable"
+  ],
+  "pageIssues": [
+   "P5 COMPACT fits; P6 none; P8 correct"
+  ],
+  "correctedEntries": null,
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": null,
+  "nonForgeRoute": "None on wiki (only Forge recipe).",
+  "notes": ""
+ },
+ {
+  "page": "Gold Fractal Harpoon#recipe1",
+  "kind": "new",
+  "dataVerdict": "ok",
+  "pageVerdict": "issue",
+  "wikiRevision": 2703006,
+  "findings": [
+   "Revision matches (2703006)",
+   "Ingredients match: 10 Golden Fractal Relic, 1 Fractal Harpoon, 100 Glob of Ectoplasm, 50 Stabilizing Matrix",
+   "Fixed 1, prefix selectable",
+   "Golden Fractal Relic vendor (BLING-9009) present; Ecto and Stabilizing Matrix TP-tradeable (Matrix has OTHER placeholder but no AccountBound)"
+  ],
+  "pageIssues": [
+   "P6: Fractal Harpoon (account-bound skin) has only an OTHER placeholder, so '?' shows; wiki: 'Fractal Weapon Crate (choice), Fractal Adept's Chest (chance), Fractal Initiate's Chest (chance)'",
+   "P5 COMPACT fits. P8 otherwise correct"
+  ],
+  "correctedEntries": null,
+  "acquisitionGaps": [
+   {
+    "itemId": 49269,
+    "name": "Fractal Harpoon",
+    "wiki": "Acquisition (SMW, prop=text): 'Fractal Weapon Crate (choice); Fractal Adept's Chest (chance); Fractal Initiate's Chest (chance)'"
+   }
+  ],
+  "discontinued": null,
+  "statVariants": null,
+  "nonForgeRoute": "Wiki has '{{contained in}}' (not checked); recipe is fixed so no misleading randomness.",
+  "notes": ""
+ },
+ {
+  "page": "Heavy Bone#recipe1",
+  "kind": "new",
+  "dataVerdict": "ok",
+  "pageVerdict": "ok",
+  "wikiRevision": 2110094,
+  "findings": [
+   "Revision matches (2110094)",
+   "Ingredients match: 50 Bone, 1 Heavy Bone, 5 Pile of Luminous Dust, 3 Philosopher's Stone",
+   "Range 7-40; tier 4 fine: 'tiers 1-4 ... 18.51' = catalogue mean"
+  ],
+  "pageIssues": [
+   "P5 COMPACT fits; P6 none; P8 correct"
+  ],
+  "correctedEntries": null,
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": null,
+  "nonForgeRoute": null,
+  "notes": ""
+ },
+ {
+  "page": "Celestial Infusion (Red)#infusion table 1 row 6",
+  "kind": "new",
+  "dataVerdict": "ok",
+  "pageVerdict": "issue",
+  "wikiRevision": 2754529,
+  "findings": [
+   "Revision matches (2754529)",
+   "Row 6: 25 Vicious Claw -> item 81792, stat Precision; shared ingredients 2 Integrated Fractal Matrix, 1 Anthology of Heroes: match (79230x2, 69953x1, 24351x25)",
+   "'(any)' input is real: wiki 'Once obtained, any infusion can be stat changed as follows: ... ingredient1 = 1 Celestial Infusion (Red)'",
+   "Amount fixed 1; stat-changing (any stat in -> Precision out)",
+   "Leaves: Integrated Fractal Matrix and Anthology of Heroes vendors present; Vicious Claw TP"
+  ],
+  "pageIssues": [
+   "P1: 8 siblings have pathLabel null ('Recipe N'); they differ in the stat ingredient and the output stat, and the label tells neither. Proposed label: 'Precision (25 Vicious Claw)'",
+   "P2: Celestial Infusion (Blue) row 6 and Abyssal Infusion row 6 share the fixed ingredients but take a different '(any)' infusion and give a different item: not a split random recipe; the match ignores the category ingredient",
+   "P6: category ingredient 'Celestial Infusion (Red)' is account bound with no price/origin, so '?' shows; it should read 'your current one (any stat)', source Celestial Infusion Chest",
+   "P8: player sees 'Celestial Infusion (Red)' in and 'Celestial Infusion (Red)' out with no stat named; misleading. Title/label must name the stat (Precision)",
+   "P5 COMPACT fits. P3 ok"
+  ],
+  "correctedEntries": null,
+  "acquisitionGaps": [
+   {
+    "itemId": 81792,
+    "name": "Celestial Infusion (Red) (category input, any stat)",
+    "wiki": "'== Acquisition == * {{item icon|Celestial Infusion Chest}}' ('obtained from Celestial Infusion Chests with the player's chosen stat bonus')"
+   }
+  ],
+  "discontinued": null,
+  "statVariants": [
+   {
+    "input": "any Celestial Infusion (Red)",
+    "ingredient": "150 Leaf Fossil",
+    "outputItemId": 85833,
+    "stat": "Concentration"
+   },
+   {
+    "input": "any Celestial Infusion (Red)",
+    "ingredient": "25 Powerful Venom Sac",
+    "outputItemId": 81927,
+    "stat": "Condition Damage"
+   },
+   {
+    "input": "any Celestial Infusion (Red)",
+    "ingredient": "150 Barbed Thorn",
+    "outputItemId": 85646,
+    "stat": "Expertise"
+   },
+   {
+    "input": "any Celestial Infusion (Red)",
+    "ingredient": "25 Elaborate Totem",
+    "outputItemId": 81814,
+    "stat": "Healing Power"
+   },
+   {
+    "input": "any Celestial Infusion (Red)",
+    "ingredient": "25 Vial of Powerful Blood",
+    "outputItemId": 81783,
+    "stat": "Power"
+   },
+   {
+    "input": "any Celestial Infusion (Red)",
+    "ingredient": "25 Vicious Claw",
+    "outputItemId": 81792,
+    "stat": "Precision"
+   },
+   {
+    "input": "any Celestial Infusion (Red)",
+    "ingredient": "25 Armored Scale",
+    "outputItemId": 82070,
+    "stat": "Toughness"
+   },
+   {
+    "input": "any Celestial Infusion (Red)",
+    "ingredient": "25 Ancient Bone",
+    "outputItemId": 82062,
+    "stat": "Vitality"
+   }
+  ],
+  "nonForgeRoute": "Celestial Infusion Chest gives the infusion with the player's chosen stat; the Forge is only for changing the stat later. Recipe is fixed, not random.",
+  "notes": ""
+ },
+ {
+  "page": "Gift of the Homesteader#recipe1",
+  "kind": "recheck",
+  "dataVerdict": "ok",
+  "pageVerdict": "issue",
+  "wikiRevision": null,
+  "findings": [
+   "Data checked in batch 2 (ok); page checks only"
+  ],
+  "pageIssues": [
+   "P6: 38 Mystic Clover (account bound) has only OTHER, so '?' and no price for the largest input",
+   "P6: Refined Homestead Metal/Fiber/Wood (account bound) are OTHER placeholders inside Gift of Embracing Refuge",
+   "P5 FULL fits (three gifts need crafting). P1-P4 n/a. P8: inputs/output right, cost incomplete"
+  ],
+  "correctedEntries": null,
+  "acquisitionGaps": [
+   {
+    "itemId": 19675,
+    "name": "Mystic Clover",
+    "wiki": "not fetched in this batch; batch 2 (b) reported Mystic Clover vendors missing. Catalogue OTHER only, account bound."
+   }
+  ],
+  "discontinued": null,
+  "statVariants": null,
+  "nonForgeRoute": null,
+  "notes": ""
+ },
+ {
+  "page": "Attuned Lunaria, Circle of the Moon (Infused)#recipe1",
+  "kind": "recheck",
+  "dataVerdict": "ok",
+  "pageVerdict": "issue",
+  "wikiRevision": null,
+  "findings": [
+   "Data checked in batch 2 (ok); page checks only"
+  ],
+  "pageIssues": [
+   "P1: two paths differ in inputs ('From Lunaria, Circle of the Moon (Infused)' vs 'From Attuned Lunaria, Circle of the Moon'); labels tell it: fine",
+   "P6: Agonized Essence (account bound) OTHER only -> '?' (batch-2 gap still open)",
+   "P6: in the step tree, Master's Salvage Kit is OTHER although sold for 5,600 karma by many vendors (Cin, King Reza, Priest Sazeer, ...); salvage kit + karma gap again",
+   "P5 COMPACT_WITH_STEP fits (one step: infuse Lunaria). P8 correct apart from the missing prices"
+  ],
+  "correctedEntries": null,
+  "acquisitionGaps": [
+   {
+    "itemId": 73381,
+    "name": "Agonized Essence",
+    "wiki": "batch 2: 'Can be bought inside the Fractals of the Mists once you have trained Agony Channeler'"
+   },
+   {
+    "itemId": 23043,
+    "name": "Master's Salvage Kit",
+    "wiki": "'Sold by the following for karma: ... Cin (Lakeside Bazaar) 5,600; King Reza 5,600; Priest Sazeer 5,600; ...'"
+   }
+  ],
+  "discontinued": null,
+  "statVariants": null,
+  "nonForgeRoute": null,
+  "notes": ""
+ },
+ {
+  "page": "Perfected Envoy Pants#recipe1",
+  "kind": "recheck",
+  "dataVerdict": "ok",
+  "pageVerdict": "issue",
+  "wikiRevision": null,
+  "findings": [
+   "Data checked in batch 2 (ok); page checks only"
+  ],
+  "pageIssues": [
+   "P6: Mystic Clover inside Gift of Prosperity has only OTHER -> '?'",
+   "P5 FULL fits. P8 correct: Refined Envoy Pants (ascended) + three gifts -> legendary pants; names differ so no confusion"
+  ],
+  "correctedEntries": null,
+  "acquisitionGaps": [
+   {
+    "itemId": 19675,
+    "name": "Mystic Clover",
+    "wiki": "not fetched in this batch; batch 2 (b) reported Mystic Clover vendors missing. Catalogue OTHER only, account bound."
+   }
+  ],
+  "discontinued": null,
+  "statVariants": null,
+  "nonForgeRoute": null,
+  "notes": ""
+ },
+ {
+  "page": "Gift of Mighty Prosperity#recipe1",
+  "kind": "recheck",
+  "dataVerdict": "ok",
+  "pageVerdict": "issue",
+  "wikiRevision": null,
+  "findings": [
+   "Data checked in batch 2 (ok); page checks only"
+  ],
+  "pageIssues": [
+   "P6: 9 Mystic Clover OTHER -> '?'; Hydrocatalytic Reagent (account bound, in Gift of Research) OTHER -> '?'",
+   "P5 FULL fits (Gift of Condensed Might, Gift of Research crafted). P8 correct apart from missing prices"
+  ],
+  "correctedEntries": null,
+  "acquisitionGaps": [
+   {
+    "itemId": 19675,
+    "name": "Mystic Clover",
+    "wiki": "not fetched in this batch; batch 2 (b) reported Mystic Clover vendors missing. Catalogue OTHER only, account bound."
+   },
+   {
+    "itemId": 95813,
+    "name": "Hydrocatalytic Reagent",
+    "wiki": "account bound; catalogue OTHER; source not fetched"
+   }
+  ],
+  "discontinued": null,
+  "statVariants": null,
+  "nonForgeRoute": null,
+  "notes": "Thermocatalytic Reagent is OTHER too but tradeable (TP price shows); wiki likely also lists a coin vendor, not checked."
+ },
+ {
+  "page": "Triumphant Hero's Raiment#recipe1",
+  "kind": "recheck",
+  "dataVerdict": "ok",
+  "pageVerdict": "issue",
+  "wikiRevision": null,
+  "findings": [
+   "Data checked in batch 2 (ok); page checks only"
+  ],
+  "pageIssues": [
+   "P8: input 81338 'Triumphant Hero's Raiment' (Ascended) and output 83036 'Triumphant Hero's Raiment' (Legendary) have the same name; the page must show rarity or the player reads 'X in -> X out'",
+   "P6: ascended input OTHER (batch-2 gap: Skirmish Supervisor), Mystic Clover, Gift of Battle, Legendary War Insight, Certificate of Honor/Heroics, Glob of Condensed Spirit Energy, Obsidian Shard, Mini Risen Priest of Balthazar: all account bound without origin -> many '?'",
+   "P5 FULL fits"
+  ],
+  "correctedEntries": null,
+  "acquisitionGaps": [
+   {
+    "itemId": 81338,
+    "name": "Triumphant Hero's Raiment (Ascended)",
+    "wiki": "batch 2: Skirmish Supervisor, 3 gold + 4 Grandmaster Tailor's Mark + 350 Claim Tickets + 250 Memory of Battle"
+   },
+   {
+    "itemId": 19675,
+    "name": "Mystic Clover",
+    "wiki": "not fetched in this batch; batch 2 (b) reported Mystic Clover vendors missing. Catalogue OTHER only, account bound."
+   },
+   {
+    "itemId": 83620,
+    "name": "Certificate of Honor",
+    "wiki": "500 Badges of Honor, Legendary Commander War Razor (Conflux page)"
+   },
+   {
+    "itemId": 84099,
+    "name": "Certificate of Heroics",
+    "wiki": "250 Testimony of Castoran Heroics, Legendary Commander War Razor"
+   },
+   {
+    "itemId": 83082,
+    "name": "Glob of Condensed Spirit Energy",
+    "wiki": "100 Spirit Shard, Legendary Commander War Razor / Ascended Armor League Vendor"
+   },
+   {
+    "itemId": 19678,
+    "name": "Gift of Battle",
+    "wiki": "Gift of Battle Item Reward Track"
+   },
+   {
+    "itemId": 19925,
+    "name": "Obsidian Shard",
+    "wiki": "many vendors (see Selachimorpha entry)"
+   }
+  ],
+  "discontinued": null,
+  "statVariants": null,
+  "nonForgeRoute": null,
+  "notes": ""
+ }
+]

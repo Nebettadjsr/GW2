@@ -1,0 +1,137 @@
+[
+ {
+  "itemId": 96083,
+  "name": "Gift of Dragon's End",
+  "kind": "OTHER",
+  "summary": "Reward for completing the Dragon's End map; also in Chest of the Jade Explorer",
+  "vendor": null,
+  "discontinued": null,
+  "wikiPage": "https://wiki.guildwars2.com/wiki/Gift_of_Dragon's_End"
+ },
+ {
+  "itemId": 96167,
+  "name": "Ring of Rebirth",
+  "kind": "ACHIEVEMENT",
+  "summary": "Reward from achievement End of Dragons: Act 5 Mastery",
+  "vendor": null,
+  "discontinued": null,
+  "wikiPage": "https://wiki.guildwars2.com/wiki/Ring_of_Rebirth"
+ },
+ {
+  "itemId": 96334,
+  "name": "Shark Tonic",
+  "kind": "OTHER",
+  "summary": "Trading Post",
+  "vendor": null,
+  "discontinued": null,
+  "wikiPage": "https://wiki.guildwars2.com/wiki/Shark_Tonic"
+ },
+ {
+  "itemId": 96410,
+  "name": "Stained Glass Shard",
+  "kind": "DROP",
+  "summary": "Dropped in Echovald Wilds after getting the Echovald Spire Backpiece; also Bounty of Echovald Wilds",
+  "vendor": null,
+  "discontinued": null,
+  "wikiPage": "https://wiki.guildwars2.com/wiki/Stained_Glass_Shard"
+ },
+ {
+  "itemId": 96837,
+  "name": "Thundershrimp Tonic",
+  "kind": "OTHER",
+  "summary": "Trading Post",
+  "vendor": null,
+  "discontinued": null,
+  "wikiPage": "https://wiki.guildwars2.com/wiki/Thundershrimp_Tonic"
+ },
+ {
+  "itemId": 96993,
+  "name": "Gift of Seitung Province",
+  "kind": "OTHER",
+  "summary": "Reward for completing the Seitung Province map; also in Chest of the Jade Explorer",
+  "vendor": null,
+  "discontinued": null,
+  "wikiPage": "https://wiki.guildwars2.com/wiki/Gift_of_Seitung_Province"
+ },
+ {
+  "itemId": 97129,
+  "name": "Antique Dragon's Drape",
+  "kind": "ACHIEVEMENT",
+  "summary": "Reward from collection Antique Canthan Armor Collector (tier 4)",
+  "vendor": null,
+  "discontinued": null,
+  "wikiPage": "https://wiki.guildwars2.com/wiki/Antique_Dragon's_Drape"
+ },
+ {
+  "itemId": 97232,
+  "name": "Gift of the Echovald Forest",
+  "kind": "OTHER",
+  "summary": "Reward for completing the Echovald Wilds map; also in Chest of the Jade Explorer",
+  "vendor": null,
+  "discontinued": null,
+  "wikiPage": "https://wiki.guildwars2.com/wiki/Gift_of_the_Echovald_Forest"
+ },
+ {
+  "itemId": 97501,
+  "name": "Hermit Crab Tonic",
+  "kind": "OTHER",
+  "summary": "Trading Post",
+  "vendor": null,
+  "discontinued": null,
+  "wikiPage": "https://wiki.guildwars2.com/wiki/Hermit_Crab_Tonic"
+ },
+ {
+  "itemId": 102367,
+  "name": "Salmon of Knowledge Backpiece",
+  "kind": "ACHIEVEMENT",
+  "summary": "Reward from achievement Mistburned Barrens Mastery",
+  "vendor": null,
+  "discontinued": null,
+  "wikiPage": "https://wiki.guildwars2.com/wiki/Salmon_of_Knowledge_Backpiece"
+ },
+ {
+  "itemId": 102848,
+  "name": "Valkyrie Bearkin War Helm",
+  "kind": "CONTAINER",
+  "summary": "From Bearkin War Helm Choice Box (choice), reward of Janthir Syntri Mastery achievement",
+  "vendor": null,
+  "discontinued": null,
+  "wikiPage": "https://wiki.guildwars2.com/wiki/Bearkin_War_Helm_Choice_Box"
+ },
+ {
+  "itemId": 103110,
+  "name": "Valkyrie Bearkin War Helm",
+  "kind": "CONTAINER",
+  "summary": "From Bearkin War Helm Choice Box (choice), reward of Janthir Syntri Mastery achievement",
+  "vendor": null,
+  "discontinued": null,
+  "wikiPage": "https://wiki.guildwars2.com/wiki/Bearkin_War_Helm_Choice_Box"
+ },
+ {
+  "itemId": 103257,
+  "name": "Valkyrie Bearkin War Helm",
+  "kind": "CONTAINER",
+  "summary": "From Bearkin War Helm Choice Box (choice), reward of Janthir Syntri Mastery achievement",
+  "vendor": null,
+  "discontinued": null,
+  "wikiPage": "https://wiki.guildwars2.com/wiki/Valkyrie_Bearkin_War_Helm_(heavy)"
+ },
+ {
+  "itemId": 103578,
+  "name": "Standing Stones Timepiece",
+  "kind": "ACHIEVEMENT",
+  "summary": "Reward from achievement Lowland Shore Mastery",
+  "vendor": null,
+  "discontinued": null,
+  "wikiPage": "https://wiki.guildwars2.com/wiki/Standing_Stones_Timepiece"
+ },
+ {
+  "itemId": 103766,
+  "name": "Memory of the Bearkin's Hunts",
+  "kind": "ACHIEVEMENT",
+  "summary": "Reward from achievement Klobjarne Geirr: Janthir Spear Kills (repeatable)",
+  "vendor": null,
+  "discontinued": null,
+  "wikiPage": "https://wiki.guildwars2.com/wiki/Memory_of_the_Bearkin's_Hunts"
+ }
+]

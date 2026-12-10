@@ -1,0 +1,303 @@
+[
+ {
+  "page": "Intricate Totem#recipe1",
+  "verdict": "ok",
+  "wikiRevision": 2661831,
+  "findings": [
+   "Revision same as catalogue (2661831).",
+   "Output Intricate Totem 24299; wiki `quantity = 7`, `upper quantity = 40`.",
+   "Mean 18.51 matches Mystic Forge/Material Promotion rev 3203734: 'Fine crafting materials ... Promotion of tiers 1-4 yield an average return of 18.51 items.'",
+   "Ingredients match: 50 Engraved Totem 24363, 1 Intricate Totem 24299, 5 Pile of Incandescent Dust 24276, 4 Philosopher's Stone 20796.",
+   "Philosopher's Stone (no own recipe) has vendor acquisition in the catalogue; account bound.",
+   "Local serves EXPECTED 7, mean 18.51, max 40, COMPACT: matches."
+  ],
+  "correctedEntries": null,
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": null,
+  "notes": "Engraved Totem and Incandescent Dust have their own recipes; also TP tradeable."
+ },
+ {
+  "page": "Mini Holographic Colossus#recipe1",
+  "verdict": "ok",
+  "wikiRevision": 2757411,
+  "findings": [
+   "Revision same (2757411).",
+   "Output 43428, no quantity on wiki = fixed 1.",
+   "Ingredients match: 1 each of 43427, 43426, 43425, 43429.",
+   "Ingredients have no own recipe; wiki: 'All four minis can be obtained from Dragon Coffers and all except the Risen Knight from Season 1 Memory Box'. No vendor. Catalogue OTHER is acceptable.",
+   "API: 43425/43426/43427 AccountBound; 43429 Risen Knight not AccountBound (NoSell only) so TP tradeable.",
+   "Local FIXED 1, COMPACT: matches."
+  ],
+  "correctedEntries": null,
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": null,
+  "notes": "Trivia says the Dragon Bash Mini Pack (3 of the minis) was gem store for a limited time; not marked historical."
+ },
+ {
+  "page": "Gift of Recollector of Memories#recipe1",
+  "verdict": "ok",
+  "wikiRevision": 3223345,
+  "findings": [
+   "Revision same (3223345).",
+   "Output 102342, fixed 1.",
+   "Ingredients match: 25 Tale of Adventure 96151, 1 Gift of Bones 71123, 1 Memory of the Bearkin's Hunts 103766, 1 Memory of the Bearkin's Victories 103833.",
+   "Tale of Adventure: story-step rewards, no vendor; TP tradeable (flags NoSalvage only). Catalogue OTHER acceptable.",
+   "Memory of the Bearkin's Hunts: 'acquired from the achievement \"Klobjarne Geirr: Janthir Spear Kills\"'. Catalogue kind is OTHER, not ACHIEVEMENT (minor).",
+   "Gift of Bones vendors in catalogue match wiki exactly (Lyhr 10 Glob, Ward Crafter Lucirae 1 Glob, + 50 Bone, 50 Heavy Bone, 100 Ancient Bone, 250 Large Bone).",
+   "Local FIXED 1, COMPACT_WITH_STEP: matches."
+  ],
+  "correctedEntries": null,
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": null,
+  "notes": "Wiki anomaly: the output itself is sold by a convenience vendor for 10 Tales of Adventure + 1 extra Glob of Ectoplasm, cheaper than the forge recipe. Gift of Bones: Lucirae 1 Glob vs Lyhr 10 Glob is what the wiki lists (possibly a wiki data error). Memory of the Bearkin's Victories page not fetched."
+ },
+ {
+  "page": "Recipe: Feast of Seaweed Salad#recipe1",
+  "verdict": "ok",
+  "wikiRevision": 2327159,
+  "findings": [
+   "Revision same (2327159).",
+   "Output 9772, fixed 1.",
+   "Ingredients match: 17 Bottle of Elonian Wine 19663, 50 Mystic Coin 19976, 20 Mystic Crystal 20799, 1 Bowl of Seaweed Salad 12471.",
+   "Mystic Coin: catalogue acquisition is OTHER placeholder while wiki 'Sold by' names vendors (see acquisitionGaps). TP tradeable.",
+   "Bottle of Elonian Wine and Mystic Crystal have vendor acquisitions in catalogue (costs not re-verified). Bowl of Seaweed Salad: CRAFTING (chef).",
+   "Local FIXED 1, FULL: matches."
+  ],
+  "correctedEntries": null,
+  "acquisitionGaps": [
+   {
+    "itemId": 19976,
+    "name": "Mystic Coin",
+    "wiki": "Manfred Njallson, 10 Magnetite Shard (limit 10/week); Super Adventure Box Weekly Trader, 5 Bauble Bubble (Super Adventure Festival, limit 3/week); Wizard's Vault (limit 60/season)"
+   }
+  ],
+  "discontinued": null,
+  "statVariants": null,
+  "notes": "Recipe correct; only the Mystic Coin acquisition is incomplete."
+ },
+ {
+  "page": "Charm of Brilliance#recipe1",
+  "verdict": "ok",
+  "wikiRevision": 2936322,
+  "findings": [
+   "Revision same (2936322).",
+   "Wiki: 'Combining any three Charms with a Philosopher's Stone will yield a random charm. There is a higher chance to obtain a charm not used in the recipe'.",
+   "Random item, 1 of 89103, 89216, 89258 (weighted, weights not stated).",
+   "Ingredients: 3 x category 'Charm (ingredient)' + 1 Philosopher's Stone 20796: match catalogue categoryIngredients count 3.",
+   "Local RANDOM_ITEM with the 3 possibleOutputs and category 'Charm (ingredient)': matches."
+  ],
+  "correctedEntries": null,
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": null,
+  "notes": "The page also has a 'Random Superior Rune' recipe marked `status = historical`; that is a different recipe, not this one."
+ },
+ {
+  "page": "Mystic Clover",
+  "verdict": "recheck",
+  "wikiRevision": 3223046,
+  "findings": [
+   "Not in catalogue recipes (excluded 'covered by the Mystic Clover reference', 3 rows); served from ForgeReferenceRecipes.java pinned to revision 3201851.",
+   "Current wiki revision is 3223046; action=compare 3201851->3223046 returns an empty diff, so the text is unchanged.",
+   "Wiki recipes match the reference: 1 Obsidian Shard 19925 + 1 Mystic Coin 19976 + 1 Glob of Ectoplasm 19721 + 6 Philosopher's Stone 20796 (quantity 1); 10/10/10 + 10 Mystic Crystal 20799 (quantity 10).",
+   "Output random: '1 Mystic Clover or other materials (random)'; 'estimated through drop research to be about 31%'; hidden average recipe `quantity = 0.31`.",
+   "Local serves both as REFERENCE_RANDOM, outputCount 0, ingredientKinds 4, but ingredientIds [] and ingredientNames [] for both entries."
+  ],
+  "correctedEntries": null,
+  "acquisitionGaps": [
+   {
+    "itemId": 19976,
+    "name": "Mystic Coin",
+    "wiki": "Manfred Njallson, 10 Magnetite Shard; Super Adventure Box Weekly Trader, 5 Bauble Bubble; Wizard's Vault"
+   }
+  ],
+  "discontinued": null,
+  "statVariants": null,
+  "notes": "Unclear: whether empty ingredientIds for the clover references is intended (ingredient search will not find them) or the same 'no ingredients served' defect seen for Platinum Ore in pilot 1. Also decide whether to bump the pinned revision to 3223046 (no text change). The wiki 0.31 mean is not served by design (no output claimed)."
+ },
+ {
+  "page": "Recipe: Major Rune of the Mad King#recipe2",
+  "verdict": "fixed",
+  "wikiRevision": 2329859,
+  "findings": [
+   "Revision same (2329859).",
+   "Decisive: 'the following item combination randomly creates 1 out of 12 possible recipe items: Recipe: Major Sigil of the Night, Recipe: Superior Sigil of the Night, Recipe: Major Rune of the Mad King and Recipe: Superior Rune of the Mad King. Each recipe item has 3 variants'. `quantity = 1`.",
+   "Catalogue and local say UNKNOWN_QUANTITY with one output 36049; correct is RANDOM_ITEM, count 1, 12 outputs.",
+   "Ingredients match: 250 Piece of Candy Corn 36041, 25 Chattering Skull 36060, 25 Nougat Center 36061, 25 Plastic Fangs 36059.",
+   "The catalogue holds the same combination 6 times (3604501, 3604601, 3604703, 3604902, 3606201, 3606301), all UNKNOWN_QUANTITY; only one should remain, the rest excluded as 'same random recipe as forge id ...' (Charm precedent).",
+   "6 output ids are missing from catalogue items: 36064, 36066, 36065, 36067, 36048, 36050 (all exist in the API).",
+   "Piece of Candy Corn: no vendor on wiki (gathered/contained/dropped); NoSell but not AccountBound, TP tradeable. Skull, Nougat, Fangs have own recipes."
+  ],
+  "correctedEntries": [
+   {
+    "forgeId": 3604902,
+    "page": "Recipe: Major Rune of the Mad King#recipe2",
+    "revision": 2329859,
+    "outputItemId": 36049,
+    "outputCount": 1,
+    "ingredients": [
+     [
+      36041,
+      250
+     ],
+     [
+      36060,
+      25
+     ],
+     [
+      36061,
+      25
+     ],
+     [
+      36059,
+      25
+     ]
+    ],
+    "outputKind": "RANDOM_ITEM",
+    "outputs": [
+     {
+      "itemId": 36045
+     },
+     {
+      "itemId": 36047
+     },
+     {
+      "itemId": 36049
+     },
+     {
+      "itemId": 36046
+     },
+     {
+      "itemId": 36048
+     },
+     {
+      "itemId": 36050
+     },
+     {
+      "itemId": 36062
+     },
+     {
+      "itemId": 36064
+     },
+     {
+      "itemId": 36066
+     },
+     {
+      "itemId": 36063
+     },
+     {
+      "itemId": 36065
+     },
+     {
+      "itemId": 36067
+     }
+    ]
+   }
+  ],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": null,
+  "notes": "Outputs: Major Rune of the Mad King 36045/36047/36049 (armorsmith/tailor/leatherworker per wiki), Superior Rune 36046/36048/36050, Major Sigil of the Night 36062/36064/36066, Superior Sigil of the Night 36063/36065/36067. Drop rates are on 'Halloween Upgrade Recipe Crafting/Drop rate' (not fetched). Which forge id hosts the single random entry is the generator's choice."
+ },
+ {
+  "page": "Chattering Skull#recipe7",
+  "verdict": "ok",
+  "wikiRevision": 2417274,
+  "findings": [
+   "Revision same (2417274).",
+   "Wiki `quantity = 45` with Mystic Salvage Kit, but page says 'Kits above Basic disburse their results in multiple groups of 2 or 3, and may produce a random quantity.' Mystic kit is above Basic, so UNKNOWN_QUANTITY with 45 shown is a faithful reading.",
+   "Ingredients match: 1 Mystic Salvage Kit 23045, 1 Trick-or-Treat Bag 36038, 26 Nougat Center 36061, 26 Plastic Fangs 36059.",
+   "Mystic Salvage Kit: catalogue acquisition [] but it has its own forge recipe; wiki lists no vendor (contained in Level-80 Boost Package). Account bound.",
+   "Trick-or-Treat Bag: no vendor on wiki; TP tradeable. Catalogue OTHER acceptable.",
+   "Local UNKNOWN_QUANTITY 45, COMPACT_WITH_STEP, pathLabel 'Mystic Salvage Kit + 26 x Nougat Center + 26 x Plastic Fangs': matches."
+  ],
+  "correctedEntries": null,
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": null,
+  "notes": "Mystic Salvage Kit recipe needs kits with all 25 uses remaining (wiki note)."
+ },
+ {
+  "page": "Endless Toy Soldier Tonic#recipe2",
+  "verdict": "fixed",
+  "wikiRevision": 2749686,
+  "findings": [
+   "Revision same (2749686).",
+   "Decisive (Endless Gift Dolyak Tonic rev 2749679): 'Combining any four of the five following tonics ... The Mystic Forge has a chance to produce an Endless Gift Dolyak Tonic, an Endless Toymaker's Tonic or the fifth tonic you didn't use as a material in the process.' Same on Endless Toymaker's Tonic rev 3013773; Toy Soldier page: 'Can also randomly be acquired from the Mystic forge recipe for the Endless Gift Dolyak Tonic and Endless Toymaker's Tonic'.",
+   "So this combination is RANDOM_ITEM, count 1, outputs 38119, 38121, 38115; not UNKNOWN_QUANTITY.",
+   "Ingredients match: 1 each of 38117, 38120, 38118, 38116.",
+   "Catalogue duplicate: Endless Gift Dolyak Tonic#recipe2 (3812102) has the same ingredients; should be excluded as 'same random recipe as forge id 3811902'.",
+   "Endless Toymaker's Tonic 38115 is missing from catalogue items.",
+   "Local UNKNOWN_QUANTITY 1, FULL: should be RANDOM_ITEM with 3 possibleOutputs."
+  ],
+  "correctedEntries": [
+   {
+    "forgeId": 3811902,
+    "page": "Endless Toy Soldier Tonic#recipe2",
+    "revision": 2749686,
+    "outputItemId": 38119,
+    "outputCount": 1,
+    "ingredients": [
+     [
+      38117,
+      1
+     ],
+     [
+      38120,
+      1
+     ],
+     [
+      38118,
+      1
+     ],
+     [
+      38116,
+      1
+     ]
+    ],
+    "outputKind": "RANDOM_ITEM",
+    "outputs": [
+     {
+      "itemId": 38119
+     },
+     {
+      "itemId": 38121
+     },
+     {
+      "itemId": 38115
+     }
+    ]
+   }
+  ],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": null,
+  "notes": "Same issue applies to the other four toy tonic #recipe2 entries (3811602, 3811702, 3811802, 3812002) and Gift Dolyak #recipe1/3/4/5 (out of my picks). The page's 'Historical recipes' (Toy Soldier Frame + Magic Glue etc., `status = historical`) are a different recipe; this one is current. Odds are not stated."
+ },
+ {
+  "page": "Gift of Aurene's Horn#recipe1",
+  "verdict": "ok",
+  "wikiRevision": 2540686,
+  "findings": [
+   "Revision same (2540686).",
+   "Output 96354, fixed 1.",
+   "Ingredients match: 1 Poem on Warhorns 96341, 100 Mystic Runestone 79418, 1 Gift of Research 97655, 1 Gift of the Mists 76427.",
+   "Mystic Runestone: catalogue acquisition is OTHER placeholder while wiki names vendors (see acquisitionGaps). Account bound, not TP.",
+   "Local FIXED 1, FULL: matches."
+  ],
+  "correctedEntries": null,
+  "acquisitionGaps": [
+   {
+    "itemId": 79418,
+    "name": "Mystic Runestone",
+    "wiki": "1 Gold coin from Miyani, Mystic Forge Attendant, Mystic Forge Keeper (all need mastery Scholar of Secrets; these three also offer it for 1 Icy Runestone), Acolyte of Balance Dexx, Astral Ward Agent Snarlcrow, Historian Meliza, Steward Brizio (heart vendors)"
+   }
+  ],
+  "discontinued": null,
+  "statVariants": null,
+  "notes": "Recipe correct; only Mystic Runestone acquisition is missing."
+ }
+]

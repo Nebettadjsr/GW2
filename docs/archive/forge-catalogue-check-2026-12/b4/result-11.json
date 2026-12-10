@@ -1,0 +1,573 @@
+[
+ {
+  "page": "Glacial Fragment#recipe1",
+  "kind": "new",
+  "unit": "Glacial Fragment [MATERIALS]",
+  "dataVerdict": "ok",
+  "pageVerdict": "ok",
+  "wikiRevision": 2217137,
+  "proposedLabel": "1 Glacial Fragment · Bottle of Elonian Wine",
+  "findings": [
+   "D1 revision matches",
+   "D2 fixed 1",
+   "D3 2 Glacial Sliver, 1 Bottle of Elonian Wine, 1 Pile of Radiant Dust, 1 Mystic Crystal - matches wiki",
+   "D4 Glacial Sliver and Pile of Radiant Dust TP-tradeable; Mystic Crystal vendor (3 spirit shards); Bottle of Elonian Wine vendor (25s 4c coin) / TP",
+   "D5 none",
+   "D6 none for the Forge (fixed promotion; also dropped/salvaged, not crafted)"
+  ],
+  "pageIssues": [
+   "P1 siblings differ in amount (2 vs 8 Glacial Sliver), the 4th ingredient (Wine vs Binding Agent) and output count; current label tells it",
+   "P5 COMPACT fits under variant C (all ingredients material storage or vendor)"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": null,
+  "nonForgeRoute": null,
+  "notes": ""
+ },
+ {
+  "page": "Glacial Fragment#recipe2",
+  "kind": "new",
+  "unit": "Glacial Fragment [MATERIALS]",
+  "dataVerdict": "ok",
+  "pageVerdict": "ok",
+  "wikiRevision": 2217137,
+  "proposedLabel": "4 Glacial Fragment · Mystic Binding Agent",
+  "findings": [
+   "D1 revision matches",
+   "D2 fixed 4",
+   "D3 8 Glacial Sliver, 1 Mystic Binding Agent, 1 Pile of Radiant Dust, 1 Mystic Crystal - matches wiki",
+   "D4 Glacial Sliver and Pile of Radiant Dust TP-tradeable; Mystic Crystal vendor (3 spirit shards); Mystic Binding Agent vendor (10 laurels), account bound",
+   "D5 none",
+   "D6 none for the Forge (fixed promotion; also dropped/salvaged, not crafted)"
+  ],
+  "pageIssues": [
+   "P1 siblings differ in amount (8 vs 2 Glacial Sliver), the 4th ingredient (Wine vs Binding Agent) and output count; current label tells it",
+   "P5 COMPACT fits under variant C (all ingredients material storage or vendor)"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": null,
+  "nonForgeRoute": null,
+  "notes": ""
+ },
+ {
+  "page": "Charged Core#recipe1",
+  "kind": "new",
+  "unit": "Charged Core [MATERIALS]",
+  "dataVerdict": "ok",
+  "pageVerdict": "ok",
+  "wikiRevision": 2871792,
+  "proposedLabel": "1 Charged Core · Bottle of Elonian Wine",
+  "findings": [
+   "D1 revision matches",
+   "D2 fixed 1",
+   "D3 2 Charged Shard, 1 Bottle of Elonian Wine, 1 Pile of Incandescent Dust, 1 Mystic Crystal - matches wiki",
+   "D4 Charged Shard and Pile of Incandescent Dust TP-tradeable; Mystic Crystal vendor (3 spirit shards); Bottle of Elonian Wine vendor (25s 4c coin) / TP",
+   "D5 none",
+   "D6 none for the Forge (fixed promotion; also dropped/salvaged, not crafted)"
+  ],
+  "pageIssues": [
+   "P1 siblings differ in amount (2 vs 4 Charged Shard), the 4th ingredient (Wine vs Binding Agent) and output count; current label tells it",
+   "P5 COMPACT fits under variant C (all ingredients material storage or vendor)"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": null,
+  "nonForgeRoute": null,
+  "notes": ""
+ },
+ {
+  "page": "Charged Core#recipe2",
+  "kind": "new",
+  "unit": "Charged Core [MATERIALS]",
+  "dataVerdict": "ok",
+  "pageVerdict": "ok",
+  "wikiRevision": 2871792,
+  "proposedLabel": "2 Charged Core · Mystic Binding Agent",
+  "findings": [
+   "D1 revision matches",
+   "D2 fixed 2",
+   "D3 4 Charged Shard, 1 Mystic Binding Agent, 1 Pile of Incandescent Dust, 1 Mystic Crystal - matches wiki",
+   "D4 Charged Shard and Pile of Incandescent Dust TP-tradeable; Mystic Crystal vendor (3 spirit shards); Mystic Binding Agent vendor (10 laurels), account bound",
+   "D5 none",
+   "D6 none for the Forge (fixed promotion; also dropped/salvaged, not crafted)"
+  ],
+  "pageIssues": [
+   "P1 siblings differ in amount (4 vs 2 Charged Shard), the 4th ingredient (Wine vs Binding Agent) and output count; current label tells it",
+   "P5 COMPACT fits under variant C (all ingredients material storage or vendor)"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": null,
+  "nonForgeRoute": null,
+  "notes": ""
+ },
+ {
+  "page": "Glacial Core#recipe1",
+  "kind": "new",
+  "unit": "Glacial Core [MATERIALS]",
+  "dataVerdict": "ok",
+  "pageVerdict": "ok",
+  "wikiRevision": 2631405,
+  "proposedLabel": "1 Glacial Core · Bottle of Elonian Wine",
+  "findings": [
+   "D1 revision matches",
+   "D2 fixed 1",
+   "D3 2 Glacial Shard, 1 Bottle of Elonian Wine, 1 Pile of Incandescent Dust, 1 Mystic Crystal - matches wiki",
+   "D4 Glacial Shard and Pile of Incandescent Dust TP-tradeable; Mystic Crystal vendor (3 spirit shards); Bottle of Elonian Wine vendor (25s 4c coin) / TP",
+   "D5 none",
+   "D6 none for the Forge (fixed promotion; also dropped/salvaged, not crafted)"
+  ],
+  "pageIssues": [
+   "P1 siblings differ in amount (2 vs 4 Glacial Shard), the 4th ingredient (Wine vs Binding Agent) and output count; current label tells it",
+   "P5 COMPACT fits under variant C (all ingredients material storage or vendor)"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": null,
+  "nonForgeRoute": null,
+  "notes": ""
+ },
+ {
+  "page": "Glacial Core#recipe2",
+  "kind": "new",
+  "unit": "Glacial Core [MATERIALS]",
+  "dataVerdict": "ok",
+  "pageVerdict": "ok",
+  "wikiRevision": 2631405,
+  "proposedLabel": "2 Glacial Core · Mystic Binding Agent",
+  "findings": [
+   "D1 revision matches",
+   "D2 fixed 2",
+   "D3 4 Glacial Shard, 1 Mystic Binding Agent, 1 Pile of Incandescent Dust, 1 Mystic Crystal - matches wiki",
+   "D4 Glacial Shard and Pile of Incandescent Dust TP-tradeable; Mystic Crystal vendor (3 spirit shards); Mystic Binding Agent vendor (10 laurels), account bound",
+   "D5 none",
+   "D6 none for the Forge (fixed promotion; also dropped/salvaged, not crafted)"
+  ],
+  "pageIssues": [
+   "P1 siblings differ in amount (4 vs 2 Glacial Shard), the 4th ingredient (Wine vs Binding Agent) and output count; current label tells it",
+   "P5 COMPACT fits under variant C (all ingredients material storage or vendor)"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": null,
+  "nonForgeRoute": null,
+  "notes": ""
+ },
+ {
+  "page": "Thin Leather Section#recipe1",
+  "kind": "new",
+  "unit": "Thin Leather Section [MATERIALS]",
+  "dataVerdict": "ok",
+  "pageVerdict": "ok",
+  "wikiRevision": 2293492,
+  "proposedLabel": null,
+  "findings": [
+   "D1 revision matches",
+   "D2 range 40-200, average 86.34 (catalogue meanSource WIKI, standard promotion table); wiki 'quantity'/'upper quantity' match",
+   "D3 250 Rawhide Leather Section, 1 Thin Leather Section, 5 Pile of Shimmering Dust, 1 Philosopher's Stone - matches wiki",
+   "D4 Rawhide Leather Section and Shimmering Dust TP-tradeable; Philosopher's Stone vendor (1 spirit shard)",
+   "D5 none",
+   "D6 none (gathered/dropped, no crafting recipe)"
+  ],
+  "pageIssues": [
+   "P1 one recipe, no dropdown",
+   "P5 COMPACT fits under variant C (the Forge-promotable ingredients are material storage)"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": null,
+  "nonForgeRoute": null,
+  "notes": ""
+ },
+ {
+  "page": "Vicious Fang#recipe1",
+  "kind": "new",
+  "unit": "Vicious Fang [MATERIALS]",
+  "dataVerdict": "ok",
+  "pageVerdict": "ok",
+  "wikiRevision": 2903215,
+  "proposedLabel": null,
+  "findings": [
+   "D1 revision matches",
+   "D2 range 5-12, average 6.91 (catalogue meanSource WIKI, standard promotion table); wiki 'quantity'/'upper quantity' match",
+   "D3 50 Large Fang, 1 Vicious Fang, 5 Pile of Crystalline Dust, 5 Philosopher's Stone - matches wiki",
+   "D4 Large Fang and Crystalline Dust TP-tradeable; Philosopher's Stone vendor (1 spirit shard)",
+   "D5 none",
+   "D6 none (gathered/dropped, no crafting recipe)"
+  ],
+  "pageIssues": [
+   "P1 one recipe, no dropdown",
+   "P5 COMPACT fits under variant C (the Forge-promotable ingredients are material storage)"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": null,
+  "nonForgeRoute": null,
+  "notes": ""
+ },
+ {
+  "page": "Ancient Wood Plank#recipe2",
+  "kind": "new",
+  "unit": "Ancient Wood Plank [MATERIALS]",
+  "dataVerdict": "ok",
+  "pageVerdict": "ok",
+  "wikiRevision": 2587236,
+  "proposedLabel": null,
+  "findings": [
+   "D1 revision matches",
+   "D2 range 10-40, average 18.92 (catalogue meanSource WIKI, standard promotion table); wiki 'quantity'/'upper quantity' match",
+   "D3 250 Elder Wood Plank, 1 Ancient Wood Plank, 5 Pile of Crystalline Dust, 10 Philosopher's Stone - matches wiki",
+   "D4 Elder Wood Plank and Crystalline Dust TP-tradeable; Philosopher's Stone vendor (1 spirit shard)",
+   "D5 none",
+   "D6 Refinement by artificer/huntsman/scribe/weaponsmith 400 from 3 Ancient Wood Log gives exactly 1; the Forge promotion is random 10-40"
+  ],
+  "pageIssues": [
+   "P1 one recipe, no dropdown",
+   "P5 COMPACT fits under variant C (the Forge-promotable ingredients are material storage)"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": null,
+  "nonForgeRoute": "Refinement by artificer/huntsman/scribe/weaponsmith 400 from 3 Ancient Wood Log gives exactly 1; the Forge promotion is random 10-40",
+  "notes": ""
+ },
+ {
+  "page": "Arrow Cart Blueprint#recipe1",
+  "kind": "new",
+  "unit": "Arrow Cart Blueprint [OTHER]",
+  "dataVerdict": "ok",
+  "pageVerdict": "ok",
+  "wikiRevision": 3024746,
+  "proposedLabel": "600 blueprints · 3 Pile of Recycled Siege Equipment",
+  "findings": [
+   "D1 revision matches",
+   "D2 fixed 600 (wiki 'quantity = 600')",
+   "D3 1 Arrow Cart Blueprint + 3 Pile of Recycled Siege Equipment - matches wiki (wiki lists the items one per slot)",
+   "D4 Pile of Recycled Siege Equipment: catalogue vendor entries (Caster, Ogre Hunter, Siege Master, Tlamatini) for 250 of any siege blueprint; not account bound (NoSell only). Arrow Cart Blueprint itself: not account bound, catalogue acquisition empty, wiki points to 'Arrow Cart Blueprints (guild storage)' and {{sold by}}",
+   "D5 none",
+   "D6 none for this exact amount"
+  ],
+  "pageIssues": [
+   "P1 siblings differ in the ingredient mix (1 blueprint + 3 piles vs 3 blueprints + 1 pile) and output count; current label tells it",
+   "P5 COMPACT fits (the blueprint is its own ingredient, a cycle; pile is a vendor item)"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": null,
+  "nonForgeRoute": null,
+  "notes": "Output contains the input item (self-cycle). Net effect: piles bought with 250 blueprints of any siege type convert to Arrow Cart blueprints."
+ },
+ {
+  "page": "Arrow Cart Blueprint#recipe2",
+  "kind": "new",
+  "unit": "Arrow Cart Blueprint [OTHER]",
+  "dataVerdict": "ok",
+  "pageVerdict": "ok",
+  "wikiRevision": 3024746,
+  "proposedLabel": "200 blueprints · 3 Arrow Cart Blueprint",
+  "findings": [
+   "D1 revision matches",
+   "D2 fixed 200 (wiki 'quantity = 200')",
+   "D3 3 Arrow Cart Blueprint + 1 Pile of Recycled Siege Equipment - matches wiki (wiki lists the items one per slot)",
+   "D4 Pile of Recycled Siege Equipment: catalogue vendor entries (Caster, Ogre Hunter, Siege Master, Tlamatini) for 250 of any siege blueprint; not account bound (NoSell only). Arrow Cart Blueprint itself: not account bound, catalogue acquisition empty, wiki points to 'Arrow Cart Blueprints (guild storage)' and {{sold by}}",
+   "D5 none",
+   "D6 none for this exact amount"
+  ],
+  "pageIssues": [
+   "P1 siblings differ in the ingredient mix (1 blueprint + 3 piles vs 3 blueprints + 1 pile) and output count; current label tells it",
+   "P5 COMPACT fits (the blueprint is its own ingredient, a cycle; pile is a vendor item)"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": null,
+  "nonForgeRoute": null,
+  "notes": "Output contains the input item (self-cycle). Net effect: piles bought with 250 blueprints of any siege type convert to Arrow Cart blueprints."
+ },
+ {
+  "page": "Dynamic Tempered Spinal Blades (Infused)#recipe1",
+  "kind": "new",
+  "unit": "Dynamic Tempered Spinal Blades (Infused) [OTHER]",
+  "dataVerdict": "ok",
+  "pageVerdict": "ok",
+  "wikiRevision": 2713588,
+  "proposedLabel": "Infuse colored · Dynamic Tempered Spinal Blades",
+  "findings": [
+   "D1 revision matches",
+   "D2 fixed 1 (ascended back item, selectable stats)",
+   "D3 1 Dynamic Tempered Spinal Blades, 10 Pile of Crystalline Dust, 1 Glob of Coagulated Mists Essence, 1 Gift of Ascension - matches wiki ('Infuse colored' recipe)",
+   "D4 Gift of Ascension vendor (Fractal Reliquary 25 Fractal Relics etc.); Dynamic Assault Knight Power Core vendor (Black Lion Commemorative Sprocket) and TP-tradeable; Crystalline Dust, Bottle of Elonian Wine TP; Glob of Coagulated Mists Essence account bound, catalogue acquisition empty",
+   "D5 none",
+   "D6 none (Forge only)"
+  ],
+  "pageIssues": [
+   "P1 siblings differ in the base back item; current 'From <item>' label tells it; wiki names the paths 'Infuse Colored' / 'Color Infused' / 'Color and Infuse' and calls recipe3 'the least expensive option'",
+   "P5 FULL fits under variant C (base item needs Forge steps: Dynamic TSB <- Tempered Spinal Blades <- Advanced Spinal Blades)"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [
+   {
+    "itemId": 38023,
+    "name": "Glob of Coagulated Mists Essence",
+    "wiki": "https://wiki.guildwars2.com/wiki/Glob_of_Coagulated_Mists_Essence ('Chance from any enemy inside Fractals of the Mists, scale 21-50'; account bound, material storage; catalogue acquisition empty, only Forge promotion/demotion)"
+   }
+  ],
+  "discontinued": null,
+  "statVariants": null,
+  "nonForgeRoute": null,
+  "notes": "Gift of Blades (in the TSB chain) has a VENDOR acquisition with empty cost - outside this unit's direct ingredients."
+ },
+ {
+  "page": "Dynamic Tempered Spinal Blades (Infused)#recipe2",
+  "kind": "new",
+  "unit": "Dynamic Tempered Spinal Blades (Infused) [OTHER]",
+  "dataVerdict": "ok",
+  "pageVerdict": "ok",
+  "wikiRevision": 2713588,
+  "proposedLabel": "Color infused · Tempered Spinal Blades (Infused)",
+  "findings": [
+   "D1 revision matches",
+   "D2 fixed 1 (ascended back item, selectable stats)",
+   "D3 1 Tempered Spinal Blades (Infused), 10 Dynamic Assault Knight Power Core, 10 Pile of Crystalline Dust, 4 Bottle of Elonian Wine - matches wiki ('Color infused' recipe)",
+   "D4 Gift of Ascension vendor (Fractal Reliquary 25 Fractal Relics etc.); Dynamic Assault Knight Power Core vendor (Black Lion Commemorative Sprocket) and TP-tradeable; Crystalline Dust, Bottle of Elonian Wine TP; Glob of Coagulated Mists Essence account bound, catalogue acquisition empty",
+   "D5 none",
+   "D6 none (Forge only)"
+  ],
+  "pageIssues": [
+   "P1 siblings differ in the base back item; current 'From <item>' label tells it; wiki names the paths 'Infuse Colored' / 'Color Infused' / 'Color and Infuse' and calls recipe3 'the least expensive option'",
+   "P5 FULL fits under variant C (base item needs Forge steps: TSB (Infused) <- Tempered Spinal Blades <- Advanced Spinal Blades)"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [
+   {
+    "itemId": 38023,
+    "name": "Glob of Coagulated Mists Essence",
+    "wiki": "https://wiki.guildwars2.com/wiki/Glob_of_Coagulated_Mists_Essence ('Chance from any enemy inside Fractals of the Mists, scale 21-50'; account bound, material storage; catalogue acquisition empty, only Forge promotion/demotion)"
+   }
+  ],
+  "discontinued": null,
+  "statVariants": null,
+  "nonForgeRoute": null,
+  "notes": "Gift of Blades (in the TSB chain) has a VENDOR acquisition with empty cost - outside this unit's direct ingredients."
+ },
+ {
+  "page": "Dynamic Tempered Spinal Blades (Infused)#recipe3",
+  "kind": "new",
+  "unit": "Dynamic Tempered Spinal Blades (Infused) [OTHER]",
+  "dataVerdict": "ok",
+  "pageVerdict": "ok",
+  "wikiRevision": 2713588,
+  "proposedLabel": "Color and infuse · Tempered Spinal Blades",
+  "findings": [
+   "D1 revision matches",
+   "D2 fixed 1 (ascended back item, selectable stats)",
+   "D3 1 Tempered Spinal Blades, 10 Dynamic Assault Knight Power Core, 1 Glob of Coagulated Mists Essence, 1 Gift of Ascension - matches wiki ('Color and infuse' recipe)",
+   "D4 Gift of Ascension vendor (Fractal Reliquary 25 Fractal Relics etc.); Dynamic Assault Knight Power Core vendor (Black Lion Commemorative Sprocket) and TP-tradeable; Crystalline Dust, Bottle of Elonian Wine TP; Glob of Coagulated Mists Essence account bound, catalogue acquisition empty",
+   "D5 none",
+   "D6 none (Forge only)"
+  ],
+  "pageIssues": [
+   "P1 siblings differ in the base back item; current 'From <item>' label tells it; wiki names the paths 'Infuse Colored' / 'Color Infused' / 'Color and Infuse' and calls recipe3 'the least expensive option'",
+   "P5 FULL fits under variant C (base item needs Forge steps: Tempered Spinal Blades <- Advanced Spinal Blades <- Quad Spinal Blades)"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [
+   {
+    "itemId": 38023,
+    "name": "Glob of Coagulated Mists Essence",
+    "wiki": "https://wiki.guildwars2.com/wiki/Glob_of_Coagulated_Mists_Essence ('Chance from any enemy inside Fractals of the Mists, scale 21-50'; account bound, material storage; catalogue acquisition empty, only Forge promotion/demotion)"
+   }
+  ],
+  "discontinued": null,
+  "statVariants": null,
+  "nonForgeRoute": null,
+  "notes": "Gift of Blades (in the TSB chain) has a VENDOR acquisition with empty cost - outside this unit's direct ingredients."
+ },
+ {
+  "page": "Crimson Condensed Ley-Line Essence#recipe1",
+  "kind": "new",
+  "unit": "Crimson Condensed Ley-Line Essence [OTHER]",
+  "dataVerdict": "ok",
+  "pageVerdict": "issue",
+  "wikiRevision": 2375786,
+  "proposedLabel": "From Azure · 2 Azure Condensed Ley-Line Essence",
+  "findings": [
+   "D1 revision matches",
+   "D2 fixed 1",
+   "D3 1 Pile of Glittering Dust, 2 Azure Condensed Ley-Line Essence, 1 Garnet Pebble, 1 Crystal Sliver - matches wiki",
+   "D4 Glittering Dust, Garnet Pebble, Crystal Sliver TP-tradeable (catalogue OTHER placeholder only, TP price covers it); Azure essence account bound, acquisition empty",
+   "D5 none",
+   "D6 Crimson is also gathered from Crimson Ley-Line Nodes; Forge recipe is a fixed colour swap, not random"
+  ],
+  "pageIssues": [
+   "P1 siblings differ only in the source colour; current label '2 x Azure ...' tells it",
+   "P5 FULL does not fit: the only Forge-made ingredient is Azure essence, whose Forge recipe is a colour-swap cycle (it is made from Crimson/other colours); under variant C cycles do not count, so COMPACT"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [
+   {
+    "itemId": 91224,
+    "name": "Azure Condensed Ley-Line Essence",
+    "wiki": "https://wiki.guildwars2.com/wiki/Azure_Condensed_Ley-Line_Essence (by analogy with the Crimson page: 'Mined from Crimson Ley-Line Nodes after defeating World bosses during the Destabilized Magic event'; account bound; catalogue acquisition empty, only colour-swap Forge cycle)"
+   }
+  ],
+  "discontinued": null,
+  "statVariants": null,
+  "nonForgeRoute": null,
+  "notes": ""
+ },
+ {
+  "page": "Crimson Condensed Ley-Line Essence#recipe2",
+  "kind": "new",
+  "unit": "Crimson Condensed Ley-Line Essence [OTHER]",
+  "dataVerdict": "ok",
+  "pageVerdict": "issue",
+  "wikiRevision": 2375786,
+  "proposedLabel": "From Emerald · 2 Emerald Condensed Ley-Line Essence",
+  "findings": [
+   "D1 revision matches",
+   "D2 fixed 1",
+   "D3 1 Pile of Glittering Dust, 2 Emerald Condensed Ley-Line Essence, 1 Garnet Pebble, 1 Crystal Sliver - matches wiki",
+   "D4 Glittering Dust, Garnet Pebble, Crystal Sliver TP-tradeable (catalogue OTHER placeholder only, TP price covers it); Emerald essence account bound, acquisition empty",
+   "D5 none",
+   "D6 Crimson is also gathered from Crimson Ley-Line Nodes; Forge recipe is a fixed colour swap, not random"
+  ],
+  "pageIssues": [
+   "P1 siblings differ only in the source colour; current label '2 x Emerald ...' tells it",
+   "P5 FULL does not fit: the only Forge-made ingredient is Emerald essence, whose Forge recipe is a colour-swap cycle (it is made from Crimson/other colours); under variant C cycles do not count, so COMPACT"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [
+   {
+    "itemId": 91222,
+    "name": "Emerald Condensed Ley-Line Essence",
+    "wiki": "https://wiki.guildwars2.com/wiki/Emerald_Condensed_Ley-Line_Essence (by analogy with the Crimson page: 'Mined from Crimson Ley-Line Nodes after defeating World bosses during the Destabilized Magic event'; account bound; catalogue acquisition empty, only colour-swap Forge cycle)"
+   }
+  ],
+  "discontinued": null,
+  "statVariants": null,
+  "nonForgeRoute": null,
+  "notes": ""
+ },
+ {
+  "page": "Crimson Condensed Ley-Line Essence#recipe3",
+  "kind": "new",
+  "unit": "Crimson Condensed Ley-Line Essence [OTHER]",
+  "dataVerdict": "ok",
+  "pageVerdict": "issue",
+  "wikiRevision": 2375786,
+  "proposedLabel": "From Saffron · 2 Saffron Condensed Ley-Line Essence",
+  "findings": [
+   "D1 revision matches",
+   "D2 fixed 1",
+   "D3 1 Pile of Glittering Dust, 2 Saffron Condensed Ley-Line Essence, 1 Garnet Pebble, 1 Crystal Sliver - matches wiki",
+   "D4 Glittering Dust, Garnet Pebble, Crystal Sliver TP-tradeable (catalogue OTHER placeholder only, TP price covers it); Saffron essence account bound, acquisition empty",
+   "D5 none",
+   "D6 Crimson is also gathered from Crimson Ley-Line Nodes; Forge recipe is a fixed colour swap, not random"
+  ],
+  "pageIssues": [
+   "P1 siblings differ only in the source colour; current label '2 x Saffron ...' tells it",
+   "P5 FULL does not fit: the only Forge-made ingredient is Saffron essence, whose Forge recipe is a colour-swap cycle (it is made from Crimson/other colours); under variant C cycles do not count, so COMPACT"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [
+   {
+    "itemId": 91171,
+    "name": "Saffron Condensed Ley-Line Essence",
+    "wiki": "https://wiki.guildwars2.com/wiki/Saffron_Condensed_Ley-Line_Essence (by analogy with the Crimson page: 'Mined from Crimson Ley-Line Nodes after defeating World bosses during the Destabilized Magic event'; account bound; catalogue acquisition empty, only colour-swap Forge cycle)"
+   }
+  ],
+  "discontinued": null,
+  "statVariants": null,
+  "nonForgeRoute": null,
+  "notes": ""
+ },
+ {
+  "page": "Attuned Blood Ruby Band (Infused)#recipe1",
+  "kind": "new",
+  "unit": "Attuned Blood Ruby Band (Infused) [OTHER]",
+  "dataVerdict": "ok",
+  "pageVerdict": "ok",
+  "wikiRevision": 2809834,
+  "proposedLabel": "Attune · Blood Ruby Band (Infused)",
+  "findings": [
+   "D1 revision matches",
+   "D2 fixed 1 (ascended ring, selectable stats)",
+   "D3 1 Blood Ruby Band (Infused), 1 Agonized Essence, 1 +1 Agony Infusion, 1 Philosopher's Stone - matches wiki (wiki writes '1 1 Agony Infusion')",
+   "D4 Agonized Essence vendor INFUZ-5959 24 silver coin (mastery Agony Channeler), catalogue only OTHER placeholder; +1 Agony Infusion vendor (Fractal Reliquary 25 relics) and TP; Philosopher's Stone vendor (1 spirit shard)",
+   "D5 none",
+   "D6 none (Forge only)"
+  ],
+  "pageIssues": [
+   "P1 siblings differ in the base ring (infused vs attuned) and the other ingredients; current 'From <ring>' label tells it",
+   "P5 COMPACT_WITH_STEP fits (one Forge step: Blood Ruby Band -> Blood Ruby Band (Infused) with mists essences, all material storage)"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [
+   {
+    "itemId": 73381,
+    "name": "Agonized Essence",
+    "wiki": "https://wiki.guildwars2.com/wiki/Agonized_Essence (sold by INFUZ-5959, Mistlock Sanctuary, 24 silver coin, requires mastery Agony Channeler; account bound; catalogue has only an OTHER placeholder)"
+   }
+  ],
+  "discontinued": null,
+  "statVariants": null,
+  "nonForgeRoute": null,
+  "notes": "The step's base Blood Ruby Band has VENDOR acquisition (Scholar Rakka) with empty cost."
+ },
+ {
+  "page": "Attuned Blood Ruby Band (Infused)#recipe2",
+  "kind": "new",
+  "unit": "Attuned Blood Ruby Band (Infused) [OTHER]",
+  "dataVerdict": "ok",
+  "pageVerdict": "ok",
+  "wikiRevision": 2809834,
+  "proposedLabel": "Infuse · Attuned Blood Ruby Band",
+  "findings": [
+   "D1 revision matches",
+   "D2 fixed 1 (ascended ring, selectable stats)",
+   "D3 1 Attuned Blood Ruby Band, 1 Shard of Crystallized Mists Essence, 3 Glob of Coagulated Mists Essence, 5 Vial of Condensed Mists Essence - matches wiki",
+   "D4 the three mists essences are account bound, material storage, catalogue acquisition empty (wiki: fractal drops)",
+   "D5 none",
+   "D6 none (Forge only)"
+  ],
+  "pageIssues": [
+   "P1 siblings differ in the base ring and the other ingredients; current label tells it",
+   "P5 COMPACT_WITH_STEP fits (one Forge step: Blood Ruby Band -> Attuned Blood Ruby Band with Agonized Essence, +1 Agony Infusion, Philosopher's Stone)"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [
+   {
+    "itemId": 38014,
+    "name": "Vial of Condensed Mists Essence",
+    "wiki": "https://wiki.guildwars2.com/wiki/Vial_of_Condensed_Mists_Essence ('Chance from any enemy inside Fractals of the Mists, scale 1+'; account bound, material storage; catalogue acquisition empty, only a Forge demotion)"
+   },
+   {
+    "itemId": 38023,
+    "name": "Glob of Coagulated Mists Essence",
+    "wiki": "https://wiki.guildwars2.com/wiki/Glob_of_Coagulated_Mists_Essence ('Chance from any enemy inside Fractals of the Mists, scale 21-50'; account bound, material storage; catalogue acquisition empty, only Forge promotion/demotion)"
+   },
+   {
+    "itemId": 38024,
+    "name": "Shard of Crystallized Mists Essence",
+    "wiki": "https://wiki.guildwars2.com/wiki/Shard_of_Crystallized_Mists_Essence ('Chance from any enemy inside Fractals of the Mists, scale 51-100'; account bound, material storage; catalogue acquisition empty, only a Forge promotion)"
+   }
+  ],
+  "discontinued": null,
+  "statVariants": null,
+  "nonForgeRoute": null,
+  "notes": "The step needs Agonized Essence (acquisition gap, see recipe1)."
+ }
+]

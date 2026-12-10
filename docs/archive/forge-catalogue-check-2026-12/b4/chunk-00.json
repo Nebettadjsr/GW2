@@ -1,0 +1,554 @@
+[
+ {
+  "unit": "Mithril Ingot [MATERIALS]",
+  "recipes": [
+   {
+    "page": "Mithril Ingot#recipe2",
+    "served": {
+     "name": "Mithril Ingot",
+     "category": "MATERIALS",
+     "outcome": "EXPECTED",
+     "outputCount": 40,
+     "expectedMean": "86.34",
+     "expectedMax": 190,
+     "detailLayout": "COMPACT",
+     "pathLabel": "250 × Darksteel Ingot + 5 × Pile of Luminous Dust + 6 × Philosopher's Stone",
+     "possibleOutputs": [],
+     "categoryIngredients": [],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Mithril_Ingot"
+    },
+    "ingredientIdsEmpty": true,
+    "wikiLinkTarget": "Mithril Ingot",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [
+     {
+      "page": "Mithril Ingot#recipe2",
+      "outputItemId": 19684,
+      "outcome": "EXPECTED",
+      "pathLabel": "250 × Darksteel Ingot + 5 × Pile of Luminous Dust + 6 × Philosopher's Stone"
+     },
+     {
+      "page": "Mithril Ingot#recipe3",
+      "outputItemId": 19684,
+      "outcome": "EXPECTED",
+      "pathLabel": "250 × Platinum Ingot + 5 × Pile of Incandescent Dust + 8 × Philosopher's Stone"
+     }
+    ],
+    "sameIngredientsElsewhere": [],
+    "otherTilesSameName": []
+   },
+   {
+    "page": "Mithril Ingot#recipe3",
+    "served": {
+     "name": "Mithril Ingot",
+     "category": "MATERIALS",
+     "outcome": "EXPECTED",
+     "outputCount": 40,
+     "expectedMean": "86.34",
+     "expectedMax": 190,
+     "detailLayout": "COMPACT",
+     "pathLabel": "250 × Platinum Ingot + 5 × Pile of Incandescent Dust + 8 × Philosopher's Stone",
+     "possibleOutputs": [],
+     "categoryIngredients": [],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Mithril_Ingot"
+    },
+    "ingredientIdsEmpty": true,
+    "wikiLinkTarget": "Mithril Ingot",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [
+     {
+      "page": "Mithril Ingot#recipe2",
+      "outputItemId": 19684,
+      "outcome": "EXPECTED",
+      "pathLabel": "250 × Darksteel Ingot + 5 × Pile of Luminous Dust + 6 × Philosopher's Stone"
+     },
+     {
+      "page": "Mithril Ingot#recipe3",
+      "outputItemId": 19684,
+      "outcome": "EXPECTED",
+      "pathLabel": "250 × Platinum Ingot + 5 × Pile of Incandescent Dust + 8 × Philosopher's Stone"
+     }
+    ],
+    "sameIngredientsElsewhere": [],
+    "otherTilesSameName": []
+   }
+  ]
+ },
+ {
+  "unit": "Recipe: Satchel of Hearty Noble Armor (Rare) [OTHER]",
+  "recipes": [
+   {
+    "page": "Recipe: Satchel of Hearty Noble Armor (Rare) (level 50)#recipe1",
+    "served": {
+     "name": "Recipe: Satchel of Hearty Noble Armor (Rare)",
+     "category": "OTHER",
+     "outcome": "FIXED",
+     "outputCount": 1,
+     "expectedMean": null,
+     "expectedMax": null,
+     "detailLayout": "FULL",
+     "pathLabel": null,
+     "possibleOutputs": [],
+     "categoryIngredients": [],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Recipe%3A_Satchel_of_Hearty_Noble_Armor_%28Rare%29"
+    },
+    "ingredientIdsEmpty": false,
+    "wikiLinkTarget": "Recipe: Satchel of Hearty Noble Armor (Rare)",
+    "wikiLinkMatchesPage": false,
+    "dropdownSiblings": [
+     {
+      "page": "Recipe: Satchel of Hearty Noble Armor (Rare) (level 50)#recipe1",
+      "outputItemId": 10207,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Recipe: Satchel of Hearty Noble Armor (Rare)#recipe1",
+      "outputItemId": 35544,
+      "outcome": "FIXED",
+      "pathLabel": null
+     }
+    ],
+    "sameIngredientsElsewhere": [],
+    "otherTilesSameName": []
+   },
+   {
+    "page": "Recipe: Satchel of Hearty Noble Armor (Rare)#recipe1",
+    "served": {
+     "name": "Recipe: Satchel of Hearty Noble Armor (Rare)",
+     "category": "OTHER",
+     "outcome": "FIXED",
+     "outputCount": 1,
+     "expectedMean": null,
+     "expectedMax": null,
+     "detailLayout": "FULL",
+     "pathLabel": null,
+     "possibleOutputs": [],
+     "categoryIngredients": [],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Recipe%3A_Satchel_of_Hearty_Noble_Armor_%28Rare%29"
+    },
+    "ingredientIdsEmpty": false,
+    "wikiLinkTarget": "Recipe: Satchel of Hearty Noble Armor (Rare)",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [
+     {
+      "page": "Recipe: Satchel of Hearty Noble Armor (Rare) (level 50)#recipe1",
+      "outputItemId": 10207,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Recipe: Satchel of Hearty Noble Armor (Rare)#recipe1",
+      "outputItemId": 35544,
+      "outcome": "FIXED",
+      "pathLabel": null
+     }
+    ],
+    "sameIngredientsElsewhere": [],
+    "otherTilesSameName": []
+   }
+  ]
+ },
+ {
+  "unit": "Quiver of Swift Flight [OTHER]",
+  "recipes": [
+   {
+    "page": "Quiver of Swift Flight#recipe1",
+    "served": {
+     "name": "Quiver of Swift Flight",
+     "category": "OTHER",
+     "outcome": "FIXED",
+     "outputCount": 1,
+     "expectedMean": null,
+     "expectedMax": null,
+     "detailLayout": "COMPACT",
+     "pathLabel": "Vial of Condensed Mists Essence",
+     "possibleOutputs": [],
+     "categoryIngredients": [],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Quiver_of_Swift_Flight"
+    },
+    "ingredientIdsEmpty": false,
+    "wikiLinkTarget": "Quiver of Swift Flight",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [
+     {
+      "page": "Quiver of Swift Flight#recipe1",
+      "outputItemId": 37008,
+      "outcome": "FIXED",
+      "pathLabel": "Vial of Condensed Mists Essence"
+     },
+     {
+      "page": "Quiver of Swift Flight#recipe2",
+      "outputItemId": 37008,
+      "outcome": "FIXED",
+      "pathLabel": "250 × Pile of Bloodstone Dust"
+     }
+    ],
+    "sameIngredientsElsewhere": [],
+    "otherTilesSameName": []
+   },
+   {
+    "page": "Quiver of Swift Flight#recipe2",
+    "served": {
+     "name": "Quiver of Swift Flight",
+     "category": "OTHER",
+     "outcome": "FIXED",
+     "outputCount": 1,
+     "expectedMean": null,
+     "expectedMax": null,
+     "detailLayout": "COMPACT",
+     "pathLabel": "250 × Pile of Bloodstone Dust",
+     "possibleOutputs": [],
+     "categoryIngredients": [],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Quiver_of_Swift_Flight"
+    },
+    "ingredientIdsEmpty": false,
+    "wikiLinkTarget": "Quiver of Swift Flight",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [
+     {
+      "page": "Quiver of Swift Flight#recipe1",
+      "outputItemId": 37008,
+      "outcome": "FIXED",
+      "pathLabel": "Vial of Condensed Mists Essence"
+     },
+     {
+      "page": "Quiver of Swift Flight#recipe2",
+      "outputItemId": 37008,
+      "outcome": "FIXED",
+      "pathLabel": "250 × Pile of Bloodstone Dust"
+     }
+    ],
+    "sameIngredientsElsewhere": [],
+    "otherTilesSameName": []
+   }
+  ]
+ },
+ {
+  "unit": "Empowered Boneskinner's Spine [WEAPONS]",
+  "recipes": [
+   {
+    "page": "Empowered Boneskinner's Spine#recipe1",
+    "served": {
+     "name": "Empowered Boneskinner's Spine",
+     "category": "WEAPONS",
+     "outcome": "FIXED",
+     "outputCount": 1,
+     "expectedMean": null,
+     "expectedMax": null,
+     "detailLayout": "FULL",
+     "pathLabel": "Boneskinner's Spine",
+     "possibleOutputs": [],
+     "categoryIngredients": [],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Empowered_Boneskinner%27s_Spine"
+    },
+    "ingredientIdsEmpty": false,
+    "wikiLinkTarget": "Empowered Boneskinner's Spine",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [
+     {
+      "page": "Empowered Boneskinner's Spine#recipe1",
+      "outputItemId": 93872,
+      "outcome": "FIXED",
+      "pathLabel": "Boneskinner's Spine"
+     },
+     {
+      "page": "Empowered Boneskinner's Spine#recipe2",
+      "outputItemId": 93872,
+      "outcome": "FIXED",
+      "pathLabel": "Boneskinner Spine Remnant"
+     }
+    ],
+    "sameIngredientsElsewhere": [],
+    "otherTilesSameName": []
+   },
+   {
+    "page": "Empowered Boneskinner's Spine#recipe2",
+    "served": {
+     "name": "Empowered Boneskinner's Spine",
+     "category": "WEAPONS",
+     "outcome": "FIXED",
+     "outputCount": 1,
+     "expectedMean": null,
+     "expectedMax": null,
+     "detailLayout": "COMPACT_WITH_STEP",
+     "pathLabel": "Boneskinner Spine Remnant",
+     "possibleOutputs": [],
+     "categoryIngredients": [],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Empowered_Boneskinner%27s_Spine"
+    },
+    "ingredientIdsEmpty": false,
+    "wikiLinkTarget": "Empowered Boneskinner's Spine",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [
+     {
+      "page": "Empowered Boneskinner's Spine#recipe1",
+      "outputItemId": 93872,
+      "outcome": "FIXED",
+      "pathLabel": "Boneskinner's Spine"
+     },
+     {
+      "page": "Empowered Boneskinner's Spine#recipe2",
+      "outputItemId": 93872,
+      "outcome": "FIXED",
+      "pathLabel": "Boneskinner Spine Remnant"
+     }
+    ],
+    "sameIngredientsElsewhere": [],
+    "otherTilesSameName": []
+   }
+  ]
+ },
+ {
+  "unit": "Large Claw [MATERIALS]",
+  "recipes": [
+   {
+    "page": "Large Claw#recipe1",
+    "served": {
+     "name": "Large Claw",
+     "category": "MATERIALS",
+     "outcome": "EXPECTED",
+     "outputCount": 7,
+     "expectedMean": "18.51",
+     "expectedMax": 40,
+     "detailLayout": "COMPACT",
+     "pathLabel": null,
+     "possibleOutputs": [],
+     "categoryIngredients": [],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Large_Claw"
+    },
+    "ingredientIdsEmpty": true,
+    "wikiLinkTarget": "Large Claw",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [],
+    "sameIngredientsElsewhere": [],
+    "otherTilesSameName": []
+   }
+  ]
+ },
+ {
+  "unit": "Triforge Pendant [OTHER]",
+  "recipes": [
+   {
+    "page": "Triforge Pendant#recipe1",
+    "served": {
+     "name": "Triforge Pendant",
+     "category": "OTHER",
+     "outcome": "FIXED",
+     "outputCount": 1,
+     "expectedMean": null,
+     "expectedMax": null,
+     "detailLayout": "FULL",
+     "pathLabel": null,
+     "possibleOutputs": [],
+     "categoryIngredients": [],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Triforge_Pendant"
+    },
+    "ingredientIdsEmpty": false,
+    "wikiLinkTarget": "Triforge Pendant",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [
+     {
+      "page": "Triforge Pendant#recipe1",
+      "outputItemId": 23095,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Triforge Pendant (ascended)#recipe1",
+      "outputItemId": 39341,
+      "outcome": "FIXED",
+      "pathLabel": null
+     }
+    ],
+    "sameIngredientsElsewhere": [],
+    "otherTilesSameName": []
+   },
+   {
+    "page": "Triforge Pendant (ascended)#recipe1",
+    "served": {
+     "name": "Triforge Pendant",
+     "category": "OTHER",
+     "outcome": "FIXED",
+     "outputCount": 1,
+     "expectedMean": null,
+     "expectedMax": null,
+     "detailLayout": "FULL",
+     "pathLabel": null,
+     "possibleOutputs": [],
+     "categoryIngredients": [],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Triforge_Pendant"
+    },
+    "ingredientIdsEmpty": false,
+    "wikiLinkTarget": "Triforge Pendant",
+    "wikiLinkMatchesPage": false,
+    "dropdownSiblings": [
+     {
+      "page": "Triforge Pendant#recipe1",
+      "outputItemId": 23095,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Triforge Pendant (ascended)#recipe1",
+      "outputItemId": 39341,
+      "outcome": "FIXED",
+      "pathLabel": null
+     }
+    ],
+    "sameIngredientsElsewhere": [],
+    "otherTilesSameName": []
+   }
+  ]
+ },
+ {
+  "unit": "Recipe: Satchel of Valkyrie Noble Armor (Rare) [OTHER]",
+  "recipes": [
+   {
+    "page": "Recipe: Satchel of Valkyrie Noble Armor (Rare) (level 65)#recipe1",
+    "served": {
+     "name": "Recipe: Satchel of Valkyrie Noble Armor (Rare)",
+     "category": "OTHER",
+     "outcome": "FIXED",
+     "outputCount": 1,
+     "expectedMean": null,
+     "expectedMax": null,
+     "detailLayout": "FULL",
+     "pathLabel": null,
+     "possibleOutputs": [],
+     "categoryIngredients": [],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Recipe%3A_Satchel_of_Valkyrie_Noble_Armor_%28Rare%29"
+    },
+    "ingredientIdsEmpty": false,
+    "wikiLinkTarget": "Recipe: Satchel of Valkyrie Noble Armor (Rare)",
+    "wikiLinkMatchesPage": false,
+    "dropdownSiblings": [
+     {
+      "page": "Recipe: Satchel of Valkyrie Noble Armor (Rare) (level 65)#recipe1",
+      "outputItemId": 10221,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Recipe: Satchel of Valkyrie Noble Armor (Rare)#recipe1",
+      "outputItemId": 10247,
+      "outcome": "FIXED",
+      "pathLabel": null
+     }
+    ],
+    "sameIngredientsElsewhere": [],
+    "otherTilesSameName": []
+   },
+   {
+    "page": "Recipe: Satchel of Valkyrie Noble Armor (Rare)#recipe1",
+    "served": {
+     "name": "Recipe: Satchel of Valkyrie Noble Armor (Rare)",
+     "category": "OTHER",
+     "outcome": "FIXED",
+     "outputCount": 1,
+     "expectedMean": null,
+     "expectedMax": null,
+     "detailLayout": "FULL",
+     "pathLabel": null,
+     "possibleOutputs": [],
+     "categoryIngredients": [],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Recipe%3A_Satchel_of_Valkyrie_Noble_Armor_%28Rare%29"
+    },
+    "ingredientIdsEmpty": false,
+    "wikiLinkTarget": "Recipe: Satchel of Valkyrie Noble Armor (Rare)",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [
+     {
+      "page": "Recipe: Satchel of Valkyrie Noble Armor (Rare) (level 65)#recipe1",
+      "outputItemId": 10221,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Recipe: Satchel of Valkyrie Noble Armor (Rare)#recipe1",
+      "outputItemId": 10247,
+      "outcome": "FIXED",
+      "pathLabel": null
+     }
+    ],
+    "sameIngredientsElsewhere": [],
+    "otherTilesSameName": []
+   }
+  ]
+ },
+ {
+  "unit": "Recipe: Satchel of Cleric's Noble Armor (Rare) [OTHER]",
+  "recipes": [
+   {
+    "page": "Recipe: Satchel of Cleric's Noble Armor (Rare)#recipe1",
+    "served": {
+     "name": "Recipe: Satchel of Cleric's Noble Armor (Rare)",
+     "category": "OTHER",
+     "outcome": "FIXED",
+     "outputCount": 1,
+     "expectedMean": null,
+     "expectedMax": null,
+     "detailLayout": "FULL",
+     "pathLabel": null,
+     "possibleOutputs": [],
+     "categoryIngredients": [],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Recipe%3A_Satchel_of_Cleric%27s_Noble_Armor_%28Rare%29"
+    },
+    "ingredientIdsEmpty": false,
+    "wikiLinkTarget": "Recipe: Satchel of Cleric's Noble Armor (Rare)",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [
+     {
+      "page": "Recipe: Satchel of Cleric's Noble Armor (Rare)#recipe1",
+      "outputItemId": 10217,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Recipe: Satchel of Cleric's Noble Armor (Rare) (level 65)#recipe1",
+      "outputItemId": 10243,
+      "outcome": "FIXED",
+      "pathLabel": null
+     }
+    ],
+    "sameIngredientsElsewhere": [],
+    "otherTilesSameName": []
+   },
+   {
+    "page": "Recipe: Satchel of Cleric's Noble Armor (Rare) (level 65)#recipe1",
+    "served": {
+     "name": "Recipe: Satchel of Cleric's Noble Armor (Rare)",
+     "category": "OTHER",
+     "outcome": "FIXED",
+     "outputCount": 1,
+     "expectedMean": null,
+     "expectedMax": null,
+     "detailLayout": "FULL",
+     "pathLabel": null,
+     "possibleOutputs": [],
+     "categoryIngredients": [],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Recipe%3A_Satchel_of_Cleric%27s_Noble_Armor_%28Rare%29"
+    },
+    "ingredientIdsEmpty": false,
+    "wikiLinkTarget": "Recipe: Satchel of Cleric's Noble Armor (Rare)",
+    "wikiLinkMatchesPage": false,
+    "dropdownSiblings": [
+     {
+      "page": "Recipe: Satchel of Cleric's Noble Armor (Rare)#recipe1",
+      "outputItemId": 10217,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Recipe: Satchel of Cleric's Noble Armor (Rare) (level 65)#recipe1",
+      "outputItemId": 10243,
+      "outcome": "FIXED",
+      "pathLabel": null
+     }
+    ],
+    "sameIngredientsElsewhere": [],
+    "otherTilesSameName": []
+   }
+  ]
+ }
+]

@@ -1,0 +1,818 @@
+[
+ {
+  "unit": "Eggnog Helmet [ARMOR]",
+  "page": "Eggnog Helmet (heavy)#recipe1",
+  "kind": "new",
+  "dataVerdict": "ok",
+  "pageVerdict": "issue",
+  "wikiRevision": 3011612,
+  "proposedLabel": "Heavy · Warrior/Guardian/Revenant character",
+  "findings": [
+   "Revision 3011612 matches.",
+   "Fixed 1 (id 86461); 50 Mug of Eggnog, 1 Snow Diamond, 1 Superior Sigil of Mischief, 1 Gift of Wood match wiki.",
+   "Weight is set by the class of the character using the Forge; wiki: 'Made if the character putting the items into the Mystic Forge is a heavy class'.",
+   "D4: Mug of Eggnog, Snow Diamond TP-tradeable (no AccountBound/NoSell on Eggnog; Snow Diamond NoSell only blocks vendor sale); Sigil (Artificer) and Gift of Wood (Huntsman/Artificer/Weaponsmith) are discipline crafts."
+  ],
+  "pageIssues": [
+   "P1: the 3 siblings have identical ingredients and differ only in armor weight; labels are null ('Recipe N'), so nothing tells the player the weight follows the character's class, not a choice.",
+   "P8: a player may think the dropdown lets him pick the weight; the page should say the character's class decides it (all three unlock the skin for every weight)."
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": "Selectable stats (prefix selection bringer, giver3a); not a dropdown difference.",
+  "nonForgeRoute": "None; Forge only.",
+  "notes": "P5: variant C gives COMPACT (no Forge-made ingredient), fits. P2: sameIngredientsElsewhere are the 3 weights, deterministic by class, not one random recipe. Wiki link 'Eggnog Helmet' is covered by the page-title link rule."
+ },
+ {
+  "unit": "Eggnog Helmet [ARMOR]",
+  "page": "Eggnog Helmet (light)#recipe1",
+  "kind": "new",
+  "dataVerdict": "ok",
+  "pageVerdict": "issue",
+  "wikiRevision": 3011610,
+  "proposedLabel": "Light · Elementalist/Necromancer/Mesmer character",
+  "findings": [
+   "Revision 3011610 matches.",
+   "Fixed 1 (id 86538); 50 Mug of Eggnog, 1 Snow Diamond, 1 Superior Sigil of Mischief, 1 Gift of Wood match wiki.",
+   "Weight is set by the class of the character using the Forge; wiki: 'Made if the character putting the items into the Mystic Forge is a light class'.",
+   "D4: Mug of Eggnog, Snow Diamond TP-tradeable (no AccountBound/NoSell on Eggnog; Snow Diamond NoSell only blocks vendor sale); Sigil (Artificer) and Gift of Wood (Huntsman/Artificer/Weaponsmith) are discipline crafts."
+  ],
+  "pageIssues": [
+   "P1: the 3 siblings have identical ingredients and differ only in armor weight; labels are null ('Recipe N'), so nothing tells the player the weight follows the character's class, not a choice.",
+   "P8: a player may think the dropdown lets him pick the weight; the page should say the character's class decides it (all three unlock the skin for every weight)."
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": "Selectable stats (prefix selection bringer, giver3a); not a dropdown difference.",
+  "nonForgeRoute": "None; Forge only.",
+  "notes": "P5: variant C gives COMPACT (no Forge-made ingredient), fits. P2: sameIngredientsElsewhere are the 3 weights, deterministic by class, not one random recipe. Wiki link 'Eggnog Helmet' is covered by the page-title link rule."
+ },
+ {
+  "unit": "Eggnog Helmet [ARMOR]",
+  "page": "Eggnog Helmet (medium)#recipe1",
+  "kind": "new",
+  "dataVerdict": "ok",
+  "pageVerdict": "issue",
+  "wikiRevision": 3011611,
+  "proposedLabel": "Medium · Thief/Ranger/Engineer character",
+  "findings": [
+   "Revision 3011611 matches.",
+   "Fixed 1 (id 86652); 50 Mug of Eggnog, 1 Snow Diamond, 1 Superior Sigil of Mischief, 1 Gift of Wood match wiki.",
+   "Weight is set by the class of the character using the Forge; wiki: 'Made if the character putting the items into the Mystic Forge is a medium class'.",
+   "D4: Mug of Eggnog, Snow Diamond TP-tradeable (no AccountBound/NoSell on Eggnog; Snow Diamond NoSell only blocks vendor sale); Sigil (Artificer) and Gift of Wood (Huntsman/Artificer/Weaponsmith) are discipline crafts."
+  ],
+  "pageIssues": [
+   "P1: the 3 siblings have identical ingredients and differ only in armor weight; labels are null ('Recipe N'), so nothing tells the player the weight follows the character's class, not a choice.",
+   "P8: a player may think the dropdown lets him pick the weight; the page should say the character's class decides it (all three unlock the skin for every weight)."
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": "Selectable stats (prefix selection bringer, giver3a); not a dropdown difference.",
+  "nonForgeRoute": "None; Forge only.",
+  "notes": "P5: variant C gives COMPACT (no Forge-made ingredient), fits. P2: sameIngredientsElsewhere are the 3 weights, deterministic by class, not one random recipe. Wiki link 'Eggnog Helmet' is covered by the page-title link rule."
+ },
+ {
+  "unit": "Attuned Assaulter's Woven Band (Infused) [OTHER]",
+  "page": "Attuned Assaulter's Woven Band (Infused)#recipe1",
+  "kind": "new",
+  "dataVerdict": "ok",
+  "pageVerdict": "ok",
+  "wikiRevision": 2700644,
+  "proposedLabel": "Infused ring first · Agonized Essence",
+  "findings": [
+   "Revision 2700644 matches.",
+   "Fixed 1; 1 Assaulter's Woven Band (Infused), 1 Agonized Essence, 1 +1 Agony Infusion, 1 Philosopher's Stone match wiki.",
+   "Siblings differ in route (infused ring + Agonized Essence vs attuned ring + Mists essences); current label tells it."
+  ],
+  "pageIssues": [
+   "P5: COMPACT_WITH_STEP fits (only the infused ring needs one Forge step)."
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": "Selectable stats (all assaulter), kept.",
+  "nonForgeRoute": "None.",
+  "notes": "Agonized Essence origin gap is already known."
+ },
+ {
+  "unit": "Attuned Assaulter's Woven Band (Infused) [OTHER]",
+  "page": "Attuned Assaulter's Woven Band (Infused)#recipe2",
+  "kind": "new",
+  "dataVerdict": "ok",
+  "pageVerdict": "ok",
+  "wikiRevision": 2700644,
+  "proposedLabel": "Attuned ring first · Mists essences",
+  "findings": [
+   "Revision 2700644 matches.",
+   "Fixed 1; 1 Attuned Assaulter's Woven Band, 1 Shard of Crystallized, 3 Glob of Coagulated, 5 Vial of Condensed Mists Essence match wiki."
+  ],
+  "pageIssues": [
+   "P5: fits (attuned ring is the one step; essence promotion/demotion is a cycle)."
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": "Selectable stats (all assaulter), kept.",
+  "nonForgeRoute": "None.",
+  "notes": "Mists essences origin gap is already known."
+ },
+ {
+  "unit": "Corrupted Core [MATERIALS]",
+  "page": "Corrupted Core#recipe1",
+  "kind": "new",
+  "dataVerdict": "ok",
+  "pageVerdict": "ok",
+  "wikiRevision": 1858784,
+  "proposedLabel": "1 Core · Bottle of Elonian Wine",
+  "findings": [
+   "Revision 1858784 matches.",
+   "Fixed 1 (Promotion, no quantity); 2 Corrupted Shard, 1 Bottle of Elonian Wine, 1 Pile of Incandescent Dust, 1 Mystic Crystal match wiki.",
+   "Siblings differ in Wine vs Mystic Binding Agent, shard count (2 vs 4) and output (1 vs 2); current label names the ingredients but not the output count."
+  ],
+  "pageIssues": [
+   "P5: COMPACT fits (shard and dust are material storage)."
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": null,
+  "nonForgeRoute": "None (chests/drops, not a craft).",
+  "notes": ""
+ },
+ {
+  "unit": "Corrupted Core [MATERIALS]",
+  "page": "Corrupted Core#recipe2",
+  "kind": "new",
+  "dataVerdict": "ok",
+  "pageVerdict": "ok",
+  "wikiRevision": 1858784,
+  "proposedLabel": "2 Cores · Mystic Binding Agent",
+  "findings": [
+   "Revision 1858784 matches.",
+   "Fixed 2 (wiki 'quantity = 2'); 4 Corrupted Shard, 1 Mystic Binding Agent, 1 Pile of Incandescent Dust, 1 Mystic Crystal match wiki."
+  ],
+  "pageIssues": [
+   "P5: COMPACT fits."
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": null,
+  "nonForgeRoute": "None.",
+  "notes": ""
+ },
+ {
+  "unit": "Amalgamated Gemstone [MATERIALS]",
+  "page": "Amalgamated Gemstone/Recipes#recipe26",
+  "kind": "new",
+  "dataVerdict": "known",
+  "pageVerdict": "known",
+  "wikiRevision": 3104514,
+  "proposedLabel": "75 Crest of the Assassin",
+  "findings": [
+   "Revision 3104514 matches.",
+   "Ingredients 5 Glob of Ectoplasm + 3x25 Crest of the Assassin (=75) match wiki block 26; wiki 'quantity = 10 | upper quantity = 25'."
+  ],
+  "pageIssues": [],
+  "correctedEntries": [],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": null,
+  "nonForgeRoute": "None.",
+  "notes": "Amalgamated Gemstone amount/label issues are already known; not re-reported."
+ },
+ {
+  "unit": "Amalgamated Gemstone [MATERIALS]",
+  "page": "Amalgamated Gemstone/Recipes#recipe27",
+  "kind": "new",
+  "dataVerdict": "known",
+  "pageVerdict": "known",
+  "wikiRevision": 3104514,
+  "proposedLabel": "75 Crest of the Magi",
+  "findings": [
+   "Revision 3104514 matches.",
+   "Ingredients 5 Glob of Ectoplasm + 3x25 Crest of the Magi (=75) match wiki block 27; wiki 'quantity = 10 | upper quantity = 25'."
+  ],
+  "pageIssues": [],
+  "correctedEntries": [],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": null,
+  "nonForgeRoute": "None.",
+  "notes": "Amalgamated Gemstone amount/label issues are already known; not re-reported."
+ },
+ {
+  "unit": "Amalgamated Gemstone [MATERIALS]",
+  "page": "Amalgamated Gemstone/Recipes#recipe28",
+  "kind": "new",
+  "dataVerdict": "known",
+  "pageVerdict": "known",
+  "wikiRevision": 3104514,
+  "proposedLabel": "75 Crest of the Rabid",
+  "findings": [
+   "Revision 3104514 matches.",
+   "Ingredients 5 Glob of Ectoplasm + 3x25 Crest of the Rabid (=75) match wiki block 28; wiki 'quantity = 10 | upper quantity = 25'."
+  ],
+  "pageIssues": [],
+  "correctedEntries": [],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": null,
+  "nonForgeRoute": "None.",
+  "notes": "Amalgamated Gemstone amount/label issues are already known; not re-reported."
+ },
+ {
+  "unit": "Amalgamated Gemstone [MATERIALS]",
+  "page": "Amalgamated Gemstone/Recipes#recipe29",
+  "kind": "new",
+  "dataVerdict": "known",
+  "pageVerdict": "known",
+  "wikiRevision": 3104514,
+  "proposedLabel": "75 Crest of the Shaman",
+  "findings": [
+   "Revision 3104514 matches.",
+   "Ingredients 5 Glob of Ectoplasm + 3x25 Crest of the Shaman (=75) match wiki block 29; wiki 'quantity = 10 | upper quantity = 25'."
+  ],
+  "pageIssues": [],
+  "correctedEntries": [],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": null,
+  "nonForgeRoute": "None.",
+  "notes": "Amalgamated Gemstone amount/label issues are already known; not re-reported."
+ },
+ {
+  "unit": "Amalgamated Gemstone [MATERIALS]",
+  "page": "Amalgamated Gemstone/Recipes#recipe30",
+  "kind": "new",
+  "dataVerdict": "known",
+  "pageVerdict": "known",
+  "wikiRevision": 3104514,
+  "proposedLabel": "75 Crest of the Soldier",
+  "findings": [
+   "Revision 3104514 matches.",
+   "Ingredients 5 Glob of Ectoplasm + 3x25 Crest of the Soldier (=75) match wiki block 30; wiki 'quantity = 10 | upper quantity = 25'."
+  ],
+  "pageIssues": [],
+  "correctedEntries": [],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": null,
+  "nonForgeRoute": "None.",
+  "notes": "Amalgamated Gemstone amount/label issues are already known; not re-reported."
+ },
+ {
+  "unit": "Amalgamated Gemstone [MATERIALS]",
+  "page": "Amalgamated Gemstone/Recipes#recipe31",
+  "kind": "new",
+  "dataVerdict": "known",
+  "pageVerdict": "known",
+  "wikiRevision": 3104514,
+  "proposedLabel": "75 Agate Orb",
+  "findings": [
+   "Revision 3104514 matches.",
+   "Ingredients 5 Glob of Ectoplasm + 3x25 Agate Orb (=75) match wiki block 31; wiki 'quantity = 10 | upper quantity = 25'."
+  ],
+  "pageIssues": [],
+  "correctedEntries": [],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": null,
+  "nonForgeRoute": "None.",
+  "notes": "Amalgamated Gemstone amount/label issues are already known; not re-reported."
+ },
+ {
+  "unit": "Amalgamated Gemstone [MATERIALS]",
+  "page": "Amalgamated Gemstone/Recipes#recipe32",
+  "kind": "new",
+  "dataVerdict": "known",
+  "pageVerdict": "known",
+  "wikiRevision": 3104514,
+  "proposedLabel": "75 Azurite Orb",
+  "findings": [
+   "Revision 3104514 matches.",
+   "Ingredients 5 Glob of Ectoplasm + 3x25 Azurite Orb (=75) match wiki block 32; wiki 'quantity = 10 | upper quantity = 25'."
+  ],
+  "pageIssues": [],
+  "correctedEntries": [],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": null,
+  "nonForgeRoute": "None.",
+  "notes": "Amalgamated Gemstone amount/label issues are already known; not re-reported."
+ },
+ {
+  "unit": "Amalgamated Gemstone [MATERIALS]",
+  "page": "Amalgamated Gemstone/Recipes#recipe33",
+  "kind": "new",
+  "dataVerdict": "known",
+  "pageVerdict": "known",
+  "wikiRevision": 3104514,
+  "proposedLabel": "75 Beryl Orb",
+  "findings": [
+   "Revision 3104514 matches.",
+   "Ingredients 5 Glob of Ectoplasm + 3x25 Beryl Orb (=75) match wiki block 33; wiki 'quantity = 10 | upper quantity = 25'."
+  ],
+  "pageIssues": [],
+  "correctedEntries": [],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": null,
+  "nonForgeRoute": "None.",
+  "notes": "Amalgamated Gemstone amount/label issues are already known; not re-reported."
+ },
+ {
+  "unit": "Amalgamated Gemstone [MATERIALS]",
+  "page": "Amalgamated Gemstone/Recipes#recipe34",
+  "kind": "new",
+  "dataVerdict": "known",
+  "pageVerdict": "known",
+  "wikiRevision": 3104514,
+  "proposedLabel": "75 Black Diamond",
+  "findings": [
+   "Revision 3104514 matches.",
+   "Ingredients 5 Glob of Ectoplasm + 3x25 Black Diamond (=75) match wiki block 34; wiki 'quantity = 10 | upper quantity = 25'."
+  ],
+  "pageIssues": [],
+  "correctedEntries": [],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": null,
+  "nonForgeRoute": "None.",
+  "notes": "Amalgamated Gemstone amount/label issues are already known; not re-reported."
+ },
+ {
+  "unit": "Amalgamated Gemstone [MATERIALS]",
+  "page": "Amalgamated Gemstone/Recipes#recipe35",
+  "kind": "new",
+  "dataVerdict": "known",
+  "pageVerdict": "known",
+  "wikiRevision": 3104514,
+  "proposedLabel": "75 Chrysocola Orb",
+  "findings": [
+   "Revision 3104514 matches.",
+   "Ingredients 5 Glob of Ectoplasm + 3x25 Chrysocola Orb (=75) match wiki block 35; wiki 'quantity = 10 | upper quantity = 25'."
+  ],
+  "pageIssues": [],
+  "correctedEntries": [],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": null,
+  "nonForgeRoute": "None.",
+  "notes": "Amalgamated Gemstone amount/label issues are already known; not re-reported."
+ },
+ {
+  "unit": "Amalgamated Gemstone [MATERIALS]",
+  "page": "Amalgamated Gemstone/Recipes#recipe36",
+  "kind": "new",
+  "dataVerdict": "known",
+  "pageVerdict": "known",
+  "wikiRevision": 3104514,
+  "proposedLabel": "75 Coral Orb",
+  "findings": [
+   "Revision 3104514 matches.",
+   "Ingredients 5 Glob of Ectoplasm + 3x25 Coral Orb (=75) match wiki block 36; wiki 'quantity = 10 | upper quantity = 25'."
+  ],
+  "pageIssues": [],
+  "correctedEntries": [],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": null,
+  "nonForgeRoute": "None.",
+  "notes": "Amalgamated Gemstone amount/label issues are already known; not re-reported."
+ },
+ {
+  "unit": "Amalgamated Gemstone [MATERIALS]",
+  "page": "Amalgamated Gemstone/Recipes#recipe37",
+  "kind": "new",
+  "dataVerdict": "known",
+  "pageVerdict": "known",
+  "wikiRevision": 3104514,
+  "proposedLabel": "75 Ebony Orb",
+  "findings": [
+   "Revision 3104514 matches.",
+   "Ingredients 5 Glob of Ectoplasm + 3x25 Ebony Orb (=75) match wiki block 37; wiki 'quantity = 10 | upper quantity = 25'."
+  ],
+  "pageIssues": [],
+  "correctedEntries": [],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": null,
+  "nonForgeRoute": "None.",
+  "notes": "Amalgamated Gemstone amount/label issues are already known; not re-reported."
+ },
+ {
+  "unit": "Amalgamated Gemstone [MATERIALS]",
+  "page": "Amalgamated Gemstone/Recipes#recipe38",
+  "kind": "new",
+  "dataVerdict": "known",
+  "pageVerdict": "known",
+  "wikiRevision": 3104514,
+  "proposedLabel": "75 Emerald Orb",
+  "findings": [
+   "Revision 3104514 matches.",
+   "Ingredients 5 Glob of Ectoplasm + 3x25 Emerald Orb (=75) match wiki block 38; wiki 'quantity = 10 | upper quantity = 25'."
+  ],
+  "pageIssues": [],
+  "correctedEntries": [],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": null,
+  "nonForgeRoute": "None.",
+  "notes": "Amalgamated Gemstone amount/label issues are already known; not re-reported."
+ },
+ {
+  "unit": "Amalgamated Gemstone [MATERIALS]",
+  "page": "Amalgamated Gemstone/Recipes#recipe39",
+  "kind": "new",
+  "dataVerdict": "known",
+  "pageVerdict": "known",
+  "wikiRevision": 3104514,
+  "proposedLabel": "75 Flax Blossom",
+  "findings": [
+   "Revision 3104514 matches.",
+   "Ingredients 5 Glob of Ectoplasm + 3x25 Flax Blossom (=75) match wiki block 39; wiki 'quantity = 10 | upper quantity = 25'."
+  ],
+  "pageIssues": [],
+  "correctedEntries": [],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": null,
+  "nonForgeRoute": "None.",
+  "notes": "Amalgamated Gemstone amount/label issues are already known; not re-reported."
+ },
+ {
+  "unit": "Amalgamated Gemstone [MATERIALS]",
+  "page": "Amalgamated Gemstone/Recipes#recipe40",
+  "kind": "new",
+  "dataVerdict": "known",
+  "pageVerdict": "known",
+  "wikiRevision": 3104514,
+  "proposedLabel": "75 Freshwater Pearl",
+  "findings": [
+   "Revision 3104514 matches.",
+   "Ingredients 5 Glob of Ectoplasm + 3x25 Freshwater Pearl (=75) match wiki block 40; wiki 'quantity = 10 | upper quantity = 25'."
+  ],
+  "pageIssues": [],
+  "correctedEntries": [],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": null,
+  "nonForgeRoute": "None.",
+  "notes": "Amalgamated Gemstone amount/label issues are already known; not re-reported."
+ },
+ {
+  "unit": "Amalgamated Gemstone [MATERIALS]",
+  "page": "Amalgamated Gemstone/Recipes#recipe41",
+  "kind": "new",
+  "dataVerdict": "known",
+  "pageVerdict": "known",
+  "wikiRevision": 3104514,
+  "proposedLabel": "75 Maguuma Burl",
+  "findings": [
+   "Revision 3104514 matches.",
+   "Ingredients 5 Glob of Ectoplasm + 3x25 Maguuma Burl (=75) match wiki block 41; wiki 'quantity = 10 | upper quantity = 25'."
+  ],
+  "pageIssues": [],
+  "correctedEntries": [],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": null,
+  "nonForgeRoute": "None.",
+  "notes": "Amalgamated Gemstone amount/label issues are already known; not re-reported."
+ },
+ {
+  "unit": "Amalgamated Gemstone [MATERIALS]",
+  "page": "Amalgamated Gemstone/Recipes#recipe42",
+  "kind": "new",
+  "dataVerdict": "known",
+  "pageVerdict": "known",
+  "wikiRevision": 3104514,
+  "proposedLabel": "75 Maguuma Lily",
+  "findings": [
+   "Revision 3104514 matches.",
+   "Ingredients 5 Glob of Ectoplasm + 3x25 Maguuma Lily (=75) match wiki block 42; wiki 'quantity = 10 | upper quantity = 25'."
+  ],
+  "pageIssues": [],
+  "correctedEntries": [],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": null,
+  "nonForgeRoute": "None.",
+  "notes": "Amalgamated Gemstone amount/label issues are already known; not re-reported."
+ },
+ {
+  "unit": "Amalgamated Gemstone [MATERIALS]",
+  "page": "Amalgamated Gemstone/Recipes#recipe43",
+  "kind": "new",
+  "dataVerdict": "known",
+  "pageVerdict": "known",
+  "wikiRevision": 3104514,
+  "proposedLabel": "75 Moonstone Orb",
+  "findings": [
+   "Revision 3104514 matches.",
+   "Ingredients 5 Glob of Ectoplasm + 3x25 Moonstone Orb (=75) match wiki block 43; wiki 'quantity = 10 | upper quantity = 25'."
+  ],
+  "pageIssues": [],
+  "correctedEntries": [],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": null,
+  "nonForgeRoute": "None.",
+  "notes": "Amalgamated Gemstone amount/label issues are already known; not re-reported."
+ },
+ {
+  "unit": "Amalgamated Gemstone [MATERIALS]",
+  "page": "Amalgamated Gemstone/Recipes#recipe44",
+  "kind": "new",
+  "dataVerdict": "known",
+  "pageVerdict": "known",
+  "wikiRevision": 3104514,
+  "proposedLabel": "75 Opal Orb",
+  "findings": [
+   "Revision 3104514 matches.",
+   "Ingredients 5 Glob of Ectoplasm + 3x25 Opal Orb (=75) match wiki block 44; wiki 'quantity = 10 | upper quantity = 25'."
+  ],
+  "pageIssues": [],
+  "correctedEntries": [],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": null,
+  "nonForgeRoute": "None.",
+  "notes": "Amalgamated Gemstone amount/label issues are already known; not re-reported."
+ },
+ {
+  "unit": "Amalgamated Gemstone [MATERIALS]",
+  "page": "Amalgamated Gemstone/Recipes#recipe45",
+  "kind": "new",
+  "dataVerdict": "known",
+  "pageVerdict": "known",
+  "wikiRevision": 3104514,
+  "proposedLabel": "75 Ruby Orb",
+  "findings": [
+   "Revision 3104514 matches.",
+   "Ingredients 5 Glob of Ectoplasm + 3x25 Ruby Orb (=75) match wiki block 45; wiki 'quantity = 10 | upper quantity = 25'."
+  ],
+  "pageIssues": [],
+  "correctedEntries": [],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": null,
+  "nonForgeRoute": "None.",
+  "notes": "Amalgamated Gemstone amount/label issues are already known; not re-reported."
+ },
+ {
+  "unit": "Amalgamated Gemstone [MATERIALS]",
+  "page": "Amalgamated Gemstone/Recipes#recipe46",
+  "kind": "new",
+  "dataVerdict": "known",
+  "pageVerdict": "known",
+  "wikiRevision": 3104514,
+  "proposedLabel": "75 Sapphire Orb",
+  "findings": [
+   "Revision 3104514 matches.",
+   "Ingredients 5 Glob of Ectoplasm + 3x25 Sapphire Orb (=75) match wiki block 46; wiki 'quantity = 10 | upper quantity = 25'."
+  ],
+  "pageIssues": [],
+  "correctedEntries": [],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": null,
+  "nonForgeRoute": "None.",
+  "notes": "Amalgamated Gemstone amount/label issues are already known; not re-reported."
+ },
+ {
+  "unit": "Amalgamated Gemstone [MATERIALS]",
+  "page": "Amalgamated Gemstone/Recipes#recipe47",
+  "kind": "new",
+  "dataVerdict": "known",
+  "pageVerdict": "known",
+  "wikiRevision": 3104514,
+  "proposedLabel": "75 Copper Doubloon",
+  "findings": [
+   "Revision 3104514 matches.",
+   "Ingredients 5 Glob of Ectoplasm + 3x25 Copper Doubloon (=75) match wiki block 47; wiki 'quantity = 10 | upper quantity = 25'."
+  ],
+  "pageIssues": [],
+  "correctedEntries": [],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": null,
+  "nonForgeRoute": "None.",
+  "notes": "Amalgamated Gemstone amount/label issues are already known; not re-reported."
+ },
+ {
+  "unit": "Amalgamated Gemstone [MATERIALS]",
+  "page": "Amalgamated Gemstone/Recipes#recipe48",
+  "kind": "new",
+  "dataVerdict": "known",
+  "pageVerdict": "known",
+  "wikiRevision": 3104514,
+  "proposedLabel": "75 Silver Doubloon",
+  "findings": [
+   "Revision 3104514 matches.",
+   "Ingredients 5 Glob of Ectoplasm + 3x25 Silver Doubloon (=75) match wiki block 48; wiki 'quantity = 10 | upper quantity = 25'."
+  ],
+  "pageIssues": [],
+  "correctedEntries": [],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": null,
+  "nonForgeRoute": "None.",
+  "notes": "Amalgamated Gemstone amount/label issues are already known; not re-reported."
+ },
+ {
+  "unit": "Amalgamated Gemstone [MATERIALS]",
+  "page": "Amalgamated Gemstone/Recipes#recipe49",
+  "kind": "new",
+  "dataVerdict": "known",
+  "pageVerdict": "known",
+  "wikiRevision": 3104514,
+  "proposedLabel": "75 Gold Doubloon",
+  "findings": [
+   "Revision 3104514 matches.",
+   "Ingredients 5 Glob of Ectoplasm + 3x25 Gold Doubloon (=75) match wiki block 49; wiki 'quantity = 10 | upper quantity = 25'."
+  ],
+  "pageIssues": [],
+  "correctedEntries": [],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": null,
+  "nonForgeRoute": "None.",
+  "notes": "Amalgamated Gemstone amount/label issues are already known; not re-reported."
+ },
+ {
+  "unit": "Amalgamated Gemstone [MATERIALS]",
+  "page": "Amalgamated Gemstone/Recipes#recipe50",
+  "kind": "new",
+  "dataVerdict": "known",
+  "pageVerdict": "known",
+  "wikiRevision": 3104514,
+  "proposedLabel": "75 Platinum Doubloon",
+  "findings": [
+   "Revision 3104514 matches.",
+   "Ingredients 5 Glob of Ectoplasm + 3x25 Platinum Doubloon (=75) match wiki block 50; wiki 'quantity = 10 | upper quantity = 25'."
+  ],
+  "pageIssues": [],
+  "correctedEntries": [],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": null,
+  "nonForgeRoute": "None.",
+  "notes": "Amalgamated Gemstone amount/label issues are already known; not re-reported."
+ },
+ {
+  "unit": "Glacial Lodestone [MATERIALS]",
+  "page": "Glacial Lodestone#recipe1",
+  "kind": "new",
+  "dataVerdict": "ok",
+  "pageVerdict": "ok",
+  "wikiRevision": 3191544,
+  "proposedLabel": "Coin · Bottle of Elonian Wine",
+  "findings": [
+   "Revision 3191544 matches.",
+   "Fixed 1 (Promotion); 2 Glacial Core, 1 Bottle of Elonian Wine, 1 Pile of Crystalline Dust, 1 Mystic Crystal match wiki.",
+   "Siblings differ only in Wine vs Mystic Binding Agent; current label names it."
+  ],
+  "pageIssues": [
+   "P5: COMPACT fits (Glacial Core and dust are material storage)."
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": null,
+  "nonForgeRoute": "None (gathered/chests/salvage, not a craft).",
+  "notes": ""
+ },
+ {
+  "unit": "Glacial Lodestone [MATERIALS]",
+  "page": "Glacial Lodestone#recipe2",
+  "kind": "new",
+  "dataVerdict": "ok",
+  "pageVerdict": "ok",
+  "wikiRevision": 3191544,
+  "proposedLabel": "Laurel · Mystic Binding Agent",
+  "findings": [
+   "Revision 3191544 matches.",
+   "Fixed 1 (Promotion); 2 Glacial Core, 1 Mystic Binding Agent, 1 Pile of Crystalline Dust, 1 Mystic Crystal match wiki.",
+   "Siblings differ only in Wine vs Mystic Binding Agent; current label names it."
+  ],
+  "pageIssues": [
+   "P5: COMPACT fits (Glacial Core and dust are material storage)."
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": null,
+  "nonForgeRoute": "None (gathered/chests/salvage, not a craft).",
+  "notes": ""
+ },
+ {
+  "unit": "Recipe: Major Rune of the Mad King [OTHER]",
+  "page": "Recipe: Major Rune of the Mad King#recipe1",
+  "kind": "new",
+  "dataVerdict": "known",
+  "pageVerdict": "known",
+  "wikiRevision": 2329859,
+  "proposedLabel": "Random · 1 of 12 Halloween recipe sheets",
+  "findings": [
+   "Revision 2329859 matches.",
+   "Output 36045 (armorsmith); 250 Candy Corn, 25 Chattering Skull, 25 Nougat Center, 25 Plastic Fangs match wiki; wiki: 'randomly creates 1 out of 12 possible recipe items'."
+  ],
+  "pageIssues": [],
+  "correctedEntries": [],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": null,
+  "nonForgeRoute": "None.",
+  "notes": "Mad King runes/sigils already known; not re-reported."
+ },
+ {
+  "unit": "Recipe: Major Rune of the Mad King [OTHER]",
+  "page": "Recipe: Major Rune of the Mad King#recipe3",
+  "kind": "new",
+  "dataVerdict": "known",
+  "pageVerdict": "known",
+  "wikiRevision": 2329859,
+  "proposedLabel": "Random · 1 of 12 Halloween recipe sheets",
+  "findings": [
+   "Revision 2329859 matches.",
+   "Output 36047 (tailor); 250 Candy Corn, 25 Chattering Skull, 25 Nougat Center, 25 Plastic Fangs match wiki; wiki: 'randomly creates 1 out of 12 possible recipe items'."
+  ],
+  "pageIssues": [],
+  "correctedEntries": [],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": null,
+  "nonForgeRoute": "None.",
+  "notes": "Mad King runes/sigils already known; not re-reported."
+ },
+ {
+  "unit": "Recipe: Major Rune of the Mad King [OTHER]",
+  "page": "Recipe: Major Rune of the Mad King#recipe2",
+  "kind": "new",
+  "dataVerdict": "known",
+  "pageVerdict": "known",
+  "wikiRevision": 2329859,
+  "proposedLabel": "Random · 1 of 12 Halloween recipe sheets",
+  "findings": [
+   "Revision 2329859 matches.",
+   "Output 36049 (leatherworker); 250 Candy Corn, 25 Chattering Skull, 25 Nougat Center, 25 Plastic Fangs match wiki; wiki: 'randomly creates 1 out of 12 possible recipe items'."
+  ],
+  "pageIssues": [],
+  "correctedEntries": [],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": null,
+  "nonForgeRoute": "None.",
+  "notes": "Mad King runes/sigils already known; not re-reported."
+ },
+ {
+  "unit": "Attuned Lucce Seal (Infused) [OTHER]",
+  "page": "Attuned Lucce Seal (Infused)#recipe1",
+  "kind": "new",
+  "dataVerdict": "ok",
+  "pageVerdict": "ok",
+  "wikiRevision": 2809853,
+  "proposedLabel": "Infused ring first · Agonized Essence",
+  "findings": [
+   "Revision 2809853 matches.",
+   "Fixed 1; 1 Lucce Seal (Infused), 1 Agonized Essence, 1 +1 Agony Infusion, 1 Philosopher's Stone match wiki.",
+   "Siblings differ in route; current label tells it."
+  ],
+  "pageIssues": [
+   "P5: COMPACT_WITH_STEP fits (only the infused ring needs one Forge step)."
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": "Fixed prefix apothecary.",
+  "nonForgeRoute": "None.",
+  "notes": "Agonized Essence origin gap is already known."
+ },
+ {
+  "unit": "Attuned Lucce Seal (Infused) [OTHER]",
+  "page": "Attuned Lucce Seal (Infused)#recipe2",
+  "kind": "new",
+  "dataVerdict": "ok",
+  "pageVerdict": "ok",
+  "wikiRevision": 2809853,
+  "proposedLabel": "Attuned ring first · Mists essences",
+  "findings": [
+   "Revision 2809853 matches.",
+   "Fixed 1; 1 Attuned Lucce Seal, 1 Shard of Crystallized, 3 Glob of Coagulated, 5 Vial of Condensed Mists Essence match wiki."
+  ],
+  "pageIssues": [
+   "P5: fits (attuned ring is the one step; essence steps are a cycle)."
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": "Fixed prefix apothecary.",
+  "nonForgeRoute": "None.",
+  "notes": "Mists essences origin gap is already known."
+ }
+]

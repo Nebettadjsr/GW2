@@ -1,0 +1,849 @@
+[
+ {
+  "unit": "Cured Thick Leather Square [MATERIALS]",
+  "recipes": [
+   {
+    "page": "Cured Thick Leather Square#recipe2",
+    "served": {
+     "name": "Cured Thick Leather Square",
+     "category": "MATERIALS",
+     "outcome": "EXPECTED",
+     "outputCount": 40,
+     "expectedMean": "86.34",
+     "expectedMax": 190,
+     "detailLayout": "COMPACT",
+     "pathLabel": null,
+     "possibleOutputs": [],
+     "categoryIngredients": [],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Cured_Thick_Leather_Square"
+    },
+    "ingredientIdsEmpty": true,
+    "wikiLinkTarget": "Cured Thick Leather Square",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [],
+    "sameIngredientsElsewhere": [],
+    "otherTilesSameName": []
+   }
+  ]
+ },
+ {
+  "unit": "Linen Scrap [MATERIALS]",
+  "recipes": [
+   {
+    "page": "Linen Scrap#recipe1",
+    "served": {
+     "name": "Linen Scrap",
+     "category": "MATERIALS",
+     "outcome": "EXPECTED",
+     "outputCount": 40,
+     "expectedMean": "86.34",
+     "expectedMax": 200,
+     "detailLayout": "COMPACT",
+     "pathLabel": null,
+     "possibleOutputs": [],
+     "categoryIngredients": [],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Linen_Scrap"
+    },
+    "ingredientIdsEmpty": true,
+    "wikiLinkTarget": "Linen Scrap",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [],
+    "sameIngredientsElsewhere": [],
+    "otherTilesSameName": []
+   }
+  ]
+ },
+ {
+  "unit": "Attuned Lost Seal of Usoku (Infused) [OTHER]",
+  "recipes": [
+   {
+    "page": "Attuned Lost Seal of Usoku (Infused)#recipe1",
+    "served": {
+     "name": "Attuned Lost Seal of Usoku (Infused)",
+     "category": "OTHER",
+     "outcome": "FIXED",
+     "outputCount": 1,
+     "expectedMean": null,
+     "expectedMax": null,
+     "detailLayout": "COMPACT_WITH_STEP",
+     "pathLabel": "From Lost Seal of Usoku (Infused)",
+     "possibleOutputs": [],
+     "categoryIngredients": [],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Attuned_Lost_Seal_of_Usoku_%28Infused%29"
+    },
+    "ingredientIdsEmpty": false,
+    "wikiLinkTarget": "Attuned Lost Seal of Usoku (Infused)",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [
+     {
+      "page": "Attuned Lost Seal of Usoku (Infused)#recipe1",
+      "outputItemId": 72423,
+      "outcome": "FIXED",
+      "pathLabel": "From Lost Seal of Usoku (Infused)"
+     },
+     {
+      "page": "Attuned Lost Seal of Usoku (Infused)#recipe2",
+      "outputItemId": 72423,
+      "outcome": "FIXED",
+      "pathLabel": "From Attuned Lost Seal of Usoku"
+     }
+    ],
+    "sameIngredientsElsewhere": [],
+    "otherTilesSameName": []
+   },
+   {
+    "page": "Attuned Lost Seal of Usoku (Infused)#recipe2",
+    "served": {
+     "name": "Attuned Lost Seal of Usoku (Infused)",
+     "category": "OTHER",
+     "outcome": "FIXED",
+     "outputCount": 1,
+     "expectedMean": null,
+     "expectedMax": null,
+     "detailLayout": "COMPACT_WITH_STEP",
+     "pathLabel": "From Attuned Lost Seal of Usoku",
+     "possibleOutputs": [],
+     "categoryIngredients": [],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Attuned_Lost_Seal_of_Usoku_%28Infused%29"
+    },
+    "ingredientIdsEmpty": false,
+    "wikiLinkTarget": "Attuned Lost Seal of Usoku (Infused)",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [
+     {
+      "page": "Attuned Lost Seal of Usoku (Infused)#recipe1",
+      "outputItemId": 72423,
+      "outcome": "FIXED",
+      "pathLabel": "From Lost Seal of Usoku (Infused)"
+     },
+     {
+      "page": "Attuned Lost Seal of Usoku (Infused)#recipe2",
+      "outputItemId": 72423,
+      "outcome": "FIXED",
+      "pathLabel": "From Attuned Lost Seal of Usoku"
+     }
+    ],
+    "sameIngredientsElsewhere": [],
+    "otherTilesSameName": []
+   }
+  ]
+ },
+ {
+  "unit": "Ancient Wood Log [MATERIALS]",
+  "recipes": [
+   {
+    "page": "Ancient Wood Log#recipe1",
+    "served": {
+     "name": "Ancient Wood Log",
+     "category": "MATERIALS",
+     "outcome": "EXPECTED",
+     "outputCount": 10,
+     "expectedMean": "18.92",
+     "expectedMax": 40,
+     "detailLayout": "COMPACT",
+     "pathLabel": null,
+     "possibleOutputs": [],
+     "categoryIngredients": [],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Ancient_Wood_Log"
+    },
+    "ingredientIdsEmpty": true,
+    "wikiLinkTarget": "Ancient Wood Log",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [],
+    "sameIngredientsElsewhere": [],
+    "otherTilesSameName": []
+   }
+  ]
+ },
+ {
+  "unit": "Charged Lodestone [MATERIALS]",
+  "recipes": [
+   {
+    "page": "Charged Lodestone#recipe1",
+    "served": {
+     "name": "Charged Lodestone",
+     "category": "MATERIALS",
+     "outcome": "FIXED",
+     "outputCount": 1,
+     "expectedMean": null,
+     "expectedMax": null,
+     "detailLayout": "COMPACT",
+     "pathLabel": "Bottle of Elonian Wine",
+     "possibleOutputs": [],
+     "categoryIngredients": [],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Charged_Lodestone"
+    },
+    "ingredientIdsEmpty": false,
+    "wikiLinkTarget": "Charged Lodestone",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [
+     {
+      "page": "Charged Lodestone#recipe1",
+      "outputItemId": 24305,
+      "outcome": "FIXED",
+      "pathLabel": "Bottle of Elonian Wine"
+     },
+     {
+      "page": "Charged Lodestone#recipe2",
+      "outputItemId": 24305,
+      "outcome": "FIXED",
+      "pathLabel": "Mystic Binding Agent"
+     }
+    ],
+    "sameIngredientsElsewhere": [],
+    "otherTilesSameName": []
+   },
+   {
+    "page": "Charged Lodestone#recipe2",
+    "served": {
+     "name": "Charged Lodestone",
+     "category": "MATERIALS",
+     "outcome": "FIXED",
+     "outputCount": 1,
+     "expectedMean": null,
+     "expectedMax": null,
+     "detailLayout": "COMPACT",
+     "pathLabel": "Mystic Binding Agent",
+     "possibleOutputs": [],
+     "categoryIngredients": [],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Charged_Lodestone"
+    },
+    "ingredientIdsEmpty": false,
+    "wikiLinkTarget": "Charged Lodestone",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [
+     {
+      "page": "Charged Lodestone#recipe1",
+      "outputItemId": 24305,
+      "outcome": "FIXED",
+      "pathLabel": "Bottle of Elonian Wine"
+     },
+     {
+      "page": "Charged Lodestone#recipe2",
+      "outputItemId": 24305,
+      "outcome": "FIXED",
+      "pathLabel": "Mystic Binding Agent"
+     }
+    ],
+    "sameIngredientsElsewhere": [],
+    "otherTilesSameName": []
+   }
+  ]
+ },
+ {
+  "unit": "Soft Wood Log [MATERIALS]",
+  "recipes": [
+   {
+    "page": "Soft Wood Log#recipe1",
+    "served": {
+     "name": "Soft Wood Log",
+     "category": "MATERIALS",
+     "outcome": "EXPECTED",
+     "outputCount": 40,
+     "expectedMean": "86.34",
+     "expectedMax": 200,
+     "detailLayout": "COMPACT",
+     "pathLabel": null,
+     "possibleOutputs": [],
+     "categoryIngredients": [],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Soft_Wood_Log"
+    },
+    "ingredientIdsEmpty": true,
+    "wikiLinkTarget": "Soft Wood Log",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [],
+    "sameIngredientsElsewhere": [],
+    "otherTilesSameName": []
+   }
+  ]
+ },
+ {
+  "unit": "Mystical +9 Agony Infusion [OTHER]",
+  "recipes": [
+   {
+    "page": "Mystical 9 Agony Infusion#recipe1",
+    "served": {
+     "name": "Mystical +9 Agony Infusion",
+     "category": "OTHER",
+     "outcome": "FIXED",
+     "outputCount": 1,
+     "expectedMean": null,
+     "expectedMax": null,
+     "detailLayout": "FULL",
+     "pathLabel": "Mighty +9 Agony Infusion",
+     "possibleOutputs": [],
+     "categoryIngredients": [],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Mystical_%2B9_Agony_Infusion"
+    },
+    "ingredientIdsEmpty": false,
+    "wikiLinkTarget": "Mystical +9 Agony Infusion",
+    "wikiLinkMatchesPage": false,
+    "dropdownSiblings": [
+     {
+      "page": "Mystical 9 Agony Infusion#recipe1",
+      "outputItemId": 86180,
+      "outcome": "FIXED",
+      "pathLabel": "Mighty +9 Agony Infusion"
+     },
+     {
+      "page": "Mystical 9 Agony Infusion#recipe2",
+      "outputItemId": 86180,
+      "outcome": "FIXED",
+      "pathLabel": "Precise +9 Agony Infusion"
+     },
+     {
+      "page": "Mystical 9 Agony Infusion#recipe3",
+      "outputItemId": 86180,
+      "outcome": "FIXED",
+      "pathLabel": "Malign +9 Agony Infusion"
+     },
+     {
+      "page": "Mystical 9 Agony Infusion#recipe4",
+      "outputItemId": 86180,
+      "outcome": "FIXED",
+      "pathLabel": "Resilient +9 Agony Infusion"
+     },
+     {
+      "page": "Mystical 9 Agony Infusion#recipe5",
+      "outputItemId": 86180,
+      "outcome": "FIXED",
+      "pathLabel": "Vital +9 Agony Infusion"
+     },
+     {
+      "page": "Mystical 9 Agony Infusion#recipe6",
+      "outputItemId": 86180,
+      "outcome": "FIXED",
+      "pathLabel": "Healing +9 Agony Infusion"
+     },
+     {
+      "page": "Mystical 9 Agony Infusion#recipe7",
+      "outputItemId": 86180,
+      "outcome": "FIXED",
+      "pathLabel": "Spiteful +9 Agony Infusion"
+     }
+    ],
+    "sameIngredientsElsewhere": [],
+    "otherTilesSameName": []
+   },
+   {
+    "page": "Mystical 9 Agony Infusion#recipe2",
+    "served": {
+     "name": "Mystical +9 Agony Infusion",
+     "category": "OTHER",
+     "outcome": "FIXED",
+     "outputCount": 1,
+     "expectedMean": null,
+     "expectedMax": null,
+     "detailLayout": "FULL",
+     "pathLabel": "Precise +9 Agony Infusion",
+     "possibleOutputs": [],
+     "categoryIngredients": [],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Mystical_%2B9_Agony_Infusion"
+    },
+    "ingredientIdsEmpty": false,
+    "wikiLinkTarget": "Mystical +9 Agony Infusion",
+    "wikiLinkMatchesPage": false,
+    "dropdownSiblings": [
+     {
+      "page": "Mystical 9 Agony Infusion#recipe1",
+      "outputItemId": 86180,
+      "outcome": "FIXED",
+      "pathLabel": "Mighty +9 Agony Infusion"
+     },
+     {
+      "page": "Mystical 9 Agony Infusion#recipe2",
+      "outputItemId": 86180,
+      "outcome": "FIXED",
+      "pathLabel": "Precise +9 Agony Infusion"
+     },
+     {
+      "page": "Mystical 9 Agony Infusion#recipe3",
+      "outputItemId": 86180,
+      "outcome": "FIXED",
+      "pathLabel": "Malign +9 Agony Infusion"
+     },
+     {
+      "page": "Mystical 9 Agony Infusion#recipe4",
+      "outputItemId": 86180,
+      "outcome": "FIXED",
+      "pathLabel": "Resilient +9 Agony Infusion"
+     },
+     {
+      "page": "Mystical 9 Agony Infusion#recipe5",
+      "outputItemId": 86180,
+      "outcome": "FIXED",
+      "pathLabel": "Vital +9 Agony Infusion"
+     },
+     {
+      "page": "Mystical 9 Agony Infusion#recipe6",
+      "outputItemId": 86180,
+      "outcome": "FIXED",
+      "pathLabel": "Healing +9 Agony Infusion"
+     },
+     {
+      "page": "Mystical 9 Agony Infusion#recipe7",
+      "outputItemId": 86180,
+      "outcome": "FIXED",
+      "pathLabel": "Spiteful +9 Agony Infusion"
+     }
+    ],
+    "sameIngredientsElsewhere": [],
+    "otherTilesSameName": []
+   },
+   {
+    "page": "Mystical 9 Agony Infusion#recipe3",
+    "served": {
+     "name": "Mystical +9 Agony Infusion",
+     "category": "OTHER",
+     "outcome": "FIXED",
+     "outputCount": 1,
+     "expectedMean": null,
+     "expectedMax": null,
+     "detailLayout": "FULL",
+     "pathLabel": "Malign +9 Agony Infusion",
+     "possibleOutputs": [],
+     "categoryIngredients": [],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Mystical_%2B9_Agony_Infusion"
+    },
+    "ingredientIdsEmpty": false,
+    "wikiLinkTarget": "Mystical +9 Agony Infusion",
+    "wikiLinkMatchesPage": false,
+    "dropdownSiblings": [
+     {
+      "page": "Mystical 9 Agony Infusion#recipe1",
+      "outputItemId": 86180,
+      "outcome": "FIXED",
+      "pathLabel": "Mighty +9 Agony Infusion"
+     },
+     {
+      "page": "Mystical 9 Agony Infusion#recipe2",
+      "outputItemId": 86180,
+      "outcome": "FIXED",
+      "pathLabel": "Precise +9 Agony Infusion"
+     },
+     {
+      "page": "Mystical 9 Agony Infusion#recipe3",
+      "outputItemId": 86180,
+      "outcome": "FIXED",
+      "pathLabel": "Malign +9 Agony Infusion"
+     },
+     {
+      "page": "Mystical 9 Agony Infusion#recipe4",
+      "outputItemId": 86180,
+      "outcome": "FIXED",
+      "pathLabel": "Resilient +9 Agony Infusion"
+     },
+     {
+      "page": "Mystical 9 Agony Infusion#recipe5",
+      "outputItemId": 86180,
+      "outcome": "FIXED",
+      "pathLabel": "Vital +9 Agony Infusion"
+     },
+     {
+      "page": "Mystical 9 Agony Infusion#recipe6",
+      "outputItemId": 86180,
+      "outcome": "FIXED",
+      "pathLabel": "Healing +9 Agony Infusion"
+     },
+     {
+      "page": "Mystical 9 Agony Infusion#recipe7",
+      "outputItemId": 86180,
+      "outcome": "FIXED",
+      "pathLabel": "Spiteful +9 Agony Infusion"
+     }
+    ],
+    "sameIngredientsElsewhere": [],
+    "otherTilesSameName": []
+   },
+   {
+    "page": "Mystical 9 Agony Infusion#recipe4",
+    "served": {
+     "name": "Mystical +9 Agony Infusion",
+     "category": "OTHER",
+     "outcome": "FIXED",
+     "outputCount": 1,
+     "expectedMean": null,
+     "expectedMax": null,
+     "detailLayout": "FULL",
+     "pathLabel": "Resilient +9 Agony Infusion",
+     "possibleOutputs": [],
+     "categoryIngredients": [],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Mystical_%2B9_Agony_Infusion"
+    },
+    "ingredientIdsEmpty": false,
+    "wikiLinkTarget": "Mystical +9 Agony Infusion",
+    "wikiLinkMatchesPage": false,
+    "dropdownSiblings": [
+     {
+      "page": "Mystical 9 Agony Infusion#recipe1",
+      "outputItemId": 86180,
+      "outcome": "FIXED",
+      "pathLabel": "Mighty +9 Agony Infusion"
+     },
+     {
+      "page": "Mystical 9 Agony Infusion#recipe2",
+      "outputItemId": 86180,
+      "outcome": "FIXED",
+      "pathLabel": "Precise +9 Agony Infusion"
+     },
+     {
+      "page": "Mystical 9 Agony Infusion#recipe3",
+      "outputItemId": 86180,
+      "outcome": "FIXED",
+      "pathLabel": "Malign +9 Agony Infusion"
+     },
+     {
+      "page": "Mystical 9 Agony Infusion#recipe4",
+      "outputItemId": 86180,
+      "outcome": "FIXED",
+      "pathLabel": "Resilient +9 Agony Infusion"
+     },
+     {
+      "page": "Mystical 9 Agony Infusion#recipe5",
+      "outputItemId": 86180,
+      "outcome": "FIXED",
+      "pathLabel": "Vital +9 Agony Infusion"
+     },
+     {
+      "page": "Mystical 9 Agony Infusion#recipe6",
+      "outputItemId": 86180,
+      "outcome": "FIXED",
+      "pathLabel": "Healing +9 Agony Infusion"
+     },
+     {
+      "page": "Mystical 9 Agony Infusion#recipe7",
+      "outputItemId": 86180,
+      "outcome": "FIXED",
+      "pathLabel": "Spiteful +9 Agony Infusion"
+     }
+    ],
+    "sameIngredientsElsewhere": [],
+    "otherTilesSameName": []
+   },
+   {
+    "page": "Mystical 9 Agony Infusion#recipe5",
+    "served": {
+     "name": "Mystical +9 Agony Infusion",
+     "category": "OTHER",
+     "outcome": "FIXED",
+     "outputCount": 1,
+     "expectedMean": null,
+     "expectedMax": null,
+     "detailLayout": "FULL",
+     "pathLabel": "Vital +9 Agony Infusion",
+     "possibleOutputs": [],
+     "categoryIngredients": [],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Mystical_%2B9_Agony_Infusion"
+    },
+    "ingredientIdsEmpty": false,
+    "wikiLinkTarget": "Mystical +9 Agony Infusion",
+    "wikiLinkMatchesPage": false,
+    "dropdownSiblings": [
+     {
+      "page": "Mystical 9 Agony Infusion#recipe1",
+      "outputItemId": 86180,
+      "outcome": "FIXED",
+      "pathLabel": "Mighty +9 Agony Infusion"
+     },
+     {
+      "page": "Mystical 9 Agony Infusion#recipe2",
+      "outputItemId": 86180,
+      "outcome": "FIXED",
+      "pathLabel": "Precise +9 Agony Infusion"
+     },
+     {
+      "page": "Mystical 9 Agony Infusion#recipe3",
+      "outputItemId": 86180,
+      "outcome": "FIXED",
+      "pathLabel": "Malign +9 Agony Infusion"
+     },
+     {
+      "page": "Mystical 9 Agony Infusion#recipe4",
+      "outputItemId": 86180,
+      "outcome": "FIXED",
+      "pathLabel": "Resilient +9 Agony Infusion"
+     },
+     {
+      "page": "Mystical 9 Agony Infusion#recipe5",
+      "outputItemId": 86180,
+      "outcome": "FIXED",
+      "pathLabel": "Vital +9 Agony Infusion"
+     },
+     {
+      "page": "Mystical 9 Agony Infusion#recipe6",
+      "outputItemId": 86180,
+      "outcome": "FIXED",
+      "pathLabel": "Healing +9 Agony Infusion"
+     },
+     {
+      "page": "Mystical 9 Agony Infusion#recipe7",
+      "outputItemId": 86180,
+      "outcome": "FIXED",
+      "pathLabel": "Spiteful +9 Agony Infusion"
+     }
+    ],
+    "sameIngredientsElsewhere": [],
+    "otherTilesSameName": []
+   },
+   {
+    "page": "Mystical 9 Agony Infusion#recipe6",
+    "served": {
+     "name": "Mystical +9 Agony Infusion",
+     "category": "OTHER",
+     "outcome": "FIXED",
+     "outputCount": 1,
+     "expectedMean": null,
+     "expectedMax": null,
+     "detailLayout": "FULL",
+     "pathLabel": "Healing +9 Agony Infusion",
+     "possibleOutputs": [],
+     "categoryIngredients": [],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Mystical_%2B9_Agony_Infusion"
+    },
+    "ingredientIdsEmpty": false,
+    "wikiLinkTarget": "Mystical +9 Agony Infusion",
+    "wikiLinkMatchesPage": false,
+    "dropdownSiblings": [
+     {
+      "page": "Mystical 9 Agony Infusion#recipe1",
+      "outputItemId": 86180,
+      "outcome": "FIXED",
+      "pathLabel": "Mighty +9 Agony Infusion"
+     },
+     {
+      "page": "Mystical 9 Agony Infusion#recipe2",
+      "outputItemId": 86180,
+      "outcome": "FIXED",
+      "pathLabel": "Precise +9 Agony Infusion"
+     },
+     {
+      "page": "Mystical 9 Agony Infusion#recipe3",
+      "outputItemId": 86180,
+      "outcome": "FIXED",
+      "pathLabel": "Malign +9 Agony Infusion"
+     },
+     {
+      "page": "Mystical 9 Agony Infusion#recipe4",
+      "outputItemId": 86180,
+      "outcome": "FIXED",
+      "pathLabel": "Resilient +9 Agony Infusion"
+     },
+     {
+      "page": "Mystical 9 Agony Infusion#recipe5",
+      "outputItemId": 86180,
+      "outcome": "FIXED",
+      "pathLabel": "Vital +9 Agony Infusion"
+     },
+     {
+      "page": "Mystical 9 Agony Infusion#recipe6",
+      "outputItemId": 86180,
+      "outcome": "FIXED",
+      "pathLabel": "Healing +9 Agony Infusion"
+     },
+     {
+      "page": "Mystical 9 Agony Infusion#recipe7",
+      "outputItemId": 86180,
+      "outcome": "FIXED",
+      "pathLabel": "Spiteful +9 Agony Infusion"
+     }
+    ],
+    "sameIngredientsElsewhere": [],
+    "otherTilesSameName": []
+   },
+   {
+    "page": "Mystical 9 Agony Infusion#recipe7",
+    "served": {
+     "name": "Mystical +9 Agony Infusion",
+     "category": "OTHER",
+     "outcome": "FIXED",
+     "outputCount": 1,
+     "expectedMean": null,
+     "expectedMax": null,
+     "detailLayout": "FULL",
+     "pathLabel": "Spiteful +9 Agony Infusion",
+     "possibleOutputs": [],
+     "categoryIngredients": [],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Mystical_%2B9_Agony_Infusion"
+    },
+    "ingredientIdsEmpty": false,
+    "wikiLinkTarget": "Mystical +9 Agony Infusion",
+    "wikiLinkMatchesPage": false,
+    "dropdownSiblings": [
+     {
+      "page": "Mystical 9 Agony Infusion#recipe1",
+      "outputItemId": 86180,
+      "outcome": "FIXED",
+      "pathLabel": "Mighty +9 Agony Infusion"
+     },
+     {
+      "page": "Mystical 9 Agony Infusion#recipe2",
+      "outputItemId": 86180,
+      "outcome": "FIXED",
+      "pathLabel": "Precise +9 Agony Infusion"
+     },
+     {
+      "page": "Mystical 9 Agony Infusion#recipe3",
+      "outputItemId": 86180,
+      "outcome": "FIXED",
+      "pathLabel": "Malign +9 Agony Infusion"
+     },
+     {
+      "page": "Mystical 9 Agony Infusion#recipe4",
+      "outputItemId": 86180,
+      "outcome": "FIXED",
+      "pathLabel": "Resilient +9 Agony Infusion"
+     },
+     {
+      "page": "Mystical 9 Agony Infusion#recipe5",
+      "outputItemId": 86180,
+      "outcome": "FIXED",
+      "pathLabel": "Vital +9 Agony Infusion"
+     },
+     {
+      "page": "Mystical 9 Agony Infusion#recipe6",
+      "outputItemId": 86180,
+      "outcome": "FIXED",
+      "pathLabel": "Healing +9 Agony Infusion"
+     },
+     {
+      "page": "Mystical 9 Agony Infusion#recipe7",
+      "outputItemId": 86180,
+      "outcome": "FIXED",
+      "pathLabel": "Spiteful +9 Agony Infusion"
+     }
+    ],
+    "sameIngredientsElsewhere": [],
+    "otherTilesSameName": []
+   }
+  ]
+ },
+ {
+  "unit": "Bolt of Wool [MATERIALS]",
+  "recipes": [
+   {
+    "page": "Bolt of Wool#recipe2",
+    "served": {
+     "name": "Bolt of Wool",
+     "category": "MATERIALS",
+     "outcome": "EXPECTED",
+     "outputCount": 40,
+     "expectedMean": "86.34",
+     "expectedMax": 200,
+     "detailLayout": "COMPACT",
+     "pathLabel": null,
+     "possibleOutputs": [],
+     "categoryIngredients": [],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Bolt_of_Wool"
+    },
+    "ingredientIdsEmpty": true,
+    "wikiLinkTarget": "Bolt of Wool",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [],
+    "sameIngredientsElsewhere": [],
+    "otherTilesSameName": []
+   }
+  ]
+ },
+ {
+  "unit": "Attuned Defender's Besieger Ring (Infused) [OTHER]",
+  "recipes": [
+   {
+    "page": "Attuned Defender's Besieger Ring (Infused)#recipe1",
+    "served": {
+     "name": "Attuned Defender's Besieger Ring (Infused)",
+     "category": "OTHER",
+     "outcome": "FIXED",
+     "outputCount": 1,
+     "expectedMean": null,
+     "expectedMax": null,
+     "detailLayout": "COMPACT_WITH_STEP",
+     "pathLabel": "From Defender's Besieger Ring (Infused)",
+     "possibleOutputs": [],
+     "categoryIngredients": [],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Attuned_Defender%27s_Besieger_Ring_%28Infused%29"
+    },
+    "ingredientIdsEmpty": false,
+    "wikiLinkTarget": "Attuned Defender's Besieger Ring (Infused)",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [
+     {
+      "page": "Attuned Defender's Besieger Ring (Infused)#recipe1",
+      "outputItemId": 79011,
+      "outcome": "FIXED",
+      "pathLabel": "From Defender's Besieger Ring (Infused)"
+     },
+     {
+      "page": "Attuned Defender's Besieger Ring (Infused)#recipe2",
+      "outputItemId": 79011,
+      "outcome": "FIXED",
+      "pathLabel": "From Attuned Defender's Besieger Ring"
+     }
+    ],
+    "sameIngredientsElsewhere": [],
+    "otherTilesSameName": []
+   },
+   {
+    "page": "Attuned Defender's Besieger Ring (Infused)#recipe2",
+    "served": {
+     "name": "Attuned Defender's Besieger Ring (Infused)",
+     "category": "OTHER",
+     "outcome": "FIXED",
+     "outputCount": 1,
+     "expectedMean": null,
+     "expectedMax": null,
+     "detailLayout": "COMPACT_WITH_STEP",
+     "pathLabel": "From Attuned Defender's Besieger Ring",
+     "possibleOutputs": [],
+     "categoryIngredients": [],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Attuned_Defender%27s_Besieger_Ring_%28Infused%29"
+    },
+    "ingredientIdsEmpty": false,
+    "wikiLinkTarget": "Attuned Defender's Besieger Ring (Infused)",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [
+     {
+      "page": "Attuned Defender's Besieger Ring (Infused)#recipe1",
+      "outputItemId": 79011,
+      "outcome": "FIXED",
+      "pathLabel": "From Defender's Besieger Ring (Infused)"
+     },
+     {
+      "page": "Attuned Defender's Besieger Ring (Infused)#recipe2",
+      "outputItemId": 79011,
+      "outcome": "FIXED",
+      "pathLabel": "From Attuned Defender's Besieger Ring"
+     }
+    ],
+    "sameIngredientsElsewhere": [],
+    "otherTilesSameName": []
+   }
+  ]
+ },
+ {
+  "unit": "Mithril Ore [MATERIALS]",
+  "recipes": [
+   {
+    "page": "Mithril Ore#recipe1",
+    "served": {
+     "name": "Mithril Ore",
+     "category": "MATERIALS",
+     "outcome": "EXPECTED",
+     "outputCount": 40,
+     "expectedMean": "86.34",
+     "expectedMax": 200,
+     "detailLayout": "COMPACT",
+     "pathLabel": null,
+     "possibleOutputs": [],
+     "categoryIngredients": [],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Mithril_Ore"
+    },
+    "ingredientIdsEmpty": true,
+    "wikiLinkTarget": "Mithril Ore",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [],
+    "sameIngredientsElsewhere": [],
+    "otherTilesSameName": []
+   }
+  ]
+ }
+]

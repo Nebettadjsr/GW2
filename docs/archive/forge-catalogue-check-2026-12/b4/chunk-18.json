@@ -1,0 +1,656 @@
+[
+ {
+  "unit": "Attuned Barbed Signet (Infused) [OTHER]",
+  "recipes": [
+   {
+    "page": "Attuned Barbed Signet (Infused)#recipe1",
+    "served": {
+     "name": "Attuned Barbed Signet (Infused)",
+     "category": "OTHER",
+     "outcome": "FIXED",
+     "outputCount": 1,
+     "expectedMean": null,
+     "expectedMax": null,
+     "detailLayout": "COMPACT_WITH_STEP",
+     "pathLabel": "From Barbed Signet (Infused)",
+     "possibleOutputs": [],
+     "categoryIngredients": [],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Attuned_Barbed_Signet_%28Infused%29"
+    },
+    "ingredientIdsEmpty": false,
+    "wikiLinkTarget": "Attuned Barbed Signet (Infused)",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [
+     {
+      "page": "Attuned Barbed Signet (Infused)#recipe1",
+      "outputItemId": 74343,
+      "outcome": "FIXED",
+      "pathLabel": "From Barbed Signet (Infused)"
+     },
+     {
+      "page": "Attuned Barbed Signet (Infused)#recipe2",
+      "outputItemId": 74343,
+      "outcome": "FIXED",
+      "pathLabel": "From Attuned Barbed Signet"
+     }
+    ],
+    "sameIngredientsElsewhere": [],
+    "otherTilesSameName": []
+   },
+   {
+    "page": "Attuned Barbed Signet (Infused)#recipe2",
+    "served": {
+     "name": "Attuned Barbed Signet (Infused)",
+     "category": "OTHER",
+     "outcome": "FIXED",
+     "outputCount": 1,
+     "expectedMean": null,
+     "expectedMax": null,
+     "detailLayout": "COMPACT_WITH_STEP",
+     "pathLabel": "From Attuned Barbed Signet",
+     "possibleOutputs": [],
+     "categoryIngredients": [],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Attuned_Barbed_Signet_%28Infused%29"
+    },
+    "ingredientIdsEmpty": false,
+    "wikiLinkTarget": "Attuned Barbed Signet (Infused)",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [
+     {
+      "page": "Attuned Barbed Signet (Infused)#recipe1",
+      "outputItemId": 74343,
+      "outcome": "FIXED",
+      "pathLabel": "From Barbed Signet (Infused)"
+     },
+     {
+      "page": "Attuned Barbed Signet (Infused)#recipe2",
+      "outputItemId": 74343,
+      "outcome": "FIXED",
+      "pathLabel": "From Attuned Barbed Signet"
+     }
+    ],
+    "sameIngredientsElsewhere": [],
+    "otherTilesSameName": []
+   }
+  ]
+ },
+ {
+  "unit": "Verdarach [WEAPONS]",
+  "recipes": [
+   {
+    "page": "Verdarach#recipe1",
+    "served": {
+     "name": "Verdarach",
+     "category": "WEAPONS",
+     "outcome": "FIXED",
+     "outputCount": 1,
+     "expectedMean": null,
+     "expectedMax": null,
+     "detailLayout": "FULL",
+     "pathLabel": "Gift of Maguuma Mastery",
+     "possibleOutputs": [],
+     "categoryIngredients": [],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Verdarach"
+    },
+    "ingredientIdsEmpty": false,
+    "wikiLinkTarget": "Verdarach",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [
+     {
+      "page": "Verdarach#recipe1",
+      "outputItemId": 87687,
+      "outcome": "FIXED",
+      "pathLabel": "Gift of Maguuma Mastery"
+     },
+     {
+      "page": "Verdarach#recipe2",
+      "outputItemId": 87687,
+      "outcome": "FIXED",
+      "pathLabel": "Gift of Desert Mastery"
+     }
+    ],
+    "sameIngredientsElsewhere": [],
+    "otherTilesSameName": []
+   },
+   {
+    "page": "Verdarach#recipe2",
+    "served": {
+     "name": "Verdarach",
+     "category": "WEAPONS",
+     "outcome": "FIXED",
+     "outputCount": 1,
+     "expectedMean": null,
+     "expectedMax": null,
+     "detailLayout": "FULL",
+     "pathLabel": "Gift of Desert Mastery",
+     "possibleOutputs": [],
+     "categoryIngredients": [],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Verdarach"
+    },
+    "ingredientIdsEmpty": false,
+    "wikiLinkTarget": "Verdarach",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [
+     {
+      "page": "Verdarach#recipe1",
+      "outputItemId": 87687,
+      "outcome": "FIXED",
+      "pathLabel": "Gift of Maguuma Mastery"
+     },
+     {
+      "page": "Verdarach#recipe2",
+      "outputItemId": 87687,
+      "outcome": "FIXED",
+      "pathLabel": "Gift of Desert Mastery"
+     }
+    ],
+    "sameIngredientsElsewhere": [],
+    "otherTilesSameName": []
+   }
+  ]
+ },
+ {
+  "unit": "Attuned Gift of the Hidden Scion (Infused) [OTHER]",
+  "recipes": [
+   {
+    "page": "Attuned Gift of the Hidden Scion (Infused)#recipe1",
+    "served": {
+     "name": "Attuned Gift of the Hidden Scion (Infused)",
+     "category": "OTHER",
+     "outcome": "FIXED",
+     "outputCount": 1,
+     "expectedMean": null,
+     "expectedMax": null,
+     "detailLayout": "COMPACT_WITH_STEP",
+     "pathLabel": "From Gift of the Hidden Scion (Infused)",
+     "possibleOutputs": [],
+     "categoryIngredients": [],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Attuned_Gift_of_the_Hidden_Scion_%28Infused%29"
+    },
+    "ingredientIdsEmpty": false,
+    "wikiLinkTarget": "Attuned Gift of the Hidden Scion (Infused)",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [
+     {
+      "page": "Attuned Gift of the Hidden Scion (Infused)#recipe1",
+      "outputItemId": 84577,
+      "outcome": "FIXED",
+      "pathLabel": "From Gift of the Hidden Scion (Infused)"
+     },
+     {
+      "page": "Attuned Gift of the Hidden Scion (Infused)#recipe2",
+      "outputItemId": 84577,
+      "outcome": "FIXED",
+      "pathLabel": "From Attuned Gift of the Hidden Scion"
+     }
+    ],
+    "sameIngredientsElsewhere": [],
+    "otherTilesSameName": []
+   },
+   {
+    "page": "Attuned Gift of the Hidden Scion (Infused)#recipe2",
+    "served": {
+     "name": "Attuned Gift of the Hidden Scion (Infused)",
+     "category": "OTHER",
+     "outcome": "FIXED",
+     "outputCount": 1,
+     "expectedMean": null,
+     "expectedMax": null,
+     "detailLayout": "COMPACT_WITH_STEP",
+     "pathLabel": "From Attuned Gift of the Hidden Scion",
+     "possibleOutputs": [],
+     "categoryIngredients": [],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Attuned_Gift_of_the_Hidden_Scion_%28Infused%29"
+    },
+    "ingredientIdsEmpty": false,
+    "wikiLinkTarget": "Attuned Gift of the Hidden Scion (Infused)",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [
+     {
+      "page": "Attuned Gift of the Hidden Scion (Infused)#recipe1",
+      "outputItemId": 84577,
+      "outcome": "FIXED",
+      "pathLabel": "From Gift of the Hidden Scion (Infused)"
+     },
+     {
+      "page": "Attuned Gift of the Hidden Scion (Infused)#recipe2",
+      "outputItemId": 84577,
+      "outcome": "FIXED",
+      "pathLabel": "From Attuned Gift of the Hidden Scion"
+     }
+    ],
+    "sameIngredientsElsewhere": [],
+    "otherTilesSameName": []
+   }
+  ]
+ },
+ {
+  "unit": "Obsidian Shard [MATERIALS]",
+  "recipes": [
+   {
+    "page": "Obsidian Shard#recipe1",
+    "served": {
+     "name": "Obsidian Shard",
+     "category": "MATERIALS",
+     "outcome": "EXPECTED",
+     "outputCount": 3,
+     "expectedMean": "9",
+     "expectedMax": 15,
+     "detailLayout": "COMPACT",
+     "pathLabel": null,
+     "possibleOutputs": [],
+     "categoryIngredients": [],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Obsidian_Shard"
+    },
+    "ingredientIdsEmpty": true,
+    "wikiLinkTarget": "Obsidian Shard",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [],
+    "sameIngredientsElsewhere": [],
+    "otherTilesSameName": []
+   }
+  ]
+ },
+ {
+  "unit": "Attuned Ring of Rebirth (Infused) [OTHER]",
+  "recipes": [
+   {
+    "page": "Attuned Ring of Rebirth (Infused)#recipe1",
+    "served": {
+     "name": "Attuned Ring of Rebirth (Infused)",
+     "category": "OTHER",
+     "outcome": "FIXED",
+     "outputCount": 1,
+     "expectedMean": null,
+     "expectedMax": null,
+     "detailLayout": "COMPACT_WITH_STEP",
+     "pathLabel": "From Ring of Rebirth (Infused)",
+     "possibleOutputs": [],
+     "categoryIngredients": [],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Attuned_Ring_of_Rebirth_%28Infused%29"
+    },
+    "ingredientIdsEmpty": false,
+    "wikiLinkTarget": "Attuned Ring of Rebirth (Infused)",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [
+     {
+      "page": "Attuned Ring of Rebirth (Infused)#recipe1",
+      "outputItemId": 97237,
+      "outcome": "FIXED",
+      "pathLabel": "From Ring of Rebirth (Infused)"
+     },
+     {
+      "page": "Attuned Ring of Rebirth (Infused)#recipe2",
+      "outputItemId": 97237,
+      "outcome": "FIXED",
+      "pathLabel": "From Attuned Ring of Rebirth"
+     }
+    ],
+    "sameIngredientsElsewhere": [],
+    "otherTilesSameName": []
+   },
+   {
+    "page": "Attuned Ring of Rebirth (Infused)#recipe2",
+    "served": {
+     "name": "Attuned Ring of Rebirth (Infused)",
+     "category": "OTHER",
+     "outcome": "FIXED",
+     "outputCount": 1,
+     "expectedMean": null,
+     "expectedMax": null,
+     "detailLayout": "COMPACT_WITH_STEP",
+     "pathLabel": "From Attuned Ring of Rebirth",
+     "possibleOutputs": [],
+     "categoryIngredients": [],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Attuned_Ring_of_Rebirth_%28Infused%29"
+    },
+    "ingredientIdsEmpty": false,
+    "wikiLinkTarget": "Attuned Ring of Rebirth (Infused)",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [
+     {
+      "page": "Attuned Ring of Rebirth (Infused)#recipe1",
+      "outputItemId": 97237,
+      "outcome": "FIXED",
+      "pathLabel": "From Ring of Rebirth (Infused)"
+     },
+     {
+      "page": "Attuned Ring of Rebirth (Infused)#recipe2",
+      "outputItemId": 97237,
+      "outcome": "FIXED",
+      "pathLabel": "From Attuned Ring of Rebirth"
+     }
+    ],
+    "sameIngredientsElsewhere": [],
+    "otherTilesSameName": []
+   }
+  ]
+ },
+ {
+  "unit": "Destroyer Lodestone [MATERIALS]",
+  "recipes": [
+   {
+    "page": "Destroyer Lodestone#recipe1",
+    "served": {
+     "name": "Destroyer Lodestone",
+     "category": "MATERIALS",
+     "outcome": "FIXED",
+     "outputCount": 1,
+     "expectedMean": null,
+     "expectedMax": null,
+     "detailLayout": "COMPACT",
+     "pathLabel": "Bottle of Elonian Wine",
+     "possibleOutputs": [],
+     "categoryIngredients": [],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Destroyer_Lodestone"
+    },
+    "ingredientIdsEmpty": false,
+    "wikiLinkTarget": "Destroyer Lodestone",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [
+     {
+      "page": "Destroyer Lodestone#recipe1",
+      "outputItemId": 24325,
+      "outcome": "FIXED",
+      "pathLabel": "Bottle of Elonian Wine"
+     },
+     {
+      "page": "Destroyer Lodestone#recipe2",
+      "outputItemId": 24325,
+      "outcome": "FIXED",
+      "pathLabel": "Mystic Binding Agent"
+     }
+    ],
+    "sameIngredientsElsewhere": [],
+    "otherTilesSameName": []
+   },
+   {
+    "page": "Destroyer Lodestone#recipe2",
+    "served": {
+     "name": "Destroyer Lodestone",
+     "category": "MATERIALS",
+     "outcome": "FIXED",
+     "outputCount": 1,
+     "expectedMean": null,
+     "expectedMax": null,
+     "detailLayout": "COMPACT",
+     "pathLabel": "Mystic Binding Agent",
+     "possibleOutputs": [],
+     "categoryIngredients": [],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Destroyer_Lodestone"
+    },
+    "ingredientIdsEmpty": false,
+    "wikiLinkTarget": "Destroyer Lodestone",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [
+     {
+      "page": "Destroyer Lodestone#recipe1",
+      "outputItemId": 24325,
+      "outcome": "FIXED",
+      "pathLabel": "Bottle of Elonian Wine"
+     },
+     {
+      "page": "Destroyer Lodestone#recipe2",
+      "outputItemId": 24325,
+      "outcome": "FIXED",
+      "pathLabel": "Mystic Binding Agent"
+     }
+    ],
+    "sameIngredientsElsewhere": [],
+    "otherTilesSameName": []
+   }
+  ]
+ },
+ {
+  "unit": "Attuned Difluorite Band (Infused) [OTHER]",
+  "recipes": [
+   {
+    "page": "Attuned Difluorite Band (Infused)#recipe1",
+    "served": {
+     "name": "Attuned Difluorite Band (Infused)",
+     "category": "OTHER",
+     "outcome": "FIXED",
+     "outputCount": 1,
+     "expectedMean": null,
+     "expectedMax": null,
+     "detailLayout": "COMPACT_WITH_STEP",
+     "pathLabel": "From Difluorite Band (Infused)",
+     "possibleOutputs": [],
+     "categoryIngredients": [],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Attuned_Difluorite_Band_%28Infused%29"
+    },
+    "ingredientIdsEmpty": false,
+    "wikiLinkTarget": "Attuned Difluorite Band (Infused)",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [
+     {
+      "page": "Attuned Difluorite Band (Infused)#recipe1",
+      "outputItemId": 87030,
+      "outcome": "FIXED",
+      "pathLabel": "From Difluorite Band (Infused)"
+     },
+     {
+      "page": "Attuned Difluorite Band (Infused)#recipe2",
+      "outputItemId": 87030,
+      "outcome": "FIXED",
+      "pathLabel": "From Attuned Difluorite Band"
+     }
+    ],
+    "sameIngredientsElsewhere": [],
+    "otherTilesSameName": []
+   },
+   {
+    "page": "Attuned Difluorite Band (Infused)#recipe2",
+    "served": {
+     "name": "Attuned Difluorite Band (Infused)",
+     "category": "OTHER",
+     "outcome": "FIXED",
+     "outputCount": 1,
+     "expectedMean": null,
+     "expectedMax": null,
+     "detailLayout": "COMPACT_WITH_STEP",
+     "pathLabel": "From Attuned Difluorite Band",
+     "possibleOutputs": [],
+     "categoryIngredients": [],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Attuned_Difluorite_Band_%28Infused%29"
+    },
+    "ingredientIdsEmpty": false,
+    "wikiLinkTarget": "Attuned Difluorite Band (Infused)",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [
+     {
+      "page": "Attuned Difluorite Band (Infused)#recipe1",
+      "outputItemId": 87030,
+      "outcome": "FIXED",
+      "pathLabel": "From Difluorite Band (Infused)"
+     },
+     {
+      "page": "Attuned Difluorite Band (Infused)#recipe2",
+      "outputItemId": 87030,
+      "outcome": "FIXED",
+      "pathLabel": "From Attuned Difluorite Band"
+     }
+    ],
+    "sameIngredientsElsewhere": [],
+    "otherTilesSameName": []
+   }
+  ]
+ },
+ {
+  "unit": "Pile of Foul Essence [MATERIALS]",
+  "recipes": [
+   {
+    "page": "Pile of Foul Essence#recipe1",
+    "served": {
+     "name": "Pile of Foul Essence",
+     "category": "MATERIALS",
+     "outcome": "FIXED",
+     "outputCount": 1,
+     "expectedMean": null,
+     "expectedMax": null,
+     "detailLayout": "COMPACT",
+     "pathLabel": "2 × Pile of Soiled Essence + Bottle of Elonian Wine",
+     "possibleOutputs": [],
+     "categoryIngredients": [],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Pile_of_Foul_Essence"
+    },
+    "ingredientIdsEmpty": false,
+    "wikiLinkTarget": "Pile of Foul Essence",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [
+     {
+      "page": "Pile of Foul Essence#recipe1",
+      "outputItemId": 24332,
+      "outcome": "FIXED",
+      "pathLabel": "2 × Pile of Soiled Essence + Bottle of Elonian Wine"
+     },
+     {
+      "page": "Pile of Foul Essence#recipe2",
+      "outputItemId": 24332,
+      "outcome": "FIXED",
+      "pathLabel": "8 × Pile of Soiled Essence + Mystic Binding Agent"
+     }
+    ],
+    "sameIngredientsElsewhere": [],
+    "otherTilesSameName": []
+   },
+   {
+    "page": "Pile of Foul Essence#recipe2",
+    "served": {
+     "name": "Pile of Foul Essence",
+     "category": "MATERIALS",
+     "outcome": "FIXED",
+     "outputCount": 4,
+     "expectedMean": null,
+     "expectedMax": null,
+     "detailLayout": "COMPACT",
+     "pathLabel": "8 × Pile of Soiled Essence + Mystic Binding Agent",
+     "possibleOutputs": [],
+     "categoryIngredients": [],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Pile_of_Foul_Essence"
+    },
+    "ingredientIdsEmpty": false,
+    "wikiLinkTarget": "Pile of Foul Essence",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [
+     {
+      "page": "Pile of Foul Essence#recipe1",
+      "outputItemId": 24332,
+      "outcome": "FIXED",
+      "pathLabel": "2 × Pile of Soiled Essence + Bottle of Elonian Wine"
+     },
+     {
+      "page": "Pile of Foul Essence#recipe2",
+      "outputItemId": 24332,
+      "outcome": "FIXED",
+      "pathLabel": "8 × Pile of Soiled Essence + Mystic Binding Agent"
+     }
+    ],
+    "sameIngredientsElsewhere": [],
+    "otherTilesSameName": []
+   }
+  ]
+ },
+ {
+  "unit": "Coarse Leather Section [MATERIALS]",
+  "recipes": [
+   {
+    "page": "Coarse Leather Section#recipe1",
+    "served": {
+     "name": "Coarse Leather Section",
+     "category": "MATERIALS",
+     "outcome": "EXPECTED",
+     "outputCount": 40,
+     "expectedMean": "86.34",
+     "expectedMax": 200,
+     "detailLayout": "COMPACT",
+     "pathLabel": null,
+     "possibleOutputs": [],
+     "categoryIngredients": [],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Coarse_Leather_Section"
+    },
+    "ingredientIdsEmpty": true,
+    "wikiLinkTarget": "Coarse Leather Section",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [],
+    "sameIngredientsElsewhere": [],
+    "otherTilesSameName": []
+   }
+  ]
+ },
+ {
+  "unit": "Attuned Malicious Woven Band (Infused) [OTHER]",
+  "recipes": [
+   {
+    "page": "Attuned Malicious Woven Band (Infused)#recipe1",
+    "served": {
+     "name": "Attuned Malicious Woven Band (Infused)",
+     "category": "OTHER",
+     "outcome": "FIXED",
+     "outputCount": 1,
+     "expectedMean": null,
+     "expectedMax": null,
+     "detailLayout": "COMPACT_WITH_STEP",
+     "pathLabel": "From Malicious Woven Band (Infused)",
+     "possibleOutputs": [],
+     "categoryIngredients": [],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Attuned_Malicious_Woven_Band_%28Infused%29"
+    },
+    "ingredientIdsEmpty": false,
+    "wikiLinkTarget": "Attuned Malicious Woven Band (Infused)",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [
+     {
+      "page": "Attuned Malicious Woven Band (Infused)#recipe1",
+      "outputItemId": 77890,
+      "outcome": "FIXED",
+      "pathLabel": "From Malicious Woven Band (Infused)"
+     },
+     {
+      "page": "Attuned Malicious Woven Band (Infused)#recipe2",
+      "outputItemId": 77890,
+      "outcome": "FIXED",
+      "pathLabel": "From Attuned Malicious Woven Band"
+     }
+    ],
+    "sameIngredientsElsewhere": [],
+    "otherTilesSameName": []
+   },
+   {
+    "page": "Attuned Malicious Woven Band (Infused)#recipe2",
+    "served": {
+     "name": "Attuned Malicious Woven Band (Infused)",
+     "category": "OTHER",
+     "outcome": "FIXED",
+     "outputCount": 1,
+     "expectedMean": null,
+     "expectedMax": null,
+     "detailLayout": "COMPACT_WITH_STEP",
+     "pathLabel": "From Attuned Malicious Woven Band",
+     "possibleOutputs": [],
+     "categoryIngredients": [],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Attuned_Malicious_Woven_Band_%28Infused%29"
+    },
+    "ingredientIdsEmpty": false,
+    "wikiLinkTarget": "Attuned Malicious Woven Band (Infused)",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [
+     {
+      "page": "Attuned Malicious Woven Band (Infused)#recipe1",
+      "outputItemId": 77890,
+      "outcome": "FIXED",
+      "pathLabel": "From Malicious Woven Band (Infused)"
+     },
+     {
+      "page": "Attuned Malicious Woven Band (Infused)#recipe2",
+      "outputItemId": 77890,
+      "outcome": "FIXED",
+      "pathLabel": "From Attuned Malicious Woven Band"
+     }
+    ],
+    "sameIngredientsElsewhere": [],
+    "otherTilesSameName": []
+   }
+  ]
+ }
+]

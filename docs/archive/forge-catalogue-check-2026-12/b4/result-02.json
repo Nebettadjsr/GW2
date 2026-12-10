@@ -1,0 +1,1054 @@
+[
+ {
+  "page": "Attuned Cirque of Arah (Infused)#recipe1",
+  "unit": "Attuned Cirque of Arah (Infused) [OTHER]",
+  "kind": "new",
+  "dataVerdict": "ok",
+  "pageVerdict": "issue",
+  "wikiRevision": 2809836,
+  "findings": [
+   "rev 2809836 = catalogue",
+   "FIXED 1; ingredients 1 Cirque of Arah (Infused), 1 Agonized Essence, 1 +1 Agony Infusion ('1 1 Agony Infusion'), 1 Philosopher's Stone = wiki",
+   "Wiki note on Agonized Essence: any slotted agony infusion is destroyed when attuning"
+  ],
+  "pageIssues": [
+   "P5: COMPACT, but Cirque of Arah (Infused) is itself Forge-made (Cirque of Arah + Mists essences) -> variant C gives COMPACT_WITH_STEP. Identical-structure sibling 'Attuned Kole's Tormented Eye (Infused)#recipe1' is served COMPACT_WITH_STEP, so the two look-alike pages differ. Likely cause: 'Cirque of Arah (Infused)#recipe1' carries outputKind UNKNOWN_QUANTITY (Kole's equivalent is FIXED); infusing a ring gives exactly 1.",
+   "P1: labels 'From Cirque of Arah (Infused)' / 'From Attuned Cirque of Arah' do tell the difference (which ring you start from); ok"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [
+   {
+    "itemId": 73381,
+    "name": "Agonized Essence",
+    "wiki": "Agonized Essence (rev 2597499): '{{Sold by}}'; description 'Can be bought inside the Fractals of the Mists once you have trained Agony Channeler in the Fractal Attunement Mastery line' (bug note: unlocked already at 'Follows Advice'). Catalogue: OTHER placeholder, AccountBound."
+   }
+  ],
+  "discontinued": null,
+  "statVariants": null,
+  "nonForgeRoute": null,
+  "proposedLabel": "Attune · 1 Cirque of Arah (Infused)",
+  "notes": "Data ok. Recheck 'Cirque of Arah (Infused)#recipe1' outputKind (should be FIXED 1)."
+ },
+ {
+  "page": "Attuned Cirque of Arah (Infused)#recipe2",
+  "unit": "Attuned Cirque of Arah (Infused) [OTHER]",
+  "kind": "new",
+  "dataVerdict": "ok",
+  "pageVerdict": "ok",
+  "wikiRevision": 2809836,
+  "findings": [
+   "FIXED 1; 1 Attuned Cirque of Arah, 1 Shard, 3 Glob, 5 Vial of Mists Essence = wiki"
+  ],
+  "pageIssues": [
+   "P5: COMPACT_WITH_STEP fits (Attuned Cirque of Arah is one Forge step; Mists essences are a cycle)"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [
+   {
+    "itemId": 38014,
+    "name": "Vial of Condensed Mists Essence",
+    "wiki": "Vial of Condensed Mists Essence (rev 2711000): 'Chance from any enemy inside Fractals of the Mists, scale 1+' plus rewarded by/contained in/sold by. Catalogue acquisition empty; only Forge recipes are the Vial<->Glob<->Shard cycle."
+   },
+   {
+    "itemId": 38023,
+    "name": "Glob of Coagulated Mists Essence / Shard of Crystallized Mists Essence (38024)",
+    "wiki": "Same as Vial: fractal rewards; catalogue acquisition empty, only reachable via the Vial<->Glob<->Shard Forge cycle."
+   }
+  ],
+  "discontinued": null,
+  "statVariants": null,
+  "nonForgeRoute": null,
+  "proposedLabel": "Infuse · 1 Attuned Cirque of Arah",
+  "notes": ""
+ },
+ {
+  "page": "Nyr Hrammr#recipe1",
+  "unit": "Nyr Hrammr [WEAPONS]",
+  "kind": "new",
+  "dataVerdict": "ok",
+  "pageVerdict": "issue",
+  "wikiRevision": 3112891,
+  "findings": [
+   "rev 3112891 = catalogue",
+   "FIXED 1; Gift of Sharpened Tip, Gift of Metal, Standing Stones Timepiece, Valkyrie Bearkin War Helm id 103257 (heavy) = wiki",
+   "Output is stat-selectable (prefix = selectable)",
+   "Wiki has {{Sold by}} section on Nyr Hrammr (Forge recipe is fixed, so no D6 conflict)"
+  ],
+  "pageIssues": [
+   "P1: recipes 1-3 differ only in the helm weight class (103257 heavy, 102848 medium, 103110 light), all labelled 'From Standing Stones Timepiece' - a player cannot tell them apart, and the weight does not matter (wiki: 'Any weight class ... may be used'). Better: one recipe with alternative ingredients 'Standing Stones Timepiece or Remnant' and 'Valkyrie Bearkin War Helm (any weight) or Bearkin War Helm Remnant'.",
+   "P4/P6: the three helm ingredients show the identical name 'Valkyrie Bearkin War Helm'; add weight suffix '(heavy)/(medium)/(light)' if kept separate",
+   "P5: variant B FULL; under variant C only Gift of Sharpened Tip is Forge-made (Gift of Metal is vendor/crafting, Timepiece/Helm/Remnants are leaves) -> COMPACT_WITH_STEP; fits if the step shows the Gift's sub-recipe",
+   "P8: missing mix-and-match combos mean a player holding Timepiece + Helm Remnant (or Remnant + helm) is not shown that this works"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [
+   {
+    "itemId": 103257,
+    "name": "Valkyrie Bearkin War Helm (heavy 103257 / medium 102848 / light 103110)",
+    "wiki": "Valkyrie Bearkin War Helm (heavy) rev 3181207: '{{Contained in}}'; Nyr Hrammr notes: 'Any weight class selected from the Bearkin War Helm Choice Box may be used'. Catalogue: OTHER placeholder, AccountBound."
+   },
+   {
+    "itemId": 103578,
+    "name": "Standing Stones Timepiece",
+    "wiki": "Standing Stones Timepiece rev 2994364: '{{achievement list|reward=Standing Stones Timepiece}}' (achievement reward). Catalogue: OTHER placeholder."
+   }
+  ],
+  "discontinued": null,
+  "statVariants": "selectable prefix (all exotic) on output",
+  "nonForgeRoute": "Nyr Hrammr page has '=== Sold by === {{Sold by}}' (recipe is fixed, not random)",
+  "proposedLabel": "Heavy helm · Valkyrie Bearkin War Helm (heavy)",
+  "notes": "Data for this entry ok; see recipe4 for missing combos."
+ },
+ {
+  "page": "Nyr Hrammr#recipe2",
+  "unit": "Nyr Hrammr [WEAPONS]",
+  "kind": "new",
+  "dataVerdict": "ok",
+  "pageVerdict": "issue",
+  "wikiRevision": 3112891,
+  "findings": [
+   "rev 3112891 = catalogue",
+   "FIXED 1; Gift of Sharpened Tip, Gift of Metal, Standing Stones Timepiece, Valkyrie Bearkin War Helm id 102848 (medium) = wiki",
+   "Output is stat-selectable (prefix = selectable)",
+   "Wiki has {{Sold by}} section on Nyr Hrammr (Forge recipe is fixed, so no D6 conflict)"
+  ],
+  "pageIssues": [
+   "P1: recipes 1-3 differ only in the helm weight class (103257 heavy, 102848 medium, 103110 light), all labelled 'From Standing Stones Timepiece' - a player cannot tell them apart, and the weight does not matter (wiki: 'Any weight class ... may be used'). Better: one recipe with alternative ingredients 'Standing Stones Timepiece or Remnant' and 'Valkyrie Bearkin War Helm (any weight) or Bearkin War Helm Remnant'.",
+   "P4/P6: the three helm ingredients show the identical name 'Valkyrie Bearkin War Helm'; add weight suffix '(heavy)/(medium)/(light)' if kept separate",
+   "P5: variant B FULL; under variant C only Gift of Sharpened Tip is Forge-made (Gift of Metal is vendor/crafting, Timepiece/Helm/Remnants are leaves) -> COMPACT_WITH_STEP; fits if the step shows the Gift's sub-recipe",
+   "P8: missing mix-and-match combos mean a player holding Timepiece + Helm Remnant (or Remnant + helm) is not shown that this works"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [
+   {
+    "itemId": 103257,
+    "name": "Valkyrie Bearkin War Helm (heavy 103257 / medium 102848 / light 103110)",
+    "wiki": "Valkyrie Bearkin War Helm (heavy) rev 3181207: '{{Contained in}}'; Nyr Hrammr notes: 'Any weight class selected from the Bearkin War Helm Choice Box may be used'. Catalogue: OTHER placeholder, AccountBound."
+   },
+   {
+    "itemId": 103578,
+    "name": "Standing Stones Timepiece",
+    "wiki": "Standing Stones Timepiece rev 2994364: '{{achievement list|reward=Standing Stones Timepiece}}' (achievement reward). Catalogue: OTHER placeholder."
+   }
+  ],
+  "discontinued": null,
+  "statVariants": "selectable prefix (all exotic) on output",
+  "nonForgeRoute": "Nyr Hrammr page has '=== Sold by === {{Sold by}}' (recipe is fixed, not random)",
+  "proposedLabel": "Medium helm · Valkyrie Bearkin War Helm (medium)",
+  "notes": "Data for this entry ok; see recipe4 for missing combos."
+ },
+ {
+  "page": "Nyr Hrammr#recipe3",
+  "unit": "Nyr Hrammr [WEAPONS]",
+  "kind": "new",
+  "dataVerdict": "ok",
+  "pageVerdict": "issue",
+  "wikiRevision": 3112891,
+  "findings": [
+   "rev 3112891 = catalogue",
+   "FIXED 1; Gift of Sharpened Tip, Gift of Metal, Standing Stones Timepiece, Valkyrie Bearkin War Helm id 103110 (light) = wiki",
+   "Output is stat-selectable (prefix = selectable)",
+   "Wiki has {{Sold by}} section on Nyr Hrammr (Forge recipe is fixed, so no D6 conflict)"
+  ],
+  "pageIssues": [
+   "P1: recipes 1-3 differ only in the helm weight class (103257 heavy, 102848 medium, 103110 light), all labelled 'From Standing Stones Timepiece' - a player cannot tell them apart, and the weight does not matter (wiki: 'Any weight class ... may be used'). Better: one recipe with alternative ingredients 'Standing Stones Timepiece or Remnant' and 'Valkyrie Bearkin War Helm (any weight) or Bearkin War Helm Remnant'.",
+   "P4/P6: the three helm ingredients show the identical name 'Valkyrie Bearkin War Helm'; add weight suffix '(heavy)/(medium)/(light)' if kept separate",
+   "P5: variant B FULL; under variant C only Gift of Sharpened Tip is Forge-made (Gift of Metal is vendor/crafting, Timepiece/Helm/Remnants are leaves) -> COMPACT_WITH_STEP; fits if the step shows the Gift's sub-recipe",
+   "P8: missing mix-and-match combos mean a player holding Timepiece + Helm Remnant (or Remnant + helm) is not shown that this works"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [
+   {
+    "itemId": 103257,
+    "name": "Valkyrie Bearkin War Helm (heavy 103257 / medium 102848 / light 103110)",
+    "wiki": "Valkyrie Bearkin War Helm (heavy) rev 3181207: '{{Contained in}}'; Nyr Hrammr notes: 'Any weight class selected from the Bearkin War Helm Choice Box may be used'. Catalogue: OTHER placeholder, AccountBound."
+   },
+   {
+    "itemId": 103578,
+    "name": "Standing Stones Timepiece",
+    "wiki": "Standing Stones Timepiece rev 2994364: '{{achievement list|reward=Standing Stones Timepiece}}' (achievement reward). Catalogue: OTHER placeholder."
+   }
+  ],
+  "discontinued": null,
+  "statVariants": "selectable prefix (all exotic) on output",
+  "nonForgeRoute": "Nyr Hrammr page has '=== Sold by === {{Sold by}}' (recipe is fixed, not random)",
+  "proposedLabel": "Light helm · Valkyrie Bearkin War Helm (light)",
+  "notes": "Data for this entry ok; see recipe4 for missing combos."
+ },
+ {
+  "page": "Nyr Hrammr#recipe4",
+  "unit": "Nyr Hrammr [WEAPONS]",
+  "kind": "new",
+  "dataVerdict": "fixed",
+  "pageVerdict": "issue",
+  "wikiRevision": 3112891,
+  "findings": [
+   "FIXED 1; Gift of Sharpened Tip, Gift of Metal, Standing Stones Timepiece Remnant, Bearkin War Helm Remnant = wiki",
+   "Wiki (rev 3112891): 'You can mix & match the original items and the Remnant items. You do not have to have both originals or both Remnant for the recipe to work.'",
+   "Catalogue has 4 of the 8 valid combinations; missing: Timepiece + Helm Remnant, Timepiece Remnant + helm heavy/medium/light"
+  ],
+  "pageIssues": [
+   "P1: recipes 1-3 differ only in the helm weight class (103257 heavy, 102848 medium, 103110 light), all labelled 'From Standing Stones Timepiece' - a player cannot tell them apart, and the weight does not matter (wiki: 'Any weight class ... may be used'). Better: one recipe with alternative ingredients 'Standing Stones Timepiece or Remnant' and 'Valkyrie Bearkin War Helm (any weight) or Bearkin War Helm Remnant'.",
+   "P5: variant B FULL; under variant C only Gift of Sharpened Tip is Forge-made (Gift of Metal is vendor/crafting, Timepiece/Helm/Remnants are leaves) -> COMPACT_WITH_STEP; fits if the step shows the Gift's sub-recipe",
+   "P8: missing mix-and-match combos mean a player holding Timepiece + Helm Remnant (or Remnant + helm) is not shown that this works"
+  ],
+  "correctedEntries": [
+   {
+    "page": "Nyr Hrammr#recipe1",
+    "outputItemId": 103973,
+    "outputKind": "FIXED",
+    "outputCount": 1,
+    "ingredients": [
+     [
+      103308,
+      1
+     ],
+     [
+      19621,
+      1
+     ],
+     [
+      103578,
+      1
+     ],
+     [
+      103257,
+      1
+     ]
+    ],
+    "note": "Standing Stones Timepiece + Valkyrie Bearkin War Helm (heavy)"
+   },
+   {
+    "page": "Nyr Hrammr#recipe2",
+    "outputItemId": 103973,
+    "outputKind": "FIXED",
+    "outputCount": 1,
+    "ingredients": [
+     [
+      103308,
+      1
+     ],
+     [
+      19621,
+      1
+     ],
+     [
+      103578,
+      1
+     ],
+     [
+      102848,
+      1
+     ]
+    ],
+    "note": "Standing Stones Timepiece + Valkyrie Bearkin War Helm (medium)"
+   },
+   {
+    "page": "Nyr Hrammr#recipe3",
+    "outputItemId": 103973,
+    "outputKind": "FIXED",
+    "outputCount": 1,
+    "ingredients": [
+     [
+      103308,
+      1
+     ],
+     [
+      19621,
+      1
+     ],
+     [
+      103578,
+      1
+     ],
+     [
+      103110,
+      1
+     ]
+    ],
+    "note": "Standing Stones Timepiece + Valkyrie Bearkin War Helm (light)"
+   },
+   {
+    "page": "Nyr Hrammr#recipe4",
+    "outputItemId": 103973,
+    "outputKind": "FIXED",
+    "outputCount": 1,
+    "ingredients": [
+     [
+      103308,
+      1
+     ],
+     [
+      19621,
+      1
+     ],
+     [
+      103578,
+      1
+     ],
+     [
+      103450,
+      1
+     ]
+    ],
+    "note": "Standing Stones Timepiece + Bearkin War Helm Remnant"
+   },
+   {
+    "page": "Nyr Hrammr#recipe5",
+    "outputItemId": 103973,
+    "outputKind": "FIXED",
+    "outputCount": 1,
+    "ingredients": [
+     [
+      103308,
+      1
+     ],
+     [
+      19621,
+      1
+     ],
+     [
+      103435,
+      1
+     ],
+     [
+      103257,
+      1
+     ]
+    ],
+    "note": "Standing Stones Timepiece Remnant + Valkyrie Bearkin War Helm (heavy)"
+   },
+   {
+    "page": "Nyr Hrammr#recipe6",
+    "outputItemId": 103973,
+    "outputKind": "FIXED",
+    "outputCount": 1,
+    "ingredients": [
+     [
+      103308,
+      1
+     ],
+     [
+      19621,
+      1
+     ],
+     [
+      103435,
+      1
+     ],
+     [
+      102848,
+      1
+     ]
+    ],
+    "note": "Standing Stones Timepiece Remnant + Valkyrie Bearkin War Helm (medium)"
+   },
+   {
+    "page": "Nyr Hrammr#recipe7",
+    "outputItemId": 103973,
+    "outputKind": "FIXED",
+    "outputCount": 1,
+    "ingredients": [
+     [
+      103308,
+      1
+     ],
+     [
+      19621,
+      1
+     ],
+     [
+      103435,
+      1
+     ],
+     [
+      103110,
+      1
+     ]
+    ],
+    "note": "Standing Stones Timepiece Remnant + Valkyrie Bearkin War Helm (light)"
+   },
+   {
+    "page": "Nyr Hrammr#recipe8",
+    "outputItemId": 103973,
+    "outputKind": "FIXED",
+    "outputCount": 1,
+    "ingredients": [
+     [
+      103308,
+      1
+     ],
+     [
+      19621,
+      1
+     ],
+     [
+      103435,
+      1
+     ],
+     [
+      103450,
+      1
+     ]
+    ],
+    "note": "Standing Stones Timepiece Remnant + Bearkin War Helm Remnant"
+   }
+  ],
+  "acquisitionGaps": [
+   {
+    "itemId": 103435,
+    "name": "Standing Stones Timepiece Remnant",
+    "wiki": "rev 2918196 '{{sold by}}'; Timepiece notes: 'Remnant ... can be bought from renown heart vendors in Lowland Shore'. Catalogue: OTHER placeholder."
+   },
+   {
+    "itemId": 103450,
+    "name": "Bearkin War Helm Remnant",
+    "wiki": "rev 2918195 '{{sold by}}' (Lowland Shore heart vendors per Timepiece flavor text). Catalogue: OTHER placeholder."
+   }
+  ],
+  "discontinued": null,
+  "statVariants": "selectable prefix on output",
+  "nonForgeRoute": null,
+  "proposedLabel": "Remnants · Bearkin War Helm Remnant",
+  "notes": "correctedEntries = full set of 8 combinations (Timepiece{orig,Remnant} x Helm{heavy,medium,light,Remnant}); preferable: model as one recipe with alternative ingredients."
+ },
+ {
+  "page": "Bowyer's Delight#recipe1",
+  "unit": "Bowyer's Delight [OTHER]",
+  "kind": "new",
+  "dataVerdict": "ok",
+  "pageVerdict": "ok",
+  "wikiRevision": 2155268,
+  "findings": [
+   "rev 2155268 = catalogue",
+   "FIXED 1; 1 Vial, 240 Philosopher's Stone, 50 Glob of Ectoplasm, 250 Vicious Fang = wiki",
+   "No discontinued marker; no vendor/discipline route on wiki"
+  ],
+  "pageIssues": [
+   "P1: siblings differ in one ingredient (1 Vial vs 250 Bloodstone Dust); labels say so; ok",
+   "P5: COMPACT fits (Vicious Fang and Ecto are TP-tradeable)"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [
+   {
+    "itemId": 38014,
+    "name": "Vial of Condensed Mists Essence",
+    "wiki": "Vial of Condensed Mists Essence (rev 2711000): 'Chance from any enemy inside Fractals of the Mists, scale 1+' plus rewarded by/contained in/sold by. Catalogue acquisition empty; only Forge recipes are the Vial<->Glob<->Shard cycle."
+   }
+  ],
+  "discontinued": null,
+  "statVariants": null,
+  "nonForgeRoute": null,
+  "proposedLabel": "Mists essence · 1 Vial of Condensed Mists Essence",
+  "notes": ""
+ },
+ {
+  "page": "Bowyer's Delight#recipe2",
+  "unit": "Bowyer's Delight [OTHER]",
+  "kind": "new",
+  "dataVerdict": "ok",
+  "pageVerdict": "ok",
+  "wikiRevision": 2155268,
+  "findings": [
+   "FIXED 1; 250 Pile of Bloodstone Dust, 240 Philosopher's Stone, 50 Ecto, 250 Vicious Fang = wiki"
+  ],
+  "pageIssues": [
+   "P5: COMPACT fits"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [
+   {
+    "itemId": 46731,
+    "name": "Pile of Bloodstone Dust",
+    "wiki": "AccountBound; catalogue acquisition empty; only catalogue recipe is a self-cycle (Bloodstone Brick + 1 Dust -> 100). Real sources (salvage/drops) not in catalogue."
+   }
+  ],
+  "discontinued": null,
+  "statVariants": null,
+  "nonForgeRoute": null,
+  "proposedLabel": "Bloodstone · 250 Pile of Bloodstone Dust",
+  "notes": "Label '250 × Pile of Bloodstone Dust' shows a mojibake '×' in the chunk file (encoding of the context file, probably not the page)."
+ },
+ {
+  "page": "Ghostly Infusion#infusion table 1 row 4",
+  "unit": "Ghostly Infusion [OTHER]",
+  "kind": "new",
+  "dataVerdict": "ok",
+  "pageVerdict": "issue",
+  "wikiRevision": 2755340,
+  "findings": [
+   "rev 2755340 = catalogue",
+   "FIXED 1, item id 77274 = wiki row 'Healing Power' (25 Elaborate Totem)",
+   "Base: 1 Ghostly Infusion (any), 5 Mystic Coin, 1 Anthology of Heroes = wiki",
+   "Category ingredient confirmed: wiki 'Once obtained, any infusion can be stat changed as follows' with 'ingredient1 = 1 Ghostly Infusion'"
+  ],
+  "pageIssues": [
+   "P1: no pathLabel, fallback 'Recipe N -> 1 each' - the 8 siblings differ only in stat (output id) and the deciding ingredient; the label tells neither",
+   "P2: sameIngredientsElsewhere are other infusions' identical stat-change rows; the category ingredient differs, so not a split random recipe; ok",
+   "P6: category ingredient 'any Ghostly Infusion' has no item id -> price likely '?'; the infusion has no AccountBound flag (TP-tradeable), cheapest variant could price it",
+   "P5: COMPACT fits"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": "8 stats: Concentration 85xxx, Condition Damage, Expertise, Healing Power, Power, Precision, Toughness, Vitality (ids per wiki table, all match)",
+  "nonForgeRoute": "Power variant (77310) sold by Scholar Glenna and dropped by Gorseval (fixed recipe, so no D6 conflict)",
+  "proposedLabel": "Healing Power · 25 Elaborate Totem",
+  "notes": "Ghostly Infusion drops from Gorseval / sold by Scholar Glenna (Power variant 77310)."
+ },
+ {
+  "page": "Ghostly Infusion#infusion table 1 row 8",
+  "unit": "Ghostly Infusion [OTHER]",
+  "kind": "new",
+  "dataVerdict": "ok",
+  "pageVerdict": "issue",
+  "wikiRevision": 2755340,
+  "findings": [
+   "rev 2755340 = catalogue",
+   "FIXED 1, item id 77303 = wiki row 'Vitality' (25 Ancient Bone)",
+   "Base: 1 Ghostly Infusion (any), 5 Mystic Coin, 1 Anthology of Heroes = wiki",
+   "Category ingredient confirmed: wiki 'Once obtained, any infusion can be stat changed as follows' with 'ingredient1 = 1 Ghostly Infusion'"
+  ],
+  "pageIssues": [
+   "P1: no pathLabel, fallback 'Recipe N -> 1 each' - the 8 siblings differ only in stat (output id) and the deciding ingredient; the label tells neither",
+   "P2: sameIngredientsElsewhere are other infusions' identical stat-change rows; the category ingredient differs, so not a split random recipe; ok",
+   "P6: category ingredient 'any Ghostly Infusion' has no item id -> price likely '?'; the infusion has no AccountBound flag (TP-tradeable), cheapest variant could price it",
+   "P5: COMPACT fits"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": "8 stats: Concentration 85xxx, Condition Damage, Expertise, Healing Power, Power, Precision, Toughness, Vitality (ids per wiki table, all match)",
+  "nonForgeRoute": "Power variant (77310) sold by Scholar Glenna and dropped by Gorseval (fixed recipe, so no D6 conflict)",
+  "proposedLabel": "Vitality · 25 Ancient Bone",
+  "notes": "Ghostly Infusion drops from Gorseval / sold by Scholar Glenna (Power variant 77310)."
+ },
+ {
+  "page": "Ghostly Infusion#infusion table 1 row 5",
+  "unit": "Ghostly Infusion [OTHER]",
+  "kind": "new",
+  "dataVerdict": "ok",
+  "pageVerdict": "issue",
+  "wikiRevision": 2755340,
+  "findings": [
+   "rev 2755340 = catalogue",
+   "FIXED 1, item id 77310 = wiki row 'Power' (25 Vial of Powerful Blood)",
+   "Base: 1 Ghostly Infusion (any), 5 Mystic Coin, 1 Anthology of Heroes = wiki",
+   "Category ingredient confirmed: wiki 'Once obtained, any infusion can be stat changed as follows' with 'ingredient1 = 1 Ghostly Infusion'"
+  ],
+  "pageIssues": [
+   "P1: no pathLabel, fallback 'Recipe N -> 1 each' - the 8 siblings differ only in stat (output id) and the deciding ingredient; the label tells neither",
+   "P2: sameIngredientsElsewhere are other infusions' identical stat-change rows; the category ingredient differs, so not a split random recipe; ok",
+   "P6: category ingredient 'any Ghostly Infusion' has no item id -> price likely '?'; the infusion has no AccountBound flag (TP-tradeable), cheapest variant could price it",
+   "P5: COMPACT fits"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": "8 stats: Concentration 85xxx, Condition Damage, Expertise, Healing Power, Power, Precision, Toughness, Vitality (ids per wiki table, all match)",
+  "nonForgeRoute": "Power variant (77310) sold by Scholar Glenna and dropped by Gorseval (fixed recipe, so no D6 conflict)",
+  "proposedLabel": "Power · 25 Vial of Powerful Blood",
+  "notes": "Ghostly Infusion drops from Gorseval / sold by Scholar Glenna (Power variant 77310)."
+ },
+ {
+  "page": "Ghostly Infusion#infusion table 1 row 6",
+  "unit": "Ghostly Infusion [OTHER]",
+  "kind": "new",
+  "dataVerdict": "ok",
+  "pageVerdict": "issue",
+  "wikiRevision": 2755340,
+  "findings": [
+   "rev 2755340 = catalogue",
+   "FIXED 1, item id 77316 = wiki row 'Precision' (25 Vicious Claw)",
+   "Base: 1 Ghostly Infusion (any), 5 Mystic Coin, 1 Anthology of Heroes = wiki",
+   "Category ingredient confirmed: wiki 'Once obtained, any infusion can be stat changed as follows' with 'ingredient1 = 1 Ghostly Infusion'"
+  ],
+  "pageIssues": [
+   "P1: no pathLabel, fallback 'Recipe N -> 1 each' - the 8 siblings differ only in stat (output id) and the deciding ingredient; the label tells neither",
+   "P2: sameIngredientsElsewhere are other infusions' identical stat-change rows; the category ingredient differs, so not a split random recipe; ok",
+   "P6: category ingredient 'any Ghostly Infusion' has no item id -> price likely '?'; the infusion has no AccountBound flag (TP-tradeable), cheapest variant could price it",
+   "P5: COMPACT fits"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": "8 stats: Concentration 85xxx, Condition Damage, Expertise, Healing Power, Power, Precision, Toughness, Vitality (ids per wiki table, all match)",
+  "nonForgeRoute": "Power variant (77310) sold by Scholar Glenna and dropped by Gorseval (fixed recipe, so no D6 conflict)",
+  "proposedLabel": "Precision · 25 Vicious Claw",
+  "notes": "Ghostly Infusion drops from Gorseval / sold by Scholar Glenna (Power variant 77310)."
+ },
+ {
+  "page": "Ghostly Infusion#infusion table 1 row 2",
+  "unit": "Ghostly Infusion [OTHER]",
+  "kind": "new",
+  "dataVerdict": "ok",
+  "pageVerdict": "issue",
+  "wikiRevision": 2755340,
+  "findings": [
+   "rev 2755340 = catalogue",
+   "FIXED 1, item id 77366 = wiki row 'Condition Damage' (25 Powerful Venom Sac)",
+   "Base: 1 Ghostly Infusion (any), 5 Mystic Coin, 1 Anthology of Heroes = wiki",
+   "Category ingredient confirmed: wiki 'Once obtained, any infusion can be stat changed as follows' with 'ingredient1 = 1 Ghostly Infusion'"
+  ],
+  "pageIssues": [
+   "P1: no pathLabel, fallback 'Recipe N -> 1 each' - the 8 siblings differ only in stat (output id) and the deciding ingredient; the label tells neither",
+   "P2: sameIngredientsElsewhere are other infusions' identical stat-change rows; the category ingredient differs, so not a split random recipe; ok",
+   "P6: category ingredient 'any Ghostly Infusion' has no item id -> price likely '?'; the infusion has no AccountBound flag (TP-tradeable), cheapest variant could price it",
+   "P5: COMPACT fits"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": "8 stats: Concentration 85xxx, Condition Damage, Expertise, Healing Power, Power, Precision, Toughness, Vitality (ids per wiki table, all match)",
+  "nonForgeRoute": "Power variant (77310) sold by Scholar Glenna and dropped by Gorseval (fixed recipe, so no D6 conflict)",
+  "proposedLabel": "Condition Damage · 25 Powerful Venom Sac",
+  "notes": "Ghostly Infusion drops from Gorseval / sold by Scholar Glenna (Power variant 77310)."
+ },
+ {
+  "page": "Ghostly Infusion#infusion table 1 row 7",
+  "unit": "Ghostly Infusion [OTHER]",
+  "kind": "new",
+  "dataVerdict": "ok",
+  "pageVerdict": "issue",
+  "wikiRevision": 2755340,
+  "findings": [
+   "rev 2755340 = catalogue",
+   "FIXED 1, item id 77394 = wiki row 'Toughness' (25 Armored Scale)",
+   "Base: 1 Ghostly Infusion (any), 5 Mystic Coin, 1 Anthology of Heroes = wiki",
+   "Category ingredient confirmed: wiki 'Once obtained, any infusion can be stat changed as follows' with 'ingredient1 = 1 Ghostly Infusion'"
+  ],
+  "pageIssues": [
+   "P1: no pathLabel, fallback 'Recipe N -> 1 each' - the 8 siblings differ only in stat (output id) and the deciding ingredient; the label tells neither",
+   "P2: sameIngredientsElsewhere are other infusions' identical stat-change rows; the category ingredient differs, so not a split random recipe; ok",
+   "P6: category ingredient 'any Ghostly Infusion' has no item id -> price likely '?'; the infusion has no AccountBound flag (TP-tradeable), cheapest variant could price it",
+   "P5: COMPACT fits"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": "8 stats: Concentration 85xxx, Condition Damage, Expertise, Healing Power, Power, Precision, Toughness, Vitality (ids per wiki table, all match)",
+  "nonForgeRoute": "Power variant (77310) sold by Scholar Glenna and dropped by Gorseval (fixed recipe, so no D6 conflict)",
+  "proposedLabel": "Toughness · 25 Armored Scale",
+  "notes": "Ghostly Infusion drops from Gorseval / sold by Scholar Glenna (Power variant 77310)."
+ },
+ {
+  "page": "Ghostly Infusion#infusion table 1 row 3",
+  "unit": "Ghostly Infusion [OTHER]",
+  "kind": "new",
+  "dataVerdict": "ok",
+  "pageVerdict": "issue",
+  "wikiRevision": 2755340,
+  "findings": [
+   "rev 2755340 = catalogue",
+   "FIXED 1, item id 85644 = wiki row 'Expertise' (150 Barbed Thorn)",
+   "Base: 1 Ghostly Infusion (any), 5 Mystic Coin, 1 Anthology of Heroes = wiki",
+   "Category ingredient confirmed: wiki 'Once obtained, any infusion can be stat changed as follows' with 'ingredient1 = 1 Ghostly Infusion'"
+  ],
+  "pageIssues": [
+   "P1: no pathLabel, fallback 'Recipe N -> 1 each' - the 8 siblings differ only in stat (output id) and the deciding ingredient; the label tells neither",
+   "P2: sameIngredientsElsewhere are other infusions' identical stat-change rows; the category ingredient differs, so not a split random recipe; ok",
+   "P6: category ingredient 'any Ghostly Infusion' has no item id -> price likely '?'; the infusion has no AccountBound flag (TP-tradeable), cheapest variant could price it",
+   "P5: COMPACT fits"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": "8 stats: Concentration 85xxx, Condition Damage, Expertise, Healing Power, Power, Precision, Toughness, Vitality (ids per wiki table, all match)",
+  "nonForgeRoute": "Power variant (77310) sold by Scholar Glenna and dropped by Gorseval (fixed recipe, so no D6 conflict)",
+  "proposedLabel": "Expertise · 150 Barbed Thorn",
+  "notes": "Ghostly Infusion drops from Gorseval / sold by Scholar Glenna (Power variant 77310)."
+ },
+ {
+  "page": "Ghostly Infusion#infusion table 1 row 1",
+  "unit": "Ghostly Infusion [OTHER]",
+  "kind": "new",
+  "dataVerdict": "ok",
+  "pageVerdict": "issue",
+  "wikiRevision": 2755340,
+  "findings": [
+   "rev 2755340 = catalogue",
+   "FIXED 1, item id 85945 = wiki row 'Concentration' (150 Leaf Fossil)",
+   "Base: 1 Ghostly Infusion (any), 5 Mystic Coin, 1 Anthology of Heroes = wiki",
+   "Category ingredient confirmed: wiki 'Once obtained, any infusion can be stat changed as follows' with 'ingredient1 = 1 Ghostly Infusion'"
+  ],
+  "pageIssues": [
+   "P1: no pathLabel, fallback 'Recipe N -> 1 each' - the 8 siblings differ only in stat (output id) and the deciding ingredient; the label tells neither",
+   "P2: sameIngredientsElsewhere are other infusions' identical stat-change rows; the category ingredient differs, so not a split random recipe; ok",
+   "P6: category ingredient 'any Ghostly Infusion' has no item id -> price likely '?'; the infusion has no AccountBound flag (TP-tradeable), cheapest variant could price it",
+   "P5: COMPACT fits"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": "8 stats: Concentration 85xxx, Condition Damage, Expertise, Healing Power, Power, Precision, Toughness, Vitality (ids per wiki table, all match)",
+  "nonForgeRoute": "Power variant (77310) sold by Scholar Glenna and dropped by Gorseval (fixed recipe, so no D6 conflict)",
+  "proposedLabel": "Concentration · 150 Leaf Fossil",
+  "notes": "Ghostly Infusion drops from Gorseval / sold by Scholar Glenna (Power variant 77310)."
+ },
+ {
+  "page": "Phospholuminescent Infusion#infusion table 1 row 6",
+  "unit": "Phospholuminescent Infusion [OTHER]",
+  "kind": "new",
+  "dataVerdict": "ok",
+  "pageVerdict": "issue",
+  "wikiRevision": 2970952,
+  "findings": [
+   "rev 2970952 = catalogue",
+   "FIXED 1, item id 79639 = wiki row 'Precision' (25 Vicious Claw)",
+   "Base: 1 Phospholuminescent Infusion (any), 5 Tattered Bat Wing, 1 Anthology of Heroes = wiki",
+   "Category ingredient confirmed: wiki 'Once obtained, any infusion can be stat changed as follows' with 'ingredient1 = 1 Phospholuminescent Infusion'"
+  ],
+  "pageIssues": [
+   "P1: no pathLabel, fallback 'Recipe N -> 1 each' - the 8 siblings differ only in stat (output id) and the deciding ingredient; the label tells neither",
+   "P2: sameIngredientsElsewhere are other infusions' identical stat-change rows; the category ingredient differs, so not a split random recipe; ok",
+   "P6: category ingredient 'any Phospholuminescent Infusion' has no item id -> price likely '?'; the infusion has no AccountBound flag (TP-tradeable), cheapest variant could price it",
+   "P5: COMPACT fits"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": "8 stats: Concentration 85xxx, Condition Damage, Expertise, Healing Power, Power, Precision, Toughness, Vitality (ids per wiki table, all match)",
+  "nonForgeRoute": "Condition Damage variant (79674) from Trick-or-Treat Bags (rare drop)",
+  "proposedLabel": "Precision · 25 Vicious Claw",
+  "notes": "Wiki: 'The original variant directly from the bag will have Condition Damage as its stat bonus'."
+ },
+ {
+  "page": "Phospholuminescent Infusion#infusion table 1 row 8",
+  "unit": "Phospholuminescent Infusion [OTHER]",
+  "kind": "new",
+  "dataVerdict": "ok",
+  "pageVerdict": "issue",
+  "wikiRevision": 2970952,
+  "findings": [
+   "rev 2970952 = catalogue",
+   "FIXED 1, item id 79653 = wiki row 'Vitality' (25 Ancient Bone)",
+   "Base: 1 Phospholuminescent Infusion (any), 5 Tattered Bat Wing, 1 Anthology of Heroes = wiki",
+   "Category ingredient confirmed: wiki 'Once obtained, any infusion can be stat changed as follows' with 'ingredient1 = 1 Phospholuminescent Infusion'"
+  ],
+  "pageIssues": [
+   "P1: no pathLabel, fallback 'Recipe N -> 1 each' - the 8 siblings differ only in stat (output id) and the deciding ingredient; the label tells neither",
+   "P2: sameIngredientsElsewhere are other infusions' identical stat-change rows; the category ingredient differs, so not a split random recipe; ok",
+   "P6: category ingredient 'any Phospholuminescent Infusion' has no item id -> price likely '?'; the infusion has no AccountBound flag (TP-tradeable), cheapest variant could price it",
+   "P5: COMPACT fits"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": "8 stats: Concentration 85xxx, Condition Damage, Expertise, Healing Power, Power, Precision, Toughness, Vitality (ids per wiki table, all match)",
+  "nonForgeRoute": "Condition Damage variant (79674) from Trick-or-Treat Bags (rare drop)",
+  "proposedLabel": "Vitality · 25 Ancient Bone",
+  "notes": "Wiki: 'The original variant directly from the bag will have Condition Damage as its stat bonus'."
+ },
+ {
+  "page": "Phospholuminescent Infusion#infusion table 1 row 7",
+  "unit": "Phospholuminescent Infusion [OTHER]",
+  "kind": "new",
+  "dataVerdict": "ok",
+  "pageVerdict": "issue",
+  "wikiRevision": 2970952,
+  "findings": [
+   "rev 2970952 = catalogue",
+   "FIXED 1, item id 79661 = wiki row 'Toughness' (25 Armored Scale)",
+   "Base: 1 Phospholuminescent Infusion (any), 5 Tattered Bat Wing, 1 Anthology of Heroes = wiki",
+   "Category ingredient confirmed: wiki 'Once obtained, any infusion can be stat changed as follows' with 'ingredient1 = 1 Phospholuminescent Infusion'"
+  ],
+  "pageIssues": [
+   "P1: no pathLabel, fallback 'Recipe N -> 1 each' - the 8 siblings differ only in stat (output id) and the deciding ingredient; the label tells neither",
+   "P2: sameIngredientsElsewhere are other infusions' identical stat-change rows; the category ingredient differs, so not a split random recipe; ok",
+   "P6: category ingredient 'any Phospholuminescent Infusion' has no item id -> price likely '?'; the infusion has no AccountBound flag (TP-tradeable), cheapest variant could price it",
+   "P5: COMPACT fits"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": "8 stats: Concentration 85xxx, Condition Damage, Expertise, Healing Power, Power, Precision, Toughness, Vitality (ids per wiki table, all match)",
+  "nonForgeRoute": "Condition Damage variant (79674) from Trick-or-Treat Bags (rare drop)",
+  "proposedLabel": "Toughness · 25 Armored Scale",
+  "notes": "Wiki: 'The original variant directly from the bag will have Condition Damage as its stat bonus'."
+ },
+ {
+  "page": "Phospholuminescent Infusion#infusion table 1 row 5",
+  "unit": "Phospholuminescent Infusion [OTHER]",
+  "kind": "new",
+  "dataVerdict": "ok",
+  "pageVerdict": "issue",
+  "wikiRevision": 2970952,
+  "findings": [
+   "rev 2970952 = catalogue",
+   "FIXED 1, item id 79665 = wiki row 'Power' (25 Vial of Powerful Blood)",
+   "Base: 1 Phospholuminescent Infusion (any), 5 Tattered Bat Wing, 1 Anthology of Heroes = wiki",
+   "Category ingredient confirmed: wiki 'Once obtained, any infusion can be stat changed as follows' with 'ingredient1 = 1 Phospholuminescent Infusion'"
+  ],
+  "pageIssues": [
+   "P1: no pathLabel, fallback 'Recipe N -> 1 each' - the 8 siblings differ only in stat (output id) and the deciding ingredient; the label tells neither",
+   "P2: sameIngredientsElsewhere are other infusions' identical stat-change rows; the category ingredient differs, so not a split random recipe; ok",
+   "P6: category ingredient 'any Phospholuminescent Infusion' has no item id -> price likely '?'; the infusion has no AccountBound flag (TP-tradeable), cheapest variant could price it",
+   "P5: COMPACT fits"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": "8 stats: Concentration 85xxx, Condition Damage, Expertise, Healing Power, Power, Precision, Toughness, Vitality (ids per wiki table, all match)",
+  "nonForgeRoute": "Condition Damage variant (79674) from Trick-or-Treat Bags (rare drop)",
+  "proposedLabel": "Power · 25 Vial of Powerful Blood",
+  "notes": "Wiki: 'The original variant directly from the bag will have Condition Damage as its stat bonus'."
+ },
+ {
+  "page": "Phospholuminescent Infusion#infusion table 1 row 4",
+  "unit": "Phospholuminescent Infusion [OTHER]",
+  "kind": "new",
+  "dataVerdict": "ok",
+  "pageVerdict": "issue",
+  "wikiRevision": 2970952,
+  "findings": [
+   "rev 2970952 = catalogue",
+   "FIXED 1, item id 79669 = wiki row 'Healing Power' (25 Elaborate Totem)",
+   "Base: 1 Phospholuminescent Infusion (any), 5 Tattered Bat Wing, 1 Anthology of Heroes = wiki",
+   "Category ingredient confirmed: wiki 'Once obtained, any infusion can be stat changed as follows' with 'ingredient1 = 1 Phospholuminescent Infusion'"
+  ],
+  "pageIssues": [
+   "P1: no pathLabel, fallback 'Recipe N -> 1 each' - the 8 siblings differ only in stat (output id) and the deciding ingredient; the label tells neither",
+   "P2: sameIngredientsElsewhere are other infusions' identical stat-change rows; the category ingredient differs, so not a split random recipe; ok",
+   "P6: category ingredient 'any Phospholuminescent Infusion' has no item id -> price likely '?'; the infusion has no AccountBound flag (TP-tradeable), cheapest variant could price it",
+   "P5: COMPACT fits"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": "8 stats: Concentration 85xxx, Condition Damage, Expertise, Healing Power, Power, Precision, Toughness, Vitality (ids per wiki table, all match)",
+  "nonForgeRoute": "Condition Damage variant (79674) from Trick-or-Treat Bags (rare drop)",
+  "proposedLabel": "Healing Power · 25 Elaborate Totem",
+  "notes": "Wiki: 'The original variant directly from the bag will have Condition Damage as its stat bonus'."
+ },
+ {
+  "page": "Phospholuminescent Infusion#infusion table 1 row 2",
+  "unit": "Phospholuminescent Infusion [OTHER]",
+  "kind": "new",
+  "dataVerdict": "ok",
+  "pageVerdict": "issue",
+  "wikiRevision": 2970952,
+  "findings": [
+   "rev 2970952 = catalogue",
+   "FIXED 1, item id 79674 = wiki row 'Condition Damage' (25 Powerful Venom Sac)",
+   "Base: 1 Phospholuminescent Infusion (any), 5 Tattered Bat Wing, 1 Anthology of Heroes = wiki",
+   "Category ingredient confirmed: wiki 'Once obtained, any infusion can be stat changed as follows' with 'ingredient1 = 1 Phospholuminescent Infusion'"
+  ],
+  "pageIssues": [
+   "P1: no pathLabel, fallback 'Recipe N -> 1 each' - the 8 siblings differ only in stat (output id) and the deciding ingredient; the label tells neither",
+   "P2: sameIngredientsElsewhere are other infusions' identical stat-change rows; the category ingredient differs, so not a split random recipe; ok",
+   "P6: category ingredient 'any Phospholuminescent Infusion' has no item id -> price likely '?'; the infusion has no AccountBound flag (TP-tradeable), cheapest variant could price it",
+   "P5: COMPACT fits"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": "8 stats: Concentration 85xxx, Condition Damage, Expertise, Healing Power, Power, Precision, Toughness, Vitality (ids per wiki table, all match)",
+  "nonForgeRoute": "Condition Damage variant (79674) from Trick-or-Treat Bags (rare drop)",
+  "proposedLabel": "Condition Damage · 25 Powerful Venom Sac",
+  "notes": "Wiki: 'The original variant directly from the bag will have Condition Damage as its stat bonus'."
+ },
+ {
+  "page": "Phospholuminescent Infusion#infusion table 1 row 1",
+  "unit": "Phospholuminescent Infusion [OTHER]",
+  "kind": "new",
+  "dataVerdict": "ok",
+  "pageVerdict": "issue",
+  "wikiRevision": 2970952,
+  "findings": [
+   "rev 2970952 = catalogue",
+   "FIXED 1, item id 85863 = wiki row 'Concentration' (150 Leaf Fossil)",
+   "Base: 1 Phospholuminescent Infusion (any), 5 Tattered Bat Wing, 1 Anthology of Heroes = wiki",
+   "Category ingredient confirmed: wiki 'Once obtained, any infusion can be stat changed as follows' with 'ingredient1 = 1 Phospholuminescent Infusion'"
+  ],
+  "pageIssues": [
+   "P1: no pathLabel, fallback 'Recipe N -> 1 each' - the 8 siblings differ only in stat (output id) and the deciding ingredient; the label tells neither",
+   "P2: sameIngredientsElsewhere are other infusions' identical stat-change rows; the category ingredient differs, so not a split random recipe; ok",
+   "P6: category ingredient 'any Phospholuminescent Infusion' has no item id -> price likely '?'; the infusion has no AccountBound flag (TP-tradeable), cheapest variant could price it",
+   "P5: COMPACT fits"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": "8 stats: Concentration 85xxx, Condition Damage, Expertise, Healing Power, Power, Precision, Toughness, Vitality (ids per wiki table, all match)",
+  "nonForgeRoute": "Condition Damage variant (79674) from Trick-or-Treat Bags (rare drop)",
+  "proposedLabel": "Concentration · 150 Leaf Fossil",
+  "notes": "Wiki: 'The original variant directly from the bag will have Condition Damage as its stat bonus'."
+ },
+ {
+  "page": "Phospholuminescent Infusion#infusion table 1 row 3",
+  "unit": "Phospholuminescent Infusion [OTHER]",
+  "kind": "new",
+  "dataVerdict": "ok",
+  "pageVerdict": "issue",
+  "wikiRevision": 2970952,
+  "findings": [
+   "rev 2970952 = catalogue",
+   "FIXED 1, item id 85885 = wiki row 'Expertise' (150 Barbed Thorn)",
+   "Base: 1 Phospholuminescent Infusion (any), 5 Tattered Bat Wing, 1 Anthology of Heroes = wiki",
+   "Category ingredient confirmed: wiki 'Once obtained, any infusion can be stat changed as follows' with 'ingredient1 = 1 Phospholuminescent Infusion'"
+  ],
+  "pageIssues": [
+   "P1: no pathLabel, fallback 'Recipe N -> 1 each' - the 8 siblings differ only in stat (output id) and the deciding ingredient; the label tells neither",
+   "P2: sameIngredientsElsewhere are other infusions' identical stat-change rows; the category ingredient differs, so not a split random recipe; ok",
+   "P6: category ingredient 'any Phospholuminescent Infusion' has no item id -> price likely '?'; the infusion has no AccountBound flag (TP-tradeable), cheapest variant could price it",
+   "P5: COMPACT fits"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": "8 stats: Concentration 85xxx, Condition Damage, Expertise, Healing Power, Power, Precision, Toughness, Vitality (ids per wiki table, all match)",
+  "nonForgeRoute": "Condition Damage variant (79674) from Trick-or-Treat Bags (rare drop)",
+  "proposedLabel": "Expertise · 150 Barbed Thorn",
+  "notes": "Wiki: 'The original variant directly from the bag will have Condition Damage as its stat bonus'."
+ },
+ {
+  "page": "Corrupted Shard#recipe1",
+  "unit": "Corrupted Shard [MATERIALS]",
+  "kind": "new",
+  "dataVerdict": "ok",
+  "pageVerdict": "ok",
+  "wikiRevision": 2227517,
+  "findings": [
+   "rev 2227517 = catalogue",
+   "FIXED 1; 2 Corrupted Fragment, 1 Bottle of Elonian Wine, 1 Pile of Luminous Dust, 1 Mystic Crystal = wiki (Promotion)",
+   "Output is TP-tradeable and drops; recipe fixed, no D6 conflict"
+  ],
+  "pageIssues": [
+   "P1: siblings differ in output count (1 vs 3) and Wine vs Mystic Binding Agent; current labels name the ingredients but not the count; acceptable, proposed label adds the count",
+   "P5: COMPACT fits"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": null,
+  "nonForgeRoute": null,
+  "proposedLabel": "1 Shard · Bottle of Elonian Wine",
+  "notes": ""
+ },
+ {
+  "page": "Corrupted Shard#recipe2",
+  "unit": "Corrupted Shard [MATERIALS]",
+  "kind": "new",
+  "dataVerdict": "ok",
+  "pageVerdict": "ok",
+  "wikiRevision": 2227517,
+  "findings": [
+   "FIXED 3 (wiki 'quantity = 3'); 6 Corrupted Fragment, 1 Mystic Binding Agent, 1 Luminous Dust, 1 Mystic Crystal = wiki"
+  ],
+  "pageIssues": [
+   "P5: COMPACT fits"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": null,
+  "nonForgeRoute": null,
+  "proposedLabel": "3 Shards · Mystic Binding Agent",
+  "notes": ""
+ },
+ {
+  "page": "Attuned Kole's Tormented Eye (Infused)#recipe1",
+  "unit": "Attuned Kole's Tormented Eye (Infused) [OTHER]",
+  "kind": "new",
+  "dataVerdict": "ok",
+  "pageVerdict": "ok",
+  "wikiRevision": 2761260,
+  "findings": [
+   "rev 2761260 = catalogue",
+   "FIXED 1; 1 Kole's Tormented Eye (Infused), 1 Agonized Essence, 1 +1 Agony Infusion, 1 Philosopher's Stone = wiki"
+  ],
+  "pageIssues": [
+   "P5: COMPACT_WITH_STEP fits (infused ring is one Forge step); note the look-alike Cirque of Arah unit is served COMPACT"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [
+   {
+    "itemId": 73381,
+    "name": "Agonized Essence",
+    "wiki": "Agonized Essence (rev 2597499): '{{Sold by}}'; description 'Can be bought inside the Fractals of the Mists once you have trained Agony Channeler in the Fractal Attunement Mastery line' (bug note: unlocked already at 'Follows Advice'). Catalogue: OTHER placeholder, AccountBound."
+   }
+  ],
+  "discontinued": null,
+  "statVariants": null,
+  "nonForgeRoute": null,
+  "proposedLabel": "Attune · 1 Kole's Tormented Eye (Infused)",
+  "notes": ""
+ },
+ {
+  "page": "Attuned Kole's Tormented Eye (Infused)#recipe2",
+  "unit": "Attuned Kole's Tormented Eye (Infused) [OTHER]",
+  "kind": "new",
+  "dataVerdict": "ok",
+  "pageVerdict": "ok",
+  "wikiRevision": 2761260,
+  "findings": [
+   "FIXED 1; 1 Attuned Kole's Tormented Eye, 1 Shard, 3 Glob, 5 Vial = wiki"
+  ],
+  "pageIssues": [
+   "P5: COMPACT_WITH_STEP fits"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [
+   {
+    "itemId": 38014,
+    "name": "Vial of Condensed Mists Essence",
+    "wiki": "Vial of Condensed Mists Essence (rev 2711000): 'Chance from any enemy inside Fractals of the Mists, scale 1+' plus rewarded by/contained in/sold by. Catalogue acquisition empty; only Forge recipes are the Vial<->Glob<->Shard cycle."
+   },
+   {
+    "itemId": 38023,
+    "name": "Glob of Coagulated Mists Essence / Shard of Crystallized Mists Essence (38024)",
+    "wiki": "Same as Vial: fractal rewards; catalogue acquisition empty, only reachable via the Vial<->Glob<->Shard Forge cycle."
+   }
+  ],
+  "discontinued": null,
+  "statVariants": null,
+  "nonForgeRoute": null,
+  "proposedLabel": "Infuse · 1 Attuned Kole's Tormented Eye",
+  "notes": ""
+ },
+ {
+  "page": "Shield Generator Blueprint#recipe1",
+  "unit": "Shield Generator Blueprint [OTHER]",
+  "kind": "new",
+  "dataVerdict": "ok",
+  "pageVerdict": "ok",
+  "wikiRevision": 3024751,
+  "findings": [
+   "rev 3024751 = catalogue",
+   "FIXED 600 (wiki 'quantity = 600'); 1 Shield Generator Blueprint + 3 Pile of Recycled Siege Equipment = wiki (three separate ingredient slots)",
+   "Output also from guild storage / vendors; recipe fixed"
+  ],
+  "pageIssues": [
+   "P1: siblings differ in the blueprint:pile ratio and output (600 vs 200); labels show the ingredient counts but not the output; proposed label leads with output",
+   "P5: COMPACT fits (self-cycle ignored)"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": null,
+  "nonForgeRoute": null,
+  "proposedLabel": "600 · 3 Pile of Recycled Siege Equipment",
+  "notes": ""
+ },
+ {
+  "page": "Shield Generator Blueprint#recipe2",
+  "unit": "Shield Generator Blueprint [OTHER]",
+  "kind": "new",
+  "dataVerdict": "ok",
+  "pageVerdict": "ok",
+  "wikiRevision": 3024751,
+  "findings": [
+   "FIXED 200 (wiki 'quantity = 200'); 3 Shield Generator Blueprint + 1 Pile = wiki"
+  ],
+  "pageIssues": [
+   "P5: COMPACT fits"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": null,
+  "nonForgeRoute": null,
+  "proposedLabel": "200 · 3 Shield Generator Blueprint",
+  "notes": ""
+ }
+]

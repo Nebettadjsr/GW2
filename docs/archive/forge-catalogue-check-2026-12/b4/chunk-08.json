@@ -1,0 +1,1241 @@
+[
+ {
+  "unit": "Static Tempered Spinal Blades (Infused) [OTHER]",
+  "recipes": [
+   {
+    "page": "Static Tempered Spinal Blades (Infused)#recipe1",
+    "served": {
+     "name": "Static Tempered Spinal Blades (Infused)",
+     "category": "OTHER",
+     "outcome": "FIXED",
+     "outputCount": 1,
+     "expectedMean": null,
+     "expectedMax": null,
+     "detailLayout": "FULL",
+     "pathLabel": "From Static Tempered Spinal Blades",
+     "possibleOutputs": [],
+     "categoryIngredients": [],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Static_Tempered_Spinal_Blades_%28Infused%29"
+    },
+    "ingredientIdsEmpty": false,
+    "wikiLinkTarget": "Static Tempered Spinal Blades (Infused)",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [
+     {
+      "page": "Static Tempered Spinal Blades (Infused)#recipe1",
+      "outputItemId": 50054,
+      "outcome": "FIXED",
+      "pathLabel": "From Static Tempered Spinal Blades"
+     },
+     {
+      "page": "Static Tempered Spinal Blades (Infused)#recipe2",
+      "outputItemId": 50054,
+      "outcome": "FIXED",
+      "pathLabel": "From Tempered Spinal Blades (Infused)"
+     },
+     {
+      "page": "Static Tempered Spinal Blades (Infused)#recipe3",
+      "outputItemId": 50054,
+      "outcome": "FIXED",
+      "pathLabel": "From Tempered Spinal Blades"
+     }
+    ],
+    "sameIngredientsElsewhere": [],
+    "otherTilesSameName": []
+   },
+   {
+    "page": "Static Tempered Spinal Blades (Infused)#recipe2",
+    "served": {
+     "name": "Static Tempered Spinal Blades (Infused)",
+     "category": "OTHER",
+     "outcome": "FIXED",
+     "outputCount": 1,
+     "expectedMean": null,
+     "expectedMax": null,
+     "detailLayout": "FULL",
+     "pathLabel": "From Tempered Spinal Blades (Infused)",
+     "possibleOutputs": [],
+     "categoryIngredients": [],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Static_Tempered_Spinal_Blades_%28Infused%29"
+    },
+    "ingredientIdsEmpty": false,
+    "wikiLinkTarget": "Static Tempered Spinal Blades (Infused)",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [
+     {
+      "page": "Static Tempered Spinal Blades (Infused)#recipe1",
+      "outputItemId": 50054,
+      "outcome": "FIXED",
+      "pathLabel": "From Static Tempered Spinal Blades"
+     },
+     {
+      "page": "Static Tempered Spinal Blades (Infused)#recipe2",
+      "outputItemId": 50054,
+      "outcome": "FIXED",
+      "pathLabel": "From Tempered Spinal Blades (Infused)"
+     },
+     {
+      "page": "Static Tempered Spinal Blades (Infused)#recipe3",
+      "outputItemId": 50054,
+      "outcome": "FIXED",
+      "pathLabel": "From Tempered Spinal Blades"
+     }
+    ],
+    "sameIngredientsElsewhere": [],
+    "otherTilesSameName": []
+   },
+   {
+    "page": "Static Tempered Spinal Blades (Infused)#recipe3",
+    "served": {
+     "name": "Static Tempered Spinal Blades (Infused)",
+     "category": "OTHER",
+     "outcome": "FIXED",
+     "outputCount": 1,
+     "expectedMean": null,
+     "expectedMax": null,
+     "detailLayout": "FULL",
+     "pathLabel": "From Tempered Spinal Blades",
+     "possibleOutputs": [],
+     "categoryIngredients": [],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Static_Tempered_Spinal_Blades_%28Infused%29"
+    },
+    "ingredientIdsEmpty": false,
+    "wikiLinkTarget": "Static Tempered Spinal Blades (Infused)",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [
+     {
+      "page": "Static Tempered Spinal Blades (Infused)#recipe1",
+      "outputItemId": 50054,
+      "outcome": "FIXED",
+      "pathLabel": "From Static Tempered Spinal Blades"
+     },
+     {
+      "page": "Static Tempered Spinal Blades (Infused)#recipe2",
+      "outputItemId": 50054,
+      "outcome": "FIXED",
+      "pathLabel": "From Tempered Spinal Blades (Infused)"
+     },
+     {
+      "page": "Static Tempered Spinal Blades (Infused)#recipe3",
+      "outputItemId": 50054,
+      "outcome": "FIXED",
+      "pathLabel": "From Tempered Spinal Blades"
+     }
+    ],
+    "sameIngredientsElsewhere": [],
+    "otherTilesSameName": []
+   }
+  ]
+ },
+ {
+  "unit": "Recipe: Satchel of Hunter's Noble Armor (Rare) [OTHER]",
+  "recipes": [
+   {
+    "page": "Recipe: Satchel of Hunter's Noble Armor (Rare) (level 35)#recipe1",
+    "served": {
+     "name": "Recipe: Satchel of Hunter's Noble Armor (Rare)",
+     "category": "OTHER",
+     "outcome": "FIXED",
+     "outputCount": 1,
+     "expectedMean": null,
+     "expectedMax": null,
+     "detailLayout": "FULL",
+     "pathLabel": null,
+     "possibleOutputs": [],
+     "categoryIngredients": [],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Recipe%3A_Satchel_of_Hunter%27s_Noble_Armor_%28Rare%29"
+    },
+    "ingredientIdsEmpty": false,
+    "wikiLinkTarget": "Recipe: Satchel of Hunter's Noble Armor (Rare)",
+    "wikiLinkMatchesPage": false,
+    "dropdownSiblings": [
+     {
+      "page": "Recipe: Satchel of Hunter's Noble Armor (Rare) (level 35)#recipe1",
+      "outputItemId": 10185,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Recipe: Satchel of Hunter's Noble Armor (Rare)#recipe1",
+      "outputItemId": 10201,
+      "outcome": "FIXED",
+      "pathLabel": null
+     }
+    ],
+    "sameIngredientsElsewhere": [],
+    "otherTilesSameName": []
+   },
+   {
+    "page": "Recipe: Satchel of Hunter's Noble Armor (Rare)#recipe1",
+    "served": {
+     "name": "Recipe: Satchel of Hunter's Noble Armor (Rare)",
+     "category": "OTHER",
+     "outcome": "FIXED",
+     "outputCount": 1,
+     "expectedMean": null,
+     "expectedMax": null,
+     "detailLayout": "FULL",
+     "pathLabel": null,
+     "possibleOutputs": [],
+     "categoryIngredients": [],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Recipe%3A_Satchel_of_Hunter%27s_Noble_Armor_%28Rare%29"
+    },
+    "ingredientIdsEmpty": false,
+    "wikiLinkTarget": "Recipe: Satchel of Hunter's Noble Armor (Rare)",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [
+     {
+      "page": "Recipe: Satchel of Hunter's Noble Armor (Rare) (level 35)#recipe1",
+      "outputItemId": 10185,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Recipe: Satchel of Hunter's Noble Armor (Rare)#recipe1",
+      "outputItemId": 10201,
+      "outcome": "FIXED",
+      "pathLabel": null
+     }
+    ],
+    "sameIngredientsElsewhere": [],
+    "otherTilesSameName": []
+   }
+  ]
+ },
+ {
+  "unit": "Recipe: Box of Assassin's Gladiator Armor (Rare) [OTHER]",
+  "recipes": [
+   {
+    "page": "Recipe: Box of Assassin's Gladiator Armor (Rare) (level 65)#recipe1",
+    "served": {
+     "name": "Recipe: Box of Assassin's Gladiator Armor (Rare)",
+     "category": "OTHER",
+     "outcome": "FIXED",
+     "outputCount": 1,
+     "expectedMean": null,
+     "expectedMax": null,
+     "detailLayout": "FULL",
+     "pathLabel": null,
+     "possibleOutputs": [],
+     "categoryIngredients": [],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Recipe%3A_Box_of_Assassin%27s_Gladiator_Armor_%28Rare%29"
+    },
+    "ingredientIdsEmpty": false,
+    "wikiLinkTarget": "Recipe: Box of Assassin's Gladiator Armor (Rare)",
+    "wikiLinkMatchesPage": false,
+    "dropdownSiblings": [
+     {
+      "page": "Recipe: Box of Assassin's Gladiator Armor (Rare) (level 65)#recipe1",
+      "outputItemId": 10130,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Recipe: Box of Assassin's Gladiator Armor (Rare)#recipe1",
+      "outputItemId": 10140,
+      "outcome": "FIXED",
+      "pathLabel": null
+     }
+    ],
+    "sameIngredientsElsewhere": [],
+    "otherTilesSameName": []
+   },
+   {
+    "page": "Recipe: Box of Assassin's Gladiator Armor (Rare)#recipe1",
+    "served": {
+     "name": "Recipe: Box of Assassin's Gladiator Armor (Rare)",
+     "category": "OTHER",
+     "outcome": "FIXED",
+     "outputCount": 1,
+     "expectedMean": null,
+     "expectedMax": null,
+     "detailLayout": "FULL",
+     "pathLabel": null,
+     "possibleOutputs": [],
+     "categoryIngredients": [],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Recipe%3A_Box_of_Assassin%27s_Gladiator_Armor_%28Rare%29"
+    },
+    "ingredientIdsEmpty": false,
+    "wikiLinkTarget": "Recipe: Box of Assassin's Gladiator Armor (Rare)",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [
+     {
+      "page": "Recipe: Box of Assassin's Gladiator Armor (Rare) (level 65)#recipe1",
+      "outputItemId": 10130,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Recipe: Box of Assassin's Gladiator Armor (Rare)#recipe1",
+      "outputItemId": 10140,
+      "outcome": "FIXED",
+      "pathLabel": null
+     }
+    ],
+    "sameIngredientsElsewhere": [],
+    "otherTilesSameName": []
+   }
+  ]
+ },
+ {
+  "unit": "Fang [MATERIALS]",
+  "recipes": [
+   {
+    "page": "Fang#recipe1",
+    "served": {
+     "name": "Fang",
+     "category": "MATERIALS",
+     "outcome": "EXPECTED",
+     "outputCount": 7,
+     "expectedMean": "18.51",
+     "expectedMax": 40,
+     "detailLayout": "COMPACT",
+     "pathLabel": null,
+     "possibleOutputs": [],
+     "categoryIngredients": [],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Fang"
+    },
+    "ingredientIdsEmpty": true,
+    "wikiLinkTarget": "Fang",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [],
+    "sameIngredientsElsewhere": [],
+    "otherTilesSameName": []
+   }
+  ]
+ },
+ {
+  "unit": "Siege Golem Blueprint [OTHER]",
+  "recipes": [
+   {
+    "page": "Siege Golem Blueprint#recipe1",
+    "served": {
+     "name": "Siege Golem Blueprint",
+     "category": "OTHER",
+     "outcome": "FIXED",
+     "outputCount": 600,
+     "expectedMean": null,
+     "expectedMax": null,
+     "detailLayout": "COMPACT",
+     "pathLabel": "Siege Golem Blueprint + 3 × Pile of Recycled Siege Equipment",
+     "possibleOutputs": [],
+     "categoryIngredients": [],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Siege_Golem_Blueprint"
+    },
+    "ingredientIdsEmpty": false,
+    "wikiLinkTarget": "Siege Golem Blueprint",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [
+     {
+      "page": "Siege Golem Blueprint#recipe1",
+      "outputItemId": 21259,
+      "outcome": "FIXED",
+      "pathLabel": "Siege Golem Blueprint + 3 × Pile of Recycled Siege Equipment"
+     },
+     {
+      "page": "Siege Golem Blueprint#recipe2",
+      "outputItemId": 21259,
+      "outcome": "FIXED",
+      "pathLabel": "3 × Siege Golem Blueprint + Pile of Recycled Siege Equipment"
+     }
+    ],
+    "sameIngredientsElsewhere": [],
+    "otherTilesSameName": []
+   },
+   {
+    "page": "Siege Golem Blueprint#recipe2",
+    "served": {
+     "name": "Siege Golem Blueprint",
+     "category": "OTHER",
+     "outcome": "FIXED",
+     "outputCount": 200,
+     "expectedMean": null,
+     "expectedMax": null,
+     "detailLayout": "COMPACT",
+     "pathLabel": "3 × Siege Golem Blueprint + Pile of Recycled Siege Equipment",
+     "possibleOutputs": [],
+     "categoryIngredients": [],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Siege_Golem_Blueprint"
+    },
+    "ingredientIdsEmpty": false,
+    "wikiLinkTarget": "Siege Golem Blueprint",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [
+     {
+      "page": "Siege Golem Blueprint#recipe1",
+      "outputItemId": 21259,
+      "outcome": "FIXED",
+      "pathLabel": "Siege Golem Blueprint + 3 × Pile of Recycled Siege Equipment"
+     },
+     {
+      "page": "Siege Golem Blueprint#recipe2",
+      "outputItemId": 21259,
+      "outcome": "FIXED",
+      "pathLabel": "3 × Siege Golem Blueprint + Pile of Recycled Siege Equipment"
+     }
+    ],
+    "sameIngredientsElsewhere": [],
+    "otherTilesSameName": []
+   }
+  ]
+ },
+ {
+  "unit": "Jormag Left Eye Infusion [OTHER]",
+  "recipes": [
+   {
+    "page": "Jormag Left Eye Infusion#infusion table 1 row 5",
+    "served": {
+     "name": "Jormag Left Eye Infusion",
+     "category": "OTHER",
+     "outcome": "FIXED",
+     "outputCount": 1,
+     "expectedMean": null,
+     "expectedMax": null,
+     "detailLayout": "COMPACT",
+     "pathLabel": null,
+     "possibleOutputs": [],
+     "categoryIngredients": [
+      "Jormag Left Eye Infusion"
+     ],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Jormag_Left_Eye_Infusion"
+    },
+    "ingredientIdsEmpty": false,
+    "wikiLinkTarget": "Jormag Left Eye Infusion",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [
+     {
+      "page": "Jormag Left Eye Infusion#infusion table 1 row 5",
+      "outputItemId": 94929,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Jormag Left Eye Infusion#infusion table 1 row 1",
+      "outputItemId": 94937,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Jormag Left Eye Infusion#infusion table 1 row 8",
+      "outputItemId": 94944,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Jormag Left Eye Infusion#infusion table 1 row 4",
+      "outputItemId": 94949,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Jormag Left Eye Infusion#infusion table 1 row 2",
+      "outputItemId": 94954,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Jormag Left Eye Infusion#infusion table 1 row 7",
+      "outputItemId": 94963,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Jormag Left Eye Infusion#infusion table 1 row 3",
+      "outputItemId": 94969,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Jormag Left Eye Infusion#infusion table 1 row 6",
+      "outputItemId": 94980,
+      "outcome": "FIXED",
+      "pathLabel": null
+     }
+    ],
+    "sameIngredientsElsewhere": [
+     "Ghostly Infusion#infusion table 1 row 5",
+     "Moto's Unstable Bauble Infusion: Red#infusion table 1 row 5",
+     "Moto's Unstable Bauble Infusion: Blue#infusion table 1 row 5",
+     "Crystal Infusion#infusion table 1 row 5",
+     "Peerless Infusion#infusion table 1 row 5",
+     "Deldrimor Stoneskin Infusion#infusion table 1 row 5",
+     "Jormag Right Eye Infusion#infusion table 1 row 5",
+     "Primordus Right Eye Infusion#infusion table 1 row 5",
+     "Primordus Left Eye Infusion#infusion table 1 row 5",
+     "Possession Infusion#infusion table 1 row 5",
+     "Arcane Flow Infusion#infusion table 1 row 5",
+     "Jotun Infusion#infusion table 1 row 5",
+     "Bloodstone Infusion#infusion table 1 row 5",
+     "Polyluminescent Undulating Infusion (Teal)#infusion table 2 row 5",
+     "Queen Bee Infusion#infusion table 2 row 5",
+     "Polyluminescent Undulating Infusion (Green)#infusion table 2 row 5",
+     "Liquid Aurillium Infusion#infusion table 2 row 5",
+     "Chak Infusion#infusion table 2 row 5",
+     "Polyluminescent Undulating Infusion (Orange)#infusion table 2 row 5",
+     "Polyluminescent Undulating Infusion (Black)#infusion table 2 row 5"
+    ],
+    "otherTilesSameName": []
+   },
+   {
+    "page": "Jormag Left Eye Infusion#infusion table 1 row 1",
+    "served": {
+     "name": "Jormag Left Eye Infusion",
+     "category": "OTHER",
+     "outcome": "FIXED",
+     "outputCount": 1,
+     "expectedMean": null,
+     "expectedMax": null,
+     "detailLayout": "COMPACT",
+     "pathLabel": null,
+     "possibleOutputs": [],
+     "categoryIngredients": [
+      "Jormag Left Eye Infusion"
+     ],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Jormag_Left_Eye_Infusion"
+    },
+    "ingredientIdsEmpty": false,
+    "wikiLinkTarget": "Jormag Left Eye Infusion",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [
+     {
+      "page": "Jormag Left Eye Infusion#infusion table 1 row 5",
+      "outputItemId": 94929,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Jormag Left Eye Infusion#infusion table 1 row 1",
+      "outputItemId": 94937,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Jormag Left Eye Infusion#infusion table 1 row 8",
+      "outputItemId": 94944,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Jormag Left Eye Infusion#infusion table 1 row 4",
+      "outputItemId": 94949,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Jormag Left Eye Infusion#infusion table 1 row 2",
+      "outputItemId": 94954,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Jormag Left Eye Infusion#infusion table 1 row 7",
+      "outputItemId": 94963,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Jormag Left Eye Infusion#infusion table 1 row 3",
+      "outputItemId": 94969,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Jormag Left Eye Infusion#infusion table 1 row 6",
+      "outputItemId": 94980,
+      "outcome": "FIXED",
+      "pathLabel": null
+     }
+    ],
+    "sameIngredientsElsewhere": [
+     "Ghostly Infusion#infusion table 1 row 1",
+     "Moto's Unstable Bauble Infusion: Red#infusion table 1 row 1",
+     "Moto's Unstable Bauble Infusion: Blue#infusion table 1 row 1",
+     "Crystal Infusion#infusion table 1 row 1",
+     "Peerless Infusion#infusion table 1 row 1",
+     "Deldrimor Stoneskin Infusion#infusion table 1 row 1",
+     "Primordus Right Eye Infusion#infusion table 1 row 1",
+     "Jormag Right Eye Infusion#infusion table 1 row 1",
+     "Primordus Left Eye Infusion#infusion table 1 row 1",
+     "Possession Infusion#infusion table 1 row 1",
+     "Jotun Infusion#infusion table 1 row 1",
+     "Arcane Flow Infusion#infusion table 1 row 1",
+     "Bloodstone Infusion#infusion table 1 row 1",
+     "Polyluminescent Undulating Infusion (Green)#infusion table 2 row 1",
+     "Queen Bee Infusion#infusion table 2 row 1",
+     "Polyluminescent Undulating Infusion (Teal)#infusion table 2 row 1",
+     "Polyluminescent Undulating Infusion (Black)#infusion table 2 row 1",
+     "Chak Infusion#infusion table 2 row 1",
+     "Liquid Aurillium Infusion#infusion table 2 row 1",
+     "Polyluminescent Undulating Infusion (Orange)#infusion table 2 row 1"
+    ],
+    "otherTilesSameName": []
+   },
+   {
+    "page": "Jormag Left Eye Infusion#infusion table 1 row 8",
+    "served": {
+     "name": "Jormag Left Eye Infusion",
+     "category": "OTHER",
+     "outcome": "FIXED",
+     "outputCount": 1,
+     "expectedMean": null,
+     "expectedMax": null,
+     "detailLayout": "COMPACT",
+     "pathLabel": null,
+     "possibleOutputs": [],
+     "categoryIngredients": [
+      "Jormag Left Eye Infusion"
+     ],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Jormag_Left_Eye_Infusion"
+    },
+    "ingredientIdsEmpty": false,
+    "wikiLinkTarget": "Jormag Left Eye Infusion",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [
+     {
+      "page": "Jormag Left Eye Infusion#infusion table 1 row 5",
+      "outputItemId": 94929,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Jormag Left Eye Infusion#infusion table 1 row 1",
+      "outputItemId": 94937,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Jormag Left Eye Infusion#infusion table 1 row 8",
+      "outputItemId": 94944,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Jormag Left Eye Infusion#infusion table 1 row 4",
+      "outputItemId": 94949,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Jormag Left Eye Infusion#infusion table 1 row 2",
+      "outputItemId": 94954,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Jormag Left Eye Infusion#infusion table 1 row 7",
+      "outputItemId": 94963,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Jormag Left Eye Infusion#infusion table 1 row 3",
+      "outputItemId": 94969,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Jormag Left Eye Infusion#infusion table 1 row 6",
+      "outputItemId": 94980,
+      "outcome": "FIXED",
+      "pathLabel": null
+     }
+    ],
+    "sameIngredientsElsewhere": [
+     "Ghostly Infusion#infusion table 1 row 8",
+     "Moto's Unstable Bauble Infusion: Blue#infusion table 1 row 8",
+     "Moto's Unstable Bauble Infusion: Red#infusion table 1 row 8",
+     "Crystal Infusion#infusion table 1 row 8",
+     "Peerless Infusion#infusion table 1 row 8",
+     "Deldrimor Stoneskin Infusion#infusion table 1 row 8",
+     "Jormag Right Eye Infusion#infusion table 1 row 8",
+     "Primordus Right Eye Infusion#infusion table 1 row 8",
+     "Primordus Left Eye Infusion#infusion table 1 row 8",
+     "Possession Infusion#infusion table 1 row 8",
+     "Jotun Infusion#infusion table 1 row 8",
+     "Arcane Flow Infusion#infusion table 1 row 8",
+     "Bloodstone Infusion#infusion table 1 row 8",
+     "Polyluminescent Undulating Infusion (Green)#infusion table 2 row 8",
+     "Polyluminescent Undulating Infusion (Teal)#infusion table 2 row 8",
+     "Polyluminescent Undulating Infusion (Black)#infusion table 2 row 8",
+     "Queen Bee Infusion#infusion table 2 row 8",
+     "Polyluminescent Undulating Infusion (Orange)#infusion table 2 row 8",
+     "Liquid Aurillium Infusion#infusion table 2 row 8",
+     "Chak Infusion#infusion table 2 row 8"
+    ],
+    "otherTilesSameName": []
+   },
+   {
+    "page": "Jormag Left Eye Infusion#infusion table 1 row 4",
+    "served": {
+     "name": "Jormag Left Eye Infusion",
+     "category": "OTHER",
+     "outcome": "FIXED",
+     "outputCount": 1,
+     "expectedMean": null,
+     "expectedMax": null,
+     "detailLayout": "COMPACT",
+     "pathLabel": null,
+     "possibleOutputs": [],
+     "categoryIngredients": [
+      "Jormag Left Eye Infusion"
+     ],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Jormag_Left_Eye_Infusion"
+    },
+    "ingredientIdsEmpty": false,
+    "wikiLinkTarget": "Jormag Left Eye Infusion",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [
+     {
+      "page": "Jormag Left Eye Infusion#infusion table 1 row 5",
+      "outputItemId": 94929,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Jormag Left Eye Infusion#infusion table 1 row 1",
+      "outputItemId": 94937,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Jormag Left Eye Infusion#infusion table 1 row 8",
+      "outputItemId": 94944,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Jormag Left Eye Infusion#infusion table 1 row 4",
+      "outputItemId": 94949,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Jormag Left Eye Infusion#infusion table 1 row 2",
+      "outputItemId": 94954,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Jormag Left Eye Infusion#infusion table 1 row 7",
+      "outputItemId": 94963,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Jormag Left Eye Infusion#infusion table 1 row 3",
+      "outputItemId": 94969,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Jormag Left Eye Infusion#infusion table 1 row 6",
+      "outputItemId": 94980,
+      "outcome": "FIXED",
+      "pathLabel": null
+     }
+    ],
+    "sameIngredientsElsewhere": [
+     "Ghostly Infusion#infusion table 1 row 4",
+     "Moto's Unstable Bauble Infusion: Red#infusion table 1 row 4",
+     "Moto's Unstable Bauble Infusion: Blue#infusion table 1 row 4",
+     "Crystal Infusion#infusion table 1 row 4",
+     "Peerless Infusion#infusion table 1 row 4",
+     "Deldrimor Stoneskin Infusion#infusion table 1 row 4",
+     "Primordus Right Eye Infusion#infusion table 1 row 4",
+     "Jormag Right Eye Infusion#infusion table 1 row 4",
+     "Primordus Left Eye Infusion#infusion table 1 row 4",
+     "Possession Infusion#infusion table 1 row 4",
+     "Jotun Infusion#infusion table 1 row 4",
+     "Arcane Flow Infusion#infusion table 1 row 4",
+     "Bloodstone Infusion#infusion table 1 row 4",
+     "Chak Infusion#infusion table 2 row 4",
+     "Queen Bee Infusion#infusion table 2 row 4",
+     "Polyluminescent Undulating Infusion (Green)#infusion table 2 row 4",
+     "Liquid Aurillium Infusion#infusion table 2 row 4",
+     "Polyluminescent Undulating Infusion (Orange)#infusion table 2 row 4",
+     "Polyluminescent Undulating Infusion (Teal)#infusion table 2 row 4",
+     "Polyluminescent Undulating Infusion (Black)#infusion table 2 row 4"
+    ],
+    "otherTilesSameName": []
+   },
+   {
+    "page": "Jormag Left Eye Infusion#infusion table 1 row 2",
+    "served": {
+     "name": "Jormag Left Eye Infusion",
+     "category": "OTHER",
+     "outcome": "FIXED",
+     "outputCount": 1,
+     "expectedMean": null,
+     "expectedMax": null,
+     "detailLayout": "COMPACT",
+     "pathLabel": null,
+     "possibleOutputs": [],
+     "categoryIngredients": [
+      "Jormag Left Eye Infusion"
+     ],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Jormag_Left_Eye_Infusion"
+    },
+    "ingredientIdsEmpty": false,
+    "wikiLinkTarget": "Jormag Left Eye Infusion",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [
+     {
+      "page": "Jormag Left Eye Infusion#infusion table 1 row 5",
+      "outputItemId": 94929,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Jormag Left Eye Infusion#infusion table 1 row 1",
+      "outputItemId": 94937,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Jormag Left Eye Infusion#infusion table 1 row 8",
+      "outputItemId": 94944,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Jormag Left Eye Infusion#infusion table 1 row 4",
+      "outputItemId": 94949,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Jormag Left Eye Infusion#infusion table 1 row 2",
+      "outputItemId": 94954,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Jormag Left Eye Infusion#infusion table 1 row 7",
+      "outputItemId": 94963,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Jormag Left Eye Infusion#infusion table 1 row 3",
+      "outputItemId": 94969,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Jormag Left Eye Infusion#infusion table 1 row 6",
+      "outputItemId": 94980,
+      "outcome": "FIXED",
+      "pathLabel": null
+     }
+    ],
+    "sameIngredientsElsewhere": [
+     "Ghostly Infusion#infusion table 1 row 2",
+     "Moto's Unstable Bauble Infusion: Blue#infusion table 1 row 2",
+     "Moto's Unstable Bauble Infusion: Red#infusion table 1 row 2",
+     "Crystal Infusion#infusion table 1 row 2",
+     "Peerless Infusion#infusion table 1 row 2",
+     "Deldrimor Stoneskin Infusion#infusion table 1 row 2",
+     "Primordus Right Eye Infusion#infusion table 1 row 2",
+     "Jormag Right Eye Infusion#infusion table 1 row 2",
+     "Primordus Left Eye Infusion#infusion table 1 row 2",
+     "Possession Infusion#infusion table 1 row 2",
+     "Jotun Infusion#infusion table 1 row 2",
+     "Arcane Flow Infusion#infusion table 1 row 2",
+     "Bloodstone Infusion#infusion table 1 row 2",
+     "Queen Bee Infusion#infusion table 2 row 2",
+     "Polyluminescent Undulating Infusion (Teal)#infusion table 2 row 2",
+     "Chak Infusion#infusion table 2 row 2",
+     "Polyluminescent Undulating Infusion (Orange)#infusion table 2 row 2",
+     "Polyluminescent Undulating Infusion (Black)#infusion table 2 row 2",
+     "Liquid Aurillium Infusion#infusion table 2 row 2",
+     "Polyluminescent Undulating Infusion (Green)#infusion table 2 row 2"
+    ],
+    "otherTilesSameName": []
+   },
+   {
+    "page": "Jormag Left Eye Infusion#infusion table 1 row 7",
+    "served": {
+     "name": "Jormag Left Eye Infusion",
+     "category": "OTHER",
+     "outcome": "FIXED",
+     "outputCount": 1,
+     "expectedMean": null,
+     "expectedMax": null,
+     "detailLayout": "COMPACT",
+     "pathLabel": null,
+     "possibleOutputs": [],
+     "categoryIngredients": [
+      "Jormag Left Eye Infusion"
+     ],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Jormag_Left_Eye_Infusion"
+    },
+    "ingredientIdsEmpty": false,
+    "wikiLinkTarget": "Jormag Left Eye Infusion",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [
+     {
+      "page": "Jormag Left Eye Infusion#infusion table 1 row 5",
+      "outputItemId": 94929,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Jormag Left Eye Infusion#infusion table 1 row 1",
+      "outputItemId": 94937,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Jormag Left Eye Infusion#infusion table 1 row 8",
+      "outputItemId": 94944,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Jormag Left Eye Infusion#infusion table 1 row 4",
+      "outputItemId": 94949,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Jormag Left Eye Infusion#infusion table 1 row 2",
+      "outputItemId": 94954,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Jormag Left Eye Infusion#infusion table 1 row 7",
+      "outputItemId": 94963,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Jormag Left Eye Infusion#infusion table 1 row 3",
+      "outputItemId": 94969,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Jormag Left Eye Infusion#infusion table 1 row 6",
+      "outputItemId": 94980,
+      "outcome": "FIXED",
+      "pathLabel": null
+     }
+    ],
+    "sameIngredientsElsewhere": [
+     "Ghostly Infusion#infusion table 1 row 7",
+     "Moto's Unstable Bauble Infusion: Red#infusion table 1 row 7",
+     "Moto's Unstable Bauble Infusion: Blue#infusion table 1 row 7",
+     "Crystal Infusion#infusion table 1 row 7",
+     "Peerless Infusion#infusion table 1 row 7",
+     "Deldrimor Stoneskin Infusion#infusion table 1 row 7",
+     "Primordus Left Eye Infusion#infusion table 1 row 7",
+     "Jormag Right Eye Infusion#infusion table 1 row 7",
+     "Primordus Right Eye Infusion#infusion table 1 row 7",
+     "Possession Infusion#infusion table 1 row 7",
+     "Jotun Infusion#infusion table 1 row 7",
+     "Arcane Flow Infusion#infusion table 1 row 7",
+     "Bloodstone Infusion#infusion table 1 row 7",
+     "Polyluminescent Undulating Infusion (Black)#infusion table 2 row 7",
+     "Queen Bee Infusion#infusion table 2 row 7",
+     "Chak Infusion#infusion table 2 row 7",
+     "Polyluminescent Undulating Infusion (Teal)#infusion table 2 row 7",
+     "Polyluminescent Undulating Infusion (Orange)#infusion table 2 row 7",
+     "Liquid Aurillium Infusion#infusion table 2 row 7",
+     "Polyluminescent Undulating Infusion (Green)#infusion table 2 row 7"
+    ],
+    "otherTilesSameName": []
+   },
+   {
+    "page": "Jormag Left Eye Infusion#infusion table 1 row 3",
+    "served": {
+     "name": "Jormag Left Eye Infusion",
+     "category": "OTHER",
+     "outcome": "FIXED",
+     "outputCount": 1,
+     "expectedMean": null,
+     "expectedMax": null,
+     "detailLayout": "COMPACT",
+     "pathLabel": null,
+     "possibleOutputs": [],
+     "categoryIngredients": [
+      "Jormag Left Eye Infusion"
+     ],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Jormag_Left_Eye_Infusion"
+    },
+    "ingredientIdsEmpty": false,
+    "wikiLinkTarget": "Jormag Left Eye Infusion",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [
+     {
+      "page": "Jormag Left Eye Infusion#infusion table 1 row 5",
+      "outputItemId": 94929,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Jormag Left Eye Infusion#infusion table 1 row 1",
+      "outputItemId": 94937,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Jormag Left Eye Infusion#infusion table 1 row 8",
+      "outputItemId": 94944,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Jormag Left Eye Infusion#infusion table 1 row 4",
+      "outputItemId": 94949,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Jormag Left Eye Infusion#infusion table 1 row 2",
+      "outputItemId": 94954,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Jormag Left Eye Infusion#infusion table 1 row 7",
+      "outputItemId": 94963,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Jormag Left Eye Infusion#infusion table 1 row 3",
+      "outputItemId": 94969,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Jormag Left Eye Infusion#infusion table 1 row 6",
+      "outputItemId": 94980,
+      "outcome": "FIXED",
+      "pathLabel": null
+     }
+    ],
+    "sameIngredientsElsewhere": [
+     "Ghostly Infusion#infusion table 1 row 3",
+     "Moto's Unstable Bauble Infusion: Red#infusion table 1 row 3",
+     "Moto's Unstable Bauble Infusion: Blue#infusion table 1 row 3",
+     "Crystal Infusion#infusion table 1 row 3",
+     "Peerless Infusion#infusion table 1 row 3",
+     "Deldrimor Stoneskin Infusion#infusion table 1 row 3",
+     "Primordus Right Eye Infusion#infusion table 1 row 3",
+     "Primordus Left Eye Infusion#infusion table 1 row 3",
+     "Jormag Right Eye Infusion#infusion table 1 row 3",
+     "Possession Infusion#infusion table 1 row 3",
+     "Arcane Flow Infusion#infusion table 1 row 3",
+     "Jotun Infusion#infusion table 1 row 3",
+     "Bloodstone Infusion#infusion table 1 row 3",
+     "Chak Infusion#infusion table 2 row 3",
+     "Polyluminescent Undulating Infusion (Orange)#infusion table 2 row 3",
+     "Polyluminescent Undulating Infusion (Black)#infusion table 2 row 3",
+     "Polyluminescent Undulating Infusion (Green)#infusion table 2 row 3",
+     "Liquid Aurillium Infusion#infusion table 2 row 3",
+     "Queen Bee Infusion#infusion table 2 row 3",
+     "Polyluminescent Undulating Infusion (Teal)#infusion table 2 row 3"
+    ],
+    "otherTilesSameName": []
+   },
+   {
+    "page": "Jormag Left Eye Infusion#infusion table 1 row 6",
+    "served": {
+     "name": "Jormag Left Eye Infusion",
+     "category": "OTHER",
+     "outcome": "FIXED",
+     "outputCount": 1,
+     "expectedMean": null,
+     "expectedMax": null,
+     "detailLayout": "COMPACT",
+     "pathLabel": null,
+     "possibleOutputs": [],
+     "categoryIngredients": [
+      "Jormag Left Eye Infusion"
+     ],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Jormag_Left_Eye_Infusion"
+    },
+    "ingredientIdsEmpty": false,
+    "wikiLinkTarget": "Jormag Left Eye Infusion",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [
+     {
+      "page": "Jormag Left Eye Infusion#infusion table 1 row 5",
+      "outputItemId": 94929,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Jormag Left Eye Infusion#infusion table 1 row 1",
+      "outputItemId": 94937,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Jormag Left Eye Infusion#infusion table 1 row 8",
+      "outputItemId": 94944,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Jormag Left Eye Infusion#infusion table 1 row 4",
+      "outputItemId": 94949,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Jormag Left Eye Infusion#infusion table 1 row 2",
+      "outputItemId": 94954,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Jormag Left Eye Infusion#infusion table 1 row 7",
+      "outputItemId": 94963,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Jormag Left Eye Infusion#infusion table 1 row 3",
+      "outputItemId": 94969,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Jormag Left Eye Infusion#infusion table 1 row 6",
+      "outputItemId": 94980,
+      "outcome": "FIXED",
+      "pathLabel": null
+     }
+    ],
+    "sameIngredientsElsewhere": [
+     "Ghostly Infusion#infusion table 1 row 6",
+     "Moto's Unstable Bauble Infusion: Red#infusion table 1 row 6",
+     "Moto's Unstable Bauble Infusion: Blue#infusion table 1 row 6",
+     "Crystal Infusion#infusion table 1 row 6",
+     "Peerless Infusion#infusion table 1 row 6",
+     "Deldrimor Stoneskin Infusion#infusion table 1 row 6",
+     "Primordus Left Eye Infusion#infusion table 1 row 6",
+     "Primordus Right Eye Infusion#infusion table 1 row 6",
+     "Jormag Right Eye Infusion#infusion table 1 row 6",
+     "Possession Infusion#infusion table 1 row 6",
+     "Jotun Infusion#infusion table 1 row 6",
+     "Arcane Flow Infusion#infusion table 1 row 6",
+     "Bloodstone Infusion#infusion table 1 row 6",
+     "Chak Infusion#infusion table 2 row 6",
+     "Queen Bee Infusion#infusion table 2 row 6",
+     "Polyluminescent Undulating Infusion (Teal)#infusion table 2 row 6",
+     "Polyluminescent Undulating Infusion (Black)#infusion table 2 row 6",
+     "Polyluminescent Undulating Infusion (Orange)#infusion table 2 row 6",
+     "Liquid Aurillium Infusion#infusion table 2 row 6",
+     "Polyluminescent Undulating Infusion (Green)#infusion table 2 row 6"
+    ],
+    "otherTilesSameName": []
+   }
+  ]
+ },
+ {
+  "unit": "Hardened Leather Section [MATERIALS]",
+  "recipes": [
+   {
+    "page": "Hardened Leather Section#recipe1",
+    "served": {
+     "name": "Hardened Leather Section",
+     "category": "MATERIALS",
+     "outcome": "EXPECTED",
+     "outputCount": 10,
+     "expectedMean": "18.92",
+     "expectedMax": 40,
+     "detailLayout": "COMPACT",
+     "pathLabel": null,
+     "possibleOutputs": [],
+     "categoryIngredients": [],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Hardened_Leather_Section"
+    },
+    "ingredientIdsEmpty": true,
+    "wikiLinkTarget": "Hardened Leather Section",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [],
+    "sameIngredientsElsewhere": [],
+    "otherTilesSameName": []
+   }
+  ]
+ },
+ {
+  "unit": "Recipe: Satchel of Strong Noble Armor (Rare) [OTHER]",
+  "recipes": [
+   {
+    "page": "Recipe: Satchel of Strong Noble Armor (Rare) (level 35)#recipe1",
+    "served": {
+     "name": "Recipe: Satchel of Strong Noble Armor (Rare)",
+     "category": "OTHER",
+     "outcome": "FIXED",
+     "outputCount": 1,
+     "expectedMean": null,
+     "expectedMax": null,
+     "detailLayout": "FULL",
+     "pathLabel": null,
+     "possibleOutputs": [],
+     "categoryIngredients": [],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Recipe%3A_Satchel_of_Strong_Noble_Armor_%28Rare%29"
+    },
+    "ingredientIdsEmpty": false,
+    "wikiLinkTarget": "Recipe: Satchel of Strong Noble Armor (Rare)",
+    "wikiLinkMatchesPage": false,
+    "dropdownSiblings": [
+     {
+      "page": "Recipe: Satchel of Strong Noble Armor (Rare) (level 35)#recipe1",
+      "outputItemId": 10187,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Recipe: Satchel of Strong Noble Armor (Rare)#recipe1",
+      "outputItemId": 10203,
+      "outcome": "FIXED",
+      "pathLabel": null
+     }
+    ],
+    "sameIngredientsElsewhere": [],
+    "otherTilesSameName": []
+   },
+   {
+    "page": "Recipe: Satchel of Strong Noble Armor (Rare)#recipe1",
+    "served": {
+     "name": "Recipe: Satchel of Strong Noble Armor (Rare)",
+     "category": "OTHER",
+     "outcome": "FIXED",
+     "outputCount": 1,
+     "expectedMean": null,
+     "expectedMax": null,
+     "detailLayout": "FULL",
+     "pathLabel": null,
+     "possibleOutputs": [],
+     "categoryIngredients": [],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Recipe%3A_Satchel_of_Strong_Noble_Armor_%28Rare%29"
+    },
+    "ingredientIdsEmpty": false,
+    "wikiLinkTarget": "Recipe: Satchel of Strong Noble Armor (Rare)",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [
+     {
+      "page": "Recipe: Satchel of Strong Noble Armor (Rare) (level 35)#recipe1",
+      "outputItemId": 10187,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Recipe: Satchel of Strong Noble Armor (Rare)#recipe1",
+      "outputItemId": 10203,
+      "outcome": "FIXED",
+      "pathLabel": null
+     }
+    ],
+    "sameIngredientsElsewhere": [],
+    "otherTilesSameName": []
+   }
+  ]
+ }
+]

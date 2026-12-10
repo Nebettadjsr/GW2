@@ -1,0 +1,496 @@
+[
+ {
+  "page": "Armored Scale#recipe1",
+  "kind": "new",
+  "dataVerdict": "ok",
+  "pageVerdict": "ok",
+  "wikiRevision": 2189791,
+  "findings": [
+   "D1 revision 2189791 = catalogue",
+   "D2 range 5-12 ('quantity = 5 | upper quantity = 12'); mean 6.91 meanSource WIKI (promotion table), not on this page",
+   "D3 50 Large Scale 24288, 1 Armored Scale 24289, 5 Pile of Crystalline Dust 24277, 5 Philosopher's Stone 20796 - match",
+   "D4 Large Scale/Armored Scale/Crystalline Dust have own Forge recipes and are TP-tradeable; Philosopher's Stone vendor (Spirit Shard) present",
+   "D5 no marker",
+   "D6 no crafting route; also gathered/dropped/map bonus"
+  ],
+  "pageIssues": [
+   "P5 COMPACT fits",
+   "P7 ingredientIdsEmpty true (EXPECTED) - known"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": null,
+  "nonForgeRoute": "None certain: gathered, dropped, map bonus reward, reward tracks (not crafted)",
+  "notes": ""
+ },
+ {
+  "page": "Recipe: Box of Giver's Gladiator Armor#recipe1",
+  "kind": "new",
+  "dataVerdict": "ok",
+  "pageVerdict": "issue",
+  "wikiRevision": 2325823,
+  "findings": [
+   "D1 revision 2325823 = catalogue",
+   "D2 fixed 1 (output 39449)",
+   "D3 4 Bottle of Elonian Wine 19663, 47 Mystic Coin 19976, 19 Mystic Crystal 20799, 1 Giver's Gladiator Chestplate 38189 ('{{#ask:...[[Has game id::38189]]}}') - match",
+   "D4 Wine: vendor 25s4c present; Mystic Coin TP-tradeable (placeholder acq, but priced by TP); Mystic Crystal vendor 3 Spirit Shards present; Giver's Gladiator Chestplate 38189 TP-tradeable (SoulBindOnUse only)",
+   "D5 no marker",
+   "D6 none found"
+  ],
+  "pageIssues": [
+   "P1 dropdown sibling 'Recipe: Box of Giver's Gladiator Armor (level 65)' differs in output item (39448 vs 39449), ingredient counts (5/50/20 vs 4/47/19) and chestplate (38190 vs 38189); both labels null ('Recipe N -> 1 each') so a player cannot tell them apart. Suggest labels 'Level 80 chestplate' / 'Level 65 chestplate' or split tiles with suffix '(level 65)'",
+   "P5 FULL does not fit: no ingredient has its own Forge recipe in the catalogue; all are bought (vendor/TP). COMPACT fits",
+   "P3 link opens the right page",
+   "P7 ids present"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": null,
+  "nonForgeRoute": "None found",
+  "notes": ""
+ },
+ {
+  "page": "Marriner's Compass (Infused)#recipe1",
+  "kind": "new",
+  "dataVerdict": "fixed",
+  "pageVerdict": "issue",
+  "wikiRevision": 2713815,
+  "findings": [
+   "D1 revision 2713815 = catalogue",
+   "D2 stat-preserving fixed 1: wiki recipe has no quantity (default 1) and 'The selected attributes will be carried over from the the non-infused version.' Catalogue UNKNOWN_QUANTITY is wrong",
+   "D2 output id: infobox 'id = 37108, 49396'; API 49396 carries the 'Infused' flag, 37108 does not - which id the Forge gives is not stated",
+   "D3 1 Marriner's Compass 37081 + 38024 Shard of Crystallized Mists Essence x1, 38023 Glob x3, 38014 Vial x5 have own Forge recipes in catalogue (not leaves) - match",
+   "D4 Marriner's Compass 37081 AccountBound, acquisition placeholder; wiki: 'This item can no longer be acquired since the September 3, 2013 update'",
+   "D5 infobox 'status = discontinued' on output AND input ring"
+  ],
+  "pageIssues": [
+   "P6 amount would show '?' because of UNKNOWN_QUANTITY although it is 1",
+   "P6 input ring has no price/source; wiki says it can no longer be acquired",
+   "P8 player is not told the input ring is unobtainable since 2013, so the recipe only works for legacy owners; page shows it as a normal live recipe",
+   "P5 COMPACT_WITH_STEP would fit better (Mists essences need a Forge step) - minor",
+   "P7 ids present"
+  ],
+  "correctedEntries": [
+   {
+    "forgeId": 3710801,
+    "page": "Marriner's Compass (Infused)#recipe1",
+    "revision": 2713815,
+    "outputItemId": 37108,
+    "outputCount": 1,
+    "ingredients": [
+     [
+      37081,
+      1
+     ],
+     [
+      38024,
+      1
+     ],
+     [
+      38023,
+      3
+     ],
+     [
+      38014,
+      5
+     ]
+    ],
+    "note": "drop outputKind UNKNOWN_QUANTITY (=FIXED, stat-preserving); mark discontinued; output id 37108 vs 49396 open"
+   }
+  ],
+  "acquisitionGaps": [
+   {
+    "itemId": 37081,
+    "name": "Marriner's Compass",
+    "wiki": "discontinued: 'can no longer be acquired since the September 3, 2013 update' (historical: fractal chest, WvW rank rewards, BUY-4373 10 Pristine Fractal Relics, Laurel Merchant 35 laurels)"
+   }
+  ],
+  "discontinued": "status = discontinued (output and input ring 37081; input 'can no longer be acquired since the September 3, 2013 update')",
+  "statVariants": "Selectable prefix carried over: any stats X on Marriner's Compass 37081 -> same stats X on Marriner's Compass (Infused) 37108 (wiki also lists id 49396)",
+  "nonForgeRoute": "None current (historical fractal chest drop)",
+  "notes": ""
+ },
+ {
+  "page": "Snaff's Gyre (Infused)#recipe1",
+  "kind": "new",
+  "dataVerdict": "fixed",
+  "pageVerdict": "issue",
+  "wikiRevision": 2701170,
+  "findings": [
+   "D1 revision 2701170 = catalogue",
+   "D2 stat-preserving fixed 1: no quantity on wiki recipe; 'The selected attributes will be carried over from the the non-infused version.' Catalogue UNKNOWN_QUANTITY is wrong",
+   "D2 infobox 'id = 37113, 49411'; API 49411 has 'Infused' flag, 37113 does not",
+   "D3 1 Snaff's Gyre 37093 + 38024 Shard of Crystallized Mists Essence x1, 38023 Glob x3, 38014 Vial x5 have own Forge recipes in catalogue (not leaves) - match",
+   "D4 Snaff's Gyre 37093 AccountBound, placeholder; wiki: 'can no longer be acquired since the September 3, 2013 update'",
+   "D5 'status = discontinued' on output and input"
+  ],
+  "pageIssues": [
+   "P6 amount '?' though it is 1",
+   "P6 input ring without price/source (discontinued)",
+   "P8 page presents a live recipe whose main input is unobtainable since 2013",
+   "P5 COMPACT_WITH_STEP would fit better (Mists essences have Forge recipes) - minor",
+   "P7 ids present"
+  ],
+  "correctedEntries": [
+   {
+    "forgeId": 3711301,
+    "page": "Snaff's Gyre (Infused)#recipe1",
+    "revision": 2701170,
+    "outputItemId": 37113,
+    "outputCount": 1,
+    "ingredients": [
+     [
+      37093,
+      1
+     ],
+     [
+      38024,
+      1
+     ],
+     [
+      38023,
+      3
+     ],
+     [
+      38014,
+      5
+     ]
+    ],
+    "note": "drop outputKind UNKNOWN_QUANTITY (=FIXED, stat-preserving); mark discontinued; output id 37113 vs 49411 open"
+   }
+  ],
+  "acquisitionGaps": [
+   {
+    "itemId": 37093,
+    "name": "Snaff's Gyre",
+    "wiki": "discontinued since 2013-09-03 (historical: fractal chest, WvW rank rewards, BUY-4373, Laurel Merchant 35 laurels)"
+   }
+  ],
+  "discontinued": "status = discontinued (output and input ring 37093)",
+  "statVariants": "Selectable prefix carried over: stats X on Snaff's Gyre 37093 -> same stats X on Snaff's Gyre (Infused) 37113 (wiki also lists 49411)",
+  "nonForgeRoute": "None current",
+  "notes": ""
+ },
+ {
+  "page": "Saffron Condensed Ley-Line Essence#recipe3",
+  "kind": "new",
+  "dataVerdict": "ok",
+  "pageVerdict": "issue",
+  "wikiRevision": 2375787,
+  "findings": [
+   "D1 revision 2375787 = catalogue",
+   "D2 fixed 1",
+   "D3 1 Pile of Glittering Dust 24272, 2 Emerald Condensed Ley-Line Essence 91222, 1 Amber Pebble 24534, 1 Crystal Sliver 24326 - match (3rd wiki recipe)",
+   "D4 Glittering Dust, Amber Pebble, Crystal Sliver: placeholder acq but TP-tradeable; Emerald essence has Forge recipes (not leaf) but catalogue acquisition is null although wiki: gathered from Ley-Line nodes",
+   "D5 none",
+   "D6 output itself is gathered ('Mined from Saffron Ley-Line Nodes') and has {{Sold by}}; forge recipe is fixed so no randomness concern"
+  ],
+  "pageIssues": [
+   "P1 3 siblings differ only in the essence colour (Azure/Crimson/Emerald); labels '2 x <colour> ...' show it - ok",
+   "P5 FULL does not fit: the only non-trivial ingredient, Emerald essence, is made in the Forge from 2 Saffron/Azure/Crimson essence - a circular conversion. Expanding it as a craft step suggests making Emerald from Saffron to make Saffron. Players gather essences; COMPACT fits",
+   "P6 Emerald essence is account bound and has no acquisition in catalogue, so price/source may show '?' while the wiki says gathered from Ley-Line nodes",
+   "P7 ids present"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [
+   {
+    "itemId": 91222,
+    "name": "Emerald Condensed Ley-Line Essence",
+    "wiki": "gathered from Emerald Ley-Line Nodes (Destabilized Magic); catalogue acquisition null (item has Forge recipes so not strictly a leaf)"
+   }
+  ],
+  "discontinued": null,
+  "statVariants": null,
+  "nonForgeRoute": "Gathered from Saffron Ley-Line Nodes; also sold by vendor (SMW {{Sold by}}, not resolved)",
+  "notes": ""
+ },
+ {
+  "page": "Chattering Skull#recipe4",
+  "kind": "new",
+  "dataVerdict": "ok",
+  "pageVerdict": "issue",
+  "wikiRevision": 2417274,
+  "findings": [
+   "D1 revision 2417274 = catalogue",
+   "D2 unknown: wiki 'quantity = 8' but 'Kits above Basic disburse their results in multiple groups of 2 or 3, and may produce a random quantity.' No range or average - UNKNOWN_QUANTITY with nominal 8 is right",
+   "D3 1 Fine Salvage Kit 23041, 1 Trick-or-Treat Bag 36038, 5 Nougat Center 36061, 5 Plastic Fangs 36059 - match",
+   "D4 Fine Salvage Kit 23041 AccountBound, acquisition placeholder OTHER, wiki: 'Any merchant or Master craftsman for 2s 88c', Zephyrite merchants 1s 44c, karma vendors 252 karma - GAP",
+   "D4 Trick-or-Treat Bag TP-tradeable; Nougat Center / Plastic Fangs have own Forge recipes and are TP-tradeable",
+   "D5 none",
+   "D6 also drops from Halloween enemies (seasonal)"
+  ],
+  "pageIssues": [
+   "P1 7 siblings differ in kit and counts; labels show kit + counts - ok",
+   "P6 Fine Salvage Kit has no TP price (account bound) and no vendor in catalogue -> price '?' though wiki gives 2s 88c coin",
+   "P6 amount shown as unknown; wiki gives a nominal 8 - page could say 'about 8, varies'",
+   "P8 page does not say the kit must be fully charged ('Each of the recipes requires a full-charged kit')",
+   "P5 COMPACT fits",
+   "P7 ids present"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [
+   {
+    "itemId": 23041,
+    "name": "Fine Salvage Kit",
+    "wiki": "Any merchant or Master craftsman 2s 88c (coin); Zephyrite merchants 1s 44c; karma vendors 252 karma; level reward at 44"
+   }
+  ],
+  "discontinued": null,
+  "statVariants": null,
+  "nonForgeRoute": "Drops from Halloween enemies; contained in / rewarded by (seasonal)",
+  "notes": ""
+ },
+ {
+  "page": "Endless Mushroom Emperor Tonic#recipe1",
+  "kind": "new",
+  "dataVerdict": "ok",
+  "pageVerdict": "issue",
+  "wikiRevision": 2749716,
+  "findings": [
+   "D1 revision 2749716 = catalogue",
+   "D2 fixed 1",
+   "D3 1 Endless Mushroom Tonic 75636, 1 Endless Mushroom Queen Tonic 73310, 1 Endless Mushroom King Tonic 71739, 100 Sawgill Mushroom 73504 - match",
+   "D4 three tonics AccountBound/NoSell, acquisition placeholder OTHER; wiki acquisition is only {{contained in}} (SMW list, not resolved here)",
+   "D4 Sawgill Mushroom TP-tradeable",
+   "D5 none",
+   "D6 none; wiki note 'The Tonics must be account bound in order to use them in the recipe.'"
+  ],
+  "pageIssues": [
+   "P6 three tonic ingredients have no TP price and no source on our page -> '?' ; wiki lists containers",
+   "P5 COMPACT fits",
+   "P8 otherwise correct: fixed output",
+   "P7 ids present"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [
+   {
+    "itemId": 75636,
+    "name": "Endless Mushroom Tonic",
+    "wiki": "{{contained in}} (SMW, containers not resolved)"
+   },
+   {
+    "itemId": 73310,
+    "name": "Endless Mushroom Queen Tonic",
+    "wiki": "{{contained in}} (SMW)"
+   },
+   {
+    "itemId": 71739,
+    "name": "Endless Mushroom King Tonic",
+    "wiki": "{{contained in}} (SMW)"
+   }
+  ],
+  "discontinued": null,
+  "statVariants": null,
+  "nonForgeRoute": "None",
+  "notes": ""
+ },
+ {
+  "page": "Attuned Plague Signet (Infused)#recipe1",
+  "kind": "new",
+  "dataVerdict": "ok",
+  "pageVerdict": "issue",
+  "wikiRevision": 2809866,
+  "findings": [
+   "D1 revision 2809866 = catalogue",
+   "D2 fixed 1, prefix fixed 'sinister'",
+   "D3 1 Plague Signet (Infused) 67903, 1 Agonized Essence 73381, '1 1 Agony Infusion' = +1 Agony Infusion 49424, 1 Philosopher's Stone 20796 - match",
+   "D4 Agonized Essence 73381 AccountBound, placeholder OTHER; wiki: vendor INFUZ-5959 (Mistlock Observatory) 24 silver coin, 'Requires the mastery Agony Channeler' - GAP",
+   "D4 +1 Agony Infusion TP-tradeable + Fractal Reliquary vendor present; Philosopher's Stone vendor present; Plague Signet (Infused) has own Forge recipe",
+   "D5 none",
+   "D6 none"
+  ],
+  "pageIssues": [
+   "P1 2 siblings differ in input ring and other ingredients; labels 'From Plague Signet (Infused)' / 'From Attuned Plague Signet' tell the difference - ok",
+   "P6 Agonized Essence: no TP price, no vendor in catalogue -> '?' while wiki gives 24 silver",
+   "P5 COMPACT_WITH_STEP fits (Plague Signet (Infused) needs one Forge step)",
+   "P8 wiki note not shown: 'Any slotted agony infusion on the ring will be destroyed when attuning' - minor",
+   "P7 ids present"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [
+   {
+    "itemId": 73381,
+    "name": "Agonized Essence",
+    "wiki": "INFUZ-5959, Mistlock Observatory: 24 silver coin; requires mastery Agony Channeler"
+   }
+  ],
+  "discontinued": null,
+  "statVariants": "None: fixed prefix sinister",
+  "nonForgeRoute": "None",
+  "notes": ""
+ },
+ {
+  "page": "Ethereal Sea-Life Infusion#infusion table 1 row 3",
+  "kind": "new",
+  "dataVerdict": "ok",
+  "pageVerdict": "issue",
+  "wikiRevision": 3111013,
+  "findings": [
+   "D1 revision 3111013 = catalogue",
+   "D2 fixed 1, output 105769 (Expertise)",
+   "D3 20 Raw Enchanting Stone 105686, 1 Anthology of Heroes 69953, 150 Barbed Thorn 74202 + category 1 Ethereal Sea-Life Infusion (any) - match",
+   "D3 '(any)' quote: 'Once obtained, any infusion can be stat changed as follows:' with 'ingredient1 = 1 Ethereal Sea-Life Infusion' - the recipe really needs one",
+   "D4 Raw Enchanting Stone vendor (5 Antiquated Ducat) present; Anthology vendor 10 Spirit Shards present; Barbed Thorn TP-tradeable",
+   "D5 none",
+   "D6 base infusion comes from Ethereal Aquarium (TP-tradeable) - not a Forge route to a specific stat"
+  ],
+  "pageIssues": [
+   "P1 8 siblings differ only in stat (output id) and the stat material (150 Leaf Fossil / 25 Powerful Venom Sac / 150 Barbed Thorn / ...); all labels null -> 'Recipe N -> 1 each' does not tell the stat. Suggest label 'Expertise' (stat name)",
+   "P6 category ingredient 'Ethereal Sea-Life Infusion (any)' has no price; wiki: from Ethereal Aquarium, tradeable on TP",
+   "P8 player may not see this is a stat change of an infusion they already own",
+   "P5 COMPACT fits",
+   "P7 ids present"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": "Any Ethereal Sea-Life Infusion -> Concentration 105450 (150 Leaf Fossil), Condition Damage 105682 (25 Powerful Venom Sac), Expertise 105769 (150 Barbed Thorn), Healing Power 106337 (25 Elaborate Totem), Power 106527 (25 Vial of Powerful Blood), Precision 106597 (25 Vicious Claw), Toughness 106727 (25 Armored Scale), Vitality 105993 (25 Ancient Bone)",
+  "nonForgeRoute": "Base item from Ethereal Aquarium (fishing in Castora / Illusive Jellycrab; TP)",
+  "notes": ""
+ },
+ {
+  "page": "Silver Ingot#recipe2",
+  "kind": "new",
+  "dataVerdict": "ok",
+  "pageVerdict": "ok",
+  "wikiRevision": 3011301,
+  "findings": [
+   "D1 revision 3011301 = catalogue",
+   "D2 range 40-190 ('quantity = 40 | upper quantity = 190'); mean 86.34 meanSource WIKI",
+   "D3 250 Copper Ingot 19680, 1 Silver Ingot 19687, 5 Pile of Shimmering Dust 24273, 2 Philosopher's Stone 20796 - match",
+   "D4 Copper Ingot TP + crafting acq; Shimmering Dust has own Forge recipe; Philosopher's Stone vendor present",
+   "D5 none",
+   "D6 certain non-Forge route: refining 2 Silver Ore (automatic, Jeweler/Scribe); the Forge amount is random"
+  ],
+  "pageIssues": [
+   "P5 COMPACT fits",
+   "P7 ingredientIdsEmpty true (EXPECTED) - known",
+   "P8 correct: random 40-190, average ~86"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": null,
+  "nonForgeRoute": "Refinement: 2 Silver Ore -> 1 Silver Ingot (any discipline, automatic)",
+  "notes": ""
+ },
+ {
+  "page": "Recipe: Satchel of Vigorous Student Armor (Master)#recipe1",
+  "kind": "recheck",
+  "dataVerdict": "ok",
+  "pageVerdict": "issue",
+  "wikiRevision": null,
+  "findings": [],
+  "pageIssues": [
+   "P5 FULL does not fit: 2 Elonian Wine (vendor), 17 Mystic Coin (TP), 9 Mystic Crystal (vendor), 1 Vigorous Student Coat (TP) - none has a Forge recipe in the catalogue; COMPACT fits",
+   "P1/P2/P4 none",
+   "P3 link ok",
+   "P6 none expected (all priced by vendor/TP)",
+   "P7 ids present",
+   "P8 correct otherwise"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": null,
+  "nonForgeRoute": null,
+  "notes": "data checked in batch 2; page checks only"
+ },
+ {
+  "page": "Mistforged Glorious Hero's Pauldrons#recipe1",
+  "kind": "recheck",
+  "dataVerdict": "ok",
+  "pageVerdict": "issue",
+  "wikiRevision": null,
+  "findings": [
+   "wiki: ascended 89089 -> legendary 89209 'name = Mistforged Glorious Hero's Pauldrons (legendary)'"
+  ],
+  "pageIssues": [
+   "P8/P4 output and first ingredient share the name 'Mistforged Glorious Hero's Pauldrons' (ascended 89089 -> legendary 89209); the tile does not say legendary, so it reads as 'item makes itself'. Suggest suffix '(legendary)' on the tile/output",
+   "P6 ingredient 89089 acquisition is placeholder OTHER, account bound -> '?'; wiki gives vendor cost '100 Ascended Shard of Glory + 3 Grandmaster Armorsmith's Mark + 250 Shard of Glory + 20 Glob of Ectoplasm' (PvP rank 100)",
+   "P5 FULL fits (3 gifts have own recipes)",
+   "P3 link ok",
+   "P7 ids present"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [
+   {
+    "itemId": 89089,
+    "name": "Mistforged Glorious Hero's Pauldrons (ascended)",
+    "wiki": "Sold by PvP vendor: 100 Ascended Shard of Glory + 3 Grandmaster Armorsmith's Mark + 250 Shard of Glory + 20 Glob of Ectoplasm; requires PvP rank 100 and Glorious Hero's Pauldrons unlocked"
+   }
+  ],
+  "discontinued": null,
+  "statVariants": "Selectable prefix on both ascended and legendary",
+  "nonForgeRoute": null,
+  "notes": "data checked in batch 2; page checks only"
+ },
+ {
+  "page": "Chest of Legendary Shards#recipe6",
+  "kind": "recheck",
+  "dataVerdict": "ok",
+  "pageVerdict": "ok",
+  "wikiRevision": null,
+  "findings": [],
+  "pageIssues": [
+   "P1 12 siblings differ only in the shard type; labels '5 x Shard of ...' tell it - ok",
+   "P5 COMPACT fits",
+   "P3 link ok",
+   "P6 Thermocatalytic Reagent acquisition placeholder but TP-tradeable, so priced (wiki: also sold by Master craftsmen) - no '?'",
+   "P7 ids present",
+   "P8 correct"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": null,
+  "nonForgeRoute": null,
+  "notes": "Thermocatalytic Reagent 46747 could get a coin vendor entry (Master craftsman) - not page-visible ; data checked in batch 2; page checks only"
+ },
+ {
+  "page": "Recipe: Box of Carrion Barbaric Armor (Rare)#recipe1",
+  "kind": "recheck",
+  "dataVerdict": "ok",
+  "pageVerdict": "issue",
+  "wikiRevision": null,
+  "findings": [],
+  "pageIssues": [
+   "P5 FULL does not fit: 4 Elonian Wine (vendor), 47 Mystic Coin (TP), 19 Mystic Crystal (vendor), 1 Carrion Gladiator Chestplate 10716 (TP) - no Forge sub-recipe; COMPACT fits",
+   "P1/P2/P4 none",
+   "P3 link ok",
+   "P6 none",
+   "P7 ids present",
+   "P8 correct otherwise"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": null,
+  "nonForgeRoute": null,
+  "notes": "data checked in batch 2; page checks only"
+ },
+ {
+  "page": "Jormag Right Eye Infusion#infusion table 1 row 1",
+  "kind": "recheck",
+  "dataVerdict": "ok",
+  "pageVerdict": "issue",
+  "wikiRevision": null,
+  "findings": [],
+  "pageIssues": [
+   "P1 8 siblings differ only in stat (output id) and stat material; labels null -> player cannot tell which stat each 'Recipe N' gives. Suggest stat-name labels",
+   "P2 the 20 'same ingredients' recipes (Ghostly, Queen Bee, Chak, ...) share 5 Mystic Coin + Anthology + 150 Leaf Fossil but each needs its own infusion as category ingredient (rule SAME_NAME) - separate stat-change recipes, NOT one split random recipe; the precompute ignores categoryIngredients",
+   "P6 category ingredient 'Jormag Right Eye Infusion (any)' has no price",
+   "P5 COMPACT fits",
+   "P3 link ok",
+   "P7 ids present"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": null,
+  "nonForgeRoute": null,
+  "notes": "data checked in batch 2; page checks only"
+ }
+]

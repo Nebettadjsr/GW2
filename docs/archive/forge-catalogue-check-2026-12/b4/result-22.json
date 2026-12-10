@@ -1,0 +1,512 @@
+[
+ {
+  "page": "Small Totem#recipe1",
+  "kind": "new",
+  "unit": "Small Totem [MATERIALS]",
+  "dataVerdict": "ok",
+  "pageVerdict": "ok",
+  "wikiRevision": 2110100,
+  "proposedLabel": "Promotion · 50 Tiny Totem",
+  "findings": [
+   "D1 revision matches",
+   "D2 range 7-40 (wiki quantity/upper quantity), catalogue min 7 max 40 mean 18.51 (WIKI) - matches",
+   "D3 50 Tiny Totem, 1 Small Totem, 5 Pile of Shimmering Dust, 1 Philosopher's Stone - matches",
+   "D4 leaves ok (Philosopher's Stone: Miyani vendor in catalogue; lower tier and dust have Forge promotions / TP) ; see acquisitionGaps",
+   "D5 none",
+   "D6 none (gathered/dropped/salvaged; not a single-output certainty issue)"
+  ],
+  "pageIssues": [
+   "P1 no siblings",
+   "P5 COMPACT fits (all ingredients material storage = basic under variant C)",
+   "P6 none",
+   "P8 correct picture: range with average shown"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [
+   {
+    "itemId": 24296,
+    "name": "Tiny Totem",
+    "wiki": "TP-tradeable (API flags: NoSalvage only); wiki: gathered/dropped/contained in, map bonus reward; catalogue acquisition is OTHER placeholder"
+   }
+  ],
+  "discontinued": null,
+  "statVariants": null,
+  "nonForgeRoute": null,
+  "notes": ""
+ },
+ {
+  "page": "Vial of Potent Blood#recipe1",
+  "kind": "new",
+  "unit": "Vial of Potent Blood [MATERIALS]",
+  "dataVerdict": "ok",
+  "pageVerdict": "ok",
+  "wikiRevision": 2818282,
+  "proposedLabel": "Promotion · 50 Vial of Thick Blood",
+  "findings": [
+   "D1 revision matches",
+   "D2 range 6-40 (wiki quantity/upper quantity), catalogue min 6 max 40 mean 18.51 (WIKI) - matches",
+   "D3 50 Vial of Thick Blood, 1 Vial of Potent Blood, 5 Pile of Incandescent Dust, 4 Philosopher's Stone - matches",
+   "D4 leaves ok (Philosopher's Stone: Miyani vendor in catalogue; lower tier and dust have Forge promotions / TP)",
+   "D5 none",
+   "D6 none (gathered/dropped/salvaged; not a single-output certainty issue)"
+  ],
+  "pageIssues": [
+   "P1 no siblings",
+   "P5 COMPACT fits (all ingredients material storage = basic under variant C)",
+   "P6 none",
+   "P8 correct picture: range with average shown"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": null,
+  "nonForgeRoute": null,
+  "notes": "Mean 18.51 is the shared fineLowerTiers value also used for 7-40 recipes; the item page states only 6-40, so the mean could not be verified for min 6 (difference negligible)."
+ },
+ {
+  "page": "Elaborate Totem#recipe1",
+  "kind": "new",
+  "unit": "Elaborate Totem [MATERIALS]",
+  "dataVerdict": "ok",
+  "pageVerdict": "ok",
+  "wikiRevision": 2189790,
+  "proposedLabel": "Promotion · 50 Intricate Totem",
+  "findings": [
+   "D1 revision matches",
+   "D2 range 5-12 (wiki quantity/upper quantity), catalogue min 5 max 12 mean 6.91 (WIKI) - matches",
+   "D3 50 Intricate Totem, 1 Elaborate Totem, 5 Pile of Crystalline Dust, 5 Philosopher's Stone - matches",
+   "D4 leaves ok (Philosopher's Stone: Miyani vendor in catalogue; lower tier and dust have Forge promotions / TP)",
+   "D5 none",
+   "D6 none (gathered/dropped/salvaged; not a single-output certainty issue)"
+  ],
+  "pageIssues": [
+   "P1 no siblings",
+   "P5 COMPACT fits (all ingredients material storage = basic under variant C)",
+   "P6 none",
+   "P8 correct picture: range with average shown"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": null,
+  "nonForgeRoute": null,
+  "notes": ""
+ },
+ {
+  "page": "Silk Scrap#recipe1",
+  "kind": "new",
+  "unit": "Silk Scrap [MATERIALS]",
+  "dataVerdict": "ok",
+  "pageVerdict": "ok",
+  "wikiRevision": 2683315,
+  "proposedLabel": "Promotion · 250 Linen Scrap",
+  "findings": [
+   "D1 revision matches",
+   "D2 range 40-200 (wiki quantity/upper quantity), catalogue min 40 max 200 mean 86.34 (WIKI) - matches",
+   "D3 250 Linen Scrap, 1 Silk Scrap, 5 Pile of Incandescent Dust, 4 Philosopher's Stone - matches",
+   "D4 leaves ok (Philosopher's Stone: Miyani vendor in catalogue; lower tier and dust have Forge promotions / TP)",
+   "D5 none",
+   "D6 none (gathered/dropped/salvaged; not a single-output certainty issue)"
+  ],
+  "pageIssues": [
+   "P1 no siblings",
+   "P5 COMPACT fits (all ingredients material storage = basic under variant C)",
+   "P6 none",
+   "P8 correct picture: range with average shown"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": null,
+  "nonForgeRoute": null,
+  "notes": ""
+ },
+ {
+  "page": "Scale#recipe1",
+  "kind": "new",
+  "unit": "Scale [MATERIALS]",
+  "dataVerdict": "ok",
+  "pageVerdict": "ok",
+  "wikiRevision": 2110105,
+  "proposedLabel": "Promotion · 50 Small Scale",
+  "findings": [
+   "D1 revision matches",
+   "D2 range 7-40 (wiki quantity/upper quantity), catalogue min 7 max 40 mean 18.51 (WIKI) - matches",
+   "D3 50 Small Scale, 1 Scale, 5 Pile of Radiant Dust, 2 Philosopher's Stone - matches",
+   "D4 leaves ok (Philosopher's Stone: Miyani vendor in catalogue; lower tier and dust have Forge promotions / TP)",
+   "D5 none",
+   "D6 none (gathered/dropped/salvaged; not a single-output certainty issue)"
+  ],
+  "pageIssues": [
+   "P1 no siblings",
+   "P5 COMPACT fits (all ingredients material storage = basic under variant C)",
+   "P6 none",
+   "P8 correct picture: range with average shown"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": null,
+  "nonForgeRoute": null,
+  "notes": ""
+ },
+ {
+  "page": "Sun-Blessed Zephyrite Gloves (heavy)#recipe1",
+  "kind": "new",
+  "unit": "Sun-Blessed Zephyrite Gloves [ARMOR]",
+  "dataVerdict": "ok",
+  "pageVerdict": "issue",
+  "wikiRevision": 2817230,
+  "proposedLabel": "Heavy · Sun-Touched Zephyrite Gloves (heavy)",
+  "findings": [
+   "D1 revision matches",
+   "D2 fixed 1 (88117), exotic, prefix selectable (all exotic)",
+   "D3 1 Sun-Touched Zephyrite Gloves (heavy) [88201], 250 Quartz Crystal, 5 Charged Quartz Crystal, 20 Bottle of Elonian Wine - matches",
+   "D4 Sun-Touched gloves TP (no AccountBound flag), Quartz Crystal TP, Charged Quartz Crystal account bound (place of power), Bottle of Elonian Wine Miyani vendor in catalogue",
+   "D5 none",
+   "D6 none found"
+  ],
+  "pageIssues": [
+   "P1 siblings differ in output weight class (heavy 88117 / medium 88141 / light 88219) and in the matching Sun-Touched gloves; labels are null -> \"Recipe N\", same name and icon, so a player cannot tell which recipe gives which weight",
+   "P3 link \"Sun-Blessed Zephyrite Gloves\" drops \"(heavy)\"; resolved by the decided rule (link built from page title)",
+   "P5 COMPACT fits variant C (Charged Quartz Crystal is material storage; no Forge-made ingredient)",
+   "P8 misleading until labelled: three identical-looking entries in one dropdown without weight class"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [
+   {
+    "itemId": 88201,
+    "name": "Sun-Touched Zephyrite Gloves (heavy)",
+    "wiki": "TP-tradeable (API flags: HideSuffix, SoulBindOnUse); catalogue acquisition is OTHER placeholder"
+   },
+   {
+    "itemId": 43773,
+    "name": "Quartz Crystal",
+    "wiki": "TP-tradeable (API flags: NoSalvage only); catalogue acquisition is OTHER placeholder"
+   },
+   {
+    "itemId": 43772,
+    "name": "Charged Quartz Crystal",
+    "wiki": "NOT tradeable (AccountBound). Wiki: \"Transform 25 Quartz into a Charged Quartz Crystal at a place of power\" (recipe source automatic, type Place of power, 25 Quartz Crystal, timegate=y); also achievement rewards. Catalogue acquisition is OTHER placeholder"
+   }
+  ],
+  "discontinued": null,
+  "statVariants": "prefix selectable: all exotic combinations",
+  "nonForgeRoute": null,
+  "notes": ""
+ },
+ {
+  "page": "Sun-Blessed Zephyrite Gloves (medium)#recipe1",
+  "kind": "new",
+  "unit": "Sun-Blessed Zephyrite Gloves [ARMOR]",
+  "dataVerdict": "ok",
+  "pageVerdict": "issue",
+  "wikiRevision": 2817232,
+  "proposedLabel": "Medium · Sun-Touched Zephyrite Gloves (medium)",
+  "findings": [
+   "D1 revision matches",
+   "D2 fixed 1 (88141), exotic, prefix selectable (all exotic)",
+   "D3 1 Sun-Touched Zephyrite Gloves (medium) [88176], 250 Quartz Crystal, 5 Charged Quartz Crystal, 20 Bottle of Elonian Wine - matches",
+   "D4 Sun-Touched gloves TP (no AccountBound flag), Quartz Crystal TP, Charged Quartz Crystal account bound (place of power), Bottle of Elonian Wine Miyani vendor in catalogue",
+   "D5 none",
+   "D6 none found"
+  ],
+  "pageIssues": [
+   "P1 siblings differ in output weight class (heavy 88117 / medium 88141 / light 88219) and in the matching Sun-Touched gloves; labels are null -> \"Recipe N\", same name and icon, so a player cannot tell which recipe gives which weight",
+   "P3 link \"Sun-Blessed Zephyrite Gloves\" drops \"(medium)\"; resolved by the decided rule (link built from page title)",
+   "P5 COMPACT fits variant C (Charged Quartz Crystal is material storage; no Forge-made ingredient)",
+   "P8 misleading until labelled: three identical-looking entries in one dropdown without weight class"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [
+   {
+    "itemId": 88176,
+    "name": "Sun-Touched Zephyrite Gloves (medium)",
+    "wiki": "TP-tradeable (API flags: HideSuffix, SoulBindOnUse); catalogue acquisition is OTHER placeholder"
+   },
+   {
+    "itemId": 43773,
+    "name": "Quartz Crystal",
+    "wiki": "TP-tradeable (API flags: NoSalvage only); catalogue acquisition is OTHER placeholder"
+   },
+   {
+    "itemId": 43772,
+    "name": "Charged Quartz Crystal",
+    "wiki": "NOT tradeable (AccountBound). Wiki: \"Transform 25 Quartz into a Charged Quartz Crystal at a place of power\" (recipe source automatic, type Place of power, 25 Quartz Crystal, timegate=y); also achievement rewards. Catalogue acquisition is OTHER placeholder"
+   }
+  ],
+  "discontinued": null,
+  "statVariants": "prefix selectable: all exotic combinations",
+  "nonForgeRoute": null,
+  "notes": ""
+ },
+ {
+  "page": "Sun-Blessed Zephyrite Gloves (light)#recipe1",
+  "kind": "new",
+  "unit": "Sun-Blessed Zephyrite Gloves [ARMOR]",
+  "dataVerdict": "ok",
+  "pageVerdict": "issue",
+  "wikiRevision": 2817231,
+  "proposedLabel": "Light · Sun-Touched Zephyrite Gloves (light)",
+  "findings": [
+   "D1 revision matches",
+   "D2 fixed 1 (88219), exotic, prefix selectable (all exotic)",
+   "D3 1 Sun-Touched Zephyrite Gloves (light) [88223], 250 Quartz Crystal, 5 Charged Quartz Crystal, 20 Bottle of Elonian Wine - matches",
+   "D4 Sun-Touched gloves TP (no AccountBound flag), Quartz Crystal TP, Charged Quartz Crystal account bound (place of power), Bottle of Elonian Wine Miyani vendor in catalogue",
+   "D5 none",
+   "D6 none found"
+  ],
+  "pageIssues": [
+   "P1 siblings differ in output weight class (heavy 88117 / medium 88141 / light 88219) and in the matching Sun-Touched gloves; labels are null -> \"Recipe N\", same name and icon, so a player cannot tell which recipe gives which weight",
+   "P3 link \"Sun-Blessed Zephyrite Gloves\" drops \"(light)\"; resolved by the decided rule (link built from page title)",
+   "P5 COMPACT fits variant C (Charged Quartz Crystal is material storage; no Forge-made ingredient)",
+   "P8 misleading until labelled: three identical-looking entries in one dropdown without weight class"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [
+   {
+    "itemId": 88223,
+    "name": "Sun-Touched Zephyrite Gloves (light)",
+    "wiki": "TP-tradeable (API flags: HideSuffix, SoulBindOnUse); catalogue acquisition is OTHER placeholder"
+   },
+   {
+    "itemId": 43773,
+    "name": "Quartz Crystal",
+    "wiki": "TP-tradeable (API flags: NoSalvage only); catalogue acquisition is OTHER placeholder"
+   },
+   {
+    "itemId": 43772,
+    "name": "Charged Quartz Crystal",
+    "wiki": "NOT tradeable (AccountBound). Wiki: \"Transform 25 Quartz into a Charged Quartz Crystal at a place of power\" (recipe source automatic, type Place of power, 25 Quartz Crystal, timegate=y); also achievement rewards. Catalogue acquisition is OTHER placeholder"
+   }
+  ],
+  "discontinued": null,
+  "statVariants": "prefix selectable: all exotic combinations",
+  "nonForgeRoute": null,
+  "notes": ""
+ },
+ {
+  "page": "Attuned Healer's Besieger Ring (Infused)#recipe1",
+  "kind": "new",
+  "unit": "Attuned Healer's Besieger Ring (Infused) [OTHER]",
+  "dataVerdict": "ok",
+  "pageVerdict": "ok",
+  "wikiRevision": 2700678,
+  "proposedLabel": "Add attunement · Healer's Besieger Ring (Infused)",
+  "findings": [
+   "D1 revision matches",
+   "D2 fixed 1",
+   "D3 1 Healer's Besieger Ring (Infused), 1 Agonized Essence, 1 +1 Agony Infusion, 1 Philosopher's Stone - matches",
+   "D4 +1 Agony Infusion Fractal Reliquary vendor, Philosopher's Stone Miyani vendor; Agonized Essence gap already known",
+   "D5 none",
+   "D6 none"
+  ],
+  "pageIssues": [
+   "P1 siblings differ only in the base ring (infused vs attuned) and the add-on set; current labels \"From ...\" name it",
+   "P5 COMPACT_WITH_STEP fits variant C (the base ring is one Forge step)",
+   "P8 correct picture"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": "prefix selectable (all healer); wiki: \"After creation, you get to re-select the prefix.\"",
+  "nonForgeRoute": null,
+  "notes": ""
+ },
+ {
+  "page": "Attuned Healer's Besieger Ring (Infused)#recipe2",
+  "kind": "new",
+  "unit": "Attuned Healer's Besieger Ring (Infused) [OTHER]",
+  "dataVerdict": "ok",
+  "pageVerdict": "ok",
+  "wikiRevision": 2700678,
+  "proposedLabel": "Add infusion · Attuned Healer's Besieger Ring",
+  "findings": [
+   "D1 revision matches",
+   "D2 fixed 1",
+   "D3 1 Attuned Healer's Besieger Ring, 1 Shard of Crystallized Mists Essence, 3 Glob of Coagulated Mists Essence, 5 Vial of Condensed Mists Essence - matches",
+   "D4 Mists essences origin gap already known",
+   "D5 none",
+   "D6 none"
+  ],
+  "pageIssues": [
+   "P1 see recipe1; label names the base ring",
+   "P5 COMPACT_WITH_STEP fits variant C (attuned ring is one Forge step; Mists essence promotions are a cycle and do not count)",
+   "P8 correct picture"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": "prefix selectable (all healer); wiki: \"After creation, you get to re-select the prefix.\"",
+  "nonForgeRoute": null,
+  "notes": ""
+ },
+ {
+  "page": "Attuned Snaff's Gyre (Infused)#recipe1",
+  "kind": "new",
+  "unit": "Attuned Snaff's Gyre (Infused) [OTHER]",
+  "dataVerdict": "ok",
+  "pageVerdict": "issue",
+  "wikiRevision": 2713807,
+  "proposedLabel": "Add attunement · Snaff's Gyre (Infused)",
+  "findings": [
+   "D1 revision matches",
+   "D2 fixed 1",
+   "D3 1 Snaff's Gyre (Infused), 1 Agonized Essence, 1 +1 Agony Infusion, 1 Philosopher's Stone - matches",
+   "D4 +1 Agony Infusion Fractal Reliquary vendor, Philosopher's Stone Miyani vendor; Agonized Essence gap already known",
+   "D5 wiki infobox \"status = discontinued\"",
+   "D6 none"
+  ],
+  "pageIssues": [
+   "P1 siblings differ only in the base ring (infused vs attuned) and the add-on set; current labels \"From ...\" name it",
+   "P5 COMPACT does not fit: recipe1 is COMPACT while the look-alike recipe1 of Attuned Healer's Besieger Ring (Infused) and Infused Jalis's Signet Ring (Attuned) is COMPACT_WITH_STEP, although Snaff's Gyre (Infused) also has its Forge recipe in the catalogue (Snaff's Gyre (Infused)#recipe1); should be COMPACT_WITH_STEP",
+   "P8 correct picture apart from the layout"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [],
+  "discontinued": "wiki infobox \"status = discontinued\"",
+  "statVariants": "prefix selectable (all ascended trinket)",
+  "nonForgeRoute": null,
+  "notes": ""
+ },
+ {
+  "page": "Attuned Snaff's Gyre (Infused)#recipe2",
+  "kind": "new",
+  "unit": "Attuned Snaff's Gyre (Infused) [OTHER]",
+  "dataVerdict": "ok",
+  "pageVerdict": "ok",
+  "wikiRevision": 2713807,
+  "proposedLabel": "Add infusion · Attuned Snaff's Gyre",
+  "findings": [
+   "D1 revision matches",
+   "D2 fixed 1",
+   "D3 1 Attuned Snaff's Gyre, 1 Shard of Crystallized Mists Essence, 3 Glob of Coagulated Mists Essence, 5 Vial of Condensed Mists Essence - matches",
+   "D4 Mists essences origin gap already known",
+   "D5 wiki infobox \"status = discontinued\"",
+   "D6 none"
+  ],
+  "pageIssues": [
+   "P1 see recipe1; label names the base ring",
+   "P5 COMPACT_WITH_STEP fits variant C (attuned ring is one Forge step; Mists essence promotions are a cycle and do not count)",
+   "P8 correct picture"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [],
+  "discontinued": "wiki infobox \"status = discontinued\"",
+  "statVariants": "prefix selectable (all ascended trinket)",
+  "nonForgeRoute": null,
+  "notes": ""
+ },
+ {
+  "page": "Infused Jalis's Signet Ring (Attuned)#recipe1",
+  "kind": "new",
+  "unit": "Infused Jalis's Signet Ring (Attuned) [OTHER]",
+  "dataVerdict": "ok",
+  "pageVerdict": "ok",
+  "wikiRevision": 2754207,
+  "proposedLabel": "Add attunement · Infused Jalis's Signet Ring",
+  "findings": [
+   "D1 revision matches",
+   "D2 fixed 1",
+   "D3 1 Infused Jalis's Signet Ring, 1 Agonized Essence, 1 +1 Agony Infusion, 1 Philosopher's Stone - matches",
+   "D4 +1 Agony Infusion Fractal Reliquary vendor, Philosopher's Stone Miyani vendor; Agonized Essence gap already known",
+   "D5 none",
+   "D6 none"
+  ],
+  "pageIssues": [
+   "P1 siblings differ only in the base ring (infused vs attuned) and the add-on set; current labels \"From ...\" name it",
+   "P5 COMPACT_WITH_STEP fits variant C (the base ring is one Forge step)",
+   "P8 correct picture"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": "fixed Diviner's (wiki prefix = diviner's), kept",
+  "nonForgeRoute": null,
+  "notes": ""
+ },
+ {
+  "page": "Infused Jalis's Signet Ring (Attuned)#recipe2",
+  "kind": "new",
+  "unit": "Infused Jalis's Signet Ring (Attuned) [OTHER]",
+  "dataVerdict": "ok",
+  "pageVerdict": "ok",
+  "wikiRevision": 2754207,
+  "proposedLabel": "Add infusion · Jalis's Signet Ring (Attuned)",
+  "findings": [
+   "D1 revision matches",
+   "D2 fixed 1",
+   "D3 1 Jalis's Signet Ring (Attuned), 1 Shard of Crystallized Mists Essence, 3 Glob of Coagulated Mists Essence, 5 Vial of Condensed Mists Essence - matches",
+   "D4 Mists essences origin gap already known",
+   "D5 none",
+   "D6 none"
+  ],
+  "pageIssues": [
+   "P1 see recipe1; label names the base ring",
+   "P5 COMPACT_WITH_STEP fits variant C (attuned ring is one Forge step; Mists essence promotions are a cycle and do not count)",
+   "P8 correct picture"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": "fixed Diviner's (wiki prefix = diviner's), kept",
+  "nonForgeRoute": null,
+  "notes": ""
+ },
+ {
+  "page": "Shooshadoo#recipe1",
+  "kind": "new",
+  "unit": "Shooshadoo [WEAPONS]",
+  "dataVerdict": "ok",
+  "pageVerdict": "ok",
+  "wikiRevision": 2800509,
+  "proposedLabel": "Heart of Thorns · Gift of Maguuma Mastery",
+  "findings": [
+   "D1 revision matches",
+   "D2 fixed 1 (legendary, prefix selectable)",
+   "D3 1 Friendship, 1 Mystic Tribute, 1 Gift of Shooshadoo, 1 Gift of Maguuma Mastery - matches",
+   "D4 Friendship AccountBound, crafted by Weaponsmith (catalogue CRAFTING) - ok",
+   "D5 none",
+   "D6 none"
+  ],
+  "pageIssues": [
+   "P1 siblings differ only in the mastery gift; current label names it",
+   "P5 FULL fits variant C (Mystic Tribute, Gift of Shooshadoo, Gift of Maguuma Mastery are Forge-made; Friendship is \"Craft with Weaponsmith\")",
+   "P8 correct picture"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": "all legendary prefixes selectable",
+  "nonForgeRoute": null,
+  "notes": ""
+ },
+ {
+  "page": "Shooshadoo#recipe2",
+  "kind": "new",
+  "unit": "Shooshadoo [WEAPONS]",
+  "dataVerdict": "ok",
+  "pageVerdict": "ok",
+  "wikiRevision": 2800509,
+  "proposedLabel": "Path of Fire · Gift of Desert Mastery",
+  "findings": [
+   "D1 revision matches",
+   "D2 fixed 1 (legendary, prefix selectable)",
+   "D3 1 Friendship, 1 Mystic Tribute, 1 Gift of Shooshadoo, 1 Gift of Desert Mastery - matches",
+   "D4 Friendship AccountBound, crafted by Weaponsmith (catalogue CRAFTING) - ok",
+   "D5 none",
+   "D6 none"
+  ],
+  "pageIssues": [
+   "P1 siblings differ only in the mastery gift; current label names it",
+   "P5 FULL fits variant C (Mystic Tribute, Gift of Shooshadoo, Gift of Desert Mastery are Forge-made; Friendship is \"Craft with Weaponsmith\")",
+   "P8 correct picture"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": "all legendary prefixes selectable",
+  "nonForgeRoute": null,
+  "notes": ""
+ }
+]

@@ -1,0 +1,1041 @@
+[
+ {
+  "unit": "Attuned Marriner's Compass (Infused) [OTHER]",
+  "recipes": [
+   {
+    "page": "Attuned Marriner's Compass (Infused)#recipe1",
+    "served": {
+     "name": "Attuned Marriner's Compass (Infused)",
+     "category": "OTHER",
+     "outcome": "FIXED",
+     "outputCount": 1,
+     "expectedMean": null,
+     "expectedMax": null,
+     "detailLayout": "COMPACT",
+     "pathLabel": "From Marriner's Compass (Infused)",
+     "possibleOutputs": [],
+     "categoryIngredients": [],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Attuned_Marriner%27s_Compass_%28Infused%29"
+    },
+    "ingredientIdsEmpty": false,
+    "wikiLinkTarget": "Attuned Marriner's Compass (Infused)",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [
+     {
+      "page": "Attuned Marriner's Compass (Infused)#recipe1",
+      "outputItemId": 79135,
+      "outcome": "FIXED",
+      "pathLabel": "From Marriner's Compass (Infused)"
+     },
+     {
+      "page": "Attuned Marriner's Compass (Infused)#recipe2",
+      "outputItemId": 79135,
+      "outcome": "FIXED",
+      "pathLabel": "From Attuned Marriner's Compass"
+     }
+    ],
+    "sameIngredientsElsewhere": [],
+    "otherTilesSameName": []
+   },
+   {
+    "page": "Attuned Marriner's Compass (Infused)#recipe2",
+    "served": {
+     "name": "Attuned Marriner's Compass (Infused)",
+     "category": "OTHER",
+     "outcome": "FIXED",
+     "outputCount": 1,
+     "expectedMean": null,
+     "expectedMax": null,
+     "detailLayout": "COMPACT_WITH_STEP",
+     "pathLabel": "From Attuned Marriner's Compass",
+     "possibleOutputs": [],
+     "categoryIngredients": [],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Attuned_Marriner%27s_Compass_%28Infused%29"
+    },
+    "ingredientIdsEmpty": false,
+    "wikiLinkTarget": "Attuned Marriner's Compass (Infused)",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [
+     {
+      "page": "Attuned Marriner's Compass (Infused)#recipe1",
+      "outputItemId": 79135,
+      "outcome": "FIXED",
+      "pathLabel": "From Marriner's Compass (Infused)"
+     },
+     {
+      "page": "Attuned Marriner's Compass (Infused)#recipe2",
+      "outputItemId": 79135,
+      "outcome": "FIXED",
+      "pathLabel": "From Attuned Marriner's Compass"
+     }
+    ],
+    "sameIngredientsElsewhere": [],
+    "otherTilesSameName": []
+   }
+  ]
+ },
+ {
+  "unit": "Nougat Center [MATERIALS]",
+  "recipes": [
+   {
+    "page": "Nougat Center#recipe1",
+    "served": {
+     "name": "Nougat Center",
+     "category": "MATERIALS",
+     "outcome": "FIXED",
+     "outputCount": 2,
+     "expectedMean": null,
+     "expectedMax": null,
+     "detailLayout": "COMPACT",
+     "pathLabel": "Crude Salvage Kit + 2 × Plastic Fangs + 2 × Chattering Skull",
+     "possibleOutputs": [],
+     "categoryIngredients": [],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Nougat_Center"
+    },
+    "ingredientIdsEmpty": false,
+    "wikiLinkTarget": "Nougat Center",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [
+     {
+      "page": "Nougat Center#recipe1",
+      "outputItemId": 36061,
+      "outcome": "FIXED",
+      "pathLabel": "Crude Salvage Kit + 2 × Plastic Fangs + 2 × Chattering Skull"
+     },
+     {
+      "page": "Nougat Center#recipe2",
+      "outputItemId": 36061,
+      "outcome": "UNKNOWN_QUANTITY",
+      "pathLabel": "Basic Salvage Kit + 2 × Plastic Fangs + 2 × Chattering Skull"
+     },
+     {
+      "page": "Nougat Center#recipe3",
+      "outputItemId": 36061,
+      "outcome": "UNKNOWN_QUANTITY",
+      "pathLabel": "Research Kit + 5 × Plastic Fangs + 5 × Chattering Skull"
+     },
+     {
+      "page": "Nougat Center#recipe4",
+      "outputItemId": 36061,
+      "outcome": "UNKNOWN_QUANTITY",
+      "pathLabel": "Fine Salvage Kit + 5 × Plastic Fangs + 5 × Chattering Skull"
+     },
+     {
+      "page": "Nougat Center#recipe5",
+      "outputItemId": 36061,
+      "outcome": "UNKNOWN_QUANTITY",
+      "pathLabel": "Journeyman's Salvage Kit + 11 × Plastic Fangs + 11 × Chattering Skull"
+     },
+     {
+      "page": "Nougat Center#recipe6",
+      "outputItemId": 36061,
+      "outcome": "UNKNOWN_QUANTITY",
+      "pathLabel": "Master's Salvage Kit + 26 × Plastic Fangs + 26 × Chattering Skull"
+     },
+     {
+      "page": "Nougat Center#recipe7",
+      "outputItemId": 36061,
+      "outcome": "UNKNOWN_QUANTITY",
+      "pathLabel": "Mystic Salvage Kit + 26 × Chattering Skull + 26 × Plastic Fangs"
+     }
+    ],
+    "sameIngredientsElsewhere": [],
+    "otherTilesSameName": []
+   },
+   {
+    "page": "Nougat Center#recipe2",
+    "served": {
+     "name": "Nougat Center",
+     "category": "MATERIALS",
+     "outcome": "UNKNOWN_QUANTITY",
+     "outputCount": 3,
+     "expectedMean": null,
+     "expectedMax": null,
+     "detailLayout": "COMPACT",
+     "pathLabel": "Basic Salvage Kit + 2 × Plastic Fangs + 2 × Chattering Skull",
+     "possibleOutputs": [],
+     "categoryIngredients": [],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Nougat_Center"
+    },
+    "ingredientIdsEmpty": false,
+    "wikiLinkTarget": "Nougat Center",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [
+     {
+      "page": "Nougat Center#recipe1",
+      "outputItemId": 36061,
+      "outcome": "FIXED",
+      "pathLabel": "Crude Salvage Kit + 2 × Plastic Fangs + 2 × Chattering Skull"
+     },
+     {
+      "page": "Nougat Center#recipe2",
+      "outputItemId": 36061,
+      "outcome": "UNKNOWN_QUANTITY",
+      "pathLabel": "Basic Salvage Kit + 2 × Plastic Fangs + 2 × Chattering Skull"
+     },
+     {
+      "page": "Nougat Center#recipe3",
+      "outputItemId": 36061,
+      "outcome": "UNKNOWN_QUANTITY",
+      "pathLabel": "Research Kit + 5 × Plastic Fangs + 5 × Chattering Skull"
+     },
+     {
+      "page": "Nougat Center#recipe4",
+      "outputItemId": 36061,
+      "outcome": "UNKNOWN_QUANTITY",
+      "pathLabel": "Fine Salvage Kit + 5 × Plastic Fangs + 5 × Chattering Skull"
+     },
+     {
+      "page": "Nougat Center#recipe5",
+      "outputItemId": 36061,
+      "outcome": "UNKNOWN_QUANTITY",
+      "pathLabel": "Journeyman's Salvage Kit + 11 × Plastic Fangs + 11 × Chattering Skull"
+     },
+     {
+      "page": "Nougat Center#recipe6",
+      "outputItemId": 36061,
+      "outcome": "UNKNOWN_QUANTITY",
+      "pathLabel": "Master's Salvage Kit + 26 × Plastic Fangs + 26 × Chattering Skull"
+     },
+     {
+      "page": "Nougat Center#recipe7",
+      "outputItemId": 36061,
+      "outcome": "UNKNOWN_QUANTITY",
+      "pathLabel": "Mystic Salvage Kit + 26 × Chattering Skull + 26 × Plastic Fangs"
+     }
+    ],
+    "sameIngredientsElsewhere": [],
+    "otherTilesSameName": []
+   },
+   {
+    "page": "Nougat Center#recipe3",
+    "served": {
+     "name": "Nougat Center",
+     "category": "MATERIALS",
+     "outcome": "UNKNOWN_QUANTITY",
+     "outputCount": 7,
+     "expectedMean": null,
+     "expectedMax": null,
+     "detailLayout": "COMPACT",
+     "pathLabel": "Research Kit + 5 × Plastic Fangs + 5 × Chattering Skull",
+     "possibleOutputs": [],
+     "categoryIngredients": [],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Nougat_Center"
+    },
+    "ingredientIdsEmpty": false,
+    "wikiLinkTarget": "Nougat Center",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [
+     {
+      "page": "Nougat Center#recipe1",
+      "outputItemId": 36061,
+      "outcome": "FIXED",
+      "pathLabel": "Crude Salvage Kit + 2 × Plastic Fangs + 2 × Chattering Skull"
+     },
+     {
+      "page": "Nougat Center#recipe2",
+      "outputItemId": 36061,
+      "outcome": "UNKNOWN_QUANTITY",
+      "pathLabel": "Basic Salvage Kit + 2 × Plastic Fangs + 2 × Chattering Skull"
+     },
+     {
+      "page": "Nougat Center#recipe3",
+      "outputItemId": 36061,
+      "outcome": "UNKNOWN_QUANTITY",
+      "pathLabel": "Research Kit + 5 × Plastic Fangs + 5 × Chattering Skull"
+     },
+     {
+      "page": "Nougat Center#recipe4",
+      "outputItemId": 36061,
+      "outcome": "UNKNOWN_QUANTITY",
+      "pathLabel": "Fine Salvage Kit + 5 × Plastic Fangs + 5 × Chattering Skull"
+     },
+     {
+      "page": "Nougat Center#recipe5",
+      "outputItemId": 36061,
+      "outcome": "UNKNOWN_QUANTITY",
+      "pathLabel": "Journeyman's Salvage Kit + 11 × Plastic Fangs + 11 × Chattering Skull"
+     },
+     {
+      "page": "Nougat Center#recipe6",
+      "outputItemId": 36061,
+      "outcome": "UNKNOWN_QUANTITY",
+      "pathLabel": "Master's Salvage Kit + 26 × Plastic Fangs + 26 × Chattering Skull"
+     },
+     {
+      "page": "Nougat Center#recipe7",
+      "outputItemId": 36061,
+      "outcome": "UNKNOWN_QUANTITY",
+      "pathLabel": "Mystic Salvage Kit + 26 × Chattering Skull + 26 × Plastic Fangs"
+     }
+    ],
+    "sameIngredientsElsewhere": [],
+    "otherTilesSameName": []
+   },
+   {
+    "page": "Nougat Center#recipe4",
+    "served": {
+     "name": "Nougat Center",
+     "category": "MATERIALS",
+     "outcome": "UNKNOWN_QUANTITY",
+     "outputCount": 8,
+     "expectedMean": null,
+     "expectedMax": null,
+     "detailLayout": "COMPACT",
+     "pathLabel": "Fine Salvage Kit + 5 × Plastic Fangs + 5 × Chattering Skull",
+     "possibleOutputs": [],
+     "categoryIngredients": [],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Nougat_Center"
+    },
+    "ingredientIdsEmpty": false,
+    "wikiLinkTarget": "Nougat Center",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [
+     {
+      "page": "Nougat Center#recipe1",
+      "outputItemId": 36061,
+      "outcome": "FIXED",
+      "pathLabel": "Crude Salvage Kit + 2 × Plastic Fangs + 2 × Chattering Skull"
+     },
+     {
+      "page": "Nougat Center#recipe2",
+      "outputItemId": 36061,
+      "outcome": "UNKNOWN_QUANTITY",
+      "pathLabel": "Basic Salvage Kit + 2 × Plastic Fangs + 2 × Chattering Skull"
+     },
+     {
+      "page": "Nougat Center#recipe3",
+      "outputItemId": 36061,
+      "outcome": "UNKNOWN_QUANTITY",
+      "pathLabel": "Research Kit + 5 × Plastic Fangs + 5 × Chattering Skull"
+     },
+     {
+      "page": "Nougat Center#recipe4",
+      "outputItemId": 36061,
+      "outcome": "UNKNOWN_QUANTITY",
+      "pathLabel": "Fine Salvage Kit + 5 × Plastic Fangs + 5 × Chattering Skull"
+     },
+     {
+      "page": "Nougat Center#recipe5",
+      "outputItemId": 36061,
+      "outcome": "UNKNOWN_QUANTITY",
+      "pathLabel": "Journeyman's Salvage Kit + 11 × Plastic Fangs + 11 × Chattering Skull"
+     },
+     {
+      "page": "Nougat Center#recipe6",
+      "outputItemId": 36061,
+      "outcome": "UNKNOWN_QUANTITY",
+      "pathLabel": "Master's Salvage Kit + 26 × Plastic Fangs + 26 × Chattering Skull"
+     },
+     {
+      "page": "Nougat Center#recipe7",
+      "outputItemId": 36061,
+      "outcome": "UNKNOWN_QUANTITY",
+      "pathLabel": "Mystic Salvage Kit + 26 × Chattering Skull + 26 × Plastic Fangs"
+     }
+    ],
+    "sameIngredientsElsewhere": [],
+    "otherTilesSameName": []
+   },
+   {
+    "page": "Nougat Center#recipe5",
+    "served": {
+     "name": "Nougat Center",
+     "category": "MATERIALS",
+     "outcome": "UNKNOWN_QUANTITY",
+     "outputCount": 18,
+     "expectedMean": null,
+     "expectedMax": null,
+     "detailLayout": "COMPACT",
+     "pathLabel": "Journeyman's Salvage Kit + 11 × Plastic Fangs + 11 × Chattering Skull",
+     "possibleOutputs": [],
+     "categoryIngredients": [],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Nougat_Center"
+    },
+    "ingredientIdsEmpty": false,
+    "wikiLinkTarget": "Nougat Center",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [
+     {
+      "page": "Nougat Center#recipe1",
+      "outputItemId": 36061,
+      "outcome": "FIXED",
+      "pathLabel": "Crude Salvage Kit + 2 × Plastic Fangs + 2 × Chattering Skull"
+     },
+     {
+      "page": "Nougat Center#recipe2",
+      "outputItemId": 36061,
+      "outcome": "UNKNOWN_QUANTITY",
+      "pathLabel": "Basic Salvage Kit + 2 × Plastic Fangs + 2 × Chattering Skull"
+     },
+     {
+      "page": "Nougat Center#recipe3",
+      "outputItemId": 36061,
+      "outcome": "UNKNOWN_QUANTITY",
+      "pathLabel": "Research Kit + 5 × Plastic Fangs + 5 × Chattering Skull"
+     },
+     {
+      "page": "Nougat Center#recipe4",
+      "outputItemId": 36061,
+      "outcome": "UNKNOWN_QUANTITY",
+      "pathLabel": "Fine Salvage Kit + 5 × Plastic Fangs + 5 × Chattering Skull"
+     },
+     {
+      "page": "Nougat Center#recipe5",
+      "outputItemId": 36061,
+      "outcome": "UNKNOWN_QUANTITY",
+      "pathLabel": "Journeyman's Salvage Kit + 11 × Plastic Fangs + 11 × Chattering Skull"
+     },
+     {
+      "page": "Nougat Center#recipe6",
+      "outputItemId": 36061,
+      "outcome": "UNKNOWN_QUANTITY",
+      "pathLabel": "Master's Salvage Kit + 26 × Plastic Fangs + 26 × Chattering Skull"
+     },
+     {
+      "page": "Nougat Center#recipe7",
+      "outputItemId": 36061,
+      "outcome": "UNKNOWN_QUANTITY",
+      "pathLabel": "Mystic Salvage Kit + 26 × Chattering Skull + 26 × Plastic Fangs"
+     }
+    ],
+    "sameIngredientsElsewhere": [],
+    "otherTilesSameName": []
+   },
+   {
+    "page": "Nougat Center#recipe6",
+    "served": {
+     "name": "Nougat Center",
+     "category": "MATERIALS",
+     "outcome": "UNKNOWN_QUANTITY",
+     "outputCount": 45,
+     "expectedMean": null,
+     "expectedMax": null,
+     "detailLayout": "COMPACT",
+     "pathLabel": "Master's Salvage Kit + 26 × Plastic Fangs + 26 × Chattering Skull",
+     "possibleOutputs": [],
+     "categoryIngredients": [],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Nougat_Center"
+    },
+    "ingredientIdsEmpty": false,
+    "wikiLinkTarget": "Nougat Center",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [
+     {
+      "page": "Nougat Center#recipe1",
+      "outputItemId": 36061,
+      "outcome": "FIXED",
+      "pathLabel": "Crude Salvage Kit + 2 × Plastic Fangs + 2 × Chattering Skull"
+     },
+     {
+      "page": "Nougat Center#recipe2",
+      "outputItemId": 36061,
+      "outcome": "UNKNOWN_QUANTITY",
+      "pathLabel": "Basic Salvage Kit + 2 × Plastic Fangs + 2 × Chattering Skull"
+     },
+     {
+      "page": "Nougat Center#recipe3",
+      "outputItemId": 36061,
+      "outcome": "UNKNOWN_QUANTITY",
+      "pathLabel": "Research Kit + 5 × Plastic Fangs + 5 × Chattering Skull"
+     },
+     {
+      "page": "Nougat Center#recipe4",
+      "outputItemId": 36061,
+      "outcome": "UNKNOWN_QUANTITY",
+      "pathLabel": "Fine Salvage Kit + 5 × Plastic Fangs + 5 × Chattering Skull"
+     },
+     {
+      "page": "Nougat Center#recipe5",
+      "outputItemId": 36061,
+      "outcome": "UNKNOWN_QUANTITY",
+      "pathLabel": "Journeyman's Salvage Kit + 11 × Plastic Fangs + 11 × Chattering Skull"
+     },
+     {
+      "page": "Nougat Center#recipe6",
+      "outputItemId": 36061,
+      "outcome": "UNKNOWN_QUANTITY",
+      "pathLabel": "Master's Salvage Kit + 26 × Plastic Fangs + 26 × Chattering Skull"
+     },
+     {
+      "page": "Nougat Center#recipe7",
+      "outputItemId": 36061,
+      "outcome": "UNKNOWN_QUANTITY",
+      "pathLabel": "Mystic Salvage Kit + 26 × Chattering Skull + 26 × Plastic Fangs"
+     }
+    ],
+    "sameIngredientsElsewhere": [],
+    "otherTilesSameName": []
+   },
+   {
+    "page": "Nougat Center#recipe7",
+    "served": {
+     "name": "Nougat Center",
+     "category": "MATERIALS",
+     "outcome": "UNKNOWN_QUANTITY",
+     "outputCount": 45,
+     "expectedMean": null,
+     "expectedMax": null,
+     "detailLayout": "COMPACT_WITH_STEP",
+     "pathLabel": "Mystic Salvage Kit + 26 × Chattering Skull + 26 × Plastic Fangs",
+     "possibleOutputs": [],
+     "categoryIngredients": [],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Nougat_Center"
+    },
+    "ingredientIdsEmpty": false,
+    "wikiLinkTarget": "Nougat Center",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [
+     {
+      "page": "Nougat Center#recipe1",
+      "outputItemId": 36061,
+      "outcome": "FIXED",
+      "pathLabel": "Crude Salvage Kit + 2 × Plastic Fangs + 2 × Chattering Skull"
+     },
+     {
+      "page": "Nougat Center#recipe2",
+      "outputItemId": 36061,
+      "outcome": "UNKNOWN_QUANTITY",
+      "pathLabel": "Basic Salvage Kit + 2 × Plastic Fangs + 2 × Chattering Skull"
+     },
+     {
+      "page": "Nougat Center#recipe3",
+      "outputItemId": 36061,
+      "outcome": "UNKNOWN_QUANTITY",
+      "pathLabel": "Research Kit + 5 × Plastic Fangs + 5 × Chattering Skull"
+     },
+     {
+      "page": "Nougat Center#recipe4",
+      "outputItemId": 36061,
+      "outcome": "UNKNOWN_QUANTITY",
+      "pathLabel": "Fine Salvage Kit + 5 × Plastic Fangs + 5 × Chattering Skull"
+     },
+     {
+      "page": "Nougat Center#recipe5",
+      "outputItemId": 36061,
+      "outcome": "UNKNOWN_QUANTITY",
+      "pathLabel": "Journeyman's Salvage Kit + 11 × Plastic Fangs + 11 × Chattering Skull"
+     },
+     {
+      "page": "Nougat Center#recipe6",
+      "outputItemId": 36061,
+      "outcome": "UNKNOWN_QUANTITY",
+      "pathLabel": "Master's Salvage Kit + 26 × Plastic Fangs + 26 × Chattering Skull"
+     },
+     {
+      "page": "Nougat Center#recipe7",
+      "outputItemId": 36061,
+      "outcome": "UNKNOWN_QUANTITY",
+      "pathLabel": "Mystic Salvage Kit + 26 × Chattering Skull + 26 × Plastic Fangs"
+     }
+    ],
+    "sameIngredientsElsewhere": [],
+    "otherTilesSameName": []
+   }
+  ]
+ },
+ {
+  "unit": "Venom Sac [MATERIALS]",
+  "recipes": [
+   {
+    "page": "Venom Sac#recipe1",
+    "served": {
+     "name": "Venom Sac",
+     "category": "MATERIALS",
+     "outcome": "EXPECTED",
+     "outputCount": 7,
+     "expectedMean": "18.51",
+     "expectedMax": 40,
+     "detailLayout": "COMPACT",
+     "pathLabel": null,
+     "possibleOutputs": [],
+     "categoryIngredients": [],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Venom_Sac"
+    },
+    "ingredientIdsEmpty": true,
+    "wikiLinkTarget": "Venom Sac",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [],
+    "sameIngredientsElsewhere": [],
+    "otherTilesSameName": []
+   }
+  ]
+ },
+ {
+  "unit": "Iron Ingot [MATERIALS]",
+  "recipes": [
+   {
+    "page": "Iron Ingot#recipe2",
+    "served": {
+     "name": "Iron Ingot",
+     "category": "MATERIALS",
+     "outcome": "EXPECTED",
+     "outputCount": 40,
+     "expectedMean": "86.34",
+     "expectedMax": 200,
+     "detailLayout": "COMPACT",
+     "pathLabel": null,
+     "possibleOutputs": [],
+     "categoryIngredients": [],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Iron_Ingot"
+    },
+    "ingredientIdsEmpty": true,
+    "wikiLinkTarget": "Iron Ingot",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [],
+    "sameIngredientsElsewhere": [],
+    "otherTilesSameName": []
+   }
+  ]
+ },
+ {
+  "unit": "Charged Shard [MATERIALS]",
+  "recipes": [
+   {
+    "page": "Charged Shard#recipe1",
+    "served": {
+     "name": "Charged Shard",
+     "category": "MATERIALS",
+     "outcome": "FIXED",
+     "outputCount": 1,
+     "expectedMean": null,
+     "expectedMax": null,
+     "detailLayout": "COMPACT",
+     "pathLabel": "2 × Charged Fragment + Bottle of Elonian Wine",
+     "possibleOutputs": [],
+     "categoryIngredients": [],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Charged_Shard"
+    },
+    "ingredientIdsEmpty": false,
+    "wikiLinkTarget": "Charged Shard",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [
+     {
+      "page": "Charged Shard#recipe1",
+      "outputItemId": 24303,
+      "outcome": "FIXED",
+      "pathLabel": "2 × Charged Fragment + Bottle of Elonian Wine"
+     },
+     {
+      "page": "Charged Shard#recipe2",
+      "outputItemId": 24303,
+      "outcome": "FIXED",
+      "pathLabel": "6 × Charged Fragment + Mystic Binding Agent"
+     }
+    ],
+    "sameIngredientsElsewhere": [],
+    "otherTilesSameName": []
+   },
+   {
+    "page": "Charged Shard#recipe2",
+    "served": {
+     "name": "Charged Shard",
+     "category": "MATERIALS",
+     "outcome": "FIXED",
+     "outputCount": 3,
+     "expectedMean": null,
+     "expectedMax": null,
+     "detailLayout": "COMPACT",
+     "pathLabel": "6 × Charged Fragment + Mystic Binding Agent",
+     "possibleOutputs": [],
+     "categoryIngredients": [],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Charged_Shard"
+    },
+    "ingredientIdsEmpty": false,
+    "wikiLinkTarget": "Charged Shard",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [
+     {
+      "page": "Charged Shard#recipe1",
+      "outputItemId": 24303,
+      "outcome": "FIXED",
+      "pathLabel": "2 × Charged Fragment + Bottle of Elonian Wine"
+     },
+     {
+      "page": "Charged Shard#recipe2",
+      "outputItemId": 24303,
+      "outcome": "FIXED",
+      "pathLabel": "6 × Charged Fragment + Mystic Binding Agent"
+     }
+    ],
+    "sameIngredientsElsewhere": [],
+    "otherTilesSameName": []
+   }
+  ]
+ },
+ {
+  "unit": "Crystal Core [MATERIALS]",
+  "recipes": [
+   {
+    "page": "Crystal Core#recipe1",
+    "served": {
+     "name": "Crystal Core",
+     "category": "MATERIALS",
+     "outcome": "FIXED",
+     "outputCount": 1,
+     "expectedMean": null,
+     "expectedMax": null,
+     "detailLayout": "COMPACT",
+     "pathLabel": "2 × Crystal Shard + Bottle of Elonian Wine",
+     "possibleOutputs": [],
+     "categoryIngredients": [],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Crystal_Core"
+    },
+    "ingredientIdsEmpty": false,
+    "wikiLinkTarget": "Crystal Core",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [
+     {
+      "page": "Crystal Core#recipe1",
+      "outputItemId": 24329,
+      "outcome": "FIXED",
+      "pathLabel": "2 × Crystal Shard + Bottle of Elonian Wine"
+     },
+     {
+      "page": "Crystal Core#recipe2",
+      "outputItemId": 24329,
+      "outcome": "FIXED",
+      "pathLabel": "4 × Crystal Shard + Mystic Binding Agent"
+     }
+    ],
+    "sameIngredientsElsewhere": [],
+    "otherTilesSameName": []
+   },
+   {
+    "page": "Crystal Core#recipe2",
+    "served": {
+     "name": "Crystal Core",
+     "category": "MATERIALS",
+     "outcome": "FIXED",
+     "outputCount": 2,
+     "expectedMean": null,
+     "expectedMax": null,
+     "detailLayout": "COMPACT",
+     "pathLabel": "4 × Crystal Shard + Mystic Binding Agent",
+     "possibleOutputs": [],
+     "categoryIngredients": [],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Crystal_Core"
+    },
+    "ingredientIdsEmpty": false,
+    "wikiLinkTarget": "Crystal Core",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [
+     {
+      "page": "Crystal Core#recipe1",
+      "outputItemId": 24329,
+      "outcome": "FIXED",
+      "pathLabel": "2 × Crystal Shard + Bottle of Elonian Wine"
+     },
+     {
+      "page": "Crystal Core#recipe2",
+      "outputItemId": 24329,
+      "outcome": "FIXED",
+      "pathLabel": "4 × Crystal Shard + Mystic Binding Agent"
+     }
+    ],
+    "sameIngredientsElsewhere": [],
+    "otherTilesSameName": []
+   }
+  ]
+ },
+ {
+  "unit": "Flames of War [WEAPONS]",
+  "recipes": [
+   {
+    "page": "Flames of War#recipe1",
+    "served": {
+     "name": "Flames of War",
+     "category": "WEAPONS",
+     "outcome": "FIXED",
+     "outputCount": 1,
+     "expectedMean": null,
+     "expectedMax": null,
+     "detailLayout": "FULL",
+     "pathLabel": "Gift of Maguuma Mastery",
+     "possibleOutputs": [],
+     "categoryIngredients": [],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Flames_of_War"
+    },
+    "ingredientIdsEmpty": false,
+    "wikiLinkTarget": "Flames of War",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [
+     {
+      "page": "Flames of War#recipe1",
+      "outputItemId": 81206,
+      "outcome": "FIXED",
+      "pathLabel": "Gift of Maguuma Mastery"
+     },
+     {
+      "page": "Flames of War#recipe2",
+      "outputItemId": 81206,
+      "outcome": "FIXED",
+      "pathLabel": "Gift of Desert Mastery"
+     }
+    ],
+    "sameIngredientsElsewhere": [],
+    "otherTilesSameName": []
+   },
+   {
+    "page": "Flames of War#recipe2",
+    "served": {
+     "name": "Flames of War",
+     "category": "WEAPONS",
+     "outcome": "FIXED",
+     "outputCount": 1,
+     "expectedMean": null,
+     "expectedMax": null,
+     "detailLayout": "FULL",
+     "pathLabel": "Gift of Desert Mastery",
+     "possibleOutputs": [],
+     "categoryIngredients": [],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Flames_of_War"
+    },
+    "ingredientIdsEmpty": false,
+    "wikiLinkTarget": "Flames of War",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [
+     {
+      "page": "Flames of War#recipe1",
+      "outputItemId": 81206,
+      "outcome": "FIXED",
+      "pathLabel": "Gift of Maguuma Mastery"
+     },
+     {
+      "page": "Flames of War#recipe2",
+      "outputItemId": 81206,
+      "outcome": "FIXED",
+      "pathLabel": "Gift of Desert Mastery"
+     }
+    ],
+    "sameIngredientsElsewhere": [],
+    "otherTilesSameName": []
+   }
+  ]
+ },
+ {
+  "unit": "Eternity [WEAPONS]",
+  "recipes": [
+   {
+    "page": "Eternity#recipe1",
+    "served": {
+     "name": "Eternity",
+     "category": "WEAPONS",
+     "outcome": "FIXED",
+     "outputCount": 1,
+     "expectedMean": null,
+     "expectedMax": null,
+     "detailLayout": "FULL",
+     "pathLabel": "Sunrise + Twilight",
+     "possibleOutputs": [],
+     "categoryIngredients": [],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Eternity"
+    },
+    "ingredientIdsEmpty": false,
+    "wikiLinkTarget": "Eternity",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [
+     {
+      "page": "Eternity#recipe1",
+      "outputItemId": 30689,
+      "outcome": "FIXED",
+      "pathLabel": "Sunrise + Twilight"
+     },
+     {
+      "page": "Eternity#recipe2",
+      "outputItemId": 30689,
+      "outcome": "FIXED",
+      "pathLabel": "Memory of Sunrise + Memory of Twilight"
+     }
+    ],
+    "sameIngredientsElsewhere": [],
+    "otherTilesSameName": []
+   },
+   {
+    "page": "Eternity#recipe2",
+    "served": {
+     "name": "Eternity",
+     "category": "WEAPONS",
+     "outcome": "FIXED",
+     "outputCount": 1,
+     "expectedMean": null,
+     "expectedMax": null,
+     "detailLayout": "COMPACT",
+     "pathLabel": "Memory of Sunrise + Memory of Twilight",
+     "possibleOutputs": [],
+     "categoryIngredients": [],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Eternity"
+    },
+    "ingredientIdsEmpty": false,
+    "wikiLinkTarget": "Eternity",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [
+     {
+      "page": "Eternity#recipe1",
+      "outputItemId": 30689,
+      "outcome": "FIXED",
+      "pathLabel": "Sunrise + Twilight"
+     },
+     {
+      "page": "Eternity#recipe2",
+      "outputItemId": 30689,
+      "outcome": "FIXED",
+      "pathLabel": "Memory of Sunrise + Memory of Twilight"
+     }
+    ],
+    "sameIngredientsElsewhere": [],
+    "otherTilesSameName": []
+   }
+  ]
+ },
+ {
+  "unit": "Attuned Band of the Brotherhood (Infused) [OTHER]",
+  "recipes": [
+   {
+    "page": "Attuned Band of the Brotherhood (Infused)#recipe1",
+    "served": {
+     "name": "Attuned Band of the Brotherhood (Infused)",
+     "category": "OTHER",
+     "outcome": "FIXED",
+     "outputCount": 1,
+     "expectedMean": null,
+     "expectedMax": null,
+     "detailLayout": "COMPACT_WITH_STEP",
+     "pathLabel": "From Band of the Brotherhood (Infused)",
+     "possibleOutputs": [],
+     "categoryIngredients": [],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Attuned_Band_of_the_Brotherhood_%28Infused%29"
+    },
+    "ingredientIdsEmpty": false,
+    "wikiLinkTarget": "Attuned Band of the Brotherhood (Infused)",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [
+     {
+      "page": "Attuned Band of the Brotherhood (Infused)#recipe1",
+      "outputItemId": 75355,
+      "outcome": "FIXED",
+      "pathLabel": "From Band of the Brotherhood (Infused)"
+     },
+     {
+      "page": "Attuned Band of the Brotherhood (Infused)#recipe2",
+      "outputItemId": 75355,
+      "outcome": "FIXED",
+      "pathLabel": "From Attuned Band of the Brotherhood"
+     }
+    ],
+    "sameIngredientsElsewhere": [],
+    "otherTilesSameName": []
+   },
+   {
+    "page": "Attuned Band of the Brotherhood (Infused)#recipe2",
+    "served": {
+     "name": "Attuned Band of the Brotherhood (Infused)",
+     "category": "OTHER",
+     "outcome": "FIXED",
+     "outputCount": 1,
+     "expectedMean": null,
+     "expectedMax": null,
+     "detailLayout": "COMPACT_WITH_STEP",
+     "pathLabel": "From Attuned Band of the Brotherhood",
+     "possibleOutputs": [],
+     "categoryIngredients": [],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Attuned_Band_of_the_Brotherhood_%28Infused%29"
+    },
+    "ingredientIdsEmpty": false,
+    "wikiLinkTarget": "Attuned Band of the Brotherhood (Infused)",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [
+     {
+      "page": "Attuned Band of the Brotherhood (Infused)#recipe1",
+      "outputItemId": 75355,
+      "outcome": "FIXED",
+      "pathLabel": "From Band of the Brotherhood (Infused)"
+     },
+     {
+      "page": "Attuned Band of the Brotherhood (Infused)#recipe2",
+      "outputItemId": 75355,
+      "outcome": "FIXED",
+      "pathLabel": "From Attuned Band of the Brotherhood"
+     }
+    ],
+    "sameIngredientsElsewhere": [],
+    "otherTilesSameName": []
+   }
+  ]
+ },
+ {
+  "unit": "Eureka [WEAPONS]",
+  "recipes": [
+   {
+    "page": "Eureka#recipe1",
+    "served": {
+     "name": "Eureka",
+     "category": "WEAPONS",
+     "outcome": "FIXED",
+     "outputCount": 1,
+     "expectedMean": null,
+     "expectedMax": null,
+     "detailLayout": "FULL",
+     "pathLabel": "Gift of Maguuma Mastery",
+     "possibleOutputs": [],
+     "categoryIngredients": [],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Eureka"
+    },
+    "ingredientIdsEmpty": false,
+    "wikiLinkTarget": "Eureka",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [
+     {
+      "page": "Eureka#recipe1",
+      "outputItemId": 79562,
+      "outcome": "FIXED",
+      "pathLabel": "Gift of Maguuma Mastery"
+     },
+     {
+      "page": "Eureka#recipe2",
+      "outputItemId": 79562,
+      "outcome": "FIXED",
+      "pathLabel": "Gift of Desert Mastery"
+     }
+    ],
+    "sameIngredientsElsewhere": [],
+    "otherTilesSameName": []
+   },
+   {
+    "page": "Eureka#recipe2",
+    "served": {
+     "name": "Eureka",
+     "category": "WEAPONS",
+     "outcome": "FIXED",
+     "outputCount": 1,
+     "expectedMean": null,
+     "expectedMax": null,
+     "detailLayout": "FULL",
+     "pathLabel": "Gift of Desert Mastery",
+     "possibleOutputs": [],
+     "categoryIngredients": [],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Eureka"
+    },
+    "ingredientIdsEmpty": false,
+    "wikiLinkTarget": "Eureka",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [
+     {
+      "page": "Eureka#recipe1",
+      "outputItemId": 79562,
+      "outcome": "FIXED",
+      "pathLabel": "Gift of Maguuma Mastery"
+     },
+     {
+      "page": "Eureka#recipe2",
+      "outputItemId": 79562,
+      "outcome": "FIXED",
+      "pathLabel": "Gift of Desert Mastery"
+     }
+    ],
+    "sameIngredientsElsewhere": [],
+    "otherTilesSameName": []
+   }
+  ]
+ }
+]

@@ -1,0 +1,779 @@
+[
+ {
+  "page": "Exordium#recipe1",
+  "kind": "new",
+  "unit": "Exordium [WEAPONS]",
+  "dataVerdict": "ok",
+  "pageVerdict": "ok",
+  "wikiRevision": 3194228,
+  "proposedLabel": "Heart of Thorns · Gift of Maguuma Mastery",
+  "findings": [
+   "D1 revision matches",
+   "D2 fixed 1 (legendary, stats selectable)",
+   "D3 1 Exitare, 1 Mystic Tribute, 1 Gift of Exordium, 1 Gift of Maguuma Mastery - matches",
+   "D4 Exitare AccountBound, crafted by Weaponsmith (catalogue CRAFTING) - ok",
+   "D5 none",
+   "D6 none"
+  ],
+  "pageIssues": [
+   "P1 siblings differ only in the mastery gift; current label names it",
+   "P5 FULL fits variant C (Mystic Tribute, Gift of Exordium, Gift of Maguuma Mastery are Forge-made; Exitare is 'Craft with Weaponsmith')",
+   "P8 correct picture"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": null,
+  "nonForgeRoute": null,
+  "notes": ""
+ },
+ {
+  "page": "Exordium#recipe2",
+  "kind": "new",
+  "unit": "Exordium [WEAPONS]",
+  "dataVerdict": "ok",
+  "pageVerdict": "ok",
+  "wikiRevision": 3194228,
+  "proposedLabel": "Path of Fire · Gift of Desert Mastery",
+  "findings": [
+   "D1 revision matches",
+   "D2 fixed 1 (legendary, stats selectable)",
+   "D3 1 Exitare, 1 Mystic Tribute, 1 Gift of Exordium, 1 Gift of Desert Mastery - matches",
+   "D4 Exitare AccountBound, crafted by Weaponsmith (catalogue CRAFTING) - ok",
+   "D5 none",
+   "D6 none"
+  ],
+  "pageIssues": [
+   "P1 siblings differ only in the mastery gift; current label names it",
+   "P5 FULL fits variant C (Mystic Tribute, Gift of Exordium, Gift of Desert Mastery are Forge-made; Exitare is 'Craft with Weaponsmith')",
+   "P8 correct picture"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": null,
+  "nonForgeRoute": null,
+  "notes": ""
+ },
+ {
+  "page": "Xiuquatl#recipe1",
+  "kind": "new",
+  "unit": "Xiuquatl [WEAPONS]",
+  "dataVerdict": "ok",
+  "pageVerdict": "ok",
+  "wikiRevision": 2800523,
+  "proposedLabel": "Heart of Thorns · Gift of Maguuma Mastery",
+  "findings": [
+   "D1 revision matches",
+   "D2 fixed 1 (legendary, stats selectable)",
+   "D3 1 Tlehco, 1 Mystic Tribute, 1 Gift of Xiuquatl, 1 Gift of Maguuma Mastery - matches",
+   "D4 Tlehco AccountBound, crafted by Artificer (catalogue CRAFTING) - ok",
+   "D5 none",
+   "D6 none"
+  ],
+  "pageIssues": [
+   "P1 siblings differ only in the mastery gift; current label names it",
+   "P5 FULL fits variant C (Mystic Tribute, Gift of Xiuquatl, Gift of Maguuma Mastery are Forge-made; Tlehco is 'Craft with Artificer')",
+   "P8 correct picture"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": null,
+  "nonForgeRoute": null,
+  "notes": ""
+ },
+ {
+  "page": "Xiuquatl#recipe2",
+  "kind": "new",
+  "unit": "Xiuquatl [WEAPONS]",
+  "dataVerdict": "ok",
+  "pageVerdict": "ok",
+  "wikiRevision": 2800523,
+  "proposedLabel": "Path of Fire · Gift of Desert Mastery",
+  "findings": [
+   "D1 revision matches",
+   "D2 fixed 1 (legendary, stats selectable)",
+   "D3 1 Tlehco, 1 Mystic Tribute, 1 Gift of Xiuquatl, 1 Gift of Desert Mastery - matches",
+   "D4 Tlehco AccountBound, crafted by Artificer (catalogue CRAFTING) - ok",
+   "D5 none",
+   "D6 none"
+  ],
+  "pageIssues": [
+   "P1 siblings differ only in the mastery gift; current label names it",
+   "P5 FULL fits variant C (Mystic Tribute, Gift of Xiuquatl, Gift of Desert Mastery are Forge-made; Tlehco is 'Craft with Artificer')",
+   "P8 correct picture"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": null,
+  "nonForgeRoute": null,
+  "notes": ""
+ },
+ {
+  "page": "Recipe: Major Sigil of the Night#recipe1",
+  "kind": "new",
+  "unit": "Recipe: Major Sigil of the Night [OTHER]",
+  "dataVerdict": "fixed",
+  "pageVerdict": "issue",
+  "wikiRevision": 2323812,
+  "proposedLabel": "Random · 250 Piece of Candy Corn",
+  "findings": [
+   "D1 revision matches",
+   "D2 random: wiki 'the following item combination randomly creates 1 out of 12 possible recipe items: Recipe: Major Sigil of the Night, Recipe: Superior Sigil of the Night, Recipe: Major Rune of the Mad King and Recipe: Superior Rune of the Mad King. Each recipe item has 3 variants'",
+   "D3 250 Piece of Candy Corn, 25 Chattering Skull, 25 Nougat Center, 25 Plastic Fangs - matches",
+   "D4 Piece of Candy Corn placeholder (TP-tradeable)",
+   "D5 none",
+   "Part of the already-known Mad King rune/sigil random group; catalogue has only 6 of the 12 output ids (Night: 36062, 36063; Mad King: 36045, 36046, 36047, 36049). Wiki infobox lists Major Sigil of the Night ids 36062, 36064, 36066."
+  ],
+  "pageIssues": [
+   "P2 same ingredient set in 5 other entries = one random recipe split (known group)",
+   "P8 page says you get this recipe sheet; actually 1 of 12 random recipe sheets"
+  ],
+  "correctedEntries": [
+   {
+    "outputKind": "RANDOM",
+    "ingredients": [
+     [
+      36041,
+      250
+     ],
+     [
+      36060,
+      25
+     ],
+     [
+      36061,
+      25
+     ],
+     [
+      36059,
+      25
+     ]
+    ],
+    "possibleOutputs": [
+     36062,
+     36064,
+     36066,
+     36063,
+     36045,
+     36046,
+     36047,
+     36049
+    ],
+    "note": "wiki: randomly creates 1 out of 12 possible recipe items; remaining 4 variant ids not in catalogue, read from the sibling pages' infoboxes"
+   }
+  ],
+  "acquisitionGaps": [
+   {
+    "itemId": 36041,
+    "name": "Piece of Candy Corn",
+    "wiki": "TP-tradeable (API flags NoSalvage, NoSell, BulkConsume; not AccountBound); Halloween drops/bags. Catalogue acquisition is an OTHER placeholder."
+   }
+  ],
+  "discontinued": null,
+  "statVariants": null,
+  "nonForgeRoute": null,
+  "notes": "Known group (Mad King runes/sigils); only the Candy Corn gap is new."
+ },
+ {
+  "page": "Attuned Assaulter's Besieger Ring (Infused)#recipe1",
+  "kind": "new",
+  "unit": "Attuned Assaulter's Besieger Ring (Infused) [OTHER]",
+  "dataVerdict": "ok",
+  "pageVerdict": "ok",
+  "wikiRevision": 2700640,
+  "proposedLabel": "Attune · Assaulter's Besieger Ring (Infused)",
+  "findings": [
+   "D1 revision matches",
+   "D2 fixed 1",
+   "D3 1 Assaulter's Besieger Ring (Infused), 1 Agonized Essence, 1 +1 Agony Infusion, 1 Philosopher's Stone - matches (wiki writes '1 1 Agony Infusion')",
+   "D4 +1 Agony Infusion vendor (Fractal Reliquary), Philosopher's Stone vendor; Agonized Essence known gap",
+   "D5 none",
+   "D6 none"
+  ],
+  "pageIssues": [
+   "P1 siblings differ in the base ring (infused vs attuned) and the add-ons; current label 'From <ring>' says it",
+   "P5 COMPACT_WITH_STEP fits (Assaulter's Besieger Ring (Infused) is one Forge step)",
+   "P8 correct picture"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": "selectable (all assaulter); wiki note 'After creation, you get to re-select the prefix.'",
+  "nonForgeRoute": null,
+  "notes": ""
+ },
+ {
+  "page": "Attuned Assaulter's Besieger Ring (Infused)#recipe2",
+  "kind": "new",
+  "unit": "Attuned Assaulter's Besieger Ring (Infused) [OTHER]",
+  "dataVerdict": "ok",
+  "pageVerdict": "ok",
+  "wikiRevision": 2700640,
+  "proposedLabel": "Infuse · Attuned Assaulter's Besieger Ring",
+  "findings": [
+   "D1 revision matches",
+   "D2 fixed 1",
+   "D3 1 Attuned Assaulter's Besieger Ring, 1 Shard of Crystallized Mists Essence, 3 Glob of Coagulated Mists Essence, 5 Vial of Condensed Mists Essence - matches",
+   "D4 Mists essences: known origin gaps",
+   "D5 none",
+   "D6 none"
+  ],
+  "pageIssues": [
+   "P1 current label states the difference",
+   "P5 COMPACT_WITH_STEP fits (Attuned Assaulter's Besieger Ring is one Forge step; the essences only have cyclic Forge recipes, which do not count)",
+   "P8 correct picture"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": "selectable (all assaulter); wiki note 'After creation, you get to re-select the prefix.'",
+  "nonForgeRoute": null,
+  "notes": ""
+ },
+ {
+  "page": "Attuned Verata's Seared Ring (Infused)#recipe1",
+  "kind": "new",
+  "unit": "Attuned Verata's Seared Ring (Infused) [OTHER]",
+  "dataVerdict": "ok",
+  "pageVerdict": "ok",
+  "wikiRevision": 2809886,
+  "proposedLabel": "Attune · Verata's Seared Ring (Infused)",
+  "findings": [
+   "D1 revision matches",
+   "D2 fixed 1",
+   "D3 1 Verata's Seared Ring (Infused), 1 Agonized Essence, 1 +1 Agony Infusion, 1 Philosopher's Stone - matches (wiki writes '1 1 Agony Infusion')",
+   "D4 +1 Agony Infusion vendor (Fractal Reliquary), Philosopher's Stone vendor; Agonized Essence known gap",
+   "D5 none",
+   "D6 none"
+  ],
+  "pageIssues": [
+   "P1 siblings differ in the base ring (infused vs attuned) and the add-ons; current label 'From <ring>' says it",
+   "P5 COMPACT_WITH_STEP fits (Verata's Seared Ring (Infused) is one Forge step)",
+   "P8 correct picture"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": "fixed Sinister",
+  "nonForgeRoute": null,
+  "notes": ""
+ },
+ {
+  "page": "Attuned Verata's Seared Ring (Infused)#recipe2",
+  "kind": "new",
+  "unit": "Attuned Verata's Seared Ring (Infused) [OTHER]",
+  "dataVerdict": "ok",
+  "pageVerdict": "ok",
+  "wikiRevision": 2809886,
+  "proposedLabel": "Infuse · Attuned Verata's Seared Ring",
+  "findings": [
+   "D1 revision matches",
+   "D2 fixed 1",
+   "D3 1 Attuned Verata's Seared Ring, 1 Shard of Crystallized Mists Essence, 3 Glob of Coagulated Mists Essence, 5 Vial of Condensed Mists Essence - matches",
+   "D4 Mists essences: known origin gaps",
+   "D5 none",
+   "D6 none"
+  ],
+  "pageIssues": [
+   "P1 current label states the difference",
+   "P5 COMPACT_WITH_STEP fits (Attuned Verata's Seared Ring is one Forge step; the essences only have cyclic Forge recipes, which do not count)",
+   "P8 correct picture"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": "fixed Sinister",
+  "nonForgeRoute": null,
+  "notes": ""
+ },
+ {
+  "page": "Attuned Lonai's Signet Ring (Infused)#recipe1",
+  "kind": "new",
+  "unit": "Attuned Lonai's Signet Ring (Infused) [OTHER]",
+  "dataVerdict": "ok",
+  "pageVerdict": "ok",
+  "wikiRevision": 2761222,
+  "proposedLabel": "Attune · Lonai's Signet Ring (Infused)",
+  "findings": [
+   "D1 revision matches",
+   "D2 fixed 1",
+   "D3 1 Lonai's Signet Ring (Infused), 1 Agonized Essence, 1 +1 Agony Infusion, 1 Philosopher's Stone - matches (wiki writes '1 1 Agony Infusion')",
+   "D4 +1 Agony Infusion vendor (Fractal Reliquary), Philosopher's Stone vendor; Agonized Essence known gap",
+   "D5 none",
+   "D6 none",
+   "Wiki source comment: 'Please note this is a hard-coded, educated guess. This is NOT pulled from the api.' - recipes are unconfirmed on the wiki."
+  ],
+  "pageIssues": [
+   "P1 siblings differ in the base ring (infused vs attuned) and the add-ons; current label 'From <ring>' says it",
+   "P5 COMPACT_WITH_STEP fits (Lonai's Signet Ring (Infused) is one Forge step)",
+   "P8 correct picture"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": "fixed Plaguedoctor's",
+  "nonForgeRoute": null,
+  "notes": ""
+ },
+ {
+  "page": "Attuned Lonai's Signet Ring (Infused)#recipe2",
+  "kind": "new",
+  "unit": "Attuned Lonai's Signet Ring (Infused) [OTHER]",
+  "dataVerdict": "ok",
+  "pageVerdict": "ok",
+  "wikiRevision": 2761222,
+  "proposedLabel": "Infuse · Attuned Lonai's Signet Ring",
+  "findings": [
+   "D1 revision matches",
+   "D2 fixed 1",
+   "D3 1 Attuned Lonai's Signet Ring, 1 Shard of Crystallized Mists Essence, 3 Glob of Coagulated Mists Essence, 5 Vial of Condensed Mists Essence - matches",
+   "D4 Mists essences: known origin gaps",
+   "D5 none",
+   "D6 none",
+   "Wiki source comment: 'Please note this is a hard-coded, educated guess. This is NOT pulled from the api.' - recipes are unconfirmed on the wiki."
+  ],
+  "pageIssues": [
+   "P1 current label states the difference",
+   "P5 COMPACT_WITH_STEP fits (Attuned Lonai's Signet Ring is one Forge step; the essences only have cyclic Forge recipes, which do not count)",
+   "P8 correct picture"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": "fixed Plaguedoctor's",
+  "nonForgeRoute": null,
+  "notes": ""
+ },
+ {
+  "page": "Endless Gift Dolyak Tonic#recipe1",
+  "kind": "new",
+  "unit": "Endless Gift Dolyak Tonic [OTHER]",
+  "dataVerdict": "fixed",
+  "pageVerdict": "issue",
+  "wikiRevision": 2749679,
+  "proposedLabel": "Random · without Endless Toy Ventari Tonic",
+  "findings": [
+   "D1 revision matches",
+   "D2 random: wiki 'The Mystic Forge has a chance to produce an Endless Gift Dolyak Tonic, an Endless Toymaker's Tonic or the fifth tonic you didn't use'",
+   "D3 1 Endless Plush Griffon Tonic, 1 Endless Princess Doll Tonic, 1 Endless Toy Golem Tonic, 1 Endless Toy Soldier Tonic - matches",
+   "D4 all ingredients have catalogue Forge recipes",
+   "D5 none",
+   "Known toy-tonic group; catalogue also lists the same set under Endless Toy Ventari Tonic#recipe2"
+  ],
+  "pageIssues": [
+   "P1 siblings differ in which tonic is left out; label lists all four, hard to read - propose naming the missing one",
+   "P8 page claims a Gift Dolyak Tonic; result is 1 of 3 random (known group)"
+  ],
+  "correctedEntries": [
+   {
+    "outputKind": "RANDOM",
+    "ingredients": [
+     [
+      38117,
+      1
+     ],
+     [
+      38120,
+      1
+     ],
+     [
+      38118,
+      1
+     ],
+     [
+      38119,
+      1
+     ]
+    ],
+    "possibleOutputs": [
+     38121,
+     "Endless Toymaker's Tonic (id not in catalogue)",
+     38116
+    ],
+    "note": "wiki quote above"
+   }
+  ],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": null,
+  "nonForgeRoute": null,
+  "notes": "Known group (toy tonics); no new issue beyond the proposed label."
+ },
+ {
+  "page": "Endless Gift Dolyak Tonic#recipe2",
+  "kind": "new",
+  "unit": "Endless Gift Dolyak Tonic [OTHER]",
+  "dataVerdict": "fixed",
+  "pageVerdict": "issue",
+  "wikiRevision": 2749679,
+  "proposedLabel": "Random · without Endless Toy Soldier Tonic",
+  "findings": [
+   "D1 revision matches",
+   "D2 random: wiki 'The Mystic Forge has a chance to produce an Endless Gift Dolyak Tonic, an Endless Toymaker's Tonic or the fifth tonic you didn't use'",
+   "D3 1 Endless Plush Griffon Tonic, 1 Endless Princess Doll Tonic, 1 Endless Toy Golem Tonic, 1 Endless Toy Ventari Tonic - matches",
+   "D4 all ingredients have catalogue Forge recipes",
+   "D5 none",
+   "Known toy-tonic group; catalogue also lists the same set under Endless Toy Soldier Tonic#recipe2"
+  ],
+  "pageIssues": [
+   "P1 siblings differ in which tonic is left out; label lists all four, hard to read - propose naming the missing one",
+   "P8 page claims a Gift Dolyak Tonic; result is 1 of 3 random (known group)"
+  ],
+  "correctedEntries": [
+   {
+    "outputKind": "RANDOM",
+    "ingredients": [
+     [
+      38117,
+      1
+     ],
+     [
+      38120,
+      1
+     ],
+     [
+      38118,
+      1
+     ],
+     [
+      38116,
+      1
+     ]
+    ],
+    "possibleOutputs": [
+     38121,
+     "Endless Toymaker's Tonic (id not in catalogue)",
+     38119
+    ],
+    "note": "wiki quote above"
+   }
+  ],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": null,
+  "nonForgeRoute": null,
+  "notes": "Known group (toy tonics); no new issue beyond the proposed label."
+ },
+ {
+  "page": "Endless Gift Dolyak Tonic#recipe3",
+  "kind": "new",
+  "unit": "Endless Gift Dolyak Tonic [OTHER]",
+  "dataVerdict": "fixed",
+  "pageVerdict": "issue",
+  "wikiRevision": 2749679,
+  "proposedLabel": "Random · without Endless Toy Golem Tonic",
+  "findings": [
+   "D1 revision matches",
+   "D2 random: wiki 'The Mystic Forge has a chance to produce an Endless Gift Dolyak Tonic, an Endless Toymaker's Tonic or the fifth tonic you didn't use'",
+   "D3 1 Endless Plush Griffon Tonic, 1 Endless Princess Doll Tonic, 1 Endless Toy Soldier Tonic, 1 Endless Toy Ventari Tonic - matches",
+   "D4 all ingredients have catalogue Forge recipes",
+   "D5 none",
+   "Known toy-tonic group; catalogue also lists the same set under Endless Toy Golem Tonic#recipe2"
+  ],
+  "pageIssues": [
+   "P1 siblings differ in which tonic is left out; label lists all four, hard to read - propose naming the missing one",
+   "P8 page claims a Gift Dolyak Tonic; result is 1 of 3 random (known group)"
+  ],
+  "correctedEntries": [
+   {
+    "outputKind": "RANDOM",
+    "ingredients": [
+     [
+      38117,
+      1
+     ],
+     [
+      38120,
+      1
+     ],
+     [
+      38119,
+      1
+     ],
+     [
+      38116,
+      1
+     ]
+    ],
+    "possibleOutputs": [
+     38121,
+     "Endless Toymaker's Tonic (id not in catalogue)",
+     38118
+    ],
+    "note": "wiki quote above"
+   }
+  ],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": null,
+  "nonForgeRoute": null,
+  "notes": "Known group (toy tonics); no new issue beyond the proposed label."
+ },
+ {
+  "page": "Endless Gift Dolyak Tonic#recipe4",
+  "kind": "new",
+  "unit": "Endless Gift Dolyak Tonic [OTHER]",
+  "dataVerdict": "fixed",
+  "pageVerdict": "issue",
+  "wikiRevision": 2749679,
+  "proposedLabel": "Random · without Endless Princess Doll Tonic",
+  "findings": [
+   "D1 revision matches",
+   "D2 random: wiki 'The Mystic Forge has a chance to produce an Endless Gift Dolyak Tonic, an Endless Toymaker's Tonic or the fifth tonic you didn't use'",
+   "D3 1 Endless Plush Griffon Tonic, 1 Endless Toy Golem Tonic, 1 Endless Toy Soldier Tonic, 1 Endless Toy Ventari Tonic - matches",
+   "D4 all ingredients have catalogue Forge recipes",
+   "D5 none",
+   "Known toy-tonic group; catalogue also lists the same set under Endless Princess Doll Tonic#recipe2"
+  ],
+  "pageIssues": [
+   "P1 siblings differ in which tonic is left out; label lists all four, hard to read - propose naming the missing one",
+   "P8 page claims a Gift Dolyak Tonic; result is 1 of 3 random (known group)"
+  ],
+  "correctedEntries": [
+   {
+    "outputKind": "RANDOM",
+    "ingredients": [
+     [
+      38117,
+      1
+     ],
+     [
+      38118,
+      1
+     ],
+     [
+      38119,
+      1
+     ],
+     [
+      38116,
+      1
+     ]
+    ],
+    "possibleOutputs": [
+     38121,
+     "Endless Toymaker's Tonic (id not in catalogue)",
+     38120
+    ],
+    "note": "wiki quote above"
+   }
+  ],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": null,
+  "nonForgeRoute": null,
+  "notes": "Known group (toy tonics); no new issue beyond the proposed label."
+ },
+ {
+  "page": "Endless Gift Dolyak Tonic#recipe5",
+  "kind": "new",
+  "unit": "Endless Gift Dolyak Tonic [OTHER]",
+  "dataVerdict": "fixed",
+  "pageVerdict": "issue",
+  "wikiRevision": 2749679,
+  "proposedLabel": "Random · without Endless Plush Griffon Tonic",
+  "findings": [
+   "D1 revision matches",
+   "D2 random: wiki 'The Mystic Forge has a chance to produce an Endless Gift Dolyak Tonic, an Endless Toymaker's Tonic or the fifth tonic you didn't use'",
+   "D3 1 Endless Princess Doll Tonic, 1 Endless Toy Golem Tonic, 1 Endless Toy Soldier Tonic, 1 Endless Toy Ventari Tonic - matches",
+   "D4 all ingredients have catalogue Forge recipes",
+   "D5 none",
+   "Known toy-tonic group; catalogue also lists the same set under Endless Plush Griffon Tonic#recipe2"
+  ],
+  "pageIssues": [
+   "P1 siblings differ in which tonic is left out; label lists all four, hard to read - propose naming the missing one",
+   "P8 page claims a Gift Dolyak Tonic; result is 1 of 3 random (known group)"
+  ],
+  "correctedEntries": [
+   {
+    "outputKind": "RANDOM",
+    "ingredients": [
+     [
+      38120,
+      1
+     ],
+     [
+      38118,
+      1
+     ],
+     [
+      38119,
+      1
+     ],
+     [
+      38116,
+      1
+     ]
+    ],
+    "possibleOutputs": [
+     38121,
+     "Endless Toymaker's Tonic (id not in catalogue)",
+     38117
+    ],
+    "note": "wiki quote above"
+   }
+  ],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": null,
+  "nonForgeRoute": null,
+  "notes": "Known group (toy tonics); no new issue beyond the proposed label."
+ },
+ {
+  "page": "Symon's History of Ascalon#recipe1",
+  "kind": "new",
+  "unit": "Symon's History of Ascalon [OTHER]",
+  "dataVerdict": "ok",
+  "pageVerdict": "ok",
+  "wikiRevision": 2794409,
+  "proposedLabel": "Cavalier · 1 Vial of Condensed Mists Essence",
+  "findings": [
+   "D1 revision matches",
+   "D2 fixed 1 (Cavalier, fixed)",
+   "D3 1 Vial of Condensed Mists Essence, 40 Mystic Crystal, 50 Glob of Ectoplasm, 250 Armored Scale - matches",
+   "D4 Glob of Ectoplasm placeholder (TP-tradeable); Mystic Crystal vendor",
+   "D5 none",
+   "D6 none"
+  ],
+  "pageIssues": [
+   "P1 siblings differ in one ingredient; current label names it (recipe1 label lacks the count 1, fine)",
+   "P5 COMPACT fits variant C (Armored Scale, Bloodstone Dust, Ecto are material storage; Vial has only a cyclic Forge recipe)",
+   "P8 correct picture"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [
+   {
+    "itemId": 19721,
+    "name": "Glob of Ectoplasm",
+    "wiki": "TP-tradeable (API flags: none); salvaged from rare/exotic gear. Catalogue acquisition is an OTHER placeholder."
+   }
+  ],
+  "discontinued": null,
+  "statVariants": "fixed Cavalier",
+  "nonForgeRoute": null,
+  "notes": ""
+ },
+ {
+  "page": "Symon's History of Ascalon#recipe2",
+  "kind": "new",
+  "unit": "Symon's History of Ascalon [OTHER]",
+  "dataVerdict": "ok",
+  "pageVerdict": "ok",
+  "wikiRevision": 2794409,
+  "proposedLabel": "Cavalier · 250 Pile of Bloodstone Dust",
+  "findings": [
+   "D1 revision matches",
+   "D2 fixed 1 (Cavalier, fixed)",
+   "D3 250 Pile of Bloodstone Dust, 40 Mystic Crystal, 50 Glob of Ectoplasm, 250 Armored Scale - matches",
+   "D4 Glob of Ectoplasm placeholder (TP-tradeable); Mystic Crystal vendor",
+   "D5 none",
+   "D6 none"
+  ],
+  "pageIssues": [
+   "P1 siblings differ in one ingredient; current label names it (recipe1 label lacks the count 1, fine)",
+   "P5 COMPACT fits variant C (Armored Scale, Bloodstone Dust, Ecto are material storage; Vial has only a cyclic Forge recipe)",
+   "P8 correct picture"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [
+   {
+    "itemId": 19721,
+    "name": "Glob of Ectoplasm",
+    "wiki": "TP-tradeable (API flags: none); salvaged from rare/exotic gear. Catalogue acquisition is an OTHER placeholder."
+   }
+  ],
+  "discontinued": null,
+  "statVariants": "fixed Cavalier",
+  "nonForgeRoute": null,
+  "notes": ""
+ },
+ {
+  "page": "Mini Steam Hulk#recipe1",
+  "kind": "new",
+  "unit": "Mini Steam Hulk [OTHER]",
+  "dataVerdict": "fixed",
+  "pageVerdict": "issue",
+  "wikiRevision": 2758944,
+  "proposedLabel": "Random · 4 Twisted minis",
+  "findings": [
+   "D1 revision matches",
+   "D2 random: wiki 'Note: this recipe will randomly produce one of three items: Mini Steamrider, Mini Steam Hulk, or Mini Steam Minotaur.' No odds given.",
+   "D3 1 Mini Twisted Nightmare, 1 Mini Twisted Reaver, 1 Mini Twisted Mender, 1 Mini Twisted Horror - matches",
+   "D4 the 4 minis: catalogue vendor Black Lion Miniature Claim Ticket; NoSell (not TP) - ok",
+   "D5 none",
+   "D6 none",
+   "Catalogue splits it into 3 entries (Mini Steamrider#recipe1, Mini Steam Hulk#recipe1, Mini Steam Minotaur#recipe1), each UNKNOWN_QUANTITY"
+  ],
+  "pageIssues": [
+   "P2 identical ingredients on Mini Steamrider and Mini Steam Minotaur = one random recipe split into three",
+   "P6 page shows '?' amount; the wiki says it is 1 of 3 random minis",
+   "P8 misleading: player thinks these 4 minis give a Steam Hulk; it is a 1-in-3 random mini"
+  ],
+  "correctedEntries": [
+   {
+    "outputKind": "RANDOM",
+    "outputCount": 1,
+    "ingredients": [
+     [
+      44728,
+      1
+     ],
+     [
+      44726,
+      1
+     ],
+     [
+      44730,
+      1
+     ],
+     [
+      44725,
+      1
+     ]
+    ],
+    "possibleOutputs": [
+     45008,
+     45009,
+     45010
+    ],
+    "note": "wiki: randomly produce one of three items; replaces Mini Steamrider#recipe1, Mini Steam Hulk#recipe1, Mini Steam Minotaur#recipe1"
+   }
+  ],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": null,
+  "nonForgeRoute": null,
+  "notes": ""
+ },
+ {
+  "page": "Hard Wood Log#recipe1",
+  "kind": "new",
+  "unit": "Hard Wood Log [MATERIALS]",
+  "dataVerdict": "ok",
+  "pageVerdict": "ok",
+  "wikiRevision": 2378260,
+  "proposedLabel": null,
+  "findings": [
+   "D1 revision matches",
+   "D2 range 40-200 (wiki 'quantity = 40 | upper quantity = 200'); mean 86.34 = Material Promotion common tiers 1-4 average - matches",
+   "D3 250 Seasoned Wood Log, 1 Hard Wood Log, 5 Pile of Radiant Dust, 3 Philosopher's Stone - matches",
+   "D4 all sourced",
+   "D5 none",
+   "D6 none"
+  ],
+  "pageIssues": [
+   "P1 no dropdown",
+   "P5 COMPACT fits",
+   "P7 known, skipped"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": null,
+  "nonForgeRoute": null,
+  "notes": ""
+ }
+]

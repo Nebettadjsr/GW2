@@ -1,0 +1,279 @@
+[
+  {
+    "page": "Arcane Sliver#recipe1",
+    "verdict": "fixed",
+    "wikiRevision": 3180315,
+    "findings": [
+      "Revision 3180315 = catalogue revision.",
+      "Wiki: '| quantity = 11' with no 'upper quantity' -> fixed output 11, not unknown.",
+      "Ingredients match: 36710 Arcane Converter (wiki 'PvP Arcane Converter' redirects) x1, 20802 x1, 20800 Arcane Crystal x25, 20801 Arcane Powder x25.",
+      "Output 20802 Arcane Sliver; API: Basic, Trophy, icon .../66969.png. Wiki infobox says rarity 'rare' (differs from API Basic); wiki icon param 'Glacial Sliver.png'.",
+      "Production: outcome UNKNOWN_QUANTITY (shown as unknown) although wiki has 11; ingredients complete.",
+      "Ingredient sources: Arcane Converter sold by Rank 1-80 Glory Vendors for 1,000 Glory (all marked 'vendor currently unavailable'); Arcane Crystal has its own forge recipe; Arcane Powder only salvaged from PvP gear with PvP Salvage Kit."
+    ],
+    "correctedEntry": {
+      "forgeId": 2080201,
+      "page": "Arcane Sliver#recipe1",
+      "revision": 3180315,
+      "outputItemId": 20802,
+      "outputCount": 11,
+      "ingredients": [
+        [
+          36710,
+          1
+        ],
+        [
+          20802,
+          1
+        ],
+        [
+          20800,
+          25
+        ],
+        [
+          20801,
+          25
+        ]
+      ]
+    },
+    "notes": "Item is 'status = discontinued' on the wiki and the converter vendors are unavailable, so the recipe is likely not doable in today's game. Sibling Arcane Orb#recipe1 uses the same template and is correctly FIXED; the recipe here sits above the Acquisition heading, which may be why the generator missed the quantity."
+  },
+  {
+    "page": "Arcane Orb#recipe1",
+    "verdict": "ok",
+    "wikiRevision": 3180314,
+    "findings": [
+      "Revision 3180314 = catalogue.",
+      "Wiki: '| quantity = 11' -> fixed 11, matches.",
+      "Ingredients match: 36710 x1, 20839 x1, 20802 Arcane Sliver x25, 20801 Arcane Powder x25.",
+      "Output 20839 Arcane Orb; API Basic Trophy, icon .../66922.png; wiki infobox rarity basic.",
+      "Production: FIXED, 11, ingredients complete."
+    ],
+    "notes": "Discontinued item; Arcane Converter vendors unavailable (see Arcane Sliver)."
+  },
+  {
+    "page": "Plastic Fangs#recipe1",
+    "verdict": "fixed",
+    "wikiRevision": 2417271,
+    "findings": [
+      "Revision 2417271 = catalogue.",
+      "Wiki recipe 1: '| quantity = 2' with ingredients 1 Crude Salvage Kit, 1 Trick-or-Treat Bag, 2 Chattering Skull, 2 Nougat Center.",
+      "Decisive: 'Kits above Basic disburse their results in multiple groups of 2 or 3, and may produce a random quantity.' Crude is below Basic, so output is fixed 2.",
+      "Ingredients match: 23038 x1, 36038 x1, 36060 x2, 36061 x2.",
+      "Output 36059 Plastic Fangs; API Masterwork CraftingMaterial, icon .../499397.png.",
+      "Production: UNKNOWN_QUANTITY (unknown shown) although wiki has 2.",
+      "Ingredient sources: Crude Salvage Kit sold by any merchant/Master craftsman for 32 copper, Zephyrite merchants 16 copper + 2 Geode, karma vendors 28 karma; also level-12 reward. Trick-or-Treat Bag: Halloween drops/chests. Chattering Skull: has its own forge recipes; also Halloween drops and bags."
+    ],
+    "correctedEntry": {
+      "forgeId": 3605901,
+      "page": "Plastic Fangs#recipe1",
+      "revision": 2417271,
+      "outputItemId": 36059,
+      "outputCount": 2,
+      "ingredients": [
+        [
+          23038,
+          1
+        ],
+        [
+          36038,
+          1
+        ],
+        [
+          36060,
+          2
+        ],
+        [
+          36061,
+          2
+        ]
+      ]
+    },
+    "notes": "Wiki also says each recipe 'requires a full-charged kit' (a full Crude Salvage Kit). The same sentence makes recipes 3-7 (Research Kit and kits above Basic) genuinely variable; recipe2 (Basic kit, 3) should also be fixed. Production pathLabel shows a broken multiplication sign (mojibake '�')."
+  },
+  {
+    "page": "Nougat Center#recipe1",
+    "verdict": "fixed",
+    "wikiRevision": 2417269,
+    "findings": [
+      "Revision 2417269 = catalogue.",
+      "Wiki recipe 1: '| quantity = 2', 1 Crude Salvage Kit, 1 Trick-or-Treat Bag, 2 Plastic Fangs, 2 Chattering Skull.",
+      "Decisive: 'Kits above Basic disburse their results in multiple groups of 2 or 3, and may produce a random quantity.' Crude kit -> fixed 2.",
+      "Ingredients match: 23038 x1, 36038 x1, 36059 x2, 36060 x2.",
+      "Output 36061 Nougat Center; API Masterwork CraftingMaterial, icon .../499399.png.",
+      "Production: UNKNOWN_QUANTITY although wiki has 2.",
+      "Ingredient sources: Crude Salvage Kit sold by any merchant/Master craftsman for 32 copper, Zephyrite merchants 16 copper + 2 Geode, karma vendors 28 karma; also level-12 reward. Trick-or-Treat Bag: Halloween drops/chests. Chattering Skull: has its own forge recipes; also Halloween drops and bags."
+    ],
+    "correctedEntry": {
+      "forgeId": 3606101,
+      "page": "Nougat Center#recipe1",
+      "revision": 2417269,
+      "outputItemId": 36061,
+      "outputCount": 2,
+      "ingredients": [
+        [
+          23038,
+          1
+        ],
+        [
+          36038,
+          1
+        ],
+        [
+          36059,
+          2
+        ],
+        [
+          36060,
+          2
+        ]
+      ]
+    },
+    "notes": "Same page structure as Plastic Fangs. pathLabel mojibake in production."
+  },
+  {
+    "page": "Platinum Ore#recipe1",
+    "verdict": "fixed",
+    "wikiRevision": 2290596,
+    "findings": [
+      "Revision 2290596 = catalogue.",
+      "Wiki: '| type = Promotion | quantity = 20 | upper quantity = 200' -> range 20-200; no average on the item page.",
+      "Mystic Forge/Material Promotion (rev 3203734, the catalogue's own promotionMeansRevision), section Common crafting materials: '*Promotion of tiers 1-4 yield an average return of 86.34 items.' Platinum Ore is '| tier = 4' (input Iron Ore is lower), so the stated average is 86.34, not the midpoint 110.",
+      "Ingredients match: 19699 Iron Ore x250, 19702 x1, 24274 Pile of Radiant Dust x5, 20796 Philosopher's Stone x2.",
+      "Output 19702 Platinum Ore; API Basic CraftingMaterial, icon .../65930.png.",
+      "Production: EXPECTED mean '110' (MIDPOINT), max 200 -> wrong mean. ingredientIds and ingredientNames are EMPTY although the recipe has 4 ingredients (pathLabel lists them).",
+      "Ingredient sources: Iron Ore gathered/salvaged (also has own promotion recipe); Pile of Radiant Dust drops (has own promotion recipe); Philosopher's Stone sold by Miyani / Mystic Forge Attendant / Mystic Forge Keeper / Rift Researcher Adam at 10 for 1 Spirit Shard, SAB Trader 6 for 1 Bauble Bubble + 2s88c."
+    ],
+    "correctedEntry": {
+      "forgeId": 1970201,
+      "page": "Platinum Ore#recipe1",
+      "revision": 2290596,
+      "outputItemId": 19702,
+      "outputCount": 20,
+      "ingredients": [
+        [
+          19699,
+          250
+        ],
+        [
+          19702,
+          1
+        ],
+        [
+          24274,
+          5
+        ],
+        [
+          20796,
+          2
+        ]
+      ],
+      "yield": {
+        "category": "commonLowerTiers",
+        "mean": "86.34",
+        "meanSource": "WIKI",
+        "min": 20,
+        "max": 200
+      }
+    },
+    "notes": "86.34 is a pooled community average over all tier 1-4 common promotions (external spreadsheet, 600+ data points), not specific to this recipe. Gold Ingot#recipe2 already uses it; why this recipe fell back to MIDPOINT is unclear (possibly the min 20). The empty production ingredient list is a separate serving bug."
+  },
+  {
+    "page": "Prototype Fractal Capacitor (Ascended)#recipe1",
+    "verdict": "fixed",
+    "wikiRevision": 3153021,
+    "findings": [
+      "Revision 3153021 = catalogue (page 'Prototype Fractal Capacitor (Ascended)').",
+      "Wiki recipe 1: 1 Vial of Condensed Mists Essence, 1 Gift of Ascension, 40 Mystic Crystal, 1 Prototype Fractal Capacitor; '| output item id = 37029,37025,37028,37027'.",
+      "Decisive: 'The item retains the attribute bonuses from the [[Prototype Fractal Capacitor]] used to craft it.' -> output is chosen by the input's stats, NOT random.",
+      "Variant ids (wiki tables): exotic input Soldier 37050, Cavalier 37052, Rabid 37053, Berserker 37054; ascended output berserker 37029, soldier 37025, rabid 37028, cavalier 37027.",
+      "Catalogue is wrong twice: outputKind RANDOM_ITEM, and outputItemId 37029 (Berserker) paired with input 37050 (Soldier). Soldier input gives 37025.",
+      "Output facts (API): all four 'Prototype Fractal Capacitor', Ascended, Back, same icon .../511805.png.",
+      "Production: RANDOM_ITEM with 4 possibleOutputs; ingredientIds also contain 38023, 38024, 23043, 19976, 24277 (sub-ingredients of the Vial demotion recipe), so ingredientIds appear to be a full ingredient tree, not direct ingredients.",
+      "Ingredient sources: exotic Prototype Fractal Capacitor sold by BUY-4373 (Mistlock Observatory) for 1,350 Fractal Relic + 21s12c; Gift of Ascension sold by BUY-4373 for 500 Fractal Relic + 25s20c (also Fractal Reliquary rows 25 Fractal Relic, Black Lion Commemorative Sprocket 4) and from collection achievement 'Pact Reformer'; Vial of Condensed Mists Essence has a forge demotion recipe, drops in Fractals, INFUZ-5959 30 Fractal Relic + 32s; Mystic Crystal has recipes, vendors 5 for 3 Spirit Shards."
+    ],
+    "correctedEntry": {
+      "forgeId": 3702901,
+      "page": "Prototype Fractal Capacitor (Ascended)#recipe1",
+      "revision": 3153021,
+      "outputItemId": 37025,
+      "outputCount": 1,
+      "ingredients": [
+        [
+          38014,
+          1
+        ],
+        [
+          37070,
+          1
+        ],
+        [
+          20799,
+          40
+        ],
+        [
+          37050,
+          1
+        ]
+      ]
+    },
+    "notes": "The corrected entry covers the Soldier pair only. The same wiki recipe also stands for three more fixed pairs that the catalogue needs as separate entries (or a stat-choice model): 37052 Cavalier -> 37027, 37053 Rabid -> 37028, 37054 Berserker -> 37029. recipe2 (240 Philosopher's Stone) maps to 37059/37055/37058/37057 the same way. The exotic page 'Prototype Fractal Capacitor' is a different page (rev 3153019)."
+  },
+  {
+    "page": "Antonina#recipe1",
+    "verdict": "ok",
+    "wikiRevision": 3040045,
+    "findings": [
+      "Revision 3040045 = catalogue.",
+      "Wiki: 1 Mini Failed Attempt, 1 Gift of Souls, 1 Philosopher's Stone, 1 Ascended scepter; no quantity -> fixed 1.",
+      "Catalogue matches: 85511 x1, 36072 x1, 20796 x1 + category 'Ascended scepter' x1.",
+      "Output 85380 Antonina; API Ascended Weapon/Scepter, icon .../1862055.png.",
+      "Production: FIXED 1, categoryIngredients ['Ascended scepter'] (count not carried, it is 1), ingredientIds are the full tree.",
+      "Ingredient sources: Mini Failed Attempt has its own forge recipe; Gift of Souls crafted (Artificer 400, Recipe: Gift of Souls) and from Trick-or-Treat Bags; Philosopher's Stone vendor 10 for 1 Spirit Shard."
+    ],
+    "notes": ""
+  },
+  {
+    "page": "Healing 9 Agony Infusion#recipe1",
+    "verdict": "ok",
+    "wikiRevision": 2972319,
+    "findings": [
+      "Revision 2972319 = catalogue.",
+      "Wiki recipe 1: 2 Integrated Fractal Matrix, 25 Elaborate Totem, 1 Anthology of Heroes, 1 Mighty 9 Agony Infusion; no quantity -> fixed 1.",
+      "Catalogue matches: 79230 x2, 24300 x25, 69953 x1, 37131 Mighty +9 Agony Infusion x1.",
+      "Output 37125 Healing +9 Agony Infusion; API Rare UpgradeComponent, icon .../1465587.png.",
+      "Production: FIXED 1; ingredientIds include a tree (24295, 86113, 74202, 86180) beyond the 4 direct ingredients.",
+      "Ingredient sources: Integrated Fractal Matrix sold by BLING-9009 / INFUZ-5959 for 10 Stabilizing Matrix + 15 Fractal Relic and CM fractal rewards; Elaborate Totem drops (has own promotion recipe); Anthology of Heroes sold by Miyani / Mystic Forge Attendant / Keeper for 10 Spirit Shards; Mighty +9 Agony Infusion has its own forge recipes and is sold by INFUZ-5959."
+    ],
+    "notes": "Wiki page has 7 alternative recipes (Mighty, Precise, Malign, Resilient, Vital, Mystical, Spiteful input). Output is also sold by a vendor ('Sold by' section). Wiki ingredient names drop the '+' ('Mighty 9 Agony Infusion')."
+  },
+  {
+    "page": "King Toad's Greatsword Skin#recipe1",
+    "verdict": "ok",
+    "wikiRevision": 2825574,
+    "findings": [
+      "Revision 2825574 = catalogue.",
+      "Wiki: 1 King Toad Z-1, 1 King Toad Z-2, 1 King Toad Z-3, 1 Moto's Greatsword Design; fixed 1.",
+      "Catalogue matches: 46506, 46508, 46509, 46664, each x1.",
+      "Output 46575; API Masterwork Consumable/Transmutation, icon .../631349.png.",
+      "Production: FIXED 1, ingredients complete.",
+      "Ingredient sources: Z-1 and Z-2 rewards for Super Adventure Box World 1 Zone 1/2 in Tribulation Mode; Z-3 chest reward W1 Zone 3 Tribulation Mode; Moto's Greatsword Design sold by Super Adventure Box Weaponsmith (wiki cost shown as 2 Gold coin)."
+    ],
+    "notes": "Super Adventure Box is seasonal, so ingredients are only obtainable while it is open."
+  },
+  {
+    "page": "Blade Shard#recipe1",
+    "verdict": "recheck",
+    "wikiRevision": 2996981,
+    "findings": [
+      "Revision 2996981 = catalogue.",
+      "Wiki: '| quantity = 10 | upper quantity = 16 (small chance of 50)' -> normally 10-16, rarely 50.",
+      "No average is stated (not a common/fine material, so the Material Promotion averages do not apply).",
+      "Ingredients match: 24272 Pile of Glittering Dust x1, 24273 Pile of Shimmering Dust x1, 50025 x1, 44941 Watchwork Sprocket x50.",
+      "Output 50025 Blade Shard; API Fine CraftingMaterial, icon .../740218.png.",
+      "Production: UNKNOWN_QUANTITY with outputCount 10; the wiki does give the range 10-16 (rarely 50), so 'unknown' hides known numbers.",
+      "Ingredient sources: dusts drop from enemies (have own promotion recipes); Watchwork Sprocket from Sprocket Generator, Glyph of the Watchknight gathering, Aetherblade drops."
+    ],
+    "notes": "Unclear: how to model 'small chance of 50' without a mean. Options: show range 10-16 with a rare 50, or keep UNKNOWN but display the range. No catalogue change made because a mean would have to be invented."
+  }
+]

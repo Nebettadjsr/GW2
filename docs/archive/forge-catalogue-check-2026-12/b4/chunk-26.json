@@ -1,0 +1,870 @@
+[
+ {
+  "unit": "Gold Ingot [MATERIALS]",
+  "recipes": [
+   {
+    "page": "Gold Ingot#recipe2",
+    "served": {
+     "name": "Gold Ingot",
+     "category": "MATERIALS",
+     "outcome": "EXPECTED",
+     "outputCount": 40,
+     "expectedMean": "86.34",
+     "expectedMax": 190,
+     "detailLayout": "COMPACT",
+     "pathLabel": null,
+     "possibleOutputs": [],
+     "categoryIngredients": [],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Gold_Ingot"
+    },
+    "ingredientIdsEmpty": true,
+    "wikiLinkTarget": "Gold Ingot",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [],
+    "sameIngredientsElsewhere": [],
+    "otherTilesSameName": []
+   }
+  ]
+ },
+ {
+  "unit": "Ancient Bone [MATERIALS]",
+  "recipes": [
+   {
+    "page": "Ancient Bone#recipe1",
+    "served": {
+     "name": "Ancient Bone",
+     "category": "MATERIALS",
+     "outcome": "EXPECTED",
+     "outputCount": 5,
+     "expectedMean": "6.91",
+     "expectedMax": 12,
+     "detailLayout": "COMPACT",
+     "pathLabel": null,
+     "possibleOutputs": [],
+     "categoryIngredients": [],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Ancient_Bone"
+    },
+    "ingredientIdsEmpty": true,
+    "wikiLinkTarget": "Ancient Bone",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [],
+    "sameIngredientsElsewhere": [],
+    "otherTilesSameName": []
+   }
+  ]
+ },
+ {
+  "unit": "Hard Wood Plank [MATERIALS]",
+  "recipes": [
+   {
+    "page": "Hard Wood Plank#recipe2",
+    "served": {
+     "name": "Hard Wood Plank",
+     "category": "MATERIALS",
+     "outcome": "EXPECTED",
+     "outputCount": 40,
+     "expectedMean": "86.34",
+     "expectedMax": 190,
+     "detailLayout": "COMPACT",
+     "pathLabel": null,
+     "possibleOutputs": [],
+     "categoryIngredients": [],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Hard_Wood_Plank"
+    },
+    "ingredientIdsEmpty": true,
+    "wikiLinkTarget": "Hard Wood Plank",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [],
+    "sameIngredientsElsewhere": [],
+    "otherTilesSameName": []
+   }
+  ]
+ },
+ {
+  "unit": "Rugged Leather Section [MATERIALS]",
+  "recipes": [
+   {
+    "page": "Rugged Leather Section#recipe1",
+    "served": {
+     "name": "Rugged Leather Section",
+     "category": "MATERIALS",
+     "outcome": "EXPECTED",
+     "outputCount": 40,
+     "expectedMean": "86.34",
+     "expectedMax": 200,
+     "detailLayout": "COMPACT",
+     "pathLabel": null,
+     "possibleOutputs": [],
+     "categoryIngredients": [],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Rugged_Leather_Section"
+    },
+    "ingredientIdsEmpty": true,
+    "wikiLinkTarget": "Rugged Leather Section",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [],
+    "sameIngredientsElsewhere": [],
+    "otherTilesSameName": []
+   }
+  ]
+ },
+ {
+  "unit": "Attuned Mellaggan's Whorl (Infused) [OTHER]",
+  "recipes": [
+   {
+    "page": "Attuned Mellaggan's Whorl (Infused)#recipe1",
+    "served": {
+     "name": "Attuned Mellaggan's Whorl (Infused)",
+     "category": "OTHER",
+     "outcome": "FIXED",
+     "outputCount": 1,
+     "expectedMean": null,
+     "expectedMax": null,
+     "detailLayout": "COMPACT_WITH_STEP",
+     "pathLabel": "From Mellaggan's Whorl (Infused)",
+     "possibleOutputs": [],
+     "categoryIngredients": [],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Attuned_Mellaggan%27s_Whorl_%28Infused%29"
+    },
+    "ingredientIdsEmpty": false,
+    "wikiLinkTarget": "Attuned Mellaggan's Whorl (Infused)",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [
+     {
+      "page": "Attuned Mellaggan's Whorl (Infused)#recipe1",
+      "outputItemId": 71065,
+      "outcome": "FIXED",
+      "pathLabel": "From Mellaggan's Whorl (Infused)"
+     },
+     {
+      "page": "Attuned Mellaggan's Whorl (Infused)#recipe2",
+      "outputItemId": 71065,
+      "outcome": "FIXED",
+      "pathLabel": "From Attuned Mellaggan's Whorl"
+     }
+    ],
+    "sameIngredientsElsewhere": [],
+    "otherTilesSameName": []
+   },
+   {
+    "page": "Attuned Mellaggan's Whorl (Infused)#recipe2",
+    "served": {
+     "name": "Attuned Mellaggan's Whorl (Infused)",
+     "category": "OTHER",
+     "outcome": "FIXED",
+     "outputCount": 1,
+     "expectedMean": null,
+     "expectedMax": null,
+     "detailLayout": "COMPACT_WITH_STEP",
+     "pathLabel": "From Attuned Mellaggan's Whorl",
+     "possibleOutputs": [],
+     "categoryIngredients": [],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Attuned_Mellaggan%27s_Whorl_%28Infused%29"
+    },
+    "ingredientIdsEmpty": false,
+    "wikiLinkTarget": "Attuned Mellaggan's Whorl (Infused)",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [
+     {
+      "page": "Attuned Mellaggan's Whorl (Infused)#recipe1",
+      "outputItemId": 71065,
+      "outcome": "FIXED",
+      "pathLabel": "From Mellaggan's Whorl (Infused)"
+     },
+     {
+      "page": "Attuned Mellaggan's Whorl (Infused)#recipe2",
+      "outputItemId": 71065,
+      "outcome": "FIXED",
+      "pathLabel": "From Attuned Mellaggan's Whorl"
+     }
+    ],
+    "sameIngredientsElsewhere": [],
+    "otherTilesSameName": []
+   }
+  ]
+ },
+ {
+  "unit": "Gift of Infused Gems [OTHER]",
+  "recipes": [
+   {
+    "page": "Gift of Infused Gems#recipe1",
+    "served": {
+     "name": "Gift of Infused Gems",
+     "category": "OTHER",
+     "outcome": "FIXED",
+     "outputCount": 1,
+     "expectedMean": null,
+     "expectedMax": null,
+     "detailLayout": "COMPACT",
+     "pathLabel": "250 × Beryl Orb",
+     "possibleOutputs": [],
+     "categoryIngredients": [],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Gift_of_Infused_Gems"
+    },
+    "ingredientIdsEmpty": false,
+    "wikiLinkTarget": "Gift of Infused Gems",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [
+     {
+      "page": "Gift of Infused Gems#recipe1",
+      "outputItemId": 106975,
+      "outcome": "FIXED",
+      "pathLabel": "250 × Beryl Orb"
+     },
+     {
+      "page": "Gift of Infused Gems#recipe2",
+      "outputItemId": 106975,
+      "outcome": "FIXED",
+      "pathLabel": "250 × Chrysocola Orb"
+     },
+     {
+      "page": "Gift of Infused Gems#recipe3",
+      "outputItemId": 106975,
+      "outcome": "FIXED",
+      "pathLabel": "250 × Emerald Orb"
+     },
+     {
+      "page": "Gift of Infused Gems#recipe4",
+      "outputItemId": 106975,
+      "outcome": "FIXED",
+      "pathLabel": "250 × Opal Orb"
+     },
+     {
+      "page": "Gift of Infused Gems#recipe5",
+      "outputItemId": 106975,
+      "outcome": "FIXED",
+      "pathLabel": "250 × Ruby Orb"
+     },
+     {
+      "page": "Gift of Infused Gems#recipe6",
+      "outputItemId": 106975,
+      "outcome": "FIXED",
+      "pathLabel": "250 × Sapphire Orb"
+     }
+    ],
+    "sameIngredientsElsewhere": [],
+    "otherTilesSameName": []
+   },
+   {
+    "page": "Gift of Infused Gems#recipe2",
+    "served": {
+     "name": "Gift of Infused Gems",
+     "category": "OTHER",
+     "outcome": "FIXED",
+     "outputCount": 1,
+     "expectedMean": null,
+     "expectedMax": null,
+     "detailLayout": "COMPACT",
+     "pathLabel": "250 × Chrysocola Orb",
+     "possibleOutputs": [],
+     "categoryIngredients": [],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Gift_of_Infused_Gems"
+    },
+    "ingredientIdsEmpty": false,
+    "wikiLinkTarget": "Gift of Infused Gems",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [
+     {
+      "page": "Gift of Infused Gems#recipe1",
+      "outputItemId": 106975,
+      "outcome": "FIXED",
+      "pathLabel": "250 × Beryl Orb"
+     },
+     {
+      "page": "Gift of Infused Gems#recipe2",
+      "outputItemId": 106975,
+      "outcome": "FIXED",
+      "pathLabel": "250 × Chrysocola Orb"
+     },
+     {
+      "page": "Gift of Infused Gems#recipe3",
+      "outputItemId": 106975,
+      "outcome": "FIXED",
+      "pathLabel": "250 × Emerald Orb"
+     },
+     {
+      "page": "Gift of Infused Gems#recipe4",
+      "outputItemId": 106975,
+      "outcome": "FIXED",
+      "pathLabel": "250 × Opal Orb"
+     },
+     {
+      "page": "Gift of Infused Gems#recipe5",
+      "outputItemId": 106975,
+      "outcome": "FIXED",
+      "pathLabel": "250 × Ruby Orb"
+     },
+     {
+      "page": "Gift of Infused Gems#recipe6",
+      "outputItemId": 106975,
+      "outcome": "FIXED",
+      "pathLabel": "250 × Sapphire Orb"
+     }
+    ],
+    "sameIngredientsElsewhere": [],
+    "otherTilesSameName": []
+   },
+   {
+    "page": "Gift of Infused Gems#recipe3",
+    "served": {
+     "name": "Gift of Infused Gems",
+     "category": "OTHER",
+     "outcome": "FIXED",
+     "outputCount": 1,
+     "expectedMean": null,
+     "expectedMax": null,
+     "detailLayout": "COMPACT",
+     "pathLabel": "250 × Emerald Orb",
+     "possibleOutputs": [],
+     "categoryIngredients": [],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Gift_of_Infused_Gems"
+    },
+    "ingredientIdsEmpty": false,
+    "wikiLinkTarget": "Gift of Infused Gems",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [
+     {
+      "page": "Gift of Infused Gems#recipe1",
+      "outputItemId": 106975,
+      "outcome": "FIXED",
+      "pathLabel": "250 × Beryl Orb"
+     },
+     {
+      "page": "Gift of Infused Gems#recipe2",
+      "outputItemId": 106975,
+      "outcome": "FIXED",
+      "pathLabel": "250 × Chrysocola Orb"
+     },
+     {
+      "page": "Gift of Infused Gems#recipe3",
+      "outputItemId": 106975,
+      "outcome": "FIXED",
+      "pathLabel": "250 × Emerald Orb"
+     },
+     {
+      "page": "Gift of Infused Gems#recipe4",
+      "outputItemId": 106975,
+      "outcome": "FIXED",
+      "pathLabel": "250 × Opal Orb"
+     },
+     {
+      "page": "Gift of Infused Gems#recipe5",
+      "outputItemId": 106975,
+      "outcome": "FIXED",
+      "pathLabel": "250 × Ruby Orb"
+     },
+     {
+      "page": "Gift of Infused Gems#recipe6",
+      "outputItemId": 106975,
+      "outcome": "FIXED",
+      "pathLabel": "250 × Sapphire Orb"
+     }
+    ],
+    "sameIngredientsElsewhere": [],
+    "otherTilesSameName": []
+   },
+   {
+    "page": "Gift of Infused Gems#recipe4",
+    "served": {
+     "name": "Gift of Infused Gems",
+     "category": "OTHER",
+     "outcome": "FIXED",
+     "outputCount": 1,
+     "expectedMean": null,
+     "expectedMax": null,
+     "detailLayout": "COMPACT",
+     "pathLabel": "250 × Opal Orb",
+     "possibleOutputs": [],
+     "categoryIngredients": [],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Gift_of_Infused_Gems"
+    },
+    "ingredientIdsEmpty": false,
+    "wikiLinkTarget": "Gift of Infused Gems",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [
+     {
+      "page": "Gift of Infused Gems#recipe1",
+      "outputItemId": 106975,
+      "outcome": "FIXED",
+      "pathLabel": "250 × Beryl Orb"
+     },
+     {
+      "page": "Gift of Infused Gems#recipe2",
+      "outputItemId": 106975,
+      "outcome": "FIXED",
+      "pathLabel": "250 × Chrysocola Orb"
+     },
+     {
+      "page": "Gift of Infused Gems#recipe3",
+      "outputItemId": 106975,
+      "outcome": "FIXED",
+      "pathLabel": "250 × Emerald Orb"
+     },
+     {
+      "page": "Gift of Infused Gems#recipe4",
+      "outputItemId": 106975,
+      "outcome": "FIXED",
+      "pathLabel": "250 × Opal Orb"
+     },
+     {
+      "page": "Gift of Infused Gems#recipe5",
+      "outputItemId": 106975,
+      "outcome": "FIXED",
+      "pathLabel": "250 × Ruby Orb"
+     },
+     {
+      "page": "Gift of Infused Gems#recipe6",
+      "outputItemId": 106975,
+      "outcome": "FIXED",
+      "pathLabel": "250 × Sapphire Orb"
+     }
+    ],
+    "sameIngredientsElsewhere": [],
+    "otherTilesSameName": []
+   },
+   {
+    "page": "Gift of Infused Gems#recipe5",
+    "served": {
+     "name": "Gift of Infused Gems",
+     "category": "OTHER",
+     "outcome": "FIXED",
+     "outputCount": 1,
+     "expectedMean": null,
+     "expectedMax": null,
+     "detailLayout": "COMPACT",
+     "pathLabel": "250 × Ruby Orb",
+     "possibleOutputs": [],
+     "categoryIngredients": [],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Gift_of_Infused_Gems"
+    },
+    "ingredientIdsEmpty": false,
+    "wikiLinkTarget": "Gift of Infused Gems",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [
+     {
+      "page": "Gift of Infused Gems#recipe1",
+      "outputItemId": 106975,
+      "outcome": "FIXED",
+      "pathLabel": "250 × Beryl Orb"
+     },
+     {
+      "page": "Gift of Infused Gems#recipe2",
+      "outputItemId": 106975,
+      "outcome": "FIXED",
+      "pathLabel": "250 × Chrysocola Orb"
+     },
+     {
+      "page": "Gift of Infused Gems#recipe3",
+      "outputItemId": 106975,
+      "outcome": "FIXED",
+      "pathLabel": "250 × Emerald Orb"
+     },
+     {
+      "page": "Gift of Infused Gems#recipe4",
+      "outputItemId": 106975,
+      "outcome": "FIXED",
+      "pathLabel": "250 × Opal Orb"
+     },
+     {
+      "page": "Gift of Infused Gems#recipe5",
+      "outputItemId": 106975,
+      "outcome": "FIXED",
+      "pathLabel": "250 × Ruby Orb"
+     },
+     {
+      "page": "Gift of Infused Gems#recipe6",
+      "outputItemId": 106975,
+      "outcome": "FIXED",
+      "pathLabel": "250 × Sapphire Orb"
+     }
+    ],
+    "sameIngredientsElsewhere": [],
+    "otherTilesSameName": []
+   },
+   {
+    "page": "Gift of Infused Gems#recipe6",
+    "served": {
+     "name": "Gift of Infused Gems",
+     "category": "OTHER",
+     "outcome": "FIXED",
+     "outputCount": 1,
+     "expectedMean": null,
+     "expectedMax": null,
+     "detailLayout": "COMPACT",
+     "pathLabel": "250 × Sapphire Orb",
+     "possibleOutputs": [],
+     "categoryIngredients": [],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Gift_of_Infused_Gems"
+    },
+    "ingredientIdsEmpty": false,
+    "wikiLinkTarget": "Gift of Infused Gems",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [
+     {
+      "page": "Gift of Infused Gems#recipe1",
+      "outputItemId": 106975,
+      "outcome": "FIXED",
+      "pathLabel": "250 × Beryl Orb"
+     },
+     {
+      "page": "Gift of Infused Gems#recipe2",
+      "outputItemId": 106975,
+      "outcome": "FIXED",
+      "pathLabel": "250 × Chrysocola Orb"
+     },
+     {
+      "page": "Gift of Infused Gems#recipe3",
+      "outputItemId": 106975,
+      "outcome": "FIXED",
+      "pathLabel": "250 × Emerald Orb"
+     },
+     {
+      "page": "Gift of Infused Gems#recipe4",
+      "outputItemId": 106975,
+      "outcome": "FIXED",
+      "pathLabel": "250 × Opal Orb"
+     },
+     {
+      "page": "Gift of Infused Gems#recipe5",
+      "outputItemId": 106975,
+      "outcome": "FIXED",
+      "pathLabel": "250 × Ruby Orb"
+     },
+     {
+      "page": "Gift of Infused Gems#recipe6",
+      "outputItemId": 106975,
+      "outcome": "FIXED",
+      "pathLabel": "250 × Sapphire Orb"
+     }
+    ],
+    "sameIngredientsElsewhere": [],
+    "otherTilesSameName": []
+   }
+  ]
+ },
+ {
+  "unit": "Endless Plush Griffon Tonic [OTHER]",
+  "recipes": [
+   {
+    "page": "Endless Plush Griffon Tonic#recipe2",
+    "served": {
+     "name": "Endless Plush Griffon Tonic",
+     "category": "OTHER",
+     "outcome": "UNKNOWN_QUANTITY",
+     "outputCount": 1,
+     "expectedMean": null,
+     "expectedMax": null,
+     "detailLayout": "FULL",
+     "pathLabel": null,
+     "possibleOutputs": [],
+     "categoryIngredients": [],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Endless_Plush_Griffon_Tonic"
+    },
+    "ingredientIdsEmpty": false,
+    "wikiLinkTarget": "Endless Plush Griffon Tonic",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [],
+    "sameIngredientsElsewhere": [
+     "Endless Gift Dolyak Tonic#recipe5"
+    ],
+    "otherTilesSameName": []
+   }
+  ]
+ },
+ {
+  "unit": "Endless Princess Doll Tonic [OTHER]",
+  "recipes": [
+   {
+    "page": "Endless Princess Doll Tonic#recipe2",
+    "served": {
+     "name": "Endless Princess Doll Tonic",
+     "category": "OTHER",
+     "outcome": "UNKNOWN_QUANTITY",
+     "outputCount": 1,
+     "expectedMean": null,
+     "expectedMax": null,
+     "detailLayout": "FULL",
+     "pathLabel": null,
+     "possibleOutputs": [],
+     "categoryIngredients": [],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Endless_Princess_Doll_Tonic"
+    },
+    "ingredientIdsEmpty": false,
+    "wikiLinkTarget": "Endless Princess Doll Tonic",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [],
+    "sameIngredientsElsewhere": [
+     "Endless Gift Dolyak Tonic#recipe4"
+    ],
+    "otherTilesSameName": []
+   }
+  ]
+ },
+ {
+  "unit": "Orrax Contained [OTHER]",
+  "recipes": [
+   {
+    "page": "Orrax Contained#recipe1",
+    "served": {
+     "name": "Orrax Contained",
+     "category": "OTHER",
+     "outcome": "FIXED",
+     "outputCount": 1,
+     "expectedMean": null,
+     "expectedMax": null,
+     "detailLayout": "FULL",
+     "pathLabel": "Salmon of Knowledge Backpiece + Askur Camping Cookout Backpiece",
+     "possibleOutputs": [],
+     "categoryIngredients": [],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Orrax_Contained"
+    },
+    "ingredientIdsEmpty": false,
+    "wikiLinkTarget": "Orrax Contained",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [
+     {
+      "page": "Orrax Contained#recipe1",
+      "outputItemId": 104690,
+      "outcome": "FIXED",
+      "pathLabel": "Salmon of Knowledge Backpiece + Askur Camping Cookout Backpiece"
+     },
+     {
+      "page": "Orrax Contained#recipe2",
+      "outputItemId": 104690,
+      "outcome": "FIXED",
+      "pathLabel": "Salmon of Knowledge Backpiece Remnant + Askur Camping Cookout Backpiece Remnant"
+     }
+    ],
+    "sameIngredientsElsewhere": [],
+    "otherTilesSameName": []
+   },
+   {
+    "page": "Orrax Contained#recipe2",
+    "served": {
+     "name": "Orrax Contained",
+     "category": "OTHER",
+     "outcome": "FIXED",
+     "outputCount": 1,
+     "expectedMean": null,
+     "expectedMax": null,
+     "detailLayout": "FULL",
+     "pathLabel": "Salmon of Knowledge Backpiece Remnant + Askur Camping Cookout Backpiece Remnant",
+     "possibleOutputs": [],
+     "categoryIngredients": [],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Orrax_Contained"
+    },
+    "ingredientIdsEmpty": false,
+    "wikiLinkTarget": "Orrax Contained",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [
+     {
+      "page": "Orrax Contained#recipe1",
+      "outputItemId": 104690,
+      "outcome": "FIXED",
+      "pathLabel": "Salmon of Knowledge Backpiece + Askur Camping Cookout Backpiece"
+     },
+     {
+      "page": "Orrax Contained#recipe2",
+      "outputItemId": 104690,
+      "outcome": "FIXED",
+      "pathLabel": "Salmon of Knowledge Backpiece Remnant + Askur Camping Cookout Backpiece Remnant"
+     }
+    ],
+    "sameIngredientsElsewhere": [],
+    "otherTilesSameName": []
+   }
+  ]
+ },
+ {
+  "unit": "Mini Foostivoo the Merry [OTHER]",
+  "recipes": [
+   {
+    "page": "Mini Foostivoo the Merry#recipe1",
+    "served": {
+     "name": "Mini Foostivoo the Merry",
+     "category": "OTHER",
+     "outcome": "FIXED",
+     "outputCount": 1,
+     "expectedMean": null,
+     "expectedMax": null,
+     "detailLayout": "COMPACT",
+     "pathLabel": "3 × Mini Infinirarium + Snow Diamond",
+     "possibleOutputs": [],
+     "categoryIngredients": [],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Mini_Foostivoo_the_Merry"
+    },
+    "ingredientIdsEmpty": false,
+    "wikiLinkTarget": "Mini Foostivoo the Merry",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [
+     {
+      "page": "Mini Foostivoo the Merry#recipe1",
+      "outputItemId": 38047,
+      "outcome": "FIXED",
+      "pathLabel": "3 × Mini Infinirarium + Snow Diamond"
+     },
+     {
+      "page": "Mini Foostivoo the Merry#recipe2",
+      "outputItemId": 38047,
+      "outcome": "FIXED",
+      "pathLabel": "3 × Mini Festive Golem + Snow Diamond"
+     },
+     {
+      "page": "Mini Foostivoo the Merry#recipe3",
+      "outputItemId": 38047,
+      "outcome": "FIXED",
+      "pathLabel": "3 × Mini Snowman + Snow Diamond"
+     },
+     {
+      "page": "Mini Foostivoo the Merry#recipe4",
+      "outputItemId": 38047,
+      "outcome": "FIXED",
+      "pathLabel": "Mini Festive Golem + Mini Snowman + Mini Infinirarium + 250 × Ugly Wool Sweater"
+     }
+    ],
+    "sameIngredientsElsewhere": [],
+    "otherTilesSameName": []
+   },
+   {
+    "page": "Mini Foostivoo the Merry#recipe2",
+    "served": {
+     "name": "Mini Foostivoo the Merry",
+     "category": "OTHER",
+     "outcome": "FIXED",
+     "outputCount": 1,
+     "expectedMean": null,
+     "expectedMax": null,
+     "detailLayout": "COMPACT",
+     "pathLabel": "3 × Mini Festive Golem + Snow Diamond",
+     "possibleOutputs": [],
+     "categoryIngredients": [],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Mini_Foostivoo_the_Merry"
+    },
+    "ingredientIdsEmpty": false,
+    "wikiLinkTarget": "Mini Foostivoo the Merry",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [
+     {
+      "page": "Mini Foostivoo the Merry#recipe1",
+      "outputItemId": 38047,
+      "outcome": "FIXED",
+      "pathLabel": "3 × Mini Infinirarium + Snow Diamond"
+     },
+     {
+      "page": "Mini Foostivoo the Merry#recipe2",
+      "outputItemId": 38047,
+      "outcome": "FIXED",
+      "pathLabel": "3 × Mini Festive Golem + Snow Diamond"
+     },
+     {
+      "page": "Mini Foostivoo the Merry#recipe3",
+      "outputItemId": 38047,
+      "outcome": "FIXED",
+      "pathLabel": "3 × Mini Snowman + Snow Diamond"
+     },
+     {
+      "page": "Mini Foostivoo the Merry#recipe4",
+      "outputItemId": 38047,
+      "outcome": "FIXED",
+      "pathLabel": "Mini Festive Golem + Mini Snowman + Mini Infinirarium + 250 × Ugly Wool Sweater"
+     }
+    ],
+    "sameIngredientsElsewhere": [],
+    "otherTilesSameName": []
+   },
+   {
+    "page": "Mini Foostivoo the Merry#recipe3",
+    "served": {
+     "name": "Mini Foostivoo the Merry",
+     "category": "OTHER",
+     "outcome": "FIXED",
+     "outputCount": 1,
+     "expectedMean": null,
+     "expectedMax": null,
+     "detailLayout": "COMPACT",
+     "pathLabel": "3 × Mini Snowman + Snow Diamond",
+     "possibleOutputs": [],
+     "categoryIngredients": [],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Mini_Foostivoo_the_Merry"
+    },
+    "ingredientIdsEmpty": false,
+    "wikiLinkTarget": "Mini Foostivoo the Merry",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [
+     {
+      "page": "Mini Foostivoo the Merry#recipe1",
+      "outputItemId": 38047,
+      "outcome": "FIXED",
+      "pathLabel": "3 × Mini Infinirarium + Snow Diamond"
+     },
+     {
+      "page": "Mini Foostivoo the Merry#recipe2",
+      "outputItemId": 38047,
+      "outcome": "FIXED",
+      "pathLabel": "3 × Mini Festive Golem + Snow Diamond"
+     },
+     {
+      "page": "Mini Foostivoo the Merry#recipe3",
+      "outputItemId": 38047,
+      "outcome": "FIXED",
+      "pathLabel": "3 × Mini Snowman + Snow Diamond"
+     },
+     {
+      "page": "Mini Foostivoo the Merry#recipe4",
+      "outputItemId": 38047,
+      "outcome": "FIXED",
+      "pathLabel": "Mini Festive Golem + Mini Snowman + Mini Infinirarium + 250 × Ugly Wool Sweater"
+     }
+    ],
+    "sameIngredientsElsewhere": [],
+    "otherTilesSameName": []
+   },
+   {
+    "page": "Mini Foostivoo the Merry#recipe4",
+    "served": {
+     "name": "Mini Foostivoo the Merry",
+     "category": "OTHER",
+     "outcome": "FIXED",
+     "outputCount": 1,
+     "expectedMean": null,
+     "expectedMax": null,
+     "detailLayout": "COMPACT",
+     "pathLabel": "Mini Festive Golem + Mini Snowman + Mini Infinirarium + 250 × Ugly Wool Sweater",
+     "possibleOutputs": [],
+     "categoryIngredients": [],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Mini_Foostivoo_the_Merry"
+    },
+    "ingredientIdsEmpty": false,
+    "wikiLinkTarget": "Mini Foostivoo the Merry",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [
+     {
+      "page": "Mini Foostivoo the Merry#recipe1",
+      "outputItemId": 38047,
+      "outcome": "FIXED",
+      "pathLabel": "3 × Mini Infinirarium + Snow Diamond"
+     },
+     {
+      "page": "Mini Foostivoo the Merry#recipe2",
+      "outputItemId": 38047,
+      "outcome": "FIXED",
+      "pathLabel": "3 × Mini Festive Golem + Snow Diamond"
+     },
+     {
+      "page": "Mini Foostivoo the Merry#recipe3",
+      "outputItemId": 38047,
+      "outcome": "FIXED",
+      "pathLabel": "3 × Mini Snowman + Snow Diamond"
+     },
+     {
+      "page": "Mini Foostivoo the Merry#recipe4",
+      "outputItemId": 38047,
+      "outcome": "FIXED",
+      "pathLabel": "Mini Festive Golem + Mini Snowman + Mini Infinirarium + 250 × Ugly Wool Sweater"
+     }
+    ],
+    "sameIngredientsElsewhere": [],
+    "otherTilesSameName": []
+   }
+  ]
+ }
+]

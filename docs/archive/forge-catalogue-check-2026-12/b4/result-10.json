@@ -1,0 +1,980 @@
+[
+ {
+  "page": "Mystic Facet#recipe1",
+  "kind": "new",
+  "unit": "Mystic Facet [MATERIALS]",
+  "dataVerdict": "fixed",
+  "pageVerdict": "issue",
+  "wikiRevision": 3155720,
+  "proposedLabel": null,
+  "findings": [
+   "D1 revision matches 3155720",
+   "D2 DISCRETE 1 or 5: wiki 'The recipe has a rare chance to output 5 Facets instead of 1.' Recipe template quantity=1, upper quantity=5. Catalogue models it as a range with MIDPOINT mean 3, which is wrong",
+   "D3 wiki 1 Relic + 3x250 Pile of Lucent Crystal; catalogue [89271,750] + category Relic x1: same totals, ok",
+   "D4 Pile of Lucent Crystal TP-tradeable (flags NoSalvage only); Relic is a category ingredient",
+   "D5 not discontinued",
+   "D6 no non-Forge route"
+  ],
+  "pageIssues": [
+   "P6 page shows an expected amount of 3 (midpoint of 1-5); the true expectation is close to 1 with a rare 5. With DISCRETE the page should say '1 (rarely 5)'",
+   "P6 category ingredient 'Relic' (any relic) has no price; wiki gives no specific relic, so the page should say 'any Relic' rather than '?'",
+   "P8 a player would think a Facet run yields about 3 on average; it yields 1 almost always"
+  ],
+  "correctedEntries": [
+   {
+    "page": "Mystic Facet#recipe1",
+    "outputItemId": 101540,
+    "ingredients": [
+     [
+      89271,
+      750
+     ]
+    ],
+    "categoryIngredients": [
+     {
+      "name": "Relic",
+      "count": 1,
+      "wikiPage": "Relic"
+     }
+    ],
+    "outputKind": "DISCRETE",
+    "amounts": [
+     1,
+     5
+    ],
+    "note": "The recipe has a rare chance to output 5 Facets instead of 1."
+   }
+  ],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": null,
+  "nonForgeRoute": null,
+  "notes": "P5 COMPACT fits (Pile of Lucent Crystal is a material-storage item, basic under variant C)."
+ },
+ {
+  "page": "Attuned Healer's Energized Loop (Infused)#recipe1",
+  "kind": "new",
+  "unit": "Attuned Healer's Energized Loop (Infused) [OTHER]",
+  "dataVerdict": "ok",
+  "pageVerdict": "ok",
+  "wikiRevision": 2700680,
+  "proposedLabel": "Attune · Healer's Energized Loop (Infused)",
+  "findings": [
+   "D1 revision matches",
+   "D2 fixed 1 (id 77981; prefix selectable, all healer)",
+   "D3 1 Healer's Energized Loop (Infused) 77955, 1 Agonized Essence 73381, 1 +1 Agony Infusion 49424 (wiki '1 1 Agony Infusion'), 1 Philosopher's Stone 20796: all match",
+   "D4 Agonized Essence leaf with placeholder acquisition (gap); +1 Agony Infusion vendor Fractal Reliquary + TP; Philosopher's Stone vendor Miyani",
+   "D5 none",
+   "D6 none (attuned rings only via Forge)",
+   "P1 siblings differ in the base ring + essence set (infused ring + Agonized Essence vs attuned ring + Mists essences); current labels 'From ...' name the base ring, which tells the difference"
+  ],
+  "pageIssues": [],
+  "correctedEntries": [],
+  "acquisitionGaps": [
+   {
+    "itemId": 73381,
+    "name": "Agonized Essence",
+    "wiki": "Sold by INFUZ-5959 (Mistlock Observatory / Mistlock Sanctuary) for 24 silver coin; requires mastery Agony Channeler (wiki bug note: unlocked after Follows Advice). Catalogue has only an OTHER placeholder."
+   }
+  ],
+  "discontinued": null,
+  "statVariants": null,
+  "nonForgeRoute": null,
+  "notes": "P5 COMPACT_WITH_STEP fits: only the base ring needs a Forge step."
+ },
+ {
+  "page": "Attuned Healer's Energized Loop (Infused)#recipe2",
+  "kind": "new",
+  "unit": "Attuned Healer's Energized Loop (Infused) [OTHER]",
+  "dataVerdict": "ok",
+  "pageVerdict": "ok",
+  "wikiRevision": 2700680,
+  "proposedLabel": "Infuse · Attuned Healer's Energized Loop",
+  "findings": [
+   "D1 revision matches",
+   "D2 fixed 1",
+   "D3 1 Attuned Healer's Energized Loop 77826, 1 Shard of Crystallized Mists Essence 38024, 3 Glob of Coagulated Mists Essence 38023, 5 Vial of Condensed Mists Essence 38014: all match",
+   "D4 no leaves without origin (Mists essences and ring have catalogue recipes)",
+   "D5 none",
+   "D6 none",
+   "P1 see recipe1"
+  ],
+  "pageIssues": [],
+  "correctedEntries": [],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": null,
+  "nonForgeRoute": null,
+  "notes": "P5 COMPACT_WITH_STEP: the attuned ring needs a Forge step; the three Mists essences also have Forge recipes in the catalogue. If they are not counted as material storage under variant C, the page would need FULL; worth a check by whoever applies variant C."
+ },
+ {
+  "page": "Catapult Blueprint#recipe1",
+  "kind": "new",
+  "unit": "Catapult Blueprint [OTHER]",
+  "dataVerdict": "ok",
+  "pageVerdict": "ok",
+  "wikiRevision": 3024749,
+  "proposedLabel": "600 · 3 Pile of Recycled Siege Equipment",
+  "findings": [
+   "D1 revision matches",
+   "D2 fixed 600 (wiki quantity = 600)",
+   "D3 1 Catapult Blueprint + 3 Pile of Recycled Siege Equipment: match",
+   "D4 Pile of Recycled Siege Equipment vendor (Caster/Ogre Hunter/Siege Master/Tlamatini for 250 Catapult Blueprint etc.); Catapult Blueprint is the output itself (cycle)",
+   "D5 none",
+   "D6 Catapult Blueprint also from Flawed Guild Catapult Blueprint, Catapult (schematic) and vendors; Forge recipe is fixed, so no misleading certainty",
+   "P1 siblings differ in ingredient ratio and output (600 vs 200); current labels list the counts, which tells the difference"
+  ],
+  "pageIssues": [],
+  "correctedEntries": [],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": null,
+  "nonForgeRoute": null,
+  "notes": "P5 COMPACT fits."
+ },
+ {
+  "page": "Catapult Blueprint#recipe2",
+  "kind": "new",
+  "unit": "Catapult Blueprint [OTHER]",
+  "dataVerdict": "ok",
+  "pageVerdict": "ok",
+  "wikiRevision": 3024749,
+  "proposedLabel": "200 · 1 Pile of Recycled Siege Equipment",
+  "findings": [
+   "D1 revision matches",
+   "D2 fixed 200 (wiki quantity = 200)",
+   "D3 3 Catapult Blueprint + 1 Pile of Recycled Siege Equipment: match",
+   "D4 as recipe1",
+   "D5 none",
+   "D6 as recipe1"
+  ],
+  "pageIssues": [],
+  "correctedEntries": [],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": null,
+  "nonForgeRoute": null,
+  "notes": "P5 COMPACT fits."
+ },
+ {
+  "page": "Amalgamated Draconic Lodestone#recipe1",
+  "kind": "new",
+  "unit": "Amalgamated Draconic Lodestone [OTHER]",
+  "dataVerdict": "ok",
+  "pageVerdict": "ok",
+  "wikiRevision": 2894244,
+  "proposedLabel": "1 · 10 Mordrem Lodestone",
+  "findings": [
+   "D1 revision matches",
+   "D2 fixed 1",
+   "D3 10 Destroyer Lodestone, 10 Crystal Lodestone, 10 Corrupted Lodestone, 10 Mordrem Lodestone 70842: match",
+   "D4 all TP-tradeable (Mordrem Lodestone has an OTHER placeholder but is TP-tradeable)",
+   "D5 none",
+   "D6 Also crafted (Crafting Component, rating 400, Leatherworker/Armorsmith/Tailor/Artificer/Weaponsmith/Huntsman/Jeweler) from the same 10/10/10/10 ingredients via Recipe: Amalgamated Draconic Lodestone (mordrem) / (putrid). Forge recipe is fixed, so not misleading.",
+   "P1 the four siblings differ in the 4th ingredient (Mordrem Lodestone vs Pile of Putrid Essence) and batch size (1 vs 25). Current labels list all four ingredients: correct but long; the proposed label names just the difference"
+  ],
+  "pageIssues": [],
+  "correctedEntries": [],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": null,
+  "nonForgeRoute": "Also crafted (Crafting Component, rating 400, Leatherworker/Armorsmith/Tailor/Artificer/Weaponsmith/Huntsman/Jeweler) from the same 10/10/10/10 ingredients via Recipe: Amalgamated Draconic Lodestone (mordrem) / (putrid). Forge recipe is fixed, so not misleading.",
+  "notes": "P5 COMPACT fits (lodestones and Putrid Essence are material storage). recipe3/4 numbers are the wiki's recipe-sheet entries, correctly not in the catalogue."
+ },
+ {
+  "page": "Amalgamated Draconic Lodestone#recipe2",
+  "kind": "new",
+  "unit": "Amalgamated Draconic Lodestone [OTHER]",
+  "dataVerdict": "ok",
+  "pageVerdict": "ok",
+  "wikiRevision": 2894244,
+  "proposedLabel": "1 · 10 Pile of Putrid Essence",
+  "findings": [
+   "D1 revision matches",
+   "D2 fixed 1",
+   "D3 10 Destroyer Lodestone, 10 Crystal Lodestone, 10 Corrupted Lodestone, 10 Pile of Putrid Essence 24335: match",
+   "D4 all TP-tradeable (Mordrem Lodestone has an OTHER placeholder but is TP-tradeable)",
+   "D5 none",
+   "D6 Also crafted (Crafting Component, rating 400, Leatherworker/Armorsmith/Tailor/Artificer/Weaponsmith/Huntsman/Jeweler) from the same 10/10/10/10 ingredients via Recipe: Amalgamated Draconic Lodestone (mordrem) / (putrid). Forge recipe is fixed, so not misleading.",
+   "P1 the four siblings differ in the 4th ingredient (Mordrem Lodestone vs Pile of Putrid Essence) and batch size (1 vs 25). Current labels list all four ingredients: correct but long; the proposed label names just the difference"
+  ],
+  "pageIssues": [],
+  "correctedEntries": [],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": null,
+  "nonForgeRoute": "Also crafted (Crafting Component, rating 400, Leatherworker/Armorsmith/Tailor/Artificer/Weaponsmith/Huntsman/Jeweler) from the same 10/10/10/10 ingredients via Recipe: Amalgamated Draconic Lodestone (mordrem) / (putrid). Forge recipe is fixed, so not misleading.",
+  "notes": "P5 COMPACT fits (lodestones and Putrid Essence are material storage). recipe3/4 numbers are the wiki's recipe-sheet entries, correctly not in the catalogue."
+ },
+ {
+  "page": "Amalgamated Draconic Lodestone#recipe5",
+  "kind": "new",
+  "unit": "Amalgamated Draconic Lodestone [OTHER]",
+  "dataVerdict": "ok",
+  "pageVerdict": "ok",
+  "wikiRevision": 2894244,
+  "proposedLabel": "25 · 250 Mordrem Lodestone",
+  "findings": [
+   "D1 revision matches",
+   "D2 fixed 25",
+   "D3 250 Destroyer Lodestone, 250 Crystal Lodestone, 250 Corrupted Lodestone, 250 Mordrem Lodestone 70842: match",
+   "D4 all TP-tradeable (Mordrem Lodestone has an OTHER placeholder but is TP-tradeable)",
+   "D5 none",
+   "D6 Also crafted (Crafting Component, rating 400, Leatherworker/Armorsmith/Tailor/Artificer/Weaponsmith/Huntsman/Jeweler) from the same 10/10/10/10 ingredients via Recipe: Amalgamated Draconic Lodestone (mordrem) / (putrid). Forge recipe is fixed, so not misleading.",
+   "P1 the four siblings differ in the 4th ingredient (Mordrem Lodestone vs Pile of Putrid Essence) and batch size (1 vs 25). Current labels list all four ingredients: correct but long; the proposed label names just the difference"
+  ],
+  "pageIssues": [],
+  "correctedEntries": [],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": null,
+  "nonForgeRoute": "Also crafted (Crafting Component, rating 400, Leatherworker/Armorsmith/Tailor/Artificer/Weaponsmith/Huntsman/Jeweler) from the same 10/10/10/10 ingredients via Recipe: Amalgamated Draconic Lodestone (mordrem) / (putrid). Forge recipe is fixed, so not misleading.",
+  "notes": "P5 COMPACT fits (lodestones and Putrid Essence are material storage). recipe3/4 numbers are the wiki's recipe-sheet entries, correctly not in the catalogue."
+ },
+ {
+  "page": "Amalgamated Draconic Lodestone#recipe6",
+  "kind": "new",
+  "unit": "Amalgamated Draconic Lodestone [OTHER]",
+  "dataVerdict": "ok",
+  "pageVerdict": "ok",
+  "wikiRevision": 2894244,
+  "proposedLabel": "25 · 250 Pile of Putrid Essence",
+  "findings": [
+   "D1 revision matches",
+   "D2 fixed 25",
+   "D3 250 Destroyer Lodestone, 250 Crystal Lodestone, 250 Corrupted Lodestone, 250 Pile of Putrid Essence 24335: match",
+   "D4 all TP-tradeable (Mordrem Lodestone has an OTHER placeholder but is TP-tradeable)",
+   "D5 none",
+   "D6 Also crafted (Crafting Component, rating 400, Leatherworker/Armorsmith/Tailor/Artificer/Weaponsmith/Huntsman/Jeweler) from the same 10/10/10/10 ingredients via Recipe: Amalgamated Draconic Lodestone (mordrem) / (putrid). Forge recipe is fixed, so not misleading.",
+   "P1 the four siblings differ in the 4th ingredient (Mordrem Lodestone vs Pile of Putrid Essence) and batch size (1 vs 25). Current labels list all four ingredients: correct but long; the proposed label names just the difference"
+  ],
+  "pageIssues": [],
+  "correctedEntries": [],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": null,
+  "nonForgeRoute": "Also crafted (Crafting Component, rating 400, Leatherworker/Armorsmith/Tailor/Artificer/Weaponsmith/Huntsman/Jeweler) from the same 10/10/10/10 ingredients via Recipe: Amalgamated Draconic Lodestone (mordrem) / (putrid). Forge recipe is fixed, so not misleading.",
+  "notes": "P5 COMPACT fits (lodestones and Putrid Essence are material storage). recipe3/4 numbers are the wiki's recipe-sheet entries, correctly not in the catalogue."
+ },
+ {
+  "page": "Attuned Crystalline Band (Infused)#recipe1",
+  "kind": "new",
+  "unit": "Attuned Crystalline Band (Infused) [OTHER]",
+  "dataVerdict": "ok",
+  "pageVerdict": "ok",
+  "wikiRevision": 2809838,
+  "proposedLabel": "Attune · Crystalline Band (Infused)",
+  "findings": [
+   "D1 revision matches",
+   "D2 fixed 1 (id 76024, Berserker)",
+   "D3 1 Crystalline Band (Infused) 37096, 1 Agonized Essence, 1 +1 Agony Infusion, 1 Philosopher's Stone: match",
+   "D4 Agonized Essence placeholder (gap)",
+   "D5 none",
+   "D6 none",
+   "P1 labels name the base ring, which tells the difference"
+  ],
+  "pageIssues": [],
+  "correctedEntries": [],
+  "acquisitionGaps": [
+   {
+    "itemId": 73381,
+    "name": "Agonized Essence",
+    "wiki": "Sold by INFUZ-5959 (Mistlock Observatory / Mistlock Sanctuary) for 24 silver coin; requires mastery Agony Channeler (wiki bug note: unlocked after Follows Advice). Catalogue has only an OTHER placeholder."
+   }
+  ],
+  "discontinued": null,
+  "statVariants": null,
+  "nonForgeRoute": null,
+  "notes": "P5 COMPACT_WITH_STEP fits."
+ },
+ {
+  "page": "Attuned Crystalline Band (Infused)#recipe2",
+  "kind": "new",
+  "unit": "Attuned Crystalline Band (Infused) [OTHER]",
+  "dataVerdict": "ok",
+  "pageVerdict": "ok",
+  "wikiRevision": 2809838,
+  "proposedLabel": "Infuse · Attuned Crystalline Band",
+  "findings": [
+   "D1 revision matches",
+   "D2 fixed 1",
+   "D3 1 Attuned Crystalline Band 74440, 1 Shard 38024, 3 Glob 38023, 5 Vial 38014: match",
+   "D4 none",
+   "D5 none",
+   "D6 none"
+  ],
+  "pageIssues": [],
+  "correctedEntries": [],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": null,
+  "nonForgeRoute": null,
+  "notes": "Same variant-C caveat on the Mists essences as Attuned Healer's Energized Loop (Infused)#recipe2."
+ },
+ {
+  "page": "Corrupted Lodestone#recipe1",
+  "kind": "new",
+  "unit": "Corrupted Lodestone [MATERIALS]",
+  "dataVerdict": "ok",
+  "pageVerdict": "ok",
+  "wikiRevision": 2661018,
+  "proposedLabel": "Coin · 1 Bottle of Elonian Wine",
+  "findings": [
+   "D1 revision matches",
+   "D2 fixed 1 (Promotion, no quantity on wiki)",
+   "D3 2 Corrupted Core, 1 Bottle of Elonian Wine 19663 (Miyani, 25 silver), 1 Pile of Crystalline Dust, 1 Mystic Crystal: match",
+   "D4 all have origins",
+   "D5 none",
+   "D6 none (drops/chests only, not a crafting route)",
+   "P1 siblings differ only in Bottle of Elonian Wine vs Mystic Binding Agent; current labels name that ingredient, which tells the difference"
+  ],
+  "pageIssues": [],
+  "correctedEntries": [],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": null,
+  "nonForgeRoute": null,
+  "notes": "P5 COMPACT fits (Corrupted Core is material storage)."
+ },
+ {
+  "page": "Corrupted Lodestone#recipe2",
+  "kind": "new",
+  "unit": "Corrupted Lodestone [MATERIALS]",
+  "dataVerdict": "ok",
+  "pageVerdict": "ok",
+  "wikiRevision": 2661018,
+  "proposedLabel": "Laurel · 1 Mystic Binding Agent",
+  "findings": [
+   "D1 revision matches",
+   "D2 fixed 1 (Promotion, no quantity on wiki)",
+   "D3 2 Corrupted Core, 1 Mystic Binding Agent 39125 (laurel vendor), 1 Pile of Crystalline Dust, 1 Mystic Crystal: match",
+   "D4 all have origins",
+   "D5 none",
+   "D6 none (drops/chests only, not a crafting route)",
+   "P1 siblings differ only in Bottle of Elonian Wine vs Mystic Binding Agent; current labels name that ingredient, which tells the difference"
+  ],
+  "pageIssues": [],
+  "correctedEntries": [],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": null,
+  "nonForgeRoute": null,
+  "notes": "P5 COMPACT fits (Corrupted Core is material storage)."
+ },
+ {
+  "page": "Resilient 9 Agony Infusion#recipe1",
+  "kind": "new",
+  "unit": "Resilient +9 Agony Infusion [OTHER]",
+  "dataVerdict": "ok",
+  "pageVerdict": "issue",
+  "wikiRevision": 2972311,
+  "proposedLabel": "From Mighty · 1 Mighty +9 Agony Infusion",
+  "findings": [
+   "D1 revision matches",
+   "D2 fixed 1",
+   "D3 2 Integrated Fractal Matrix 79230, 25 Armored Scale 24289, 1 Anthology of Heroes 69953, 1 Mighty +9 Agony Infusion 37131: match",
+   "D4 Integrated Fractal Matrix vendor BLING-9009; Anthology of Heroes vendor Miyani; material TP-tradeable",
+   "D5 none (historical Versatile recipe correctly excluded)",
+   "D6 Stat +9 infusions are sold by INFUZ-5959 (Mistlock Observatory/Sanctuary) for 3 +9 Agony Infusion + 20 Integrated Fractal Matrix, or 2 <stat> +7 Agony Infusion + 6 +7 Agony Infusion (checked on the Resilient and Mystical pages). The Forge recipe is a fixed conversion, so not misleading.",
+   "P1 siblings differ only in which stat +9 infusion is converted; current label names it, which tells the difference",
+   "P3 'X +9 Agony Infusion' redirects to 'X 9 Agony Infusion': same page, spelling variant"
+  ],
+  "pageIssues": [
+   "P5 FULL does not fit under variant C: the only crafted ingredient is the other stat +9 infusion, whose Forge recipes are conversions from yet other +9 infusions (a cycle), so it does not count; the page should be COMPACT and show 'buy from INFUZ-5959' for the input infusion",
+   "P8 a player sees a multi-step crafting tree for what is a one-throw stat swap of an infusion they already own"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [
+   {
+    "itemId": 37131,
+    "name": "Mighty +9 Agony Infusion",
+    "wiki": "Not a leaf (cycle of Forge conversions), but its catalogue acquisition is empty while the wiki gives vendor INFUZ-5959: 3 +9 Agony Infusion + 20 Integrated Fractal Matrix, or 2 Mighty +7 Agony Infusion + 6 +7 Agony Infusion"
+   }
+  ],
+  "discontinued": null,
+  "statVariants": null,
+  "nonForgeRoute": "Stat +9 infusions are sold by INFUZ-5959 (Mistlock Observatory/Sanctuary) for 3 +9 Agony Infusion + 20 Integrated Fractal Matrix, or 2 <stat> +7 Agony Infusion + 6 +7 Agony Infusion (checked on the Resilient and Mystical pages). The Forge recipe is a fixed conversion, so not misleading.",
+  "notes": ""
+ },
+ {
+  "page": "Resilient 9 Agony Infusion#recipe2",
+  "kind": "new",
+  "unit": "Resilient +9 Agony Infusion [OTHER]",
+  "dataVerdict": "ok",
+  "pageVerdict": "issue",
+  "wikiRevision": 2972311,
+  "proposedLabel": "From Precise · 1 Precise +9 Agony Infusion",
+  "findings": [
+   "D1 revision matches",
+   "D2 fixed 1",
+   "D3 2 Integrated Fractal Matrix 79230, 25 Armored Scale 24289, 1 Anthology of Heroes 69953, 1 Precise +9 Agony Infusion 37132: match",
+   "D4 Integrated Fractal Matrix vendor BLING-9009; Anthology of Heroes vendor Miyani; material TP-tradeable",
+   "D5 none (historical Versatile recipe correctly excluded)",
+   "D6 Stat +9 infusions are sold by INFUZ-5959 (Mistlock Observatory/Sanctuary) for 3 +9 Agony Infusion + 20 Integrated Fractal Matrix, or 2 <stat> +7 Agony Infusion + 6 +7 Agony Infusion (checked on the Resilient and Mystical pages). The Forge recipe is a fixed conversion, so not misleading.",
+   "P1 siblings differ only in which stat +9 infusion is converted; current label names it, which tells the difference",
+   "P3 'X +9 Agony Infusion' redirects to 'X 9 Agony Infusion': same page, spelling variant"
+  ],
+  "pageIssues": [
+   "P5 FULL does not fit under variant C: the only crafted ingredient is the other stat +9 infusion, whose Forge recipes are conversions from yet other +9 infusions (a cycle), so it does not count; the page should be COMPACT and show 'buy from INFUZ-5959' for the input infusion",
+   "P8 a player sees a multi-step crafting tree for what is a one-throw stat swap of an infusion they already own"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [
+   {
+    "itemId": 37132,
+    "name": "Precise +9 Agony Infusion",
+    "wiki": "Not a leaf (cycle of Forge conversions), but its catalogue acquisition is empty while the wiki gives vendor INFUZ-5959: 3 +9 Agony Infusion + 20 Integrated Fractal Matrix, or 2 Precise +7 Agony Infusion + 6 +7 Agony Infusion"
+   }
+  ],
+  "discontinued": null,
+  "statVariants": null,
+  "nonForgeRoute": "Stat +9 infusions are sold by INFUZ-5959 (Mistlock Observatory/Sanctuary) for 3 +9 Agony Infusion + 20 Integrated Fractal Matrix, or 2 <stat> +7 Agony Infusion + 6 +7 Agony Infusion (checked on the Resilient and Mystical pages). The Forge recipe is a fixed conversion, so not misleading.",
+  "notes": ""
+ },
+ {
+  "page": "Resilient 9 Agony Infusion#recipe3",
+  "kind": "new",
+  "unit": "Resilient +9 Agony Infusion [OTHER]",
+  "dataVerdict": "ok",
+  "pageVerdict": "issue",
+  "wikiRevision": 2972311,
+  "proposedLabel": "From Malign · 1 Malign +9 Agony Infusion",
+  "findings": [
+   "D1 revision matches",
+   "D2 fixed 1",
+   "D3 2 Integrated Fractal Matrix 79230, 25 Armored Scale 24289, 1 Anthology of Heroes 69953, 1 Malign +9 Agony Infusion 37130: match",
+   "D4 Integrated Fractal Matrix vendor BLING-9009; Anthology of Heroes vendor Miyani; material TP-tradeable",
+   "D5 none (historical Versatile recipe correctly excluded)",
+   "D6 Stat +9 infusions are sold by INFUZ-5959 (Mistlock Observatory/Sanctuary) for 3 +9 Agony Infusion + 20 Integrated Fractal Matrix, or 2 <stat> +7 Agony Infusion + 6 +7 Agony Infusion (checked on the Resilient and Mystical pages). The Forge recipe is a fixed conversion, so not misleading.",
+   "P1 siblings differ only in which stat +9 infusion is converted; current label names it, which tells the difference",
+   "P3 'X +9 Agony Infusion' redirects to 'X 9 Agony Infusion': same page, spelling variant"
+  ],
+  "pageIssues": [
+   "P5 FULL does not fit under variant C: the only crafted ingredient is the other stat +9 infusion, whose Forge recipes are conversions from yet other +9 infusions (a cycle), so it does not count; the page should be COMPACT and show 'buy from INFUZ-5959' for the input infusion",
+   "P8 a player sees a multi-step crafting tree for what is a one-throw stat swap of an infusion they already own"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [
+   {
+    "itemId": 37130,
+    "name": "Malign +9 Agony Infusion",
+    "wiki": "Not a leaf (cycle of Forge conversions), but its catalogue acquisition is empty while the wiki gives vendor INFUZ-5959: 3 +9 Agony Infusion + 20 Integrated Fractal Matrix, or 2 Malign +7 Agony Infusion + 6 +7 Agony Infusion"
+   }
+  ],
+  "discontinued": null,
+  "statVariants": null,
+  "nonForgeRoute": "Stat +9 infusions are sold by INFUZ-5959 (Mistlock Observatory/Sanctuary) for 3 +9 Agony Infusion + 20 Integrated Fractal Matrix, or 2 <stat> +7 Agony Infusion + 6 +7 Agony Infusion (checked on the Resilient and Mystical pages). The Forge recipe is a fixed conversion, so not misleading.",
+  "notes": ""
+ },
+ {
+  "page": "Resilient 9 Agony Infusion#recipe4",
+  "kind": "new",
+  "unit": "Resilient +9 Agony Infusion [OTHER]",
+  "dataVerdict": "ok",
+  "pageVerdict": "issue",
+  "wikiRevision": 2972311,
+  "proposedLabel": "From Vital · 1 Vital +9 Agony Infusion",
+  "findings": [
+   "D1 revision matches",
+   "D2 fixed 1",
+   "D3 2 Integrated Fractal Matrix 79230, 25 Armored Scale 24289, 1 Anthology of Heroes 69953, 1 Vital +9 Agony Infusion 37136: match",
+   "D4 Integrated Fractal Matrix vendor BLING-9009; Anthology of Heroes vendor Miyani; material TP-tradeable",
+   "D5 none (historical Versatile recipe correctly excluded)",
+   "D6 Stat +9 infusions are sold by INFUZ-5959 (Mistlock Observatory/Sanctuary) for 3 +9 Agony Infusion + 20 Integrated Fractal Matrix, or 2 <stat> +7 Agony Infusion + 6 +7 Agony Infusion (checked on the Resilient and Mystical pages). The Forge recipe is a fixed conversion, so not misleading.",
+   "P1 siblings differ only in which stat +9 infusion is converted; current label names it, which tells the difference",
+   "P3 'X +9 Agony Infusion' redirects to 'X 9 Agony Infusion': same page, spelling variant"
+  ],
+  "pageIssues": [
+   "P5 FULL does not fit under variant C: the only crafted ingredient is the other stat +9 infusion, whose Forge recipes are conversions from yet other +9 infusions (a cycle), so it does not count; the page should be COMPACT and show 'buy from INFUZ-5959' for the input infusion",
+   "P8 a player sees a multi-step crafting tree for what is a one-throw stat swap of an infusion they already own"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [
+   {
+    "itemId": 37136,
+    "name": "Vital +9 Agony Infusion",
+    "wiki": "Not a leaf (cycle of Forge conversions), but its catalogue acquisition is empty while the wiki gives vendor INFUZ-5959: 3 +9 Agony Infusion + 20 Integrated Fractal Matrix, or 2 Vital +7 Agony Infusion + 6 +7 Agony Infusion"
+   }
+  ],
+  "discontinued": null,
+  "statVariants": null,
+  "nonForgeRoute": "Stat +9 infusions are sold by INFUZ-5959 (Mistlock Observatory/Sanctuary) for 3 +9 Agony Infusion + 20 Integrated Fractal Matrix, or 2 <stat> +7 Agony Infusion + 6 +7 Agony Infusion (checked on the Resilient and Mystical pages). The Forge recipe is a fixed conversion, so not misleading.",
+  "notes": ""
+ },
+ {
+  "page": "Resilient 9 Agony Infusion#recipe5",
+  "kind": "new",
+  "unit": "Resilient +9 Agony Infusion [OTHER]",
+  "dataVerdict": "ok",
+  "pageVerdict": "issue",
+  "wikiRevision": 2972311,
+  "proposedLabel": "From Healing · 1 Healing +9 Agony Infusion",
+  "findings": [
+   "D1 revision matches",
+   "D2 fixed 1",
+   "D3 2 Integrated Fractal Matrix 79230, 25 Armored Scale 24289, 1 Anthology of Heroes 69953, 1 Healing +9 Agony Infusion 37125: match",
+   "D4 Integrated Fractal Matrix vendor BLING-9009; Anthology of Heroes vendor Miyani; material TP-tradeable",
+   "D5 none (historical Versatile recipe correctly excluded)",
+   "D6 Stat +9 infusions are sold by INFUZ-5959 (Mistlock Observatory/Sanctuary) for 3 +9 Agony Infusion + 20 Integrated Fractal Matrix, or 2 <stat> +7 Agony Infusion + 6 +7 Agony Infusion (checked on the Resilient and Mystical pages). The Forge recipe is a fixed conversion, so not misleading.",
+   "P1 siblings differ only in which stat +9 infusion is converted; current label names it, which tells the difference",
+   "P3 'X +9 Agony Infusion' redirects to 'X 9 Agony Infusion': same page, spelling variant"
+  ],
+  "pageIssues": [
+   "P5 FULL does not fit under variant C: the only crafted ingredient is the other stat +9 infusion, whose Forge recipes are conversions from yet other +9 infusions (a cycle), so it does not count; the page should be COMPACT and show 'buy from INFUZ-5959' for the input infusion",
+   "P8 a player sees a multi-step crafting tree for what is a one-throw stat swap of an infusion they already own"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [
+   {
+    "itemId": 37125,
+    "name": "Healing +9 Agony Infusion",
+    "wiki": "Not a leaf (cycle of Forge conversions), but its catalogue acquisition is empty while the wiki gives vendor INFUZ-5959: 3 +9 Agony Infusion + 20 Integrated Fractal Matrix, or 2 Healing +7 Agony Infusion + 6 +7 Agony Infusion"
+   }
+  ],
+  "discontinued": null,
+  "statVariants": null,
+  "nonForgeRoute": "Stat +9 infusions are sold by INFUZ-5959 (Mistlock Observatory/Sanctuary) for 3 +9 Agony Infusion + 20 Integrated Fractal Matrix, or 2 <stat> +7 Agony Infusion + 6 +7 Agony Infusion (checked on the Resilient and Mystical pages). The Forge recipe is a fixed conversion, so not misleading.",
+  "notes": ""
+ },
+ {
+  "page": "Resilient 9 Agony Infusion#recipe6",
+  "kind": "new",
+  "unit": "Resilient +9 Agony Infusion [OTHER]",
+  "dataVerdict": "ok",
+  "pageVerdict": "issue",
+  "wikiRevision": 2972311,
+  "proposedLabel": "From Mystical · 1 Mystical +9 Agony Infusion",
+  "findings": [
+   "D1 revision matches",
+   "D2 fixed 1",
+   "D3 2 Integrated Fractal Matrix 79230, 25 Armored Scale 24289, 1 Anthology of Heroes 69953, 1 Mystical +9 Agony Infusion 86180: match",
+   "D4 Integrated Fractal Matrix vendor BLING-9009; Anthology of Heroes vendor Miyani; material TP-tradeable",
+   "D5 none (historical Versatile recipe correctly excluded)",
+   "D6 Stat +9 infusions are sold by INFUZ-5959 (Mistlock Observatory/Sanctuary) for 3 +9 Agony Infusion + 20 Integrated Fractal Matrix, or 2 <stat> +7 Agony Infusion + 6 +7 Agony Infusion (checked on the Resilient and Mystical pages). The Forge recipe is a fixed conversion, so not misleading.",
+   "P1 siblings differ only in which stat +9 infusion is converted; current label names it, which tells the difference",
+   "P3 'X +9 Agony Infusion' redirects to 'X 9 Agony Infusion': same page, spelling variant"
+  ],
+  "pageIssues": [
+   "P5 FULL does not fit under variant C: the only crafted ingredient is the other stat +9 infusion, whose Forge recipes are conversions from yet other +9 infusions (a cycle), so it does not count; the page should be COMPACT and show 'buy from INFUZ-5959' for the input infusion",
+   "P8 a player sees a multi-step crafting tree for what is a one-throw stat swap of an infusion they already own"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [
+   {
+    "itemId": 86180,
+    "name": "Mystical +9 Agony Infusion",
+    "wiki": "Not a leaf (cycle of Forge conversions), but its catalogue acquisition is empty while the wiki gives vendor INFUZ-5959: 3 +9 Agony Infusion + 20 Integrated Fractal Matrix, or 2 Mystical +7 Agony Infusion + 6 +7 Agony Infusion"
+   }
+  ],
+  "discontinued": null,
+  "statVariants": null,
+  "nonForgeRoute": "Stat +9 infusions are sold by INFUZ-5959 (Mistlock Observatory/Sanctuary) for 3 +9 Agony Infusion + 20 Integrated Fractal Matrix, or 2 <stat> +7 Agony Infusion + 6 +7 Agony Infusion (checked on the Resilient and Mystical pages). The Forge recipe is a fixed conversion, so not misleading.",
+  "notes": ""
+ },
+ {
+  "page": "Resilient 9 Agony Infusion#recipe7",
+  "kind": "new",
+  "unit": "Resilient +9 Agony Infusion [OTHER]",
+  "dataVerdict": "ok",
+  "pageVerdict": "issue",
+  "wikiRevision": 2972311,
+  "proposedLabel": "From Spiteful · 1 Spiteful +9 Agony Infusion",
+  "findings": [
+   "D1 revision matches",
+   "D2 fixed 1",
+   "D3 2 Integrated Fractal Matrix 79230, 25 Armored Scale 24289, 1 Anthology of Heroes 69953, 1 Spiteful +9 Agony Infusion 86113: match",
+   "D4 Integrated Fractal Matrix vendor BLING-9009; Anthology of Heroes vendor Miyani; material TP-tradeable",
+   "D5 none (historical Versatile recipe correctly excluded)",
+   "D6 Stat +9 infusions are sold by INFUZ-5959 (Mistlock Observatory/Sanctuary) for 3 +9 Agony Infusion + 20 Integrated Fractal Matrix, or 2 <stat> +7 Agony Infusion + 6 +7 Agony Infusion (checked on the Resilient and Mystical pages). The Forge recipe is a fixed conversion, so not misleading.",
+   "P1 siblings differ only in which stat +9 infusion is converted; current label names it, which tells the difference",
+   "P3 'X +9 Agony Infusion' redirects to 'X 9 Agony Infusion': same page, spelling variant"
+  ],
+  "pageIssues": [
+   "P5 FULL does not fit under variant C: the only crafted ingredient is the other stat +9 infusion, whose Forge recipes are conversions from yet other +9 infusions (a cycle), so it does not count; the page should be COMPACT and show 'buy from INFUZ-5959' for the input infusion",
+   "P8 a player sees a multi-step crafting tree for what is a one-throw stat swap of an infusion they already own"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [
+   {
+    "itemId": 86113,
+    "name": "Spiteful +9 Agony Infusion",
+    "wiki": "Not a leaf (cycle of Forge conversions), but its catalogue acquisition is empty while the wiki gives vendor INFUZ-5959: 3 +9 Agony Infusion + 20 Integrated Fractal Matrix, or 2 Spiteful +7 Agony Infusion + 6 +7 Agony Infusion"
+   }
+  ],
+  "discontinued": null,
+  "statVariants": null,
+  "nonForgeRoute": "Stat +9 infusions are sold by INFUZ-5959 (Mistlock Observatory/Sanctuary) for 3 +9 Agony Infusion + 20 Integrated Fractal Matrix, or 2 <stat> +7 Agony Infusion + 6 +7 Agony Infusion (checked on the Resilient and Mystical pages). The Forge recipe is a fixed conversion, so not misleading.",
+  "notes": ""
+ },
+ {
+  "page": "Malign 9 Agony Infusion#recipe1",
+  "kind": "new",
+  "unit": "Malign +9 Agony Infusion [OTHER]",
+  "dataVerdict": "ok",
+  "pageVerdict": "issue",
+  "wikiRevision": 3099486,
+  "proposedLabel": "From Mighty · 1 Mighty +9 Agony Infusion",
+  "findings": [
+   "D1 revision matches",
+   "D2 fixed 1",
+   "D3 2 Integrated Fractal Matrix 79230, 25 Powerful Venom Sac 24283, 1 Anthology of Heroes 69953, 1 Mighty +9 Agony Infusion 37131: match",
+   "D4 Integrated Fractal Matrix vendor BLING-9009; Anthology of Heroes vendor Miyani; material TP-tradeable",
+   "D5 none (historical Versatile recipe correctly excluded)",
+   "D6 Stat +9 infusions are sold by INFUZ-5959 (Mistlock Observatory/Sanctuary) for 3 +9 Agony Infusion + 20 Integrated Fractal Matrix, or 2 <stat> +7 Agony Infusion + 6 +7 Agony Infusion (checked on the Resilient and Mystical pages). The Forge recipe is a fixed conversion, so not misleading.",
+   "P1 siblings differ only in which stat +9 infusion is converted; current label names it, which tells the difference",
+   "P3 'X +9 Agony Infusion' redirects to 'X 9 Agony Infusion': same page, spelling variant"
+  ],
+  "pageIssues": [
+   "P5 FULL does not fit under variant C: the only crafted ingredient is the other stat +9 infusion, whose Forge recipes are conversions from yet other +9 infusions (a cycle), so it does not count; the page should be COMPACT and show 'buy from INFUZ-5959' for the input infusion",
+   "P8 a player sees a multi-step crafting tree for what is a one-throw stat swap of an infusion they already own"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [
+   {
+    "itemId": 37131,
+    "name": "Mighty +9 Agony Infusion",
+    "wiki": "Not a leaf (cycle of Forge conversions), but its catalogue acquisition is empty while the wiki gives vendor INFUZ-5959: 3 +9 Agony Infusion + 20 Integrated Fractal Matrix, or 2 Mighty +7 Agony Infusion + 6 +7 Agony Infusion"
+   }
+  ],
+  "discontinued": null,
+  "statVariants": null,
+  "nonForgeRoute": "Stat +9 infusions are sold by INFUZ-5959 (Mistlock Observatory/Sanctuary) for 3 +9 Agony Infusion + 20 Integrated Fractal Matrix, or 2 <stat> +7 Agony Infusion + 6 +7 Agony Infusion (checked on the Resilient and Mystical pages). The Forge recipe is a fixed conversion, so not misleading.",
+  "notes": ""
+ },
+ {
+  "page": "Malign 9 Agony Infusion#recipe2",
+  "kind": "new",
+  "unit": "Malign +9 Agony Infusion [OTHER]",
+  "dataVerdict": "ok",
+  "pageVerdict": "issue",
+  "wikiRevision": 3099486,
+  "proposedLabel": "From Precise · 1 Precise +9 Agony Infusion",
+  "findings": [
+   "D1 revision matches",
+   "D2 fixed 1",
+   "D3 2 Integrated Fractal Matrix 79230, 25 Powerful Venom Sac 24283, 1 Anthology of Heroes 69953, 1 Precise +9 Agony Infusion 37132: match",
+   "D4 Integrated Fractal Matrix vendor BLING-9009; Anthology of Heroes vendor Miyani; material TP-tradeable",
+   "D5 none (historical Versatile recipe correctly excluded)",
+   "D6 Stat +9 infusions are sold by INFUZ-5959 (Mistlock Observatory/Sanctuary) for 3 +9 Agony Infusion + 20 Integrated Fractal Matrix, or 2 <stat> +7 Agony Infusion + 6 +7 Agony Infusion (checked on the Resilient and Mystical pages). The Forge recipe is a fixed conversion, so not misleading.",
+   "P1 siblings differ only in which stat +9 infusion is converted; current label names it, which tells the difference",
+   "P3 'X +9 Agony Infusion' redirects to 'X 9 Agony Infusion': same page, spelling variant"
+  ],
+  "pageIssues": [
+   "P5 FULL does not fit under variant C: the only crafted ingredient is the other stat +9 infusion, whose Forge recipes are conversions from yet other +9 infusions (a cycle), so it does not count; the page should be COMPACT and show 'buy from INFUZ-5959' for the input infusion",
+   "P8 a player sees a multi-step crafting tree for what is a one-throw stat swap of an infusion they already own"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [
+   {
+    "itemId": 37132,
+    "name": "Precise +9 Agony Infusion",
+    "wiki": "Not a leaf (cycle of Forge conversions), but its catalogue acquisition is empty while the wiki gives vendor INFUZ-5959: 3 +9 Agony Infusion + 20 Integrated Fractal Matrix, or 2 Precise +7 Agony Infusion + 6 +7 Agony Infusion"
+   }
+  ],
+  "discontinued": null,
+  "statVariants": null,
+  "nonForgeRoute": "Stat +9 infusions are sold by INFUZ-5959 (Mistlock Observatory/Sanctuary) for 3 +9 Agony Infusion + 20 Integrated Fractal Matrix, or 2 <stat> +7 Agony Infusion + 6 +7 Agony Infusion (checked on the Resilient and Mystical pages). The Forge recipe is a fixed conversion, so not misleading.",
+  "notes": ""
+ },
+ {
+  "page": "Malign 9 Agony Infusion#recipe3",
+  "kind": "new",
+  "unit": "Malign +9 Agony Infusion [OTHER]",
+  "dataVerdict": "ok",
+  "pageVerdict": "issue",
+  "wikiRevision": 3099486,
+  "proposedLabel": "From Resilient · 1 Resilient +9 Agony Infusion",
+  "findings": [
+   "D1 revision matches",
+   "D2 fixed 1",
+   "D3 2 Integrated Fractal Matrix 79230, 25 Powerful Venom Sac 24283, 1 Anthology of Heroes 69953, 1 Resilient +9 Agony Infusion 37135: match",
+   "D4 Integrated Fractal Matrix vendor BLING-9009; Anthology of Heroes vendor Miyani; material TP-tradeable",
+   "D5 none (historical Versatile recipe correctly excluded)",
+   "D6 Stat +9 infusions are sold by INFUZ-5959 (Mistlock Observatory/Sanctuary) for 3 +9 Agony Infusion + 20 Integrated Fractal Matrix, or 2 <stat> +7 Agony Infusion + 6 +7 Agony Infusion (checked on the Resilient and Mystical pages). The Forge recipe is a fixed conversion, so not misleading.",
+   "P1 siblings differ only in which stat +9 infusion is converted; current label names it, which tells the difference",
+   "P3 'X +9 Agony Infusion' redirects to 'X 9 Agony Infusion': same page, spelling variant"
+  ],
+  "pageIssues": [
+   "P5 FULL does not fit under variant C: the only crafted ingredient is the other stat +9 infusion, whose Forge recipes are conversions from yet other +9 infusions (a cycle), so it does not count; the page should be COMPACT and show 'buy from INFUZ-5959' for the input infusion",
+   "P8 a player sees a multi-step crafting tree for what is a one-throw stat swap of an infusion they already own"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [
+   {
+    "itemId": 37135,
+    "name": "Resilient +9 Agony Infusion",
+    "wiki": "Not a leaf (cycle of Forge conversions), but its catalogue acquisition is empty while the wiki gives vendor INFUZ-5959: 3 +9 Agony Infusion + 20 Integrated Fractal Matrix, or 2 Resilient +7 Agony Infusion + 6 +7 Agony Infusion"
+   }
+  ],
+  "discontinued": null,
+  "statVariants": null,
+  "nonForgeRoute": "Stat +9 infusions are sold by INFUZ-5959 (Mistlock Observatory/Sanctuary) for 3 +9 Agony Infusion + 20 Integrated Fractal Matrix, or 2 <stat> +7 Agony Infusion + 6 +7 Agony Infusion (checked on the Resilient and Mystical pages). The Forge recipe is a fixed conversion, so not misleading.",
+  "notes": ""
+ },
+ {
+  "page": "Malign 9 Agony Infusion#recipe4",
+  "kind": "new",
+  "unit": "Malign +9 Agony Infusion [OTHER]",
+  "dataVerdict": "ok",
+  "pageVerdict": "issue",
+  "wikiRevision": 3099486,
+  "proposedLabel": "From Vital · 1 Vital +9 Agony Infusion",
+  "findings": [
+   "D1 revision matches",
+   "D2 fixed 1",
+   "D3 2 Integrated Fractal Matrix 79230, 25 Powerful Venom Sac 24283, 1 Anthology of Heroes 69953, 1 Vital +9 Agony Infusion 37136: match",
+   "D4 Integrated Fractal Matrix vendor BLING-9009; Anthology of Heroes vendor Miyani; material TP-tradeable",
+   "D5 none (historical Versatile recipe correctly excluded)",
+   "D6 Stat +9 infusions are sold by INFUZ-5959 (Mistlock Observatory/Sanctuary) for 3 +9 Agony Infusion + 20 Integrated Fractal Matrix, or 2 <stat> +7 Agony Infusion + 6 +7 Agony Infusion (checked on the Resilient and Mystical pages). The Forge recipe is a fixed conversion, so not misleading.",
+   "P1 siblings differ only in which stat +9 infusion is converted; current label names it, which tells the difference",
+   "P3 'X +9 Agony Infusion' redirects to 'X 9 Agony Infusion': same page, spelling variant"
+  ],
+  "pageIssues": [
+   "P5 FULL does not fit under variant C: the only crafted ingredient is the other stat +9 infusion, whose Forge recipes are conversions from yet other +9 infusions (a cycle), so it does not count; the page should be COMPACT and show 'buy from INFUZ-5959' for the input infusion",
+   "P8 a player sees a multi-step crafting tree for what is a one-throw stat swap of an infusion they already own"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [
+   {
+    "itemId": 37136,
+    "name": "Vital +9 Agony Infusion",
+    "wiki": "Not a leaf (cycle of Forge conversions), but its catalogue acquisition is empty while the wiki gives vendor INFUZ-5959: 3 +9 Agony Infusion + 20 Integrated Fractal Matrix, or 2 Vital +7 Agony Infusion + 6 +7 Agony Infusion"
+   }
+  ],
+  "discontinued": null,
+  "statVariants": null,
+  "nonForgeRoute": "Stat +9 infusions are sold by INFUZ-5959 (Mistlock Observatory/Sanctuary) for 3 +9 Agony Infusion + 20 Integrated Fractal Matrix, or 2 <stat> +7 Agony Infusion + 6 +7 Agony Infusion (checked on the Resilient and Mystical pages). The Forge recipe is a fixed conversion, so not misleading.",
+  "notes": ""
+ },
+ {
+  "page": "Malign 9 Agony Infusion#recipe5",
+  "kind": "new",
+  "unit": "Malign +9 Agony Infusion [OTHER]",
+  "dataVerdict": "ok",
+  "pageVerdict": "issue",
+  "wikiRevision": 3099486,
+  "proposedLabel": "From Healing · 1 Healing +9 Agony Infusion",
+  "findings": [
+   "D1 revision matches",
+   "D2 fixed 1",
+   "D3 2 Integrated Fractal Matrix 79230, 25 Powerful Venom Sac 24283, 1 Anthology of Heroes 69953, 1 Healing +9 Agony Infusion 37125: match",
+   "D4 Integrated Fractal Matrix vendor BLING-9009; Anthology of Heroes vendor Miyani; material TP-tradeable",
+   "D5 none (historical Versatile recipe correctly excluded)",
+   "D6 Stat +9 infusions are sold by INFUZ-5959 (Mistlock Observatory/Sanctuary) for 3 +9 Agony Infusion + 20 Integrated Fractal Matrix, or 2 <stat> +7 Agony Infusion + 6 +7 Agony Infusion (checked on the Resilient and Mystical pages). The Forge recipe is a fixed conversion, so not misleading.",
+   "P1 siblings differ only in which stat +9 infusion is converted; current label names it, which tells the difference",
+   "P3 'X +9 Agony Infusion' redirects to 'X 9 Agony Infusion': same page, spelling variant"
+  ],
+  "pageIssues": [
+   "P5 FULL does not fit under variant C: the only crafted ingredient is the other stat +9 infusion, whose Forge recipes are conversions from yet other +9 infusions (a cycle), so it does not count; the page should be COMPACT and show 'buy from INFUZ-5959' for the input infusion",
+   "P8 a player sees a multi-step crafting tree for what is a one-throw stat swap of an infusion they already own"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [
+   {
+    "itemId": 37125,
+    "name": "Healing +9 Agony Infusion",
+    "wiki": "Not a leaf (cycle of Forge conversions), but its catalogue acquisition is empty while the wiki gives vendor INFUZ-5959: 3 +9 Agony Infusion + 20 Integrated Fractal Matrix, or 2 Healing +7 Agony Infusion + 6 +7 Agony Infusion"
+   }
+  ],
+  "discontinued": null,
+  "statVariants": null,
+  "nonForgeRoute": "Stat +9 infusions are sold by INFUZ-5959 (Mistlock Observatory/Sanctuary) for 3 +9 Agony Infusion + 20 Integrated Fractal Matrix, or 2 <stat> +7 Agony Infusion + 6 +7 Agony Infusion (checked on the Resilient and Mystical pages). The Forge recipe is a fixed conversion, so not misleading.",
+  "notes": ""
+ },
+ {
+  "page": "Malign 9 Agony Infusion#recipe6",
+  "kind": "new",
+  "unit": "Malign +9 Agony Infusion [OTHER]",
+  "dataVerdict": "ok",
+  "pageVerdict": "issue",
+  "wikiRevision": 3099486,
+  "proposedLabel": "From Mystical · 1 Mystical +9 Agony Infusion",
+  "findings": [
+   "D1 revision matches",
+   "D2 fixed 1",
+   "D3 2 Integrated Fractal Matrix 79230, 25 Powerful Venom Sac 24283, 1 Anthology of Heroes 69953, 1 Mystical +9 Agony Infusion 86180: match",
+   "D4 Integrated Fractal Matrix vendor BLING-9009; Anthology of Heroes vendor Miyani; material TP-tradeable",
+   "D5 none (historical Versatile recipe correctly excluded)",
+   "D6 Stat +9 infusions are sold by INFUZ-5959 (Mistlock Observatory/Sanctuary) for 3 +9 Agony Infusion + 20 Integrated Fractal Matrix, or 2 <stat> +7 Agony Infusion + 6 +7 Agony Infusion (checked on the Resilient and Mystical pages). The Forge recipe is a fixed conversion, so not misleading.",
+   "P1 siblings differ only in which stat +9 infusion is converted; current label names it, which tells the difference",
+   "P3 'X +9 Agony Infusion' redirects to 'X 9 Agony Infusion': same page, spelling variant"
+  ],
+  "pageIssues": [
+   "P5 FULL does not fit under variant C: the only crafted ingredient is the other stat +9 infusion, whose Forge recipes are conversions from yet other +9 infusions (a cycle), so it does not count; the page should be COMPACT and show 'buy from INFUZ-5959' for the input infusion",
+   "P8 a player sees a multi-step crafting tree for what is a one-throw stat swap of an infusion they already own"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [
+   {
+    "itemId": 86180,
+    "name": "Mystical +9 Agony Infusion",
+    "wiki": "Not a leaf (cycle of Forge conversions), but its catalogue acquisition is empty while the wiki gives vendor INFUZ-5959: 3 +9 Agony Infusion + 20 Integrated Fractal Matrix, or 2 Mystical +7 Agony Infusion + 6 +7 Agony Infusion"
+   }
+  ],
+  "discontinued": null,
+  "statVariants": null,
+  "nonForgeRoute": "Stat +9 infusions are sold by INFUZ-5959 (Mistlock Observatory/Sanctuary) for 3 +9 Agony Infusion + 20 Integrated Fractal Matrix, or 2 <stat> +7 Agony Infusion + 6 +7 Agony Infusion (checked on the Resilient and Mystical pages). The Forge recipe is a fixed conversion, so not misleading.",
+  "notes": ""
+ },
+ {
+  "page": "Malign 9 Agony Infusion#recipe7",
+  "kind": "new",
+  "unit": "Malign +9 Agony Infusion [OTHER]",
+  "dataVerdict": "ok",
+  "pageVerdict": "issue",
+  "wikiRevision": 3099486,
+  "proposedLabel": "From Spiteful · 1 Spiteful +9 Agony Infusion",
+  "findings": [
+   "D1 revision matches",
+   "D2 fixed 1",
+   "D3 2 Integrated Fractal Matrix 79230, 25 Powerful Venom Sac 24283, 1 Anthology of Heroes 69953, 1 Spiteful +9 Agony Infusion 86113: match",
+   "D4 Integrated Fractal Matrix vendor BLING-9009; Anthology of Heroes vendor Miyani; material TP-tradeable",
+   "D5 none (historical Versatile recipe correctly excluded)",
+   "D6 Stat +9 infusions are sold by INFUZ-5959 (Mistlock Observatory/Sanctuary) for 3 +9 Agony Infusion + 20 Integrated Fractal Matrix, or 2 <stat> +7 Agony Infusion + 6 +7 Agony Infusion (checked on the Resilient and Mystical pages). The Forge recipe is a fixed conversion, so not misleading.",
+   "P1 siblings differ only in which stat +9 infusion is converted; current label names it, which tells the difference",
+   "P3 'X +9 Agony Infusion' redirects to 'X 9 Agony Infusion': same page, spelling variant"
+  ],
+  "pageIssues": [
+   "P5 FULL does not fit under variant C: the only crafted ingredient is the other stat +9 infusion, whose Forge recipes are conversions from yet other +9 infusions (a cycle), so it does not count; the page should be COMPACT and show 'buy from INFUZ-5959' for the input infusion",
+   "P8 a player sees a multi-step crafting tree for what is a one-throw stat swap of an infusion they already own"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [
+   {
+    "itemId": 86113,
+    "name": "Spiteful +9 Agony Infusion",
+    "wiki": "Not a leaf (cycle of Forge conversions), but its catalogue acquisition is empty while the wiki gives vendor INFUZ-5959: 3 +9 Agony Infusion + 20 Integrated Fractal Matrix, or 2 Spiteful +7 Agony Infusion + 6 +7 Agony Infusion"
+   }
+  ],
+  "discontinued": null,
+  "statVariants": null,
+  "nonForgeRoute": "Stat +9 infusions are sold by INFUZ-5959 (Mistlock Observatory/Sanctuary) for 3 +9 Agony Infusion + 20 Integrated Fractal Matrix, or 2 <stat> +7 Agony Infusion + 6 +7 Agony Infusion (checked on the Resilient and Mystical pages). The Forge recipe is a fixed conversion, so not misleading.",
+  "notes": ""
+ },
+ {
+  "page": "Wind-Blessed Zephyrite Gloves (medium)#recipe1",
+  "kind": "new",
+  "unit": "Wind-Blessed Zephyrite Gloves [ARMOR]",
+  "dataVerdict": "ok",
+  "pageVerdict": "issue",
+  "wikiRevision": 2817245,
+  "proposedLabel": "Medium · Wind-Touched Zephyrite Gloves (medium)",
+  "findings": [
+   "D1 revision matches",
+   "D2 fixed 1 (id 88128, medium, exotic, prefix selectable)",
+   "D3 1 Wind-Touched Zephyrite Gloves (medium) 88121 (API weight_class confirms), 250 Quartz Crystal, 5 Charged Quartz Crystal, 20 Bottle of Elonian Wine: match",
+   "D4 Wind-Touched gloves and Quartz Crystal TP-tradeable (OTHER placeholders but tradeable); Charged Quartz Crystal account bound, placeholder (gap)",
+   "D5 none",
+   "D6 none"
+  ],
+  "pageIssues": [
+   "P1 the three siblings differ in armor weight (output and the Wind-Touched gloves input), but pathLabel is null, so the dropdown shows 'Recipe N → 1 each' with no weight",
+   "P1/P8 all three Wind-Touched ingredients and outputs share the display name 'Wind-Touched/Wind-Blessed Zephyrite Gloves' with no weight, so a player cannot see which weight goes in or comes out; show the weight in ingredient and output names",
+   "P3 link target 'Wind-Blessed Zephyrite Gloves' is a disambiguation page (covered by the decided link-from-page-title fix, which gives the '(medium)' page)"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [
+   {
+    "itemId": 43772,
+    "name": "Charged Quartz Crystal",
+    "wiki": "Account bound; made at a Place of power from 25 Quartz Crystal, once per day (timegated recipe, 'source = automatic, type = Place of power'). Catalogue has only an OTHER placeholder."
+   }
+  ],
+  "discontinued": null,
+  "statVariants": null,
+  "nonForgeRoute": null,
+  "notes": "P5 COMPACT fits (Charged Quartz Crystal is a place-of-power item, basic under variant C)."
+ },
+ {
+  "page": "Wind-Blessed Zephyrite Gloves (heavy)#recipe1",
+  "kind": "new",
+  "unit": "Wind-Blessed Zephyrite Gloves [ARMOR]",
+  "dataVerdict": "ok",
+  "pageVerdict": "issue",
+  "wikiRevision": 2817243,
+  "proposedLabel": "Heavy · Wind-Touched Zephyrite Gloves (heavy)",
+  "findings": [
+   "D1 revision matches",
+   "D2 fixed 1 (id 88133, heavy, exotic, prefix selectable)",
+   "D3 1 Wind-Touched Zephyrite Gloves (heavy) 88160 (API weight_class confirms), 250 Quartz Crystal, 5 Charged Quartz Crystal, 20 Bottle of Elonian Wine: match",
+   "D4 Wind-Touched gloves and Quartz Crystal TP-tradeable (OTHER placeholders but tradeable); Charged Quartz Crystal account bound, placeholder (gap)",
+   "D5 none",
+   "D6 none"
+  ],
+  "pageIssues": [
+   "P1 the three siblings differ in armor weight (output and the Wind-Touched gloves input), but pathLabel is null, so the dropdown shows 'Recipe N → 1 each' with no weight",
+   "P1/P8 all three Wind-Touched ingredients and outputs share the display name 'Wind-Touched/Wind-Blessed Zephyrite Gloves' with no weight, so a player cannot see which weight goes in or comes out; show the weight in ingredient and output names",
+   "P3 link target 'Wind-Blessed Zephyrite Gloves' is a disambiguation page (covered by the decided link-from-page-title fix, which gives the '(heavy)' page)"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [
+   {
+    "itemId": 43772,
+    "name": "Charged Quartz Crystal",
+    "wiki": "Account bound; made at a Place of power from 25 Quartz Crystal, once per day (timegated recipe, 'source = automatic, type = Place of power'). Catalogue has only an OTHER placeholder."
+   }
+  ],
+  "discontinued": null,
+  "statVariants": null,
+  "nonForgeRoute": null,
+  "notes": "P5 COMPACT fits (Charged Quartz Crystal is a place-of-power item, basic under variant C)."
+ },
+ {
+  "page": "Wind-Blessed Zephyrite Gloves (light)#recipe1",
+  "kind": "new",
+  "unit": "Wind-Blessed Zephyrite Gloves [ARMOR]",
+  "dataVerdict": "ok",
+  "pageVerdict": "issue",
+  "wikiRevision": 2817244,
+  "proposedLabel": "Light · Wind-Touched Zephyrite Gloves (light)",
+  "findings": [
+   "D1 revision matches",
+   "D2 fixed 1 (id 88202, light, exotic, prefix selectable)",
+   "D3 1 Wind-Touched Zephyrite Gloves (light) 88150 (API weight_class confirms), 250 Quartz Crystal, 5 Charged Quartz Crystal, 20 Bottle of Elonian Wine: match",
+   "D4 Wind-Touched gloves and Quartz Crystal TP-tradeable (OTHER placeholders but tradeable); Charged Quartz Crystal account bound, placeholder (gap)",
+   "D5 none",
+   "D6 none"
+  ],
+  "pageIssues": [
+   "P1 the three siblings differ in armor weight (output and the Wind-Touched gloves input), but pathLabel is null, so the dropdown shows 'Recipe N → 1 each' with no weight",
+   "P1/P8 all three Wind-Touched ingredients and outputs share the display name 'Wind-Touched/Wind-Blessed Zephyrite Gloves' with no weight, so a player cannot see which weight goes in or comes out; show the weight in ingredient and output names",
+   "P3 link target 'Wind-Blessed Zephyrite Gloves' is a disambiguation page (covered by the decided link-from-page-title fix, which gives the '(light)' page)"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [
+   {
+    "itemId": 43772,
+    "name": "Charged Quartz Crystal",
+    "wiki": "Account bound; made at a Place of power from 25 Quartz Crystal, once per day (timegated recipe, 'source = automatic, type = Place of power'). Catalogue has only an OTHER placeholder."
+   }
+  ],
+  "discontinued": null,
+  "statVariants": null,
+  "nonForgeRoute": null,
+  "notes": "P5 COMPACT fits (Charged Quartz Crystal is a place-of-power item, basic under variant C)."
+ },
+ {
+  "page": "Bolt of Silk#recipe2",
+  "kind": "new",
+  "unit": "Bolt of Silk [MATERIALS]",
+  "dataVerdict": "ok",
+  "pageVerdict": "ok",
+  "wikiRevision": 2077640,
+  "proposedLabel": null,
+  "findings": [
+   "D1 revision matches",
+   "D2 range 40-200 (wiki quantity=40, upper quantity=200), mean 86.34 (WIKI)",
+   "D3 250 Bolt of Linen, 1 Bolt of Silk, 5 Pile of Incandescent Dust, 8 Philosopher's Stone: match",
+   "D4 all have origins",
+   "D5 none",
+   "D6 Bolt of Silk is refined from 3 Silk Scrap (Armorsmith/Leatherworker/Scribe/Tailor 300); the Forge route is a random promotion, the page should not suggest the Forge is the way to get Silk (it is a range page, so it already does not promise an amount)"
+  ],
+  "pageIssues": [],
+  "correctedEntries": [],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": null,
+  "nonForgeRoute": "Refinement: 3 Silk Scrap (Armorsmith, Leatherworker, Scribe, Tailor 300).",
+  "notes": "P5 COMPACT fits."
+ }
+]

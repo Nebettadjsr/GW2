@@ -1,0 +1,822 @@
+[
+ {
+  "unit": "Exordium [WEAPONS]",
+  "recipes": [
+   {
+    "page": "Exordium#recipe1",
+    "served": {
+     "name": "Exordium",
+     "category": "WEAPONS",
+     "outcome": "FIXED",
+     "outputCount": 1,
+     "expectedMean": null,
+     "expectedMax": null,
+     "detailLayout": "FULL",
+     "pathLabel": "Gift of Maguuma Mastery",
+     "possibleOutputs": [],
+     "categoryIngredients": [],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Exordium"
+    },
+    "ingredientIdsEmpty": false,
+    "wikiLinkTarget": "Exordium",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [
+     {
+      "page": "Exordium#recipe1",
+      "outputItemId": 90551,
+      "outcome": "FIXED",
+      "pathLabel": "Gift of Maguuma Mastery"
+     },
+     {
+      "page": "Exordium#recipe2",
+      "outputItemId": 90551,
+      "outcome": "FIXED",
+      "pathLabel": "Gift of Desert Mastery"
+     }
+    ],
+    "sameIngredientsElsewhere": [],
+    "otherTilesSameName": []
+   },
+   {
+    "page": "Exordium#recipe2",
+    "served": {
+     "name": "Exordium",
+     "category": "WEAPONS",
+     "outcome": "FIXED",
+     "outputCount": 1,
+     "expectedMean": null,
+     "expectedMax": null,
+     "detailLayout": "FULL",
+     "pathLabel": "Gift of Desert Mastery",
+     "possibleOutputs": [],
+     "categoryIngredients": [],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Exordium"
+    },
+    "ingredientIdsEmpty": false,
+    "wikiLinkTarget": "Exordium",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [
+     {
+      "page": "Exordium#recipe1",
+      "outputItemId": 90551,
+      "outcome": "FIXED",
+      "pathLabel": "Gift of Maguuma Mastery"
+     },
+     {
+      "page": "Exordium#recipe2",
+      "outputItemId": 90551,
+      "outcome": "FIXED",
+      "pathLabel": "Gift of Desert Mastery"
+     }
+    ],
+    "sameIngredientsElsewhere": [],
+    "otherTilesSameName": []
+   }
+  ]
+ },
+ {
+  "unit": "Recipe: Major Sigil of the Night [OTHER]",
+  "recipes": [
+   {
+    "page": "Recipe: Major Sigil of the Night#recipe1",
+    "served": {
+     "name": "Recipe: Major Sigil of the Night",
+     "category": "OTHER",
+     "outcome": "UNKNOWN_QUANTITY",
+     "outputCount": 1,
+     "expectedMean": null,
+     "expectedMax": null,
+     "detailLayout": "COMPACT",
+     "pathLabel": null,
+     "possibleOutputs": [],
+     "categoryIngredients": [],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Recipe%3A_Major_Sigil_of_the_Night"
+    },
+    "ingredientIdsEmpty": false,
+    "wikiLinkTarget": "Recipe: Major Sigil of the Night",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [],
+    "sameIngredientsElsewhere": [
+     "Recipe: Major Rune of the Mad King#recipe1",
+     "Recipe: Superior Rune of the Mad King#recipe1",
+     "Recipe: Major Rune of the Mad King#recipe3",
+     "Recipe: Major Rune of the Mad King#recipe2",
+     "Recipe: Superior Sigil of the Night#recipe1"
+    ],
+    "otherTilesSameName": []
+   }
+  ]
+ },
+ {
+  "unit": "Attuned Assaulter's Besieger Ring (Infused) [OTHER]",
+  "recipes": [
+   {
+    "page": "Attuned Assaulter's Besieger Ring (Infused)#recipe1",
+    "served": {
+     "name": "Attuned Assaulter's Besieger Ring (Infused)",
+     "category": "OTHER",
+     "outcome": "FIXED",
+     "outputCount": 1,
+     "expectedMean": null,
+     "expectedMax": null,
+     "detailLayout": "COMPACT_WITH_STEP",
+     "pathLabel": "From Assaulter's Besieger Ring (Infused)",
+     "possibleOutputs": [],
+     "categoryIngredients": [],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Attuned_Assaulter%27s_Besieger_Ring_%28Infused%29"
+    },
+    "ingredientIdsEmpty": false,
+    "wikiLinkTarget": "Attuned Assaulter's Besieger Ring (Infused)",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [
+     {
+      "page": "Attuned Assaulter's Besieger Ring (Infused)#recipe1",
+      "outputItemId": 79020,
+      "outcome": "FIXED",
+      "pathLabel": "From Assaulter's Besieger Ring (Infused)"
+     },
+     {
+      "page": "Attuned Assaulter's Besieger Ring (Infused)#recipe2",
+      "outputItemId": 79020,
+      "outcome": "FIXED",
+      "pathLabel": "From Attuned Assaulter's Besieger Ring"
+     }
+    ],
+    "sameIngredientsElsewhere": [],
+    "otherTilesSameName": []
+   },
+   {
+    "page": "Attuned Assaulter's Besieger Ring (Infused)#recipe2",
+    "served": {
+     "name": "Attuned Assaulter's Besieger Ring (Infused)",
+     "category": "OTHER",
+     "outcome": "FIXED",
+     "outputCount": 1,
+     "expectedMean": null,
+     "expectedMax": null,
+     "detailLayout": "COMPACT_WITH_STEP",
+     "pathLabel": "From Attuned Assaulter's Besieger Ring",
+     "possibleOutputs": [],
+     "categoryIngredients": [],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Attuned_Assaulter%27s_Besieger_Ring_%28Infused%29"
+    },
+    "ingredientIdsEmpty": false,
+    "wikiLinkTarget": "Attuned Assaulter's Besieger Ring (Infused)",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [
+     {
+      "page": "Attuned Assaulter's Besieger Ring (Infused)#recipe1",
+      "outputItemId": 79020,
+      "outcome": "FIXED",
+      "pathLabel": "From Assaulter's Besieger Ring (Infused)"
+     },
+     {
+      "page": "Attuned Assaulter's Besieger Ring (Infused)#recipe2",
+      "outputItemId": 79020,
+      "outcome": "FIXED",
+      "pathLabel": "From Attuned Assaulter's Besieger Ring"
+     }
+    ],
+    "sameIngredientsElsewhere": [],
+    "otherTilesSameName": []
+   }
+  ]
+ },
+ {
+  "unit": "Attuned Verata's Seared Ring (Infused) [OTHER]",
+  "recipes": [
+   {
+    "page": "Attuned Verata's Seared Ring (Infused)#recipe1",
+    "served": {
+     "name": "Attuned Verata's Seared Ring (Infused)",
+     "category": "OTHER",
+     "outcome": "FIXED",
+     "outputCount": 1,
+     "expectedMean": null,
+     "expectedMax": null,
+     "detailLayout": "COMPACT_WITH_STEP",
+     "pathLabel": "From Verata's Seared Ring (Infused)",
+     "possibleOutputs": [],
+     "categoryIngredients": [],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Attuned_Verata%27s_Seared_Ring_%28Infused%29"
+    },
+    "ingredientIdsEmpty": false,
+    "wikiLinkTarget": "Attuned Verata's Seared Ring (Infused)",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [
+     {
+      "page": "Attuned Verata's Seared Ring (Infused)#recipe1",
+      "outputItemId": 71726,
+      "outcome": "FIXED",
+      "pathLabel": "From Verata's Seared Ring (Infused)"
+     },
+     {
+      "page": "Attuned Verata's Seared Ring (Infused)#recipe2",
+      "outputItemId": 71726,
+      "outcome": "FIXED",
+      "pathLabel": "From Attuned Verata's Seared Ring"
+     }
+    ],
+    "sameIngredientsElsewhere": [],
+    "otherTilesSameName": []
+   },
+   {
+    "page": "Attuned Verata's Seared Ring (Infused)#recipe2",
+    "served": {
+     "name": "Attuned Verata's Seared Ring (Infused)",
+     "category": "OTHER",
+     "outcome": "FIXED",
+     "outputCount": 1,
+     "expectedMean": null,
+     "expectedMax": null,
+     "detailLayout": "COMPACT_WITH_STEP",
+     "pathLabel": "From Attuned Verata's Seared Ring",
+     "possibleOutputs": [],
+     "categoryIngredients": [],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Attuned_Verata%27s_Seared_Ring_%28Infused%29"
+    },
+    "ingredientIdsEmpty": false,
+    "wikiLinkTarget": "Attuned Verata's Seared Ring (Infused)",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [
+     {
+      "page": "Attuned Verata's Seared Ring (Infused)#recipe1",
+      "outputItemId": 71726,
+      "outcome": "FIXED",
+      "pathLabel": "From Verata's Seared Ring (Infused)"
+     },
+     {
+      "page": "Attuned Verata's Seared Ring (Infused)#recipe2",
+      "outputItemId": 71726,
+      "outcome": "FIXED",
+      "pathLabel": "From Attuned Verata's Seared Ring"
+     }
+    ],
+    "sameIngredientsElsewhere": [],
+    "otherTilesSameName": []
+   }
+  ]
+ },
+ {
+  "unit": "Endless Gift Dolyak Tonic [OTHER]",
+  "recipes": [
+   {
+    "page": "Endless Gift Dolyak Tonic#recipe1",
+    "served": {
+     "name": "Endless Gift Dolyak Tonic",
+     "category": "OTHER",
+     "outcome": "UNKNOWN_QUANTITY",
+     "outputCount": 1,
+     "expectedMean": null,
+     "expectedMax": null,
+     "detailLayout": "FULL",
+     "pathLabel": "Endless Plush Griffon Tonic + Endless Princess Doll Tonic + Endless Toy Golem Tonic + Endless Toy Soldier Tonic",
+     "possibleOutputs": [],
+     "categoryIngredients": [],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Endless_Gift_Dolyak_Tonic"
+    },
+    "ingredientIdsEmpty": false,
+    "wikiLinkTarget": "Endless Gift Dolyak Tonic",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [
+     {
+      "page": "Endless Gift Dolyak Tonic#recipe1",
+      "outputItemId": 38121,
+      "outcome": "UNKNOWN_QUANTITY",
+      "pathLabel": "Endless Plush Griffon Tonic + Endless Princess Doll Tonic + Endless Toy Golem Tonic + Endless Toy Soldier Tonic"
+     },
+     {
+      "page": "Endless Gift Dolyak Tonic#recipe2",
+      "outputItemId": 38121,
+      "outcome": "UNKNOWN_QUANTITY",
+      "pathLabel": "Endless Plush Griffon Tonic + Endless Princess Doll Tonic + Endless Toy Golem Tonic + Endless Toy Ventari Tonic"
+     },
+     {
+      "page": "Endless Gift Dolyak Tonic#recipe3",
+      "outputItemId": 38121,
+      "outcome": "UNKNOWN_QUANTITY",
+      "pathLabel": "Endless Plush Griffon Tonic + Endless Princess Doll Tonic + Endless Toy Soldier Tonic + Endless Toy Ventari Tonic"
+     },
+     {
+      "page": "Endless Gift Dolyak Tonic#recipe4",
+      "outputItemId": 38121,
+      "outcome": "UNKNOWN_QUANTITY",
+      "pathLabel": "Endless Plush Griffon Tonic + Endless Toy Golem Tonic + Endless Toy Soldier Tonic + Endless Toy Ventari Tonic"
+     },
+     {
+      "page": "Endless Gift Dolyak Tonic#recipe5",
+      "outputItemId": 38121,
+      "outcome": "UNKNOWN_QUANTITY",
+      "pathLabel": "Endless Princess Doll Tonic + Endless Toy Golem Tonic + Endless Toy Soldier Tonic + Endless Toy Ventari Tonic"
+     }
+    ],
+    "sameIngredientsElsewhere": [
+     "Endless Toy Ventari Tonic#recipe2"
+    ],
+    "otherTilesSameName": []
+   },
+   {
+    "page": "Endless Gift Dolyak Tonic#recipe2",
+    "served": {
+     "name": "Endless Gift Dolyak Tonic",
+     "category": "OTHER",
+     "outcome": "UNKNOWN_QUANTITY",
+     "outputCount": 1,
+     "expectedMean": null,
+     "expectedMax": null,
+     "detailLayout": "FULL",
+     "pathLabel": "Endless Plush Griffon Tonic + Endless Princess Doll Tonic + Endless Toy Golem Tonic + Endless Toy Ventari Tonic",
+     "possibleOutputs": [],
+     "categoryIngredients": [],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Endless_Gift_Dolyak_Tonic"
+    },
+    "ingredientIdsEmpty": false,
+    "wikiLinkTarget": "Endless Gift Dolyak Tonic",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [
+     {
+      "page": "Endless Gift Dolyak Tonic#recipe1",
+      "outputItemId": 38121,
+      "outcome": "UNKNOWN_QUANTITY",
+      "pathLabel": "Endless Plush Griffon Tonic + Endless Princess Doll Tonic + Endless Toy Golem Tonic + Endless Toy Soldier Tonic"
+     },
+     {
+      "page": "Endless Gift Dolyak Tonic#recipe2",
+      "outputItemId": 38121,
+      "outcome": "UNKNOWN_QUANTITY",
+      "pathLabel": "Endless Plush Griffon Tonic + Endless Princess Doll Tonic + Endless Toy Golem Tonic + Endless Toy Ventari Tonic"
+     },
+     {
+      "page": "Endless Gift Dolyak Tonic#recipe3",
+      "outputItemId": 38121,
+      "outcome": "UNKNOWN_QUANTITY",
+      "pathLabel": "Endless Plush Griffon Tonic + Endless Princess Doll Tonic + Endless Toy Soldier Tonic + Endless Toy Ventari Tonic"
+     },
+     {
+      "page": "Endless Gift Dolyak Tonic#recipe4",
+      "outputItemId": 38121,
+      "outcome": "UNKNOWN_QUANTITY",
+      "pathLabel": "Endless Plush Griffon Tonic + Endless Toy Golem Tonic + Endless Toy Soldier Tonic + Endless Toy Ventari Tonic"
+     },
+     {
+      "page": "Endless Gift Dolyak Tonic#recipe5",
+      "outputItemId": 38121,
+      "outcome": "UNKNOWN_QUANTITY",
+      "pathLabel": "Endless Princess Doll Tonic + Endless Toy Golem Tonic + Endless Toy Soldier Tonic + Endless Toy Ventari Tonic"
+     }
+    ],
+    "sameIngredientsElsewhere": [
+     "Endless Toy Soldier Tonic#recipe2"
+    ],
+    "otherTilesSameName": []
+   },
+   {
+    "page": "Endless Gift Dolyak Tonic#recipe3",
+    "served": {
+     "name": "Endless Gift Dolyak Tonic",
+     "category": "OTHER",
+     "outcome": "UNKNOWN_QUANTITY",
+     "outputCount": 1,
+     "expectedMean": null,
+     "expectedMax": null,
+     "detailLayout": "FULL",
+     "pathLabel": "Endless Plush Griffon Tonic + Endless Princess Doll Tonic + Endless Toy Soldier Tonic + Endless Toy Ventari Tonic",
+     "possibleOutputs": [],
+     "categoryIngredients": [],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Endless_Gift_Dolyak_Tonic"
+    },
+    "ingredientIdsEmpty": false,
+    "wikiLinkTarget": "Endless Gift Dolyak Tonic",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [
+     {
+      "page": "Endless Gift Dolyak Tonic#recipe1",
+      "outputItemId": 38121,
+      "outcome": "UNKNOWN_QUANTITY",
+      "pathLabel": "Endless Plush Griffon Tonic + Endless Princess Doll Tonic + Endless Toy Golem Tonic + Endless Toy Soldier Tonic"
+     },
+     {
+      "page": "Endless Gift Dolyak Tonic#recipe2",
+      "outputItemId": 38121,
+      "outcome": "UNKNOWN_QUANTITY",
+      "pathLabel": "Endless Plush Griffon Tonic + Endless Princess Doll Tonic + Endless Toy Golem Tonic + Endless Toy Ventari Tonic"
+     },
+     {
+      "page": "Endless Gift Dolyak Tonic#recipe3",
+      "outputItemId": 38121,
+      "outcome": "UNKNOWN_QUANTITY",
+      "pathLabel": "Endless Plush Griffon Tonic + Endless Princess Doll Tonic + Endless Toy Soldier Tonic + Endless Toy Ventari Tonic"
+     },
+     {
+      "page": "Endless Gift Dolyak Tonic#recipe4",
+      "outputItemId": 38121,
+      "outcome": "UNKNOWN_QUANTITY",
+      "pathLabel": "Endless Plush Griffon Tonic + Endless Toy Golem Tonic + Endless Toy Soldier Tonic + Endless Toy Ventari Tonic"
+     },
+     {
+      "page": "Endless Gift Dolyak Tonic#recipe5",
+      "outputItemId": 38121,
+      "outcome": "UNKNOWN_QUANTITY",
+      "pathLabel": "Endless Princess Doll Tonic + Endless Toy Golem Tonic + Endless Toy Soldier Tonic + Endless Toy Ventari Tonic"
+     }
+    ],
+    "sameIngredientsElsewhere": [
+     "Endless Toy Golem Tonic#recipe2"
+    ],
+    "otherTilesSameName": []
+   },
+   {
+    "page": "Endless Gift Dolyak Tonic#recipe4",
+    "served": {
+     "name": "Endless Gift Dolyak Tonic",
+     "category": "OTHER",
+     "outcome": "UNKNOWN_QUANTITY",
+     "outputCount": 1,
+     "expectedMean": null,
+     "expectedMax": null,
+     "detailLayout": "FULL",
+     "pathLabel": "Endless Plush Griffon Tonic + Endless Toy Golem Tonic + Endless Toy Soldier Tonic + Endless Toy Ventari Tonic",
+     "possibleOutputs": [],
+     "categoryIngredients": [],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Endless_Gift_Dolyak_Tonic"
+    },
+    "ingredientIdsEmpty": false,
+    "wikiLinkTarget": "Endless Gift Dolyak Tonic",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [
+     {
+      "page": "Endless Gift Dolyak Tonic#recipe1",
+      "outputItemId": 38121,
+      "outcome": "UNKNOWN_QUANTITY",
+      "pathLabel": "Endless Plush Griffon Tonic + Endless Princess Doll Tonic + Endless Toy Golem Tonic + Endless Toy Soldier Tonic"
+     },
+     {
+      "page": "Endless Gift Dolyak Tonic#recipe2",
+      "outputItemId": 38121,
+      "outcome": "UNKNOWN_QUANTITY",
+      "pathLabel": "Endless Plush Griffon Tonic + Endless Princess Doll Tonic + Endless Toy Golem Tonic + Endless Toy Ventari Tonic"
+     },
+     {
+      "page": "Endless Gift Dolyak Tonic#recipe3",
+      "outputItemId": 38121,
+      "outcome": "UNKNOWN_QUANTITY",
+      "pathLabel": "Endless Plush Griffon Tonic + Endless Princess Doll Tonic + Endless Toy Soldier Tonic + Endless Toy Ventari Tonic"
+     },
+     {
+      "page": "Endless Gift Dolyak Tonic#recipe4",
+      "outputItemId": 38121,
+      "outcome": "UNKNOWN_QUANTITY",
+      "pathLabel": "Endless Plush Griffon Tonic + Endless Toy Golem Tonic + Endless Toy Soldier Tonic + Endless Toy Ventari Tonic"
+     },
+     {
+      "page": "Endless Gift Dolyak Tonic#recipe5",
+      "outputItemId": 38121,
+      "outcome": "UNKNOWN_QUANTITY",
+      "pathLabel": "Endless Princess Doll Tonic + Endless Toy Golem Tonic + Endless Toy Soldier Tonic + Endless Toy Ventari Tonic"
+     }
+    ],
+    "sameIngredientsElsewhere": [
+     "Endless Princess Doll Tonic#recipe2"
+    ],
+    "otherTilesSameName": []
+   },
+   {
+    "page": "Endless Gift Dolyak Tonic#recipe5",
+    "served": {
+     "name": "Endless Gift Dolyak Tonic",
+     "category": "OTHER",
+     "outcome": "UNKNOWN_QUANTITY",
+     "outputCount": 1,
+     "expectedMean": null,
+     "expectedMax": null,
+     "detailLayout": "FULL",
+     "pathLabel": "Endless Princess Doll Tonic + Endless Toy Golem Tonic + Endless Toy Soldier Tonic + Endless Toy Ventari Tonic",
+     "possibleOutputs": [],
+     "categoryIngredients": [],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Endless_Gift_Dolyak_Tonic"
+    },
+    "ingredientIdsEmpty": false,
+    "wikiLinkTarget": "Endless Gift Dolyak Tonic",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [
+     {
+      "page": "Endless Gift Dolyak Tonic#recipe1",
+      "outputItemId": 38121,
+      "outcome": "UNKNOWN_QUANTITY",
+      "pathLabel": "Endless Plush Griffon Tonic + Endless Princess Doll Tonic + Endless Toy Golem Tonic + Endless Toy Soldier Tonic"
+     },
+     {
+      "page": "Endless Gift Dolyak Tonic#recipe2",
+      "outputItemId": 38121,
+      "outcome": "UNKNOWN_QUANTITY",
+      "pathLabel": "Endless Plush Griffon Tonic + Endless Princess Doll Tonic + Endless Toy Golem Tonic + Endless Toy Ventari Tonic"
+     },
+     {
+      "page": "Endless Gift Dolyak Tonic#recipe3",
+      "outputItemId": 38121,
+      "outcome": "UNKNOWN_QUANTITY",
+      "pathLabel": "Endless Plush Griffon Tonic + Endless Princess Doll Tonic + Endless Toy Soldier Tonic + Endless Toy Ventari Tonic"
+     },
+     {
+      "page": "Endless Gift Dolyak Tonic#recipe4",
+      "outputItemId": 38121,
+      "outcome": "UNKNOWN_QUANTITY",
+      "pathLabel": "Endless Plush Griffon Tonic + Endless Toy Golem Tonic + Endless Toy Soldier Tonic + Endless Toy Ventari Tonic"
+     },
+     {
+      "page": "Endless Gift Dolyak Tonic#recipe5",
+      "outputItemId": 38121,
+      "outcome": "UNKNOWN_QUANTITY",
+      "pathLabel": "Endless Princess Doll Tonic + Endless Toy Golem Tonic + Endless Toy Soldier Tonic + Endless Toy Ventari Tonic"
+     }
+    ],
+    "sameIngredientsElsewhere": [
+     "Endless Plush Griffon Tonic#recipe2"
+    ],
+    "otherTilesSameName": []
+   }
+  ]
+ },
+ {
+  "unit": "Symon's History of Ascalon [OTHER]",
+  "recipes": [
+   {
+    "page": "Symon's History of Ascalon#recipe1",
+    "served": {
+     "name": "Symon's History of Ascalon",
+     "category": "OTHER",
+     "outcome": "FIXED",
+     "outputCount": 1,
+     "expectedMean": null,
+     "expectedMax": null,
+     "detailLayout": "COMPACT",
+     "pathLabel": "Vial of Condensed Mists Essence",
+     "possibleOutputs": [],
+     "categoryIngredients": [],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Symon%27s_History_of_Ascalon"
+    },
+    "ingredientIdsEmpty": false,
+    "wikiLinkTarget": "Symon's History of Ascalon",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [
+     {
+      "page": "Symon's History of Ascalon#recipe1",
+      "outputItemId": 37005,
+      "outcome": "FIXED",
+      "pathLabel": "Vial of Condensed Mists Essence"
+     },
+     {
+      "page": "Symon's History of Ascalon#recipe2",
+      "outputItemId": 37005,
+      "outcome": "FIXED",
+      "pathLabel": "250 × Pile of Bloodstone Dust"
+     }
+    ],
+    "sameIngredientsElsewhere": [],
+    "otherTilesSameName": []
+   },
+   {
+    "page": "Symon's History of Ascalon#recipe2",
+    "served": {
+     "name": "Symon's History of Ascalon",
+     "category": "OTHER",
+     "outcome": "FIXED",
+     "outputCount": 1,
+     "expectedMean": null,
+     "expectedMax": null,
+     "detailLayout": "COMPACT",
+     "pathLabel": "250 × Pile of Bloodstone Dust",
+     "possibleOutputs": [],
+     "categoryIngredients": [],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Symon%27s_History_of_Ascalon"
+    },
+    "ingredientIdsEmpty": false,
+    "wikiLinkTarget": "Symon's History of Ascalon",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [
+     {
+      "page": "Symon's History of Ascalon#recipe1",
+      "outputItemId": 37005,
+      "outcome": "FIXED",
+      "pathLabel": "Vial of Condensed Mists Essence"
+     },
+     {
+      "page": "Symon's History of Ascalon#recipe2",
+      "outputItemId": 37005,
+      "outcome": "FIXED",
+      "pathLabel": "250 × Pile of Bloodstone Dust"
+     }
+    ],
+    "sameIngredientsElsewhere": [],
+    "otherTilesSameName": []
+   }
+  ]
+ },
+ {
+  "unit": "Xiuquatl [WEAPONS]",
+  "recipes": [
+   {
+    "page": "Xiuquatl#recipe1",
+    "served": {
+     "name": "Xiuquatl",
+     "category": "WEAPONS",
+     "outcome": "FIXED",
+     "outputCount": 1,
+     "expectedMean": null,
+     "expectedMax": null,
+     "detailLayout": "FULL",
+     "pathLabel": "Gift of Maguuma Mastery",
+     "possibleOutputs": [],
+     "categoryIngredients": [],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Xiuquatl"
+    },
+    "ingredientIdsEmpty": false,
+    "wikiLinkTarget": "Xiuquatl",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [
+     {
+      "page": "Xiuquatl#recipe1",
+      "outputItemId": 88576,
+      "outcome": "FIXED",
+      "pathLabel": "Gift of Maguuma Mastery"
+     },
+     {
+      "page": "Xiuquatl#recipe2",
+      "outputItemId": 88576,
+      "outcome": "FIXED",
+      "pathLabel": "Gift of Desert Mastery"
+     }
+    ],
+    "sameIngredientsElsewhere": [],
+    "otherTilesSameName": []
+   },
+   {
+    "page": "Xiuquatl#recipe2",
+    "served": {
+     "name": "Xiuquatl",
+     "category": "WEAPONS",
+     "outcome": "FIXED",
+     "outputCount": 1,
+     "expectedMean": null,
+     "expectedMax": null,
+     "detailLayout": "FULL",
+     "pathLabel": "Gift of Desert Mastery",
+     "possibleOutputs": [],
+     "categoryIngredients": [],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Xiuquatl"
+    },
+    "ingredientIdsEmpty": false,
+    "wikiLinkTarget": "Xiuquatl",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [
+     {
+      "page": "Xiuquatl#recipe1",
+      "outputItemId": 88576,
+      "outcome": "FIXED",
+      "pathLabel": "Gift of Maguuma Mastery"
+     },
+     {
+      "page": "Xiuquatl#recipe2",
+      "outputItemId": 88576,
+      "outcome": "FIXED",
+      "pathLabel": "Gift of Desert Mastery"
+     }
+    ],
+    "sameIngredientsElsewhere": [],
+    "otherTilesSameName": []
+   }
+  ]
+ },
+ {
+  "unit": "Attuned Lonai's Signet Ring (Infused) [OTHER]",
+  "recipes": [
+   {
+    "page": "Attuned Lonai's Signet Ring (Infused)#recipe1",
+    "served": {
+     "name": "Attuned Lonai's Signet Ring (Infused)",
+     "category": "OTHER",
+     "outcome": "FIXED",
+     "outputCount": 1,
+     "expectedMean": null,
+     "expectedMax": null,
+     "detailLayout": "COMPACT_WITH_STEP",
+     "pathLabel": "From Lonai's Signet Ring (Infused)",
+     "possibleOutputs": [],
+     "categoryIngredients": [],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Attuned_Lonai%27s_Signet_Ring_%28Infused%29"
+    },
+    "ingredientIdsEmpty": false,
+    "wikiLinkTarget": "Attuned Lonai's Signet Ring (Infused)",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [
+     {
+      "page": "Attuned Lonai's Signet Ring (Infused)#recipe1",
+      "outputItemId": 87884,
+      "outcome": "FIXED",
+      "pathLabel": "From Lonai's Signet Ring (Infused)"
+     },
+     {
+      "page": "Attuned Lonai's Signet Ring (Infused)#recipe2",
+      "outputItemId": 87884,
+      "outcome": "FIXED",
+      "pathLabel": "From Attuned Lonai's Signet Ring"
+     }
+    ],
+    "sameIngredientsElsewhere": [],
+    "otherTilesSameName": []
+   },
+   {
+    "page": "Attuned Lonai's Signet Ring (Infused)#recipe2",
+    "served": {
+     "name": "Attuned Lonai's Signet Ring (Infused)",
+     "category": "OTHER",
+     "outcome": "FIXED",
+     "outputCount": 1,
+     "expectedMean": null,
+     "expectedMax": null,
+     "detailLayout": "COMPACT_WITH_STEP",
+     "pathLabel": "From Attuned Lonai's Signet Ring",
+     "possibleOutputs": [],
+     "categoryIngredients": [],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Attuned_Lonai%27s_Signet_Ring_%28Infused%29"
+    },
+    "ingredientIdsEmpty": false,
+    "wikiLinkTarget": "Attuned Lonai's Signet Ring (Infused)",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [
+     {
+      "page": "Attuned Lonai's Signet Ring (Infused)#recipe1",
+      "outputItemId": 87884,
+      "outcome": "FIXED",
+      "pathLabel": "From Lonai's Signet Ring (Infused)"
+     },
+     {
+      "page": "Attuned Lonai's Signet Ring (Infused)#recipe2",
+      "outputItemId": 87884,
+      "outcome": "FIXED",
+      "pathLabel": "From Attuned Lonai's Signet Ring"
+     }
+    ],
+    "sameIngredientsElsewhere": [],
+    "otherTilesSameName": []
+   }
+  ]
+ },
+ {
+  "unit": "Mini Steam Hulk [OTHER]",
+  "recipes": [
+   {
+    "page": "Mini Steam Hulk#recipe1",
+    "served": {
+     "name": "Mini Steam Hulk",
+     "category": "OTHER",
+     "outcome": "UNKNOWN_QUANTITY",
+     "outputCount": 1,
+     "expectedMean": null,
+     "expectedMax": null,
+     "detailLayout": "COMPACT",
+     "pathLabel": null,
+     "possibleOutputs": [],
+     "categoryIngredients": [],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Mini_Steam_Hulk"
+    },
+    "ingredientIdsEmpty": false,
+    "wikiLinkTarget": "Mini Steam Hulk",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [],
+    "sameIngredientsElsewhere": [
+     "Mini Steamrider#recipe1",
+     "Mini Steam Minotaur#recipe1"
+    ],
+    "otherTilesSameName": []
+   }
+  ]
+ },
+ {
+  "unit": "Hard Wood Log [MATERIALS]",
+  "recipes": [
+   {
+    "page": "Hard Wood Log#recipe1",
+    "served": {
+     "name": "Hard Wood Log",
+     "category": "MATERIALS",
+     "outcome": "EXPECTED",
+     "outputCount": 40,
+     "expectedMean": "86.34",
+     "expectedMax": 200,
+     "detailLayout": "COMPACT",
+     "pathLabel": null,
+     "possibleOutputs": [],
+     "categoryIngredients": [],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Hard_Wood_Log"
+    },
+    "ingredientIdsEmpty": true,
+    "wikiLinkTarget": "Hard Wood Log",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [],
+    "sameIngredientsElsewhere": [],
+    "otherTilesSameName": []
+   }
+  ]
+ }
+]

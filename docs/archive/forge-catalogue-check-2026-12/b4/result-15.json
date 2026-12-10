@@ -1,0 +1,616 @@
+[
+ {
+  "unit": "The Shining Blade [WEAPONS]",
+  "page": "The Shining Blade#recipe1",
+  "kind": "new",
+  "dataVerdict": "ok",
+  "pageVerdict": "ok",
+  "wikiRevision": 2904275,
+  "proposedLabel": "HoT maps · Gift of Maguuma Mastery",
+  "findings": [
+   "Revision 2904275 matches.",
+   "Fixed 1; ingredients 1 Save the Queen, 1 Gift of the Blade, 1 Mystic Tribute, 1 Gift of Maguuma Mastery match wiki recipe 1.",
+   "Siblings differ only in the mastery gift; current label names it."
+  ],
+  "pageIssues": [
+   "P5: FULL fits under variant C (Gift, Mystic Tribute and Mastery gift are Forge steps; precursor Save the Queen (Weaponsmith) counts as basic)."
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": "Selectable stats (prefix = selectable); not a dropdown difference.",
+  "nonForgeRoute": "None; Forge only.",
+  "notes": ""
+ },
+ {
+  "unit": "The Shining Blade [WEAPONS]",
+  "page": "The Shining Blade#recipe2",
+  "kind": "new",
+  "dataVerdict": "ok",
+  "pageVerdict": "ok",
+  "wikiRevision": 2904275,
+  "proposedLabel": "PoF maps · Gift of Desert Mastery",
+  "findings": [
+   "Revision 2904275 matches.",
+   "Fixed 1; ingredients 1 Save the Queen, 1 Gift of the Blade, 1 Mystic Tribute, 1 Gift of Desert Mastery match wiki recipe 2.",
+   "Siblings differ only in the mastery gift; current label names it."
+  ],
+  "pageIssues": [
+   "P5: FULL fits under variant C (Gift, Mystic Tribute and Mastery gift are Forge steps; precursor Save the Queen (Weaponsmith) counts as basic)."
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": "Selectable stats (prefix = selectable); not a dropdown difference.",
+  "nonForgeRoute": "None; Forge only.",
+  "notes": ""
+ },
+ {
+  "unit": "The HMS Divinity [WEAPONS]",
+  "page": "The HMS Divinity#recipe1",
+  "kind": "new",
+  "dataVerdict": "ok",
+  "pageVerdict": "ok",
+  "wikiRevision": 2819034,
+  "proposedLabel": "HoT maps · Gift of Maguuma Mastery",
+  "findings": [
+   "Revision 2819034 matches.",
+   "Fixed 1; ingredients 1 Man o' War, 1 Gift of Divinity, 1 Mystic Tribute, 1 Gift of Maguuma Mastery match wiki recipe 1.",
+   "Siblings differ only in the mastery gift; current label names it."
+  ],
+  "pageIssues": [
+   "P5: FULL fits under variant C (Gift, Mystic Tribute and Mastery gift are Forge steps; precursor Man o' War (Huntsman) counts as basic)."
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": "Selectable stats (prefix = selectable); not a dropdown difference.",
+  "nonForgeRoute": "None; Forge only.",
+  "notes": ""
+ },
+ {
+  "unit": "The HMS Divinity [WEAPONS]",
+  "page": "The HMS Divinity#recipe2",
+  "kind": "new",
+  "dataVerdict": "ok",
+  "pageVerdict": "ok",
+  "wikiRevision": 2819034,
+  "proposedLabel": "PoF maps · Gift of Desert Mastery",
+  "findings": [
+   "Revision 2819034 matches.",
+   "Fixed 1; ingredients 1 Man o' War, 1 Gift of Divinity, 1 Mystic Tribute, 1 Gift of Desert Mastery match wiki recipe 2.",
+   "Siblings differ only in the mastery gift; current label names it."
+  ],
+  "pageIssues": [
+   "P5: FULL fits under variant C (Gift, Mystic Tribute and Mastery gift are Forge steps; precursor Man o' War (Huntsman) counts as basic)."
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": "Selectable stats (prefix = selectable); not a dropdown difference.",
+  "nonForgeRoute": "None; Forge only.",
+  "notes": ""
+ },
+ {
+  "unit": "Attuned Vassar's Band (Infused) [OTHER]",
+  "page": "Attuned Vassar's Band (Infused)#recipe1",
+  "kind": "new",
+  "dataVerdict": "ok",
+  "pageVerdict": "ok",
+  "wikiRevision": 2809884,
+  "proposedLabel": "Infused ring first · Agonized Essence",
+  "findings": [
+   "Revision 2809884 matches.",
+   "Fixed 1; 1 Vassar's Band (Infused), 1 Agonized Essence, 1 +1 Agony Infusion, 1 Philosopher's Stone match wiki.",
+   "Siblings differ in route (infused ring + Agonized Essence vs attuned ring + Mists essences); current label tells it."
+  ],
+  "pageIssues": [
+   "P5: COMPACT_WITH_STEP fits (only the infused ring needs one Forge step)."
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": "Prefix dire rabid.",
+  "nonForgeRoute": "None.",
+  "notes": "Agonized Essence origin gap is already known."
+ },
+ {
+  "unit": "Attuned Vassar's Band (Infused) [OTHER]",
+  "page": "Attuned Vassar's Band (Infused)#recipe2",
+  "kind": "new",
+  "dataVerdict": "ok",
+  "pageVerdict": "ok",
+  "wikiRevision": 2809884,
+  "proposedLabel": "Attuned ring first · Mists essences",
+  "findings": [
+   "Revision 2809884 matches.",
+   "Fixed 1; 1 Attuned Vassar's Band, 1 Shard of Crystallized, 3 Glob of Coagulated, 5 Vial of Condensed Mists Essence match wiki."
+  ],
+  "pageIssues": [
+   "P5: COMPACT_WITH_STEP fits (attuned ring is the one step; essence promotion/demotion is a cycle)."
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": "Prefix dire rabid.",
+  "nonForgeRoute": "None.",
+  "notes": "Mists essences origin gap is already known."
+ },
+ {
+  "unit": "Attuned Wood Rune Ring (Infused) [OTHER]",
+  "page": "Attuned Wood Rune Ring (Infused)#recipe1",
+  "kind": "new",
+  "dataVerdict": "ok",
+  "pageVerdict": "ok",
+  "wikiRevision": 2981184,
+  "proposedLabel": "Infused ring first · Agonized Essence",
+  "findings": [
+   "Revision 2981184 matches.",
+   "Fixed 1; 1 Wood Rune Ring (Infused), 1 Agonized Essence, 1 +1 Agony Infusion, 1 Philosopher's Stone match wiki.",
+   "Siblings differ in route (infused ring + Agonized Essence vs attuned ring + Mists essences); current label tells it."
+  ],
+  "pageIssues": [
+   "P5: COMPACT_WITH_STEP fits (only the infused ring needs one Forge step)."
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": "Prefix selectable.",
+  "nonForgeRoute": "None.",
+  "notes": "Agonized Essence origin gap is already known."
+ },
+ {
+  "unit": "Attuned Wood Rune Ring (Infused) [OTHER]",
+  "page": "Attuned Wood Rune Ring (Infused)#recipe2",
+  "kind": "new",
+  "dataVerdict": "ok",
+  "pageVerdict": "ok",
+  "wikiRevision": 2981184,
+  "proposedLabel": "Attuned ring first · Mists essences",
+  "findings": [
+   "Revision 2981184 matches.",
+   "Fixed 1; 1 Attuned Wood Rune Ring, 1 Shard of Crystallized, 3 Glob of Coagulated, 5 Vial of Condensed Mists Essence match wiki."
+  ],
+  "pageIssues": [
+   "P5: COMPACT_WITH_STEP fits (attuned ring is the one step; essence promotion/demotion is a cycle)."
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": "Prefix selectable.",
+  "nonForgeRoute": "None.",
+  "notes": "Mists essences origin gap is already known."
+ },
+ {
+  "unit": "Attuned Adelbern's Royal Signet Ring (Infused) [OTHER]",
+  "page": "Attuned Adelbern's Royal Signet Ring (Infused)#recipe1",
+  "kind": "new",
+  "dataVerdict": "ok",
+  "pageVerdict": "ok",
+  "wikiRevision": 2809824,
+  "proposedLabel": "Infused ring first · Agonized Essence",
+  "findings": [
+   "Revision 2809824 matches.",
+   "Fixed 1; 1 Adelbern's Royal Signet Ring (Infused), 1 Agonized Essence, 1 +1 Agony Infusion, 1 Philosopher's Stone match wiki.",
+   "Siblings differ in route (infused ring + Agonized Essence vs attuned ring + Mists essences); current label tells it."
+  ],
+  "pageIssues": [
+   "P5: COMPACT_WITH_STEP fits (only the infused ring needs one Forge step)."
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": "Prefix cavalier.",
+  "nonForgeRoute": "None.",
+  "notes": "Agonized Essence origin gap is already known."
+ },
+ {
+  "unit": "Attuned Adelbern's Royal Signet Ring (Infused) [OTHER]",
+  "page": "Attuned Adelbern's Royal Signet Ring (Infused)#recipe2",
+  "kind": "new",
+  "dataVerdict": "ok",
+  "pageVerdict": "ok",
+  "wikiRevision": 2809824,
+  "proposedLabel": "Attuned ring first · Mists essences",
+  "findings": [
+   "Revision 2809824 matches.",
+   "Fixed 1; 1 Attuned Adelbern's Royal Signet Ring, 1 Shard of Crystallized, 3 Glob of Coagulated, 5 Vial of Condensed Mists Essence match wiki."
+  ],
+  "pageIssues": [
+   "P5: COMPACT_WITH_STEP fits (attuned ring is the one step; essence promotion/demotion is a cycle)."
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": "Prefix cavalier.",
+  "nonForgeRoute": "None.",
+  "notes": "Mists essences origin gap is already known."
+ },
+ {
+  "unit": "Attuned Ossa Family Signet Ring (Infused) [OTHER]",
+  "page": "Attuned Ossa Family Signet Ring (Infused)#recipe1",
+  "kind": "new",
+  "dataVerdict": "ok",
+  "pageVerdict": "ok",
+  "wikiRevision": 2809859,
+  "proposedLabel": "Infused ring first · Agonized Essence",
+  "findings": [
+   "Revision 2809859 matches.",
+   "Fixed 1; 1 Ossa Family Signet Ring (Infused), 1 Agonized Essence, 1 +1 Agony Infusion, 1 Philosopher's Stone match wiki.",
+   "Siblings differ in route (infused ring + Agonized Essence vs attuned ring + Mists essences); current label tells it."
+  ],
+  "pageIssues": [
+   "P5: COMPACT_WITH_STEP fits (only the infused ring needs one Forge step)."
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": "Prefix knight.",
+  "nonForgeRoute": "None.",
+  "notes": "Agonized Essence origin gap is already known."
+ },
+ {
+  "unit": "Attuned Ossa Family Signet Ring (Infused) [OTHER]",
+  "page": "Attuned Ossa Family Signet Ring (Infused)#recipe2",
+  "kind": "new",
+  "dataVerdict": "ok",
+  "pageVerdict": "ok",
+  "wikiRevision": 2809859,
+  "proposedLabel": "Attuned ring first · Mists essences",
+  "findings": [
+   "Revision 2809859 matches.",
+   "Fixed 1; 1 Attuned Ossa Family Signet Ring, 1 Shard of Crystallized, 3 Glob of Coagulated, 5 Vial of Condensed Mists Essence match wiki."
+  ],
+  "pageIssues": [
+   "P5: COMPACT_WITH_STEP fits (attuned ring is the one step; essence promotion/demotion is a cycle)."
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": "Prefix knight.",
+  "nonForgeRoute": "None.",
+  "notes": "Mists essences origin gap is already known."
+ },
+ {
+  "unit": "Attuned Royal Signet of Doric (Infused) [OTHER]",
+  "page": "Attuned Royal Signet of Doric (Infused)#recipe1",
+  "kind": "new",
+  "dataVerdict": "ok",
+  "pageVerdict": "ok",
+  "wikiRevision": 3120719,
+  "proposedLabel": "Infused ring first · Agonized Essence",
+  "findings": [
+   "Revision 3120719 matches.",
+   "Fixed 1; 1 Royal Signet of Doric (Infused), 1 Agonized Essence, 1 +1 Agony Infusion, 1 Philosopher's Stone match wiki.",
+   "Siblings differ in route (infused ring + Agonized Essence vs attuned ring + Mists essences); current label tells it."
+  ],
+  "pageIssues": [
+   "P5: COMPACT_WITH_STEP fits (only the infused ring needs one Forge step)."
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": "Prefix soldier.",
+  "nonForgeRoute": "None.",
+  "notes": "Agonized Essence origin gap is already known."
+ },
+ {
+  "unit": "Attuned Royal Signet of Doric (Infused) [OTHER]",
+  "page": "Attuned Royal Signet of Doric (Infused)#recipe2",
+  "kind": "new",
+  "dataVerdict": "ok",
+  "pageVerdict": "ok",
+  "wikiRevision": 3120719,
+  "proposedLabel": "Attuned ring first · Mists essences",
+  "findings": [
+   "Revision 3120719 matches.",
+   "Fixed 1; 1 Attuned Royal Signet of Doric, 1 Shard of Crystallized, 3 Glob of Coagulated, 5 Vial of Condensed Mists Essence match wiki."
+  ],
+  "pageIssues": [
+   "P5: COMPACT_WITH_STEP fits (attuned ring is the one step; essence promotion/demotion is a cycle)."
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": "Prefix soldier.",
+  "nonForgeRoute": "None.",
+  "notes": "Mists essences origin gap is already known."
+ },
+ {
+  "unit": "Koss on Koss [OTHER]",
+  "page": "Koss on Koss#recipe1",
+  "kind": "new",
+  "dataVerdict": "ok",
+  "pageVerdict": "ok",
+  "wikiRevision": 2932075,
+  "proposedLabel": "Mists essence · 1 Vial of Condensed Mists Essence",
+  "findings": [
+   "Revision 2932075 matches.",
+   "Fixed 1; 1 Vial of Condensed Mists Essence, 40 Mystic Crystal, 50 Glob of Ectoplasm, 250 Vicious Fang match wiki recipe 1.",
+   "Siblings differ only in first ingredient; labels tell it but format is inconsistent (recipe1 has no count, recipe2 has '250 ×')."
+  ],
+  "pageIssues": [
+   "P5: COMPACT fits (Vicious Fang and Bloodstone Dust are material-storage; Vial demotion is a cycle)."
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": "Fixed prefix soldier.",
+  "nonForgeRoute": "None.",
+  "notes": ""
+ },
+ {
+  "unit": "Koss on Koss [OTHER]",
+  "page": "Koss on Koss#recipe2",
+  "kind": "new",
+  "dataVerdict": "ok",
+  "pageVerdict": "ok",
+  "wikiRevision": 2932075,
+  "proposedLabel": "Bloodstone · 250 Pile of Bloodstone Dust",
+  "findings": [
+   "Revision 2932075 matches.",
+   "Fixed 1; 250 Pile of Bloodstone Dust, 40 Mystic Crystal, 50 Glob of Ectoplasm, 250 Vicious Fang match wiki recipe 2.",
+   "Siblings differ only in first ingredient; labels tell it but format is inconsistent (recipe1 has no count, recipe2 has '250 ×')."
+  ],
+  "pageIssues": [
+   "P5: COMPACT fits (Vicious Fang and Bloodstone Dust are material-storage; Vial demotion is a cycle)."
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": "Fixed prefix soldier.",
+  "nonForgeRoute": "None.",
+  "notes": ""
+ },
+ {
+  "unit": "Small Wintersday Gift [OTHER]",
+  "page": "Small Wintersday Gift#recipe1",
+  "kind": "new",
+  "dataVerdict": "recheck",
+  "pageVerdict": "issue",
+  "wikiRevision": 1811343,
+  "proposedLabel": "Plush Griffon Tonics · Plush Griffon Frame",
+  "findings": [
+   "Revision 1811343 matches; ingredients 1 Plush Griffon Frame, 50 Drop of Magic Glue, 50 Wad of Enchanted Stuffing, 1 Pile of Glittering Dust match wiki.",
+   "Output item id: wiki infobox lists 'id = 38310, 38311, 38312, 38313, 38314' (one gift per frame; API: all five named 'Small Wintersday Gift'). Catalogue maps all five recipes to 38310; the per-frame id mapping is not on the wiki, so recheck (e.g. in-game or API-side).",
+   "Amount: wiki recipe has no quantity, i.e. fixed 1 gift; 'additional chance to produce an endless toy tonic' is a bonus output (toy tonics already known). UNKNOWN_QUANTITY is not needed for the gift itself.",
+   "Contents per wiki: 'Created with Plush Griffon Frame': Plush Griffon Tonic (3) + Plush Griffon Frame (frame is returned)."
+  ],
+  "pageIssues": [
+   "P6: outcome UNKNOWN_QUANTITY shows '?' although the gift amount is 1.",
+   "P8: a player does not learn that this gift (from Plush Griffon Frame) holds 3 Plush Griffon Tonics and returns the frame, nor that all inputs are discontinued; proposed label names the content.",
+   "P1: siblings differ in frame and contents (and probably output id); current label names only the frame."
+  ],
+  "correctedEntries": [
+   {
+    "outputItemId": "one of 38310-38314 (mapping unknown)",
+    "outputCount": 1,
+    "outputKind": "FIXED",
+    "note": "bonus: chance of Endless toy tonic"
+   }
+  ],
+  "acquisitionGaps": [
+   {
+    "itemId": 38305,
+    "name": "Plush Griffon Frame",
+    "wiki": "Sold by Festive Lionguard (Gift Exchange), Trader's Forum, Lion's Arch, 250 Ugly Wool Sock/Hat (vendor currently unavailable; checked on Plush Griffon Frame page); historically Tixx's Infinirarium. Account bound, discontinued."
+   }
+  ],
+  "discontinued": "Inputs discontinued: wiki 'can still be crafted from now-discontinued crafting materials'; frame infobox 'status = discontinued'.",
+  "statVariants": null,
+  "nonForgeRoute": "None.",
+  "notes": "Glue and Stuffing are TP-tradeable (no AccountBound flag); Glittering Dust TP-tradeable."
+ },
+ {
+  "unit": "Small Wintersday Gift [OTHER]",
+  "page": "Small Wintersday Gift#recipe2",
+  "kind": "new",
+  "dataVerdict": "recheck",
+  "pageVerdict": "issue",
+  "wikiRevision": 1811343,
+  "proposedLabel": "Princess Doll Tonics · Princess Doll Frame",
+  "findings": [
+   "Revision 1811343 matches; ingredients 1 Princess Doll Frame, 50 Drop of Magic Glue, 50 Wad of Enchanted Stuffing, 1 Pile of Glittering Dust match wiki.",
+   "Output item id: wiki infobox lists 'id = 38310, 38311, 38312, 38313, 38314' (one gift per frame; API: all five named 'Small Wintersday Gift'). Catalogue maps all five recipes to 38310; the per-frame id mapping is not on the wiki, so recheck (e.g. in-game or API-side).",
+   "Amount: wiki recipe has no quantity, i.e. fixed 1 gift; 'additional chance to produce an endless toy tonic' is a bonus output (toy tonics already known). UNKNOWN_QUANTITY is not needed for the gift itself.",
+   "Contents per wiki: 'Created with Princess Doll Frame': Princess Doll Tonic (3) + Princess Doll Frame (frame is returned)."
+  ],
+  "pageIssues": [
+   "P6: outcome UNKNOWN_QUANTITY shows '?' although the gift amount is 1.",
+   "P8: a player does not learn that this gift (from Princess Doll Frame) holds 3 Princess Doll Tonics and returns the frame, nor that all inputs are discontinued; proposed label names the content.",
+   "P1: siblings differ in frame and contents (and probably output id); current label names only the frame."
+  ],
+  "correctedEntries": [
+   {
+    "outputItemId": "one of 38310-38314 (mapping unknown)",
+    "outputCount": 1,
+    "outputKind": "FIXED",
+    "note": "bonus: chance of Endless toy tonic"
+   }
+  ],
+  "acquisitionGaps": [
+   {
+    "itemId": 38303,
+    "name": "Princess Doll Frame",
+    "wiki": "Sold by Festive Lionguard (Gift Exchange), Trader's Forum, Lion's Arch, 250 Ugly Wool Sock/Hat (vendor currently unavailable; checked on Plush Griffon Frame page); historically Tixx's Infinirarium. Account bound, discontinued."
+   }
+  ],
+  "discontinued": "Inputs discontinued: wiki 'can still be crafted from now-discontinued crafting materials'; frame infobox 'status = discontinued'.",
+  "statVariants": null,
+  "nonForgeRoute": "None.",
+  "notes": "Glue and Stuffing are TP-tradeable (no AccountBound flag); Glittering Dust TP-tradeable."
+ },
+ {
+  "unit": "Small Wintersday Gift [OTHER]",
+  "page": "Small Wintersday Gift#recipe3",
+  "kind": "new",
+  "dataVerdict": "recheck",
+  "pageVerdict": "issue",
+  "wikiRevision": 1811343,
+  "proposedLabel": "Toy Golem Tonics · Toy Golem Frame",
+  "findings": [
+   "Revision 1811343 matches; ingredients 1 Toy Golem Frame, 50 Drop of Magic Glue, 50 Wad of Enchanted Stuffing, 1 Pile of Glittering Dust match wiki.",
+   "Output item id: wiki infobox lists 'id = 38310, 38311, 38312, 38313, 38314' (one gift per frame; API: all five named 'Small Wintersday Gift'). Catalogue maps all five recipes to 38310; the per-frame id mapping is not on the wiki, so recheck (e.g. in-game or API-side).",
+   "Amount: wiki recipe has no quantity, i.e. fixed 1 gift; 'additional chance to produce an endless toy tonic' is a bonus output (toy tonics already known). UNKNOWN_QUANTITY is not needed for the gift itself.",
+   "Contents per wiki: 'Created with Toy Golem Frame': Toy Golem Tonic (3) + Toy Golem Frame (frame is returned)."
+  ],
+  "pageIssues": [
+   "P6: outcome UNKNOWN_QUANTITY shows '?' although the gift amount is 1.",
+   "P8: a player does not learn that this gift (from Toy Golem Frame) holds 3 Toy Golem Tonics and returns the frame, nor that all inputs are discontinued; proposed label names the content.",
+   "P1: siblings differ in frame and contents (and probably output id); current label names only the frame."
+  ],
+  "correctedEntries": [
+   {
+    "outputItemId": "one of 38310-38314 (mapping unknown)",
+    "outputCount": 1,
+    "outputKind": "FIXED",
+    "note": "bonus: chance of Endless toy tonic"
+   }
+  ],
+  "acquisitionGaps": [
+   {
+    "itemId": 38307,
+    "name": "Toy Golem Frame",
+    "wiki": "Sold by Festive Lionguard (Gift Exchange), Trader's Forum, Lion's Arch, 250 Ugly Wool Sock/Hat (vendor currently unavailable; checked on Plush Griffon Frame page); historically Tixx's Infinirarium. Account bound, discontinued."
+   }
+  ],
+  "discontinued": "Inputs discontinued: wiki 'can still be crafted from now-discontinued crafting materials'; frame infobox 'status = discontinued'.",
+  "statVariants": null,
+  "nonForgeRoute": "None.",
+  "notes": "Glue and Stuffing are TP-tradeable (no AccountBound flag); Glittering Dust TP-tradeable."
+ },
+ {
+  "unit": "Small Wintersday Gift [OTHER]",
+  "page": "Small Wintersday Gift#recipe4",
+  "kind": "new",
+  "dataVerdict": "recheck",
+  "pageVerdict": "issue",
+  "wikiRevision": 1811343,
+  "proposedLabel": "Toy Soldier Tonics · Toy Soldier Frame",
+  "findings": [
+   "Revision 1811343 matches; ingredients 1 Toy Soldier Frame, 50 Drop of Magic Glue, 50 Wad of Enchanted Stuffing, 1 Pile of Glittering Dust match wiki.",
+   "Output item id: wiki infobox lists 'id = 38310, 38311, 38312, 38313, 38314' (one gift per frame; API: all five named 'Small Wintersday Gift'). Catalogue maps all five recipes to 38310; the per-frame id mapping is not on the wiki, so recheck (e.g. in-game or API-side).",
+   "Amount: wiki recipe has no quantity, i.e. fixed 1 gift; 'additional chance to produce an endless toy tonic' is a bonus output (toy tonics already known). UNKNOWN_QUANTITY is not needed for the gift itself.",
+   "Contents per wiki: 'Created with Toy Soldier Frame': Toy Soldier Tonic (3) + Toy Soldier Frame (frame is returned)."
+  ],
+  "pageIssues": [
+   "P6: outcome UNKNOWN_QUANTITY shows '?' although the gift amount is 1.",
+   "P8: a player does not learn that this gift (from Toy Soldier Frame) holds 3 Toy Soldier Tonics and returns the frame, nor that all inputs are discontinued; proposed label names the content.",
+   "P1: siblings differ in frame and contents (and probably output id); current label names only the frame."
+  ],
+  "correctedEntries": [
+   {
+    "outputItemId": "one of 38310-38314 (mapping unknown)",
+    "outputCount": 1,
+    "outputKind": "FIXED",
+    "note": "bonus: chance of Endless toy tonic"
+   }
+  ],
+  "acquisitionGaps": [
+   {
+    "itemId": 38304,
+    "name": "Toy Soldier Frame",
+    "wiki": "Sold by Festive Lionguard (Gift Exchange), Trader's Forum, Lion's Arch, 250 Ugly Wool Sock/Hat (vendor currently unavailable; checked on Plush Griffon Frame page); historically Tixx's Infinirarium. Account bound, discontinued."
+   }
+  ],
+  "discontinued": "Inputs discontinued: wiki 'can still be crafted from now-discontinued crafting materials'; frame infobox 'status = discontinued'.",
+  "statVariants": null,
+  "nonForgeRoute": "None.",
+  "notes": "Glue and Stuffing are TP-tradeable (no AccountBound flag); Glittering Dust TP-tradeable."
+ },
+ {
+  "unit": "Small Wintersday Gift [OTHER]",
+  "page": "Small Wintersday Gift#recipe5",
+  "kind": "new",
+  "dataVerdict": "recheck",
+  "pageVerdict": "issue",
+  "wikiRevision": 1811343,
+  "proposedLabel": "Toy Ventari Tonics · Ventari Frame",
+  "findings": [
+   "Revision 1811343 matches; ingredients 1 Ventari Frame, 50 Drop of Magic Glue, 50 Wad of Enchanted Stuffing, 1 Pile of Glittering Dust match wiki.",
+   "Output item id: wiki infobox lists 'id = 38310, 38311, 38312, 38313, 38314' (one gift per frame; API: all five named 'Small Wintersday Gift'). Catalogue maps all five recipes to 38310; the per-frame id mapping is not on the wiki, so recheck (e.g. in-game or API-side).",
+   "Amount: wiki recipe has no quantity, i.e. fixed 1 gift; 'additional chance to produce an endless toy tonic' is a bonus output (toy tonics already known). UNKNOWN_QUANTITY is not needed for the gift itself.",
+   "Contents per wiki: 'Created with Ventari Frame': Toy Ventari Tonic (3) + Ventari Frame (frame is returned)."
+  ],
+  "pageIssues": [
+   "P6: outcome UNKNOWN_QUANTITY shows '?' although the gift amount is 1.",
+   "P8: a player does not learn that this gift (from Ventari Frame) holds 3 Toy Ventari Tonics and returns the frame, nor that all inputs are discontinued; proposed label names the content.",
+   "P1: siblings differ in frame and contents (and probably output id); current label names only the frame."
+  ],
+  "correctedEntries": [
+   {
+    "outputItemId": "one of 38310-38314 (mapping unknown)",
+    "outputCount": 1,
+    "outputKind": "FIXED",
+    "note": "bonus: chance of Endless toy tonic"
+   }
+  ],
+  "acquisitionGaps": [
+   {
+    "itemId": 38306,
+    "name": "Ventari Frame",
+    "wiki": "Sold by Festive Lionguard (Gift Exchange), Trader's Forum, Lion's Arch, 250 Ugly Wool Sock/Hat (vendor currently unavailable; checked on Plush Griffon Frame page); historically Tixx's Infinirarium. Account bound, discontinued."
+   }
+  ],
+  "discontinued": "Inputs discontinued: wiki 'can still be crafted from now-discontinued crafting materials'; frame infobox 'status = discontinued'.",
+  "statVariants": null,
+  "nonForgeRoute": "None.",
+  "notes": "Glue and Stuffing are TP-tradeable (no AccountBound flag); Glittering Dust TP-tradeable."
+ },
+ {
+  "unit": "Platinum Ore [MATERIALS]",
+  "page": "Platinum Ore#recipe1",
+  "kind": "new",
+  "dataVerdict": "ok",
+  "pageVerdict": "ok",
+  "wikiRevision": 2290596,
+  "proposedLabel": "20–200 · 250 Iron Ore",
+  "findings": [
+   "Revision 2290596 matches.",
+   "Range 20–200, ingredients 250 Iron Ore, 1 Platinum Ore, 5 Radiant Dust, 2 Philosopher's Stone match wiki.",
+   "Self-ingredient confirmed: wiki 'ingredient2 = 1 Platinum Ore'.",
+   "Mean 86.34 per Mystic Forge/Material Promotion: 'Promotion of tiers 1-4 yield an average return of 86.34 items.'"
+  ],
+  "pageIssues": [
+   "P5: COMPACT fits (all material storage)."
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": null,
+  "nonForgeRoute": "Gathered/TP; fixed output, not random.",
+  "notes": ""
+ },
+ {
+  "unit": "Platinum Ore [MATERIALS]",
+  "page": "Platinum Ore#recipe2",
+  "kind": "new",
+  "dataVerdict": "recheck",
+  "pageVerdict": "issue",
+  "wikiRevision": 2290596,
+  "proposedLabel": "40–200 · 250 Gold Ore",
+  "findings": [
+   "Revision 2290596 matches.",
+   "Range 40–200, ingredients 250 Gold Ore, 1 Platinum Ore, 5 Luminous Dust, 4 Philosopher's Stone match wiki.",
+   "Mean 86.34 copied from the tier-ladder average ('Promotion of tiers 1-4 yield an average return of 86.34 items'), but Gold→Platinum is an off-ladder recipe with min 40, not 20; the wiki states no average for it. meanSource WIKI is not backed."
+  ],
+  "pageIssues": [
+   "P8: both dropdown entries show the same expected 86.34 although the Gold route has a higher minimum (40 vs 20); the Gold mean is unsourced."
+  ],
+  "correctedEntries": [
+   {
+    "outputKind": "EXPECTED",
+    "min": 40,
+    "max": 200,
+    "mean": null,
+    "meanSource": "none on wiki",
+    "note": "wiki average 86.34 covers tier-ladder promotions only"
+   }
+  ],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": null,
+  "nonForgeRoute": "Gathered/TP; fixed output, not random.",
+  "notes": ""
+ }
+]

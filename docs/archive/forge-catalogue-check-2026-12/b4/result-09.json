@@ -1,0 +1,404 @@
+[
+ {
+  "page": "Recipe: Satchel of Berserker's Noble Armor (Rare) (level 65)#recipe1",
+  "kind": "new",
+  "unit": "Recipe: Satchel of Berserker's Noble Armor (Rare) [OTHER]",
+  "dataVerdict": "ok",
+  "pageVerdict": "issue",
+  "wikiRevision": 2325758,
+  "proposedLabel": "Level 65 · Berserker's Noble Coat (level 65)",
+  "findings": [
+   "D1 revision matches",
+   "D2 fixed 1",
+   "D3 3 Bottle of Elonian Wine, 35 Mystic Coin, 15 Mystic Crystal, 1 Berserker's Noble Coat id 12041 (API level 65) - matches wiki #ask Has game id::12041",
+   "D2 output id 10223 teaches the level-65 satchel (wiki description); sheet level and coat level pair consistently",
+   "D4 wine vendor 25s4c, crystal vendor 3 Spirit Shard, coin and coat TP-tradeable (API flags)",
+   "D5 none",
+   "D6 no other route (recipe sheet, Forge only; sheet TP-tradeable)"
+  ],
+  "pageIssues": [
+   "P1 siblings differ in output item (two sheets, same name and icon: level 65 vs level 80 satchel), coat level (65 vs 80) and amounts (3/35/15 vs 4/47/19); labels null -> 'Recipe N' do not tell the level",
+   "P5 FULL, but no ingredient needs a Forge step (coat TP/crafted, wine/crystal vendor, coin TP) -> variant C gives COMPACT",
+   "P8 the coat shows only as 'Berserker's Noble Coat' while a level-65 and a level-80 coat share that name; a player cannot see which to throw in"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": null,
+  "nonForgeRoute": null,
+  "notes": ""
+ },
+ {
+  "page": "Recipe: Satchel of Berserker's Noble Armor (Rare)#recipe1",
+  "kind": "new",
+  "unit": "Recipe: Satchel of Berserker's Noble Armor (Rare) [OTHER]",
+  "dataVerdict": "ok",
+  "pageVerdict": "issue",
+  "wikiRevision": 2325784,
+  "proposedLabel": "Level 80 · Berserker's Noble Coat (level 80)",
+  "findings": [
+   "D1 revision matches",
+   "D2 fixed 1",
+   "D3 4 Bottle of Elonian Wine, 47 Mystic Coin, 19 Mystic Crystal, 1 Berserker's Noble Coat id 11795 (API level 80) - matches wiki #ask Has game id::11795",
+   "D2 output id 10249 teaches the level-80 satchel (wiki description); sheet level and coat level pair consistently",
+   "D4 wine vendor 25s4c, crystal vendor 3 Spirit Shard, coin and coat TP-tradeable (API flags)",
+   "D5 none",
+   "D6 no other route (recipe sheet, Forge only; sheet TP-tradeable)"
+  ],
+  "pageIssues": [
+   "P1 siblings differ in output item (two sheets, same name and icon: level 65 vs level 80 satchel), coat level (65 vs 80) and amounts (3/35/15 vs 4/47/19); labels null -> 'Recipe N' do not tell the level",
+   "P5 FULL, but no ingredient needs a Forge step (coat TP/crafted, wine/crystal vendor, coin TP) -> variant C gives COMPACT",
+   "P8 the coat shows only as 'Berserker's Noble Coat' while a level-65 and a level-80 coat share that name; a player cannot see which to throw in"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": null,
+  "nonForgeRoute": null,
+  "notes": ""
+ },
+ {
+  "page": "Endless Toy Ventari Tonic#recipe2",
+  "kind": "new",
+  "unit": "Endless Toy Ventari Tonic [OTHER]",
+  "dataVerdict": "ok",
+  "pageVerdict": "ok",
+  "wikiRevision": 2749691,
+  "proposedLabel": "Combine · 4 other toy tonics",
+  "findings": [
+   "D1 revision matches",
+   "D3 1 each Endless Plush Griffon/Princess Doll/Toy Golem/Toy Soldier Tonic - matches",
+   "D2 wiki recipe has no quantity (fixed 1); catalogue UNKNOWN_QUANTITY - toy tonics already known, not re-reported",
+   "P2 same 4 inputs as Endless Gift Dolyak Tonic#recipe1; wiki: 'Can also randomly be acquired from the Mystic forge recipe for the Endless Gift Dolyak Tonic ... if the Endless Toy Ventari Tonic was not one of the ingredients' - known toy-tonic case",
+   "D4 inputs are account bound tonics with their own catalogue recipes",
+   "D5 none (historical glue/stuffing recipe not in catalogue)"
+  ],
+  "pageIssues": [],
+  "correctedEntries": [],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": null,
+  "nonForgeRoute": "Artificer 400 from Recipe: Endless Toy Ventari Tonic (20 Bottle of Elonian Wine, 100 Pile of Bloodstone Dust, 1 Snow Diamond) - certain route",
+  "notes": "Known toy-tonic unit (INSTRUCTIONS-4 section 2); verdicts reflect 'no new finding'."
+ },
+ {
+  "page": "Recipe: Satchel of Rampager's Noble Armor (Rare) (level 65)#recipe1",
+  "kind": "new",
+  "unit": "Recipe: Satchel of Rampager's Noble Armor (Rare) [OTHER]",
+  "dataVerdict": "ok",
+  "pageVerdict": "issue",
+  "wikiRevision": 2325760,
+  "proposedLabel": "Level 65 · Rampager's Noble Coat (level 65)",
+  "findings": [
+   "D1 revision matches",
+   "D2 fixed 1",
+   "D3 3 Bottle of Elonian Wine, 35 Mystic Coin, 15 Mystic Crystal, 1 Rampager's Noble Coat id 12042 (API level 65) - matches wiki #ask Has game id::12042",
+   "D2 output id 10225 teaches the level-65 satchel (wiki description); sheet level and coat level pair consistently",
+   "D4 wine vendor 25s4c, crystal vendor 3 Spirit Shard, coin and coat TP-tradeable (API flags)",
+   "D5 none",
+   "D6 no other route (recipe sheet, Forge only; sheet TP-tradeable)"
+  ],
+  "pageIssues": [
+   "P1 siblings differ in output item (two sheets, same name and icon: level 65 vs level 80 satchel), coat level (65 vs 80) and amounts (3/35/15 vs 4/47/19); labels null -> 'Recipe N' do not tell the level",
+   "P5 FULL, but no ingredient needs a Forge step (coat TP/crafted, wine/crystal vendor, coin TP) -> variant C gives COMPACT",
+   "P8 the coat shows only as 'Rampager's Noble Coat' while a level-65 and a level-80 coat share that name; a player cannot see which to throw in"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": null,
+  "nonForgeRoute": null,
+  "notes": ""
+ },
+ {
+  "page": "Recipe: Satchel of Rampager's Noble Armor (Rare)#recipe1",
+  "kind": "new",
+  "unit": "Recipe: Satchel of Rampager's Noble Armor (Rare) [OTHER]",
+  "dataVerdict": "ok",
+  "pageVerdict": "issue",
+  "wikiRevision": 2325786,
+  "proposedLabel": "Level 80 · Rampager's Noble Coat (level 80)",
+  "findings": [
+   "D1 revision matches",
+   "D2 fixed 1",
+   "D3 4 Bottle of Elonian Wine, 47 Mystic Coin, 19 Mystic Crystal, 1 Rampager's Noble Coat id 11796 (API level 80) - matches wiki #ask Has game id::11796",
+   "D2 output id 10251 teaches the level-80 satchel (wiki description); sheet level and coat level pair consistently",
+   "D4 wine vendor 25s4c, crystal vendor 3 Spirit Shard, coin and coat TP-tradeable (API flags)",
+   "D5 none",
+   "D6 no other route (recipe sheet, Forge only; sheet TP-tradeable)"
+  ],
+  "pageIssues": [
+   "P1 siblings differ in output item (two sheets, same name and icon: level 65 vs level 80 satchel), coat level (65 vs 80) and amounts (3/35/15 vs 4/47/19); labels null -> 'Recipe N' do not tell the level",
+   "P5 FULL, but no ingredient needs a Forge step (coat TP/crafted, wine/crystal vendor, coin TP) -> variant C gives COMPACT",
+   "P8 the coat shows only as 'Rampager's Noble Coat' while a level-65 and a level-80 coat share that name; a player cannot see which to throw in"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": null,
+  "nonForgeRoute": null,
+  "notes": ""
+ },
+ {
+  "page": "Attuned Druid's Circle (Infused)#recipe1",
+  "kind": "new",
+  "unit": "Attuned Druid's Circle (Infused) [OTHER]",
+  "dataVerdict": "ok",
+  "pageVerdict": "ok",
+  "wikiRevision": 2809842,
+  "proposedLabel": "Attune · Druid's Circle (Infused)",
+  "findings": [
+   "D1 revision matches",
+   "D2 fixed 1",
+   "D3 1 Druid's Circle (Infused) (39598), 1 Agonized Essence, 1 +1 Agony Infusion, 1 Philosopher's Stone - matches",
+   "D4 Agonized Essence: catalogue OTHER placeholder, wiki vendor INFUZ-5959 24 silver (mastery-gated); +1 Agony Infusion vendor 25 Fractal Relic; stone vendor 1 Spirit Shard",
+   "D5 none",
+   "D6 no other route"
+  ],
+  "pageIssues": [
+   "P1 siblings differ in the starting ring (infused ring + attunement items vs attuned ring + mists essences); current labels 'From Druid's Circle (Infused)' / 'From Attuned Druid's Circle' tell it",
+   "P5 COMPACT_WITH_STEP fits (one Forge step: the infused ring)"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [
+   {
+    "itemId": 73381,
+    "name": "Agonized Essence",
+    "wiki": "Vendor INFUZ-5959 (Mistlock Observatory, Mistlock Sanctuary), 24 Silver coin, requires mastery Agony Channeler; account bound"
+   }
+  ],
+  "discontinued": null,
+  "statVariants": null,
+  "nonForgeRoute": null,
+  "notes": ""
+ },
+ {
+  "page": "Attuned Druid's Circle (Infused)#recipe2",
+  "kind": "new",
+  "unit": "Attuned Druid's Circle (Infused) [OTHER]",
+  "dataVerdict": "ok",
+  "pageVerdict": "ok",
+  "wikiRevision": 2809842,
+  "proposedLabel": "Infuse · Attuned Druid's Circle",
+  "findings": [
+   "D1 revision matches",
+   "D2 fixed 1",
+   "D3 1 Attuned Druid's Circle (75273), 1 Shard of Crystallized Mists Essence, 3 Glob of Coagulated Mists Essence, 5 Vial of Condensed Mists Essence - matches",
+   "D4 mists essences are account bound fractal drops; in the catalogue they only have Forge cycle recipes and no acquisition",
+   "D5 none",
+   "D6 no other route"
+  ],
+  "pageIssues": [
+   "P1 see recipe1; label tells the difference",
+   "P5 COMPACT_WITH_STEP fits (one Forge step: the attuned ring; essence promotions/demotions are a cycle and do not count)"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [
+   {
+    "itemId": 38014,
+    "name": "Vial of Condensed Mists Essence",
+    "wiki": "Drops from any enemy in Fractals (scale 1+), rewarded by / sold by (SMW); catalogue acquisition missing, only Forge cycle"
+   },
+   {
+    "itemId": 38023,
+    "name": "Glob of Coagulated Mists Essence",
+    "wiki": "Fractal drops/rewards (same family); catalogue acquisition missing, only Forge cycle"
+   },
+   {
+    "itemId": 38024,
+    "name": "Shard of Crystallized Mists Essence",
+    "wiki": "Drops from any enemy in Fractals scale 51-100, rewarded by / sold by (SMW); catalogue acquisition missing, only Forge cycle"
+   }
+  ],
+  "discontinued": null,
+  "statVariants": null,
+  "nonForgeRoute": null,
+  "notes": ""
+ },
+ {
+  "page": "Recipe: Box of Rejuvenating Splint Armor (level 45)#recipe1",
+  "kind": "new",
+  "unit": "Recipe: Box of Rejuvenating Splint Armor [OTHER]",
+  "dataVerdict": "ok",
+  "pageVerdict": "issue",
+  "wikiRevision": 2325635,
+  "proposedLabel": "Fine · Rejuvenating Splint Coat (fine, level 45)",
+  "findings": [
+   "D1 revision matches",
+   "D2 fixed 1",
+   "D3 2 Bottle of Elonian Wine, 23 Mystic Coin, 11 Mystic Crystal, 1 Rejuvenating Splint Coat id 10752 (Fine, API level 45) - matches wiki",
+   "D2 output 10092 is the Fine sheet (wiki rarity Fine)",
+   "D4 wine/crystal vendor, coin and coat TP-tradeable",
+   "D5 none",
+   "D6 no other route (recipe sheet, Forge only)"
+  ],
+  "pageIssues": [
+   "P1 siblings differ in output item (Fine vs Masterwork sheet, same name), coat rarity/level (Fine 45 vs Masterwork 50) and amounts; labels null -> 'Recipe N' do not tell it",
+   "P5 FULL, but no ingredient needs a Forge step -> variant C gives COMPACT",
+   "P8 two coats named 'Rejuvenating Splint Coat' (fine and masterwork); the page must show rarity/level so a player throws in the right one"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": null,
+  "nonForgeRoute": null,
+  "notes": ""
+ },
+ {
+  "page": "Recipe: Box of Rejuvenating Splint Armor#recipe1",
+  "kind": "new",
+  "unit": "Recipe: Box of Rejuvenating Splint Armor [OTHER]",
+  "dataVerdict": "ok",
+  "pageVerdict": "issue",
+  "wikiRevision": 2325640,
+  "proposedLabel": "Masterwork · Rejuvenating Splint Coat (masterwork, level 50)",
+  "findings": [
+   "D1 revision matches",
+   "D2 fixed 1",
+   "D3 3 Bottle of Elonian Wine, 26 Mystic Coin, 12 Mystic Crystal, 1 Rejuvenating Splint Coat id 10753 (Masterwork, API level 50) - matches wiki",
+   "D2 output 10097 is the Masterwork sheet (wiki rarity Masterwork)",
+   "D4 wine/crystal vendor, coin and coat TP-tradeable",
+   "D5 none",
+   "D6 no other route (recipe sheet, Forge only)"
+  ],
+  "pageIssues": [
+   "P1 siblings differ in output item (Fine vs Masterwork sheet, same name), coat rarity/level (Fine 45 vs Masterwork 50) and amounts; labels null -> 'Recipe N' do not tell it",
+   "P5 FULL, but no ingredient needs a Forge step -> variant C gives COMPACT",
+   "P8 two coats named 'Rejuvenating Splint Coat' (fine and masterwork); the page must show rarity/level so a player throws in the right one"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": null,
+  "nonForgeRoute": null,
+  "notes": ""
+ },
+ {
+  "page": "Bolt of Cotton#recipe2",
+  "kind": "new",
+  "unit": "Bolt of Cotton [MATERIALS]",
+  "dataVerdict": "ok",
+  "pageVerdict": "ok",
+  "wikiRevision": 2631352,
+  "proposedLabel": "Promotion · 250 Bolt of Wool",
+  "findings": [
+   "D1 revision matches",
+   "D2 range 40-200 (wiki quantity=40, upper quantity=200); mean 86.34 from Material Promotion common-material average (catalogue meanSource WIKI)",
+   "D3 250 Bolt of Wool, 1 Bolt of Cotton, 5 Pile of Radiant Dust, 4 Philosopher's Stone - matches",
+   "D4 all TP-tradeable or vendor",
+   "D5 none"
+  ],
+  "pageIssues": [
+   "P5 COMPACT fits (material-storage items count as basic)"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": null,
+  "nonForgeRoute": "Refinement from 2 Cotton Scrap (armorsmith/leatherworker/scribe/tailor 150) - certain route",
+  "notes": ""
+ },
+ {
+  "page": "Attuned Forgotten Band (Infused)#recipe1",
+  "kind": "new",
+  "unit": "Attuned Forgotten Band (Infused) [OTHER]",
+  "dataVerdict": "ok",
+  "pageVerdict": "ok",
+  "wikiRevision": 2809846,
+  "proposedLabel": "Attune · Forgotten Band (Infused)",
+  "findings": [
+   "D1 revision matches",
+   "D2 fixed 1",
+   "D3 1 Forgotten Band (Infused) (67909), 1 Agonized Essence, 1 +1 Agony Infusion, 1 Philosopher's Stone - matches",
+   "D4 Agonized Essence: catalogue OTHER placeholder, wiki vendor INFUZ-5959 24 silver (mastery-gated); +1 Agony Infusion vendor 25 Fractal Relic; stone vendor 1 Spirit Shard",
+   "D5 none",
+   "D6 no other route"
+  ],
+  "pageIssues": [
+   "P1 siblings differ in the starting ring (infused ring + attunement items vs attuned ring + mists essences); current labels 'From Forgotten Band (Infused)' / 'From Attuned Forgotten Band' tell it",
+   "P5 COMPACT_WITH_STEP fits (one Forge step: the infused ring)"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [
+   {
+    "itemId": 73381,
+    "name": "Agonized Essence",
+    "wiki": "Vendor INFUZ-5959 (Mistlock Observatory, Mistlock Sanctuary), 24 Silver coin, requires mastery Agony Channeler; account bound"
+   }
+  ],
+  "discontinued": null,
+  "statVariants": null,
+  "nonForgeRoute": null,
+  "notes": ""
+ },
+ {
+  "page": "Attuned Forgotten Band (Infused)#recipe2",
+  "kind": "new",
+  "unit": "Attuned Forgotten Band (Infused) [OTHER]",
+  "dataVerdict": "ok",
+  "pageVerdict": "ok",
+  "wikiRevision": 2809846,
+  "proposedLabel": "Infuse · Attuned Forgotten Band",
+  "findings": [
+   "D1 revision matches",
+   "D2 fixed 1",
+   "D3 1 Attuned Forgotten Band (75065), 1 Shard of Crystallized Mists Essence, 3 Glob of Coagulated Mists Essence, 5 Vial of Condensed Mists Essence - matches",
+   "D4 mists essences are account bound fractal drops; in the catalogue they only have Forge cycle recipes and no acquisition",
+   "D5 none",
+   "D6 no other route"
+  ],
+  "pageIssues": [
+   "P1 see recipe1; label tells the difference",
+   "P5 COMPACT_WITH_STEP fits (one Forge step: the attuned ring; essence promotions/demotions are a cycle and do not count)"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [
+   {
+    "itemId": 38014,
+    "name": "Vial of Condensed Mists Essence",
+    "wiki": "Drops from any enemy in Fractals (scale 1+), rewarded by / sold by (SMW); catalogue acquisition missing, only Forge cycle"
+   },
+   {
+    "itemId": 38023,
+    "name": "Glob of Coagulated Mists Essence",
+    "wiki": "Fractal drops/rewards (same family); catalogue acquisition missing, only Forge cycle"
+   },
+   {
+    "itemId": 38024,
+    "name": "Shard of Crystallized Mists Essence",
+    "wiki": "Drops from any enemy in Fractals scale 51-100, rewarded by / sold by (SMW); catalogue acquisition missing, only Forge cycle"
+   }
+  ],
+  "discontinued": null,
+  "statVariants": null,
+  "nonForgeRoute": null,
+  "notes": ""
+ },
+ {
+  "page": "Pile of Radiant Dust#recipe1",
+  "kind": "new",
+  "unit": "Pile of Radiant Dust [MATERIALS]",
+  "dataVerdict": "recheck",
+  "pageVerdict": "issue",
+  "wikiRevision": 2083039,
+  "proposedLabel": "Promotion · 250 Pile of Shimmering Dust",
+  "findings": [
+   "D1 revision matches",
+   "D2 range 40-200 (wiki quantity=40, upper quantity=200); catalogue mean 120 is MIDPOINT, not a wiki number",
+   "same shape as the 250-input common promotions whose wiki average is 86.34 (see chunk with Pile of Shimmering Dust); needs the owner's decision on which average to use",
+   "D3 250 Pile of Shimmering Dust, 1 Pile of Radiant Dust, 2 Mystic Crystal, 2 Philosopher's Stone - matches",
+   "D4 all TP-tradeable or vendor",
+   "D5 none"
+  ],
+  "pageIssues": [
+   "P5 COMPACT fits",
+   "P8 the page shows an expected 120 per craft from a midpoint; comparable 40-200 promotions average 86.34, so the value is likely ~40% too high"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": null,
+  "nonForgeRoute": null,
+  "notes": ""
+ }
+]

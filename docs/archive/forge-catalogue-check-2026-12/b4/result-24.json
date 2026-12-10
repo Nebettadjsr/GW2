@@ -1,0 +1,650 @@
+[
+ {
+  "page": "Corrupted Fragment#recipe1",
+  "kind": "new",
+  "unit": "Corrupted Fragment [MATERIALS]",
+  "dataVerdict": "ok",
+  "pageVerdict": "ok",
+  "wikiRevision": 1684262,
+  "proposedLabel": "1 Corrupted Fragment · Bottle of Elonian Wine",
+  "findings": [
+   "D1 revision matches",
+   "D2 fixed 1 (wiki recipe has no quantity)",
+   "D3 2 Corrupted Sliver, 1 Bottle of Elonian Wine, 1 Pile of Radiant Dust, 1 Mystic Crystal - matches",
+   "D4 sliver/dust TP-tradeable, wine and crystal Miyani vendor in catalogue",
+   "D5 none",
+   "D6 also dropped/map bonus reward; Forge recipe is certain, not random"
+  ],
+  "pageIssues": [
+   "P1 siblings differ in ingredients (2 sliver + Elonian Wine -> 1 vs 8 sliver + Mystic Binding Agent -> 4); current label names the ingredient but not the amount out; tolerable",
+   "P5 COMPACT fits"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": null,
+  "nonForgeRoute": "Drops / map bonus reward (not a certain craft)",
+  "notes": ""
+ },
+ {
+  "page": "Corrupted Fragment#recipe2",
+  "kind": "new",
+  "unit": "Corrupted Fragment [MATERIALS]",
+  "dataVerdict": "ok",
+  "pageVerdict": "ok",
+  "wikiRevision": 1684262,
+  "proposedLabel": "4 Corrupted Fragment · Mystic Binding Agent",
+  "findings": [
+   "D1 revision matches",
+   "D2 fixed 4 (wiki quantity = 4)",
+   "D3 8 Corrupted Sliver, 1 Mystic Binding Agent, 1 Pile of Radiant Dust, 1 Mystic Crystal - matches",
+   "D4 Mystic Binding Agent account bound, catalogue vendor Brass Nettlemoor; rest as recipe1",
+   "D5 none"
+  ],
+  "pageIssues": [
+   "P1 see recipe1",
+   "P5 COMPACT fits (Mystic Binding Agent is vendor-bought)"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": null,
+  "nonForgeRoute": "Drops / map bonus reward",
+  "notes": ""
+ },
+ {
+  "page": "Crystal Fragment#recipe1",
+  "kind": "new",
+  "unit": "Crystal Fragment [MATERIALS]",
+  "dataVerdict": "ok",
+  "pageVerdict": "ok",
+  "wikiRevision": 1684267,
+  "proposedLabel": "1 Crystal Fragment · Bottle of Elonian Wine",
+  "findings": [
+   "D1 revision matches",
+   "D2 fixed 1 (wiki recipe has no quantity)",
+   "D3 2 Crystal Sliver, 1 Bottle of Elonian Wine, 1 Pile of Radiant Dust, 1 Mystic Crystal - matches",
+   "D4 sliver/dust TP-tradeable, wine and crystal Miyani vendor in catalogue",
+   "D5 none",
+   "D6 also dropped/map bonus reward; Forge recipe is certain, not random"
+  ],
+  "pageIssues": [
+   "P1 siblings differ in ingredients (2 sliver + Elonian Wine -> 1 vs 8 sliver + Mystic Binding Agent -> 4); current label names the ingredient but not the amount out; tolerable",
+   "P5 COMPACT fits"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": null,
+  "nonForgeRoute": "Drops / map bonus reward (not a certain craft)",
+  "notes": ""
+ },
+ {
+  "page": "Crystal Fragment#recipe2",
+  "kind": "new",
+  "unit": "Crystal Fragment [MATERIALS]",
+  "dataVerdict": "ok",
+  "pageVerdict": "ok",
+  "wikiRevision": 1684267,
+  "proposedLabel": "4 Crystal Fragment · Mystic Binding Agent",
+  "findings": [
+   "D1 revision matches",
+   "D2 fixed 4 (wiki quantity = 4)",
+   "D3 8 Crystal Sliver, 1 Mystic Binding Agent, 1 Pile of Radiant Dust, 1 Mystic Crystal - matches",
+   "D4 Mystic Binding Agent account bound, catalogue vendor Brass Nettlemoor; rest as recipe1",
+   "D5 none"
+  ],
+  "pageIssues": [
+   "P1 see recipe1",
+   "P5 COMPACT fits (Mystic Binding Agent is vendor-bought)"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": null,
+  "nonForgeRoute": "Drops / map bonus reward",
+  "notes": ""
+ },
+ {
+  "page": "Tome of the Rubicon#recipe1",
+  "kind": "new",
+  "unit": "Tome of the Rubicon [OTHER]",
+  "dataVerdict": "ok",
+  "pageVerdict": "ok",
+  "wikiRevision": 2595793,
+  "proposedLabel": "Mists Essence · 1 Vial of Condensed Mists Essence",
+  "findings": [
+   "D1 revision matches",
+   "D2 fixed 1, Rabid stats only (infobox prefix = rabid)",
+   "D3 1 Vial of Condensed Mists Essence, 40 Mystic Crystal, 50 Glob of Ectoplasm, 250 Ancient Bone - matches",
+   "D4 ecto/ancient bone TP-tradeable, crystal vendor; Vial of Condensed Mists Essence origin = known Mists essences gap",
+   "D5 none",
+   "D6 none"
+  ],
+  "pageIssues": [
+   "P1 siblings differ in one ingredient (1 Vial of Condensed Mists Essence vs 250 Pile of Bloodstone Dust); current label says it",
+   "P5 COMPACT fits under variant C (Vial only made by the Mists-essence cycle, which does not count)"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": null,
+  "nonForgeRoute": null,
+  "notes": ""
+ },
+ {
+  "page": "Tome of the Rubicon#recipe2",
+  "kind": "new",
+  "unit": "Tome of the Rubicon [OTHER]",
+  "dataVerdict": "ok",
+  "pageVerdict": "ok",
+  "wikiRevision": 2595793,
+  "proposedLabel": "Bloodstone · 250 Pile of Bloodstone Dust",
+  "findings": [
+   "D1 revision matches",
+   "D2 fixed 1",
+   "D3 250 Pile of Bloodstone Dust, 40 Mystic Crystal, 50 Glob of Ectoplasm, 250 Ancient Bone - matches",
+   "D4 Pile of Bloodstone Dust: account bound, catalogue acquisition empty; only catalogue recipe is the demotion that needs Bloodstone Dust itself; wiki: gathered from / contained in / rewarded by (material storage = Ascended Materials)",
+   "D5 none"
+  ],
+  "pageIssues": [
+   "P1 see recipe1",
+   "P5 COMPACT fits (Bloodstone Dust is material storage)"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [
+   {
+    "itemId": 46731,
+    "name": "Pile of Bloodstone Dust",
+    "wiki": "Pile of Bloodstone Dust: Acquisition = Gathered from / Contained in (guaranteed + chance) / Rewarded by; material storage = Ascended Materials (rev 3019143)"
+   }
+  ],
+  "discontinued": null,
+  "statVariants": null,
+  "nonForgeRoute": null,
+  "notes": ""
+ },
+ {
+  "page": "Prototype Fractal Capacitor (Ascended)#recipe1",
+  "kind": "new",
+  "unit": "Prototype Fractal Capacitor [OTHER]",
+  "dataVerdict": "fixed",
+  "pageVerdict": "issue",
+  "wikiRevision": 3153021,
+  "proposedLabel": "Stats kept · 40 Mystic Crystal",
+  "findings": [
+   "D1 revision matches",
+   "D2 stat-preserving: wiki output item id = 37029,37025,37028,37027; catalogue has only Soldier 37050 -> 37025 FIXED (Cavalier/Rabid/Berserker missing)",
+   "D3 1 Vial of Condensed Mists Essence, 1 Gift of Ascension, 40 Mystic Crystal, 1 Prototype Fractal Capacitor - matches (exotic id 37050 = Soldier only)",
+   "D4 Gift of Ascension and exotic capacitor: BUY-4373 vendor in catalogue; crystal vendor; Vial = known Mists essences gap",
+   "D5 none",
+   "D6 none"
+  ],
+  "pageIssues": [
+   "P1 siblings differ only in one ingredient (40 Mystic Crystal vs 240 Philosopher's Stone) and in the duplicate output ids; labels null -> 'Recipe N' do not say it",
+   "P3 Wiki link opens 'Prototype Fractal Capacitor' = the EXOTIC item page (sold by BUY-4373), not 'Prototype Fractal Capacitor (Ascended)'; different page, not a spelling variant",
+   "P8 the ingredient 'Prototype Fractal Capacitor' has the same name as the output; without 'Exotic'/'Ascended' a player reads it as a circular recipe; tile suffix '(Ascended)' would help",
+   "P5 COMPACT fits"
+  ],
+  "correctedEntries": [
+   {
+    "outputKind": "STAT_PRESERVING",
+    "outputCount": 1,
+    "ingredients": [
+     [
+      38014,
+      1
+     ],
+     [
+      37070,
+      1
+     ],
+     [
+      20799,
+      40
+     ],
+     [
+      37050,
+      1
+     ]
+    ],
+    "outputItemId": 37025,
+    "stat": "Soldier",
+    "note": "Wiki (Prototype Fractal Capacitor (Ascended), rev 3153021): \"The item retains the attribute bonuses from the Prototype Fractal Capacitor used to craft it. For historical reasons, there are two identical versions for each set of stats.\" Exotic ids from Prototype Fractal Capacitor rev 3153019: Soldier 37050, Cavalier 37052, Rabid 37053, Berserker 37054. Mystic Crystal path."
+   },
+   {
+    "outputKind": "STAT_PRESERVING",
+    "outputCount": 1,
+    "ingredients": [
+     [
+      38014,
+      1
+     ],
+     [
+      37070,
+      1
+     ],
+     [
+      20799,
+      40
+     ],
+     [
+      37052,
+      1
+     ]
+    ],
+    "outputItemId": 37027,
+    "stat": "Cavalier",
+    "note": "Wiki (Prototype Fractal Capacitor (Ascended), rev 3153021): \"The item retains the attribute bonuses from the Prototype Fractal Capacitor used to craft it. For historical reasons, there are two identical versions for each set of stats.\" Exotic ids from Prototype Fractal Capacitor rev 3153019: Soldier 37050, Cavalier 37052, Rabid 37053, Berserker 37054. Mystic Crystal path."
+   },
+   {
+    "outputKind": "STAT_PRESERVING",
+    "outputCount": 1,
+    "ingredients": [
+     [
+      38014,
+      1
+     ],
+     [
+      37070,
+      1
+     ],
+     [
+      20799,
+      40
+     ],
+     [
+      37053,
+      1
+     ]
+    ],
+    "outputItemId": 37028,
+    "stat": "Rabid",
+    "note": "Wiki (Prototype Fractal Capacitor (Ascended), rev 3153021): \"The item retains the attribute bonuses from the Prototype Fractal Capacitor used to craft it. For historical reasons, there are two identical versions for each set of stats.\" Exotic ids from Prototype Fractal Capacitor rev 3153019: Soldier 37050, Cavalier 37052, Rabid 37053, Berserker 37054. Mystic Crystal path."
+   },
+   {
+    "outputKind": "STAT_PRESERVING",
+    "outputCount": 1,
+    "ingredients": [
+     [
+      38014,
+      1
+     ],
+     [
+      37070,
+      1
+     ],
+     [
+      20799,
+      40
+     ],
+     [
+      37054,
+      1
+     ]
+    ],
+    "outputItemId": 37029,
+    "stat": "Berserker",
+    "note": "Wiki (Prototype Fractal Capacitor (Ascended), rev 3153021): \"The item retains the attribute bonuses from the Prototype Fractal Capacitor used to craft it. For historical reasons, there are two identical versions for each set of stats.\" Exotic ids from Prototype Fractal Capacitor rev 3153019: Soldier 37050, Cavalier 37052, Rabid 37053, Berserker 37054. Mystic Crystal path."
+   }
+  ],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": "Soldier 37050->37025, Cavalier 37052->37027, Rabid 37053->37028, Berserker 37054->37029",
+  "nonForgeRoute": null,
+  "notes": ""
+ },
+ {
+  "page": "Prototype Fractal Capacitor (Ascended)#recipe2",
+  "kind": "new",
+  "unit": "Prototype Fractal Capacitor [OTHER]",
+  "dataVerdict": "fixed",
+  "pageVerdict": "issue",
+  "wikiRevision": 3153021,
+  "proposedLabel": "Stats kept · 240 Philosopher's Stone",
+  "findings": [
+   "D1 revision matches",
+   "D2 WRONG kind: catalogue RANDOM_ITEM over 37059/37055/37058/37057 with input Soldier 37050; wiki says stats are kept, so Soldier 37050 gives only 37055 (catalogue outputItemId 37059 is Berserker)",
+   "D3 1 Vial of Condensed Mists Essence, 1 Gift of Ascension, 240 Philosopher's Stone, 1 Prototype Fractal Capacitor - matches",
+   "D4 as recipe1; Philosopher's Stone vendor",
+   "D5 none",
+   "D6 none"
+  ],
+  "pageIssues": [
+   "P1 see recipe1",
+   "P8 misleading: page says a random one of four capacitors comes out; in fact the stats of the capacitor you put in are kept",
+   "P3 Wiki link opens 'Prototype Fractal Capacitor' = the EXOTIC item page (sold by BUY-4373), not 'Prototype Fractal Capacitor (Ascended)'; different page, not a spelling variant",
+   "P8 the ingredient 'Prototype Fractal Capacitor' has the same name as the output; without 'Exotic'/'Ascended' a player reads it as a circular recipe; tile suffix '(Ascended)' would help",
+   "P5 COMPACT fits"
+  ],
+  "correctedEntries": [
+   {
+    "outputKind": "STAT_PRESERVING",
+    "outputCount": 1,
+    "ingredients": [
+     [
+      38014,
+      1
+     ],
+     [
+      37070,
+      1
+     ],
+     [
+      20796,
+      240
+     ],
+     [
+      37050,
+      1
+     ]
+    ],
+    "outputItemId": 37055,
+    "stat": "Soldier",
+    "note": "Wiki (Prototype Fractal Capacitor (Ascended), rev 3153021): \"The item retains the attribute bonuses from the Prototype Fractal Capacitor used to craft it. For historical reasons, there are two identical versions for each set of stats.\" Exotic ids from Prototype Fractal Capacitor rev 3153019: Soldier 37050, Cavalier 37052, Rabid 37053, Berserker 37054. Philosopher's Stone path."
+   },
+   {
+    "outputKind": "STAT_PRESERVING",
+    "outputCount": 1,
+    "ingredients": [
+     [
+      38014,
+      1
+     ],
+     [
+      37070,
+      1
+     ],
+     [
+      20796,
+      240
+     ],
+     [
+      37052,
+      1
+     ]
+    ],
+    "outputItemId": 37057,
+    "stat": "Cavalier",
+    "note": "Wiki (Prototype Fractal Capacitor (Ascended), rev 3153021): \"The item retains the attribute bonuses from the Prototype Fractal Capacitor used to craft it. For historical reasons, there are two identical versions for each set of stats.\" Exotic ids from Prototype Fractal Capacitor rev 3153019: Soldier 37050, Cavalier 37052, Rabid 37053, Berserker 37054. Philosopher's Stone path."
+   },
+   {
+    "outputKind": "STAT_PRESERVING",
+    "outputCount": 1,
+    "ingredients": [
+     [
+      38014,
+      1
+     ],
+     [
+      37070,
+      1
+     ],
+     [
+      20796,
+      240
+     ],
+     [
+      37053,
+      1
+     ]
+    ],
+    "outputItemId": 37058,
+    "stat": "Rabid",
+    "note": "Wiki (Prototype Fractal Capacitor (Ascended), rev 3153021): \"The item retains the attribute bonuses from the Prototype Fractal Capacitor used to craft it. For historical reasons, there are two identical versions for each set of stats.\" Exotic ids from Prototype Fractal Capacitor rev 3153019: Soldier 37050, Cavalier 37052, Rabid 37053, Berserker 37054. Philosopher's Stone path."
+   },
+   {
+    "outputKind": "STAT_PRESERVING",
+    "outputCount": 1,
+    "ingredients": [
+     [
+      38014,
+      1
+     ],
+     [
+      37070,
+      1
+     ],
+     [
+      20796,
+      240
+     ],
+     [
+      37054,
+      1
+     ]
+    ],
+    "outputItemId": 37059,
+    "stat": "Berserker",
+    "note": "Wiki (Prototype Fractal Capacitor (Ascended), rev 3153021): \"The item retains the attribute bonuses from the Prototype Fractal Capacitor used to craft it. For historical reasons, there are two identical versions for each set of stats.\" Exotic ids from Prototype Fractal Capacitor rev 3153019: Soldier 37050, Cavalier 37052, Rabid 37053, Berserker 37054. Philosopher's Stone path."
+   }
+  ],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": "Soldier 37050->37055, Cavalier 37052->37057, Rabid 37053->37058, Berserker 37054->37059",
+  "nonForgeRoute": null,
+  "notes": ""
+ },
+ {
+  "page": "Cured Hardened Leather Square#recipe2",
+  "kind": "new",
+  "unit": "Cured Hardened Leather Square [MATERIALS]",
+  "dataVerdict": "ok",
+  "pageVerdict": "ok",
+  "wikiRevision": 2077646,
+  "proposedLabel": null,
+  "findings": [
+   "D1 revision matches",
+   "D2 range 10-40 (wiki quantity = 10, upper quantity = 40), catalogue mean 18.92 (WIKI)",
+   "D3 250 Cured Thick Leather Square, 1 Cured Hardened Leather Square, 5 Pile of Crystalline Dust, 10 Philosopher's Stone - matches",
+   "D4 all TP-tradeable except Philosopher's Stone (Miyani vendor)",
+   "D5 none",
+   "D6 range promotion, not random item"
+  ],
+  "pageIssues": [
+   "P1 no siblings",
+   "P5 COMPACT fits"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": null,
+  "nonForgeRoute": "Refinement from 3 Hardened Leather Section, rating 400 (certain route)",
+  "notes": ""
+ },
+ {
+  "page": "Vial of Thin Blood#recipe1",
+  "kind": "new",
+  "unit": "Vial of Thin Blood [MATERIALS]",
+  "dataVerdict": "ok",
+  "pageVerdict": "ok",
+  "wikiRevision": 1657225,
+  "proposedLabel": null,
+  "findings": [
+   "D1 revision matches",
+   "D2 range 7-40 (wiki quantity = 7, upper quantity = 40), catalogue mean 18.51 (WIKI)",
+   "D3 50 Vial of Weak Blood, 1 Vial of Thin Blood, 5 Pile of Shimmering Dust, 1 Philosopher's Stone - matches",
+   "D4 all TP-tradeable except Philosopher's Stone (Miyani vendor)",
+   "D5 none",
+   "D6 range promotion, not random item"
+  ],
+  "pageIssues": [
+   "P1 no siblings",
+   "P5 COMPACT fits"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": null,
+  "nonForgeRoute": "Drops / map bonus reward",
+  "notes": ""
+ },
+ {
+  "page": "Bone#recipe1",
+  "kind": "new",
+  "unit": "Bone [MATERIALS]",
+  "dataVerdict": "ok",
+  "pageVerdict": "ok",
+  "wikiRevision": 2110093,
+  "proposedLabel": null,
+  "findings": [
+   "D1 revision matches",
+   "D2 range 7-40 (wiki quantity = 7, upper quantity = 40), catalogue mean 18.51 (WIKI)",
+   "D3 50 Bone Shard, 1 Bone, 5 Pile of Radiant Dust, 2 Philosopher's Stone - matches",
+   "D4 all TP-tradeable except Philosopher's Stone (Miyani vendor)",
+   "D5 none",
+   "D6 range promotion, not random item"
+  ],
+  "pageIssues": [
+   "P1 no siblings",
+   "P5 COMPACT fits"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": null,
+  "nonForgeRoute": "Gathered / drops / map bonus reward",
+  "notes": ""
+ },
+ {
+  "page": "Small Claw#recipe1",
+  "kind": "new",
+  "unit": "Small Claw [MATERIALS]",
+  "dataVerdict": "ok",
+  "pageVerdict": "ok",
+  "wikiRevision": 1858772,
+  "proposedLabel": null,
+  "findings": [
+   "D1 revision matches",
+   "D2 range 7-40 (wiki quantity = 7, upper quantity = 40), catalogue mean 18.51 (WIKI)",
+   "D3 50 Tiny Claw, 1 Small Claw, 5 Pile of Shimmering Dust, 1 Philosopher's Stone - matches",
+   "D4 all TP-tradeable except Philosopher's Stone (Miyani vendor)",
+   "D5 none",
+   "D6 range promotion, not random item"
+  ],
+  "pageIssues": [
+   "P1 no siblings",
+   "P5 COMPACT fits"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": null,
+  "nonForgeRoute": "Drops / map bonus reward",
+  "notes": ""
+ },
+ {
+  "page": "Mini Steamrider#recipe1",
+  "kind": "new",
+  "unit": "Mini Steamrider [OTHER]",
+  "dataVerdict": "fixed",
+  "pageVerdict": "issue",
+  "wikiRevision": 2758942,
+  "proposedLabel": "Random · 4 Twisted minis",
+  "findings": [
+   "D1 revision matches",
+   "D2 random (ALREADY KNOWN: Steam minis random recipe) - wiki: 'this recipe will randomly produce one of three items: Mini Steamrider, Mini Steam Hulk, or Mini Steam Minotaur.'",
+   "D3 1 Mini Twisted Nightmare, 1 Mini Twisted Reaver, 1 Mini Twisted Mender, 1 Mini Twisted Horror - matches",
+   "D4 the 4 minis: Black Lion Miniature Claim Ticket vendor in catalogue",
+   "D5 none",
+   "D6 none"
+  ],
+  "pageIssues": [
+   "P2/P6/P8 already known (Steam minis random recipe), not re-reported"
+  ],
+  "correctedEntries": [
+   {
+    "pages": [
+     "Mini Steamrider#recipe1",
+     "Mini Steam Hulk#recipe1",
+     "Mini Steam Minotaur#recipe1"
+    ],
+    "outputKind": "RANDOM",
+    "outputCount": 1,
+    "possibleOutputs": [
+     45008,
+     45009,
+     45010
+    ],
+    "ingredients": [
+     [
+      44728,
+      1
+     ],
+     [
+      44726,
+      1
+     ],
+     [
+      44730,
+      1
+     ],
+     [
+      44725,
+      1
+     ]
+    ],
+    "note": "known; same as earlier chunks"
+   }
+  ],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": null,
+  "nonForgeRoute": null,
+  "notes": "Known issue; counted but not a new finding."
+ },
+ {
+  "page": "Attuned Defender's Woven Band (Infused)#recipe1",
+  "kind": "new",
+  "unit": "Attuned Defender's Woven Band (Infused) [OTHER]",
+  "dataVerdict": "ok",
+  "pageVerdict": "ok",
+  "wikiRevision": 2700666,
+  "proposedLabel": "From infused ring · Agonized Essence + +1 Agony Infusion",
+  "findings": [
+   "D1 revision matches",
+   "D2 fixed 1, stat-selectable ring (prefix = selectable), stats kept - known infused-ring handling",
+   "D3 1 Defender's Woven Band (Infused), 1 Agonized Essence, 1 +1 Agony Infusion (wiki writes '1 1 Agony Infusion'), 1 Philosopher's Stone - matches",
+   "D4 Agonized Essence = known gap; +1 Agony Infusion Fractal Reliquary vendor (also TP); Defender's Woven Band (Infused) Forge-made in catalogue",
+   "D5 none",
+   "D6 none"
+  ],
+  "pageIssues": [
+   "P1 siblings differ in the base ring and the rest of the ingredients (infused ring + Agonized Essence vs attuned ring + Mists essences); current 'From ...' label tells it",
+   "P5 COMPACT_WITH_STEP fits (one Forge step: the infused ring; Mists essences are a cycle)"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": null,
+  "nonForgeRoute": null,
+  "notes": ""
+ },
+ {
+  "page": "Attuned Defender's Woven Band (Infused)#recipe2",
+  "kind": "new",
+  "unit": "Attuned Defender's Woven Band (Infused) [OTHER]",
+  "dataVerdict": "ok",
+  "pageVerdict": "ok",
+  "wikiRevision": 2700666,
+  "proposedLabel": "From attuned ring · 5 Vial of Condensed Mists Essence",
+  "findings": [
+   "D1 revision matches",
+   "D2 fixed 1, stats kept",
+   "D3 1 Attuned Defender's Woven Band, 1 Shard of Crystallized Mists Essence, 3 Glob of Coagulated Mists Essence, 5 Vial of Condensed Mists Essence - matches",
+   "D4 Mists essences = known gap; Attuned ring Forge-made in catalogue",
+   "D5 none",
+   "D6 none"
+  ],
+  "pageIssues": [
+   "P1 see recipe1",
+   "P5 COMPACT_WITH_STEP fits (one Forge step: the attuned ring)"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": null,
+  "nonForgeRoute": null,
+  "notes": ""
+ }
+]

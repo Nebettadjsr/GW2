@@ -1,0 +1,714 @@
+[
+ {
+  "unit": "Glacial Fragment [MATERIALS]",
+  "recipes": [
+   {
+    "page": "Glacial Fragment#recipe1",
+    "served": {
+     "name": "Glacial Fragment",
+     "category": "MATERIALS",
+     "outcome": "FIXED",
+     "outputCount": 1,
+     "expectedMean": null,
+     "expectedMax": null,
+     "detailLayout": "COMPACT",
+     "pathLabel": "2 × Glacial Sliver + Bottle of Elonian Wine",
+     "possibleOutputs": [],
+     "categoryIngredients": [],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Glacial_Fragment"
+    },
+    "ingredientIdsEmpty": false,
+    "wikiLinkTarget": "Glacial Fragment",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [
+     {
+      "page": "Glacial Fragment#recipe1",
+      "outputItemId": 24317,
+      "outcome": "FIXED",
+      "pathLabel": "2 × Glacial Sliver + Bottle of Elonian Wine"
+     },
+     {
+      "page": "Glacial Fragment#recipe2",
+      "outputItemId": 24317,
+      "outcome": "FIXED",
+      "pathLabel": "8 × Glacial Sliver + Mystic Binding Agent"
+     }
+    ],
+    "sameIngredientsElsewhere": [],
+    "otherTilesSameName": []
+   },
+   {
+    "page": "Glacial Fragment#recipe2",
+    "served": {
+     "name": "Glacial Fragment",
+     "category": "MATERIALS",
+     "outcome": "FIXED",
+     "outputCount": 4,
+     "expectedMean": null,
+     "expectedMax": null,
+     "detailLayout": "COMPACT",
+     "pathLabel": "8 × Glacial Sliver + Mystic Binding Agent",
+     "possibleOutputs": [],
+     "categoryIngredients": [],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Glacial_Fragment"
+    },
+    "ingredientIdsEmpty": false,
+    "wikiLinkTarget": "Glacial Fragment",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [
+     {
+      "page": "Glacial Fragment#recipe1",
+      "outputItemId": 24317,
+      "outcome": "FIXED",
+      "pathLabel": "2 × Glacial Sliver + Bottle of Elonian Wine"
+     },
+     {
+      "page": "Glacial Fragment#recipe2",
+      "outputItemId": 24317,
+      "outcome": "FIXED",
+      "pathLabel": "8 × Glacial Sliver + Mystic Binding Agent"
+     }
+    ],
+    "sameIngredientsElsewhere": [],
+    "otherTilesSameName": []
+   }
+  ]
+ },
+ {
+  "unit": "Charged Core [MATERIALS]",
+  "recipes": [
+   {
+    "page": "Charged Core#recipe1",
+    "served": {
+     "name": "Charged Core",
+     "category": "MATERIALS",
+     "outcome": "FIXED",
+     "outputCount": 1,
+     "expectedMean": null,
+     "expectedMax": null,
+     "detailLayout": "COMPACT",
+     "pathLabel": "2 × Charged Shard + Bottle of Elonian Wine",
+     "possibleOutputs": [],
+     "categoryIngredients": [],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Charged_Core"
+    },
+    "ingredientIdsEmpty": false,
+    "wikiLinkTarget": "Charged Core",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [
+     {
+      "page": "Charged Core#recipe1",
+      "outputItemId": 24304,
+      "outcome": "FIXED",
+      "pathLabel": "2 × Charged Shard + Bottle of Elonian Wine"
+     },
+     {
+      "page": "Charged Core#recipe2",
+      "outputItemId": 24304,
+      "outcome": "FIXED",
+      "pathLabel": "4 × Charged Shard + Mystic Binding Agent"
+     }
+    ],
+    "sameIngredientsElsewhere": [],
+    "otherTilesSameName": []
+   },
+   {
+    "page": "Charged Core#recipe2",
+    "served": {
+     "name": "Charged Core",
+     "category": "MATERIALS",
+     "outcome": "FIXED",
+     "outputCount": 2,
+     "expectedMean": null,
+     "expectedMax": null,
+     "detailLayout": "COMPACT",
+     "pathLabel": "4 × Charged Shard + Mystic Binding Agent",
+     "possibleOutputs": [],
+     "categoryIngredients": [],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Charged_Core"
+    },
+    "ingredientIdsEmpty": false,
+    "wikiLinkTarget": "Charged Core",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [
+     {
+      "page": "Charged Core#recipe1",
+      "outputItemId": 24304,
+      "outcome": "FIXED",
+      "pathLabel": "2 × Charged Shard + Bottle of Elonian Wine"
+     },
+     {
+      "page": "Charged Core#recipe2",
+      "outputItemId": 24304,
+      "outcome": "FIXED",
+      "pathLabel": "4 × Charged Shard + Mystic Binding Agent"
+     }
+    ],
+    "sameIngredientsElsewhere": [],
+    "otherTilesSameName": []
+   }
+  ]
+ },
+ {
+  "unit": "Thin Leather Section [MATERIALS]",
+  "recipes": [
+   {
+    "page": "Thin Leather Section#recipe1",
+    "served": {
+     "name": "Thin Leather Section",
+     "category": "MATERIALS",
+     "outcome": "EXPECTED",
+     "outputCount": 40,
+     "expectedMean": "86.34",
+     "expectedMax": 200,
+     "detailLayout": "COMPACT",
+     "pathLabel": null,
+     "possibleOutputs": [],
+     "categoryIngredients": [],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Thin_Leather_Section"
+    },
+    "ingredientIdsEmpty": true,
+    "wikiLinkTarget": "Thin Leather Section",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [],
+    "sameIngredientsElsewhere": [],
+    "otherTilesSameName": []
+   }
+  ]
+ },
+ {
+  "unit": "Arrow Cart Blueprint [OTHER]",
+  "recipes": [
+   {
+    "page": "Arrow Cart Blueprint#recipe1",
+    "served": {
+     "name": "Arrow Cart Blueprint",
+     "category": "OTHER",
+     "outcome": "FIXED",
+     "outputCount": 600,
+     "expectedMean": null,
+     "expectedMax": null,
+     "detailLayout": "COMPACT",
+     "pathLabel": "Arrow Cart Blueprint + 3 × Pile of Recycled Siege Equipment",
+     "possibleOutputs": [],
+     "categoryIngredients": [],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Arrow_Cart_Blueprint"
+    },
+    "ingredientIdsEmpty": false,
+    "wikiLinkTarget": "Arrow Cart Blueprint",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [
+     {
+      "page": "Arrow Cart Blueprint#recipe1",
+      "outputItemId": 39715,
+      "outcome": "FIXED",
+      "pathLabel": "Arrow Cart Blueprint + 3 × Pile of Recycled Siege Equipment"
+     },
+     {
+      "page": "Arrow Cart Blueprint#recipe2",
+      "outputItemId": 39715,
+      "outcome": "FIXED",
+      "pathLabel": "3 × Arrow Cart Blueprint + Pile of Recycled Siege Equipment"
+     }
+    ],
+    "sameIngredientsElsewhere": [],
+    "otherTilesSameName": []
+   },
+   {
+    "page": "Arrow Cart Blueprint#recipe2",
+    "served": {
+     "name": "Arrow Cart Blueprint",
+     "category": "OTHER",
+     "outcome": "FIXED",
+     "outputCount": 200,
+     "expectedMean": null,
+     "expectedMax": null,
+     "detailLayout": "COMPACT",
+     "pathLabel": "3 × Arrow Cart Blueprint + Pile of Recycled Siege Equipment",
+     "possibleOutputs": [],
+     "categoryIngredients": [],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Arrow_Cart_Blueprint"
+    },
+    "ingredientIdsEmpty": false,
+    "wikiLinkTarget": "Arrow Cart Blueprint",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [
+     {
+      "page": "Arrow Cart Blueprint#recipe1",
+      "outputItemId": 39715,
+      "outcome": "FIXED",
+      "pathLabel": "Arrow Cart Blueprint + 3 × Pile of Recycled Siege Equipment"
+     },
+     {
+      "page": "Arrow Cart Blueprint#recipe2",
+      "outputItemId": 39715,
+      "outcome": "FIXED",
+      "pathLabel": "3 × Arrow Cart Blueprint + Pile of Recycled Siege Equipment"
+     }
+    ],
+    "sameIngredientsElsewhere": [],
+    "otherTilesSameName": []
+   }
+  ]
+ },
+ {
+  "unit": "Glacial Core [MATERIALS]",
+  "recipes": [
+   {
+    "page": "Glacial Core#recipe1",
+    "served": {
+     "name": "Glacial Core",
+     "category": "MATERIALS",
+     "outcome": "FIXED",
+     "outputCount": 1,
+     "expectedMean": null,
+     "expectedMax": null,
+     "detailLayout": "COMPACT",
+     "pathLabel": "2 × Glacial Shard + Bottle of Elonian Wine",
+     "possibleOutputs": [],
+     "categoryIngredients": [],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Glacial_Core"
+    },
+    "ingredientIdsEmpty": false,
+    "wikiLinkTarget": "Glacial Core",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [
+     {
+      "page": "Glacial Core#recipe1",
+      "outputItemId": 24319,
+      "outcome": "FIXED",
+      "pathLabel": "2 × Glacial Shard + Bottle of Elonian Wine"
+     },
+     {
+      "page": "Glacial Core#recipe2",
+      "outputItemId": 24319,
+      "outcome": "FIXED",
+      "pathLabel": "4 × Glacial Shard + Mystic Binding Agent"
+     }
+    ],
+    "sameIngredientsElsewhere": [],
+    "otherTilesSameName": []
+   },
+   {
+    "page": "Glacial Core#recipe2",
+    "served": {
+     "name": "Glacial Core",
+     "category": "MATERIALS",
+     "outcome": "FIXED",
+     "outputCount": 2,
+     "expectedMean": null,
+     "expectedMax": null,
+     "detailLayout": "COMPACT",
+     "pathLabel": "4 × Glacial Shard + Mystic Binding Agent",
+     "possibleOutputs": [],
+     "categoryIngredients": [],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Glacial_Core"
+    },
+    "ingredientIdsEmpty": false,
+    "wikiLinkTarget": "Glacial Core",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [
+     {
+      "page": "Glacial Core#recipe1",
+      "outputItemId": 24319,
+      "outcome": "FIXED",
+      "pathLabel": "2 × Glacial Shard + Bottle of Elonian Wine"
+     },
+     {
+      "page": "Glacial Core#recipe2",
+      "outputItemId": 24319,
+      "outcome": "FIXED",
+      "pathLabel": "4 × Glacial Shard + Mystic Binding Agent"
+     }
+    ],
+    "sameIngredientsElsewhere": [],
+    "otherTilesSameName": []
+   }
+  ]
+ },
+ {
+  "unit": "Dynamic Tempered Spinal Blades (Infused) [OTHER]",
+  "recipes": [
+   {
+    "page": "Dynamic Tempered Spinal Blades (Infused)#recipe1",
+    "served": {
+     "name": "Dynamic Tempered Spinal Blades (Infused)",
+     "category": "OTHER",
+     "outcome": "FIXED",
+     "outputCount": 1,
+     "expectedMean": null,
+     "expectedMax": null,
+     "detailLayout": "FULL",
+     "pathLabel": "From Dynamic Tempered Spinal Blades",
+     "possibleOutputs": [],
+     "categoryIngredients": [],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Dynamic_Tempered_Spinal_Blades_%28Infused%29"
+    },
+    "ingredientIdsEmpty": false,
+    "wikiLinkTarget": "Dynamic Tempered Spinal Blades (Infused)",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [
+     {
+      "page": "Dynamic Tempered Spinal Blades (Infused)#recipe1",
+      "outputItemId": 50053,
+      "outcome": "FIXED",
+      "pathLabel": "From Dynamic Tempered Spinal Blades"
+     },
+     {
+      "page": "Dynamic Tempered Spinal Blades (Infused)#recipe2",
+      "outputItemId": 50053,
+      "outcome": "FIXED",
+      "pathLabel": "From Tempered Spinal Blades (Infused)"
+     },
+     {
+      "page": "Dynamic Tempered Spinal Blades (Infused)#recipe3",
+      "outputItemId": 50053,
+      "outcome": "FIXED",
+      "pathLabel": "From Tempered Spinal Blades"
+     }
+    ],
+    "sameIngredientsElsewhere": [],
+    "otherTilesSameName": []
+   },
+   {
+    "page": "Dynamic Tempered Spinal Blades (Infused)#recipe2",
+    "served": {
+     "name": "Dynamic Tempered Spinal Blades (Infused)",
+     "category": "OTHER",
+     "outcome": "FIXED",
+     "outputCount": 1,
+     "expectedMean": null,
+     "expectedMax": null,
+     "detailLayout": "FULL",
+     "pathLabel": "From Tempered Spinal Blades (Infused)",
+     "possibleOutputs": [],
+     "categoryIngredients": [],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Dynamic_Tempered_Spinal_Blades_%28Infused%29"
+    },
+    "ingredientIdsEmpty": false,
+    "wikiLinkTarget": "Dynamic Tempered Spinal Blades (Infused)",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [
+     {
+      "page": "Dynamic Tempered Spinal Blades (Infused)#recipe1",
+      "outputItemId": 50053,
+      "outcome": "FIXED",
+      "pathLabel": "From Dynamic Tempered Spinal Blades"
+     },
+     {
+      "page": "Dynamic Tempered Spinal Blades (Infused)#recipe2",
+      "outputItemId": 50053,
+      "outcome": "FIXED",
+      "pathLabel": "From Tempered Spinal Blades (Infused)"
+     },
+     {
+      "page": "Dynamic Tempered Spinal Blades (Infused)#recipe3",
+      "outputItemId": 50053,
+      "outcome": "FIXED",
+      "pathLabel": "From Tempered Spinal Blades"
+     }
+    ],
+    "sameIngredientsElsewhere": [],
+    "otherTilesSameName": []
+   },
+   {
+    "page": "Dynamic Tempered Spinal Blades (Infused)#recipe3",
+    "served": {
+     "name": "Dynamic Tempered Spinal Blades (Infused)",
+     "category": "OTHER",
+     "outcome": "FIXED",
+     "outputCount": 1,
+     "expectedMean": null,
+     "expectedMax": null,
+     "detailLayout": "FULL",
+     "pathLabel": "From Tempered Spinal Blades",
+     "possibleOutputs": [],
+     "categoryIngredients": [],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Dynamic_Tempered_Spinal_Blades_%28Infused%29"
+    },
+    "ingredientIdsEmpty": false,
+    "wikiLinkTarget": "Dynamic Tempered Spinal Blades (Infused)",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [
+     {
+      "page": "Dynamic Tempered Spinal Blades (Infused)#recipe1",
+      "outputItemId": 50053,
+      "outcome": "FIXED",
+      "pathLabel": "From Dynamic Tempered Spinal Blades"
+     },
+     {
+      "page": "Dynamic Tempered Spinal Blades (Infused)#recipe2",
+      "outputItemId": 50053,
+      "outcome": "FIXED",
+      "pathLabel": "From Tempered Spinal Blades (Infused)"
+     },
+     {
+      "page": "Dynamic Tempered Spinal Blades (Infused)#recipe3",
+      "outputItemId": 50053,
+      "outcome": "FIXED",
+      "pathLabel": "From Tempered Spinal Blades"
+     }
+    ],
+    "sameIngredientsElsewhere": [],
+    "otherTilesSameName": []
+   }
+  ]
+ },
+ {
+  "unit": "Crimson Condensed Ley-Line Essence [OTHER]",
+  "recipes": [
+   {
+    "page": "Crimson Condensed Ley-Line Essence#recipe1",
+    "served": {
+     "name": "Crimson Condensed Ley-Line Essence",
+     "category": "OTHER",
+     "outcome": "FIXED",
+     "outputCount": 1,
+     "expectedMean": null,
+     "expectedMax": null,
+     "detailLayout": "FULL",
+     "pathLabel": "2 × Azure Condensed Ley-Line Essence",
+     "possibleOutputs": [],
+     "categoryIngredients": [],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Crimson_Condensed_Ley-Line_Essence"
+    },
+    "ingredientIdsEmpty": false,
+    "wikiLinkTarget": "Crimson Condensed Ley-Line Essence",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [
+     {
+      "page": "Crimson Condensed Ley-Line Essence#recipe1",
+      "outputItemId": 91137,
+      "outcome": "FIXED",
+      "pathLabel": "2 × Azure Condensed Ley-Line Essence"
+     },
+     {
+      "page": "Crimson Condensed Ley-Line Essence#recipe2",
+      "outputItemId": 91137,
+      "outcome": "FIXED",
+      "pathLabel": "2 × Emerald Condensed Ley-Line Essence"
+     },
+     {
+      "page": "Crimson Condensed Ley-Line Essence#recipe3",
+      "outputItemId": 91137,
+      "outcome": "FIXED",
+      "pathLabel": "2 × Saffron Condensed Ley-Line Essence"
+     }
+    ],
+    "sameIngredientsElsewhere": [],
+    "otherTilesSameName": []
+   },
+   {
+    "page": "Crimson Condensed Ley-Line Essence#recipe2",
+    "served": {
+     "name": "Crimson Condensed Ley-Line Essence",
+     "category": "OTHER",
+     "outcome": "FIXED",
+     "outputCount": 1,
+     "expectedMean": null,
+     "expectedMax": null,
+     "detailLayout": "FULL",
+     "pathLabel": "2 × Emerald Condensed Ley-Line Essence",
+     "possibleOutputs": [],
+     "categoryIngredients": [],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Crimson_Condensed_Ley-Line_Essence"
+    },
+    "ingredientIdsEmpty": false,
+    "wikiLinkTarget": "Crimson Condensed Ley-Line Essence",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [
+     {
+      "page": "Crimson Condensed Ley-Line Essence#recipe1",
+      "outputItemId": 91137,
+      "outcome": "FIXED",
+      "pathLabel": "2 × Azure Condensed Ley-Line Essence"
+     },
+     {
+      "page": "Crimson Condensed Ley-Line Essence#recipe2",
+      "outputItemId": 91137,
+      "outcome": "FIXED",
+      "pathLabel": "2 × Emerald Condensed Ley-Line Essence"
+     },
+     {
+      "page": "Crimson Condensed Ley-Line Essence#recipe3",
+      "outputItemId": 91137,
+      "outcome": "FIXED",
+      "pathLabel": "2 × Saffron Condensed Ley-Line Essence"
+     }
+    ],
+    "sameIngredientsElsewhere": [],
+    "otherTilesSameName": []
+   },
+   {
+    "page": "Crimson Condensed Ley-Line Essence#recipe3",
+    "served": {
+     "name": "Crimson Condensed Ley-Line Essence",
+     "category": "OTHER",
+     "outcome": "FIXED",
+     "outputCount": 1,
+     "expectedMean": null,
+     "expectedMax": null,
+     "detailLayout": "FULL",
+     "pathLabel": "2 × Saffron Condensed Ley-Line Essence",
+     "possibleOutputs": [],
+     "categoryIngredients": [],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Crimson_Condensed_Ley-Line_Essence"
+    },
+    "ingredientIdsEmpty": false,
+    "wikiLinkTarget": "Crimson Condensed Ley-Line Essence",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [
+     {
+      "page": "Crimson Condensed Ley-Line Essence#recipe1",
+      "outputItemId": 91137,
+      "outcome": "FIXED",
+      "pathLabel": "2 × Azure Condensed Ley-Line Essence"
+     },
+     {
+      "page": "Crimson Condensed Ley-Line Essence#recipe2",
+      "outputItemId": 91137,
+      "outcome": "FIXED",
+      "pathLabel": "2 × Emerald Condensed Ley-Line Essence"
+     },
+     {
+      "page": "Crimson Condensed Ley-Line Essence#recipe3",
+      "outputItemId": 91137,
+      "outcome": "FIXED",
+      "pathLabel": "2 × Saffron Condensed Ley-Line Essence"
+     }
+    ],
+    "sameIngredientsElsewhere": [],
+    "otherTilesSameName": []
+   }
+  ]
+ },
+ {
+  "unit": "Attuned Blood Ruby Band (Infused) [OTHER]",
+  "recipes": [
+   {
+    "page": "Attuned Blood Ruby Band (Infused)#recipe1",
+    "served": {
+     "name": "Attuned Blood Ruby Band (Infused)",
+     "category": "OTHER",
+     "outcome": "FIXED",
+     "outputCount": 1,
+     "expectedMean": null,
+     "expectedMax": null,
+     "detailLayout": "COMPACT_WITH_STEP",
+     "pathLabel": "From Blood Ruby Band (Infused)",
+     "possibleOutputs": [],
+     "categoryIngredients": [],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Attuned_Blood_Ruby_Band_%28Infused%29"
+    },
+    "ingredientIdsEmpty": false,
+    "wikiLinkTarget": "Attuned Blood Ruby Band (Infused)",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [
+     {
+      "page": "Attuned Blood Ruby Band (Infused)#recipe1",
+      "outputItemId": 79134,
+      "outcome": "FIXED",
+      "pathLabel": "From Blood Ruby Band (Infused)"
+     },
+     {
+      "page": "Attuned Blood Ruby Band (Infused)#recipe2",
+      "outputItemId": 79134,
+      "outcome": "FIXED",
+      "pathLabel": "From Attuned Blood Ruby Band"
+     }
+    ],
+    "sameIngredientsElsewhere": [],
+    "otherTilesSameName": []
+   },
+   {
+    "page": "Attuned Blood Ruby Band (Infused)#recipe2",
+    "served": {
+     "name": "Attuned Blood Ruby Band (Infused)",
+     "category": "OTHER",
+     "outcome": "FIXED",
+     "outputCount": 1,
+     "expectedMean": null,
+     "expectedMax": null,
+     "detailLayout": "COMPACT_WITH_STEP",
+     "pathLabel": "From Attuned Blood Ruby Band",
+     "possibleOutputs": [],
+     "categoryIngredients": [],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Attuned_Blood_Ruby_Band_%28Infused%29"
+    },
+    "ingredientIdsEmpty": false,
+    "wikiLinkTarget": "Attuned Blood Ruby Band (Infused)",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [
+     {
+      "page": "Attuned Blood Ruby Band (Infused)#recipe1",
+      "outputItemId": 79134,
+      "outcome": "FIXED",
+      "pathLabel": "From Blood Ruby Band (Infused)"
+     },
+     {
+      "page": "Attuned Blood Ruby Band (Infused)#recipe2",
+      "outputItemId": 79134,
+      "outcome": "FIXED",
+      "pathLabel": "From Attuned Blood Ruby Band"
+     }
+    ],
+    "sameIngredientsElsewhere": [],
+    "otherTilesSameName": []
+   }
+  ]
+ },
+ {
+  "unit": "Vicious Fang [MATERIALS]",
+  "recipes": [
+   {
+    "page": "Vicious Fang#recipe1",
+    "served": {
+     "name": "Vicious Fang",
+     "category": "MATERIALS",
+     "outcome": "EXPECTED",
+     "outputCount": 5,
+     "expectedMean": "6.91",
+     "expectedMax": 12,
+     "detailLayout": "COMPACT",
+     "pathLabel": null,
+     "possibleOutputs": [],
+     "categoryIngredients": [],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Vicious_Fang"
+    },
+    "ingredientIdsEmpty": true,
+    "wikiLinkTarget": "Vicious Fang",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [],
+    "sameIngredientsElsewhere": [],
+    "otherTilesSameName": []
+   }
+  ]
+ },
+ {
+  "unit": "Ancient Wood Plank [MATERIALS]",
+  "recipes": [
+   {
+    "page": "Ancient Wood Plank#recipe2",
+    "served": {
+     "name": "Ancient Wood Plank",
+     "category": "MATERIALS",
+     "outcome": "EXPECTED",
+     "outputCount": 10,
+     "expectedMean": "18.92",
+     "expectedMax": 40,
+     "detailLayout": "COMPACT",
+     "pathLabel": null,
+     "possibleOutputs": [],
+     "categoryIngredients": [],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Ancient_Wood_Plank"
+    },
+    "ingredientIdsEmpty": true,
+    "wikiLinkTarget": "Ancient Wood Plank",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [],
+    "sameIngredientsElsewhere": [],
+    "otherTilesSameName": []
+   }
+  ]
+ }
+]

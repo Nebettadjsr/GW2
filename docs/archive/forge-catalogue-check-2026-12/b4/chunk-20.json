@@ -1,0 +1,563 @@
+[
+ {
+  "unit": "Sights Be True [OTHER]",
+  "recipes": [
+   {
+    "page": "Sights Be True#recipe1",
+    "served": {
+     "name": "Sights Be True",
+     "category": "OTHER",
+     "outcome": "FIXED",
+     "outputCount": 1,
+     "expectedMean": null,
+     "expectedMax": null,
+     "detailLayout": "COMPACT",
+     "pathLabel": "Vial of Condensed Mists Essence",
+     "possibleOutputs": [],
+     "categoryIngredients": [],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Sights_Be_True"
+    },
+    "ingredientIdsEmpty": false,
+    "wikiLinkTarget": "Sights Be True",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [
+     {
+      "page": "Sights Be True#recipe1",
+      "outputItemId": 37002,
+      "outcome": "FIXED",
+      "pathLabel": "Vial of Condensed Mists Essence"
+     },
+     {
+      "page": "Sights Be True#recipe2",
+      "outputItemId": 37002,
+      "outcome": "FIXED",
+      "pathLabel": "250 × Pile of Bloodstone Dust"
+     }
+    ],
+    "sameIngredientsElsewhere": [],
+    "otherTilesSameName": []
+   },
+   {
+    "page": "Sights Be True#recipe2",
+    "served": {
+     "name": "Sights Be True",
+     "category": "OTHER",
+     "outcome": "FIXED",
+     "outputCount": 1,
+     "expectedMean": null,
+     "expectedMax": null,
+     "detailLayout": "COMPACT",
+     "pathLabel": "250 × Pile of Bloodstone Dust",
+     "possibleOutputs": [],
+     "categoryIngredients": [],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Sights_Be_True"
+    },
+    "ingredientIdsEmpty": false,
+    "wikiLinkTarget": "Sights Be True",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [
+     {
+      "page": "Sights Be True#recipe1",
+      "outputItemId": 37002,
+      "outcome": "FIXED",
+      "pathLabel": "Vial of Condensed Mists Essence"
+     },
+     {
+      "page": "Sights Be True#recipe2",
+      "outputItemId": 37002,
+      "outcome": "FIXED",
+      "pathLabel": "250 × Pile of Bloodstone Dust"
+     }
+    ],
+    "sameIngredientsElsewhere": [],
+    "otherTilesSameName": []
+   }
+  ]
+ },
+ {
+  "unit": "Cotton Scrap [MATERIALS]",
+  "recipes": [
+   {
+    "page": "Cotton Scrap#recipe1",
+    "served": {
+     "name": "Cotton Scrap",
+     "category": "MATERIALS",
+     "outcome": "EXPECTED",
+     "outputCount": 40,
+     "expectedMean": "86.34",
+     "expectedMax": 200,
+     "detailLayout": "COMPACT",
+     "pathLabel": null,
+     "possibleOutputs": [],
+     "categoryIngredients": [],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Cotton_Scrap"
+    },
+    "ingredientIdsEmpty": true,
+    "wikiLinkTarget": "Cotton Scrap",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [],
+    "sameIngredientsElsewhere": [],
+    "otherTilesSameName": []
+   }
+  ]
+ },
+ {
+  "unit": "Attuned Vine of the Pale Tree (Infused) [OTHER]",
+  "recipes": [
+   {
+    "page": "Attuned Vine of the Pale Tree (Infused)#recipe1",
+    "served": {
+     "name": "Attuned Vine of the Pale Tree (Infused)",
+     "category": "OTHER",
+     "outcome": "FIXED",
+     "outputCount": 1,
+     "expectedMean": null,
+     "expectedMax": null,
+     "detailLayout": "COMPACT_WITH_STEP",
+     "pathLabel": "From Vine of the Pale Tree (Infused)",
+     "possibleOutputs": [],
+     "categoryIngredients": [],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Attuned_Vine_of_the_Pale_Tree_%28Infused%29"
+    },
+    "ingredientIdsEmpty": false,
+    "wikiLinkTarget": "Attuned Vine of the Pale Tree (Infused)",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [
+     {
+      "page": "Attuned Vine of the Pale Tree (Infused)#recipe1",
+      "outputItemId": 73560,
+      "outcome": "FIXED",
+      "pathLabel": "From Vine of the Pale Tree (Infused)"
+     },
+     {
+      "page": "Attuned Vine of the Pale Tree (Infused)#recipe2",
+      "outputItemId": 73560,
+      "outcome": "FIXED",
+      "pathLabel": "From Attuned Vine of the Pale Tree"
+     }
+    ],
+    "sameIngredientsElsewhere": [],
+    "otherTilesSameName": []
+   },
+   {
+    "page": "Attuned Vine of the Pale Tree (Infused)#recipe2",
+    "served": {
+     "name": "Attuned Vine of the Pale Tree (Infused)",
+     "category": "OTHER",
+     "outcome": "FIXED",
+     "outputCount": 1,
+     "expectedMean": null,
+     "expectedMax": null,
+     "detailLayout": "COMPACT_WITH_STEP",
+     "pathLabel": "From Attuned Vine of the Pale Tree",
+     "possibleOutputs": [],
+     "categoryIngredients": [],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Attuned_Vine_of_the_Pale_Tree_%28Infused%29"
+    },
+    "ingredientIdsEmpty": false,
+    "wikiLinkTarget": "Attuned Vine of the Pale Tree (Infused)",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [
+     {
+      "page": "Attuned Vine of the Pale Tree (Infused)#recipe1",
+      "outputItemId": 73560,
+      "outcome": "FIXED",
+      "pathLabel": "From Vine of the Pale Tree (Infused)"
+     },
+     {
+      "page": "Attuned Vine of the Pale Tree (Infused)#recipe2",
+      "outputItemId": 73560,
+      "outcome": "FIXED",
+      "pathLabel": "From Attuned Vine of the Pale Tree"
+     }
+    ],
+    "sameIngredientsElsewhere": [],
+    "otherTilesSameName": []
+   }
+  ]
+ },
+ {
+  "unit": "Trebuchet Blueprint [OTHER]",
+  "recipes": [
+   {
+    "page": "Trebuchet Blueprint#recipe1",
+    "served": {
+     "name": "Trebuchet Blueprint",
+     "category": "OTHER",
+     "outcome": "FIXED",
+     "outputCount": 600,
+     "expectedMean": null,
+     "expectedMax": null,
+     "detailLayout": "COMPACT",
+     "pathLabel": "Trebuchet Blueprint + 3 × Pile of Recycled Siege Equipment",
+     "possibleOutputs": [],
+     "categoryIngredients": [],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Trebuchet_Blueprint"
+    },
+    "ingredientIdsEmpty": false,
+    "wikiLinkTarget": "Trebuchet Blueprint",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [
+     {
+      "page": "Trebuchet Blueprint#recipe1",
+      "outputItemId": 39717,
+      "outcome": "FIXED",
+      "pathLabel": "Trebuchet Blueprint + 3 × Pile of Recycled Siege Equipment"
+     },
+     {
+      "page": "Trebuchet Blueprint#recipe2",
+      "outputItemId": 39717,
+      "outcome": "FIXED",
+      "pathLabel": "3 × Trebuchet Blueprint + Pile of Recycled Siege Equipment"
+     }
+    ],
+    "sameIngredientsElsewhere": [],
+    "otherTilesSameName": []
+   },
+   {
+    "page": "Trebuchet Blueprint#recipe2",
+    "served": {
+     "name": "Trebuchet Blueprint",
+     "category": "OTHER",
+     "outcome": "FIXED",
+     "outputCount": 200,
+     "expectedMean": null,
+     "expectedMax": null,
+     "detailLayout": "COMPACT",
+     "pathLabel": "3 × Trebuchet Blueprint + Pile of Recycled Siege Equipment",
+     "possibleOutputs": [],
+     "categoryIngredients": [],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Trebuchet_Blueprint"
+    },
+    "ingredientIdsEmpty": false,
+    "wikiLinkTarget": "Trebuchet Blueprint",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [
+     {
+      "page": "Trebuchet Blueprint#recipe1",
+      "outputItemId": 39717,
+      "outcome": "FIXED",
+      "pathLabel": "Trebuchet Blueprint + 3 × Pile of Recycled Siege Equipment"
+     },
+     {
+      "page": "Trebuchet Blueprint#recipe2",
+      "outputItemId": 39717,
+      "outcome": "FIXED",
+      "pathLabel": "3 × Trebuchet Blueprint + Pile of Recycled Siege Equipment"
+     }
+    ],
+    "sameIngredientsElsewhere": [],
+    "otherTilesSameName": []
+   }
+  ]
+ },
+ {
+  "unit": "Attuned Ouroboros Loop (Infused) [OTHER]",
+  "recipes": [
+   {
+    "page": "Attuned Ouroboros Loop (Infused)#recipe1",
+    "served": {
+     "name": "Attuned Ouroboros Loop (Infused)",
+     "category": "OTHER",
+     "outcome": "FIXED",
+     "outputCount": 1,
+     "expectedMean": null,
+     "expectedMax": null,
+     "detailLayout": "COMPACT_WITH_STEP",
+     "pathLabel": "From Ouroboros Loop (Infused)",
+     "possibleOutputs": [],
+     "categoryIngredients": [],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Attuned_Ouroboros_Loop_%28Infused%29"
+    },
+    "ingredientIdsEmpty": false,
+    "wikiLinkTarget": "Attuned Ouroboros Loop (Infused)",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [
+     {
+      "page": "Attuned Ouroboros Loop (Infused)#recipe1",
+      "outputItemId": 73281,
+      "outcome": "FIXED",
+      "pathLabel": "From Ouroboros Loop (Infused)"
+     },
+     {
+      "page": "Attuned Ouroboros Loop (Infused)#recipe2",
+      "outputItemId": 73281,
+      "outcome": "FIXED",
+      "pathLabel": "From Attuned Ouroboros Loop"
+     }
+    ],
+    "sameIngredientsElsewhere": [],
+    "otherTilesSameName": []
+   },
+   {
+    "page": "Attuned Ouroboros Loop (Infused)#recipe2",
+    "served": {
+     "name": "Attuned Ouroboros Loop (Infused)",
+     "category": "OTHER",
+     "outcome": "FIXED",
+     "outputCount": 1,
+     "expectedMean": null,
+     "expectedMax": null,
+     "detailLayout": "COMPACT_WITH_STEP",
+     "pathLabel": "From Attuned Ouroboros Loop",
+     "possibleOutputs": [],
+     "categoryIngredients": [],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Attuned_Ouroboros_Loop_%28Infused%29"
+    },
+    "ingredientIdsEmpty": false,
+    "wikiLinkTarget": "Attuned Ouroboros Loop (Infused)",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [
+     {
+      "page": "Attuned Ouroboros Loop (Infused)#recipe1",
+      "outputItemId": 73281,
+      "outcome": "FIXED",
+      "pathLabel": "From Ouroboros Loop (Infused)"
+     },
+     {
+      "page": "Attuned Ouroboros Loop (Infused)#recipe2",
+      "outputItemId": 73281,
+      "outcome": "FIXED",
+      "pathLabel": "From Attuned Ouroboros Loop"
+     }
+    ],
+    "sameIngredientsElsewhere": [],
+    "otherTilesSameName": []
+   }
+  ]
+ },
+ {
+  "unit": "Bone Shard [MATERIALS]",
+  "recipes": [
+   {
+    "page": "Bone Shard#recipe1",
+    "served": {
+     "name": "Bone Shard",
+     "category": "MATERIALS",
+     "outcome": "EXPECTED",
+     "outputCount": 7,
+     "expectedMean": "18.51",
+     "expectedMax": 40,
+     "detailLayout": "COMPACT",
+     "pathLabel": null,
+     "possibleOutputs": [],
+     "categoryIngredients": [],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Bone_Shard"
+    },
+    "ingredientIdsEmpty": true,
+    "wikiLinkTarget": "Bone Shard",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [],
+    "sameIngredientsElsewhere": [],
+    "otherTilesSameName": []
+   }
+  ]
+ },
+ {
+  "unit": "Attuned Corsair's Ring (Infused) [OTHER]",
+  "recipes": [
+   {
+    "page": "Attuned Corsair's Ring (Infused)#recipe1",
+    "served": {
+     "name": "Attuned Corsair's Ring (Infused)",
+     "category": "OTHER",
+     "outcome": "FIXED",
+     "outputCount": 1,
+     "expectedMean": null,
+     "expectedMax": null,
+     "detailLayout": "COMPACT_WITH_STEP",
+     "pathLabel": "From Corsair's Ring (Infused)",
+     "possibleOutputs": [],
+     "categoryIngredients": [],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Attuned_Corsair%27s_Ring_%28Infused%29"
+    },
+    "ingredientIdsEmpty": false,
+    "wikiLinkTarget": "Attuned Corsair's Ring (Infused)",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [
+     {
+      "page": "Attuned Corsair's Ring (Infused)#recipe1",
+      "outputItemId": 83675,
+      "outcome": "FIXED",
+      "pathLabel": "From Corsair's Ring (Infused)"
+     },
+     {
+      "page": "Attuned Corsair's Ring (Infused)#recipe2",
+      "outputItemId": 83675,
+      "outcome": "FIXED",
+      "pathLabel": "From Attuned Corsair's Ring"
+     }
+    ],
+    "sameIngredientsElsewhere": [],
+    "otherTilesSameName": []
+   },
+   {
+    "page": "Attuned Corsair's Ring (Infused)#recipe2",
+    "served": {
+     "name": "Attuned Corsair's Ring (Infused)",
+     "category": "OTHER",
+     "outcome": "FIXED",
+     "outputCount": 1,
+     "expectedMean": null,
+     "expectedMax": null,
+     "detailLayout": "COMPACT_WITH_STEP",
+     "pathLabel": "From Attuned Corsair's Ring",
+     "possibleOutputs": [],
+     "categoryIngredients": [],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Attuned_Corsair%27s_Ring_%28Infused%29"
+    },
+    "ingredientIdsEmpty": false,
+    "wikiLinkTarget": "Attuned Corsair's Ring (Infused)",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [
+     {
+      "page": "Attuned Corsair's Ring (Infused)#recipe1",
+      "outputItemId": 83675,
+      "outcome": "FIXED",
+      "pathLabel": "From Corsair's Ring (Infused)"
+     },
+     {
+      "page": "Attuned Corsair's Ring (Infused)#recipe2",
+      "outputItemId": 83675,
+      "outcome": "FIXED",
+      "pathLabel": "From Attuned Corsair's Ring"
+     }
+    ],
+    "sameIngredientsElsewhere": [],
+    "otherTilesSameName": []
+   }
+  ]
+ },
+ {
+  "unit": "Pile of Vile Essence [MATERIALS]",
+  "recipes": [
+   {
+    "page": "Pile of Vile Essence#recipe1",
+    "served": {
+     "name": "Pile of Vile Essence",
+     "category": "MATERIALS",
+     "outcome": "FIXED",
+     "outputCount": 1,
+     "expectedMean": null,
+     "expectedMax": null,
+     "detailLayout": "COMPACT",
+     "pathLabel": "2 × Pile of Filthy Essence + Bottle of Elonian Wine",
+     "possibleOutputs": [],
+     "categoryIngredients": [],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Pile_of_Vile_Essence"
+    },
+    "ingredientIdsEmpty": false,
+    "wikiLinkTarget": "Pile of Vile Essence",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [
+     {
+      "page": "Pile of Vile Essence#recipe1",
+      "outputItemId": 24334,
+      "outcome": "FIXED",
+      "pathLabel": "2 × Pile of Filthy Essence + Bottle of Elonian Wine"
+     },
+     {
+      "page": "Pile of Vile Essence#recipe2",
+      "outputItemId": 24334,
+      "outcome": "FIXED",
+      "pathLabel": "4 × Pile of Filthy Essence + Mystic Binding Agent"
+     }
+    ],
+    "sameIngredientsElsewhere": [],
+    "otherTilesSameName": []
+   },
+   {
+    "page": "Pile of Vile Essence#recipe2",
+    "served": {
+     "name": "Pile of Vile Essence",
+     "category": "MATERIALS",
+     "outcome": "FIXED",
+     "outputCount": 2,
+     "expectedMean": null,
+     "expectedMax": null,
+     "detailLayout": "COMPACT",
+     "pathLabel": "4 × Pile of Filthy Essence + Mystic Binding Agent",
+     "possibleOutputs": [],
+     "categoryIngredients": [],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Pile_of_Vile_Essence"
+    },
+    "ingredientIdsEmpty": false,
+    "wikiLinkTarget": "Pile of Vile Essence",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [
+     {
+      "page": "Pile of Vile Essence#recipe1",
+      "outputItemId": 24334,
+      "outcome": "FIXED",
+      "pathLabel": "2 × Pile of Filthy Essence + Bottle of Elonian Wine"
+     },
+     {
+      "page": "Pile of Vile Essence#recipe2",
+      "outputItemId": 24334,
+      "outcome": "FIXED",
+      "pathLabel": "4 × Pile of Filthy Essence + Mystic Binding Agent"
+     }
+    ],
+    "sameIngredientsElsewhere": [],
+    "otherTilesSameName": []
+   }
+  ]
+ },
+ {
+  "unit": "Mini Steam Minotaur [OTHER]",
+  "recipes": [
+   {
+    "page": "Mini Steam Minotaur#recipe1",
+    "served": {
+     "name": "Mini Steam Minotaur",
+     "category": "OTHER",
+     "outcome": "UNKNOWN_QUANTITY",
+     "outputCount": 1,
+     "expectedMean": null,
+     "expectedMax": null,
+     "detailLayout": "COMPACT",
+     "pathLabel": null,
+     "possibleOutputs": [],
+     "categoryIngredients": [],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Mini_Steam_Minotaur"
+    },
+    "ingredientIdsEmpty": false,
+    "wikiLinkTarget": "Mini Steam Minotaur",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [],
+    "sameIngredientsElsewhere": [
+     "Mini Steamrider#recipe1",
+     "Mini Steam Hulk#recipe1"
+    ],
+    "otherTilesSameName": []
+   }
+  ]
+ },
+ {
+  "unit": "Steel Ingot [MATERIALS]",
+  "recipes": [
+   {
+    "page": "Steel Ingot#recipe2",
+    "served": {
+     "name": "Steel Ingot",
+     "category": "MATERIALS",
+     "outcome": "EXPECTED",
+     "outputCount": 40,
+     "expectedMean": "86.34",
+     "expectedMax": 190,
+     "detailLayout": "COMPACT",
+     "pathLabel": null,
+     "possibleOutputs": [],
+     "categoryIngredients": [],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Steel_Ingot"
+    },
+    "ingredientIdsEmpty": true,
+    "wikiLinkTarget": "Steel Ingot",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [],
+    "sameIngredientsElsewhere": [],
+    "otherTilesSameName": []
+   }
+  ]
+ }
+]

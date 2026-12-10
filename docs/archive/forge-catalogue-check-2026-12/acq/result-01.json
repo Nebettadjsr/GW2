@@ -1,0 +1,177 @@
+[
+  {
+    "itemId": 35733,
+    "name": "Mystic Essence",
+    "kind": "CONTAINER",
+    "summary": "Chance from an Unidentifiable Goo-Covered Object",
+    "vendor": null,
+    "discontinued": null,
+    "wikiPage": "https://wiki.guildwars2.com/wiki/Mystic_Essence"
+  },
+  {
+    "itemId": 35734,
+    "name": "Mystic Nexus",
+    "kind": "CONTAINER",
+    "summary": "Chance from an Unidentifiable Goo-Covered Object",
+    "vendor": null,
+    "discontinued": null,
+    "wikiPage": "https://wiki.guildwars2.com/wiki/Mystic_Nexus"
+  },
+  {
+    "itemId": 35735,
+    "name": "Mystic Frame",
+    "kind": "CONTAINER",
+    "summary": "Chance from an Unidentifiable Goo-Covered Object",
+    "vendor": null,
+    "discontinued": null,
+    "wikiPage": "https://wiki.guildwars2.com/wiki/Mystic_Frame"
+  },
+  {
+    "itemId": 36041,
+    "name": "Piece of Candy Corn",
+    "kind": "DROP",
+    "summary": "Gathered from candy corn nodes and dropped by candy corn elementals during Halloween; also in trick-or-treat bags",
+    "vendor": null,
+    "discontinued": null,
+    "wikiPage": "https://wiki.guildwars2.com/wiki/Piece_of_Candy_Corn"
+  },
+  {
+    "itemId": 36317,
+    "name": "Mini Spooky Ghost",
+    "kind": "VENDOR",
+    "summary": "Bought with 2 Black Lion Miniature Claim Tickets",
+    "vendor": {
+      "name": "Black Lion Miniature Claim Ticket",
+      "cost": [
+        {
+          "count": 2,
+          "currency": "Black Lion Miniature Claim Ticket"
+        }
+      ]
+    },
+    "discontinued": null,
+    "wikiPage": "https://wiki.guildwars2.com/wiki/Mini_Spooky_Ghost"
+  },
+  {
+    "itemId": 36319,
+    "name": "Mini Spooky Spider",
+    "kind": "VENDOR",
+    "summary": "Bought with 2 Black Lion Miniature Claim Tickets",
+    "vendor": {
+      "name": "Black Lion Miniature Claim Ticket",
+      "cost": [
+        {
+          "count": 2,
+          "currency": "Black Lion Miniature Claim Ticket"
+        }
+      ]
+    },
+    "discontinued": null,
+    "wikiPage": "https://wiki.guildwars2.com/wiki/Mini_Spooky_Spider"
+  },
+  {
+    "itemId": 36321,
+    "name": "Mini Spooky Skeleton",
+    "kind": "VENDOR",
+    "summary": "Bought with 2 Black Lion Miniature Claim Tickets",
+    "vendor": {
+      "name": "Black Lion Miniature Claim Ticket",
+      "cost": [
+        {
+          "count": 2,
+          "currency": "Black Lion Miniature Claim Ticket"
+        }
+      ]
+    },
+    "discontinued": null,
+    "wikiPage": "https://wiki.guildwars2.com/wiki/Mini_Spooky_Skeleton"
+  },
+  {
+    "itemId": 36710,
+    "name": "Arcane Converter",
+    "kind": "DISCONTINUED",
+    "summary": "No longer obtainable; was sold by the PvP Glory vendors for 1,000 Glory",
+    "vendor": null,
+    "discontinued": "This page contains information about a Guild Wars 2 element, mechanic, or feature that has been removed or replaced. The information on this page does not apply to the current version of the game or the content is no longer available.",
+    "wikiPage": "https://wiki.guildwars2.com/wiki/Arcane_Converter"
+  },
+  {
+    "itemId": 37081,
+    "name": "Marriner's Compass",
+    "kind": "DISCONTINUED",
+    "summary": "No longer obtainable since September 2013",
+    "vendor": null,
+    "discontinued": "This item can no longer be acquired since the September 3, 2013 update",
+    "wikiPage": "https://wiki.guildwars2.com/wiki/Marriner's_Compass"
+  },
+  {
+    "itemId": 37083,
+    "name": "Yakkington's Ring",
+    "kind": "DISCONTINUED",
+    "summary": "No longer obtainable since September 2013",
+    "vendor": null,
+    "discontinued": "This item can no longer be acquired since the September 3, 2013 update",
+    "wikiPage": "https://wiki.guildwars2.com/wiki/Yakkington's_Ring"
+  },
+  {
+    "itemId": 37084,
+    "name": "Circle of Light",
+    "kind": "DISCONTINUED",
+    "summary": "No longer obtainable since September 2013",
+    "vendor": null,
+    "discontinued": "This item can no longer be acquired since the September 3, 2013 update",
+    "wikiPage": "https://wiki.guildwars2.com/wiki/Circle_of_Light"
+  },
+  {
+    "itemId": 37093,
+    "name": "Snaff's Gyre",
+    "kind": "DISCONTINUED",
+    "summary": "No longer obtainable since September 2013",
+    "vendor": null,
+    "discontinued": "This item can no longer be acquired since the September 3, 2013 update",
+    "wikiPage": "https://wiki.guildwars2.com/wiki/Snaff's_Gyre"
+  },
+  {
+    "itemId": 38046,
+    "name": "Mini Festive Golem",
+    "kind": "CONTAINER",
+    "summary": "Chance from Wintersday Gifts",
+    "vendor": null,
+    "discontinued": null,
+    "wikiPage": "https://wiki.guildwars2.com/wiki/Mini_Festive_Golem"
+  },
+  {
+    "itemId": 38048,
+    "name": "Mini Snowman",
+    "kind": "VENDOR",
+    "summary": "Bought with 2 Black Lion Miniature Claim Tickets; also a chance from Wintersday Gifts",
+    "vendor": {
+      "name": "Black Lion Miniature Claim Ticket",
+      "cost": [
+        {
+          "count": 2,
+          "currency": "Black Lion Miniature Claim Ticket"
+        }
+      ]
+    },
+    "discontinued": null,
+    "wikiPage": "https://wiki.guildwars2.com/wiki/Mini_Snowman"
+  },
+  {
+    "itemId": 38049,
+    "name": "Mini Infinirarium",
+    "kind": "VENDOR",
+    "summary": "Bought with 2 Black Lion Miniature Claim Tickets; also a chance from Wintersday Gifts",
+    "vendor": {
+      "name": "Black Lion Miniature Claim Ticket",
+      "cost": [
+        {
+          "count": 2,
+          "currency": "Black Lion Miniature Claim Ticket"
+        }
+      ]
+    },
+    "discontinued": null,
+    "wikiPage": "https://wiki.guildwars2.com/wiki/Mini_Infinirarium"
+  }
+]

@@ -1,0 +1,201 @@
+[
+ {
+  "page": "Attuned Lunaria, Circle of the Moon (Infused)#recipe1",
+  "verdict": "ok",
+  "wikiRevision": 2809855,
+  "findings": [
+   "Revision matches catalogue (2809855)",
+   "Output 76809 x1, fixed (celestial, no stat choice)",
+   "Ingredients match: 37102x1, 73381x1, 49424x1, 20796x1",
+   "Wiki text writes 'ingredient3 = 1 1 Agony Infusion' (the '+' is missing); catalogue id 49424 '+1 Agony Infusion' is the intended item",
+   "Local: FIXED, outputCount 1, COMPACT_WITH_STEP, no unknowns"
+  ],
+  "correctedEntries": null,
+  "acquisitionGaps": [
+   {
+    "itemId": 73381,
+    "name": "Agonized Essence",
+    "wiki": "{{Sold by}} on item page; description: 'Can be bought inside the Fractals of the Mists once you have trained Agony Channeler' (bug note: unlocked after Follows Advice). Vendor name and cost come from an SMW query, not in wikitext. Catalogue has only OTHER. Account bound, not on TP."
+   }
+  ],
+  "discontinued": null,
+  "statVariants": null,
+  "notes": "Page recipe2 (Attuned non-infused + mists essences) not in scope. Philosopher's Stone and +1 Agony Infusion vendors present in catalogue."
+ },
+ {
+  "page": "Perfected Envoy Pants#recipe1",
+  "verdict": "ok",
+  "wikiRevision": 2300641,
+  "findings": [
+   "Revision matches (2300641)",
+   "Output 80356 x1, fixed; prefix selectable (no stat pairs)",
+   "Ingredients match: 80275, 78866, 78989, 78936 each x1",
+   "Local: FIXED 1, FULL layout, nothing unknown"
+  ],
+  "correctedEntries": null,
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": null,
+  "notes": "Refined Envoy Pants: Tailor 500 crafting, account bound. Gift of Prowess: vendors with Cube/Eldritch Scroll/25 Legendary Insight/50 Obsidian Shard present in catalogue."
+ },
+ {
+  "page": "Amalgamated Gemstone/Recipes#recipe38",
+  "verdict": "fixed",
+  "wikiRevision": 3104514,
+  "findings": [
+   "Revision matches (3104514)",
+   "38th {{recipe}} block = 5 Glob of Ectoplasm + 3x25 Emerald Orb, quantity 10, upper quantity 25: ingredients match catalogue (19721x5, 24515x75)",
+   "Wiki output: '10 or 25 (rare chance)' - two outcomes, 25 is rare; no average stated",
+   "Catalogue/local yield mean 17.5 (MIDPOINT) is wrong: it treats a rare 25 as equally likely. Local shows EXPECTED, mean 17.5, max 25",
+   "Wiki note: 'This does not take into account the small chances at more than 1 or 10 amalgamated gemstones.'"
+  ],
+  "correctedEntries": [
+   {
+    "forgeId": 6806338,
+    "page": "Amalgamated Gemstone/Recipes#recipe38",
+    "revision": 3104514,
+    "outputItemId": 68063,
+    "outputCount": 10,
+    "ingredients": [
+     [
+      19721,
+      5
+     ],
+     [
+      24515,
+      75
+     ]
+    ],
+    "yield": {
+     "min": 10,
+     "max": 25,
+     "mean": null,
+     "meanSource": null
+    }
+   }
+  ],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": null,
+  "notes": "Decisive line: \"[[Mystic Forge]]<br>10 or 25 (rare chance)\" (generic Guaranteed table). Mean should be unknown (or close to 10), never the midpoint; site should show 10 (rarely 25). Also: wiki says orbs/crests/doubloons may be mixed, so 75 Emerald Orb is one permutation. Emerald Orb: Jeweler 400 crafting and TP tradeable; Ecto TP tradeable."
+ },
+ {
+  "page": "Gift of Mighty Prosperity#recipe1",
+  "verdict": "ok",
+  "wikiRevision": 3032648,
+  "findings": [
+   "Revision matches (3032648)",
+   "Output 100933 x1 (wiki quantity = 1)",
+   "Ingredients match: 77451x1, 19675x9 ('9 Mystic Clovers'), 70867x1, 97655x1",
+   "Local: FIXED 1, FULL"
+  ],
+  "correctedEntries": null,
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": null,
+  "notes": "Gift of Craftsmanship: 50 Provisioner Token at faction provisioners, present in catalogue. Mystic Clover account bound; OTHER acceptable (random forge recipe)."
+ },
+ {
+  "page": "Triumphant Hero's Raiment#recipe1",
+  "verdict": "ok",
+  "wikiRevision": 3092318,
+  "findings": [
+   "Revision matches (3092318)",
+   "Output 83036 x1 (legendary), prefix selectable",
+   "Ingredients match: 81338 (ascended version, ingredient1 = '1 Triumphant Hero's Raiment#item2') x1, 82746, 84168, 83259 x1",
+   "Local: FIXED 1, FULL"
+  ],
+  "correctedEntries": null,
+  "acquisitionGaps": [
+   {
+    "itemId": 81338,
+    "name": "Triumphant Hero's Raiment (ascended)",
+    "wiki": "Skirmish Supervisor (per 'Triumphant Hero's armor (light)' page); variant table cost: 30000 coin + 4 Grandmaster Tailor's Mark + 350 WvW Skirmish Claim Ticket + 250 Memory of Battle. Catalogue has only OTHER. Account bound."
+   }
+  ],
+  "discontinued": null,
+  "statVariants": null,
+  "notes": "Vendor name taken from the set page (one extra wiki request); the item page uses a vendor query table."
+ },
+ {
+  "page": "Poem on Short Bows#recipe1",
+  "verdict": "ok",
+  "wikiRevision": 2668583,
+  "findings": [
+   "Revision matches (2668583)",
+   "Output 96849 x1",
+   "Ingredients match: 96151x10, 97790x10, 45842x1, 71148x1",
+   "Local: FIXED 1, COMPACT_WITH_STEP"
+  ],
+  "correctedEntries": null,
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": null,
+  "notes": "Wiki infobox description is copied from the Gift of Dragon's Wing (wiki error, irrelevant). Tale of Adventure is TP tradeable (OTHER fine). Lamplighter's Badge vendors (EoD heart vendors, cost 1 regional Gift) present. Stave Huntsman 500, Premium Paper Scribe 400."
+ },
+ {
+  "page": "Possession Infusion#infusion table 1 row 6",
+  "verdict": "ok",
+  "wikiRevision": 3161857,
+  "findings": [
+   "Revision matches (3161857)",
+   "Infusion craft table row 6: '25 Vicious Claw | item id = 100302 | stat = Precision' -> output 100302 x1",
+   "Ingredients match: any Possession Infusion x1 (category), 5 Mystic Coin, 1 Anthology of Heroes, 25 Vicious Claw (24351)",
+   "Local: FIXED 1, categoryIngredients ['Possession Infusion'], COMPACT"
+  ],
+  "correctedEntries": null,
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": null,
+  "notes": "Not stat-preserving: the 25x material picks the output variant; one entry per row. Row map: Leaf Fossil->100914, Venom Sac->100806, Barbed Thorn->100513, Totem->100407, Blood->100008, Claw->100302, Scale->100065, Bone->100913. Anthology of Heroes 10 Spirit Shard at Miyani etc. present."
+ },
+ {
+  "page": "Jotun Infusion#infusion table 1 row 5",
+  "verdict": "ok",
+  "wikiRevision": 3161856,
+  "findings": [
+   "Revision matches (3161856)",
+   "Row 5: '25 Vial of Powerful Blood | item id = 101276 | stat = Power' -> output 101276 x1",
+   "Ingredients match: any Jotun Infusion x1 (category), 5 Mystic Coin, 1 Anthology of Heroes, 25 Vial of Powerful Blood (24295)",
+   "Local: FIXED 1, categoryIngredients ['Jotun Infusion'], COMPACT"
+  ],
+  "correctedEntries": null,
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": null,
+  "notes": "Row map: Leaf Fossil->101169, Venom->101124, Thorn->101262, Totem->101146, Blood->101276, Claw->101226, Scale->101171, Bone->101259."
+ },
+ {
+  "page": "Transcendence#recipe1",
+  "verdict": "ok",
+  "wikiRevision": 3182783,
+  "findings": [
+   "Revision matches (3182783)",
+   "Output 92991 x1 (quantity = 1), prefix selectable",
+   "Ingredients match: 93036, 79980, 71820, 77485 each x1",
+   "Current recipe; the page's second recipe is under ';Historical recipe' (Slumbering Transcendence) and is not this entry",
+   "Local: FIXED 1, pathLabel 'From Mist Pendant'"
+  ],
+  "correctedEntries": null,
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": null,
+  "notes": "Wiki: 'the legendary amulet Slumbering Transcendence is no longer obtainable' - applies to the historical recipe only. Mist Pendant: wiki lists BUY-2046 PFR (100 Pristine Fractal Relic + 2 Integrated Fractal Matrix), Ascended Armor League Vendor (125 Ascended Shard of Glory + 170 Shard of Glory), Skirmish Supervisor (260 WvW Skirmish Claim Ticket + 250 Memory of Battle); all in catalogue."
+ },
+ {
+  "page": "Crystal Lodestone#recipe2",
+  "verdict": "ok",
+  "wikiRevision": 2285765,
+  "findings": [
+   "Revision matches (2285765)",
+   "Output 24330 x1 (promotion, no quantity)",
+   "Ingredients match: 24329x2, 39125x1, 24277x1, 20799x1",
+   "Local: FIXED 1, COMPACT, pathLabel 'Mystic Binding Agent'"
+  ],
+  "correctedEntries": null,
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": null,
+  "notes": "Mystic Binding Agent (10 Laurel) and Mystic Crystal (3 Spirit Shard) vendors present in catalogue."
+ }
+]

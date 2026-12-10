@@ -1,0 +1,148 @@
+[
+ {
+  "page": "Attuned Mistborn Band (Infused)#recipe1",
+  "kind": "new",
+  "unit": "Attuned Mistborn Band (Infused) [OTHER]",
+  "dataVerdict": "ok",
+  "pageVerdict": "ok",
+  "wikiRevision": 2700717,
+  "proposedLabel": "Attune · Mistborn Band (Infused)",
+  "findings": [
+   "D1 revision matches",
+   "D2 fixed 1 (output id 90238)",
+   "D3 1 Mistborn Band (Infused), 1 Agonized Essence, 3 +1 Agony Infusion, 5 Philosopher's Stone - matches wiki",
+   "D4 +1 Agony Infusion vendor (Fractal Reliquary); Philosopher's Stone vendor (Miyani); ring has its own Forge recipe; Agonized Essence placeholder (known)",
+   "D5 none",
+   "D6 none"
+  ],
+  "pageIssues": [
+   "P1 siblings differ in the starting ring and secondary ingredients; current labels say it",
+   "P5 COMPACT_WITH_STEP fits (the infused ring is the one Forge step)"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [
+   {
+    "itemId": 73381,
+    "name": "Agonized Essence",
+    "wiki": "Sold by INFUZ-5959 (Mistlock Observatory), 24 silver; catalogue OTHER placeholder (already known)"
+   }
+  ],
+  "discontinued": null,
+  "statVariants": "stat-selectable (wiki 'prefix = selectable')",
+  "nonForgeRoute": null,
+  "notes": ""
+ },
+ {
+  "page": "Attuned Mistborn Band (Infused)#recipe2",
+  "kind": "new",
+  "unit": "Attuned Mistborn Band (Infused) [OTHER]",
+  "dataVerdict": "ok",
+  "pageVerdict": "ok",
+  "wikiRevision": 2700717,
+  "proposedLabel": "Infuse · Attuned Mistborn Band",
+  "findings": [
+   "D1 revision matches",
+   "D2 fixed 1",
+   "D3 1 Attuned Mistborn Band, 1 Shard of Crystallized Mists Essence, 3 Glob of Coagulated Mists Essence, 5 Vial of Condensed Mists Essence - matches wiki",
+   "D4 Mists essences origin gap already known; attuned ring has its own Forge recipe",
+   "D5 none",
+   "D6 none"
+  ],
+  "pageIssues": [
+   "P1 labels state the difference",
+   "P5 COMPACT_WITH_STEP fits (attuned ring is the one Forge step; attuned ring layout differences already known)"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": "stat-selectable (wiki 'prefix = selectable')",
+  "nonForgeRoute": null,
+  "notes": ""
+ },
+ {
+  "page": "Pile of Crystalline Dust#recipe1",
+  "kind": "new",
+  "unit": "Pile of Crystalline Dust [MATERIALS]",
+  "dataVerdict": "ok",
+  "pageVerdict": "ok",
+  "wikiRevision": 3021783,
+  "proposedLabel": "Promotion · 250 Pile of Incandescent Dust",
+  "findings": [
+   "D1 revision matches",
+   "D2 range 6-40 (wiki quantity=6, upper quantity=40); mean 23 is MIDPOINT (known dust-promotion issue, not re-reported)",
+   "D3 250 Pile of Incandescent Dust, 1 Pile of Crystalline Dust, 5 Mystic Crystal, 5 Philosopher's Stone - matches",
+   "D4 Incandescent Dust TP-tradeable; Mystic Crystal and Philosopher's Stone vendor (Miyani)",
+   "D5 none",
+   "D6 not random; also drops, salvage from Ectoplasm, map bonus, TP"
+  ],
+  "pageIssues": [
+   "P5 COMPACT fits"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": null,
+  "nonForgeRoute": "TP, drops, salvage of Globs of Ectoplasm, map bonus rewards",
+  "notes": "P3/P7 skipped (EXPECTED row)"
+ },
+ {
+  "page": "Attuned Ralena's Band (Infused)#recipe1",
+  "kind": "new",
+  "unit": "Attuned Ralena's Band (Infused) [OTHER]",
+  "dataVerdict": "ok",
+  "pageVerdict": "ok",
+  "wikiRevision": 2809870,
+  "proposedLabel": "Attune · Ralena's Band (Infused)",
+  "findings": [
+   "D1 revision matches",
+   "D2 fixed 1 (output id 75175)",
+   "D3 1 Ralena's Band (Infused), 1 Agonized Essence, 1 +1 Agony Infusion, 1 Philosopher's Stone - matches wiki (note: fewer infusions/stones than Mistborn's 3/5, as on wiki)",
+   "D4 +1 Agony Infusion vendor (Fractal Reliquary); Philosopher's Stone vendor (Miyani); ring has its own Forge recipe; Agonized Essence placeholder (known)",
+   "D5 none",
+   "D6 none"
+  ],
+  "pageIssues": [
+   "P1 siblings differ in the starting ring and secondary ingredients; current labels say it",
+   "P5 COMPACT_WITH_STEP fits (the infused ring is the one Forge step)"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [
+   {
+    "itemId": 73381,
+    "name": "Agonized Essence",
+    "wiki": "Sold by INFUZ-5959 (Mistlock Observatory), 24 silver; catalogue OTHER placeholder (already known)"
+   }
+  ],
+  "discontinued": null,
+  "statVariants": "stats kept from input ring (wiki prefix = dire rabid)",
+  "nonForgeRoute": null,
+  "notes": ""
+ },
+ {
+  "page": "Attuned Ralena's Band (Infused)#recipe2",
+  "kind": "new",
+  "unit": "Attuned Ralena's Band (Infused) [OTHER]",
+  "dataVerdict": "ok",
+  "pageVerdict": "ok",
+  "wikiRevision": 2809870,
+  "proposedLabel": "Infuse · Attuned Ralena's Band",
+  "findings": [
+   "D1 revision matches",
+   "D2 fixed 1",
+   "D3 1 Attuned Ralena's Band, 1 Shard of Crystallized Mists Essence, 3 Glob of Coagulated Mists Essence, 5 Vial of Condensed Mists Essence - matches wiki",
+   "D4 Mists essences origin gap already known; attuned ring has its own Forge recipe",
+   "D5 none",
+   "D6 none"
+  ],
+  "pageIssues": [
+   "P1 labels state the difference",
+   "P5 COMPACT_WITH_STEP fits (attuned ring is the one Forge step; attuned ring layout differences already known)"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": "stats kept from input ring (wiki prefix = dire rabid)",
+  "nonForgeRoute": null,
+  "notes": ""
+ }
+]

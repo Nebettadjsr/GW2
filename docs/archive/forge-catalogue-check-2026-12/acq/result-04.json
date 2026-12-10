@@ -1,0 +1,17 @@
+[
+ {"itemId":46495,"name":"Mini Super Raccoon","kind":"CONTAINER","summary":"From the Mini Super Trio—World 2 pack (Gem Store); also a chance from Guaranteed Wardrobe Unlock","vendor":null,"discontinued":null,"wikiPage":"Mini Super Raccoon"},
+ {"itemId":46496,"name":"Mini Super Yeti","kind":"CONTAINER","summary":"From the Mini Super Trio—World 2 pack (Gem Store); also a chance from Guaranteed Wardrobe Unlock","vendor":null,"discontinued":null,"wikiPage":"Mini Super Yeti"},
+ {"itemId":46506,"name":"King Toad Z-1","kind":"OTHER","summary":"Reward for Super Adventure Box World 1 Zone 1 in Tribulation Mode","vendor":null,"discontinued":null,"wikiPage":"King Toad Z-1"},
+ {"itemId":46507,"name":"Storm Wizard Z-1","kind":"OTHER","summary":"Reward for Super Adventure Box World 2 Zone 1 in Tribulation Mode","vendor":null,"discontinued":null,"wikiPage":"Storm Wizard Z-1"},
+ {"itemId":46508,"name":"King Toad Z-2","kind":"OTHER","summary":"Reward for Super Adventure Box World 1 Zone 2 in Tribulation Mode","vendor":null,"discontinued":null,"wikiPage":"King Toad Z-2"},
+ {"itemId":46509,"name":"King Toad Z-3","kind":"OTHER","summary":"Chest reward for Super Adventure Box World 1 Zone 3 in Tribulation Mode","vendor":null,"discontinued":null,"wikiPage":"King Toad Z-3"},
+ {"itemId":46510,"name":"Storm Wizard Z-2","kind":"OTHER","summary":"Reward for Super Adventure Box World 2 Zone 2 in Tribulation Mode","vendor":null,"discontinued":null,"wikiPage":"Storm Wizard Z-2"},
+ {"itemId":46511,"name":"Storm Wizard Z-3","kind":"OTHER","summary":"Reward for Super Adventure Box World 2 Zone 3 in Tribulation Mode","vendor":null,"discontinued":null,"wikiPage":"Storm Wizard Z-3"},
+ {"itemId":46644,"name":"Princess Miya's Wig","kind":"DISCONTINUED","summary":"Was a random drop in Tyria; no longer obtainable","vendor":null,"discontinued":"Historically, dropped randomly in Tyria.","wikiPage":"Princess Miya's Wig"},
+ {"itemId":46645,"name":"Princess Miya's Dress","kind":"DISCONTINUED","summary":"Was a random drop from jumping puzzle and world boss chests; no longer obtainable","vendor":null,"discontinued":"Historically, dropped randomly from jumping puzzle and world boss chests.","wikiPage":"Princess Miya's Dress"},
+ {"itemId":46646,"name":"Princess Miya's Tiara","kind":"DISCONTINUED","summary":"Was a random drop from world boss chests, dungeon bonus chests and Champion bags; no longer obtainable","vendor":null,"discontinued":"Historically, dropped randomly from world boss chests, dungeon bonus chests or Champion loot bags.","wikiPage":"Princess Miya's Tiara"},
+ {"itemId":46681,"name":"Glob of Dark Matter","kind":"OTHER","summary":"Salvage level 68+ exotic gear (0-3 per item)","vendor":null,"discontinued":null,"wikiPage":"Glob of Dark Matter"},
+ {"itemId":46733,"name":"Dragonite Ore","kind":"DROP","summary":"From world boss, meta event and raid chests","vendor":null,"discontinued":null,"wikiPage":"Dragonite Ore"},
+ {"itemId":46735,"name":"Empyreal Fragment","kind":"DROP","summary":"From open-world, jumping puzzle and dungeon chests (2-9 each, mostly level 80)","vendor":null,"discontinued":null,"wikiPage":"Empyreal Fragment"},
+ {"itemId":47841,"name":"Mini Risen Thrall","kind":"VENDOR","summary":"Exchange for 2 Black Lion Miniature Claim Tickets; also in the Tequatl Rising Mini Pack","vendor":{"name":"Black Lion Miniature Claim Ticket","cost":[{"count":2,"currency":"Black Lion Miniature Claim Ticket"}]},"discontinued":null,"wikiPage":"Mini Risen Thrall"}
+]

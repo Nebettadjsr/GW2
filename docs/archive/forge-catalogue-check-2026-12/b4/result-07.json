@@ -1,0 +1,864 @@
+[
+ {
+  "page": "Recipe: Satchel of Giver's Noble Armor (level 65)#recipe1",
+  "kind": "new",
+  "unit": "Recipe: Satchel of Giver's Noble Armor [OTHER]",
+  "dataVerdict": "ok",
+  "pageVerdict": "issue",
+  "wikiRevision": 2325830,
+  "proposedLabel": "Level 65 · Giver's Noble Coat (level 65)",
+  "findings": [
+   "D1 revision matches",
+   "D2 fixed 1 (id 39457)",
+   "D3 3 Bottle of Elonian Wine, 35 Mystic Coin, 15 Mystic Crystal, 1 Giver's Noble Coat 38275 (API level 65) - matches",
+   "D4 wine/crystal vendor (Miyani), coin and coat TP-tradeable",
+   "D5 none",
+   "D6 recipe sheet is forge-only; TP-tradeable"
+  ],
+  "pageIssues": [
+   "P1 siblings differ in output item (sheet 39457 teaches the level-65 satchel, 39458 the level-80 one; same name and icon), coat level (38275 L65 vs 38274 L80) and counts (3/35/15 vs 4/47/19); labels null -> 'Recipe N' does not tell the player which level he gets",
+   "P5 FULL, but no Forge step: wine and crystal from vendor, coin and coat TP-tradeable -> variant C gives COMPACT",
+   "P3 skipped ((level N) type)",
+   "P8 player cannot tell which level of satchel this sheet unlocks"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": null,
+  "nonForgeRoute": "TP-tradeable sheet; no other recipe",
+  "notes": ""
+ },
+ {
+  "page": "Recipe: Satchel of Giver's Noble Armor#recipe1",
+  "kind": "new",
+  "unit": "Recipe: Satchel of Giver's Noble Armor [OTHER]",
+  "dataVerdict": "ok",
+  "pageVerdict": "issue",
+  "wikiRevision": 2325831,
+  "proposedLabel": "Level 80 · Giver's Noble Coat (level 80)",
+  "findings": [
+   "D1 revision matches",
+   "D2 fixed 1 (id 39458)",
+   "D3 4 Bottle of Elonian Wine, 47 Mystic Coin, 19 Mystic Crystal, 1 Giver's Noble Coat 38274 (API level 80) - matches",
+   "D4 as level-65 sibling",
+   "D5 none",
+   "D6 forge-only; TP-tradeable"
+  ],
+  "pageIssues": [
+   "P1 siblings differ in output item (sheet 39457 teaches the level-65 satchel, 39458 the level-80 one; same name and icon), coat level (38275 L65 vs 38274 L80) and counts (3/35/15 vs 4/47/19); labels null -> 'Recipe N' does not tell the player which level he gets",
+   "P5 FULL, but no Forge step: wine and crystal from vendor, coin and coat TP-tradeable -> variant C gives COMPACT",
+   "P8 the two coats share one name; without the level the player may throw in the wrong coat"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": null,
+  "nonForgeRoute": "TP-tradeable sheet; no other recipe",
+  "notes": ""
+ },
+ {
+  "page": "Liquid Aurillium Infusion#infusion table 1 row 5",
+  "kind": "new",
+  "unit": "Liquid Aurillium Infusion [OTHER]",
+  "dataVerdict": "ok",
+  "pageVerdict": "issue",
+  "wikiRevision": 2818685,
+  "proposedLabel": "Power · Mighty +9 Agony Infusion",
+  "findings": [
+   "D1 revision matches",
+   "D2 fixed 1, stat set by the agony infusion",
+   "D3 1 Vial of Liquid Aurillium, 5 Mystic Crystal, 1 Glob of Coagulated Mists Essence, 1 Mighty +9 Agony Infusion -> item 81715 (Power) - matches wiki table row",
+   "D4 vial TP-tradeable, crystal vendor, glob and +9 infusion account bound with Forge recipes in catalogue",
+   "D5 none",
+   "D6 no other route"
+  ],
+  "pageIssues": [
+   "P1 one dropdown of 16 paths: 8 create paths (differ only in the +9 Agony Infusion = output stat) and 8 stat-change paths (differ in the 25/150 material = output stat); the output stat is never named in the label, create labels are 4-ingredient strings that differ only at the end, and nothing marks which paths are stat changes",
+   "P5 FULL fits (Glob of Coagulated Mists Essence and +9 Agony Infusion are both Forge-made, account bound)",
+   "P8 correct once the stat is in the label"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": [
+   "Mighty +9 Agony Infusion -> 81715 (Power)",
+   "Precise +9 Agony Infusion -> 81875 (Precision)",
+   "Healing +9 Agony Infusion -> 81889 (Healing Power)",
+   "Resilient +9 Agony Infusion -> 81918 (Toughness)",
+   "Vital +9 Agony Infusion -> 81975 (Vitality)",
+   "Malign +9 Agony Infusion -> 82006 (Condition Damage)",
+   "Mystical +9 Agony Infusion -> 86275 (Concentration)",
+   "Spiteful +9 Agony Infusion -> 86291 (Expertise)"
+  ],
+  "nonForgeRoute": "none (Vial of Liquid Aurillium is a different item; wiki: 'can be crafted in the Mystic Forge from the rare drop item')",
+  "notes": ""
+ },
+ {
+  "page": "Liquid Aurillium Infusion#infusion table 1 row 6",
+  "kind": "new",
+  "unit": "Liquid Aurillium Infusion [OTHER]",
+  "dataVerdict": "ok",
+  "pageVerdict": "issue",
+  "wikiRevision": 2818685,
+  "proposedLabel": "Precision · Precise +9 Agony Infusion",
+  "findings": [
+   "D1 revision matches",
+   "D2 fixed 1, stat set by the agony infusion",
+   "D3 1 Vial of Liquid Aurillium, 5 Mystic Crystal, 1 Glob of Coagulated Mists Essence, 1 Precise +9 Agony Infusion -> item 81875 (Precision) - matches wiki table row",
+   "D4 vial TP-tradeable, crystal vendor, glob and +9 infusion account bound with Forge recipes in catalogue",
+   "D5 none",
+   "D6 no other route"
+  ],
+  "pageIssues": [
+   "P1 one dropdown of 16 paths: 8 create paths (differ only in the +9 Agony Infusion = output stat) and 8 stat-change paths (differ in the 25/150 material = output stat); the output stat is never named in the label, create labels are 4-ingredient strings that differ only at the end, and nothing marks which paths are stat changes",
+   "P5 FULL fits (Glob of Coagulated Mists Essence and +9 Agony Infusion are both Forge-made, account bound)",
+   "P8 correct once the stat is in the label"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": "see row 5",
+  "nonForgeRoute": "none (Vial of Liquid Aurillium is a different item; wiki: 'can be crafted in the Mystic Forge from the rare drop item')",
+  "notes": ""
+ },
+ {
+  "page": "Liquid Aurillium Infusion#infusion table 1 row 4",
+  "kind": "new",
+  "unit": "Liquid Aurillium Infusion [OTHER]",
+  "dataVerdict": "ok",
+  "pageVerdict": "issue",
+  "wikiRevision": 2818685,
+  "proposedLabel": "Healing Power · Healing +9 Agony Infusion",
+  "findings": [
+   "D1 revision matches",
+   "D2 fixed 1, stat set by the agony infusion",
+   "D3 1 Vial of Liquid Aurillium, 5 Mystic Crystal, 1 Glob of Coagulated Mists Essence, 1 Healing +9 Agony Infusion -> item 81889 (Healing Power) - matches wiki table row",
+   "D4 vial TP-tradeable, crystal vendor, glob and +9 infusion account bound with Forge recipes in catalogue",
+   "D5 none",
+   "D6 no other route"
+  ],
+  "pageIssues": [
+   "P1 one dropdown of 16 paths: 8 create paths (differ only in the +9 Agony Infusion = output stat) and 8 stat-change paths (differ in the 25/150 material = output stat); the output stat is never named in the label, create labels are 4-ingredient strings that differ only at the end, and nothing marks which paths are stat changes",
+   "P5 FULL fits (Glob of Coagulated Mists Essence and +9 Agony Infusion are both Forge-made, account bound)",
+   "P8 correct once the stat is in the label"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": "see row 5",
+  "nonForgeRoute": "none (Vial of Liquid Aurillium is a different item; wiki: 'can be crafted in the Mystic Forge from the rare drop item')",
+  "notes": ""
+ },
+ {
+  "page": "Liquid Aurillium Infusion#infusion table 1 row 7",
+  "kind": "new",
+  "unit": "Liquid Aurillium Infusion [OTHER]",
+  "dataVerdict": "ok",
+  "pageVerdict": "issue",
+  "wikiRevision": 2818685,
+  "proposedLabel": "Toughness · Resilient +9 Agony Infusion",
+  "findings": [
+   "D1 revision matches",
+   "D2 fixed 1, stat set by the agony infusion",
+   "D3 1 Vial of Liquid Aurillium, 5 Mystic Crystal, 1 Glob of Coagulated Mists Essence, 1 Resilient +9 Agony Infusion -> item 81918 (Toughness) - matches wiki table row",
+   "D4 vial TP-tradeable, crystal vendor, glob and +9 infusion account bound with Forge recipes in catalogue",
+   "D5 none",
+   "D6 no other route"
+  ],
+  "pageIssues": [
+   "P1 one dropdown of 16 paths: 8 create paths (differ only in the +9 Agony Infusion = output stat) and 8 stat-change paths (differ in the 25/150 material = output stat); the output stat is never named in the label, create labels are 4-ingredient strings that differ only at the end, and nothing marks which paths are stat changes",
+   "P5 FULL fits (Glob of Coagulated Mists Essence and +9 Agony Infusion are both Forge-made, account bound)",
+   "P8 correct once the stat is in the label"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": "see row 5",
+  "nonForgeRoute": "none (Vial of Liquid Aurillium is a different item; wiki: 'can be crafted in the Mystic Forge from the rare drop item')",
+  "notes": ""
+ },
+ {
+  "page": "Liquid Aurillium Infusion#infusion table 1 row 8",
+  "kind": "new",
+  "unit": "Liquid Aurillium Infusion [OTHER]",
+  "dataVerdict": "ok",
+  "pageVerdict": "issue",
+  "wikiRevision": 2818685,
+  "proposedLabel": "Vitality · Vital +9 Agony Infusion",
+  "findings": [
+   "D1 revision matches",
+   "D2 fixed 1, stat set by the agony infusion",
+   "D3 1 Vial of Liquid Aurillium, 5 Mystic Crystal, 1 Glob of Coagulated Mists Essence, 1 Vital +9 Agony Infusion -> item 81975 (Vitality) - matches wiki table row",
+   "D4 vial TP-tradeable, crystal vendor, glob and +9 infusion account bound with Forge recipes in catalogue",
+   "D5 none",
+   "D6 no other route"
+  ],
+  "pageIssues": [
+   "P1 one dropdown of 16 paths: 8 create paths (differ only in the +9 Agony Infusion = output stat) and 8 stat-change paths (differ in the 25/150 material = output stat); the output stat is never named in the label, create labels are 4-ingredient strings that differ only at the end, and nothing marks which paths are stat changes",
+   "P5 FULL fits (Glob of Coagulated Mists Essence and +9 Agony Infusion are both Forge-made, account bound)",
+   "P8 correct once the stat is in the label"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": "see row 5",
+  "nonForgeRoute": "none (Vial of Liquid Aurillium is a different item; wiki: 'can be crafted in the Mystic Forge from the rare drop item')",
+  "notes": ""
+ },
+ {
+  "page": "Liquid Aurillium Infusion#infusion table 1 row 2",
+  "kind": "new",
+  "unit": "Liquid Aurillium Infusion [OTHER]",
+  "dataVerdict": "ok",
+  "pageVerdict": "issue",
+  "wikiRevision": 2818685,
+  "proposedLabel": "Condition Damage · Malign +9 Agony Infusion",
+  "findings": [
+   "D1 revision matches",
+   "D2 fixed 1, stat set by the agony infusion",
+   "D3 1 Vial of Liquid Aurillium, 5 Mystic Crystal, 1 Glob of Coagulated Mists Essence, 1 Malign +9 Agony Infusion -> item 82006 (Condition Damage) - matches wiki table row",
+   "D4 vial TP-tradeable, crystal vendor, glob and +9 infusion account bound with Forge recipes in catalogue",
+   "D5 none",
+   "D6 no other route"
+  ],
+  "pageIssues": [
+   "P1 one dropdown of 16 paths: 8 create paths (differ only in the +9 Agony Infusion = output stat) and 8 stat-change paths (differ in the 25/150 material = output stat); the output stat is never named in the label, create labels are 4-ingredient strings that differ only at the end, and nothing marks which paths are stat changes",
+   "P5 FULL fits (Glob of Coagulated Mists Essence and +9 Agony Infusion are both Forge-made, account bound)",
+   "P8 correct once the stat is in the label"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": "see row 5",
+  "nonForgeRoute": "none (Vial of Liquid Aurillium is a different item; wiki: 'can be crafted in the Mystic Forge from the rare drop item')",
+  "notes": ""
+ },
+ {
+  "page": "Liquid Aurillium Infusion#infusion table 1 row 1",
+  "kind": "new",
+  "unit": "Liquid Aurillium Infusion [OTHER]",
+  "dataVerdict": "ok",
+  "pageVerdict": "issue",
+  "wikiRevision": 2818685,
+  "proposedLabel": "Concentration · Mystical +9 Agony Infusion",
+  "findings": [
+   "D1 revision matches",
+   "D2 fixed 1, stat set by the agony infusion",
+   "D3 1 Vial of Liquid Aurillium, 5 Mystic Crystal, 1 Glob of Coagulated Mists Essence, 1 Mystical +9 Agony Infusion -> item 86275 (Concentration) - matches wiki table row",
+   "D4 vial TP-tradeable, crystal vendor, glob and +9 infusion account bound with Forge recipes in catalogue",
+   "D5 none",
+   "D6 no other route"
+  ],
+  "pageIssues": [
+   "P1 one dropdown of 16 paths: 8 create paths (differ only in the +9 Agony Infusion = output stat) and 8 stat-change paths (differ in the 25/150 material = output stat); the output stat is never named in the label, create labels are 4-ingredient strings that differ only at the end, and nothing marks which paths are stat changes",
+   "P5 FULL fits (Glob of Coagulated Mists Essence and +9 Agony Infusion are both Forge-made, account bound)",
+   "P8 correct once the stat is in the label"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": "see row 5",
+  "nonForgeRoute": "none (Vial of Liquid Aurillium is a different item; wiki: 'can be crafted in the Mystic Forge from the rare drop item')",
+  "notes": ""
+ },
+ {
+  "page": "Liquid Aurillium Infusion#infusion table 1 row 3",
+  "kind": "new",
+  "unit": "Liquid Aurillium Infusion [OTHER]",
+  "dataVerdict": "ok",
+  "pageVerdict": "issue",
+  "wikiRevision": 2818685,
+  "proposedLabel": "Expertise · Spiteful +9 Agony Infusion",
+  "findings": [
+   "D1 revision matches",
+   "D2 fixed 1, stat set by the agony infusion",
+   "D3 1 Vial of Liquid Aurillium, 5 Mystic Crystal, 1 Glob of Coagulated Mists Essence, 1 Spiteful +9 Agony Infusion -> item 86291 (Expertise) - matches wiki table row",
+   "D4 vial TP-tradeable, crystal vendor, glob and +9 infusion account bound with Forge recipes in catalogue",
+   "D5 none",
+   "D6 no other route"
+  ],
+  "pageIssues": [
+   "P1 one dropdown of 16 paths: 8 create paths (differ only in the +9 Agony Infusion = output stat) and 8 stat-change paths (differ in the 25/150 material = output stat); the output stat is never named in the label, create labels are 4-ingredient strings that differ only at the end, and nothing marks which paths are stat changes",
+   "P5 FULL fits (Glob of Coagulated Mists Essence and +9 Agony Infusion are both Forge-made, account bound)",
+   "P8 correct once the stat is in the label"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": "see row 5",
+  "nonForgeRoute": "none (Vial of Liquid Aurillium is a different item; wiki: 'can be crafted in the Mystic Forge from the rare drop item')",
+  "notes": ""
+ },
+ {
+  "page": "Liquid Aurillium Infusion#infusion table 2 row 5",
+  "kind": "new",
+  "unit": "Liquid Aurillium Infusion [OTHER]",
+  "dataVerdict": "ok",
+  "pageVerdict": "issue",
+  "wikiRevision": 2818685,
+  "proposedLabel": "Power (change stat) · 25 Vial of Powerful Blood",
+  "findings": [
+   "D1 revision matches",
+   "D2 fixed 1, stat change",
+   "D3 1 Liquid Aurillium Infusion (any) + 5 Mystic Coin + 1 Anthology of Heroes + 25 Vial of Powerful Blood -> 81715 (Power) - matches; wiki: 'The following recipes can be used to change the stats of the infusion.' with 'ingredient1 = 1 Liquid Aurillium Infusion'",
+   "D4 coin and material TP-tradeable (Leaf Fossil/Barbed Thorn acquisition is only a wiki-link placeholder but TP-tradeable), Anthology vendor",
+   "D5 none",
+   "D6 none"
+  ],
+  "pageIssues": [
+   "P1 one dropdown of 16 paths: 8 create paths (differ only in the +9 Agony Infusion = output stat) and 8 stat-change paths (differ in the 25/150 material = output stat); the output stat is never named in the label, create labels are 4-ingredient strings that differ only at the end, and nothing marks which paths are stat changes",
+   "P2 sameIngredientsElsewhere (20 other cosmetic infusions) is not a split random recipe: the generic stat-change set differs by the infusion thrown in (category ingredient); the match ignores categoryIngredients",
+   "P5 COMPACT fits (player already owns an infusion; materials are basic)",
+   "P6 the 'any Liquid Aurillium Infusion' input has no item id, so its price is likely '?' although the infusions are TP-tradeable (NoSell only)",
+   "P8 current label '5 × Mystic Coin + Anthology of Heroes + ...' omits the infusion itself, so a player may read it as creating the infusion from coins and materials"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": null,
+  "nonForgeRoute": "none",
+  "notes": ""
+ },
+ {
+  "page": "Liquid Aurillium Infusion#infusion table 2 row 6",
+  "kind": "new",
+  "unit": "Liquid Aurillium Infusion [OTHER]",
+  "dataVerdict": "ok",
+  "pageVerdict": "issue",
+  "wikiRevision": 2818685,
+  "proposedLabel": "Precision (change stat) · 25 Vicious Claw",
+  "findings": [
+   "D1 revision matches",
+   "D2 fixed 1, stat change",
+   "D3 1 Liquid Aurillium Infusion (any) + 5 Mystic Coin + 1 Anthology of Heroes + 25 Vicious Claw -> 81875 (Precision) - matches; wiki: 'The following recipes can be used to change the stats of the infusion.' with 'ingredient1 = 1 Liquid Aurillium Infusion'",
+   "D4 coin and material TP-tradeable (Leaf Fossil/Barbed Thorn acquisition is only a wiki-link placeholder but TP-tradeable), Anthology vendor",
+   "D5 none",
+   "D6 none"
+  ],
+  "pageIssues": [
+   "P1 one dropdown of 16 paths: 8 create paths (differ only in the +9 Agony Infusion = output stat) and 8 stat-change paths (differ in the 25/150 material = output stat); the output stat is never named in the label, create labels are 4-ingredient strings that differ only at the end, and nothing marks which paths are stat changes",
+   "P2 sameIngredientsElsewhere (20 other cosmetic infusions) is not a split random recipe: the generic stat-change set differs by the infusion thrown in (category ingredient); the match ignores categoryIngredients",
+   "P5 COMPACT fits (player already owns an infusion; materials are basic)",
+   "P6 the 'any Liquid Aurillium Infusion' input has no item id, so its price is likely '?' although the infusions are TP-tradeable (NoSell only)",
+   "P8 current label '5 × Mystic Coin + Anthology of Heroes + ...' omits the infusion itself, so a player may read it as creating the infusion from coins and materials"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": null,
+  "nonForgeRoute": "none",
+  "notes": ""
+ },
+ {
+  "page": "Liquid Aurillium Infusion#infusion table 2 row 4",
+  "kind": "new",
+  "unit": "Liquid Aurillium Infusion [OTHER]",
+  "dataVerdict": "ok",
+  "pageVerdict": "issue",
+  "wikiRevision": 2818685,
+  "proposedLabel": "Healing Power (change stat) · 25 Elaborate Totem",
+  "findings": [
+   "D1 revision matches",
+   "D2 fixed 1, stat change",
+   "D3 1 Liquid Aurillium Infusion (any) + 5 Mystic Coin + 1 Anthology of Heroes + 25 Elaborate Totem -> 81889 (Healing Power) - matches; wiki: 'The following recipes can be used to change the stats of the infusion.' with 'ingredient1 = 1 Liquid Aurillium Infusion'",
+   "D4 coin and material TP-tradeable (Leaf Fossil/Barbed Thorn acquisition is only a wiki-link placeholder but TP-tradeable), Anthology vendor",
+   "D5 none",
+   "D6 none"
+  ],
+  "pageIssues": [
+   "P1 one dropdown of 16 paths: 8 create paths (differ only in the +9 Agony Infusion = output stat) and 8 stat-change paths (differ in the 25/150 material = output stat); the output stat is never named in the label, create labels are 4-ingredient strings that differ only at the end, and nothing marks which paths are stat changes",
+   "P2 sameIngredientsElsewhere (20 other cosmetic infusions) is not a split random recipe: the generic stat-change set differs by the infusion thrown in (category ingredient); the match ignores categoryIngredients",
+   "P5 COMPACT fits (player already owns an infusion; materials are basic)",
+   "P6 the 'any Liquid Aurillium Infusion' input has no item id, so its price is likely '?' although the infusions are TP-tradeable (NoSell only)",
+   "P8 current label '5 × Mystic Coin + Anthology of Heroes + ...' omits the infusion itself, so a player may read it as creating the infusion from coins and materials"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": null,
+  "nonForgeRoute": "none",
+  "notes": ""
+ },
+ {
+  "page": "Liquid Aurillium Infusion#infusion table 2 row 7",
+  "kind": "new",
+  "unit": "Liquid Aurillium Infusion [OTHER]",
+  "dataVerdict": "ok",
+  "pageVerdict": "issue",
+  "wikiRevision": 2818685,
+  "proposedLabel": "Toughness (change stat) · 25 Armored Scale",
+  "findings": [
+   "D1 revision matches",
+   "D2 fixed 1, stat change",
+   "D3 1 Liquid Aurillium Infusion (any) + 5 Mystic Coin + 1 Anthology of Heroes + 25 Armored Scale -> 81918 (Toughness) - matches; wiki: 'The following recipes can be used to change the stats of the infusion.' with 'ingredient1 = 1 Liquid Aurillium Infusion'",
+   "D4 coin and material TP-tradeable (Leaf Fossil/Barbed Thorn acquisition is only a wiki-link placeholder but TP-tradeable), Anthology vendor",
+   "D5 none",
+   "D6 none"
+  ],
+  "pageIssues": [
+   "P1 one dropdown of 16 paths: 8 create paths (differ only in the +9 Agony Infusion = output stat) and 8 stat-change paths (differ in the 25/150 material = output stat); the output stat is never named in the label, create labels are 4-ingredient strings that differ only at the end, and nothing marks which paths are stat changes",
+   "P2 sameIngredientsElsewhere (20 other cosmetic infusions) is not a split random recipe: the generic stat-change set differs by the infusion thrown in (category ingredient); the match ignores categoryIngredients",
+   "P5 COMPACT fits (player already owns an infusion; materials are basic)",
+   "P6 the 'any Liquid Aurillium Infusion' input has no item id, so its price is likely '?' although the infusions are TP-tradeable (NoSell only)",
+   "P8 current label '5 × Mystic Coin + Anthology of Heroes + ...' omits the infusion itself, so a player may read it as creating the infusion from coins and materials"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": null,
+  "nonForgeRoute": "none",
+  "notes": ""
+ },
+ {
+  "page": "Liquid Aurillium Infusion#infusion table 2 row 8",
+  "kind": "new",
+  "unit": "Liquid Aurillium Infusion [OTHER]",
+  "dataVerdict": "ok",
+  "pageVerdict": "issue",
+  "wikiRevision": 2818685,
+  "proposedLabel": "Vitality (change stat) · 25 Ancient Bone",
+  "findings": [
+   "D1 revision matches",
+   "D2 fixed 1, stat change",
+   "D3 1 Liquid Aurillium Infusion (any) + 5 Mystic Coin + 1 Anthology of Heroes + 25 Ancient Bone -> 81975 (Vitality) - matches; wiki: 'The following recipes can be used to change the stats of the infusion.' with 'ingredient1 = 1 Liquid Aurillium Infusion'",
+   "D4 coin and material TP-tradeable (Leaf Fossil/Barbed Thorn acquisition is only a wiki-link placeholder but TP-tradeable), Anthology vendor",
+   "D5 none",
+   "D6 none"
+  ],
+  "pageIssues": [
+   "P1 one dropdown of 16 paths: 8 create paths (differ only in the +9 Agony Infusion = output stat) and 8 stat-change paths (differ in the 25/150 material = output stat); the output stat is never named in the label, create labels are 4-ingredient strings that differ only at the end, and nothing marks which paths are stat changes",
+   "P2 sameIngredientsElsewhere (20 other cosmetic infusions) is not a split random recipe: the generic stat-change set differs by the infusion thrown in (category ingredient); the match ignores categoryIngredients",
+   "P5 COMPACT fits (player already owns an infusion; materials are basic)",
+   "P6 the 'any Liquid Aurillium Infusion' input has no item id, so its price is likely '?' although the infusions are TP-tradeable (NoSell only)",
+   "P8 current label '5 × Mystic Coin + Anthology of Heroes + ...' omits the infusion itself, so a player may read it as creating the infusion from coins and materials"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": null,
+  "nonForgeRoute": "none",
+  "notes": ""
+ },
+ {
+  "page": "Liquid Aurillium Infusion#infusion table 2 row 2",
+  "kind": "new",
+  "unit": "Liquid Aurillium Infusion [OTHER]",
+  "dataVerdict": "ok",
+  "pageVerdict": "issue",
+  "wikiRevision": 2818685,
+  "proposedLabel": "Condition Damage (change stat) · 25 Powerful Venom Sac",
+  "findings": [
+   "D1 revision matches",
+   "D2 fixed 1, stat change",
+   "D3 1 Liquid Aurillium Infusion (any) + 5 Mystic Coin + 1 Anthology of Heroes + 25 Powerful Venom Sac -> 82006 (Condition Damage) - matches; wiki: 'The following recipes can be used to change the stats of the infusion.' with 'ingredient1 = 1 Liquid Aurillium Infusion'",
+   "D4 coin and material TP-tradeable (Leaf Fossil/Barbed Thorn acquisition is only a wiki-link placeholder but TP-tradeable), Anthology vendor",
+   "D5 none",
+   "D6 none"
+  ],
+  "pageIssues": [
+   "P1 one dropdown of 16 paths: 8 create paths (differ only in the +9 Agony Infusion = output stat) and 8 stat-change paths (differ in the 25/150 material = output stat); the output stat is never named in the label, create labels are 4-ingredient strings that differ only at the end, and nothing marks which paths are stat changes",
+   "P2 sameIngredientsElsewhere (20 other cosmetic infusions) is not a split random recipe: the generic stat-change set differs by the infusion thrown in (category ingredient); the match ignores categoryIngredients",
+   "P5 COMPACT fits (player already owns an infusion; materials are basic)",
+   "P6 the 'any Liquid Aurillium Infusion' input has no item id, so its price is likely '?' although the infusions are TP-tradeable (NoSell only)",
+   "P8 current label '5 × Mystic Coin + Anthology of Heroes + ...' omits the infusion itself, so a player may read it as creating the infusion from coins and materials"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": null,
+  "nonForgeRoute": "none",
+  "notes": ""
+ },
+ {
+  "page": "Liquid Aurillium Infusion#infusion table 2 row 1",
+  "kind": "new",
+  "unit": "Liquid Aurillium Infusion [OTHER]",
+  "dataVerdict": "ok",
+  "pageVerdict": "issue",
+  "wikiRevision": 2818685,
+  "proposedLabel": "Concentration (change stat) · 150 Leaf Fossil",
+  "findings": [
+   "D1 revision matches",
+   "D2 fixed 1, stat change",
+   "D3 1 Liquid Aurillium Infusion (any) + 5 Mystic Coin + 1 Anthology of Heroes + 150 Leaf Fossil -> 86275 (Concentration) - matches; wiki: 'The following recipes can be used to change the stats of the infusion.' with 'ingredient1 = 1 Liquid Aurillium Infusion'",
+   "D4 coin and material TP-tradeable (Leaf Fossil/Barbed Thorn acquisition is only a wiki-link placeholder but TP-tradeable), Anthology vendor",
+   "D5 none",
+   "D6 none"
+  ],
+  "pageIssues": [
+   "P1 one dropdown of 16 paths: 8 create paths (differ only in the +9 Agony Infusion = output stat) and 8 stat-change paths (differ in the 25/150 material = output stat); the output stat is never named in the label, create labels are 4-ingredient strings that differ only at the end, and nothing marks which paths are stat changes",
+   "P2 sameIngredientsElsewhere (20 other cosmetic infusions) is not a split random recipe: the generic stat-change set differs by the infusion thrown in (category ingredient); the match ignores categoryIngredients",
+   "P5 COMPACT fits (player already owns an infusion; materials are basic)",
+   "P6 the 'any Liquid Aurillium Infusion' input has no item id, so its price is likely '?' although the infusions are TP-tradeable (NoSell only)",
+   "P8 current label '5 × Mystic Coin + Anthology of Heroes + ...' omits the infusion itself, so a player may read it as creating the infusion from coins and materials"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": null,
+  "nonForgeRoute": "none",
+  "notes": ""
+ },
+ {
+  "page": "Liquid Aurillium Infusion#infusion table 2 row 3",
+  "kind": "new",
+  "unit": "Liquid Aurillium Infusion [OTHER]",
+  "dataVerdict": "ok",
+  "pageVerdict": "issue",
+  "wikiRevision": 2818685,
+  "proposedLabel": "Expertise (change stat) · 150 Barbed Thorn",
+  "findings": [
+   "D1 revision matches",
+   "D2 fixed 1, stat change",
+   "D3 1 Liquid Aurillium Infusion (any) + 5 Mystic Coin + 1 Anthology of Heroes + 150 Barbed Thorn -> 86291 (Expertise) - matches; wiki: 'The following recipes can be used to change the stats of the infusion.' with 'ingredient1 = 1 Liquid Aurillium Infusion'",
+   "D4 coin and material TP-tradeable (Leaf Fossil/Barbed Thorn acquisition is only a wiki-link placeholder but TP-tradeable), Anthology vendor",
+   "D5 none",
+   "D6 none"
+  ],
+  "pageIssues": [
+   "P1 one dropdown of 16 paths: 8 create paths (differ only in the +9 Agony Infusion = output stat) and 8 stat-change paths (differ in the 25/150 material = output stat); the output stat is never named in the label, create labels are 4-ingredient strings that differ only at the end, and nothing marks which paths are stat changes",
+   "P2 sameIngredientsElsewhere (20 other cosmetic infusions) is not a split random recipe: the generic stat-change set differs by the infusion thrown in (category ingredient); the match ignores categoryIngredients",
+   "P5 COMPACT fits (player already owns an infusion; materials are basic)",
+   "P6 the 'any Liquid Aurillium Infusion' input has no item id, so its price is likely '?' although the infusions are TP-tradeable (NoSell only)",
+   "P8 current label '5 × Mystic Coin + Anthology of Heroes + ...' omits the infusion itself, so a player may read it as creating the infusion from coins and materials"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": null,
+  "nonForgeRoute": "none",
+  "notes": ""
+ },
+ {
+  "page": "Synergetic Tempered Spinal Blades (Infused)#recipe1",
+  "kind": "new",
+  "unit": "Synergetic Tempered Spinal Blades (Infused) [OTHER]",
+  "dataVerdict": "ok",
+  "pageVerdict": "ok",
+  "wikiRevision": 2713593,
+  "proposedLabel": "Infuse colored · Synergetic Tempered Spinal Blades",
+  "findings": [
+   "D1 revision matches",
+   "D2 fixed 1 (stats selectable)",
+   "D3 1 Synergetic Tempered Spinal Blades, 10 Pile of Crystalline Dust, 1 Glob of Coagulated Mists Essence, 1 Gift of Ascension - matches wiki 'Infuse Colored'",
+   "D4 dust TP, Gift of Ascension vendor (Fractal Relics / sprockets)",
+   "D5 none"
+  ],
+  "pageIssues": [
+   "P1 siblings differ in the base back item (labels 'From X' state it)",
+   "P5 FULL fits (blades and glob are Forge-made)"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": null,
+  "nonForgeRoute": "none",
+  "notes": ""
+ },
+ {
+  "page": "Synergetic Tempered Spinal Blades (Infused)#recipe2",
+  "kind": "new",
+  "unit": "Synergetic Tempered Spinal Blades (Infused) [OTHER]",
+  "dataVerdict": "ok",
+  "pageVerdict": "issue",
+  "wikiRevision": 2713593,
+  "proposedLabel": "Color infused · Tempered Spinal Blades (Infused)",
+  "findings": [
+   "D1 revision matches",
+   "D2 fixed 1",
+   "D3 1 Tempered Spinal Blades (Infused), 10 Synergetic Assault Knight Power Core, 10 Pile of Crystalline Dust, 4 Bottle of Elonian Wine - matches wiki 'Color Infused'",
+   "D4 power core TP-tradeable and sprocket vendor, wine vendor",
+   "D5 none"
+  ],
+  "pageIssues": [
+   "P1 label 'From Tempered Spinal Blades (Infused)' tells the difference",
+   "P5 FULL, but only one Forge step (Tempered Spinal Blades (Infused)) -> variant C gives COMPACT_WITH_STEP"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": null,
+  "nonForgeRoute": "none",
+  "notes": ""
+ },
+ {
+  "page": "Synergetic Tempered Spinal Blades (Infused)#recipe3",
+  "kind": "new",
+  "unit": "Synergetic Tempered Spinal Blades (Infused) [OTHER]",
+  "dataVerdict": "ok",
+  "pageVerdict": "ok",
+  "wikiRevision": 2713593,
+  "proposedLabel": "Color and infuse · Tempered Spinal Blades",
+  "findings": [
+   "D1 revision matches",
+   "D2 fixed 1",
+   "D3 1 Tempered Spinal Blades, 10 Synergetic Assault Knight Power Core, 1 Glob of Coagulated Mists Essence, 1 Gift of Ascension - matches wiki 'Color and Infuse'",
+   "D4 all sourced",
+   "D5 none"
+  ],
+  "pageIssues": [
+   "P1 label tells the difference",
+   "P5 FULL fits (blades and glob are Forge-made)"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": null,
+  "nonForgeRoute": "none",
+  "notes": "wiki calls this 'the cheapest option'"
+ },
+ {
+  "page": "Pile of Filthy Essence#recipe1",
+  "kind": "new",
+  "unit": "Pile of Filthy Essence [MATERIALS]",
+  "dataVerdict": "ok",
+  "pageVerdict": "ok",
+  "wikiRevision": 1684305,
+  "proposedLabel": "1 pile · Bottle of Elonian Wine",
+  "findings": [
+   "D1 revision matches",
+   "D2 fixed 1",
+   "D3 2 Pile of Foul Essence, 1 Bottle of Elonian Wine, 1 Pile of Luminous Dust, 1 Mystic Crystal - matches",
+   "D4 materials TP, wine/crystal vendor",
+   "D5 none"
+  ],
+  "pageIssues": [
+   "P1 siblings differ in batch size (1 vs 3) and wine vs Mystic Binding Agent; labels state it",
+   "P5 COMPACT fits"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": null,
+  "nonForgeRoute": "drops, containers, map bonus; TP-tradeable",
+  "notes": ""
+ },
+ {
+  "page": "Pile of Filthy Essence#recipe2",
+  "kind": "new",
+  "unit": "Pile of Filthy Essence [MATERIALS]",
+  "dataVerdict": "ok",
+  "pageVerdict": "ok",
+  "wikiRevision": 1684305,
+  "proposedLabel": "3 piles · Mystic Binding Agent",
+  "findings": [
+   "D1 revision matches",
+   "D2 fixed 3 (wiki quantity = 3)",
+   "D3 6 Pile of Foul Essence, 1 Mystic Binding Agent, 1 Pile of Luminous Dust, 1 Mystic Crystal - matches",
+   "D4 binding agent vendor (10 Laurel)",
+   "D5 none"
+  ],
+  "pageIssues": [
+   "P1 label tells the difference",
+   "P5 COMPACT fits"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": null,
+  "nonForgeRoute": "drops, TP-tradeable",
+  "notes": ""
+ },
+ {
+  "page": "Tonic of Icebrood Corruption#recipe1",
+  "kind": "new",
+  "unit": "Tonic of Icebrood Corruption [OTHER]",
+  "dataVerdict": "ok",
+  "pageVerdict": "ok",
+  "wikiRevision": 2712185,
+  "proposedLabel": "10 tonics · 500 Shard of Crystallized Blood of Jormag",
+  "findings": [
+   "D1 revision matches",
+   "D2 fixed 10",
+   "D3 wiki lists 2 × 250 Shard (one per slot) -> catalogue 500 Shard, 200 Glob of Ectoplasm, 250 Lump of Glass - matches",
+   "D4 shard TP-tradeable (NoSell only), ecto TP, glass crafted/TP",
+   "D5 none",
+   "wiki: 'Note there are two recipes, but occasionally one of the two recipes does not appear in the Mystic Forge.'"
+  ],
+  "pageIssues": [
+   "P1 siblings are the same recipe at 10x batch size; labels show the counts",
+   "P5 COMPACT fits"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": null,
+  "nonForgeRoute": "wiki lists 'Gathered from' (SMW, not resolved); not a certain buyable route",
+  "notes": "shard acquisition entry is VENDOR 'Icebrood Saga Material' paid with 'Icebrood Saga Material' - looks like a container mis-typed as vendor"
+ },
+ {
+  "page": "Tonic of Icebrood Corruption#recipe2",
+  "kind": "new",
+  "unit": "Tonic of Icebrood Corruption [OTHER]",
+  "dataVerdict": "ok",
+  "pageVerdict": "ok",
+  "wikiRevision": 2712185,
+  "proposedLabel": "1 tonic · 50 Shard of Crystallized Blood of Jormag",
+  "findings": [
+   "D1 revision matches",
+   "D2 fixed 1",
+   "D3 50 Shard, 20 Glob of Ectoplasm, 25 Lump of Glass - matches",
+   "D4 as recipe1",
+   "D5 none",
+   "wiki: 'Note there are two recipes, but occasionally one of the two recipes does not appear in the Mystic Forge.'"
+  ],
+  "pageIssues": [
+   "P1 see recipe1",
+   "P5 COMPACT fits"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": null,
+  "nonForgeRoute": "as recipe1",
+  "notes": ""
+ },
+ {
+  "page": "Claw#recipe1",
+  "kind": "new",
+  "unit": "Claw [MATERIALS]",
+  "dataVerdict": "ok",
+  "pageVerdict": "ok",
+  "wikiRevision": 2968987,
+  "proposedLabel": "Promotion · 50 Small Claw",
+  "findings": [
+   "D1 revision matches",
+   "D2 range 7-40 (wiki quantity=7, upper quantity=40), mean 18.51 (WIKI)",
+   "D3 50 Small Claw, 1 Claw, 5 Pile of Radiant Dust, 2 Philosopher's Stone - matches",
+   "D4 TP / vendor",
+   "D5 none"
+  ],
+  "pageIssues": [
+   "P1 no siblings",
+   "P5 COMPACT fits",
+   "P7 skipped (EXPECTED row)"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": null,
+  "nonForgeRoute": "drops, containers, TP-tradeable (Forge is a range promotion)",
+  "notes": ""
+ },
+ {
+  "page": "Sharur#recipe1",
+  "kind": "new",
+  "unit": "Sharur [WEAPONS]",
+  "dataVerdict": "ok",
+  "pageVerdict": "ok",
+  "wikiRevision": 2800508,
+  "proposedLabel": "Maguuma · Gift of Maguuma Mastery",
+  "findings": [
+   "D1 revision matches",
+   "D2 fixed 1",
+   "D3 1 Might of Arah, 1 Gift of Arah, 1 Mystic Tribute, 1 Gift of Maguuma Mastery - matches",
+   "D4 Might of Arah crafted (Weaponsmith), gifts/tribute Forge-made",
+   "D5 none"
+  ],
+  "pageIssues": [
+   "P1 siblings differ only in the mastery gift; labels state it",
+   "P5 FULL fits (Gift of Arah, Mystic Tribute, mastery gift are Forge steps)"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": null,
+  "nonForgeRoute": "none (legendary, forge only)",
+  "notes": ""
+ },
+ {
+  "page": "Sharur#recipe2",
+  "kind": "new",
+  "unit": "Sharur [WEAPONS]",
+  "dataVerdict": "ok",
+  "pageVerdict": "ok",
+  "wikiRevision": 2800508,
+  "proposedLabel": "Desert · Gift of Desert Mastery",
+  "findings": [
+   "D1 revision matches",
+   "D2 fixed 1",
+   "D3 1 Might of Arah, 1 Gift of Arah, 1 Mystic Tribute, 1 Gift of Desert Mastery - matches",
+   "D4 Might of Arah crafted (Weaponsmith), gifts/tribute Forge-made",
+   "D5 none"
+  ],
+  "pageIssues": [
+   "P1 siblings differ only in the mastery gift; labels state it",
+   "P5 FULL fits (Gift of Arah, Mystic Tribute, mastery gift are Forge steps)"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [],
+  "discontinued": null,
+  "statVariants": null,
+  "nonForgeRoute": "none (legendary, forge only)",
+  "notes": ""
+ },
+ {
+  "page": "Empowered Boneskinner's Totem#recipe1",
+  "kind": "new",
+  "unit": "Empowered Boneskinner's Totem [WEAPONS]",
+  "dataVerdict": "ok",
+  "pageVerdict": "ok",
+  "wikiRevision": 2818719,
+  "proposedLabel": "Totem · Boneskinner's Totem + 1 Gift of Bones",
+  "findings": [
+   "D1 revision matches",
+   "D2 fixed 1 (stats selectable)",
+   "D3 1 Boneskinner's Totem, 45 Boneskinner Ritual Vial, 5 Amalgamated Draconic Lodestone, 1 Gift of Bones - matches",
+   "D4 totem TP-tradeable, lodestone TP/Forge, Gift of Bones vendor/crafted; Ritual Vial account bound with placeholder acquisition",
+   "D5 none"
+  ],
+  "pageIssues": [
+   "P1 siblings differ in totem vs remnant and Gift of Bones count; labels state it",
+   "P5 COMPACT_WITH_STEP fits (lodestone is the one Forge step)"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [
+   {
+    "itemId": 93781,
+    "name": "Boneskinner Ritual Vial",
+    "wiki": "account bound; rewarded by the Boneskinner strike mission (wiki trivia: Gold time reward 9 Vials) and contained in its chests"
+   }
+  ],
+  "discontinued": null,
+  "statVariants": null,
+  "nonForgeRoute": "none",
+  "notes": ""
+ },
+ {
+  "page": "Empowered Boneskinner's Totem#recipe2",
+  "kind": "new",
+  "unit": "Empowered Boneskinner's Totem [WEAPONS]",
+  "dataVerdict": "ok",
+  "pageVerdict": "ok",
+  "wikiRevision": 2818719,
+  "proposedLabel": "Remnant · Boneskinner Totem Remnant + 2 Gift of Bones",
+  "findings": [
+   "D1 revision matches",
+   "D2 fixed 1",
+   "D3 1 Boneskinner Totem Remnant, 45 Boneskinner Ritual Vial, 5 Amalgamated Draconic Lodestone, 2 Gift of Bones - matches (wiki anomaly: 'It takes 2 Gifts of Bones ... if using the remnant')",
+   "D4 remnant account bound with placeholder acquisition",
+   "D5 none"
+  ],
+  "pageIssues": [
+   "P1 label tells the difference",
+   "P5 COMPACT_WITH_STEP fits"
+  ],
+  "correctedEntries": [],
+  "acquisitionGaps": [
+   {
+    "itemId": 93781,
+    "name": "Boneskinner Ritual Vial",
+    "wiki": "account bound; rewarded by the Boneskinner strike mission (wiki trivia: Gold time reward 9 Vials) and contained in its chests"
+   },
+   {
+    "itemId": 93815,
+    "name": "Boneskinner Totem Remnant",
+    "wiki": "sold by Crystallographer Smoxxi / Humble Stone; wiki note: 'it must be already unlocked in your wardrobe'"
+   }
+  ],
+  "discontinued": null,
+  "statVariants": null,
+  "nonForgeRoute": "none",
+  "notes": ""
+ }
+]

@@ -1,0 +1,506 @@
+[
+ {
+  "unit": "Flame Ram Blueprint [OTHER]",
+  "recipes": [
+   {
+    "page": "Flame Ram Blueprint#recipe1",
+    "served": {
+     "name": "Flame Ram Blueprint",
+     "category": "OTHER",
+     "outcome": "FIXED",
+     "outputCount": 600,
+     "expectedMean": null,
+     "expectedMax": null,
+     "detailLayout": "COMPACT",
+     "pathLabel": "Flame Ram Blueprint + 3 × Pile of Recycled Siege Equipment",
+     "possibleOutputs": [],
+     "categoryIngredients": [],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Flame_Ram_Blueprint"
+    },
+    "ingredientIdsEmpty": false,
+    "wikiLinkTarget": "Flame Ram Blueprint",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [
+     {
+      "page": "Flame Ram Blueprint#recipe1",
+      "outputItemId": 74677,
+      "outcome": "FIXED",
+      "pathLabel": "Flame Ram Blueprint + 3 × Pile of Recycled Siege Equipment"
+     },
+     {
+      "page": "Flame Ram Blueprint#recipe2",
+      "outputItemId": 74677,
+      "outcome": "FIXED",
+      "pathLabel": "3 × Flame Ram Blueprint + Pile of Recycled Siege Equipment"
+     }
+    ],
+    "sameIngredientsElsewhere": [],
+    "otherTilesSameName": []
+   },
+   {
+    "page": "Flame Ram Blueprint#recipe2",
+    "served": {
+     "name": "Flame Ram Blueprint",
+     "category": "OTHER",
+     "outcome": "FIXED",
+     "outputCount": 200,
+     "expectedMean": null,
+     "expectedMax": null,
+     "detailLayout": "COMPACT",
+     "pathLabel": "3 × Flame Ram Blueprint + Pile of Recycled Siege Equipment",
+     "possibleOutputs": [],
+     "categoryIngredients": [],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Flame_Ram_Blueprint"
+    },
+    "ingredientIdsEmpty": false,
+    "wikiLinkTarget": "Flame Ram Blueprint",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [
+     {
+      "page": "Flame Ram Blueprint#recipe1",
+      "outputItemId": 74677,
+      "outcome": "FIXED",
+      "pathLabel": "Flame Ram Blueprint + 3 × Pile of Recycled Siege Equipment"
+     },
+     {
+      "page": "Flame Ram Blueprint#recipe2",
+      "outputItemId": 74677,
+      "outcome": "FIXED",
+      "pathLabel": "3 × Flame Ram Blueprint + Pile of Recycled Siege Equipment"
+     }
+    ],
+    "sameIngredientsElsewhere": [],
+    "otherTilesSameName": []
+   }
+  ]
+ },
+ {
+  "unit": "Seasoned Wood Log [MATERIALS]",
+  "recipes": [
+   {
+    "page": "Seasoned Wood Log#recipe1",
+    "served": {
+     "name": "Seasoned Wood Log",
+     "category": "MATERIALS",
+     "outcome": "EXPECTED",
+     "outputCount": 40,
+     "expectedMean": "86.34",
+     "expectedMax": 200,
+     "detailLayout": "COMPACT",
+     "pathLabel": null,
+     "possibleOutputs": [],
+     "categoryIngredients": [],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Seasoned_Wood_Log"
+    },
+    "ingredientIdsEmpty": true,
+    "wikiLinkTarget": "Seasoned Wood Log",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [],
+    "sameIngredientsElsewhere": [],
+    "otherTilesSameName": []
+   }
+  ]
+ },
+ {
+  "unit": "Attuned Sandford Family Ring (Infused) [OTHER]",
+  "recipes": [
+   {
+    "page": "Attuned Sandford Family Ring (Infused)#recipe1",
+    "served": {
+     "name": "Attuned Sandford Family Ring (Infused)",
+     "category": "OTHER",
+     "outcome": "FIXED",
+     "outputCount": 1,
+     "expectedMean": null,
+     "expectedMax": null,
+     "detailLayout": "COMPACT_WITH_STEP",
+     "pathLabel": "From Sandford Family Ring (Infused)",
+     "possibleOutputs": [],
+     "categoryIngredients": [],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Attuned_Sandford_Family_Ring_%28Infused%29"
+    },
+    "ingredientIdsEmpty": false,
+    "wikiLinkTarget": "Attuned Sandford Family Ring (Infused)",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [
+     {
+      "page": "Attuned Sandford Family Ring (Infused)#recipe1",
+      "outputItemId": 75312,
+      "outcome": "FIXED",
+      "pathLabel": "From Sandford Family Ring (Infused)"
+     },
+     {
+      "page": "Attuned Sandford Family Ring (Infused)#recipe2",
+      "outputItemId": 75312,
+      "outcome": "FIXED",
+      "pathLabel": "From Attuned Sandford Family Ring"
+     }
+    ],
+    "sameIngredientsElsewhere": [],
+    "otherTilesSameName": []
+   },
+   {
+    "page": "Attuned Sandford Family Ring (Infused)#recipe2",
+    "served": {
+     "name": "Attuned Sandford Family Ring (Infused)",
+     "category": "OTHER",
+     "outcome": "FIXED",
+     "outputCount": 1,
+     "expectedMean": null,
+     "expectedMax": null,
+     "detailLayout": "COMPACT_WITH_STEP",
+     "pathLabel": "From Attuned Sandford Family Ring",
+     "possibleOutputs": [],
+     "categoryIngredients": [],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Attuned_Sandford_Family_Ring_%28Infused%29"
+    },
+    "ingredientIdsEmpty": false,
+    "wikiLinkTarget": "Attuned Sandford Family Ring (Infused)",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [
+     {
+      "page": "Attuned Sandford Family Ring (Infused)#recipe1",
+      "outputItemId": 75312,
+      "outcome": "FIXED",
+      "pathLabel": "From Sandford Family Ring (Infused)"
+     },
+     {
+      "page": "Attuned Sandford Family Ring (Infused)#recipe2",
+      "outputItemId": 75312,
+      "outcome": "FIXED",
+      "pathLabel": "From Attuned Sandford Family Ring"
+     }
+    ],
+    "sameIngredientsElsewhere": [],
+    "otherTilesSameName": []
+   }
+  ]
+ },
+ {
+  "unit": "Recipe: Satchel of Strong Masquerade Armor (Rare) [OTHER]",
+  "recipes": [
+   {
+    "page": "Recipe: Satchel of Strong Masquerade Armor (Rare) (level 35)#recipe1",
+    "served": {
+     "name": "Recipe: Satchel of Strong Masquerade Armor (Rare)",
+     "category": "OTHER",
+     "outcome": "FIXED",
+     "outputCount": 1,
+     "expectedMean": null,
+     "expectedMax": null,
+     "detailLayout": "FULL",
+     "pathLabel": null,
+     "possibleOutputs": [],
+     "categoryIngredients": [],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Recipe%3A_Satchel_of_Strong_Masquerade_Armor_%28Rare%29"
+    },
+    "ingredientIdsEmpty": false,
+    "wikiLinkTarget": "Recipe: Satchel of Strong Masquerade Armor (Rare)",
+    "wikiLinkMatchesPage": false,
+    "dropdownSiblings": [
+     {
+      "page": "Recipe: Satchel of Strong Masquerade Armor (Rare) (level 35)#recipe1",
+      "outputItemId": 9988,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Recipe: Satchel of Strong Masquerade Armor (Rare)#recipe1",
+      "outputItemId": 10004,
+      "outcome": "FIXED",
+      "pathLabel": null
+     }
+    ],
+    "sameIngredientsElsewhere": [],
+    "otherTilesSameName": []
+   },
+   {
+    "page": "Recipe: Satchel of Strong Masquerade Armor (Rare)#recipe1",
+    "served": {
+     "name": "Recipe: Satchel of Strong Masquerade Armor (Rare)",
+     "category": "OTHER",
+     "outcome": "FIXED",
+     "outputCount": 1,
+     "expectedMean": null,
+     "expectedMax": null,
+     "detailLayout": "FULL",
+     "pathLabel": null,
+     "possibleOutputs": [],
+     "categoryIngredients": [],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Recipe%3A_Satchel_of_Strong_Masquerade_Armor_%28Rare%29"
+    },
+    "ingredientIdsEmpty": false,
+    "wikiLinkTarget": "Recipe: Satchel of Strong Masquerade Armor (Rare)",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [
+     {
+      "page": "Recipe: Satchel of Strong Masquerade Armor (Rare) (level 35)#recipe1",
+      "outputItemId": 9988,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Recipe: Satchel of Strong Masquerade Armor (Rare)#recipe1",
+      "outputItemId": 10004,
+      "outcome": "FIXED",
+      "pathLabel": null
+     }
+    ],
+    "sameIngredientsElsewhere": [],
+    "otherTilesSameName": []
+   }
+  ]
+ },
+ {
+  "unit": "Recipe: Satchel of Vigorous Masquerade Armor (Rare) [OTHER]",
+  "recipes": [
+   {
+    "page": "Recipe: Satchel of Vigorous Masquerade Armor (Rare) (level 35)#recipe1",
+    "served": {
+     "name": "Recipe: Satchel of Vigorous Masquerade Armor (Rare)",
+     "category": "OTHER",
+     "outcome": "FIXED",
+     "outputCount": 1,
+     "expectedMean": null,
+     "expectedMax": null,
+     "detailLayout": "FULL",
+     "pathLabel": null,
+     "possibleOutputs": [],
+     "categoryIngredients": [],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Recipe%3A_Satchel_of_Vigorous_Masquerade_Armor_%28Rare%29"
+    },
+    "ingredientIdsEmpty": false,
+    "wikiLinkTarget": "Recipe: Satchel of Vigorous Masquerade Armor (Rare)",
+    "wikiLinkMatchesPage": false,
+    "dropdownSiblings": [
+     {
+      "page": "Recipe: Satchel of Vigorous Masquerade Armor (Rare) (level 35)#recipe1",
+      "outputItemId": 9990,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Recipe: Satchel of Vigorous Masquerade Armor (Rare)#recipe1",
+      "outputItemId": 10006,
+      "outcome": "FIXED",
+      "pathLabel": null
+     }
+    ],
+    "sameIngredientsElsewhere": [],
+    "otherTilesSameName": []
+   },
+   {
+    "page": "Recipe: Satchel of Vigorous Masquerade Armor (Rare)#recipe1",
+    "served": {
+     "name": "Recipe: Satchel of Vigorous Masquerade Armor (Rare)",
+     "category": "OTHER",
+     "outcome": "FIXED",
+     "outputCount": 1,
+     "expectedMean": null,
+     "expectedMax": null,
+     "detailLayout": "FULL",
+     "pathLabel": null,
+     "possibleOutputs": [],
+     "categoryIngredients": [],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Recipe%3A_Satchel_of_Vigorous_Masquerade_Armor_%28Rare%29"
+    },
+    "ingredientIdsEmpty": false,
+    "wikiLinkTarget": "Recipe: Satchel of Vigorous Masquerade Armor (Rare)",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [
+     {
+      "page": "Recipe: Satchel of Vigorous Masquerade Armor (Rare) (level 35)#recipe1",
+      "outputItemId": 9990,
+      "outcome": "FIXED",
+      "pathLabel": null
+     },
+     {
+      "page": "Recipe: Satchel of Vigorous Masquerade Armor (Rare)#recipe1",
+      "outputItemId": 10006,
+      "outcome": "FIXED",
+      "pathLabel": null
+     }
+    ],
+    "sameIngredientsElsewhere": [],
+    "otherTilesSameName": []
+   }
+  ]
+ },
+ {
+  "unit": "Seasoned Wood Plank [MATERIALS]",
+  "recipes": [
+   {
+    "page": "Seasoned Wood Plank#recipe2",
+    "served": {
+     "name": "Seasoned Wood Plank",
+     "category": "MATERIALS",
+     "outcome": "EXPECTED",
+     "outputCount": 40,
+     "expectedMean": "86.34",
+     "expectedMax": 190,
+     "detailLayout": "COMPACT",
+     "pathLabel": null,
+     "possibleOutputs": [],
+     "categoryIngredients": [],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Seasoned_Wood_Plank"
+    },
+    "ingredientIdsEmpty": true,
+    "wikiLinkTarget": "Seasoned Wood Plank",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [],
+    "sameIngredientsElsewhere": [],
+    "otherTilesSameName": []
+   }
+  ]
+ },
+ {
+  "unit": "Pharus [WEAPONS]",
+  "recipes": [
+   {
+    "page": "Pharus#recipe1",
+    "served": {
+     "name": "Pharus",
+     "category": "WEAPONS",
+     "outcome": "FIXED",
+     "outputCount": 1,
+     "expectedMean": null,
+     "expectedMax": null,
+     "detailLayout": "FULL",
+     "pathLabel": "Gift of Maguuma Mastery",
+     "possibleOutputs": [],
+     "categoryIngredients": [],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Pharus"
+    },
+    "ingredientIdsEmpty": false,
+    "wikiLinkTarget": "Pharus",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [
+     {
+      "page": "Pharus#recipe1",
+      "outputItemId": 89854,
+      "outcome": "FIXED",
+      "pathLabel": "Gift of Maguuma Mastery"
+     },
+     {
+      "page": "Pharus#recipe2",
+      "outputItemId": 89854,
+      "outcome": "FIXED",
+      "pathLabel": "Gift of Desert Mastery"
+     }
+    ],
+    "sameIngredientsElsewhere": [],
+    "otherTilesSameName": []
+   },
+   {
+    "page": "Pharus#recipe2",
+    "served": {
+     "name": "Pharus",
+     "category": "WEAPONS",
+     "outcome": "FIXED",
+     "outputCount": 1,
+     "expectedMean": null,
+     "expectedMax": null,
+     "detailLayout": "FULL",
+     "pathLabel": "Gift of Desert Mastery",
+     "possibleOutputs": [],
+     "categoryIngredients": [],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Pharus"
+    },
+    "ingredientIdsEmpty": false,
+    "wikiLinkTarget": "Pharus",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [
+     {
+      "page": "Pharus#recipe1",
+      "outputItemId": 89854,
+      "outcome": "FIXED",
+      "pathLabel": "Gift of Maguuma Mastery"
+     },
+     {
+      "page": "Pharus#recipe2",
+      "outputItemId": 89854,
+      "outcome": "FIXED",
+      "pathLabel": "Gift of Desert Mastery"
+     }
+    ],
+    "sameIngredientsElsewhere": [],
+    "otherTilesSameName": []
+   }
+  ]
+ },
+ {
+  "unit": "Attuned Healer's Woven Band (Infused) [OTHER]",
+  "recipes": [
+   {
+    "page": "Attuned Healer's Woven Band (Infused)#recipe1",
+    "served": {
+     "name": "Attuned Healer's Woven Band (Infused)",
+     "category": "OTHER",
+     "outcome": "FIXED",
+     "outputCount": 1,
+     "expectedMean": null,
+     "expectedMax": null,
+     "detailLayout": "COMPACT_WITH_STEP",
+     "pathLabel": "From Healer's Woven Band (Infused)",
+     "possibleOutputs": [],
+     "categoryIngredients": [],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Attuned_Healer%27s_Woven_Band_%28Infused%29"
+    },
+    "ingredientIdsEmpty": false,
+    "wikiLinkTarget": "Attuned Healer's Woven Band (Infused)",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [
+     {
+      "page": "Attuned Healer's Woven Band (Infused)#recipe1",
+      "outputItemId": 77975,
+      "outcome": "FIXED",
+      "pathLabel": "From Healer's Woven Band (Infused)"
+     },
+     {
+      "page": "Attuned Healer's Woven Band (Infused)#recipe2",
+      "outputItemId": 77975,
+      "outcome": "FIXED",
+      "pathLabel": "From Attuned Healer's Woven Band"
+     }
+    ],
+    "sameIngredientsElsewhere": [],
+    "otherTilesSameName": []
+   },
+   {
+    "page": "Attuned Healer's Woven Band (Infused)#recipe2",
+    "served": {
+     "name": "Attuned Healer's Woven Band (Infused)",
+     "category": "OTHER",
+     "outcome": "FIXED",
+     "outputCount": 1,
+     "expectedMean": null,
+     "expectedMax": null,
+     "detailLayout": "COMPACT_WITH_STEP",
+     "pathLabel": "From Attuned Healer's Woven Band",
+     "possibleOutputs": [],
+     "categoryIngredients": [],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Attuned_Healer%27s_Woven_Band_%28Infused%29"
+    },
+    "ingredientIdsEmpty": false,
+    "wikiLinkTarget": "Attuned Healer's Woven Band (Infused)",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [
+     {
+      "page": "Attuned Healer's Woven Band (Infused)#recipe1",
+      "outputItemId": 77975,
+      "outcome": "FIXED",
+      "pathLabel": "From Healer's Woven Band (Infused)"
+     },
+     {
+      "page": "Attuned Healer's Woven Band (Infused)#recipe2",
+      "outputItemId": 77975,
+      "outcome": "FIXED",
+      "pathLabel": "From Attuned Healer's Woven Band"
+     }
+    ],
+    "sameIngredientsElsewhere": [],
+    "otherTilesSameName": []
+   }
+  ]
+ }
+]

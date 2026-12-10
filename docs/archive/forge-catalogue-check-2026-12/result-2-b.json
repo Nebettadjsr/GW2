@@ -1,0 +1,233 @@
+[
+  {
+    "page": "Sabetha's Assaulter Crucible (Infused)#recipe1",
+    "verdict": "ok",
+    "wikiRevision": 3159690,
+    "findings": [
+      "revision matches catalogue (3159690)",
+      "output 77913 x1 fixed; prefix selectable (one item id, not stat-preserving)",
+      "ingredients match wiki: 1 Sabetha's Assaulter Crucible (77464), 250 Glob of Ectoplasm, 1 Gift of Ascension, 1 Shard of Crystallized Mists Essence (has own forge recipe)",
+      "77464 vendors in catalogue (600 Magnetite Shard + 20 gold) - account bound, not TP",
+      "Gift of Ascension: account bound; catalogue lists vendors",
+      "local: FIXED, outputCount 1, COMPACT, nothing unknown"
+    ],
+    "correctedEntries": null,
+    "acquisitionGaps": [
+      {
+        "itemId": 19721,
+        "name": "Glob of Ectoplasm",
+        "wiki": "Candy Corn Vendor (Lion's Arch, Halloween only): 5 for 1 Gibbering Skull / Tyria's Best Nougat Center / High-Quality Plastic Fangs, limit 1 per week. Otherwise drops/salvage; TP tradeable. Catalogue has OTHER placeholder."
+      }
+    ],
+    "discontinued": null,
+    "statVariants": null,
+    "notes": "Catalogue lists 'Black Lion Commemorative Sprocket' as a VENDOR for Gift of Ascension (cost 4 sprockets); that is a container choice, not a merchant. Not verified on the wiki."
+  },
+  {
+    "page": "Recipe: Satchel of Vigorous Student Armor (Master)#recipe1",
+    "verdict": "ok",
+    "wikiRevision": 2325538,
+    "findings": [
+      "revision matches (2325538)",
+      "output 9989 x1 fixed",
+      "ingredients match: 2 Bottle of Elonian Wine, 17 Mystic Coin, 9 Mystic Crystal, 1 item id 10917 (Vigorous Student Coat)",
+      "10917 is TP tradeable (SoulBindOnUse only), tailor-crafted masterwork; wiki page redirects to generic 'Student Coat'",
+      "local: FIXED, 1, FULL, nothing unknown"
+    ],
+    "correctedEntries": null,
+    "acquisitionGaps": [
+      {
+        "itemId": 19976,
+        "name": "Mystic Coin",
+        "wiki": "Manfred Njallson (Lion's Arch Aerodrome): 1 Spirit Shard + 10 Magnetite Shard, limit 10/week; Wizard's Vault: 9 Astral Acclaim, limit 60/season; Super Adventure Box Weekly Trader: 5 Bauble Bubble (festival). TP tradeable. Catalogue has OTHER placeholder."
+      }
+    ],
+    "discontinued": null,
+    "statVariants": null,
+    "notes": "Wiki description text says 'Satchel of Vigorous Masquerade Armor (Master)' (wiki typo; irrelevant to the recipe)."
+  },
+  {
+    "page": "Ethereal Sea-Life Infusion#infusion table 1 row 4",
+    "verdict": "ok",
+    "wikiRevision": 3111013,
+    "findings": [
+      "revision matches (3111013)",
+      "row 4: '25 Elaborate Totem | item id = 106337 | stat = Healing Power'; API confirms 106337 has Healing",
+      "base ingredients: 1 Ethereal Sea-Life Infusion (any variant, category SAME_NAME), 20 Raw Enchanting Stone (105686), 1 Anthology of Heroes (69953) - all match",
+      "stat change recipe: input stats are replaced, output is the fixed row id (not stat-preserving); all 8 rows present in catalogue",
+      "local: FIXED, 1, categoryIngredients ['Ethereal Sea-Life Infusion'], COMPACT"
+    ],
+    "correctedEntries": null,
+    "acquisitionGaps": [],
+    "discontinued": null,
+    "statVariants": null,
+    "notes": "Raw Enchanting Stone and Anthology of Heroes have vendor acquisitions in the catalogue. Wiki craft table says rarity Exotic, matches API."
+  },
+  {
+    "page": "Berserker's Aetherized Vermilion Staff#recipe1",
+    "verdict": "ok",
+    "wikiRevision": 3128100,
+    "findings": [
+      "revision matches (3128100)",
+      "output 99184 x1 ('quantity = 1')",
+      "ingredients match: 1 Zealot's Aetherized Indigo Staff (99128), 10 Glob of Ectoplasm, 25 Static Assault Knight Power Core, 50 Hydrocatalytic Reagent",
+      "wiki really uses the Zealot's Indigo staff as input for the Berserker's Vermilion staff (not stat-preserving)",
+      "local: FIXED, 1, COMPACT"
+    ],
+    "correctedEntries": null,
+    "acquisitionGaps": [
+      {
+        "itemId": 99128,
+        "name": "Zealot's Aetherized Indigo Staff",
+        "wiki": "Archaeologist Vorri (Lion's Arch), Raid Encounters Magnetite Exchange Operative (Lion's Arch Aerodrome), Zazzl (Arborstone): 30 gold + 500 Magnetite Shard, requires raid Old Lion's Court. Account bound. Catalogue has OTHER placeholder."
+      },
+      {
+        "itemId": 95813,
+        "name": "Hydrocatalytic Reagent",
+        "wiki": "Master craftsman (excluding chef and jeweler) and Research Merchant: 50 Research Note per 10. Account bound. Catalogue has OTHER placeholder."
+      },
+      {
+        "itemId": 19721,
+        "name": "Glob of Ectoplasm",
+        "wiki": "Candy Corn Vendor (Lion's Arch, Halloween only): 5 for 1 Gibbering Skull / Tyria's Best Nougat Center / High-Quality Plastic Fangs, limit 1 per week. Otherwise drops/salvage; TP tradeable. Catalogue has OTHER placeholder."
+      }
+    ],
+    "discontinued": null,
+    "statVariants": null,
+    "notes": "Static Assault Knight Power Core is TP tradeable; catalogue lists only 'Black Lion Commemorative Sprocket' as VENDOR (a container choice, not a merchant) - not verified on the wiki."
+  },
+  {
+    "page": "Mistforged Glorious Hero's Pauldrons#recipe1",
+    "verdict": "ok",
+    "wikiRevision": 2842222,
+    "findings": [
+      "revision matches (2842222)",
+      "'output item id = 89209' x1; prefix selectable on both ascended and legendary (not stat-preserving)",
+      "ingredients match: 1 ascended 89089, 1 Gift of Competitive Prosperity, 1 Gift of Competitive Prowess, 1 Gift of Competitive Dedication (all with own forge recipes); catalogue order differs only",
+      "local: FIXED, 1, FULL"
+    ],
+    "correctedEntries": null,
+    "acquisitionGaps": [
+      {
+        "itemId": 89089,
+        "name": "Mistforged Glorious Hero's Pauldrons (ascended)",
+        "wiki": "Ascended Armor League Vendor and League Armor Vendor (Hall of Memories, Heart of the Mists): 3 Grandmaster Armorsmith's Mark + 20 Glob of Ectoplasm + 100 Ascended Shard of Glory + 250 Shard of Glory; requires Ardent Glorious Pauldrons skin and PvP rank 100. Account bound. Catalogue has OTHER placeholder."
+      }
+    ],
+    "discontinued": null,
+    "statVariants": null,
+    "notes": "Wiki 'Contained in' lists Legendary Mistforged Trunk as discontinued - that concerns a container, not this recipe."
+  },
+  {
+    "page": "Chest of Legendary Shards#recipe6",
+    "verdict": "ok",
+    "wikiRevision": 2838426,
+    "findings": [
+      "revision matches (2838426)",
+      "6th recipe = 5 Shard of Arah (82069); output 79431 x1",
+      "ingredients match: 1 Pile of Crystalline Dust, 1 Philosopher's Stone, 1 Thermocatalytic Reagent, 5 Shard of Arah",
+      "all 12 wiki recipes present as recipe1-12",
+      "local: FIXED, 1, pathLabel '5 x Shard of Arah' (UTF-8 multiplication sign, correct), COMPACT"
+    ],
+    "correctedEntries": null,
+    "acquisitionGaps": [
+      {
+        "itemId": 46747,
+        "name": "Thermocatalytic Reagent",
+        "wiki": "Master craftsman (weaponsmith, huntsman, artificer, armorsmith, leatherworker, tailor): 14 silver 96 copper per 10 (149.6 copper each). Also TP tradeable. Catalogue has OTHER placeholder."
+      }
+    ],
+    "discontinued": null,
+    "statVariants": null,
+    "notes": "Output is a choice container (3 shards of one kind); that is the container's content, the forge output itself is fixed 1 chest."
+  },
+  {
+    "page": "Recipe: Box of Carrion Barbaric Armor (Rare)#recipe1",
+    "verdict": "ok",
+    "wikiRevision": 2325679,
+    "findings": [
+      "revision matches (2325679)",
+      "output 10138 x1",
+      "ingredients match: 4 Bottle of Elonian Wine, 47 Mystic Coin, 19 Mystic Crystal, 1 item id 10716 (Carrion Gladiator Chestplate)",
+      "10716 is TP tradeable (crafted rare); no wiki page under that name",
+      "local: FIXED, 1, FULL"
+    ],
+    "correctedEntries": null,
+    "acquisitionGaps": [
+      {
+        "itemId": 19976,
+        "name": "Mystic Coin",
+        "wiki": "Manfred Njallson (Lion's Arch Aerodrome): 1 Spirit Shard + 10 Magnetite Shard, limit 10/week; Wizard's Vault: 9 Astral Acclaim, limit 60/season; Super Adventure Box Weekly Trader: 5 Bauble Bubble (festival). TP tradeable. Catalogue has OTHER placeholder."
+      }
+    ],
+    "discontinued": null,
+    "statVariants": null,
+    "notes": ""
+  },
+  {
+    "page": "Jormag Right Eye Infusion#infusion table 1 row 1",
+    "verdict": "ok",
+    "wikiRevision": 2690980,
+    "findings": [
+      "revision matches (2690980)",
+      "row 1: '150 Leaf Fossil | item id = 94948 | stat = Concentration'; API confirms 94948 has BoonDuration",
+      "base: 1 Jormag Right Eye Infusion (any variant, SAME_NAME), 5 Mystic Coin, 1 Anthology of Heroes - match",
+      "all 8 rows present in catalogue",
+      "local: FIXED, 1, categoryIngredients ['Jormag Right Eye Infusion'], COMPACT"
+    ],
+    "correctedEntries": null,
+    "acquisitionGaps": [
+      {
+        "itemId": 19976,
+        "name": "Mystic Coin",
+        "wiki": "Manfred Njallson (Lion's Arch Aerodrome): 1 Spirit Shard + 10 Magnetite Shard, limit 10/week; Wizard's Vault: 9 Astral Acclaim, limit 60/season; Super Adventure Box Weekly Trader: 5 Bauble Bubble (festival). TP tradeable. Catalogue has OTHER placeholder."
+      }
+    ],
+    "discontinued": null,
+    "statVariants": null,
+    "notes": "Not this row, but the page's main recipe (1 Pristine Dragon's Right Eye + 250 Glob of Ectoplasm + 50 Corrupted Lodestone + 1 Amalgamated Draconic Lodestone) is not in the catalogue; the wiki gives no output item id for it (which stat variant it yields is unclear), so it is probably one of the excluded rows. Leaf Fossil: drops only, TP tradeable, no vendor. Wiki craft table says rarity Ascended while infobox and API say Exotic (wiki inconsistency)."
+  },
+  {
+    "page": "Gift of the Homesteader#recipe1",
+    "verdict": "ok",
+    "wikiRevision": 2917224,
+    "findings": [
+      "revision matches (2917224)",
+      "output 102376 x1",
+      "ingredients match: 1 Gift of Embracing Refuge, 1 Gift of Condensed Might, 1 Gift of Condensed Magic, 38 Mystic Clover",
+      "local: FIXED, 1, FULL"
+    ],
+    "correctedEntries": null,
+    "acquisitionGaps": [
+      {
+        "itemId": 19675,
+        "name": "Mystic Clover",
+        "wiki": "Miyani, Mystic Forge Attendant, Mystic Forge Keeper, Lyhr: 3 Mystic Coin + 3 Obsidian Shard + 3 Spirit Shard + 5 Glob of Ectoplasm (limit 10/week, Lyhr no limit); BUY-4373: 2 Ecto + 2 Mystic Coin + 2 Spirit Shard + 150 Fractal Relic; Dugan (WvW): 2 Ecto + 2 Coin + 10 Badge of Honor + 20 WvW Skirmish Claim Ticket; League Vendor (2 offers); Manfred Njallson: 2 Ecto + 2 Coin + 2 Spirit Shard + 30 Magnetite Shard. Also reward tracks. Account bound. Catalogue has OTHER placeholder (clover forge recipe is covered by the Mystic Clover reference)."
+      }
+    ],
+    "discontinued": null,
+    "statVariants": null,
+    "notes": ""
+  },
+  {
+    "page": "Recipe: Satchel of Hearty Masquerade Armor (Rare) (level 35)#recipe1",
+    "verdict": "ok",
+    "wikiRevision": 2325791,
+    "findings": [
+      "catalogue entry correct: revision matches (2325791), output 35536 x1, ingredients 2 Bottle of Elonian Wine, 17 Mystic Coin, 9 Mystic Crystal, 1 item id 11442 (Hearty Masquerade Raiments, TP tradeable)",
+      "LOCAL SITE BUG: wikiUrl drops '(level 35)' and links to 'Recipe: Satchel of Hearty Masquerade Armor (Rare)', a different page (item 10008: 3 Wine, 26 Coin, 12 Crystal, item 11435)",
+      "local: FIXED, 1, FULL, nothing unknown"
+    ],
+    "correctedEntries": null,
+    "acquisitionGaps": [
+      {
+        "itemId": 19976,
+        "name": "Mystic Coin",
+        "wiki": "Manfred Njallson (Lion's Arch Aerodrome): 1 Spirit Shard + 10 Magnetite Shard, limit 10/week; Wizard's Vault: 9 Astral Acclaim, limit 60/season; Super Adventure Box Weekly Trader: 5 Bauble Bubble (festival). TP tradeable. Catalogue has OTHER placeholder."
+      }
+    ],
+    "discontinued": null,
+    "statVariants": null,
+    "notes": "Fix belongs in the site's wikiUrl builder: use the catalogue page title (before '#'), not the item name. Same risk for every page whose title carries a disambiguation suffix."
+  }
+]

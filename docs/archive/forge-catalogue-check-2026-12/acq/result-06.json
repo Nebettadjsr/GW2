@@ -1,0 +1,161 @@
+[
+  {
+    "itemId": 49267,
+    "name": "Fractal Scepter",
+    "kind": "CONTAINER",
+    "summary": "Choice from a Fractal Weapon Crate; chance from Fractal Adept's or Initiate's Chest",
+    "vendor": null,
+    "discontinued": null,
+    "wikiPage": "https://wiki.guildwars2.com/wiki/Fractal_Scepter"
+  },
+  {
+    "itemId": 49268,
+    "name": "Fractal Shield",
+    "kind": "CONTAINER",
+    "summary": "Choice from a Fractal Weapon Crate; chance from Fractal Adept's or Initiate's Chest",
+    "vendor": null,
+    "discontinued": null,
+    "wikiPage": "https://wiki.guildwars2.com/wiki/Fractal_Shield"
+  },
+  {
+    "itemId": 49269,
+    "name": "Fractal Harpoon",
+    "kind": "CONTAINER",
+    "summary": "Choice from a Fractal Weapon Crate; chance from Fractal Adept's or Initiate's Chest",
+    "vendor": null,
+    "discontinued": null,
+    "wikiPage": "https://wiki.guildwars2.com/wiki/Fractal_Harpoon"
+  },
+  {
+    "itemId": 49270,
+    "name": "Fractal Speargun",
+    "kind": "CONTAINER",
+    "summary": "Choice from a Fractal Weapon Crate; chance from Fractal Adept's or Initiate's Chest",
+    "vendor": null,
+    "discontinued": null,
+    "wikiPage": "https://wiki.guildwars2.com/wiki/Fractal_Speargun"
+  },
+  {
+    "itemId": 49271,
+    "name": "Fractal Staff",
+    "kind": "CONTAINER",
+    "summary": "Choice from a Fractal Weapon Crate; chance from Fractal Adept's or Initiate's Chest",
+    "vendor": null,
+    "discontinued": null,
+    "wikiPage": "https://wiki.guildwars2.com/wiki/Fractal_Staff"
+  },
+  {
+    "itemId": 49272,
+    "name": "Fractal Sword",
+    "kind": "CONTAINER",
+    "summary": "Choice from a Fractal Weapon Crate; chance from Fractal Adept's or Initiate's Chest",
+    "vendor": null,
+    "discontinued": null,
+    "wikiPage": "https://wiki.guildwars2.com/wiki/Fractal_Sword"
+  },
+  {
+    "itemId": 49273,
+    "name": "Fractal Torch",
+    "kind": "CONTAINER",
+    "summary": "Choice from a Fractal Weapon Crate; chance from Fractal Adept's or Initiate's Chest",
+    "vendor": null,
+    "discontinued": null,
+    "wikiPage": "https://wiki.guildwars2.com/wiki/Fractal_Torch"
+  },
+  {
+    "itemId": 49274,
+    "name": "Fractal Trident",
+    "kind": "CONTAINER",
+    "summary": "Choice from a Fractal Weapon Crate; chance from Fractal Adept's or Initiate's Chest",
+    "vendor": null,
+    "discontinued": null,
+    "wikiPage": "https://wiki.guildwars2.com/wiki/Fractal_Trident"
+  },
+  {
+    "itemId": 49275,
+    "name": "Fractal Warhorn",
+    "kind": "CONTAINER",
+    "summary": "Choice from a Fractal Weapon Crate; chance from Fractal Adept's or Initiate's Chest",
+    "vendor": null,
+    "discontinued": null,
+    "wikiPage": "https://wiki.guildwars2.com/wiki/Fractal_Warhorn"
+  },
+  {
+    "itemId": 49291,
+    "name": "Mini Fawn",
+    "kind": "VENDOR",
+    "summary": "Bought with 2 Black Lion Miniature Claim Tickets",
+    "vendor": {
+      "name": "Black Lion Miniature Claim Ticket",
+      "cost": [
+        {
+          "count": 2,
+          "currency": "Black Lion Miniature Claim Ticket"
+        }
+      ]
+    },
+    "discontinued": null,
+    "wikiPage": "https://wiki.guildwars2.com/wiki/Mini_Fawn"
+  },
+  {
+    "itemId": 49292,
+    "name": "Mini Arctic Fox Kit",
+    "kind": "VENDOR",
+    "summary": "Bought with 2 Black Lion Miniature Claim Tickets",
+    "vendor": {
+      "name": "Black Lion Miniature Claim Ticket",
+      "cost": [
+        {
+          "count": 2,
+          "currency": "Black Lion Miniature Claim Ticket"
+        }
+      ]
+    },
+    "discontinued": null,
+    "wikiPage": "https://wiki.guildwars2.com/wiki/Mini_Arctic_Fox_Kit"
+  },
+  {
+    "itemId": 49293,
+    "name": "Mini Puppy",
+    "kind": "VENDOR",
+    "summary": "Bought with 2 Black Lion Miniature Claim Tickets",
+    "vendor": {
+      "name": "Black Lion Miniature Claim Ticket",
+      "cost": [
+        {
+          "count": 2,
+          "currency": "Black Lion Miniature Claim Ticket"
+        }
+      ]
+    },
+    "discontinued": null,
+    "wikiPage": "https://wiki.guildwars2.com/wiki/Mini_Puppy"
+  },
+  {
+    "itemId": 49950,
+    "name": "Mini Mai Trin",
+    "kind": "OTHER",
+    "summary": "Trading Post",
+    "vendor": null,
+    "discontinued": null,
+    "wikiPage": "https://wiki.guildwars2.com/wiki/Mini_Mai_Trin"
+  },
+  {
+    "itemId": 50042,
+    "name": "Endless Blue Quaggan Tonic",
+    "kind": "OTHER",
+    "summary": "Trading Post",
+    "vendor": null,
+    "discontinued": null,
+    "wikiPage": "https://wiki.guildwars2.com/wiki/Endless_Blue_Quaggan_Tonic"
+  },
+  {
+    "itemId": 50043,
+    "name": "Endless Pink Quaggan Tonic",
+    "kind": "OTHER",
+    "summary": "Trading Post",
+    "vendor": null,
+    "discontinued": null,
+    "wikiPage": "https://wiki.guildwars2.com/wiki/Endless_Pink_Quaggan_Tonic"
+  }
+]

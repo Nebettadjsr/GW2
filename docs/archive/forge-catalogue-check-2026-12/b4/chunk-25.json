@@ -1,0 +1,1605 @@
+[
+ {
+  "unit": "Attuned Malicious Besieger Ring (Infused) [OTHER]",
+  "recipes": [
+   {
+    "page": "Attuned Malicious Besieger Ring (Infused)#recipe1",
+    "served": {
+     "name": "Attuned Malicious Besieger Ring (Infused)",
+     "category": "OTHER",
+     "outcome": "FIXED",
+     "outputCount": 1,
+     "expectedMean": null,
+     "expectedMax": null,
+     "detailLayout": "COMPACT_WITH_STEP",
+     "pathLabel": "From Malicious Besieger Ring (Infused)",
+     "possibleOutputs": [],
+     "categoryIngredients": [],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Attuned_Malicious_Besieger_Ring_%28Infused%29"
+    },
+    "ingredientIdsEmpty": false,
+    "wikiLinkTarget": "Attuned Malicious Besieger Ring (Infused)",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [
+     {
+      "page": "Attuned Malicious Besieger Ring (Infused)#recipe1",
+      "outputItemId": 79015,
+      "outcome": "FIXED",
+      "pathLabel": "From Malicious Besieger Ring (Infused)"
+     },
+     {
+      "page": "Attuned Malicious Besieger Ring (Infused)#recipe2",
+      "outputItemId": 79015,
+      "outcome": "FIXED",
+      "pathLabel": "From Attuned Malicious Besieger Ring"
+     }
+    ],
+    "sameIngredientsElsewhere": [],
+    "otherTilesSameName": []
+   },
+   {
+    "page": "Attuned Malicious Besieger Ring (Infused)#recipe2",
+    "served": {
+     "name": "Attuned Malicious Besieger Ring (Infused)",
+     "category": "OTHER",
+     "outcome": "FIXED",
+     "outputCount": 1,
+     "expectedMean": null,
+     "expectedMax": null,
+     "detailLayout": "COMPACT_WITH_STEP",
+     "pathLabel": "From Attuned Malicious Besieger Ring",
+     "possibleOutputs": [],
+     "categoryIngredients": [],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Attuned_Malicious_Besieger_Ring_%28Infused%29"
+    },
+    "ingredientIdsEmpty": false,
+    "wikiLinkTarget": "Attuned Malicious Besieger Ring (Infused)",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [
+     {
+      "page": "Attuned Malicious Besieger Ring (Infused)#recipe1",
+      "outputItemId": 79015,
+      "outcome": "FIXED",
+      "pathLabel": "From Malicious Besieger Ring (Infused)"
+     },
+     {
+      "page": "Attuned Malicious Besieger Ring (Infused)#recipe2",
+      "outputItemId": 79015,
+      "outcome": "FIXED",
+      "pathLabel": "From Attuned Malicious Besieger Ring"
+     }
+    ],
+    "sameIngredientsElsewhere": [],
+    "otherTilesSameName": []
+   }
+  ]
+ },
+ {
+  "unit": "Attuned Defender's Energized Loop (Infused) [OTHER]",
+  "recipes": [
+   {
+    "page": "Attuned Defender's Energized Loop (Infused)#recipe1",
+    "served": {
+     "name": "Attuned Defender's Energized Loop (Infused)",
+     "category": "OTHER",
+     "outcome": "FIXED",
+     "outputCount": 1,
+     "expectedMean": null,
+     "expectedMax": null,
+     "detailLayout": "COMPACT_WITH_STEP",
+     "pathLabel": "From Defender's Energized Loop (Infused)",
+     "possibleOutputs": [],
+     "categoryIngredients": [],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Attuned_Defender%27s_Energized_Loop_%28Infused%29"
+    },
+    "ingredientIdsEmpty": false,
+    "wikiLinkTarget": "Attuned Defender's Energized Loop (Infused)",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [
+     {
+      "page": "Attuned Defender's Energized Loop (Infused)#recipe1",
+      "outputItemId": 77915,
+      "outcome": "FIXED",
+      "pathLabel": "From Defender's Energized Loop (Infused)"
+     },
+     {
+      "page": "Attuned Defender's Energized Loop (Infused)#recipe2",
+      "outputItemId": 77915,
+      "outcome": "FIXED",
+      "pathLabel": "From Attuned Defender's Energized Loop"
+     }
+    ],
+    "sameIngredientsElsewhere": [],
+    "otherTilesSameName": []
+   },
+   {
+    "page": "Attuned Defender's Energized Loop (Infused)#recipe2",
+    "served": {
+     "name": "Attuned Defender's Energized Loop (Infused)",
+     "category": "OTHER",
+     "outcome": "FIXED",
+     "outputCount": 1,
+     "expectedMean": null,
+     "expectedMax": null,
+     "detailLayout": "COMPACT_WITH_STEP",
+     "pathLabel": "From Attuned Defender's Energized Loop",
+     "possibleOutputs": [],
+     "categoryIngredients": [],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Attuned_Defender%27s_Energized_Loop_%28Infused%29"
+    },
+    "ingredientIdsEmpty": false,
+    "wikiLinkTarget": "Attuned Defender's Energized Loop (Infused)",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [
+     {
+      "page": "Attuned Defender's Energized Loop (Infused)#recipe1",
+      "outputItemId": 77915,
+      "outcome": "FIXED",
+      "pathLabel": "From Defender's Energized Loop (Infused)"
+     },
+     {
+      "page": "Attuned Defender's Energized Loop (Infused)#recipe2",
+      "outputItemId": 77915,
+      "outcome": "FIXED",
+      "pathLabel": "From Attuned Defender's Energized Loop"
+     }
+    ],
+    "sameIngredientsElsewhere": [],
+    "otherTilesSameName": []
+   }
+  ]
+ },
+ {
+  "unit": "Enormous Chest of Legendary Shards [OTHER]",
+  "recipes": [
+   {
+    "page": "Enormous Chest of Legendary Shards#recipe1",
+    "served": {
+     "name": "Enormous Chest of Legendary Shards",
+     "category": "OTHER",
+     "outcome": "FIXED",
+     "outputCount": 1,
+     "expectedMean": null,
+     "expectedMax": null,
+     "detailLayout": "COMPACT",
+     "pathLabel": "100 × Shard of Endeavor",
+     "possibleOutputs": [],
+     "categoryIngredients": [],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Enormous_Chest_of_Legendary_Shards"
+    },
+    "ingredientIdsEmpty": false,
+    "wikiLinkTarget": "Enormous Chest of Legendary Shards",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [
+     {
+      "page": "Enormous Chest of Legendary Shards#recipe1",
+      "outputItemId": 79789,
+      "outcome": "FIXED",
+      "pathLabel": "100 × Shard of Endeavor"
+     },
+     {
+      "page": "Enormous Chest of Legendary Shards#recipe2",
+      "outputItemId": 79789,
+      "outcome": "FIXED",
+      "pathLabel": "100 × Shard of Friendship"
+     },
+     {
+      "page": "Enormous Chest of Legendary Shards#recipe3",
+      "outputItemId": 79789,
+      "outcome": "FIXED",
+      "pathLabel": "100 × Shard o' War"
+     },
+     {
+      "page": "Enormous Chest of Legendary Shards#recipe4",
+      "outputItemId": 79789,
+      "outcome": "FIXED",
+      "pathLabel": "100 × Shard of Liturgy"
+     },
+     {
+      "page": "Enormous Chest of Legendary Shards#recipe5",
+      "outputItemId": 79789,
+      "outcome": "FIXED",
+      "pathLabel": "100 × Shard of the Crown"
+     },
+     {
+      "page": "Enormous Chest of Legendary Shards#recipe6",
+      "outputItemId": 79789,
+      "outcome": "FIXED",
+      "pathLabel": "100 × Shard of Arah"
+     },
+     {
+      "page": "Enormous Chest of Legendary Shards#recipe7",
+      "outputItemId": 79789,
+      "outcome": "FIXED",
+      "pathLabel": "100 × Shard of the Dark Arts"
+     },
+     {
+      "page": "Enormous Chest of Legendary Shards#recipe8",
+      "outputItemId": 79789,
+      "outcome": "FIXED",
+      "pathLabel": "100 × Shard of Resolution"
+     },
+     {
+      "page": "Enormous Chest of Legendary Shards#recipe9",
+      "outputItemId": 79789,
+      "outcome": "FIXED",
+      "pathLabel": "100 × Shard of Call of the Void"
+     },
+     {
+      "page": "Enormous Chest of Legendary Shards#recipe10",
+      "outputItemId": 79789,
+      "outcome": "FIXED",
+      "pathLabel": "100 × Shard of Tlehco"
+     },
+     {
+      "page": "Enormous Chest of Legendary Shards#recipe11",
+      "outputItemId": 79789,
+      "outcome": "FIXED",
+      "pathLabel": "100 × Shard of Spero"
+     },
+     {
+      "page": "Enormous Chest of Legendary Shards#recipe12",
+      "outputItemId": 79789,
+      "outcome": "FIXED",
+      "pathLabel": "100 × Shard of Exitare"
+     }
+    ],
+    "sameIngredientsElsewhere": [],
+    "otherTilesSameName": []
+   },
+   {
+    "page": "Enormous Chest of Legendary Shards#recipe2",
+    "served": {
+     "name": "Enormous Chest of Legendary Shards",
+     "category": "OTHER",
+     "outcome": "FIXED",
+     "outputCount": 1,
+     "expectedMean": null,
+     "expectedMax": null,
+     "detailLayout": "COMPACT",
+     "pathLabel": "100 × Shard of Friendship",
+     "possibleOutputs": [],
+     "categoryIngredients": [],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Enormous_Chest_of_Legendary_Shards"
+    },
+    "ingredientIdsEmpty": false,
+    "wikiLinkTarget": "Enormous Chest of Legendary Shards",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [
+     {
+      "page": "Enormous Chest of Legendary Shards#recipe1",
+      "outputItemId": 79789,
+      "outcome": "FIXED",
+      "pathLabel": "100 × Shard of Endeavor"
+     },
+     {
+      "page": "Enormous Chest of Legendary Shards#recipe2",
+      "outputItemId": 79789,
+      "outcome": "FIXED",
+      "pathLabel": "100 × Shard of Friendship"
+     },
+     {
+      "page": "Enormous Chest of Legendary Shards#recipe3",
+      "outputItemId": 79789,
+      "outcome": "FIXED",
+      "pathLabel": "100 × Shard o' War"
+     },
+     {
+      "page": "Enormous Chest of Legendary Shards#recipe4",
+      "outputItemId": 79789,
+      "outcome": "FIXED",
+      "pathLabel": "100 × Shard of Liturgy"
+     },
+     {
+      "page": "Enormous Chest of Legendary Shards#recipe5",
+      "outputItemId": 79789,
+      "outcome": "FIXED",
+      "pathLabel": "100 × Shard of the Crown"
+     },
+     {
+      "page": "Enormous Chest of Legendary Shards#recipe6",
+      "outputItemId": 79789,
+      "outcome": "FIXED",
+      "pathLabel": "100 × Shard of Arah"
+     },
+     {
+      "page": "Enormous Chest of Legendary Shards#recipe7",
+      "outputItemId": 79789,
+      "outcome": "FIXED",
+      "pathLabel": "100 × Shard of the Dark Arts"
+     },
+     {
+      "page": "Enormous Chest of Legendary Shards#recipe8",
+      "outputItemId": 79789,
+      "outcome": "FIXED",
+      "pathLabel": "100 × Shard of Resolution"
+     },
+     {
+      "page": "Enormous Chest of Legendary Shards#recipe9",
+      "outputItemId": 79789,
+      "outcome": "FIXED",
+      "pathLabel": "100 × Shard of Call of the Void"
+     },
+     {
+      "page": "Enormous Chest of Legendary Shards#recipe10",
+      "outputItemId": 79789,
+      "outcome": "FIXED",
+      "pathLabel": "100 × Shard of Tlehco"
+     },
+     {
+      "page": "Enormous Chest of Legendary Shards#recipe11",
+      "outputItemId": 79789,
+      "outcome": "FIXED",
+      "pathLabel": "100 × Shard of Spero"
+     },
+     {
+      "page": "Enormous Chest of Legendary Shards#recipe12",
+      "outputItemId": 79789,
+      "outcome": "FIXED",
+      "pathLabel": "100 × Shard of Exitare"
+     }
+    ],
+    "sameIngredientsElsewhere": [],
+    "otherTilesSameName": []
+   },
+   {
+    "page": "Enormous Chest of Legendary Shards#recipe3",
+    "served": {
+     "name": "Enormous Chest of Legendary Shards",
+     "category": "OTHER",
+     "outcome": "FIXED",
+     "outputCount": 1,
+     "expectedMean": null,
+     "expectedMax": null,
+     "detailLayout": "COMPACT",
+     "pathLabel": "100 × Shard o' War",
+     "possibleOutputs": [],
+     "categoryIngredients": [],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Enormous_Chest_of_Legendary_Shards"
+    },
+    "ingredientIdsEmpty": false,
+    "wikiLinkTarget": "Enormous Chest of Legendary Shards",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [
+     {
+      "page": "Enormous Chest of Legendary Shards#recipe1",
+      "outputItemId": 79789,
+      "outcome": "FIXED",
+      "pathLabel": "100 × Shard of Endeavor"
+     },
+     {
+      "page": "Enormous Chest of Legendary Shards#recipe2",
+      "outputItemId": 79789,
+      "outcome": "FIXED",
+      "pathLabel": "100 × Shard of Friendship"
+     },
+     {
+      "page": "Enormous Chest of Legendary Shards#recipe3",
+      "outputItemId": 79789,
+      "outcome": "FIXED",
+      "pathLabel": "100 × Shard o' War"
+     },
+     {
+      "page": "Enormous Chest of Legendary Shards#recipe4",
+      "outputItemId": 79789,
+      "outcome": "FIXED",
+      "pathLabel": "100 × Shard of Liturgy"
+     },
+     {
+      "page": "Enormous Chest of Legendary Shards#recipe5",
+      "outputItemId": 79789,
+      "outcome": "FIXED",
+      "pathLabel": "100 × Shard of the Crown"
+     },
+     {
+      "page": "Enormous Chest of Legendary Shards#recipe6",
+      "outputItemId": 79789,
+      "outcome": "FIXED",
+      "pathLabel": "100 × Shard of Arah"
+     },
+     {
+      "page": "Enormous Chest of Legendary Shards#recipe7",
+      "outputItemId": 79789,
+      "outcome": "FIXED",
+      "pathLabel": "100 × Shard of the Dark Arts"
+     },
+     {
+      "page": "Enormous Chest of Legendary Shards#recipe8",
+      "outputItemId": 79789,
+      "outcome": "FIXED",
+      "pathLabel": "100 × Shard of Resolution"
+     },
+     {
+      "page": "Enormous Chest of Legendary Shards#recipe9",
+      "outputItemId": 79789,
+      "outcome": "FIXED",
+      "pathLabel": "100 × Shard of Call of the Void"
+     },
+     {
+      "page": "Enormous Chest of Legendary Shards#recipe10",
+      "outputItemId": 79789,
+      "outcome": "FIXED",
+      "pathLabel": "100 × Shard of Tlehco"
+     },
+     {
+      "page": "Enormous Chest of Legendary Shards#recipe11",
+      "outputItemId": 79789,
+      "outcome": "FIXED",
+      "pathLabel": "100 × Shard of Spero"
+     },
+     {
+      "page": "Enormous Chest of Legendary Shards#recipe12",
+      "outputItemId": 79789,
+      "outcome": "FIXED",
+      "pathLabel": "100 × Shard of Exitare"
+     }
+    ],
+    "sameIngredientsElsewhere": [],
+    "otherTilesSameName": []
+   },
+   {
+    "page": "Enormous Chest of Legendary Shards#recipe4",
+    "served": {
+     "name": "Enormous Chest of Legendary Shards",
+     "category": "OTHER",
+     "outcome": "FIXED",
+     "outputCount": 1,
+     "expectedMean": null,
+     "expectedMax": null,
+     "detailLayout": "COMPACT",
+     "pathLabel": "100 × Shard of Liturgy",
+     "possibleOutputs": [],
+     "categoryIngredients": [],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Enormous_Chest_of_Legendary_Shards"
+    },
+    "ingredientIdsEmpty": false,
+    "wikiLinkTarget": "Enormous Chest of Legendary Shards",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [
+     {
+      "page": "Enormous Chest of Legendary Shards#recipe1",
+      "outputItemId": 79789,
+      "outcome": "FIXED",
+      "pathLabel": "100 × Shard of Endeavor"
+     },
+     {
+      "page": "Enormous Chest of Legendary Shards#recipe2",
+      "outputItemId": 79789,
+      "outcome": "FIXED",
+      "pathLabel": "100 × Shard of Friendship"
+     },
+     {
+      "page": "Enormous Chest of Legendary Shards#recipe3",
+      "outputItemId": 79789,
+      "outcome": "FIXED",
+      "pathLabel": "100 × Shard o' War"
+     },
+     {
+      "page": "Enormous Chest of Legendary Shards#recipe4",
+      "outputItemId": 79789,
+      "outcome": "FIXED",
+      "pathLabel": "100 × Shard of Liturgy"
+     },
+     {
+      "page": "Enormous Chest of Legendary Shards#recipe5",
+      "outputItemId": 79789,
+      "outcome": "FIXED",
+      "pathLabel": "100 × Shard of the Crown"
+     },
+     {
+      "page": "Enormous Chest of Legendary Shards#recipe6",
+      "outputItemId": 79789,
+      "outcome": "FIXED",
+      "pathLabel": "100 × Shard of Arah"
+     },
+     {
+      "page": "Enormous Chest of Legendary Shards#recipe7",
+      "outputItemId": 79789,
+      "outcome": "FIXED",
+      "pathLabel": "100 × Shard of the Dark Arts"
+     },
+     {
+      "page": "Enormous Chest of Legendary Shards#recipe8",
+      "outputItemId": 79789,
+      "outcome": "FIXED",
+      "pathLabel": "100 × Shard of Resolution"
+     },
+     {
+      "page": "Enormous Chest of Legendary Shards#recipe9",
+      "outputItemId": 79789,
+      "outcome": "FIXED",
+      "pathLabel": "100 × Shard of Call of the Void"
+     },
+     {
+      "page": "Enormous Chest of Legendary Shards#recipe10",
+      "outputItemId": 79789,
+      "outcome": "FIXED",
+      "pathLabel": "100 × Shard of Tlehco"
+     },
+     {
+      "page": "Enormous Chest of Legendary Shards#recipe11",
+      "outputItemId": 79789,
+      "outcome": "FIXED",
+      "pathLabel": "100 × Shard of Spero"
+     },
+     {
+      "page": "Enormous Chest of Legendary Shards#recipe12",
+      "outputItemId": 79789,
+      "outcome": "FIXED",
+      "pathLabel": "100 × Shard of Exitare"
+     }
+    ],
+    "sameIngredientsElsewhere": [],
+    "otherTilesSameName": []
+   },
+   {
+    "page": "Enormous Chest of Legendary Shards#recipe5",
+    "served": {
+     "name": "Enormous Chest of Legendary Shards",
+     "category": "OTHER",
+     "outcome": "FIXED",
+     "outputCount": 1,
+     "expectedMean": null,
+     "expectedMax": null,
+     "detailLayout": "COMPACT",
+     "pathLabel": "100 × Shard of the Crown",
+     "possibleOutputs": [],
+     "categoryIngredients": [],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Enormous_Chest_of_Legendary_Shards"
+    },
+    "ingredientIdsEmpty": false,
+    "wikiLinkTarget": "Enormous Chest of Legendary Shards",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [
+     {
+      "page": "Enormous Chest of Legendary Shards#recipe1",
+      "outputItemId": 79789,
+      "outcome": "FIXED",
+      "pathLabel": "100 × Shard of Endeavor"
+     },
+     {
+      "page": "Enormous Chest of Legendary Shards#recipe2",
+      "outputItemId": 79789,
+      "outcome": "FIXED",
+      "pathLabel": "100 × Shard of Friendship"
+     },
+     {
+      "page": "Enormous Chest of Legendary Shards#recipe3",
+      "outputItemId": 79789,
+      "outcome": "FIXED",
+      "pathLabel": "100 × Shard o' War"
+     },
+     {
+      "page": "Enormous Chest of Legendary Shards#recipe4",
+      "outputItemId": 79789,
+      "outcome": "FIXED",
+      "pathLabel": "100 × Shard of Liturgy"
+     },
+     {
+      "page": "Enormous Chest of Legendary Shards#recipe5",
+      "outputItemId": 79789,
+      "outcome": "FIXED",
+      "pathLabel": "100 × Shard of the Crown"
+     },
+     {
+      "page": "Enormous Chest of Legendary Shards#recipe6",
+      "outputItemId": 79789,
+      "outcome": "FIXED",
+      "pathLabel": "100 × Shard of Arah"
+     },
+     {
+      "page": "Enormous Chest of Legendary Shards#recipe7",
+      "outputItemId": 79789,
+      "outcome": "FIXED",
+      "pathLabel": "100 × Shard of the Dark Arts"
+     },
+     {
+      "page": "Enormous Chest of Legendary Shards#recipe8",
+      "outputItemId": 79789,
+      "outcome": "FIXED",
+      "pathLabel": "100 × Shard of Resolution"
+     },
+     {
+      "page": "Enormous Chest of Legendary Shards#recipe9",
+      "outputItemId": 79789,
+      "outcome": "FIXED",
+      "pathLabel": "100 × Shard of Call of the Void"
+     },
+     {
+      "page": "Enormous Chest of Legendary Shards#recipe10",
+      "outputItemId": 79789,
+      "outcome": "FIXED",
+      "pathLabel": "100 × Shard of Tlehco"
+     },
+     {
+      "page": "Enormous Chest of Legendary Shards#recipe11",
+      "outputItemId": 79789,
+      "outcome": "FIXED",
+      "pathLabel": "100 × Shard of Spero"
+     },
+     {
+      "page": "Enormous Chest of Legendary Shards#recipe12",
+      "outputItemId": 79789,
+      "outcome": "FIXED",
+      "pathLabel": "100 × Shard of Exitare"
+     }
+    ],
+    "sameIngredientsElsewhere": [],
+    "otherTilesSameName": []
+   },
+   {
+    "page": "Enormous Chest of Legendary Shards#recipe6",
+    "served": {
+     "name": "Enormous Chest of Legendary Shards",
+     "category": "OTHER",
+     "outcome": "FIXED",
+     "outputCount": 1,
+     "expectedMean": null,
+     "expectedMax": null,
+     "detailLayout": "COMPACT",
+     "pathLabel": "100 × Shard of Arah",
+     "possibleOutputs": [],
+     "categoryIngredients": [],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Enormous_Chest_of_Legendary_Shards"
+    },
+    "ingredientIdsEmpty": false,
+    "wikiLinkTarget": "Enormous Chest of Legendary Shards",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [
+     {
+      "page": "Enormous Chest of Legendary Shards#recipe1",
+      "outputItemId": 79789,
+      "outcome": "FIXED",
+      "pathLabel": "100 × Shard of Endeavor"
+     },
+     {
+      "page": "Enormous Chest of Legendary Shards#recipe2",
+      "outputItemId": 79789,
+      "outcome": "FIXED",
+      "pathLabel": "100 × Shard of Friendship"
+     },
+     {
+      "page": "Enormous Chest of Legendary Shards#recipe3",
+      "outputItemId": 79789,
+      "outcome": "FIXED",
+      "pathLabel": "100 × Shard o' War"
+     },
+     {
+      "page": "Enormous Chest of Legendary Shards#recipe4",
+      "outputItemId": 79789,
+      "outcome": "FIXED",
+      "pathLabel": "100 × Shard of Liturgy"
+     },
+     {
+      "page": "Enormous Chest of Legendary Shards#recipe5",
+      "outputItemId": 79789,
+      "outcome": "FIXED",
+      "pathLabel": "100 × Shard of the Crown"
+     },
+     {
+      "page": "Enormous Chest of Legendary Shards#recipe6",
+      "outputItemId": 79789,
+      "outcome": "FIXED",
+      "pathLabel": "100 × Shard of Arah"
+     },
+     {
+      "page": "Enormous Chest of Legendary Shards#recipe7",
+      "outputItemId": 79789,
+      "outcome": "FIXED",
+      "pathLabel": "100 × Shard of the Dark Arts"
+     },
+     {
+      "page": "Enormous Chest of Legendary Shards#recipe8",
+      "outputItemId": 79789,
+      "outcome": "FIXED",
+      "pathLabel": "100 × Shard of Resolution"
+     },
+     {
+      "page": "Enormous Chest of Legendary Shards#recipe9",
+      "outputItemId": 79789,
+      "outcome": "FIXED",
+      "pathLabel": "100 × Shard of Call of the Void"
+     },
+     {
+      "page": "Enormous Chest of Legendary Shards#recipe10",
+      "outputItemId": 79789,
+      "outcome": "FIXED",
+      "pathLabel": "100 × Shard of Tlehco"
+     },
+     {
+      "page": "Enormous Chest of Legendary Shards#recipe11",
+      "outputItemId": 79789,
+      "outcome": "FIXED",
+      "pathLabel": "100 × Shard of Spero"
+     },
+     {
+      "page": "Enormous Chest of Legendary Shards#recipe12",
+      "outputItemId": 79789,
+      "outcome": "FIXED",
+      "pathLabel": "100 × Shard of Exitare"
+     }
+    ],
+    "sameIngredientsElsewhere": [],
+    "otherTilesSameName": []
+   },
+   {
+    "page": "Enormous Chest of Legendary Shards#recipe7",
+    "served": {
+     "name": "Enormous Chest of Legendary Shards",
+     "category": "OTHER",
+     "outcome": "FIXED",
+     "outputCount": 1,
+     "expectedMean": null,
+     "expectedMax": null,
+     "detailLayout": "COMPACT",
+     "pathLabel": "100 × Shard of the Dark Arts",
+     "possibleOutputs": [],
+     "categoryIngredients": [],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Enormous_Chest_of_Legendary_Shards"
+    },
+    "ingredientIdsEmpty": false,
+    "wikiLinkTarget": "Enormous Chest of Legendary Shards",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [
+     {
+      "page": "Enormous Chest of Legendary Shards#recipe1",
+      "outputItemId": 79789,
+      "outcome": "FIXED",
+      "pathLabel": "100 × Shard of Endeavor"
+     },
+     {
+      "page": "Enormous Chest of Legendary Shards#recipe2",
+      "outputItemId": 79789,
+      "outcome": "FIXED",
+      "pathLabel": "100 × Shard of Friendship"
+     },
+     {
+      "page": "Enormous Chest of Legendary Shards#recipe3",
+      "outputItemId": 79789,
+      "outcome": "FIXED",
+      "pathLabel": "100 × Shard o' War"
+     },
+     {
+      "page": "Enormous Chest of Legendary Shards#recipe4",
+      "outputItemId": 79789,
+      "outcome": "FIXED",
+      "pathLabel": "100 × Shard of Liturgy"
+     },
+     {
+      "page": "Enormous Chest of Legendary Shards#recipe5",
+      "outputItemId": 79789,
+      "outcome": "FIXED",
+      "pathLabel": "100 × Shard of the Crown"
+     },
+     {
+      "page": "Enormous Chest of Legendary Shards#recipe6",
+      "outputItemId": 79789,
+      "outcome": "FIXED",
+      "pathLabel": "100 × Shard of Arah"
+     },
+     {
+      "page": "Enormous Chest of Legendary Shards#recipe7",
+      "outputItemId": 79789,
+      "outcome": "FIXED",
+      "pathLabel": "100 × Shard of the Dark Arts"
+     },
+     {
+      "page": "Enormous Chest of Legendary Shards#recipe8",
+      "outputItemId": 79789,
+      "outcome": "FIXED",
+      "pathLabel": "100 × Shard of Resolution"
+     },
+     {
+      "page": "Enormous Chest of Legendary Shards#recipe9",
+      "outputItemId": 79789,
+      "outcome": "FIXED",
+      "pathLabel": "100 × Shard of Call of the Void"
+     },
+     {
+      "page": "Enormous Chest of Legendary Shards#recipe10",
+      "outputItemId": 79789,
+      "outcome": "FIXED",
+      "pathLabel": "100 × Shard of Tlehco"
+     },
+     {
+      "page": "Enormous Chest of Legendary Shards#recipe11",
+      "outputItemId": 79789,
+      "outcome": "FIXED",
+      "pathLabel": "100 × Shard of Spero"
+     },
+     {
+      "page": "Enormous Chest of Legendary Shards#recipe12",
+      "outputItemId": 79789,
+      "outcome": "FIXED",
+      "pathLabel": "100 × Shard of Exitare"
+     }
+    ],
+    "sameIngredientsElsewhere": [],
+    "otherTilesSameName": []
+   },
+   {
+    "page": "Enormous Chest of Legendary Shards#recipe8",
+    "served": {
+     "name": "Enormous Chest of Legendary Shards",
+     "category": "OTHER",
+     "outcome": "FIXED",
+     "outputCount": 1,
+     "expectedMean": null,
+     "expectedMax": null,
+     "detailLayout": "COMPACT",
+     "pathLabel": "100 × Shard of Resolution",
+     "possibleOutputs": [],
+     "categoryIngredients": [],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Enormous_Chest_of_Legendary_Shards"
+    },
+    "ingredientIdsEmpty": false,
+    "wikiLinkTarget": "Enormous Chest of Legendary Shards",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [
+     {
+      "page": "Enormous Chest of Legendary Shards#recipe1",
+      "outputItemId": 79789,
+      "outcome": "FIXED",
+      "pathLabel": "100 × Shard of Endeavor"
+     },
+     {
+      "page": "Enormous Chest of Legendary Shards#recipe2",
+      "outputItemId": 79789,
+      "outcome": "FIXED",
+      "pathLabel": "100 × Shard of Friendship"
+     },
+     {
+      "page": "Enormous Chest of Legendary Shards#recipe3",
+      "outputItemId": 79789,
+      "outcome": "FIXED",
+      "pathLabel": "100 × Shard o' War"
+     },
+     {
+      "page": "Enormous Chest of Legendary Shards#recipe4",
+      "outputItemId": 79789,
+      "outcome": "FIXED",
+      "pathLabel": "100 × Shard of Liturgy"
+     },
+     {
+      "page": "Enormous Chest of Legendary Shards#recipe5",
+      "outputItemId": 79789,
+      "outcome": "FIXED",
+      "pathLabel": "100 × Shard of the Crown"
+     },
+     {
+      "page": "Enormous Chest of Legendary Shards#recipe6",
+      "outputItemId": 79789,
+      "outcome": "FIXED",
+      "pathLabel": "100 × Shard of Arah"
+     },
+     {
+      "page": "Enormous Chest of Legendary Shards#recipe7",
+      "outputItemId": 79789,
+      "outcome": "FIXED",
+      "pathLabel": "100 × Shard of the Dark Arts"
+     },
+     {
+      "page": "Enormous Chest of Legendary Shards#recipe8",
+      "outputItemId": 79789,
+      "outcome": "FIXED",
+      "pathLabel": "100 × Shard of Resolution"
+     },
+     {
+      "page": "Enormous Chest of Legendary Shards#recipe9",
+      "outputItemId": 79789,
+      "outcome": "FIXED",
+      "pathLabel": "100 × Shard of Call of the Void"
+     },
+     {
+      "page": "Enormous Chest of Legendary Shards#recipe10",
+      "outputItemId": 79789,
+      "outcome": "FIXED",
+      "pathLabel": "100 × Shard of Tlehco"
+     },
+     {
+      "page": "Enormous Chest of Legendary Shards#recipe11",
+      "outputItemId": 79789,
+      "outcome": "FIXED",
+      "pathLabel": "100 × Shard of Spero"
+     },
+     {
+      "page": "Enormous Chest of Legendary Shards#recipe12",
+      "outputItemId": 79789,
+      "outcome": "FIXED",
+      "pathLabel": "100 × Shard of Exitare"
+     }
+    ],
+    "sameIngredientsElsewhere": [],
+    "otherTilesSameName": []
+   },
+   {
+    "page": "Enormous Chest of Legendary Shards#recipe9",
+    "served": {
+     "name": "Enormous Chest of Legendary Shards",
+     "category": "OTHER",
+     "outcome": "FIXED",
+     "outputCount": 1,
+     "expectedMean": null,
+     "expectedMax": null,
+     "detailLayout": "COMPACT",
+     "pathLabel": "100 × Shard of Call of the Void",
+     "possibleOutputs": [],
+     "categoryIngredients": [],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Enormous_Chest_of_Legendary_Shards"
+    },
+    "ingredientIdsEmpty": false,
+    "wikiLinkTarget": "Enormous Chest of Legendary Shards",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [
+     {
+      "page": "Enormous Chest of Legendary Shards#recipe1",
+      "outputItemId": 79789,
+      "outcome": "FIXED",
+      "pathLabel": "100 × Shard of Endeavor"
+     },
+     {
+      "page": "Enormous Chest of Legendary Shards#recipe2",
+      "outputItemId": 79789,
+      "outcome": "FIXED",
+      "pathLabel": "100 × Shard of Friendship"
+     },
+     {
+      "page": "Enormous Chest of Legendary Shards#recipe3",
+      "outputItemId": 79789,
+      "outcome": "FIXED",
+      "pathLabel": "100 × Shard o' War"
+     },
+     {
+      "page": "Enormous Chest of Legendary Shards#recipe4",
+      "outputItemId": 79789,
+      "outcome": "FIXED",
+      "pathLabel": "100 × Shard of Liturgy"
+     },
+     {
+      "page": "Enormous Chest of Legendary Shards#recipe5",
+      "outputItemId": 79789,
+      "outcome": "FIXED",
+      "pathLabel": "100 × Shard of the Crown"
+     },
+     {
+      "page": "Enormous Chest of Legendary Shards#recipe6",
+      "outputItemId": 79789,
+      "outcome": "FIXED",
+      "pathLabel": "100 × Shard of Arah"
+     },
+     {
+      "page": "Enormous Chest of Legendary Shards#recipe7",
+      "outputItemId": 79789,
+      "outcome": "FIXED",
+      "pathLabel": "100 × Shard of the Dark Arts"
+     },
+     {
+      "page": "Enormous Chest of Legendary Shards#recipe8",
+      "outputItemId": 79789,
+      "outcome": "FIXED",
+      "pathLabel": "100 × Shard of Resolution"
+     },
+     {
+      "page": "Enormous Chest of Legendary Shards#recipe9",
+      "outputItemId": 79789,
+      "outcome": "FIXED",
+      "pathLabel": "100 × Shard of Call of the Void"
+     },
+     {
+      "page": "Enormous Chest of Legendary Shards#recipe10",
+      "outputItemId": 79789,
+      "outcome": "FIXED",
+      "pathLabel": "100 × Shard of Tlehco"
+     },
+     {
+      "page": "Enormous Chest of Legendary Shards#recipe11",
+      "outputItemId": 79789,
+      "outcome": "FIXED",
+      "pathLabel": "100 × Shard of Spero"
+     },
+     {
+      "page": "Enormous Chest of Legendary Shards#recipe12",
+      "outputItemId": 79789,
+      "outcome": "FIXED",
+      "pathLabel": "100 × Shard of Exitare"
+     }
+    ],
+    "sameIngredientsElsewhere": [],
+    "otherTilesSameName": []
+   },
+   {
+    "page": "Enormous Chest of Legendary Shards#recipe10",
+    "served": {
+     "name": "Enormous Chest of Legendary Shards",
+     "category": "OTHER",
+     "outcome": "FIXED",
+     "outputCount": 1,
+     "expectedMean": null,
+     "expectedMax": null,
+     "detailLayout": "COMPACT",
+     "pathLabel": "100 × Shard of Tlehco",
+     "possibleOutputs": [],
+     "categoryIngredients": [],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Enormous_Chest_of_Legendary_Shards"
+    },
+    "ingredientIdsEmpty": false,
+    "wikiLinkTarget": "Enormous Chest of Legendary Shards",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [
+     {
+      "page": "Enormous Chest of Legendary Shards#recipe1",
+      "outputItemId": 79789,
+      "outcome": "FIXED",
+      "pathLabel": "100 × Shard of Endeavor"
+     },
+     {
+      "page": "Enormous Chest of Legendary Shards#recipe2",
+      "outputItemId": 79789,
+      "outcome": "FIXED",
+      "pathLabel": "100 × Shard of Friendship"
+     },
+     {
+      "page": "Enormous Chest of Legendary Shards#recipe3",
+      "outputItemId": 79789,
+      "outcome": "FIXED",
+      "pathLabel": "100 × Shard o' War"
+     },
+     {
+      "page": "Enormous Chest of Legendary Shards#recipe4",
+      "outputItemId": 79789,
+      "outcome": "FIXED",
+      "pathLabel": "100 × Shard of Liturgy"
+     },
+     {
+      "page": "Enormous Chest of Legendary Shards#recipe5",
+      "outputItemId": 79789,
+      "outcome": "FIXED",
+      "pathLabel": "100 × Shard of the Crown"
+     },
+     {
+      "page": "Enormous Chest of Legendary Shards#recipe6",
+      "outputItemId": 79789,
+      "outcome": "FIXED",
+      "pathLabel": "100 × Shard of Arah"
+     },
+     {
+      "page": "Enormous Chest of Legendary Shards#recipe7",
+      "outputItemId": 79789,
+      "outcome": "FIXED",
+      "pathLabel": "100 × Shard of the Dark Arts"
+     },
+     {
+      "page": "Enormous Chest of Legendary Shards#recipe8",
+      "outputItemId": 79789,
+      "outcome": "FIXED",
+      "pathLabel": "100 × Shard of Resolution"
+     },
+     {
+      "page": "Enormous Chest of Legendary Shards#recipe9",
+      "outputItemId": 79789,
+      "outcome": "FIXED",
+      "pathLabel": "100 × Shard of Call of the Void"
+     },
+     {
+      "page": "Enormous Chest of Legendary Shards#recipe10",
+      "outputItemId": 79789,
+      "outcome": "FIXED",
+      "pathLabel": "100 × Shard of Tlehco"
+     },
+     {
+      "page": "Enormous Chest of Legendary Shards#recipe11",
+      "outputItemId": 79789,
+      "outcome": "FIXED",
+      "pathLabel": "100 × Shard of Spero"
+     },
+     {
+      "page": "Enormous Chest of Legendary Shards#recipe12",
+      "outputItemId": 79789,
+      "outcome": "FIXED",
+      "pathLabel": "100 × Shard of Exitare"
+     }
+    ],
+    "sameIngredientsElsewhere": [],
+    "otherTilesSameName": []
+   },
+   {
+    "page": "Enormous Chest of Legendary Shards#recipe11",
+    "served": {
+     "name": "Enormous Chest of Legendary Shards",
+     "category": "OTHER",
+     "outcome": "FIXED",
+     "outputCount": 1,
+     "expectedMean": null,
+     "expectedMax": null,
+     "detailLayout": "COMPACT",
+     "pathLabel": "100 × Shard of Spero",
+     "possibleOutputs": [],
+     "categoryIngredients": [],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Enormous_Chest_of_Legendary_Shards"
+    },
+    "ingredientIdsEmpty": false,
+    "wikiLinkTarget": "Enormous Chest of Legendary Shards",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [
+     {
+      "page": "Enormous Chest of Legendary Shards#recipe1",
+      "outputItemId": 79789,
+      "outcome": "FIXED",
+      "pathLabel": "100 × Shard of Endeavor"
+     },
+     {
+      "page": "Enormous Chest of Legendary Shards#recipe2",
+      "outputItemId": 79789,
+      "outcome": "FIXED",
+      "pathLabel": "100 × Shard of Friendship"
+     },
+     {
+      "page": "Enormous Chest of Legendary Shards#recipe3",
+      "outputItemId": 79789,
+      "outcome": "FIXED",
+      "pathLabel": "100 × Shard o' War"
+     },
+     {
+      "page": "Enormous Chest of Legendary Shards#recipe4",
+      "outputItemId": 79789,
+      "outcome": "FIXED",
+      "pathLabel": "100 × Shard of Liturgy"
+     },
+     {
+      "page": "Enormous Chest of Legendary Shards#recipe5",
+      "outputItemId": 79789,
+      "outcome": "FIXED",
+      "pathLabel": "100 × Shard of the Crown"
+     },
+     {
+      "page": "Enormous Chest of Legendary Shards#recipe6",
+      "outputItemId": 79789,
+      "outcome": "FIXED",
+      "pathLabel": "100 × Shard of Arah"
+     },
+     {
+      "page": "Enormous Chest of Legendary Shards#recipe7",
+      "outputItemId": 79789,
+      "outcome": "FIXED",
+      "pathLabel": "100 × Shard of the Dark Arts"
+     },
+     {
+      "page": "Enormous Chest of Legendary Shards#recipe8",
+      "outputItemId": 79789,
+      "outcome": "FIXED",
+      "pathLabel": "100 × Shard of Resolution"
+     },
+     {
+      "page": "Enormous Chest of Legendary Shards#recipe9",
+      "outputItemId": 79789,
+      "outcome": "FIXED",
+      "pathLabel": "100 × Shard of Call of the Void"
+     },
+     {
+      "page": "Enormous Chest of Legendary Shards#recipe10",
+      "outputItemId": 79789,
+      "outcome": "FIXED",
+      "pathLabel": "100 × Shard of Tlehco"
+     },
+     {
+      "page": "Enormous Chest of Legendary Shards#recipe11",
+      "outputItemId": 79789,
+      "outcome": "FIXED",
+      "pathLabel": "100 × Shard of Spero"
+     },
+     {
+      "page": "Enormous Chest of Legendary Shards#recipe12",
+      "outputItemId": 79789,
+      "outcome": "FIXED",
+      "pathLabel": "100 × Shard of Exitare"
+     }
+    ],
+    "sameIngredientsElsewhere": [],
+    "otherTilesSameName": []
+   },
+   {
+    "page": "Enormous Chest of Legendary Shards#recipe12",
+    "served": {
+     "name": "Enormous Chest of Legendary Shards",
+     "category": "OTHER",
+     "outcome": "FIXED",
+     "outputCount": 1,
+     "expectedMean": null,
+     "expectedMax": null,
+     "detailLayout": "COMPACT",
+     "pathLabel": "100 × Shard of Exitare",
+     "possibleOutputs": [],
+     "categoryIngredients": [],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Enormous_Chest_of_Legendary_Shards"
+    },
+    "ingredientIdsEmpty": false,
+    "wikiLinkTarget": "Enormous Chest of Legendary Shards",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [
+     {
+      "page": "Enormous Chest of Legendary Shards#recipe1",
+      "outputItemId": 79789,
+      "outcome": "FIXED",
+      "pathLabel": "100 × Shard of Endeavor"
+     },
+     {
+      "page": "Enormous Chest of Legendary Shards#recipe2",
+      "outputItemId": 79789,
+      "outcome": "FIXED",
+      "pathLabel": "100 × Shard of Friendship"
+     },
+     {
+      "page": "Enormous Chest of Legendary Shards#recipe3",
+      "outputItemId": 79789,
+      "outcome": "FIXED",
+      "pathLabel": "100 × Shard o' War"
+     },
+     {
+      "page": "Enormous Chest of Legendary Shards#recipe4",
+      "outputItemId": 79789,
+      "outcome": "FIXED",
+      "pathLabel": "100 × Shard of Liturgy"
+     },
+     {
+      "page": "Enormous Chest of Legendary Shards#recipe5",
+      "outputItemId": 79789,
+      "outcome": "FIXED",
+      "pathLabel": "100 × Shard of the Crown"
+     },
+     {
+      "page": "Enormous Chest of Legendary Shards#recipe6",
+      "outputItemId": 79789,
+      "outcome": "FIXED",
+      "pathLabel": "100 × Shard of Arah"
+     },
+     {
+      "page": "Enormous Chest of Legendary Shards#recipe7",
+      "outputItemId": 79789,
+      "outcome": "FIXED",
+      "pathLabel": "100 × Shard of the Dark Arts"
+     },
+     {
+      "page": "Enormous Chest of Legendary Shards#recipe8",
+      "outputItemId": 79789,
+      "outcome": "FIXED",
+      "pathLabel": "100 × Shard of Resolution"
+     },
+     {
+      "page": "Enormous Chest of Legendary Shards#recipe9",
+      "outputItemId": 79789,
+      "outcome": "FIXED",
+      "pathLabel": "100 × Shard of Call of the Void"
+     },
+     {
+      "page": "Enormous Chest of Legendary Shards#recipe10",
+      "outputItemId": 79789,
+      "outcome": "FIXED",
+      "pathLabel": "100 × Shard of Tlehco"
+     },
+     {
+      "page": "Enormous Chest of Legendary Shards#recipe11",
+      "outputItemId": 79789,
+      "outcome": "FIXED",
+      "pathLabel": "100 × Shard of Spero"
+     },
+     {
+      "page": "Enormous Chest of Legendary Shards#recipe12",
+      "outputItemId": 79789,
+      "outcome": "FIXED",
+      "pathLabel": "100 × Shard of Exitare"
+     }
+    ],
+    "sameIngredientsElsewhere": [],
+    "otherTilesSameName": []
+   }
+  ]
+ },
+ {
+  "unit": "Elder Wood Plank [MATERIALS]",
+  "recipes": [
+   {
+    "page": "Elder Wood Plank#recipe2",
+    "served": {
+     "name": "Elder Wood Plank",
+     "category": "MATERIALS",
+     "outcome": "EXPECTED",
+     "outputCount": 40,
+     "expectedMean": "86.34",
+     "expectedMax": 190,
+     "detailLayout": "COMPACT",
+     "pathLabel": null,
+     "possibleOutputs": [],
+     "categoryIngredients": [],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Elder_Wood_Plank"
+    },
+    "ingredientIdsEmpty": true,
+    "wikiLinkTarget": "Elder Wood Plank",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [],
+    "sameIngredientsElsewhere": [],
+    "otherTilesSameName": []
+   }
+  ]
+ },
+ {
+  "unit": "Charged Fragment [MATERIALS]",
+  "recipes": [
+   {
+    "page": "Charged Fragment#recipe1",
+    "served": {
+     "name": "Charged Fragment",
+     "category": "MATERIALS",
+     "outcome": "FIXED",
+     "outputCount": 1,
+     "expectedMean": null,
+     "expectedMax": null,
+     "detailLayout": "COMPACT",
+     "pathLabel": "2 × Charged Sliver + Bottle of Elonian Wine",
+     "possibleOutputs": [],
+     "categoryIngredients": [],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Charged_Fragment"
+    },
+    "ingredientIdsEmpty": false,
+    "wikiLinkTarget": "Charged Fragment",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [
+     {
+      "page": "Charged Fragment#recipe1",
+      "outputItemId": 24302,
+      "outcome": "FIXED",
+      "pathLabel": "2 × Charged Sliver + Bottle of Elonian Wine"
+     },
+     {
+      "page": "Charged Fragment#recipe2",
+      "outputItemId": 24302,
+      "outcome": "FIXED",
+      "pathLabel": "8 × Charged Sliver + Mystic Binding Agent"
+     }
+    ],
+    "sameIngredientsElsewhere": [],
+    "otherTilesSameName": []
+   },
+   {
+    "page": "Charged Fragment#recipe2",
+    "served": {
+     "name": "Charged Fragment",
+     "category": "MATERIALS",
+     "outcome": "FIXED",
+     "outputCount": 4,
+     "expectedMean": null,
+     "expectedMax": null,
+     "detailLayout": "COMPACT",
+     "pathLabel": "8 × Charged Sliver + Mystic Binding Agent",
+     "possibleOutputs": [],
+     "categoryIngredients": [],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Charged_Fragment"
+    },
+    "ingredientIdsEmpty": false,
+    "wikiLinkTarget": "Charged Fragment",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [
+     {
+      "page": "Charged Fragment#recipe1",
+      "outputItemId": 24302,
+      "outcome": "FIXED",
+      "pathLabel": "2 × Charged Sliver + Bottle of Elonian Wine"
+     },
+     {
+      "page": "Charged Fragment#recipe2",
+      "outputItemId": 24302,
+      "outcome": "FIXED",
+      "pathLabel": "8 × Charged Sliver + Mystic Binding Agent"
+     }
+    ],
+    "sameIngredientsElsewhere": [],
+    "otherTilesSameName": []
+   }
+  ]
+ },
+ {
+  "unit": "Potent Venom Sac [MATERIALS]",
+  "recipes": [
+   {
+    "page": "Potent Venom Sac#recipe1",
+    "served": {
+     "name": "Potent Venom Sac",
+     "category": "MATERIALS",
+     "outcome": "EXPECTED",
+     "outputCount": 7,
+     "expectedMean": "18.51",
+     "expectedMax": 40,
+     "detailLayout": "COMPACT",
+     "pathLabel": null,
+     "possibleOutputs": [],
+     "categoryIngredients": [],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Potent_Venom_Sac"
+    },
+    "ingredientIdsEmpty": true,
+    "wikiLinkTarget": "Potent Venom Sac",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [],
+    "sameIngredientsElsewhere": [],
+    "otherTilesSameName": []
+   }
+  ]
+ },
+ {
+  "unit": "Glacial Shard [MATERIALS]",
+  "recipes": [
+   {
+    "page": "Glacial Shard#recipe1",
+    "served": {
+     "name": "Glacial Shard",
+     "category": "MATERIALS",
+     "outcome": "FIXED",
+     "outputCount": 1,
+     "expectedMean": null,
+     "expectedMax": null,
+     "detailLayout": "COMPACT",
+     "pathLabel": "2 × Glacial Fragment + Bottle of Elonian Wine",
+     "possibleOutputs": [],
+     "categoryIngredients": [],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Glacial_Shard"
+    },
+    "ingredientIdsEmpty": false,
+    "wikiLinkTarget": "Glacial Shard",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [
+     {
+      "page": "Glacial Shard#recipe1",
+      "outputItemId": 24318,
+      "outcome": "FIXED",
+      "pathLabel": "2 × Glacial Fragment + Bottle of Elonian Wine"
+     },
+     {
+      "page": "Glacial Shard#recipe2",
+      "outputItemId": 24318,
+      "outcome": "FIXED",
+      "pathLabel": "6 × Glacial Fragment + Mystic Binding Agent"
+     }
+    ],
+    "sameIngredientsElsewhere": [],
+    "otherTilesSameName": []
+   },
+   {
+    "page": "Glacial Shard#recipe2",
+    "served": {
+     "name": "Glacial Shard",
+     "category": "MATERIALS",
+     "outcome": "FIXED",
+     "outputCount": 3,
+     "expectedMean": null,
+     "expectedMax": null,
+     "detailLayout": "COMPACT",
+     "pathLabel": "6 × Glacial Fragment + Mystic Binding Agent",
+     "possibleOutputs": [],
+     "categoryIngredients": [],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Glacial_Shard"
+    },
+    "ingredientIdsEmpty": false,
+    "wikiLinkTarget": "Glacial Shard",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [
+     {
+      "page": "Glacial Shard#recipe1",
+      "outputItemId": 24318,
+      "outcome": "FIXED",
+      "pathLabel": "2 × Glacial Fragment + Bottle of Elonian Wine"
+     },
+     {
+      "page": "Glacial Shard#recipe2",
+      "outputItemId": 24318,
+      "outcome": "FIXED",
+      "pathLabel": "6 × Glacial Fragment + Mystic Binding Agent"
+     }
+    ],
+    "sameIngredientsElsewhere": [],
+    "otherTilesSameName": []
+   }
+  ]
+ },
+ {
+  "unit": "Platinum Ingot [MATERIALS]",
+  "recipes": [
+   {
+    "page": "Platinum Ingot#recipe2",
+    "served": {
+     "name": "Platinum Ingot",
+     "category": "MATERIALS",
+     "outcome": "EXPECTED",
+     "outputCount": 40,
+     "expectedMean": "86.34",
+     "expectedMax": 200,
+     "detailLayout": "COMPACT",
+     "pathLabel": null,
+     "possibleOutputs": [],
+     "categoryIngredients": [],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Platinum_Ingot"
+    },
+    "ingredientIdsEmpty": true,
+    "wikiLinkTarget": "Platinum Ingot",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [],
+    "sameIngredientsElsewhere": [],
+    "otherTilesSameName": []
+   }
+  ]
+ },
+ {
+  "unit": "Symbol of Control [MATERIALS]",
+  "recipes": [
+   {
+    "page": "Symbol of Control#recipe1",
+    "served": {
+     "name": "Symbol of Control",
+     "category": "MATERIALS",
+     "outcome": "RANDOM_ITEM",
+     "outputCount": 1,
+     "expectedMean": null,
+     "expectedMax": null,
+     "detailLayout": "COMPACT",
+     "pathLabel": null,
+     "possibleOutputs": [
+      {
+       "itemId": 89098,
+       "name": "Symbol of Control",
+       "iconUrl": "/api/items/89098/icon/8fdd0f4932aadd670df2f99a63648367ec8c11938b9dca6072a78cdbb2137013.png",
+       "wikiUrl": "https://wiki.guildwars2.com/wiki/Symbol_of_Control"
+      },
+      {
+       "itemId": 89141,
+       "name": "Symbol of Enhancement",
+       "iconUrl": "/api/items/89141/icon/5b3ea5b554061cdd62a3e4f1398d59936df9f41aab733f4695d26d63e0058dfd.png",
+       "wikiUrl": "https://wiki.guildwars2.com/wiki/Symbol_of_Enhancement"
+      },
+      {
+       "itemId": 89182,
+       "name": "Symbol of Pain",
+       "iconUrl": "/api/items/89182/icon/334dfce4e47d9549c472a58f417d1370d6ba60a5fd8eb5e249ac2fbc55772d35.png",
+       "wikiUrl": "https://wiki.guildwars2.com/wiki/Symbol_of_Pain"
+      }
+     ],
+     "categoryIngredients": [
+      "Symbol (ingredient)"
+     ],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Symbol_of_Control"
+    },
+    "ingredientIdsEmpty": false,
+    "wikiLinkTarget": "Symbol of Control",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [],
+    "sameIngredientsElsewhere": [
+     "Charm of Brilliance#recipe1"
+    ],
+    "otherTilesSameName": []
+   }
+  ]
+ },
+ {
+  "unit": "Iron Ore [MATERIALS]",
+  "recipes": [
+   {
+    "page": "Iron Ore#recipe1",
+    "served": {
+     "name": "Iron Ore",
+     "category": "MATERIALS",
+     "outcome": "EXPECTED",
+     "outputCount": 40,
+     "expectedMean": "86.34",
+     "expectedMax": 200,
+     "detailLayout": "COMPACT",
+     "pathLabel": null,
+     "possibleOutputs": [],
+     "categoryIngredients": [],
+     "wikiUrl": "https://wiki.guildwars2.com/wiki/Iron_Ore"
+    },
+    "ingredientIdsEmpty": true,
+    "wikiLinkTarget": "Iron Ore",
+    "wikiLinkMatchesPage": true,
+    "dropdownSiblings": [],
+    "sameIngredientsElsewhere": [],
+    "otherTilesSameName": []
+   }
+  ]
+ }
+]

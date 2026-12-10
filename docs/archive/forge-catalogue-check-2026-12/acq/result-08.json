@@ -1,0 +1,267 @@
+[
+ {
+  "itemId": 67013,
+  "name": "Box of Captured Light",
+  "kind": "OTHER",
+  "summary": "Found in the Forsaken Fortune mini-dungeon (Dredgehaunt Cliffs) after using the Ray of Light",
+  "vendor": null,
+  "discontinued": null,
+  "wikiPage": "https://wiki.guildwars2.com/wiki/Box_of_Captured_Light"
+ },
+ {
+  "itemId": 67017,
+  "name": "Heart of the Destroyer",
+  "kind": "OTHER",
+  "summary": "Interact with the Heart of the Destroyer over the lava at Maelstrom's Core, Mount Maelstrom",
+  "vendor": null,
+  "discontinued": null,
+  "wikiPage": "https://wiki.guildwars2.com/wiki/Heart_of_the_Destroyer"
+ },
+ {
+  "itemId": 67116,
+  "name": "Glorious Hero's Cap",
+  "kind": "CONTAINER",
+  "summary": "Choice from Glorious Victor's Armor Box, sold by Harald (Hall of Memories) for 10 PvP Tournament Vouchers",
+  "vendor": [
+   {
+    "name": "Harald (Glorious Victor's Armor Box)",
+    "cost": [
+     {
+      "count": 10,
+      "currency": "PvP Tournament Voucher"
+     }
+    ]
+   }
+  ],
+  "discontinued": null,
+  "wikiPage": "https://wiki.guildwars2.com/wiki/Glorious_Hero's_Cap"
+ },
+ {
+  "itemId": 67119,
+  "name": "Glorious Hero's Legguards",
+  "kind": "CONTAINER",
+  "summary": "Choice from Glorious Victor's Armor Box, sold by Harald (Hall of Memories) for 10 PvP Tournament Vouchers",
+  "vendor": [
+   {
+    "name": "Harald (Glorious Victor's Armor Box)",
+    "cost": [
+     {
+      "count": 10,
+      "currency": "PvP Tournament Voucher"
+     }
+    ]
+   }
+  ],
+  "discontinued": null,
+  "wikiPage": "https://wiki.guildwars2.com/wiki/Glorious_Hero's_Legguards"
+ },
+ {
+  "itemId": 67120,
+  "name": "Glorious Hero's Shoulderguards",
+  "kind": "CONTAINER",
+  "summary": "Choice from Glorious Victor's Armor Box, sold by Harald (Hall of Memories) for 10 PvP Tournament Vouchers",
+  "vendor": [
+   {
+    "name": "Harald (Glorious Victor's Armor Box)",
+    "cost": [
+     {
+      "count": 10,
+      "currency": "PvP Tournament Voucher"
+     }
+    ]
+   }
+  ],
+  "discontinued": null,
+  "wikiPage": "https://wiki.guildwars2.com/wiki/Glorious_Hero's_Shoulderguards"
+ },
+ {
+  "itemId": 67121,
+  "name": "Glorious Hero's Wristplates",
+  "kind": "CONTAINER",
+  "summary": "Choice from Glorious Victor's Armor Box, sold by Harald (Hall of Memories) for 10 PvP Tournament Vouchers",
+  "vendor": [
+   {
+    "name": "Harald (Glorious Victor's Armor Box)",
+    "cost": [
+     {
+      "count": 10,
+      "currency": "PvP Tournament Voucher"
+     }
+    ]
+   }
+  ],
+  "discontinued": null,
+  "wikiPage": "https://wiki.guildwars2.com/wiki/Glorious_Hero's_Wristplates"
+ },
+ {
+  "itemId": 67122,
+  "name": "Glorious Hero's Brigandine",
+  "kind": "CONTAINER",
+  "summary": "Choice from Glorious Victor's Armor Box, sold by Harald (Hall of Memories) for 10 PvP Tournament Vouchers",
+  "vendor": [
+   {
+    "name": "Harald (Glorious Victor's Armor Box)",
+    "cost": [
+     {
+      "count": 10,
+      "currency": "PvP Tournament Voucher"
+     }
+    ]
+   }
+  ],
+  "discontinued": null,
+  "wikiPage": "https://wiki.guildwars2.com/wiki/Glorious_Hero's_Brigandine"
+ },
+ {
+  "itemId": 67123,
+  "name": "Glorious Hero's Shinplates",
+  "kind": "CONTAINER",
+  "summary": "Choice from Glorious Victor's Armor Box, sold by Harald (Hall of Memories) for 10 PvP Tournament Vouchers",
+  "vendor": [
+   {
+    "name": "Harald (Glorious Victor's Armor Box)",
+    "cost": [
+     {
+      "count": 10,
+      "currency": "PvP Tournament Voucher"
+     }
+    ]
+   }
+  ],
+  "discontinued": null,
+  "wikiPage": "https://wiki.guildwars2.com/wiki/Glorious_Hero's_Shinplates"
+ },
+ {
+  "itemId": 67124,
+  "name": "Glorious Hero's Epaulets",
+  "kind": "CONTAINER",
+  "summary": "Choice from Glorious Victor's Armor Box, sold by Harald (Hall of Memories) for 10 PvP Tournament Vouchers",
+  "vendor": [
+   {
+    "name": "Harald (Glorious Victor's Armor Box)",
+    "cost": [
+     {
+      "count": 10,
+      "currency": "PvP Tournament Voucher"
+     }
+    ]
+   }
+  ],
+  "discontinued": null,
+  "wikiPage": "https://wiki.guildwars2.com/wiki/Glorious_Hero's_Epaulets"
+ },
+ {
+  "itemId": 67125,
+  "name": "Glorious Hero's Leggings",
+  "kind": "CONTAINER",
+  "summary": "Choice from Glorious Victor's Armor Box, sold by Harald (Hall of Memories) for 10 PvP Tournament Vouchers",
+  "vendor": [
+   {
+    "name": "Harald (Glorious Victor's Armor Box)",
+    "cost": [
+     {
+      "count": 10,
+      "currency": "PvP Tournament Voucher"
+     }
+    ]
+   }
+  ],
+  "discontinued": null,
+  "wikiPage": "https://wiki.guildwars2.com/wiki/Glorious_Hero's_Leggings"
+ },
+ {
+  "itemId": 67126,
+  "name": "Glorious Hero's Crown",
+  "kind": "CONTAINER",
+  "summary": "Choice from Glorious Victor's Armor Box, sold by Harald (Hall of Memories) for 10 PvP Tournament Vouchers",
+  "vendor": [
+   {
+    "name": "Harald (Glorious Victor's Armor Box)",
+    "cost": [
+     {
+      "count": 10,
+      "currency": "PvP Tournament Voucher"
+     }
+    ]
+   }
+  ],
+  "discontinued": null,
+  "wikiPage": "https://wiki.guildwars2.com/wiki/Glorious_Hero's_Crown"
+ },
+ {
+  "itemId": 67127,
+  "name": "Glorious Hero's Armguards",
+  "kind": "CONTAINER",
+  "summary": "Choice from Glorious Victor's Armor Box, sold by Harald (Hall of Memories) for 10 PvP Tournament Vouchers",
+  "vendor": [
+   {
+    "name": "Harald (Glorious Victor's Armor Box)",
+    "cost": [
+     {
+      "count": 10,
+      "currency": "PvP Tournament Voucher"
+     }
+    ]
+   }
+  ],
+  "discontinued": null,
+  "wikiPage": "https://wiki.guildwars2.com/wiki/Glorious_Hero's_Armguards"
+ },
+ {
+  "itemId": 67129,
+  "name": "Glorious Hero's Raiment",
+  "kind": "CONTAINER",
+  "summary": "Choice from Glorious Victor's Armor Box, sold by Harald (Hall of Memories) for 10 PvP Tournament Vouchers",
+  "vendor": [
+   {
+    "name": "Harald (Glorious Victor's Armor Box)",
+    "cost": [
+     {
+      "count": 10,
+      "currency": "PvP Tournament Voucher"
+     }
+    ]
+   }
+  ],
+  "discontinued": null,
+  "wikiPage": "https://wiki.guildwars2.com/wiki/Glorious_Hero's_Raiment"
+ },
+ {
+  "itemId": 67130,
+  "name": "Glorious Hero's Footgear",
+  "kind": "CONTAINER",
+  "summary": "Choice from Glorious Victor's Armor Box, sold by Harald (Hall of Memories) for 10 PvP Tournament Vouchers",
+  "vendor": [
+   {
+    "name": "Harald (Glorious Victor's Armor Box)",
+    "cost": [
+     {
+      "count": 10,
+      "currency": "PvP Tournament Voucher"
+     }
+    ]
+   }
+  ],
+  "discontinued": null,
+  "wikiPage": "https://wiki.guildwars2.com/wiki/Glorious_Hero's_Footgear"
+ },
+ {
+  "itemId": 67132,
+  "name": "Glorious Hero's Gauntlets",
+  "kind": "CONTAINER",
+  "summary": "Choice from Glorious Victor's Armor Box, sold by Harald (Hall of Memories) for 10 PvP Tournament Vouchers",
+  "vendor": [
+   {
+    "name": "Harald (Glorious Victor's Armor Box)",
+    "cost": [
+     {
+      "count": 10,
+      "currency": "PvP Tournament Voucher"
+     }
+    ]
+   }
+  ],
+  "discontinued": null,
+  "wikiPage": "https://wiki.guildwars2.com/wiki/Glorious_Hero's_Gauntlets"
+ }
+]
