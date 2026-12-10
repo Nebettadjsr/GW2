@@ -689,29 +689,70 @@ def achievement_requirements(achievement, body, linked, ids_by_name):
     return [{"itemId": ids_by_name.get(n), "name": n, "count": c, "link": l, "icon": i} for n, l, i, c in found]
 
 
-def vendor_entries(sections):
-    entries = []
-    for sid, part in sections:
-        if sid not in (None, "Sold_by"):
+def cost_parts(cell):
+    """[{count, name, link, icon}] of a cost cell: the number before each currency icon anchor (1 when there is none)."""
+    cost, last = [], 0
+    for m in ANCHOR.finditer(cell):
+        if "<img" not in m.group(3):
             continue
-        for table in re.findall(r'<table class="[^"]*\bnpc\b.*?</table>', part, re.S):
-            for row in re.findall(r"<tr>(.*?)</tr>", table, re.S):
-                cells = re.findall(r"<td[^>]*>(.*?)</td>", row, re.S)
-                if len(cells) < 2:
-                    continue
-                vendor = named_anchors(cells[0])
-                cost, last = [], 0
-                for m in ANCHOR.finditer(cells[-1]):
-                    if "<img" not in m.group(3):
-                        continue
-                    number = re.findall(r"\d[\d,]*", text_of(cells[-1][last:m.start()]))
-                    cost.append({"count": int(number[-1].replace(",", "")) if number else 1, "name": html.unescape(m.group(2)),
-                                 "link": WIKI + m.group(1), "icon": first_icon(m.group(3))})
-                    last = m.end()
-                entry = acquisition_entry("VENDOR", vendor[0][0], vendor[0][1], first_icon(cells[0]), cost=cost) if vendor and cost else None
-                if entry and entry not in entries:
-                    entries.append(entry)
+        number = re.findall(r"\d[\d,]*", text_of(cell[last:m.start()]))
+        cost.append({"count": int(number[-1].replace(",", "")) if number else 1, "name": html.unescape(m.group(2)),
+                     "link": WIKI + m.group(1), "icon": first_icon(m.group(3))})
+        last = m.end()
+    return cost
+
+
+def vendor_name(cell):
+    """(name, link) of the vendor cell: its text anchor, else (image-only anchor) the anchor title; None without any anchor."""
+    named = named_anchors(cell)
+    if named:
+        return named[0]
+    anchors = titled(cell)
+    return (anchors[0][0], anchors[0][1]) if anchors else None
+
+
+def table_vendor_entries(part):
+    """VENDOR entries of the "npc" tables of one section. The columns are found by their header ("Vendor", "Cost..."); a table without
+    both is skipped, as are "gray" rows (vendor currently unavailable) and self-exchange rows (the vendor link is also a cost link)."""
+    entries = []
+    for table in re.findall(r'<table class="[^"]*\bnpc\b.*?</table>', part, re.S):
+        rows = re.findall(r"<tr([^>]*)>(.*?)</tr>", table, re.S)
+        headers = [text_of(h) for h in re.findall(r"<th[^>]*>(.*?)</th>", rows[0][1], re.S)] if rows else []
+        vendor_col = headers.index("Vendor") if "Vendor" in headers else None
+        cost_col = next((i for i, h in enumerate(headers) if h.startswith("Cost")), None)
+        if vendor_col is None or cost_col is None:
+            continue
+        for attrs, row in rows[1:]:
+            cells = re.findall(r"<td[^>]*>(.*?)</td>", row, re.S)
+            if 'class="gray"' in attrs or len(cells) <= max(vendor_col, cost_col):
+                continue
+            vendor, cost = vendor_name(cells[vendor_col]), cost_parts(cells[cost_col])
+            if not vendor or not cost or vendor[1].split("#")[0] in {c["link"] for c in cost}:
+                continue
+            entry = acquisition_entry("VENDOR", vendor[0], vendor[1], first_icon(cells[vendor_col]), cost=cost)
+            if entry not in entries:
+                entries.append(entry)
     return entries
+
+
+def merchant_entries(part):
+    """One "Merchant" VENDOR entry for a list item that links the Merchant page and names a price ("Any merchant ... for 15 36")."""
+    for item in re.findall(r"<li>(.*?)</li>", part, re.S):
+        price = re.search(r'<span class="price".*', item, re.S)
+        if 'href="/wiki/Merchant"' in item and price:
+            coins = [c for c in cost_parts(price.group(0)) if c["name"].endswith(" coin")]
+            if coins:
+                return [acquisition_entry("VENDOR", "Merchant", WIKI + "/wiki/Merchant", cost=coins)]
+    return []
+
+
+def vendor_entries(sections):
+    merchant, tables = [], []
+    for sid, part in sections:
+        if sid in (None, "Sold_by"):
+            merchant += merchant_entries(part)
+            tables += [e for e in table_vendor_entries(part) if e not in tables]
+    return merchant[:1] + tables
 
 
 def crafting_entries(section, title):

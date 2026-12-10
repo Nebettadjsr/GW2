@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Offline checks for generate_catalog.py (no network):  python3 backend/tools/mystic-forge/test_generate_catalog.py"""
-import os, sys, tempfile, unittest
+import os, re, sys, tempfile, unittest
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import generate_catalog as g
 
@@ -500,6 +500,52 @@ class Acquisition(unittest.TestCase):
         self.assertEqual(entries[0]["name"], "Miyani")
         self.assertEqual(entries[0]["cost"], [{"count": 50, "name": "Spirit Shard", "link": "https://wiki.guildwars2.com/wiki/Spirit_Shard",
                                                "icon": "https://wiki.guildwars2.com/images/6/63/Spirit_Shard.png"}])
+
+    def vendors(self, key):
+        return [e for e in self.classify(key) if e["kind"] == "VENDOR"]
+
+    def test_vendor_and_cost_are_read_by_column_header_not_first_and_last_cell(self):
+        (entry,) = self.classify("73381")
+        self.assertEqual((entry["kind"], entry["name"]), ("VENDOR", "INFUZ-5959"))
+        self.assertEqual([(c["count"], c["name"]) for c in entry["cost"]], [(24, "Silver coin")])
+
+    def test_item_level_first_table_with_attribute_rows_names_the_real_vendor_and_karma_cost(self):
+        entries = [e for e in self.vendors("23043") if e["name"] != "Merchant"]
+        self.assertEqual(entries[0]["name"], "Cin Fursarai")
+        self.assertEqual([(c["count"], c["name"]) for c in entries[0]["cost"]], [(5600, "Karma")])
+        self.assertGreater(len(entries), 1)  # the <tr class=""> rows after the first one are read too
+
+    def test_vendor_with_an_image_only_anchor_is_named_by_the_anchor_title_never_by_the_currency(self):
+        html = self.snap["items"]["95197"]["html"]
+        image_only = re.sub(r'</span> <a href="[^"]*" title="Black Lion Chest Merchant">Black Lion Chest Merchant</a>', "</span>", html)
+        self.assertNotEqual(image_only, html)
+        for page in (html, image_only):
+            (entry,) = g.classify_acquisition("Mini Red Shiba Inu", page, {}, {})
+            self.assertEqual((entry["kind"], entry["name"]), ("VENDOR", "Black Lion Chest Merchant"))
+            self.assertEqual([c["name"] for c in entry["cost"]], ["Black Lion Statuette"])
+
+    def test_prose_merchant_line_is_a_merchant_vendor_entry_with_coin_parts_ordered_first(self):
+        first = self.vendors("23043")[0]
+        self.assertEqual((first["name"], first["link"]), ("Merchant", "https://wiki.guildwars2.com/wiki/Merchant"))
+        self.assertEqual([(c["count"], c["name"]) for c in first["cost"]], [(15, "Silver coin"), (36, "Copper coin")])
+
+    def test_prose_without_a_merchant_link_or_price_is_ignored(self):
+        for li in ('<li>Any <a href="/wiki/Merchant" title="Merchant">merchant</a></li>',
+                   '<li><a href="/wiki/Zephyrite_merchant" title="Zephyrite merchant">Zephyrite merchants</a> for <span class="price">8</span></li>'):
+            (entry,) = g.classify_acquisition("X", '<h2 id="Acquisition">Acquisition</h2></div>\n<ul>%s</ul>' % li, {}, {})
+            self.assertEqual(entry["kind"], "OTHER")
+
+    def test_self_exchange_gray_and_cost_less_tables_give_no_vendor(self):
+        coin = '<a href="/wiki/Coin" title="Silver coin"><img src="/images/3/3c/Silver_coin.png"></a>'
+        chest = '<a href="/wiki/Skirmish_Chest" title="Skirmish Chest"><img src="/images/a/a1/Skirmish_Chest.png"></a>'
+        head = '<h2 id="Acquisition">Acquisition</h2></div>\n<table class="npc sortable table"><tr><th>Vendor</th><th>Cost</th></tr>'
+        rows = ('<tr><td><a href="/wiki/Skirmish_Chest#vendor1" title="Skirmish Chest">Skirmish Chest</a></td><td>1 %s</td></tr>' % chest
+                + '<tr class="gray"><td><a href="/wiki/Gone" title="Gone">Gone</a></td><td>1 %s</td></tr>' % coin)
+        (entry,) = g.classify_acquisition("X", head + rows + "</table>", {}, {})
+        self.assertEqual(entry["kind"], "OTHER")
+        costless = head.replace("<th>Cost</th>", "<th>Notes</th>") + '<tr><td><a href="/wiki/A" title="A">A</a></td><td>1 %s</td></tr></table>' % coin
+        (entry,) = g.classify_acquisition("X", costless, {}, {})
+        self.assertEqual(entry["kind"], "OTHER")
 
     def test_recipe_box_gives_disciplines_with_icons_and_level(self):
         (entry,) = self.classify("3")
