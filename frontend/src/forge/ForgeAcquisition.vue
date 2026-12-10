@@ -2,7 +2,7 @@
 import type { ForgeAcquisition } from '@/api/types'
 import { computed } from 'vue'
 import ForgeAcquisitionIcon from './ForgeAcquisitionIcon.vue'
-import { costVendor, vendorEntries } from './forgeVendors'
+import { costVendor, originText, vendorEntries } from './forgeVendors'
 
 // Display only: how an ingredient without a recipe is obtained, laid out like the wiki's acquisition cell.
 const props = defineProps<{ entries: ForgeAcquisition[]; wikiUrl?: string | null }>()
@@ -51,6 +51,9 @@ const shown = computed(() => props.entries.filter(entry => entry.kind !== 'VENDO
         <ForgeAcquisitionIcon v-for="(discipline, i) in entry.disciplines" :key="i" :src="discipline.icon" />
         <span v-if="entry.level !== null" class="numeric">{{ entry.level }} crafting</span>
       </div>
+      <div v-else-if="originText(entry)" class="acquisition-line">
+        <a :href="entry.link" target="_blank" rel="noopener noreferrer" :class="{ 'acquisition-discontinued': originText(entry)?.muted }" :title="originText(entry)?.title" data-test="forge-acquisition-origin">{{ originText(entry)?.text }}</a>
+      </div>
       <div v-else class="acquisition-line">
         <span>?</span>
         <a :href="entry.link" target="_blank" rel="noopener noreferrer">{{ entry.name }}</a>
@@ -62,5 +65,6 @@ const shown = computed(() => props.entries.filter(entry => entry.kind !== 'VENDO
 <style scoped>
 .acquisition-list { display: grid; gap: var(--space-2); list-style: none; padding: 0; margin: 0; }
 .acquisition-line { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-1); line-height: 1.35; min-width: 0; }
+.acquisition-discontinued { color: var(--color-muted); }
 .acquisition-part { display: inline-flex; align-items: center; gap: var(--space-1); }
 </style>

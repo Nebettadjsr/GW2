@@ -44,3 +44,39 @@ describe('ForgeAcquisition vendors', () => {
     expect(w.text()).toBe('Various vendors7Copper coin')
   })
 })
+
+describe('ForgeAcquisition origin text', () => {
+  const other = (extra: Partial<Entry> = {}): Entry => ({ ...vendor('Crate'), kind: 'OTHER', cost: [], ...extra })
+
+  it('shows the note as the item link and no "?"', () => {
+    const w = mount(ForgeAcquisition, { props: { entries: [other({ note: 'Opened from Fractal Weapon Crate' })] } })
+    const link = w.get('[data-test="forge-acquisition-origin"]')
+    expect(link.text()).toBe('Opened from Fractal Weapon Crate')
+    expect(link.attributes('href')).toBe('https://wiki/Crate')
+    expect(w.text()).not.toContain('?')
+  })
+
+  it('shows No longer available, muted, with the note as title', () => {
+    const w = mount(ForgeAcquisition, { props: { entries: [other({ note: 'Old event', discontinued: true })] } })
+    const link = w.get('[data-test="forge-acquisition-origin"]')
+    expect(link.text()).toBe('No longer available')
+    expect(link.attributes('title')).toBe('Old event')
+    expect(link.classes()).toContain('acquisition-discontinued')
+  })
+
+  it('shows No longer available without a title when discontinued has no note', () => {
+    const w = mount(ForgeAcquisition, { props: { entries: [other({ discontinued: true })] } })
+    expect(w.get('[data-test="forge-acquisition-origin"]').attributes('title')).toBeUndefined()
+  })
+
+  it('keeps the "?" and name link without a note', () => {
+    const w = mount(ForgeAcquisition, { props: { entries: [other({ note: null })] } })
+    expect(w.text()).toBe('?Crate')
+    expect(w.find('[data-test="forge-acquisition-origin"]').exists()).toBe(false)
+  })
+
+  it('ignores a note on other kinds', () => {
+    const w = mount(ForgeAcquisition, { props: { entries: [vendor('Miyani')].map(e => ({ ...e, note: 'x' })), wikiUrl: WIKI } })
+    expect(w.text()).toBe('Miyani16Copper coin')
+  })
+})

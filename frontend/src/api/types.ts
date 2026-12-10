@@ -1083,6 +1083,8 @@ export interface ForgeAcquisition {
   cost: { count: number; name: string; link: string; icon: string | null }[]
   disciplines: { name: string; icon: string | null }[]
   level: number | null
+  note?: string | null
+  discontinued?: boolean
 }
 
 export interface ForgeRecipeCurrency {
