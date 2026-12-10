@@ -58,7 +58,7 @@ class ForgeUnknownQuantityPlannerTest {
     }
 
     @Test
-    void discreteRecipePlansWithItsMeanAndIsNeverAProducerInsideAnotherProject() {
+    void discreteRecipeWithoutChancesIsAProducerWithItsNormalAmount() {
         Recipe discrete = Recipe.forgeWithExpectedYield(-4, OUT,
                 new ExpectedYield(new java.math.BigDecimal("10"), 10, 25, ExpectedYield.MeanSource.DISCRETE,
                         List.of(new ExpectedYield.Amount(10, null, false, false), new ExpectedYield.Amount(25, null, true, false))),
@@ -68,10 +68,32 @@ class ForgeUnknownQuantityPlannerTest {
                 Map.of(A, new PriceQuote(1, 1), OUT, new PriceQuote(10, 10)));
         assertEquals(0, new java.math.BigDecimal("30").compareTo(own.seed().grossExpectedOutput()), "3 batches x mean 10");
         assertEquals(30, own.guaranteedOutput(), "the minimum is the only guaranteed stock");
-        Recipe needsOut = new Recipe(-5, 5000, 1, 0, "", List.of(new Ingredient(OUT, 1)), List.of(), RecipeSource.MYSTIC_FORGE);
+        Recipe needsOut = new Recipe(-5, 5000, 1, 0, "", List.of(new Ingredient(OUT, 25)), List.of(), RecipeSource.MYSTIC_FORGE);
         var project = new ForgeProjectPlanner(List.of(discrete, needsOut)).plan(needsOut, 1, true,
+                ForgeProjectPlanner.Inventory.shared(Map.of(A, 3L)), ForgeProjectPlanner.Context.NONE, Map.of(), Map.of());
+        var step = project.steps().stream().filter(s -> s.recipeId() == discrete.recipeId).findFirst().orElseThrow();
+        assertEquals(3, step.crafts(), "25 needed at the normal 10 per craft, the rare amount is never counted");
+        assertEquals(30, step.outputUnits());
+    }
+
+    @Test
+    void discreteRecipeWithChancesAndTypicalRecipeAreNeverProducers() {
+        Recipe withChances = Recipe.forgeWithExpectedYield(-4, OUT,
+                new ExpectedYield(new java.math.BigDecimal("3.60"), 3, 15, ExpectedYield.MeanSource.DISCRETE,
+                        List.of(new ExpectedYield.Amount(3, new java.math.BigDecimal("0.85"), false, false),
+                                new ExpectedYield.Amount(5, new java.math.BigDecimal("0.12"), false, false),
+                                new ExpectedYield.Amount(15, new java.math.BigDecimal("0.03"), false, false))),
+                List.of(new Ingredient(A, 1)));
+        Recipe typical = Recipe.forgeWithExpectedYield(-6, SEED,
+                new ExpectedYield(new java.math.BigDecimal("45"), 45, 45, ExpectedYield.MeanSource.TYPICAL,
+                        List.of(new ExpectedYield.Amount(45, null, false, true))),
+                List.of(new Ingredient(A, 1)));
+        Recipe needsBoth = new Recipe(-5, 5000, 1, 0, "",
+                List.of(new Ingredient(OUT, 1), new Ingredient(SEED, 1)), List.of(), RecipeSource.MYSTIC_FORGE);
+        var project = new ForgeProjectPlanner(List.of(withChances, typical, needsBoth)).plan(needsBoth, 1, true,
                 ForgeProjectPlanner.Inventory.shared(Map.of()), ForgeProjectPlanner.Context.NONE, Map.of(), Map.of());
-        assertTrue(project.steps().stream().allMatch(s -> s.recipeId() == needsOut.recipeId), "acquire-leaf: " + project.steps());
+        assertTrue(project.steps().stream().allMatch(s -> s.recipeId() == needsBoth.recipeId), "acquire-leaves: " + project.steps());
         assertEquals(1, project.items().stream().filter(l -> l.itemId() == OUT).findFirst().orElseThrow().missing());
+        assertEquals(1, project.items().stream().filter(l -> l.itemId() == SEED).findFirst().orElseThrow().missing());
     }
 }
