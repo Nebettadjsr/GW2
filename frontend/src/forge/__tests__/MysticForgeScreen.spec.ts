@@ -1826,6 +1826,7 @@ describe('STORY-WEB-468 amounts, material list and craft line', () => {
         ownedItems: [{ item: item(30, 'Bolt'), count: 1, locations: ['Bank'], valueCopper: 1 }],
         tree: { ...node(940, 'Case', null), children: [node(30, 'Bolt', { disciplines: ['Tailor'], rating: 100, state })] } })
       expect(w.get('[data-test="forge-base-ingredient"] [data-test="forge-craft-line"]').text()).toBe(text)
+      expect(w.get('[data-test="forge-base-ingredient"] .base-name [data-test="forge-craft-line"]').text()).toBe(text)
       expect(w.get('[data-test="forge-owned-line"] [data-test="forge-craft-line"]').text()).toBe(text)
       w.unmount()
     }

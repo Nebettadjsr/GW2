@@ -116,9 +116,11 @@ function noteEstimate(notes: ForgeNotes): NoteEstimate {
         <li v-for="(ingredient, index) in baseIngredients" :key="`${ingredient.item.itemId}-${index}`" data-test="forge-base-ingredient">
           <span class="numeric">{{ ingredient.quantity.toLocaleString() }}</span>
           <ItemIcon :icon-url="ingredient.item.iconUrl" :item-id="ingredient.item.itemId" :size="24" />
-          <a v-if="ingredient.item.wikiUrl" :href="ingredient.item.wikiUrl" target="_blank" rel="noopener noreferrer">{{ forgeItemName(ingredient.item.name) }}</a>
-          <span v-else>{{ forgeItemName(ingredient.item.name) }}</span>
-          <small v-if="craftLine(ingredient.item.itemId)" class="muted" data-test="forge-craft-line">{{ craftLine(ingredient.item.itemId) }}</small>
+          <div class="base-name">
+            <a v-if="ingredient.item.wikiUrl" :href="ingredient.item.wikiUrl" target="_blank" rel="noopener noreferrer">{{ forgeItemName(ingredient.item.name) }}</a>
+            <span v-else>{{ forgeItemName(ingredient.item.name) }}</span>
+            <small v-if="craftLine(ingredient.item.itemId)" class="muted" data-test="forge-craft-line">{{ craftLine(ingredient.item.itemId) }}</small>
+          </div>
         </li>
         <li v-for="line in project?.categories ?? []" :key="`category-${line.name}`" class="base-category" data-test="forge-base-category"><ForgeCategoryEntry :line="line" :quantity="line.perBatch" :show-progress="false" /></li>
       </ul>
@@ -328,7 +330,7 @@ function noteEstimate(notes: ForgeNotes): NoteEstimate {
 .base-recipe li { display: grid; grid-template-columns: 3ch 24px minmax(0, 1fr); align-items: center; gap: var(--space-2); }
 .base-recipe li.base-category { display: block; }
 .base-recipe .numeric { text-align: right; }
-.base-recipe a, .base-recipe li > span:last-child { min-width: 0; overflow-wrap: anywhere; }
+.base-recipe .base-name { display: grid; min-width: 0; overflow-wrap: anywhere; }
 .costs-box { grid-area: costs; }
 .owned-box { grid-area: owned; }
 .shopping-box { grid-area: shopping; }
