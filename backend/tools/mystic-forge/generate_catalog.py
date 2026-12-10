@@ -968,7 +968,7 @@ def refresh_acquisition(facts):
     """Network capture of source/acquisition-pages.json.gz for every ingredient item without a catalogue recipe; prints the hash to pin."""
     pages, raw, name_ids = load_sources()
     item_meta = {"sha": facts["capture"]["itemMetadataSha256"], "items": json.load(gzip.open(os.path.join(SRC, "item-metadata.json.gz")))["items"]}
-    cat, _ = build(raw, pages, facts, "", "", name_ids, item_meta)
+    cat, _ = build(raw, pages, facts, "", "", name_ids, item_meta, load_corrections(os.path.join(SRC, "verified-corrections.json")))
     ids_titles = [(i, cat["items"][str(i)]["name"].replace(" ", "_")) for i in acquisition_ids(cat["recipes"])
                   if cat["items"].get(str(i), {}).get("name")]
     snapshot = capture_acquisition(ids_titles)
