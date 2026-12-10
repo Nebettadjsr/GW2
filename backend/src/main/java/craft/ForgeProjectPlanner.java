@@ -289,6 +289,15 @@ public final class ForgeProjectPlanner {
                 project.settings().reduce(), selectedNoteProducer(project, inventory, context), project.settings().daily());
     }
 
+    /** Readiness of a batch target: its root is expanded for the plan's batch count, with no owned-output credit. */
+    public ForgeMaterialProgress.Progress batchMaterialProgress(Recipe target, Inventory inventory, Context ctx,
+                                                                Map<Integer, Long> wallet, Project project) {
+        Context context = ctx == null ? Context.NONE : ctx;
+        return new ForgeMaterialProgress(producerByItem, itemCycles, selectedPromotions(project.tree())).calculate(target,
+                project.tree().needed(), inventory, context, wallet, ForgeSettings.ReduceMode.NO,
+                selectedNoteProducer(project, inventory, context), project.settings().daily(), project.batches());
+    }
+
     /** Per tree occurrence (item path from the root, tree order): whether the plan acquires it through the optional promotion. */
     private Map<List<Integer>, List<ForgeMaterialProgress.Choice>> selectedPromotions(Node tree) {
         Map<List<Integer>, List<ForgeMaterialProgress.Choice>> choices = new java.util.HashMap<>();
@@ -390,6 +399,8 @@ public final class ForgeProjectPlanner {
         return recipeTree(target, quantity, inventory, Context.NONE, wallet, includeProgress);
     }
 
+    private static final long NOT_BATCH = -1;
+
     /** Per-item acquisition uses the same binding pools and step assignees as {@link #materialProgress}. */
     public RecipePart recipeTree(Recipe target, long quantity, Inventory inventory, Context ctx,
                                  Map<Integer, Long> wallet, boolean includeProgress) {
@@ -411,7 +422,29 @@ public final class ForgeProjectPlanner {
         Map<Integer, Long> availableWallet = includeProgress && wallet != null ? new java.util.HashMap<>(wallet) : null;
         try {
             return recipePart(target, target.outputItemId, quantity, target, 0, Set.of(), false, new int[]{0}, 0,
-                    available, availableWallet, includeProgress, context, null, reduce, daily);
+                    available, availableWallet, includeProgress, context, null, reduce, daily, NOT_BATCH);
+        } catch (ArithmeticException overflow) {
+            return new RecipePart(target.outputItemId, quantity, List.of(), List.of(), null, null, false,
+                    "Quantity exceeds the supported range", 0, 0, false);
+        }
+    }
+
+    /**
+     * Material list of a batch target: the root is expanded for exactly {@code batches} batches (never as a generic
+     * expected-yield or Clover leaf), its ingredients are {@code count x batches} and a self-seed row shows only the
+     * external seed units, like the shopping list. Owned root output earns no credit. Below the root the rules are
+     * those of {@link #recipeTree}.
+     *
+     * @param quantity the plan's net guaranteed output (root row quantity)
+     */
+    public RecipePart batchRecipeTree(Recipe target, long batches, long quantity, Inventory inventory, Context ctx,
+                                      Map<Integer, Long> wallet, boolean includeProgress, ForgeSettings.DailyMode daily) {
+        Context context = ctx == null ? Context.NONE : ctx;
+        PlanState available = new PlanState(inventory.sellable(), inventory.accountBound(), inventory.characterBound());
+        Map<Integer, Long> availableWallet = includeProgress && wallet != null ? new java.util.HashMap<>(wallet) : null;
+        try {
+            return recipePart(target, target.outputItemId, quantity, target, 0, Set.of(), false, new int[]{0}, 0,
+                    available, availableWallet, includeProgress, context, null, ForgeSettings.ReduceMode.NO, daily, batches);
         } catch (ArithmeticException overflow) {
             return new RecipePart(target.outputItemId, quantity, List.of(), List.of(), null, null, false,
                     "Quantity exceeds the supported range", 0, 0, false);
@@ -422,7 +455,8 @@ public final class ForgeProjectPlanner {
                                   boolean approximate, int[] visited, long covered, PlanState available,
                                   Map<Integer, Long> availableWallet, boolean includeProgress, Context ctx,
                                   String assignee, ForgeSettings.ReduceMode reduce,
-                                  ForgeSettings.DailyMode daily) {
+                                  ForgeSettings.DailyMode daily, long rootBatches) {
+        boolean batchRoot = depth == 0 && rootBatches != NOT_BATCH;
         long acquired = 0;
         int progress = 0;
         if (includeProgress) {
@@ -438,21 +472,23 @@ public final class ForgeProjectPlanner {
                     "Recipe display limit reached", acquired, progress, covered > 0);
         }
         boolean clover = itemId == MYSTIC_CLOVER;
-        Recipe recipe = clover ? ForgeReferenceRecipes.all().getFirst().asPlanningTarget()
+        boolean genericClover = clover && !batchRoot; // a Clover reference root is expanded as its selected recipe
+        Recipe recipe = genericClover ? ForgeReferenceRecipes.all().getFirst().asPlanningTarget()
                 : selected != null ? selected : producerByItem.get(itemId);
         // A reference material stays a material; never expand a promotion into increasingly large lower tiers.
-        if (recipe != null && recipe.hasExpectedYield()) recipe = null;
+        if (recipe != null && recipe.hasExpectedYield() && !batchRoot) recipe = null;
         // An item-cycle leaf behaves like a missing producer: no crafts, currency rows, wallet debit or vendor copper.
         String cutoff = null;
         if (recipe != null && depth < 3 && !path.contains(recipe.recipeId) && itemCycles.blocks(recipe, path, root)) {
             cutoff = ItemCycles.REASON;
             recipe = null;
         }
-        Long attempts = clover ? Math.ceilDiv(mul(quantity, 100L), (long) CLOVER_PERCENT) : null;
-        long crafts = attempts != null ? attempts : recipe == null ? 0 : Math.ceilDiv(quantity, (long) recipe.outputCount);
+        Long attempts = genericClover ? Math.ceilDiv(mul(quantity, 100L), (long) CLOVER_PERCENT) : null;
+        long crafts = batchRoot ? rootBatches : attempts != null ? attempts
+                : recipe == null ? 0 : Math.ceilDiv(quantity, (long) recipe.outputCount);
         long remainingCrafts = crafts;
-        if (includeProgress) {
-            remainingCrafts = clover ? Math.ceilDiv(mul(quantity - acquired, 100L), (long) CLOVER_PERCENT)
+        if (includeProgress && !batchRoot) {
+            remainingCrafts = genericClover ? Math.ceilDiv(mul(quantity - acquired, 100L), (long) CLOVER_PERCENT)
                     : recipe == null ? 0 : Math.ceilDiv(quantity - acquired, (long) recipe.outputCount);
         }
         List<RecipeCurrency> currencies = new ArrayList<>();
@@ -473,10 +509,12 @@ public final class ForgeProjectPlanner {
                         : recipe.isMysticForge() ? assignForge(available, recipe, ctx.itemFacts())
                         : recipe.source == RecipeSource.ORDINARY ? assignOrdinary(available, ctx, recipe) : null;
                 for (Ingredient ingredient : recipe.ingredients) {
-                    children.add(recipePart(root, ingredient.itemId, mul(ingredient.count, crafts), null, depth + 1,
+                    long childQuantity = batchRoot && ingredient.itemId == itemId && recipe.selfSeedUnits() > 0
+                            ? seedExternalUnits(recipe, crafts) : mul(ingredient.count, crafts);
+                    children.add(recipePart(root, ingredient.itemId, childQuantity, null, depth + 1,
                             next, approximate || clover, visited,
                             includeProgress && !boughtDaily ? mul(ingredient.count, crafts - remainingCrafts) : 0,
-                            available, availableWallet, includeProgress && !boughtDaily, ctx, stepAssignee, reduce, daily));
+                            available, availableWallet, includeProgress && !boughtDaily, ctx, stepAssignee, reduce, daily, NOT_BATCH));
                 }
             }
         }

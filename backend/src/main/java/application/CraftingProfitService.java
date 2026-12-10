@@ -666,9 +666,12 @@ public class CraftingProfitService {
         long planQuantity = ref != null ? ref.estimatedBatchesForOutput(target)
                 : root.hasExpectedYield() ? root.expectedYield.estimatedBatchesForOutput(target, root.selfSeedUnits()) : target;
         craft.ForgeProjectPlanner.Project project = planner.plan(root, planQuantity, batchTarget, inventory, context, wallet, tp, settings);
-        craft.ForgeProjectPlanner.RecipePart recipeTree = batchTarget ? null
+        // Every project carries a material list; a batch target's is sized to its planned batch count.
+        craft.ForgeProjectPlanner.RecipePart recipeTree = batchTarget
+                ? planner.batchRecipeTree(root, planQuantity, project.tree().needed(), inventory, context, wallet, settings.useOwn(), settings.daily())
                 : planner.recipeTree(root, target, inventory, context, wallet, settings.useOwn(), settings.reduce(), settings.daily());
-        craft.ForgeMaterialProgress.Progress materialProgress = batchTarget || !settings.useOwn() ? null
+        craft.ForgeMaterialProgress.Progress materialProgress = !settings.useOwn() ? null
+                : batchTarget ? planner.batchMaterialProgress(root, inventory, context, wallet, project)
                 : planner.materialProgress(root, target, inventory, context, wallet, project);
         Set<Integer> shown = new HashSet<>();
         if (recipeTree != null) collectRecipeItems(recipeTree, shown);
