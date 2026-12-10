@@ -640,6 +640,104 @@ class Acquisition(unittest.TestCase):
         self.assertEqual(snap["items"]["1"]["title"], "Spark_of_Sentience")
 
 
+class Corrections(unittest.TestCase):
+    """verified-corrections.json actions on small recipe lists (STORY-CRAFT-451)."""
+
+    @staticmethod
+    def recipe(page, forge, out=500, count=1, **extra):
+        return dict({"forgeId": forge, "page": page, "revision": 7, "outputItemId": out, "outputCount": count,
+                     "ingredients": [[11, 1], [12, 2]]}, **extra)
+
+    def apply(self, recipes, *corrections, pages=None):
+        excluded, exreasons = g.Counter(), []
+        for c in corrections:
+            c.setdefault("source", {"page": "x", "revision": 7, "quote": "q"})
+        out = g.apply_corrections(recipes, list(corrections), excluded, exreasons, pages or {})
+        return {r["page"]: r for r in out}, excluded, exreasons
+
+    def test_fixed_clears_output_kind_and_yield(self):
+        r = self.recipe("A#recipe1", 1, outputKind=g.UNKNOWN)
+        out, _, _ = self.apply([r], {"action": "fixed", "page": "A#recipe1", "outputCount": 11})
+        self.assertNotIn("outputKind", out["A#recipe1"])
+        self.assertEqual(out["A#recipe1"]["outputCount"], 11)
+
+    def test_amounts_with_chances_use_the_true_mean(self):
+        r = self.recipe("Obsidian Shard#recipe1", 1, outputKind=g.UNKNOWN)
+        amounts = [{"count": 3, "chance": "0.85"}, {"count": 5, "chance": "0.12"}, {"count": 15, "chance": "0.03"}]
+        out, _, _ = self.apply([r], {"action": "amounts", "page": r["page"], "amounts": amounts})
+        y = out[r["page"]]["yield"]
+        self.assertEqual((y["mean"], y["meanSource"], y["min"], y["max"]), ("3.60", "DISCRETE", 3, 15))
+        self.assertEqual(out[r["page"]]["outputCount"], 3)
+        self.assertNotIn("outputKind", out[r["page"]])
+
+    def test_amounts_without_chances_use_the_first_non_rare_count(self):
+        r = self.recipe("Gem#recipe26", 1, count=17)
+        amounts = [{"count": 10}, {"count": 25, "rare": True}]
+        y = self.apply([r], {"action": "amounts", "page": r["page"], "amounts": amounts})[0][r["page"]]["yield"]
+        self.assertEqual((y["mean"], y["meanSource"], y["min"], y["max"]), ("10", "DISCRETE", 10, 25))
+
+    def test_typical_amount_is_typical_with_min_equal_max(self):
+        r = self.recipe("Halloween#recipe3", 1, outputKind=g.UNKNOWN)
+        y = self.apply([r], {"action": "amounts", "page": r["page"], "amounts": [{"count": 45, "approximate": True}]})[0][r["page"]]["yield"]
+        self.assertEqual((y["mean"], y["meanSource"], y["min"], y["max"]), ("45", "TYPICAL", 45, 45))
+
+    def test_random_merge_keeps_one_recipe_with_ordered_outputs_and_counts_the_others(self):
+        recipes = [self.recipe("K#recipe1", 1, out=21), self.recipe("K#recipe2", 2, out=22), self.recipe("K#recipe3", 3, out=23)]
+        out, excluded, exreasons = self.apply(recipes, {"action": "randomMerge", "pages": ["K#recipe1", "K#recipe2", "K#recipe3"],
+                                                        "keep": "K#recipe1", "outputs": [23, 21, 22]})
+        self.assertEqual(list(out), ["K#recipe1"])
+        self.assertEqual(out["K#recipe1"]["outputKind"], g.RANDOM_ITEM)
+        self.assertEqual([o["itemId"] for o in out["K#recipe1"]["outputs"]], [23, 21, 22])
+        self.assertEqual(excluded["merged into K#recipe1"], 2)
+        self.assertEqual(len(exreasons), 2)
+
+    def test_random_merge_fails_when_the_kept_output_is_not_listed(self):
+        recipes = [self.recipe("K#recipe1", 1, out=21), self.recipe("K#recipe2", 2, out=22)]
+        with self.assertRaises(SystemExit):
+            self.apply(recipes, {"action": "randomMerge", "pages": ["K#recipe1", "K#recipe2"], "keep": "K#recipe1", "outputs": [22, 23]})
+
+    def test_stat_pairs_gives_one_recipe_per_pair_with_input_and_output(self):
+        r = self.recipe("Cap#recipe1", 1, out=30, outputKind=g.RANDOM_ITEM, outputs=[{"itemId": 30}, {"itemId": 31}])
+        r["ingredients"] = [[40, 1], [12, 2]]
+        pairs = [{"input": 40 + i, "output": 30 + i, "label": "L%d" % i, "forgeId": 100 + i} for i in range(4)]
+        out, _, _ = self.apply([r], {"action": "statPairs", "page": "Cap#recipe1", "statIngredient": 40, "pairs": pairs})
+        self.assertEqual(len(out), 4)
+        new = out["Cap#recipe1 (L2)"]
+        self.assertEqual((new["forgeId"], new["outputItemId"], new["revision"]), (102, 32, 7))
+        self.assertEqual(new["ingredients"], [[42, 1], [12, 2]])
+        self.assertNotIn("outputs", new)
+        self.assertNotIn("outputKind", new)
+
+    def test_add_creates_a_fixed_recipe_with_the_revision_of_the_named_recipe(self):
+        r = self.recipe("N#recipe1", 1)
+        out, _, _ = self.apply([r], {"action": "add", "page": "N#recipe5", "revisionOf": "N#recipe1", "forgeId": 9,
+                                     "outputItemId": 77, "outputCount": 1, "ingredients": [[1, 1], [2, 1]]})
+        self.assertEqual(out["N#recipe5"], {"forgeId": 9, "page": "N#recipe5", "revision": 7, "outputItemId": 77,
+                                            "outputCount": 1, "ingredients": [[1, 1], [2, 1]]})
+
+    def test_unknown_page_fails_the_run(self):
+        with self.assertRaises(SystemExit):
+            self.apply([self.recipe("A#recipe1", 1)], {"action": "fixed", "page": "Nope#recipe1", "outputCount": 2})
+
+    def test_changed_revision_is_applied_and_listed(self):
+        g.changed_since_verification.clear()
+        r = self.recipe("A#recipe1", 1)
+        out, _, _ = self.apply([r], {"action": "fixed", "page": "A#recipe1", "outputCount": 2,
+                                     "source": {"page": "Cited", "revision": 5, "quote": "q"}},
+                              pages={"A": {"revision": 7}, "Cited": {"revision": 8}})
+        self.assertEqual(out["A#recipe1"]["outputCount"], 2)
+        self.assertEqual(g.changed_since_verification, [("Cited", 5, 8)])
+        g.changed_since_verification.clear()
+
+    def test_unchanged_cited_page_is_not_listed_although_recipe_page_differs(self):
+        g.changed_since_verification.clear()
+        self.apply([self.recipe("A#recipe1", 1)],
+                   {"action": "fixed", "page": "A#recipe1", "outputCount": 2,
+                    "source": {"page": "Cited", "revision": 5, "quote": "q"}},
+                   pages={"A": {"revision": 7}, "Cited": {"revision": 5}})
+        self.assertEqual(g.changed_since_verification, [])
+
+
 class Pins(unittest.TestCase):
     def test_pinned_hashes_match_the_committed_capture_and_a_mismatch_aborts(self):
         import json

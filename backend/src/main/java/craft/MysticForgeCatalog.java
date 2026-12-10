@@ -118,6 +118,10 @@ public final class MysticForgeCatalog {
             if (r.expectedYield != null) {
                 sb.append(' ').append(r.expectedYield.meanSource()).append(" Y").append(r.expectedYield.mean().stripTrailingZeros().toPlainString())
                         .append('/').append(r.expectedYield.min()).append('/').append(r.expectedYield.max());
+                for (ExpectedYield.Amount a : r.expectedYield.amounts()) {
+                    sb.append(" A").append(a.count()).append(a.chance() == null ? "" : "@" + a.chance().stripTrailingZeros().toPlainString())
+                            .append(a.rare() ? "r" : "").append(a.approximate() ? "~" : "");
+                }
             }
             if (r.unknownQuantity) sb.append(" UNKNOWN_QUANTITY");
             if (r.isRandomItem()) sb.append(" RANDOM_ITEM").append(r.possibleOutputs);

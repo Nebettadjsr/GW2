@@ -8,9 +8,10 @@ public final class MysticForgeDtos {
 
     /**
      * outcome: FIXED (guaranteed output), EXPECTED (output varies around a mean; meanSource WIKI = verified, MIDPOINT =
-     * estimate of min..max), UNKNOWN_QUANTITY (random quantity without numbers: outputCount is only the known minimum,
+     * estimate of min..max, DISCRETE = a set of amounts, TYPICAL = one typical amount), UNKNOWN_QUANTITY (random quantity without numbers: outputCount is only the known minimum,
      * no mean/max/price is claimed), RANDOM_ITEM (one of several items: possibleOutputs lists them, no price or
-     * value is claimed), REFERENCE_RANDOM (no yield claimed). meanSource is null unless EXPECTED.
+     * value is claimed), REFERENCE_RANDOM (no yield claimed). meanSource is null unless EXPECTED; DISCRETE/TYPICAL
+     * also fill expectedAmounts (null otherwise).
      * detailLayout: COMPACT | COMPACT_WITH_STEP | FULL, from the depth of the recipe (see DOMAIN_SPEC, Mystic Forge).
      */
     public record RecipeRow(int recipeId, int outputItemId, String name, String iconUrl, String itemType,
@@ -20,7 +21,10 @@ public final class MysticForgeDtos {
                             String rarity, String weightClass, String pathLabel, Integer materialTier,
                             List<String> ingredientNames, List<Integer> ingredientIds, String meanSource,
                             List<Item> possibleOutputs, List<String> categoryIngredients,
-                            String detailLayout) { }
+                            String detailLayout, List<ExpectedAmountDto> expectedAmounts) { }
+
+    /** One discrete amount of a DISCRETE/TYPICAL yield ("10 or 25 (rare)", "about 45"); chance is null when the wiki gives none. */
+    public record ExpectedAmountDto(int count, String chance, boolean rare, boolean approximate) { }
 
     /** A category ingredient line: any owned item of the kind counts; never priced or bought. */
     public record CategoryLineDto(String name, long needed, long perBatch, String wikiUrl, Long priceCopper, long owned,
@@ -141,5 +145,6 @@ public final class MysticForgeDtos {
                           ComparisonDto comparison, List<OwnedItemDto> ownedItems, RecipePartDto recipeTree,
                           MaterialProgressDto materialProgress, List<BaseIngredientDto> baseIngredients,
                           List<CraftingStepDto> craftingSteps, String meanSource, String wikiUrl,
-                          List<Item> possibleOutputs, List<CategoryLineDto> categories) { }
+                          List<Item> possibleOutputs, List<CategoryLineDto> categories,
+                          List<ExpectedAmountDto> expectedAmounts) { }
 }
