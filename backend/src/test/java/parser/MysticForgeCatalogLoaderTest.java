@@ -202,6 +202,19 @@ class MysticForgeCatalogLoaderTest {
     }
 
     @Test
+    void placeholderWithVerifiedNoteIsKeptWithNoteAndDiscontinued() throws Exception {
+        String head = "\"name\":\"Coin\",\"icon\":null,\"rarity\":null,\"type\":null,\"subtype\":null,\"weightClass\":null,\"source\":\"API\"";
+        String placeholder = VENDOR.replace("\"VENDOR\"", "\"OTHER\"").replace("\"Asmund\"", "\"Coin\"");
+        String noted = placeholder.replace("\"kind\"", "\"note\":\"Gone\",\"discontinued\":true,\"kind\"");
+        MysticForgeCatalog c = withItems("{\"5\":{" + head + ",\"acquisition\":[" + noted + "]},\"6\":{" + head + ",\"acquisition\":[" + placeholder + "]}}");
+        assertTrue(c.isUsable(), c.status());
+        var a = c.acquisitions().get(5).get(0);
+        assertEquals("Gone", a.note());
+        assertTrue(a.discontinued());
+        assertFalse(c.acquisitions().containsKey(6), "a placeholder without a note is still dropped");
+    }
+
+    @Test
     void placeholderAcquisitionIsDroppedButOtherNameOrIconIsKept() throws Exception {
         String head = "\"name\":\"Coin\",\"icon\":null,\"rarity\":null,\"type\":null,\"subtype\":null,\"weightClass\":null,\"source\":\"API\"";
         String other = VENDOR.replace("\"VENDOR\"", "\"OTHER\"");
