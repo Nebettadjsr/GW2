@@ -105,4 +105,53 @@ class MysticForgeAcquisitionApiTest {
         assertFalse(cloverPart.children().isEmpty(), "the Clover estimate is expanded");
         assertTrue(cloverPart.acquisition().isEmpty());
     }
+
+    @Test
+    void everyItemReferenceCarriesRarityAndMissingOrBlankRarityIsNull() {
+        Recipe root = new Recipe(-7, 900, 1, 0, "", List.of(new Ingredient(SPARK, 1), new Ingredient(ORE, 2)), List.of(), RecipeSource.MYSTIC_FORGE);
+        var planner = new craft.ForgeProjectPlanner(List.of(root));
+        var inv = craft.ForgeProjectPlanner.Inventory.shared(Map.of());
+        var plan = planner.plan(root, 1, false, inv, craft.ForgeProjectPlanner.Context.NONE, Map.of(), TP, craft.ForgeSettings.DEFAULT);
+        var table = planner.recipeTree(root, 1, inv);
+        Map<Integer, repo.ItemRepository.ItemInfo> info = new HashMap<>();
+        info.put(900, new repo.ItemRepository.ItemInfo(900, "Out", null, 0, null, null, "Legendary", null));
+        info.put(SPARK, new repo.ItemRepository.ItemInfo(SPARK, "Spark", null, 0, null, null, "Ascended", null));
+        info.put(ORE, new repo.ItemRepository.ItemInfo(ORE, "Ore", null, 0, null, null, "  ", null));
+
+        Project p = MysticForgeApiController.toProject(new CraftingProfitService.ForgeProjectData(
+                plan, false, false, 1, info, TP, true, Map.of(), table, null,
+                List.of(new Ingredient(SPARK, 1), new Ingredient(ORE, 2))), null);
+
+        assertEquals("Legendary", p.output().rarity());
+        assertEquals("Ascended", child(p, SPARK).item().rarity());
+        assertNull(child(p, ORE).item().rarity(), "blank rarity is null");
+        var sparkLine = p.shopping().stream().filter(l -> l.item().itemId() == SPARK).findFirst().orElseThrow();
+        assertEquals("Ascended", sparkLine.item().rarity());
+        var sparkPart = p.recipeTree().children().stream().filter(c -> c.item().itemId() == SPARK).findFirst().orElseThrow();
+        assertEquals("Ascended", sparkPart.item().rarity());
+        assertEquals("Ascended", p.baseIngredients().get(0).item().rarity());
+        assertNull(p.baseIngredients().get(1).item().rarity());
+        assertNull(MysticForgeApiController.toProject(new CraftingProfitService.ForgeProjectData(
+                plan, false, false, 1, new HashMap<>(), TP, true), null).output().rarity(), "no item info gives null");
+    }
+
+    @Test
+    void outputAcquisitionCarriesTheOutputsEntriesAndIsEmptyWithoutAny() {
+        int clover = craft.ForgeProjectPlanner.MYSTIC_CLOVER;
+        var vendors = MysticForgeCatalogLoader.bundled().acquisitions().get(clover);
+        assertTrue(vendors.stream().filter(a -> "VENDOR".equals(a.kind())).count() > 1, "the catalogue lists vendors for Clover");
+        Recipe root = new Recipe(-10, clover, 1, 0, "", List.of(new Ingredient(ORE, 1)), List.of(), RecipeSource.MYSTIC_FORGE);
+        Map<Integer, PriceQuote> tp = Map.of(ORE, new PriceQuote(1, 100));
+        var plan = new craft.ForgeProjectPlanner(List.of(root)).plan(root, 1, false,
+                craft.ForgeProjectPlanner.Inventory.shared(Map.of()), craft.ForgeProjectPlanner.Context.NONE,
+                Map.of(), tp, craft.ForgeSettings.DEFAULT);
+        var data = new CraftingProfitService.ForgeProjectData(plan, false, false, 1, new HashMap<>(), tp, true);
+
+        Project with = MysticForgeApiController.toProject(data, null, MysticForgeCatalogLoader.bundled().acquisitions());
+        assertEquals(vendors, with.outputAcquisition());
+        assertTrue(with.outputAcquisition().stream().anyMatch(a -> "VENDOR".equals(a.kind())));
+        assertTrue(MysticForgeApiController.toProject(data, null, Map.of()).outputAcquisition().isEmpty());
+        assertTrue(project(MysticForgeCatalogLoader.bundled().acquisitions()).outputAcquisition().isEmpty(),
+                "an output without entries gives an empty list");
+    }
 }
