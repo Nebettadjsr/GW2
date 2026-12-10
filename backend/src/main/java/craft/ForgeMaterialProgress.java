@@ -12,6 +12,7 @@ public final class ForgeMaterialProgress {
     record Choice(boolean promoted, boolean ownedSeed) { }
     private record Coverage(double fraction, boolean ready, boolean estimated, boolean partial) { }
     private static final int COINS = 1;
+    static final long NOT_BATCH = -1;
 
     private final Map<Integer, Recipe> producers;
     /**
@@ -40,8 +41,15 @@ public final class ForgeMaterialProgress {
     Progress calculate(Recipe target, long quantity, ForgeProjectPlanner.Inventory inventory,
                        ForgeProjectPlanner.Context ctx, Map<Integer, Long> wallet,
                        ForgeSettings.ReduceMode reduce, Recipe noteProducer, ForgeSettings.DailyMode daily) {
+        return calculate(target, quantity, inventory, ctx, wallet, reduce, noteProducer, daily, NOT_BATCH);
+    }
+
+    /** @param rootBatches batches of a batch target's root (expanded with no owned-output credit), else {@link #NOT_BATCH} */
+    Progress calculate(Recipe target, long quantity, ForgeProjectPlanner.Inventory inventory,
+                       ForgeProjectPlanner.Context ctx, Map<Integer, Long> wallet,
+                       ForgeSettings.ReduceMode reduce, Recipe noteProducer, ForgeSettings.DailyMode daily, long rootBatches) {
         ForgeProjectPlanner.Context context = ctx == null ? ForgeProjectPlanner.Context.NONE : ctx;
-        Run run = new Run(inventory, context, wallet, reduce, noteProducer, daily);
+        Run run = new Run(inventory, context, wallet, reduce, noteProducer, daily, rootBatches);
         run.root = target;
         try {
             Coverage coverage = run.item(target.outputItemId, quantity, target, 0, Set.of(), null);
@@ -50,7 +58,7 @@ public final class ForgeMaterialProgress {
             // the identical traversal so each Note consumer shares that single result.
             Coverage notes = run.produceDeferredNotes(target.outputItemId);
             if (notes != null) {
-                run = new Run(inventory, context, wallet, reduce, noteProducer, daily);
+                run = new Run(inventory, context, wallet, reduce, noteProducer, daily, rootBatches);
                 run.noteResult = notes;
                 run.root = target;
                 coverage = run.item(target.outputItemId, quantity, target, 0, Set.of(), null);
@@ -75,6 +83,7 @@ public final class ForgeMaterialProgress {
         private final ForgeSettings.ReduceMode reduce;
         private final Recipe noteProducer;
         private final ForgeSettings.DailyMode daily;
+        private final long rootBatches;
         private int visited;
         private int promotionDepth;
         private long deferredNoteShortfall;
@@ -83,7 +92,8 @@ public final class ForgeMaterialProgress {
         private final Map<java.util.List<Integer>, Integer> occurrence = new HashMap<>();
 
         Run(ForgeProjectPlanner.Inventory inventory, ForgeProjectPlanner.Context ctx, Map<Integer, Long> wallet,
-            ForgeSettings.ReduceMode reduce, Recipe noteProducer, ForgeSettings.DailyMode daily) {
+            ForgeSettings.ReduceMode reduce, Recipe noteProducer, ForgeSettings.DailyMode daily, long rootBatches) {
+            this.rootBatches = rootBatches;
             this.reduce = reduce;
             this.daily = daily;
             this.noteProducer = noteProducer;
@@ -119,7 +129,7 @@ public final class ForgeMaterialProgress {
         }
 
         private Coverage item(int itemId, long needed, Recipe selected, int depth, Set<Integer> path, String assignee) {
-            if (needed <= 0) return new Coverage(1, true, false, false);
+            if (needed <= 0 && !(depth == 0 && rootBatches != NOT_BATCH)) return new Coverage(1, true, false, false);
             itemPath.add(itemId);
             try {
                 Choice choice = depth > 0 && selected == null && promotionDepth == 0 ? selectedOccurrence() : null;
@@ -146,25 +156,26 @@ public final class ForgeMaterialProgress {
         }
 
         private Coverage plainItem(int itemId, long needed, Recipe selected, int depth, Set<Integer> path, String assignee) {
-            long owned = take(itemId, needed, assignee, depth == 0);
-            double credit = lastCredit;
+            boolean batchRoot = depth == 0 && rootBatches != NOT_BATCH; // expanded for its planned batches, no output credit
+            long owned = batchRoot ? 0 : take(itemId, needed, assignee, depth == 0);
+            double credit = batchRoot ? 0 : lastCredit;
             long missing = needed - owned;
-            if (missing == 0) return credit >= owned - 1e-9 ? new Coverage(1, true, false, false)
+            if (missing == 0 && !batchRoot) return credit >= owned - 1e-9 ? new Coverage(1, true, false, false)
                     : new Coverage(credit / needed, false, false, false); // met by a batch surplus that is not fully ready
-            double ownedFraction = credit / needed;
+            double ownedFraction = batchRoot ? 0 : credit / needed;
             boolean surplusReady = credit >= owned - 1e-9;
             if (++visited > ForgeProjectPlanner.MAX_NODES || depth >= ForgeProjectPlanner.MAX_DEPTH) {
                 return new Coverage(ownedFraction, false, false, true);
             }
-            boolean clover = itemId == ForgeProjectPlanner.MYSTIC_CLOVER;
+            boolean clover = itemId == ForgeProjectPlanner.MYSTIC_CLOVER && !batchRoot;
             Recipe recipe = clover ? ForgeReferenceRecipes.all().getFirst().asPlanningTarget()
                     : selected != null ? selected : producers.get(itemId);
             // Daily Buy (same predicate as the planner): the shortfall is purchased, so producer inputs do not count.
             if (!clover && depth > 0 && recipe != null && daily == ForgeSettings.DailyMode.BUY
                     && DailyCrafts.isDailyOutput(itemId)) return new Coverage(ownedFraction, false, false, false);
-            if (recipe == null || recipe.hasExpectedYield()) return new Coverage(ownedFraction, false, false, false);
+            if (recipe == null || recipe.hasExpectedYield() && !batchRoot) return new Coverage(ownedFraction, false, false, false);
             if (path.contains(recipe.recipeId) || itemCycles.blocks(recipe, path, root)) return new Coverage(ownedFraction, false, false, true);
-            long crafts = clover ? Math.ceilDiv(ForgeProjectPlanner.mul(missing, 100L), ForgeProjectPlanner.CLOVER_PERCENT)
+            long crafts = batchRoot ? rootBatches : clover ? Math.ceilDiv(ForgeProjectPlanner.mul(missing, 100L), ForgeProjectPlanner.CLOVER_PERCENT)
                     : Math.ceilDiv(missing, (long) recipe.outputCount);
             String stepAssignee = recipe.isMysticForge() ? ForgeProjectPlanner.assignForge(state, recipe, ctx.itemFacts())
                     : recipe.source == RecipeSource.ORDINARY ? ForgeProjectPlanner.assignOrdinary(state, ctx, recipe) : null;
@@ -174,7 +185,9 @@ public final class ForgeMaterialProgress {
             int shares = 0;
             boolean ready = true, estimated = clover, partial = false;
             for (Ingredient ingredient : recipe.ingredients) {
-                Coverage child = item(ingredient.itemId, ForgeProjectPlanner.mul(ingredient.count, crafts), null, depth + 1, next, stepAssignee);
+                long childNeeded = batchRoot && ingredient.itemId == itemId && recipe.hasExpectedYield() && recipe.selfSeedUnits() > 0
+                        ? ForgeProjectPlanner.seedExternalUnits(recipe, crafts) : ForgeProjectPlanner.mul(ingredient.count, crafts);
+                Coverage child = item(ingredient.itemId, childNeeded, null, depth + 1, next, stepAssignee);
                 sum += child.fraction(); shares++;
                 ready &= child.ready(); estimated |= child.estimated(); partial |= child.partial();
             }
@@ -194,13 +207,14 @@ public final class ForgeMaterialProgress {
                 ready &= gold.ready(); partial |= gold.partial();
             }
             if (shares == 0) return new Coverage(ownedFraction, false, false, true);
-            if (!clover) {
+            if (!clover && !batchRoot) {
                 // The scheduled batch makes its surplus whether or not every input is owned yet; later demand shares it
                 // at the batch's coverage instead of simulating another batch (and another Note demand).
                 long surplus = ForgeProjectPlanner.mul(crafts, (long) recipe.outputCount) - missing;
                 if (surplus > 0) addSurplus(itemId, surplus, ready ? 1 : sum / shares);
             }
             // Weight by physical units: owned/surplus units at their credit, only the newly crafted missing units by the batch.
+            if (batchRoot) return new Coverage(sum / shares, ready, estimated, partial);
             return new Coverage(ownedFraction + (double) missing / needed * sum / shares, ready && surplusReady, estimated, partial);
         }
 

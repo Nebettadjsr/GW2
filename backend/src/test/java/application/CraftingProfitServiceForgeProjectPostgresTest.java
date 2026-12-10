@@ -141,6 +141,22 @@ class CraftingProfitServiceForgeProjectPostgresTest {
     }
 
     @Test
+    void cloverReferenceCarriesAnApproximateMaterialListSizedToItsEstimatedBatches() throws Exception {
+        int clover = craft.ForgeReferenceRecipes.all().getFirst().recipeId();
+        var settings = craft.LegacyForge.SETTINGS;
+        var noOwn = new craft.ForgeSettings(settings.priceMode(), false, false, settings.daily(), settings.promotions(), settings.reduce());
+        var svc = service(con, AccountScope.of(UUID.fromString(ACC_C)));
+        var yes = svc.planForgeProject(clover, 1, settings);
+        // 1 Clover at about 31 %: ceil(100 / 31) = 4 attempts; the 6 Philosopher's Stones per attempt become 24.
+        assertEquals(4, yes.project().batches());
+        assertEquals(4, yes.recipeTree().children().stream().filter(c -> c.itemId() == 19925).findFirst().orElseThrow().quantity());
+        assertEquals(24, yes.recipeTree().children().stream().filter(c -> c.itemId() == 20796).findFirst().orElseThrow().quantity());
+        assertTrue(yes.recipeTree().children().stream().allMatch(c -> c.approximate()));
+        assertNotNull(yes.materialProgress(), "Use own Yes: readiness follows the same tree");
+        assertNull(svc.planForgeProject(clover, 1, noOwn).materialProgress(), "Use own No: no readiness, as for fixed projects");
+    }
+
+    @Test
     void retainedQuoteOfRetiredItemIsNotACurrentAskButTradeableQuoteIs() throws Exception {
         sql("INSERT INTO tp_prices (item_id, buy_unit_price, sell_unit_price, fetched_at) VALUES (19976, 50, 60, now()), (12976, 70, 80, now())");
         sql("INSERT INTO tp_tradeable_items (item_id) VALUES (12976)"); // 19976 was retired from the tradeable catalogue

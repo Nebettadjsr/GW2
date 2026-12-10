@@ -328,7 +328,7 @@ public class MysticForgeApiController {
      * Item ids and currency ids the project's "Full material list" names for each fixed-output recipe, from the same
      * planner tree with progress switched off: structure only, so no prices, owned stock, wallet or account data.
      * The table shows every node below the target, plus the currencies of the second level; a target with no
-     * ingredients shows itself. Expected-yield recipes have no list (batch targets): they carry their direct ingredients.
+     * ingredients shows itself. Expected-yield recipes are searched by their direct ingredients instead.
      */
     private void collectMaterialListIds(List<Recipe> recipes, Map<Integer, Set<Integer>> itemIds,
                                         Map<Integer, Set<Integer>> currencyIds) throws Exception {
@@ -338,7 +338,7 @@ public class MysticForgeApiController {
         ForgeProjectPlanner planner = new ForgeProjectPlanner(producers);
         for (Recipe r : recipes) {
             if (r.hasExpectedYield()) {
-                // Batch targets have no material list tree: the search ids are the direct ingredients.
+                // Expected-yield roots are searched by their direct ingredients (the material list is sized per project, not per catalogue row).
                 itemIds.put(r.recipeId, directIngredientIds(r.ingredients));
                 currencyIds.put(r.recipeId, Set.of());
                 continue;
