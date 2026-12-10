@@ -13,7 +13,7 @@ import { forgeAmountText } from './forgeAmount'
 import { forgeItemName } from './forgeItemName'
 import { useForgeIngredientName } from './forgeIngredientName'
 import { isCompactDetail } from './forgeLayout'
-import { vendorEntriesByItem } from './forgeVendors'
+import { originEntriesByItem, originText, vendorEntriesByItem } from './forgeVendors'
 
 const props = defineProps<{ row: ForgeRecipeRow; project: ForgeProject | null; settings: ForgeSettings }>()
 const emit = defineEmits<{ 'update:settings': [patch: Partial<ForgeSettings>]; refresh: [] }>()
@@ -96,6 +96,11 @@ const shopping = computed(() => {
 })
 const shoppingCurrencies = computed(() => stepsInAccountCell.value ? [] : props.project?.currencies.filter(c => c.missing === null || c.missing > 0) ?? [])
 const vendors = computed(() => vendorEntriesByItem(props.project?.recipeTree))
+const origins = computed(() => originEntriesByItem(props.project?.recipeTree))
+function origin(itemId: number) {
+  const entry = origins.value.get(itemId)
+  return entry ? { ...originText(entry), link: entry.link } : null
+}
 const tradingPostPrices = computed(() => new Map(props.project?.shopping
   .filter(line => line.source === 'TRADING_POST' && line.unitCopper !== null)
   .map(line => [line.item.itemId, line.unitCopper as number]) ?? []))
@@ -257,7 +262,10 @@ function noteEstimate(notes: ForgeNotes): NoteEstimate {
               <div class="item-description"><a v-if="line.item.wikiUrl" :href="line.item.wikiUrl" target="_blank" rel="noopener noreferrer">{{ ingredientName(line.item) }}</a><span v-else>{{ ingredientName(line.item) }}</span>
                 <ForgeMerchantDetails v-if="line.source === 'VENDOR'" :item-id="line.item.itemId" :purchase="line" :currencies="project.currencies" :vendors="vendors.get(line.item.itemId)" :wiki-url="line.item.wikiUrl" data-test="forge-shopping-vendor" />
                 <div v-else class="item-meta">
-                  <small>{{ line.unitCopper === null ? '' : 'Trading Post' }}</small>
+                  <small v-if="line.unitCopper === null && origin(line.item.itemId)">
+                    <a :href="origin(line.item.itemId)?.link" target="_blank" rel="noopener noreferrer" :class="{ 'acquisition-discontinued': origin(line.item.itemId)?.muted }" :title="origin(line.item.itemId)?.title" data-test="forge-shopping-origin">{{ origin(line.item.itemId)?.text }}</a>
+                  </small>
+                  <small v-else>{{ line.unitCopper === null ? '' : 'Trading Post' }}</small>
                   <small v-if="line.knownCopper !== null" class="item-value money--loss" data-test="forge-shopping-value">{{ money(line.knownCopper) }}</small>
                 </div>
               </div>
@@ -305,6 +313,7 @@ function noteEstimate(notes: ForgeNotes): NoteEstimate {
 </template>
 
 <style scoped>
+.acquisition-discontinued { color: var(--color-muted); }
 .random-quantity-note { color: var(--warning, #b26a00); font-size: 0.8em; }
 .possible-outputs { margin-top: 4px; }
 .possible-outputs li { display: flex; align-items: center; gap: 8px; }

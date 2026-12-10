@@ -90,3 +90,33 @@ describe('forge category ingredients in the base recipe of a batch recipe', () =
     expect(w.get('[data-test="forge-shopping-category"] strong').text()).toBe('10')
   })
 })
+
+describe('forge shopping origin text', () => {
+  const crate = { kind: 'OTHER', name: 'Crate', link: 'https://wiki/Crate', icon: null, category: null, requirements: [], prerequisite: null, cost: [], disciplines: [], level: null, note: 'Opened from Fractal Weapon Crate' } as ForgeRecipePart['acquisition'] extends (infer E)[] | undefined ? E : never
+  const line = (id: number, unitCopper: number | null) => ({ item: item(id, `Item${id}`), toAcquire: 1, source: 'TRADING_POST', unitCopper, knownCopper: unitCopper })
+  function mountShopping(lines: unknown[], withTree = true) {
+    const out = item(1, 'Antonina')
+    const leaf = { ...part(item(2, 'Item2')), acquisition: [crate] }
+    const project = { recipeId: -1, output: out, guaranteedOutput: 1, settings, knownGoldCopper: 0, shopping: lines, currencies: [], unpricedItems: [], notes: null, economics: null, seed: null,
+      recipeTree: withTree ? part(out, [leaf, part(item(3, 'Item3'))]) : null, ownedItems: [], categories: [], materialProgress: null, baseIngredients: [], craftingSteps: [] } as unknown as ForgeProject
+    const row = { recipeId: -1, outputItemId: 1, name: 'Antonina', category: 'WEAPONS', outcome: 'FIXED' } as ForgeRecipeRow
+    return mount(ForgeEquipmentDetail, { props: { row, project, settings } })
+  }
+
+  it('shows the origin text for an unpriced line and keeps Trading Post on a priced one', () => {
+    const w = mountShopping([line(2, null), line(3, 100)])
+    const origin = w.get('[data-test="forge-shopping-origin"]')
+    expect(origin.text()).toBe('Opened from Fractal Weapon Crate')
+    expect(origin.attributes('href')).toBe('https://wiki/Crate')
+    expect(w.findAll('[data-test="forge-shopping-origin"]')).toHaveLength(1)
+    expect(w.get('[data-test="forge-shopping"]').text()).toContain('Trading Post')
+  })
+
+  it('does not replace Trading Post on a priced line with an origin entry', () => {
+    expect(mountShopping([line(2, 100)]).find('[data-test="forge-shopping-origin"]').exists()).toBe(false)
+  })
+
+  it('shows no origin without a recipe tree', () => {
+    expect(mountShopping([line(2, null)], false).find('[data-test="forge-shopping-origin"]').exists()).toBe(false)
+  })
+})
