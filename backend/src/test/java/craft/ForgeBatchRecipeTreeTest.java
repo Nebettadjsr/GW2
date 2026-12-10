@@ -96,6 +96,21 @@ class ForgeBatchRecipeTreeTest {
     }
 
     @Test
+    void unknownQuantityRootWithItsOwnOutputAsIngredientKeepsCountTimesBatches() {
+        // Blade Shard shape: the output is also an ingredient, but without an expected yield nothing is reused.
+        // 2 batches need 1 x 2 = 2 of the output item and 5 x 2 = 10 dust; none owned, so progress covers nothing.
+        Recipe root = Recipe.forgeUnknownQuantity(-10, SEED_OUT, 1,
+                List.of(new Ingredient(SEED_OUT, 1), new Ingredient(DUST, 5)));
+        var planner = LegacyForge.planner(List.of(root));
+        var project = planner.plan(root, 2, true, NO_STOCK, ForgeProjectPlanner.Context.NONE, Map.of(), Map.of(), LegacyForge.SETTINGS);
+        var part = tree(root, 2, List.of(root));
+        assertEquals(2, quantityOf(part, SEED_OUT));
+        assertEquals(10, quantityOf(part, DUST));
+        var progress = planner.batchMaterialProgress(root, NO_STOCK, ForgeProjectPlanner.Context.NONE, Map.of(), project);
+        assertEquals(0.0, progress.percent());
+    }
+
+    @Test
     void ownedRootOutputEarnsNoCreditAndProgressFollowsTheSameTree() {
         // Owned output is not credited; owning half of the 15 dust and 6 ore: ore 100 %, dust 0 -> equal shares.
         Recipe root = Recipe.forgeWithExpectedYield(-9, OUT, ExpectedYield.of("6.9", 5, 12), inputs());

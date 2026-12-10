@@ -185,7 +185,7 @@ public final class ForgeMaterialProgress {
             int shares = 0;
             boolean ready = true, estimated = clover, partial = false;
             for (Ingredient ingredient : recipe.ingredients) {
-                long childNeeded = batchRoot && ingredient.itemId == itemId && recipe.selfSeedUnits() > 0
+                long childNeeded = batchRoot && ingredient.itemId == itemId && recipe.hasExpectedYield() && recipe.selfSeedUnits() > 0
                         ? ForgeProjectPlanner.seedExternalUnits(recipe, crafts) : ForgeProjectPlanner.mul(ingredient.count, crafts);
                 Coverage child = item(ingredient.itemId, childNeeded, null, depth + 1, next, stepAssignee);
                 sum += child.fraction(); shares++;

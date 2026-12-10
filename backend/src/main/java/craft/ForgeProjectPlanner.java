@@ -509,7 +509,7 @@ public final class ForgeProjectPlanner {
                         : recipe.isMysticForge() ? assignForge(available, recipe, ctx.itemFacts())
                         : recipe.source == RecipeSource.ORDINARY ? assignOrdinary(available, ctx, recipe) : null;
                 for (Ingredient ingredient : recipe.ingredients) {
-                    long childQuantity = batchRoot && ingredient.itemId == itemId && recipe.selfSeedUnits() > 0
+                    long childQuantity = batchRoot && ingredient.itemId == itemId && recipe.hasExpectedYield() && recipe.selfSeedUnits() > 0
                             ? seedExternalUnits(recipe, crafts) : mul(ingredient.count, crafts);
                     children.add(recipePart(root, ingredient.itemId, childQuantity, null, depth + 1,
                             next, approximate || clover, visited,
