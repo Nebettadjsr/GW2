@@ -3,7 +3,7 @@ import { computed } from 'vue'
 import type { ForgeAcquisition, ForgeCraftingStep, ForgeCurrency, ForgeNode, ForgeShoppingLine } from '@/api/types'
 import ItemIcon from '@/items/ItemIcon.vue'
 import ForgeMerchantDetails from './ForgeMerchantDetails.vue'
-import { forgeItemName } from './forgeItemName'
+import { useForgeIngredientName } from './forgeIngredientName'
 
 const props = withDefaults(defineProps<{
   tree?: ForgeNode | null
@@ -13,6 +13,7 @@ const props = withDefaults(defineProps<{
   batchTarget?: boolean
   vendors?: Map<number, ForgeAcquisition[]>
 }>(), { steps: () => [], shopping: () => [], currencies: () => [] })
+const ingredientName = useForgeIngredientName()
 const vendorPurchases = computed(() => new Map(props.shopping
   .filter(line => line.source === 'VENDOR').map(line => [line.item.itemId, line])))
 
@@ -48,8 +49,8 @@ function location(node: ForgeCraftingStep): string {
           <strong class="numeric">{{ quantity(step).toLocaleString() }}</strong>
           <span v-if="batchTarget && step.root">{{ step.crafts === 1 ? 'batch' : 'batches' }}</span>
           <ItemIcon :icon-url="step.item.iconUrl" :item-id="step.item.itemId" :size="28" />
-          <a v-if="step.item.wikiUrl" :href="step.item.wikiUrl" target="_blank" rel="noopener noreferrer">{{ forgeItemName(step.item.name) }}</a>
-          <span v-else>{{ forgeItemName(step.item.name) }}</span>
+          <a v-if="step.item.wikiUrl" :href="step.item.wikiUrl" target="_blank" rel="noopener noreferrer">{{ ingredientName(step.item) }}</a>
+          <span v-else>{{ ingredientName(step.item) }}</span>
         </div>
         <ForgeMerchantDetails v-if="step.recipeSource === 'VENDOR'" :item-id="step.item.itemId" :purchase="vendorPurchases.get(step.item.itemId)" :currencies="currencies" :vendors="vendors?.get(step.item.itemId)" :wiki-url="step.item.wikiUrl" compact />
         <p v-else class="step-source">{{ location(step) }}</p>
@@ -57,8 +58,8 @@ function location(node: ForgeCraftingStep): string {
           <li v-for="(ingredient, childIndex) in step.ingredients" :key="childIndex">
             <span class="numeric">{{ ingredient.quantity.toLocaleString() }}</span>
             <ItemIcon :icon-url="ingredient.item.iconUrl" :item-id="ingredient.item.itemId" :size="22" />
-            <a v-if="ingredient.item.wikiUrl" :href="ingredient.item.wikiUrl" target="_blank" rel="noopener noreferrer">{{ forgeItemName(ingredient.item.name) }}</a>
-            <span v-else>{{ forgeItemName(ingredient.item.name) }}</span>
+            <a v-if="ingredient.item.wikiUrl" :href="ingredient.item.wikiUrl" target="_blank" rel="noopener noreferrer">{{ ingredientName(ingredient.item) }}</a>
+            <span v-else>{{ ingredientName(ingredient.item) }}</span>
           </li>
         </ul>
         <p v-if="step.recipeKnown === false" class="step-warning">Recipe not unlocked</p>

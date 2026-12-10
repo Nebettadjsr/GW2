@@ -11,11 +11,13 @@ import ForgeMerchantDetails from './ForgeMerchantDetails.vue'
 import ForgeRecipeTable from './ForgeRecipeTable.vue'
 import { forgeAmountText } from './forgeAmount'
 import { forgeItemName } from './forgeItemName'
+import { useForgeIngredientName } from './forgeIngredientName'
 import { isCompactDetail } from './forgeLayout'
 import { vendorEntriesByItem } from './forgeVendors'
 
 const props = defineProps<{ row: ForgeRecipeRow; project: ForgeProject | null; settings: ForgeSettings }>()
 const emit = defineEmits<{ 'update:settings': [patch: Partial<ForgeSettings>]; refresh: [] }>()
+const ingredientName = useForgeIngredientName()
 // Reload an open preview once if it still holds the previous response shape.
 onMounted(() => {
   if (props.project && (props.project.recipeTree === undefined || props.project.ownedItems === undefined || props.project.materialProgress === undefined || props.project.baseIngredients === undefined || props.project.craftingSteps === undefined
@@ -117,8 +119,8 @@ function noteEstimate(notes: ForgeNotes): NoteEstimate {
           <span class="numeric">{{ ingredient.quantity.toLocaleString() }}</span>
           <ItemIcon :icon-url="ingredient.item.iconUrl" :item-id="ingredient.item.itemId" :size="24" />
           <div class="base-name">
-            <a v-if="ingredient.item.wikiUrl" :href="ingredient.item.wikiUrl" target="_blank" rel="noopener noreferrer">{{ forgeItemName(ingredient.item.name) }}</a>
-            <span v-else>{{ forgeItemName(ingredient.item.name) }}</span>
+            <a v-if="ingredient.item.wikiUrl" :href="ingredient.item.wikiUrl" target="_blank" rel="noopener noreferrer">{{ ingredientName(ingredient.item) }}</a>
+            <span v-else>{{ ingredientName(ingredient.item) }}</span>
             <small v-if="craftLine(ingredient.item.itemId)" class="muted" data-test="forge-craft-line">{{ craftLine(ingredient.item.itemId) }}</small>
           </div>
         </li>
@@ -226,7 +228,7 @@ function noteEstimate(notes: ForgeNotes): NoteEstimate {
             <li v-for="entry in owned" :key="entry.item.itemId" data-test="forge-owned-line">
               <strong class="numeric money--gain">{{ entry.count.toLocaleString() }}</strong>
               <ItemIcon :icon-url="entry.item.iconUrl" :item-id="entry.item.itemId" :size="28" />
-              <div class="item-description"><a v-if="entry.item.wikiUrl" :href="entry.item.wikiUrl" target="_blank" rel="noopener noreferrer">{{ forgeItemName(entry.item.name) }}</a><span v-else>{{ forgeItemName(entry.item.name) }}</span>
+              <div class="item-description"><a v-if="entry.item.wikiUrl" :href="entry.item.wikiUrl" target="_blank" rel="noopener noreferrer">{{ ingredientName(entry.item) }}</a><span v-else>{{ ingredientName(entry.item) }}</span>
                 <div class="item-meta"><small>{{ entry.locations?.join(' · ') }}</small><small v-if="materialDetail && craftLine(entry.item.itemId)" class="muted" data-test="forge-craft-line">{{ craftLine(entry.item.itemId) }}</small><small class="item-value" data-test="forge-owned-value" :title="settings.valueOwn && entry.valueCopper == null ? 'Value unavailable' : undefined">{{ money(settings.valueOwn ? entry.valueCopper : 0) }}</small></div>
               </div>
             </li>
@@ -252,7 +254,7 @@ function noteEstimate(notes: ForgeNotes): NoteEstimate {
             <li v-for="line in shopping" :key="`${line.source}-${line.item.itemId}`" data-test="forge-shopping-line">
               <strong class="numeric">{{ line.toAcquire.toLocaleString() }}</strong>
               <ItemIcon :icon-url="line.item.iconUrl" :item-id="line.item.itemId" :size="28" />
-              <div class="item-description"><a v-if="line.item.wikiUrl" :href="line.item.wikiUrl" target="_blank" rel="noopener noreferrer">{{ forgeItemName(line.item.name) }}</a><span v-else>{{ forgeItemName(line.item.name) }}</span>
+              <div class="item-description"><a v-if="line.item.wikiUrl" :href="line.item.wikiUrl" target="_blank" rel="noopener noreferrer">{{ ingredientName(line.item) }}</a><span v-else>{{ ingredientName(line.item) }}</span>
                 <ForgeMerchantDetails v-if="line.source === 'VENDOR'" :item-id="line.item.itemId" :purchase="line" :currencies="project.currencies" :vendors="vendors.get(line.item.itemId)" :wiki-url="line.item.wikiUrl" data-test="forge-shopping-vendor" />
                 <div v-else class="item-meta">
                   <small>{{ line.unitCopper === null ? '' : 'Trading Post' }}</small>

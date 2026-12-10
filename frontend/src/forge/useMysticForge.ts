@@ -5,6 +5,7 @@ import type { MysticForgeApi } from '@/api/mysticForgeApi'
 import type { ForgeCatalogue, ForgeProject, ForgeRecipeRow, ForgeSettings } from '@/api/types'
 import { readForgeFavorites, saveForgeFavorites } from './forgeFavorites'
 import { DEFAULT_FORGE_SETTINGS, readForgePreferences, saveForgePreferences } from './forgePreferences'
+import { forgeItemName } from './forgeItemName'
 import { isCompactDetail } from './forgeLayout'
 
 export { DEFAULT_FORGE_SETTINGS } from './forgePreferences'
@@ -73,6 +74,41 @@ export function forgeItemTypeLabel(row: ForgeRecipeRow): string | null {
 function itemGroup(row: ForgeRecipeRow): string {
   return row.category === 'OTHER' && row.name && row.itemType
     ? JSON.stringify([row.category, row.itemType, row.name]) : `item:${row.outputItemId}`
+}
+
+/**
+ * Display names of tiles that would otherwise look alike: every tile whose name another tile shares gets
+ * "(from {ingredient})", the ingredient most of its recipes use and no other same-name tile's recipe uses;
+ * else its category label, and no suffix at all when that would not tell the tiles apart. Computed from all
+ * catalogue rows, so a filter or search never renames a tile.
+ */
+export function tileSuffixes(rows: readonly ForgeRecipeRow[]): ReadonlyMap<string, string> {
+  const tiles = new Map<string, ForgeRecipeRow[]>()
+  for (const row of rows) tiles.set(itemGroup(row), [...(tiles.get(itemGroup(row)) ?? []), row])
+  const byName = new Map<string, string[]>()
+  for (const [key, tileRows] of tiles) if (tileRows[0]!.name) byName.set(tileRows[0]!.name, [...(byName.get(tileRows[0]!.name) ?? []), key])
+  const suffixes = new Map<string, string>()
+  for (const keys of byName.values()) {
+    if (keys.length < 2) continue
+    const candidates = keys.map((key) => {
+      const tileRows = tiles.get(key)!
+      const others = new Set(keys.filter((other) => other !== key).flatMap((other) => tiles.get(other)!.flatMap((row) => row.ingredientNames ?? [])))
+      const shared = new Map<string, number>()
+      for (const row of tileRows) for (const name of new Set(row.ingredientNames ?? [])) if (!others.has(name)) shared.set(name, (shared.get(name) ?? 0) + 1)
+      const [best] = [...shared].filter(([, count]) => count * 2 > tileRows.length).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
+      return best ? `from ${best[0]}` : FORGE_TABS.find((entry) => entry.id === tileRows[0]!.category)?.label ?? ''
+    })
+    keys.forEach((key, index) => {
+      if (candidates[index] && candidates.filter((candidate) => candidate === candidates[index]).length === 1) suffixes.set(key, candidates[index]!)
+    })
+  }
+  return suffixes
+}
+
+/** The one name of a tile, its detail heading and its search result: the item name plus the look-alike suffix. */
+export function forgeTileName(row: ForgeRecipeRow, suffixes: ReadonlyMap<string, string>): string {
+  const suffix = suffixes.get(itemGroup(row))
+  return suffix ? `${forgeItemName(row.name)} (${suffix})` : forgeItemName(row.name)
 }
 
 export function parseTarget(text: string): number | null {

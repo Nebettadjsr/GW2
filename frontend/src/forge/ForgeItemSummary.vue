@@ -1,14 +1,14 @@
 <script setup lang="ts">
 import { computed, onActivated, onBeforeUnmount, onDeactivated, ref, watch } from 'vue'
 import { getJson } from '@/api/http'
-import type { ForgeItemSummaryResponse, ForgeRecipeRow } from '@/api/types'
+import type { ForgeAcquisition, ForgeItemSummaryResponse, ForgeRecipeRow } from '@/api/types'
 import CoinAmount from '@/items/CoinAmount.vue'
 import ItemIcon from '@/items/ItemIcon.vue'
 import { itemRarityColor } from '@/items/itemRarity'
 import { forgeItemName } from './forgeItemName'
 import ForgeStarButton from './ForgeStarButton.vue'
 
-const props = defineProps<{ row: ForgeRecipeRow; compact?: boolean; favorite?: boolean }>()
+const props = defineProps<{ row: ForgeRecipeRow; name?: string; outputAcquisition?: ForgeAcquisition[]; compact?: boolean; favorite?: boolean }>()
 /** Price rereads running (`refreshing`) or a read that failed or gave up while prices stayed incomplete (`failed`); the screen shows it in its header. */
 const emit = defineEmits<{ status: [value: 'idle' | 'refreshing' | 'failed']; toggleFavorite: [] }>()
 const data = ref<ForgeItemSummaryResponse | null>(null)
@@ -70,6 +70,12 @@ const facts = computed(() => {
   if (item?.binding) result.push({ label: 'Binding', value: item.binding })
   return result
 })
+/** Distinct vendors of the output; one is named and linked, several are "various vendors" linked to the item's wiki page. */
+const vendors = computed(() => {
+  const unique = new Map<string, ForgeAcquisition>()
+  for (const entry of props.outputAcquisition ?? []) if (entry.kind === 'VENDOR' && !unique.has(entry.name)) unique.set(entry.name, entry)
+  return [...unique.values()]
+})
 const buyPrice = computed(() => summaryQuotes.value?.buy ?? props.row.sellUnitCopper)
 const sellPrice = computed(() => summaryQuotes.value?.sell ?? props.row.buyUnitCopper)
 </script>
@@ -78,10 +84,13 @@ const sellPrice = computed(() => summaryQuotes.value?.sell ?? props.row.buyUnitC
   <div class="item-summary" :class="{ 'item-summary--compact': compact }" role="group" aria-label="Item details" data-test="forge-item-summary">
     <header class="item-summary__title">
       <ItemIcon :icon-url="row.iconUrl" :item-id="row.outputItemId" :size="40" loading="eager" />
-      <h2 class="sub-title" :data-rarity="data?.item?.rarity ?? row.rarity" :style="{ color: itemRarityColor(data?.item?.rarity ?? row.rarity) }">{{ forgeItemName(row.name) }}</h2>
+      <h2 class="sub-title" :data-rarity="data?.item?.rarity ?? row.rarity" :style="{ color: itemRarityColor(data?.item?.rarity ?? row.rarity) }">{{ name ?? forgeItemName(row.name) }}</h2>
       <ForgeStarButton :favorite="favorite === true" data-test="forge-detail-star" @toggle="emit('toggleFavorite')" />
       <a v-if="row.wikiUrl" :href="row.wikiUrl" target="_blank" rel="noopener noreferrer">Wiki</a>
     </header>
+    <p v-if="vendors.length" class="item-summary__vendors" data-test="forge-output-vendors">Also sold by
+      <template v-if="vendors.length === 1"><a :href="vendors[0]!.link" target="_blank" rel="noopener noreferrer">{{ vendors[0]!.name }}</a></template>
+      <template v-else><a v-if="row.wikiUrl" :href="row.wikiUrl" target="_blank" rel="noopener noreferrer">various vendors</a><template v-else>various vendors</template></template></p>
     <dl class="item-facts">
       <div v-for="fact in facts" :key="fact.label">
         <dt>{{ fact.label }}</dt>
@@ -102,6 +111,7 @@ const sellPrice = computed(() => summaryQuotes.value?.sell ?? props.row.buyUnitC
 .item-summary--compact .item-prices { flex-direction: row; flex-wrap: wrap; gap: var(--space-3) var(--space-5); padding: var(--space-3) 0 0; border-left: 0; border-top: 1px solid var(--color-border); }
 .item-summary--compact .item-prices > div { flex: 1 1 12rem; }
 .item-summary__title h2 { margin: 0; }
+.item-summary__vendors { grid-column: 1 / -1; margin: 0; }
 .item-facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-3) var(--space-5); margin: 0; }
 dt { color: var(--color-muted); font-size: var(--text-sm); }
 dd { margin: 2px 0 0; }
