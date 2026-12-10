@@ -413,7 +413,7 @@ public class MysticForgeApiController {
             // No source ever synchronized: never an empty plan that reads as "nothing needed".
             return ResponseEntity.status(HttpStatus.ACCEPTED).body(new Project(recipeId, null, null, null, target, 0, null, false, "account data not yet available",
                     false, 0, true, List.of(), null, List.of(), List.of(), null, null, null, null, freshness,
-                    settingsDto(settings), null, null, 0, null, List.of(), null, null, List.of(), List.of(), null, null, List.of(), List.of(), null));
+                    settingsDto(settings), null, null, 0, null, List.of(), null, null, List.of(), List.of(), null, null, List.of(), List.of(), null, List.of()));
         }
         return ResponseEntity.ok(toProject(outcome.data(), freshness, catalog.get().acquisitions()));
     }
@@ -568,7 +568,7 @@ public class MysticForgeApiController {
                                     item(ingredient.itemId(), info), ingredient.quantity())).toList());
                 }).toList(), d.referenceOnly() ? null : d.meanSource(), d.wikiUrl(),
                 d.possibleOutputs().stream().map(id -> item(id, info)).toList(), categories,
-                d.referenceOnly() ? null : projectAmounts(p.recipeId()));
+                d.referenceOnly() ? null : projectAmounts(p.recipeId()), acquisitions.getOrDefault(p.outputItemId(), List.of()));
     }
 
     private static RecipePartDto recipePart(ForgeProjectPlanner.RecipePart part, Map<Integer, ItemRepository.ItemInfo> info,
@@ -667,6 +667,7 @@ public class MysticForgeApiController {
         ItemRepository.ItemInfo it = info.get(id);
         // Same-origin icon route only; the retained ArenaNet source is never forwarded to the browser.
         return new Item(id, it == null ? null : it.name,
-                it == null ? null : domain.icons.ItemIconUrls.iconUrlFor(id, it.iconUrl), wiki(it == null ? null : it.name));
+                it == null ? null : domain.icons.ItemIconUrls.iconUrlFor(id, it.iconUrl), wiki(it == null ? null : it.name),
+                it == null || it.rarity == null || it.rarity.isBlank() ? null : it.rarity);
     }
 }

@@ -62,7 +62,8 @@ public final class MysticForgeDtos {
 
     public record CloverEstimateDto(long missing, long attempts, int percent) { }
 
-    public record Item(int itemId, String name, String iconUrl, String wikiUrl) { }
+    /** A Forge item reference; {@code rarity} is the catalogue item's rarity, null when unknown or blank. */
+    public record Item(int itemId, String name, String iconUrl, String wikiUrl, String rarity) { }
 
     /**
      * produced = units the node's step actually makes/buys (crafts x output; differs from demand for batch outputs);
@@ -149,5 +150,5 @@ public final class MysticForgeDtos {
                           MaterialProgressDto materialProgress, List<BaseIngredientDto> baseIngredients,
                           List<CraftingStepDto> craftingSteps, String meanSource, String wikiUrl,
                           List<Item> possibleOutputs, List<CategoryLineDto> categories,
-                          List<ExpectedAmountDto> expectedAmounts) { }
+                          List<ExpectedAmountDto> expectedAmounts, List<craft.ItemAcquisition> outputAcquisition) { }
 }
