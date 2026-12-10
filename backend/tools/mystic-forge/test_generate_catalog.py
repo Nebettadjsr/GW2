@@ -646,6 +646,31 @@ class Acquisition(unittest.TestCase):
         self.assertEqual(snap["items"]["1"]["title"], "Spark_of_Sentience")
 
 
+class VerifiedAcquisition(unittest.TestCase):
+    def catalogue(self):
+        other = lambda: {"acquisition": [{"kind": "OTHER", "name": "x", "link": None}]}
+        return {"items": {"1": {"name": "A", **other()}, "2": {"name": "B", **other()},
+                          "3": {"name": "C", "acquisition": [{"kind": "VENDOR"}]}}}
+
+    def entry(self, i, discontinued=False):
+        return {"itemId": i, "name": "n", "note": "text %d" % i, "discontinued": discontinued}
+
+    def test_note_and_discontinued_are_set_on_the_other_entry(self):
+        cat = self.catalogue()
+        self.assertEqual(g.apply_verified_acquisition(cat, [self.entry(1), self.entry(2, True)]), (2, 1, []))
+        self.assertEqual(cat["items"]["1"]["acquisition"][0], {"kind": "OTHER", "name": "x", "link": None, "note": "text 1"})
+        self.assertIs(cat["items"]["2"]["acquisition"][0]["discontinued"], True)
+
+    def test_item_without_other_entry_is_superseded_and_untouched(self):
+        cat = self.catalogue()
+        self.assertEqual(g.apply_verified_acquisition(cat, [self.entry(3)]), (0, 0, [3]))
+        self.assertEqual(cat["items"]["3"]["acquisition"], [{"kind": "VENDOR"}])
+
+    def test_unknown_item_aborts(self):
+        with self.assertRaises(SystemExit):
+            g.apply_verified_acquisition(self.catalogue(), [self.entry(99)])
+
+
 class Corrections(unittest.TestCase):
     """verified-corrections.json actions on small recipe lists (STORY-CRAFT-451)."""
 

@@ -7,10 +7,12 @@ import java.util.List;
  * Display only: it never changes a quantity, cost, total or shopping line.
  *
  * @param kind {@link #KINDS}: VENDOR, CRAFTING, ACHIEVEMENT or OTHER
+ * @param note hand-verified origin text of an OTHER entry (verified-acquisition.json), null when absent
+ * @param discontinued true when the item can no longer be obtained
  */
 public record ItemAcquisition(String kind, String name, String link, String icon, Source category,
                               List<Requirement> requirements, Source prerequisite, List<Cost> cost,
-                              List<Discipline> disciplines, Integer level) {
+                              List<Discipline> disciplines, Integer level, String note, boolean discontinued) {
 
     public static final java.util.Set<String> KINDS = java.util.Set.of("VENDOR", "CRAFTING", "ACHIEVEMENT", "OTHER");
 

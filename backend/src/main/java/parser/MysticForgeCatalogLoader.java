@@ -175,9 +175,10 @@ public final class MysticForgeCatalogLoader {
         return null;
     }
 
-    /** The wiki's unknown-origin placeholder: kind OTHER, the item's own name and no icon. It says nothing, so it is dropped. */
+    /** The wiki's unknown-origin placeholder: kind OTHER, the item's own name and no icon. It says nothing, so it is dropped unless it carries a verified note. */
     private static boolean isPlaceholder(ItemAcquisition entry, String itemName) {
-        return "OTHER".equals(entry.kind()) && entry.name().equals(itemName) && entry.icon() == null;
+        return "OTHER".equals(entry.kind()) && entry.name().equals(itemName) && entry.icon() == null
+                && entry.note() == null;
     }
 
     /**
@@ -219,7 +220,7 @@ public final class MysticForgeCatalogLoader {
         }
         return new ItemAcquisition(a.path("kind").textValue(), a.path("name").textValue(), a.path("link").textValue(),
                 a.path("icon").textValue(), category, requirements, prerequisite, costs, disciplines,
-                level.isNull() ? null : level.intValue());
+                level.isNull() ? null : level.intValue(), a.path("note").textValue(), a.path("discontinued").asBoolean(false));
     }
 
     /** null for an absent/null node, {@link #NOT_A_SOURCE} when malformed. */
