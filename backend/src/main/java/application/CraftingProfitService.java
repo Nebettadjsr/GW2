@@ -690,8 +690,7 @@ public class CraftingProfitService {
         Map<Integer, List<String>> locations = invRepo.loadItemLocations(con, session.scope(), ownedIds);
         craft.MysticForgeCatalog.Provenance provenance = MysticForgeCatalogLoader.bundled().provenance(recipeId);
         String wikiUrl = ref != null ? ref.wikiUrl() : provenance == null ? null
-                : "https://wiki.guildwars2.com/wiki/" + java.net.URLEncoder.encode(
-                        provenance.page().split("#")[0].replace(' ', '_'), java.nio.charset.StandardCharsets.UTF_8);
+                : provenance.wikiUrl();
         String meanSource = root.hasExpectedYield() ? root.expectedYield.meanSource().name() : null;
         return new ForgeProjectData(project, ref != null || unknownQuantity || randomItem, batchTarget, target, items, tp,
                 wallet != null, locations, recipeTree, materialProgress, root.ingredients, unknownQuantity, meanSource,

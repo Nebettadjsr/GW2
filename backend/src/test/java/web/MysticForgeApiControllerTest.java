@@ -98,10 +98,44 @@ class MysticForgeApiControllerTest {
         assertEquals(List.of(700, 900, 950, 800), wing.ingredientIds(), "same order as ingredientNames, nested ingredient included");
         assertFalse(wing.ingredientIds().contains(960), "beyond the list's depth");
         var scrap = out.recipes().stream().filter(r -> r.recipeId() == -2).findFirst().orElseThrow();
-        assertTrue(scrap.ingredientNames().isEmpty(), "an expected-yield row has no Full material list");
-        assertTrue(scrap.ingredientIds().isEmpty());
+        // STORY-CRAFT-453: an expected-yield row has no material list tree, so it carries its direct ingredients (the
+        // search used to find nothing because the row was skipped); the Clover reference rows carry theirs too.
+        assertEquals(List.of("Mystic Coin"), scrap.ingredientNames());
+        assertEquals(List.of(800), scrap.ingredientIds());
+        var clover = out.recipes().stream().filter(r -> "REFERENCE_RANDOM".equals(r.outcome())).toList();
+        assertEquals(2, clover.size());
+        assertTrue(clover.stream().allMatch(r -> r.ingredientIds().containsAll(List.of(19925, 19976, 19721))));
+        assertTrue(clover.stream().anyMatch(r -> r.ingredientIds().contains(20796)));
+    }
+
+    /** The row link opens the catalogue page of the recipe (with its "(level 35)" or "(Ascended)"), not the item name's page. */
+    @Test
+    void rowWikiLinkUsesTheCatalogPageTitleAndReferencesKeepTheItemName() throws Exception {
+        Recipe satchel = new Recipe(-1, 500, 1, 0, "", List.of(new Ingredient(1, 1)), List.of(), RecipeSource.MYSTIC_FORGE);
+        Recipe capacitor = new Recipe(-2, 501, 1, 0, "", List.of(new Ingredient(1, 1)), List.of(), RecipeSource.MYSTIC_FORGE);
+        Recipe plain = new Recipe(-3, 502, 1, 0, "", List.of(new Ingredient(1, 1)), List.of(), RecipeSource.MYSTIC_FORGE);
+        var base = new MysticForgeCatalog(List.of(satchel, capacitor, plain), Map.of(
+                -1, new MysticForgeCatalog.Provenance("Recipe: Satchel of Hearty Masquerade Armor (Rare) (level 35)#recipe1", 1),
+                -2, new MysticForgeCatalog.Provenance("Prototype Fractal Capacitor (Ascended)#recipe1", 1),
+                -3, new MysticForgeCatalog.Provenance("Aurene's Wing#recipe1", 1)),
+                new MysticForgeCatalog.Coverage(3, 3, 3, 0, Map.of()), "src", "lic", "ok", Map.of());
+        Map<Integer, ItemRepository.ItemInfo> items = Map.of(
+                500, new ItemRepository.ItemInfo(500, "Recipe: Satchel of Hearty Masquerade Armor (Rare)", null, 0, "Consumable", null),
+                501, new ItemRepository.ItemInfo(501, "Prototype Fractal Capacitor", null, 0, "Trinket", "Accessory"),
+                502, new ItemRepository.ItemInfo(502, "Aurene's Wing", null, 0, "Weapon", "LongBow"),
+                19675, new ItemRepository.ItemInfo(19675, "Mystic Clover", null, 0, "Trophy", null));
+        var tp = new TpPriceRepository() {
+            @Override public Map<Integer, PriceQuote> loadCurrentTradeableQuotes(Set<Integer> ids) { return Map.of(); }
+        };
+        var out = new MysticForgeApiController(null, null, () -> ForgeTestCatalogs.withItems(base, items), tp).recipes();
+
+        Map<Integer, String> links = new HashMap<>();
+        out.recipes().forEach(r -> links.put(r.recipeId(), r.wikiUrl()));
+        assertEquals("https://wiki.guildwars2.com/wiki/Recipe%3A_Satchel_of_Hearty_Masquerade_Armor_%28Rare%29_%28level_35%29", links.get(-1));
+        assertEquals("https://wiki.guildwars2.com/wiki/Prototype_Fractal_Capacitor_%28Ascended%29", links.get(-2));
+        assertEquals("https://wiki.guildwars2.com/wiki/Aurene%27s_Wing", links.get(-3), "a plain recipe links as before");
         assertTrue(out.recipes().stream().filter(r -> "REFERENCE_RANDOM".equals(r.outcome()))
-                .allMatch(r -> r.ingredientNames().isEmpty()));
+                .allMatch(r -> "https://wiki.guildwars2.com/wiki/Mystic_Clover".equals(r.wikiUrl())));
     }
 
     private static application.TradingPostRefreshCoordinator coordinator(List<Set<Integer>> demanded, List<String> tasksAdmitted) {
@@ -644,9 +678,11 @@ class MysticForgeApiControllerTest {
 
         assertTrue(sets.forgeItemIds().containsAll(List.of(500, 600)), "Forge output only");
         assertTrue(sets.forgeItemIds().contains(800), "Forge ingredient only");
-        assertFalse(sets.forgeItemIds().contains(810), "ingredient of an expected-yield row: the Forge search cannot find it");
+        // STORY-CRAFT-453: expected-yield and Clover reference rows now carry their direct ingredient ids, so the search
+        // finds them and the menu set (which mirrors the search) lists them.
+        assertTrue(sets.forgeItemIds().contains(810), "ingredient of an expected-yield row: the Forge search finds it");
         var cloverIngredient = craft.ForgeReferenceRecipes.all().get(0).ingredients().get(0).itemId;
-        assertFalse(sets.forgeItemIds().contains(cloverIngredient), "ingredient of a Clover reference row only: not searchable");
+        assertTrue(sets.forgeItemIds().contains(cloverIngredient), "ingredient of a Clover reference row: searchable");
         assertTrue(sets.forgeItemIds().containsAll(List.of(700, 900, 950)), "Full material list items");
         assertFalse(sets.forgeItemIds().contains(960), "below the list depth and in no Forge recipe");
         assertFalse(sets.forgeItemIds().contains(999));

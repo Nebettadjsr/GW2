@@ -13,7 +13,7 @@ final class ForgeTestCatalogs {
     static MysticForgeCatalog withItems(MysticForgeCatalog base, Map<Integer, ItemRepository.ItemInfo> info) {
         Map<Integer, MysticForgeCatalog.CatalogItem> items = new HashMap<>();
         info.forEach((id, i) -> items.put(id, new MysticForgeCatalog.CatalogItem(i.name, i.iconUrl, i.rarity, i.type,
-                i.subtype, i.weightClass, "API")));
+                i.subtype, i.weightClass, i.level, i.stats, "API")));
         Map<Integer, MysticForgeCatalog.Provenance> provenance = new HashMap<>();
         base.recipes().forEach(r -> {
             var p = base.provenance(r.recipeId);

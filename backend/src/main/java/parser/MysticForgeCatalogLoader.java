@@ -130,8 +130,8 @@ public final class MysticForgeCatalogLoader {
     }
 
     /**
-     * Reads the item table {@code {"<id>": {name, icon, rarity, type, subtype, weightClass, source API|WIKI}}} into {@code out}; the
-     * text fields may be null. Returns the problem when the table or an entry is malformed, else null.
+     * Reads the item table {@code {"<id>": {name, icon, rarity, type, subtype, weightClass, level, stats, source API|WIKI}}} into {@code out}; the
+     * text fields, level and stats may be null. Returns the problem when the table or an entry is malformed, else null.
      */
     private static String itemsProblem(JsonNode table, Map<Integer, MysticForgeCatalog.CatalogItem> out,
                                        Map<Integer, List<ItemAcquisition>> acquisitions) {
@@ -146,9 +146,20 @@ public final class MysticForgeCatalogLoader {
                     return "item " + e.getKey() + " has a malformed " + field;
                 }
             }
+            JsonNode level = n.path("level");
+            JsonNode statNodes = n.path("stats");
+            if (!(level.isMissingNode() || level.isNull() || level.isInt())
+                    || !(statNodes.isMissingNode() || statNodes.isNull() || statNodes.isArray())) {
+                return "item " + e.getKey() + " has a malformed level or stats";
+            }
+            List<String> stats = null;
+            if (statNodes.isArray()) {
+                stats = new ArrayList<>();
+                for (JsonNode stat : statNodes) stats.add(stat.asText());
+            }
             out.put(Integer.parseInt(e.getKey()), new MysticForgeCatalog.CatalogItem(n.get("name").textValue(), n.get("icon").textValue(),
                     n.get("rarity").textValue(), n.get("type").textValue(), n.get("subtype").textValue(),
-                    n.get("weightClass").textValue(), source));
+                    n.get("weightClass").textValue(), level.isInt() ? level.intValue() : null, stats, source));
             JsonNode acquisition = n.get("acquisition");
             if (acquisition != null) {
                 List<ItemAcquisition> list = new ArrayList<>();
