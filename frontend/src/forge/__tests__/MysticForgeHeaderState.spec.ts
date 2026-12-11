@@ -33,7 +33,7 @@ vi.mock('../useMysticForge', async (importOriginal) => {
       selectedRecipeId: { get value() { return detailOpen.value ? 1 : null } },
       selectedRow: { get value() { return detailOpen.value ? row : null } },
       currentProject: ref<ForgeProject | null>(null), project: ref(null),
-      selectedPaths: ref([]), filtered: ref([]), visible: ref([]), hiddenByFilters: ref(0), subtypeOptions: ref([]), rarityOptions: ref([]),
+      selectedPaths: ref([]), suffixes: ref(new Map()), tilePaths: () => [], filtered: ref([]), visible: ref([]), hiddenByFilters: ref(0), subtypeOptions: ref([]), rarityOptions: ref([]),
       tab: ref('ALL'), subtype: ref(''), rarity: ref(''), query: ref(''), targetText: ref('1'), settings: ref({}),
       preferencesUnavailable: ref(false), favoriteCount: ref(0), isFavorite: () => false, toggleFavorite: () => {},
       retry, retryCatalogue, activate: vi.fn(), deactivate: vi.fn(), back: vi.fn(), open: vi.fn(), resetToDefaults: vi.fn(),
