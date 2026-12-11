@@ -21,6 +21,9 @@ final class ForgeRecipePaths {
     private static final Map<String, String> STAT_NAMES = Map.of("CritDamage", "Ferocity", "ConditionDamage", "Condition Damage",
             "Healing", "Healing Power", "BoonDuration", "Concentration", "ConditionDuration", "Expertise");
 
+    /** The owner's list of display short names for path labels (2026-12-11), by item id; add no other names. */
+    private static final Map<Integer, String> SHORT_NAMES = Map.of(19721, "Ectos", 24277, "Crystalline Dust");
+
     private ForgeRecipePaths() { }
 
     /**
@@ -63,8 +66,9 @@ final class ForgeRecipePaths {
         Map<Integer, String> result = new LinkedHashMap<>();
         for (var tile : tiles) {
             if (tile.size() < 2) continue;
-            Map<Integer, String> ingredientLabels = new LinkedHashMap<>();
-            for (var recipe : tile) ingredientLabels.put(recipe.recipeId, ingredientLabel(recipe, differences.get(recipe.recipeId), items));
+            Map<Integer, String> ingredientLabels = ingredientLabels(tile, differences, items, hiddenCounts(tile, differences));
+            Map<Integer, String> plainLabels = ingredientLabels(tile, differences, items, Map.of());
+            if (!isAsGoodAs(ingredientLabels, plainLabels)) ingredientLabels = plainLabels;
             Map<Integer, String> prefixes = outputPrefixes(tile, items, pageTitle);
             if (prefixes == null) {
                 boolean apart = ingredientLabels.values().stream().noneMatch(java.util.Objects::isNull)
@@ -81,6 +85,52 @@ final class ForgeRecipePaths {
             }
         }
         return result;
+    }
+
+    private static Map<Integer, String> ingredientLabels(List<Recipe> tile, Map<Integer, List<Ingredient>> differences,
+                                                         Map<Integer, ItemRepository.ItemInfo> items, Map<Integer, Set<Integer>> hidden) {
+        Map<Integer, String> result = new LinkedHashMap<>();
+        for (var recipe : tile) {
+            result.put(recipe.recipeId, ingredientLabel(recipe, differences.get(recipe.recipeId), items,
+                    hidden.getOrDefault(recipe.recipeId, Set.of())));
+        }
+        return result;
+    }
+
+    /** True when {@code labels} has no null and no duplicate that {@code reference} does not have too. */
+    private static boolean isAsGoodAs(Map<Integer, String> labels, Map<Integer, String> reference) {
+        return (reference.containsValue(null) || !labels.containsValue(null))
+                && (new HashSet<>(reference.values()).size() < reference.size() || new HashSet<>(labels.values()).size() == labels.size());
+    }
+
+    /**
+     * Per recipe, the items whose count the label leaves out. An entry is shared when its (item, count) pair is in the
+     * differences of two or more recipes of the tile, else varying. Recipes with the same shared entries form a base group;
+     * in a group of two or more whose varying entries all have one count, that count does not tell the paths apart.
+     */
+    private static Map<Integer, Set<Integer>> hiddenCounts(List<Recipe> tile, Map<Integer, List<Ingredient>> differences) {
+        Map<List<Integer>, Integer> occurrences = new java.util.HashMap<>();
+        for (var recipe : tile) {
+            differences.get(recipe.recipeId).forEach(entry -> occurrences.merge(List.of(entry.itemId, entry.count), 1, Integer::sum));
+        }
+        Map<Set<List<Integer>>, List<Recipe>> groups = new LinkedHashMap<>();
+        for (var recipe : tile) {
+            Set<List<Integer>> shared = differences.get(recipe.recipeId).stream().map(entry -> List.of(entry.itemId, entry.count))
+                    .filter(pair -> occurrences.get(pair) >= 2).collect(Collectors.toSet());
+            groups.computeIfAbsent(shared, ignored -> new ArrayList<>()).add(recipe);
+        }
+        Map<Integer, Set<Integer>> hidden = new LinkedHashMap<>();
+        for (var group : groups.entrySet()) {
+            if (group.getValue().size() < 2) continue;
+            Function<Recipe, List<Ingredient>> varying = recipe -> differences.get(recipe.recipeId).stream()
+                    .filter(entry -> occurrences.get(List.of(entry.itemId, entry.count)) < 2).toList();
+            if (group.getValue().stream().flatMap(recipe -> varying.apply(recipe).stream()).mapToInt(entry -> entry.count)
+                    .distinct().count() != 1) continue;
+            for (var recipe : group.getValue()) {
+                hidden.put(recipe.recipeId, varying.apply(recipe).stream().map(entry -> entry.itemId).collect(Collectors.toSet()));
+            }
+        }
+        return hidden;
     }
 
     /** Prefix per output item id, or null when two outputs have no distinguishing field. An empty prefix is no text. */
@@ -118,8 +168,9 @@ final class ForgeRecipePaths {
         return item == null ? null : read.apply(item);
     }
 
-    private static String ingredientLabel(Recipe recipe, List<Ingredient> ingredients, Map<Integer, ItemRepository.ItemInfo> items) {
-        String text = ingredients == null || ingredients.isEmpty() ? null : label(ingredients, items, recipe.outputItemId);
+    private static String ingredientLabel(Recipe recipe, List<Ingredient> ingredients, Map<Integer, ItemRepository.ItemInfo> items,
+                                         Set<Integer> hiddenCounts) {
+        String text = ingredients == null || ingredients.isEmpty() ? null : label(ingredients, items, recipe.outputItemId, hiddenCounts);
         String from = recipe.categories.stream().filter(craft.CategoryRequirement::isSameName).map(category -> "from " + category.name())
                 .collect(Collectors.joining(" + "));
         if (from.isEmpty()) return text;
@@ -127,6 +178,12 @@ final class ForgeRecipePaths {
     }
 
     static String label(List<Ingredient> ingredients, Map<Integer, ItemRepository.ItemInfo> items, int outputItemId) {
+        return label(ingredients, items, outputItemId, Set.of());
+    }
+
+    /** As above; the count of an ingredient in {@code hiddenCounts} (item ids) is left out, and short names replace long ones. */
+    static String label(List<Ingredient> ingredients, Map<Integer, ItemRepository.ItemInfo> items, int outputItemId,
+                        Set<Integer> hiddenCounts) {
         if (ingredients == null || ingredients.isEmpty()) return null;
         var equipment = ingredients.stream().map(ingredient -> items.get(ingredient.itemId))
                 .filter(item -> item != null && ("Trinket".equals(item.type) || "Back".equals(item.type))).toList();
@@ -139,7 +196,10 @@ final class ForgeRecipePaths {
             if (output != null && name.equals(output.name)) return "from " + name;
             if (item != null && "Trinket".equals(item.type) && item.subtype != null) name += " (" + item.subtype + ")";
             if (item != null && "Armor".equals(item.type) && item.weightClass != null) name += " (" + item.weightClass + ")";
-            return (ingredient.count == 1 ? "" : ingredient.count + " × ") + name;
+            String shortName = SHORT_NAMES.get(ingredient.itemId);
+            if (shortName != null) name = shortName;
+            if (ingredient.count == 1 || hiddenCounts.contains(ingredient.itemId)) return name;
+            return ingredient.count + (shortName != null ? " " : " × ") + name;
         }).collect(Collectors.joining(" + "));
     }
 }
