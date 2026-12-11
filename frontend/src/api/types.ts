@@ -1260,6 +1260,10 @@ export interface ForgeSettings {
   reduce: 'NO' | 'YES' | 'TRADABLE' | 'UNTRADABLE'
 }
 
+/** The profit sign of one recipe path of a tile: true profit, false loss, null unknown. */
+export interface ForgePathMargin { recipeId: number; profitable: boolean | null }
+export interface ForgePathMargins { paths: ForgePathMargin[] }
+
 /** Backend comparison; null amounts are unknown, never zero. */
 export interface ForgeComparison {
   unitBuyCopper: number | null
