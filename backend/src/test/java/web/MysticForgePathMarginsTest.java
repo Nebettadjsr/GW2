@@ -130,6 +130,22 @@ class MysticForgePathMarginsTest {
     }
 
     @Test
+    void bothCloverReferenceRecipesFormOneTileWithUnknownSigns() throws Exception {
+        List<List<Integer>> calls = new ArrayList<>();
+        var m = mvc(calls, id -> true, items(), forge(-1, List.of(new Ingredient(ORE, 1))));
+        for (int id : new int[] {-1100000001, -1100000002}) {
+            m.perform(post("/api/mystic-forge/path-margins").contentType("application/json").content("{\"recipeId\":" + id + "}"))
+                    .andExpect(status().isOk())
+                    .andExpect(jsonPath("$.paths.length()").value(2))
+                    .andExpect(jsonPath("$.paths[0].recipeId").value(-1100000001))
+                    .andExpect(jsonPath("$.paths[1].recipeId").value(-1100000002))
+                    .andExpect(jsonPath("$.paths[0].profitable").doesNotExist())
+                    .andExpect(jsonPath("$.paths[1].profitable").doesNotExist());
+        }
+        assertEquals(List.of(), calls, "no capture for reference rows");
+    }
+
+    @Test
     void anUnknownRecipeOrBadSettingIsRejected() throws Exception {
         var m = mvc(new ArrayList<>(), id -> true, items(), forge(-1, List.of(new Ingredient(ORE, 1))));
         m.perform(post("/api/mystic-forge/path-margins").contentType("application/json").content("{\"recipeId\":-77}"))

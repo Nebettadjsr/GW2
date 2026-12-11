@@ -436,6 +436,12 @@ public class MysticForgeApiController {
             keys.put(r.recipeId, key);
             tiles.computeIfAbsent(key, ignored -> new ArrayList<>()).add(r.recipeId);
         }
+        // The reference rows (Mystic Clover) are listed by /recipes and grouped by output item like the frontend does.
+        for (var ref : ForgeReferenceRecipes.all()) {
+            String key = "reference:" + ref.outputItemId();
+            keys.put(ref.recipeId(), key);
+            tiles.computeIfAbsent(key, ignored -> new ArrayList<>()).add(ref.recipeId());
+        }
         memo = new TileMemo(c.fingerprint(), Map.copyOf(keys), Map.copyOf(tiles));
         tileMemo = memo;
         return memo;
@@ -464,6 +470,10 @@ public class MysticForgeApiController {
                 request.daily(), request.promotions(), craft.ForgeSettings.ReduceMode.NO.name()));
         if (tile.size() < 2) {
             return ResponseEntity.ok(new PathMargins(List.of(new PathMargin(recipeId, null)), null));
+        }
+        if (ForgeReferenceRecipes.byId(recipeId) != null) {
+            // Reference rows carry no Clover economics: every sign is unknown, nothing is captured.
+            return ResponseEntity.ok(new PathMargins(tile.stream().map(id -> new PathMargin(id, null)).toList(), null));
         }
         String key = web.access.AccountAccessHttp.presentedApiKey(http);
         var keyed = key == null ? null : new CachedCraftingProfitService.KeyedAdmission(
