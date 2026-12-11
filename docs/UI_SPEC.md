@@ -232,7 +232,7 @@ operator/contact/hosting facts; only incomplete local builds show "To be complet
 explicit preview notice. Legal notice identifies the independent fan project, ArenaNet/NCSOFT
 rights and absence of endorsement, the public GitHub repository, MIT code licence and
 contribution/contact links. Privacy and storage copy follow DOMAIN_SPEC §§58–59 and actual
-retention/monitoring behavior (the storage page names the Material Protection and Mystic Forge keys and says Delete cached data clears both), including the difference between account-linked data and
+retention/monitoring behavior (the storage page names the Material Protection, Mystic Forge settings and Mystic Forge favourites keys and says Delete cached data clears all three), including the difference between account-linked data and
 anonymity. Do not put private keys in contribution examples. Visiting public pages must not
 unmount kept-alive account screens. Home alone is indexable; tool and footer pages retain
 noindex metadata. Crawler directives are not access control.

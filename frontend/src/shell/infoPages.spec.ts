@@ -63,6 +63,22 @@ describe('application with a public information page', () => {
     wrapper.unmount()
   })
 
+  it('names every storage key the site writes on the storage page', async () => {
+    window.location.hash = '#/storage'
+    const App = (await import('../App.vue')).default
+    const wrapper = mount(App, { attachTo: document.body })
+    await flushPromises()
+    const text = wrapper.text()
+    for (const key of [
+      'gw2.apiKey', 'gw2.accountName', 'gw2.materialProtection.v1', 'gw2.mysticForge.settings.v1',
+      'gw2.mysticForge.favorites.v1', 'gw2.accountDataDeleted.signal'
+    ]) expect(text).toContain(key)
+    expect(text).toContain(
+      "Delete cached data clears this account's saved selections, Mystic Forge settings and favourites in this browser."
+    )
+    wrapper.unmount()
+  })
+
   it('shows the footer on a disconnected app destination and navigates by click', async () => {
     window.sessionStorage.clear()
     window.location.hash = '#/bank'
