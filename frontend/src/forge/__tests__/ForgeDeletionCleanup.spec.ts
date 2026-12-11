@@ -58,11 +58,12 @@ describe('registered cleanup on a deletion event', () => {
 })
 
 describe('information page storage text', () => {
-  it('names both keys and says Delete cached data clears the Forge settings', () => {
+  it('names the three keys and says Delete cached data clears the Forge settings and favourites', () => {
     const text = mount(InfoPage, { props: { page: 'storage' } }).text()
     expect(text).toContain('gw2.materialProtection.v1.<account ID>')
     expect(text).toContain('gw2.mysticForge.settings.v1.<account ID>')
-    expect(text).toContain('Delete cached data clears this account\'s saved selections and Mystic Forge settings')
+    expect(text).toContain('gw2.mysticForge.favorites.v1.<account ID>')
+    expect(text).toContain('Delete cached data clears this account\'s saved selections, Mystic Forge settings and favourites')
     expect(text).toContain('Disconnect keeps them')
   })
 })
