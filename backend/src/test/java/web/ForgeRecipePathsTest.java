@@ -146,4 +146,45 @@ class ForgeRecipePathsTest {
                 ForgeRecipePaths.tileKey("OTHER", item(11, "Thing", "Other", null, null, null, null), 11), "another type is another tile");
         assertNotEquals(ForgeRecipePaths.tileKey("ARMOR", thing, 10), ForgeRecipePaths.tileKey("ARMOR", thing, 11), "only Other groups by name");
     }
+
+    private static Recipe counted(int id, int[][] ingredients) {
+        var list = java.util.Arrays.stream(ingredients).map(i -> new Ingredient(i[0], i[1])).toList();
+        return new Recipe(id, 10, 1, 0, "", list, List.of(), RecipeSource.MYSTIC_FORGE);
+    }
+
+    private static Map<Integer, ItemInfo> gemstoneItems() {
+        return items(item(10, "Gemstone", "Gizmo", null, null, null, null), item(19721, "Glob of Ectoplasm", "CraftingMaterial", null, null, null, null),
+                item(24277, "Pile of Crystalline Dust", "CraftingMaterial", null, null, null, null),
+                item(20, "Crest of the Assassin", "CraftingMaterial", null, null, null, null),
+                item(21, "Agate Orb", "CraftingMaterial", null, null, null, null));
+    }
+
+    @Test
+    void constantVaryingCountsAreLeftOutAndShortNamesApply() {
+        var out = labels(List.of(counted(-1, new int[][] {{19721, 5}, {20, 75}}), counted(-2, new int[][] {{19721, 5}, {21, 75}}),
+                counted(-3, new int[][] {{24277, 1}, {20, 9}}), counted(-4, new int[][] {{24277, 1}, {21, 9}})), gemstoneItems());
+        assertEquals("5 Ectos + Crest of the Assassin", out.get(-1));
+        assertEquals("5 Ectos + Agate Orb", out.get(-2));
+        assertEquals("Crystalline Dust + Crest of the Assassin", out.get(-3));
+        assertEquals("Crystalline Dust + Agate Orb", out.get(-4));
+    }
+
+    @Test
+    void varyingCountsThatDifferAreKept() {
+        // Ecto ingredient counts differ (75 vs 50) so they stay; the dust group's 9 is constant so it goes.
+        var out = labels(List.of(counted(-1, new int[][] {{19721, 5}, {20, 75}}), counted(-2, new int[][] {{19721, 5}, {21, 50}}),
+                counted(-3, new int[][] {{24277, 1}, {20, 9}}), counted(-4, new int[][] {{24277, 1}, {21, 9}})), gemstoneItems());
+        assertEquals("5 Ectos + 75 × Crest of the Assassin", out.get(-1));
+        assertEquals("5 Ectos + 50 × Agate Orb", out.get(-2));
+        assertEquals("Crystalline Dust + Crest of the Assassin", out.get(-3));
+        assertEquals("Crystalline Dust + Agate Orb", out.get(-4));
+    }
+
+    @Test
+    void aGroupOfOneKeepsItsCountAndLabelsStayUnique() {
+        var out = labels(List.of(counted(-1, new int[][] {{19721, 5}, {20, 75}}), counted(-2, new int[][] {{19721, 5}, {21, 75}}),
+                counted(-3, new int[][] {{24277, 1}, {20, 9}})), gemstoneItems());
+        assertEquals("Crystalline Dust + 9 × Crest of the Assassin", out.get(-3));
+        assertEquals(3, new java.util.HashSet<>(out.values()).size());
+    }
 }
