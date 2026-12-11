@@ -74,6 +74,8 @@ public class CachedCraftingProfitService {
     private final ProfitResultCache<CachedProfit> results;
     /** Planning stage of provisional answers, so the follow-up after order books arrive only prices depth. */
     private final ProfitResultCache<CraftingProfitService.Planned> plans;
+    /** Profit signs of the paths of one Forge tile; separate from {@code results} and {@code plans}. */
+    private final ProfitResultCache<Map<Integer, Boolean>> pathMargins;
     private ScopedAccountRefreshCoordinator scopedRefresh;
     private CharacterRoster roster;
 
@@ -157,6 +159,7 @@ public class CachedCraftingProfitService {
         this.accountMaxAge = accountMaxAge;
         this.results = new ProfitResultCache<>(clock);
         this.plans = new ProfitResultCache<>(clock, ProfitResultCache.MAX_TTL, 1, 50);
+        this.pathMargins = new ProfitResultCache<>(clock);
     }
 
     /**
@@ -327,7 +330,7 @@ public class CachedCraftingProfitService {
                 && captured.sourcesNeedingRefresh().isEmpty();
     }
 
-    private static CachedProfit await(java.util.concurrent.CompletableFuture<CachedProfit> flight) throws Exception {
+    private static <T> T await(java.util.concurrent.CompletableFuture<T> flight) throws Exception {
         try {
             return flight.get();
         } catch (java.util.concurrent.ExecutionException failure) {
@@ -376,6 +379,7 @@ public class CachedCraftingProfitService {
     public void forgetAccount(AccountScope scope) {
         results.invalidateAccount(scope.id().toString());
         plans.invalidateAccount(scope.id().toString());
+        pathMargins.invalidateAccount(scope.id().toString());
     }
 
     /** One account's resolution detail (STORY-APP-015).
@@ -453,6 +457,53 @@ public class CachedCraftingProfitService {
                 : CONSISTENCY_RECALCULATED_FOR_CHANGED_INPUTS;
 
         return new ResolutionOutcome(detail, consistency, describe(requestId, captured, detail != null, scope, keyed));
+    }
+
+    /** The profit sign of every path of one tile; {@code margins} is null when no usable cached inputs existed. */
+    public record PathMarginsOutcome(Map<Integer, Boolean> margins, CalculationFreshness freshness) { }
+
+    /**
+     * The profit sign of each recipe of one Forge tile in one account snapshot: one capture and one load for all of
+     * them, the recipes planned in turn on the calling thread. {@code sign} turns a planned project into its sign (null =
+     * unknown). The settings must not value or use own stock. The result is cached per account, tile, target, settings
+     * and captured inputs, in its own cache.
+     */
+    public PathMarginsOutcome pathMargins(AccountScope scope, String tileKey, java.util.List<Integer> recipeIds, long target,
+                                          craft.ForgeSettings settings,
+                                          Function<CraftingProfitService.ForgeProjectData, Boolean> sign,
+                                          KeyedAdmission keyed, application.access.AccountContext readContext) throws Exception {
+        String requestId = UUID.randomUUID().toString();
+        CalculationInputVersions captured;
+        Map<Integer, Boolean> margins = null;
+        ProfitResultCache.Claim<Map<Integer, Boolean>> claim = null;
+        verifyProof(keyed);
+        boolean wallet = walletAuthorized(readContext, keyed);
+        try (ProfitInputSession session = sessions.open(scope).authorizeWallet(wallet)) {
+            CraftingProfitService service = profitServices.apply(session);
+            java.util.Set<Integer> pathIds = service.forgeProjectPriceIds(recipeIds, settings);
+            captured = capture(session, scope, wallet, null, recipeIds.get(0), pathIds, settings);
+            if (captured.usable()) {
+                ProfitResultCache.Key key = new ProfitResultCache.Key(scope.id().toString(), "pathMargins|" + tileKey + "|" + target
+                        + "|" + settings.fingerprint() + "|wallet=" + wallet + "|" + captured.inputsId());
+                claim = pathMargins.claim(key);
+                if (claim.hit() != null) {
+                    margins = claim.hit();
+                } else if (claim.leader()) {
+                    try {
+                        Map<Integer, Boolean> signs = new LinkedHashMap<>();
+                        recipeIds.forEach(id -> signs.put(id, null));
+                        service.planForgeProjects(recipeIds, target, settings).forEach((id, data) -> signs.put(id, sign.apply(data)));
+                        margins = java.util.Collections.unmodifiableMap(signs);
+                    } catch (Throwable failure) {
+                        pathMargins.fail(key, claim, failure);
+                        throw failure;
+                    }
+                    pathMargins.complete(key, claim, margins, cacheable(captured));
+                }
+            }
+        }
+        if (claim != null && claim.hit() == null && !claim.leader()) margins = await(claim.flight());
+        return new PathMarginsOutcome(margins, describe(requestId, captured, margins != null, scope, keyed));
     }
 
     /** One selected Forge project over one account snapshot; {@code data} is null when no usable cached inputs existed. */
