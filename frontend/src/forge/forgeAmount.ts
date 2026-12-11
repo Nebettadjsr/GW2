@@ -48,3 +48,25 @@ export function forgeAmountText(row: ForgeRecipeRow): ForgeAmountText {
   }
   return { text: `${row.outputCount}–${row.expectedMax ?? '?'}`, calculatedWith: `≈${mean}`, tile: `≈${row.expectedMean ?? '?'}`, path: row.expectedMean === null ? '?' : `≈${mean}` }
 }
+
+/** The output counts one recipe can give, or null when it has no countable amount. */
+function recipeCounts(row: ForgeRecipeRow): number[] | null {
+  if (row.expectedAmounts && row.expectedAmounts.length > 0) return row.expectedAmounts.map(amount => amount.count)
+  if (row.outcome === 'FIXED') return [row.outputCount]
+  if (row.outcome === 'EXPECTED' && row.expectedMax !== null) return [row.outputCount, row.expectedMax]
+  return null
+}
+
+/** "{min}–{max}" over all recipes of a tile when their amounts differ; null when they agree or any has no count. */
+export function forgeTileAmount(paths: readonly ForgeRecipeRow[]): string | null {
+  const perRecipe: number[][] = []
+  for (const path of paths) {
+    const own = recipeCounts(path)
+    if (own === null) return null
+    perRecipe.push(own)
+  }
+  const signature = (counts: number[]) => counts.join(',')
+  if (perRecipe.every(counts => signature(counts) === signature(perRecipe[0]!))) return null
+  const all = perRecipe.flat()
+  return `${Math.min(...all)}–${Math.max(...all)}`
+}

@@ -212,12 +212,33 @@ export function useMysticForge(api: MysticForgeApi, sleep: (ms: number) => Promi
     const words = needle === '' ? [] : needle.split(/\s+/)
     return rows.value.filter((row) => matchesQuery(row, words))
   })
+  /** Tile display names, computed from all catalogue rows so a filter or search never renames a tile. */
+  const suffixes = computed(() => tileSuffixes(rows.value))
+  /** All recipe rows of each tile, keyed like the tile grouping. */
+  const groups = computed(() => {
+    const map = new Map<string, ForgeRecipeRow[]>()
+    for (const row of rows.value) map.set(itemGroup(row), [...(map.get(itemGroup(row)) ?? []), row])
+    return map
+  })
+  function tilePaths(row: ForgeRecipeRow): ForgeRecipeRow[] { return groups.value.get(itemGroup(row)) ?? [row] }
+  /** Name matches rank first: 0 equal, 1 starts with, 2 contains every word, 3 the rest. */
+  function nameRank(row: ForgeRecipeRow, text: string, words: readonly string[]): number {
+    const name = forgeTileName(row, suffixes.value).toLowerCase()
+    if (name === text) return 0
+    if (name.startsWith(text)) return 1
+    return words.every(word => name.includes(word)) ? 2 : 3
+  }
   function groupSorted(matching: readonly ForgeRecipeRow[]): ForgeRecipeRow[] {
     // Filter before grouping so a rarity or exact item/recipe-id search can open that variant directly.
     const unique = new Map<string, ForgeRecipeRow>()
     for (const row of matching) if (!unique.has(itemGroup(row))) unique.set(itemGroup(row), row)
-    return [...unique.values()]
+    const sorted = [...unique.values()]
       .sort((a, b) => (a.name ?? `~${a.outputItemId}`).localeCompare(b.name ?? `~${b.outputItemId}`) || a.recipeId - b.recipeId)
+    const words = query.value.trim().toLowerCase().split(/\s+/).filter(word => word !== '')
+    if (words.length === 0 || (words.length === 1 && /^-?\d+$/.test(words[0]!))) return sorted
+    const text = words.join(' ')
+    const ranks = new Map(sorted.map(row => [row, nameRank(row, text, words)]))
+    return sorted.sort((a, b) => ranks.get(a)! - ranks.get(b)!)
   }
   const filtered = computed(() => groupSorted(searchMatching.value
     .filter((row) => tabMatches(row) && subtypeMatches(row) && rarityMatches(row))))
@@ -266,7 +287,7 @@ export function useMysticForge(api: MysticForgeApi, sleep: (ms: number) => Promi
   })
   const selectedPaths = computed(() => {
     const selected = selectedRow.value
-    return selected ? rows.value.filter(row => itemGroup(row) === itemGroup(selected)) : []
+    return selected ? tilePaths(selected) : []
   })
 
   function message(cause: unknown): string | null {
@@ -455,11 +476,18 @@ export function useMysticForge(api: MysticForgeApi, sleep: (ms: number) => Promi
     void loadProject(false, hasStoredKey())
   }
 
+  /** The target counts output items only for FIXED and EXPECTED; else batches or attempts keep the plain default. */
+  function startTarget(row: ForgeRecipeRow | null): string {
+    const need = row?.largestForgeNeed
+    if (need != null && (row!.outcome === 'FIXED' || row!.outcome === 'EXPECTED')) return String(need)
+    return row?.category === 'MATERIALS' ? '250' : '1'
+  }
+
   function open(recipeId: number, keepTarget = false): void {
     clearTimers()
     ++token
     selectedRecipeId.value = recipeId
-    if (!keepTarget) targetText.value = selectedRow.value?.category === 'MATERIALS' ? '250' : '1'
+    if (!keepTarget) targetText.value = startTarget(selectedRow.value)
     project.value = null
     pending.value = false
     sourceRefreshing.value = false
@@ -607,7 +635,7 @@ export function useMysticForge(api: MysticForgeApi, sleep: (ms: number) => Promi
 
   return {
     catalogue, catalogueLoading, catalogueError, catalogueStalled, retryCatalogue, tab, subtype, subtypeOptions, rarity, rarityOptions, query, visibleLimit, filtered, hiddenByFilters, showHiddenByFilters, resetToDefaults, visible, selectedRecipeId,
-    selectedRow, selectedPaths, selectPath, targetText, settings: effectiveSettings, setSettings, preferencesUnavailable, favoriteCount, isFavorite, toggleFavorite, project, currentProject, projectLoading, projectError, pending, sourceRefreshing, sourceError, stalled, retry, loadCatalogue, open, back, setTarget,
+    selectedRow, selectedPaths, tilePaths, suffixes, selectPath, targetText, settings: effectiveSettings, setSettings, preferencesUnavailable, favoriteCount, isFavorite, toggleFavorite, project, currentProject, projectLoading, projectError, pending, sourceRefreshing, sourceError, stalled, retry, loadCatalogue, open, back, setTarget,
     activate, deactivate, setTab, setSubtype, setRarity, setQuery, showMore
   }
 }

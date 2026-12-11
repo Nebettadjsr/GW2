@@ -21,8 +21,8 @@ import ForgeStarButton from './ForgeStarButton.vue'
 import ForgeBrowseFilters from './ForgeBrowseFilters.vue'
 import ForgeRecipePaths from './ForgeRecipePaths.vue'
 import { pendingForgeSearch, takeForgeSearch } from './forgeSearchIntent'
-import { forgeItemTypeLabel, forgeTileName, tileSuffixes, TARGET_DEBOUNCE_MS, parseTarget, useMysticForge } from './useMysticForge'
-import { forgeAmountText } from './forgeAmount'
+import { forgeItemTypeLabel, forgeTileName, TARGET_DEBOUNCE_MS, parseTarget, useMysticForge } from './useMysticForge'
+import { forgeAmountText, forgeTileAmount } from './forgeAmount'
 import { forgeItemName } from './forgeItemName'
 import { FORGE_INGREDIENT_NAMER, forgeIngredientNamer } from './forgeIngredientName'
 import { isCompactDetail } from './forgeLayout'
@@ -56,8 +56,15 @@ onActivated(() => { takeSearchIntent(); f.activate() })
 onDeactivated(() => f.deactivate())
 
 const catalogueRows = computed(() => f.catalogue.value?.recipes ?? [])
-const suffixes = computed(() => tileSuffixes(catalogueRows.value))
-const tileName = (r: ForgeRecipeRow) => forgeTileName(r, suffixes.value)
+const tileName = (r: ForgeRecipeRow) => forgeTileName(r, f.suffixes.value)
+/** The tile's amount line: a span over all its recipes when they differ, else the representative recipe's own text. */
+function tileQuantity(r: ForgeRecipeRow): { text: string, random: boolean } | null {
+  const paths = f.tilePaths(r)
+  const span = forgeTileAmount(paths)
+  if (span !== null) return { text: span, random: paths.some(path => path.outcome !== 'FIXED') }
+  if (r.outcome === 'EXPECTED') return { text: forgeAmountText(r).tile, random: true }
+  return r.outcome === 'UNKNOWN_QUANTITY' ? { text: '?', random: true } : null
+}
 provide(FORGE_INGREDIENT_NAMER, (item) => forgeIngredientNamer(project.value?.output ?? null, catalogueRows.value)(item))
 const detail = computed(() => f.selectedRecipeId.value !== null)
 const row = computed(() => f.selectedRow.value)
@@ -169,7 +176,7 @@ async function back(): Promise<void> {
                   <strong :data-rarity="r.rarity" :style="{ color: itemRarityColor(r.rarity) }" :title="tileName(r)">{{ tileName(r) }}</strong>
                   <span class="forge-row__note" :title="recipeNote(r)" data-test="forge-row-note">{{ recipeNote(r) }}</span>
                   <span v-if="r.outcome === 'RANDOM_ITEM'" class="forge-row__quantity" data-test="forge-row-random-item">One of several items <span class="random-quantity-note" data-test="random-quantity-note" title="Random output">⚠</span></span>
-                  <span v-if="r.outcome === 'EXPECTED' || r.outcome === 'UNKNOWN_QUANTITY'" class="forge-row__quantity" data-test="forge-row-quantity">{{ r.outcome === 'EXPECTED' ? forgeAmountText(r).tile : '?' }} per batch <span class="random-quantity-note" data-test="random-quantity-note" title="Random output quantity">⚠</span></span>
+                  <span v-if="tileQuantity(r)" class="forge-row__quantity" data-test="forge-row-quantity">{{ tileQuantity(r)!.text }} per batch <span v-if="tileQuantity(r)!.random" class="random-quantity-note" data-test="random-quantity-note" title="Random output quantity">⚠</span></span>
                 </span>
               </span>
               <span v-if="r.outcome !== 'REFERENCE_RANDOM' && (r.buyUnitCopper != null || r.sellUnitCopper != null)" class="forge-row__prices" aria-label="Trading Post prices" data-test="forge-row-prices">

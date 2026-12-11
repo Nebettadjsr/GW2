@@ -1006,6 +1006,8 @@ export interface ForgeRecipeRow {
   expectedAmounts?: ForgeExpectedAmount[] | null
   /** The items a RANDOM_ITEM recipe can make (no prices or chances yet); empty otherwise. */
   possibleOutputs?: ForgeItem[]
+  /** The largest count of this item any Forge recipe needs; null or absent when unknown (older backend). */
+  largestForgeNeed?: number | null
   /** Names of the category ingredients ("Ascended scepter"): any owned item of that kind counts. */
   categoryIngredients?: string[]
 }
