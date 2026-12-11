@@ -47,6 +47,7 @@ class CachedCraftingProfitServiceForgeProjectTest {
     private final List<Set<String>> readSources = new ArrayList<>();
     private final List<Set<Integer>> explicitCoverageIds = new ArrayList<>();
     private final List<Boolean> walletAuthorizations = new ArrayList<>();
+    private final List<List<Integer>> batchPlans = new ArrayList<>();
     private final List<Long> plannedTargets = new ArrayList<>();
     private final List<ForgeSettings> plannedSettings = new ArrayList<>();
     private final List<Set<String>> verified = new ArrayList<>();
@@ -100,6 +101,17 @@ class CachedCraftingProfitServiceForgeProjectTest {
                     }
                     @Override public Set<Integer> forgeProjectPriceIds(int recipeId, ForgeSettings settings) {
                         return pathIds;
+                    }
+                    @Override public Set<Integer> forgeProjectPriceIds(java.util.Collection<Integer> recipeIds, ForgeSettings settings) {
+                        return pathIds;
+                    }
+                    @Override public Map<Integer, ForgeProjectData> planForgeProjects(java.util.Collection<Integer> recipeIds,
+                                                                                      long target, ForgeSettings settings) {
+                        events.add("plan-tile");
+                        batchPlans.add(List.copyOf(recipeIds));
+                        Map<Integer, ForgeProjectData> out = new LinkedHashMap<>();
+                        recipeIds.forEach(id -> out.put(id, new ForgeProjectData(null, false, false, target, Map.of(), Map.of(), false)));
+                        return out;
                     }
                     @Override public ForgeProjectData planForgeProject(int recipeId, long target, ForgeSettings settings) {
                         events.add("plan");
@@ -300,5 +312,49 @@ class CachedCraftingProfitServiceForgeProjectTest {
         assertTrue(events.indexOf("verify") > events.indexOf("close"), "proof follows the structural probe");
         assertTrue(events.indexOf("verify") < events.indexOf("read"), "and precedes every account read");
         assertEquals(List.of(CalculationInputVersions.REQUIRED_ACCOUNT_SOURCES), verified);
+    }
+
+    /** STORY-CRAFT-458: one capture and one batched plan answer a whole tile; the sign comes from the supplied function, in tile order. */
+    @Test
+    void pathMarginsPlansTheWholeTileOnceAndMapsEachProjectToItsSign() throws Exception {
+        AccountScope scope = AccountScope.of(UUID.randomUUID());
+
+        var outcome = service().pathMargins(scope, "tile", List.of(-1, -2, -3), 1, ForgeSettings.DEFAULT,
+                data -> data.requestedTarget() == 1 ? Boolean.TRUE : null, null, null);
+
+        assertEquals(List.of(List.of(-1, -2, -3)), batchPlans, "one batched plan over the union, not one plan per path");
+        assertEquals(List.of(Set.of(19976, 12976)), explicitCoverageIds, "one capture for the whole tile");
+        assertEquals(Map.of(-1, true, -2, true, -3, true), outcome.margins());
+        assertEquals(List.of(-1, -2, -3), List.copyOf(outcome.margins().keySet()));
+    }
+
+    /** A second identical call is answered from the result cache: the counter of planned tiles stays at one. */
+    @Test
+    void aSecondIdenticalPathMarginsCallUsesTheCacheAndDifferentSettingsDoNot() throws Exception {
+        AccountScope scope = AccountScope.of(UUID.randomUUID());
+        CachedCraftingProfitService service = service();
+
+        service.pathMargins(scope, "tile", List.of(-1, -2), 1, ForgeSettings.DEFAULT, data -> true, null, null);
+        var second = service.pathMargins(scope, "tile", List.of(-1, -2), 1, ForgeSettings.DEFAULT, data -> false, null, null);
+        assertEquals(1, batchPlans.size(), "the second identical call planned nothing");
+        assertEquals(Map.of(-1, true, -2, true), second.margins(), "it returned the cached signs");
+
+        service.pathMargins(scope, "tile", List.of(-1, -2), 2, ForgeSettings.DEFAULT, data -> true, null, null);
+        assertEquals(2, batchPlans.size(), "another target is another key");
+        service.forgetAccount(scope);
+        service.pathMargins(scope, "tile", List.of(-1, -2), 1, ForgeSettings.DEFAULT, data -> true, null, null);
+        assertEquals(3, batchPlans.size(), "forgetting the account clears the cache");
+    }
+
+    @Test
+    void pathMarginsWithoutUsableInputsHaveNoSignsAndPlanNothing() throws Exception {
+        neverPublished = true;
+
+        var outcome = service().pathMargins(AccountScope.of(UUID.randomUUID()), "tile", List.of(-1, -2), 1,
+                ForgeSettings.DEFAULT, data -> true, null, null);
+
+        assertNull(outcome.margins());
+        assertTrue(batchPlans.isEmpty());
+        assertTrue(outcome.freshness().provisional());
     }
 }

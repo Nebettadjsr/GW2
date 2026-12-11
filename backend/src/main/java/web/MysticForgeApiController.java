@@ -418,6 +418,63 @@ public class MysticForgeApiController {
         return ResponseEntity.ok(toProject(outcome.data(), freshness, catalog.get().acquisitions()));
     }
 
+    /** Tile recipe ids per recipe id, valid for the same catalogue fingerprint; the tile key is the frontend's grouping. */
+    private record TileMemo(String fingerprint, Map<Integer, String> keys, Map<String, List<Integer>> tiles) { }
+    private volatile TileMemo tileMemo;
+
+    private TileMemo tiles(MysticForgeCatalog c) throws Exception {
+        TileMemo memo = tileMemo;
+        if (memo != null && memo.fingerprint().equals(c.fingerprint())) return memo;
+        Set<Integer> ids = new HashSet<>();
+        for (Recipe r : c.recipes()) ids.add(r.outputItemId);
+        Map<Integer, ItemRepository.ItemInfo> outputInfo = application.ForgeCatalogItems.infos(c, ids);
+        Map<Integer, String> keys = new java.util.HashMap<>();
+        Map<String, List<Integer>> tiles = new java.util.LinkedHashMap<>();
+        for (Recipe r : c.recipes()) {
+            String key = ForgeRecipePaths.tileKey(category(outcome(r), pageOf(c, r), outputInfo.get(r.outputItemId)),
+                    outputInfo.get(r.outputItemId), r.outputItemId);
+            keys.put(r.recipeId, key);
+            tiles.computeIfAbsent(key, ignored -> new ArrayList<>()).add(r.recipeId);
+        }
+        memo = new TileMemo(c.fingerprint(), Map.copyOf(keys), Map.copyOf(tiles));
+        tileMemo = memo;
+        return memo;
+    }
+
+    /**
+     * The profit sign of every recipe path of the tile of {@code recipeId}, for the account's own materials left out
+     * (use own = No, value own = No, no reduction). A tile with one recipe answers with an unknown sign before any
+     * account read. Cached per account, tile and settings in {@link CachedCraftingProfitService#pathMargins}.
+     */
+    @PostMapping(path = "/path-margins", produces = MediaType.APPLICATION_JSON_VALUE)
+    public ResponseEntity<PathMargins> pathMargins(@RequestBody(required = false) PathMarginsRequest request,
+                                                   HttpServletRequest http) throws Exception {
+        if (web.access.AccountAccessHttp.presentedApiKey(http) != null && !accessHttp.isSameOrigin(http)) {
+            throw new ForeignOriginException();
+        }
+        if (request == null || request.recipeId() == null) throw new ApiValidationException("recipeId is required");
+        long target = request.target() == null ? 1 : request.target();
+        if (target < 1 || target > MAX_TARGET) throw new ApiValidationException("target must be between 1 and " + MAX_TARGET);
+        int recipeId = request.recipeId();
+        TileMemo memo = tiles(catalog.get());
+        String tileKey = memo.keys().get(recipeId);
+        if (tileKey == null) throw new ApiValidationException("recipeId must identify a Mystic Forge recipe");
+        List<Integer> tile = memo.tiles().get(tileKey);
+        craft.ForgeSettings settings = settings(new ProjectRequest(recipeId, target, request.priceMode(), false, false,
+                request.daily(), request.promotions(), craft.ForgeSettings.ReduceMode.NO.name()));
+        if (tile.size() < 2) {
+            return ResponseEntity.ok(new PathMargins(List.of(new PathMargin(recipeId, null)), null));
+        }
+        String key = web.access.AccountAccessHttp.presentedApiKey(http);
+        var keyed = key == null ? null : new CachedCraftingProfitService.KeyedAdmission(
+                web.access.RequestAccountContext.required(http),
+                web.access.AccountAccessHttp.presentedSessionId(http).orElseThrow(), key);
+        var outcome = profitService.pathMargins(web.access.RequestAccountContext.scopeOf(http), tileKey, tile, target, settings,
+                MysticForgeApiController::profitable, keyed, web.access.RequestAccountContext.required(http));
+        List<PathMargin> paths = tile.stream().map(id -> new PathMargin(id, outcome.margins() == null ? null : outcome.margins().get(id))).toList();
+        return ResponseEntity.ok(new PathMargins(paths, CalculationFreshnessMapper.toDto(outcome.freshness())));
+    }
+
     static craft.ForgeSettings settings(ProjectRequest r) {
         var d = craft.ForgeSettings.DEFAULT;
         return new craft.ForgeSettings(
@@ -436,6 +493,65 @@ public class MysticForgeApiController {
 
     static SettingsDto settingsDto(craft.ForgeSettings s) {
         return new SettingsDto(s.priceMode().name(), s.useOwn(), s.valueOwn(), s.daily().name(), s.promotions(), s.reduce().name());
+    }
+
+    /** The comparison and economics of one planned project; the one place the margin is computed. */
+    private record Economics(Long deduction, ComparisonDto cmp, boolean cmpOverflow, boolean complete, String reason,
+                             EconomicsDto econ) { }
+
+    private static Economics economics(CraftingProfitService.ForgeProjectData d, OwnValueDto ownValue,
+                                       Map<Integer, ItemRepository.ItemInfo> info) {
+        ForgeProjectPlanner.Project p = d.project();
+        // Combined full-path deduction (bought + valued wallet Notes + valued own materials): each subtotal is safe, the
+        // sum may not be. Range failure is decided independently of any output quote or comparison.
+        boolean deductionOverflow = false;
+        Long deduction = null;
+        if (!d.referenceOnly() && p.complete()) {
+            try { deduction = fullPathDeduction(p, ownValue); }
+            catch (ArithmeticException overflow) { deductionOverflow = true; }
+        }
+        ComparisonDto cmp = comparison(d, p, ownValue, deduction, deductionOverflow);
+        // A whole-amount buy total beyond the exact range is decided here: the project is incomplete, never a guaranteed result.
+        boolean cmpOverflow = deductionOverflow || cmp != null && cmp.outputBuyTotalCopper() == null && cmp.unitBuyCopper() != null;
+        boolean complete = p.complete() && !cmpOverflow;
+        String reason = cmpOverflow && p.complete() ? "quantity exceeds the supported range" : p.incompleteReason();
+        EconomicsDto econ = null;
+        if (p.economics() != null && !d.referenceOnly()) {
+            var e = p.economics();
+            List<Item> unpricedInputs = new ArrayList<>();
+            e.unpricedInputItemIds().forEach(id -> unpricedInputs.add(item(id, info)));
+            List<CurrencyDto> inputs = new ArrayList<>();
+            for (var c : e.currencyInputs()) {
+                String cname = craft.KnownCurrencies.name(c.currencyId());
+                inputs.add(new CurrencyDto(c.currencyId(), cname, CurrencyIcons.urlFor(c.currencyId()),
+                        currencyWiki(c.currencyId(), cname), c.needed(), null, null));
+            }
+            // Both fixed projects and promotion batches use the actual consumed path. Expected proceeds stay estimates;
+            // owned materials and valued wallet Notes enter the deduction exactly once under the selected settings.
+            Long net = e.expectedNetProceedsCopper();
+            boolean known = net != null && complete && p.unpricedItemIds().isEmpty() && !categoryGap(p);
+            Long cash, margin;
+            try {
+                cash = known ? ForgeProjectPlanner.sub(net, p.knownCopper()) : null;
+                // Owner-approved: the displayed margin of every root (fixed or expected yield) uses the selected consumed path.
+                margin = known && deduction != null ? ForgeProjectPlanner.sub(net, deduction) : null;
+            } catch (ArithmeticException overflow) { cash = null; margin = null; }
+            boolean conditionalEcon = fullPathConditional(p, ownValue) || !complete;
+            econ = new EconomicsDto(e.outputUnitSellCopper(), e.expectedGrossProceedsCopper(), e.feeCopper(),
+                    e.expectedNetProceedsCopper(), e.knownShoppingCopper(),
+                    deduction != null ? deduction : p.knownCopper(), inputs, unpricedInputs,
+                    cash, margin, conditionalEcon, e.fixedOutput());
+        }
+        return new Economics(deduction, cmp, cmpOverflow, complete, reason, econ);
+    }
+
+    /**
+     * The sign of the estimated conditional margin of a planned project: true for a margin of 0 or more (the page
+     * colours a 0 margin the same way), false for a loss, null when the margin is unknown.
+     */
+    static Boolean profitable(CraftingProfitService.ForgeProjectData d) {
+        EconomicsDto econ = economics(d, null, d.items()).econ();
+        return econ == null || econ.marginCopper() == null ? null : econ.marginCopper() >= 0;
     }
 
     static Project toProject(CraftingProfitService.ForgeProjectData d, CalculationFreshnessDto freshness) {
@@ -488,46 +604,13 @@ public class MysticForgeApiController {
             p.ownValue().unpricedItemIds().forEach(id -> unknownOwn.add(item(id, info)));
             ownValue = new OwnValueDto(p.ownValue().knownCopper(), unknownOwn);
         }
-        // Combined full-path deduction (bought + valued wallet Notes + valued own materials): each subtotal is safe, the
-        // sum may not be. Range failure is decided independently of any output quote or comparison.
-        boolean deductionOverflow = false;
-        Long deduction = null;
-        if (!d.referenceOnly() && p.complete()) {
-            try { deduction = fullPathDeduction(p, ownValue); }
-            catch (ArithmeticException overflow) { deductionOverflow = true; }
-        }
-        ComparisonDto cmp = comparison(d, p, ownValue, deduction, deductionOverflow);
-        // A whole-amount buy total beyond the exact range is decided here: the project is incomplete, never a guaranteed result.
-        boolean cmpOverflow = deductionOverflow || cmp != null && cmp.outputBuyTotalCopper() == null && cmp.unitBuyCopper() != null;
-        boolean complete = p.complete() && !cmpOverflow;
-        String reason = cmpOverflow && p.complete() ? "quantity exceeds the supported range" : p.incompleteReason();
-        EconomicsDto econ = null;
-        if (p.economics() != null && !d.referenceOnly()) {
-            var e = p.economics();
-            List<Item> unpricedInputs = new ArrayList<>();
-            e.unpricedInputItemIds().forEach(id -> unpricedInputs.add(item(id, info)));
-            List<CurrencyDto> inputs = new ArrayList<>();
-            for (var c : e.currencyInputs()) {
-                String cname = craft.KnownCurrencies.name(c.currencyId());
-                inputs.add(new CurrencyDto(c.currencyId(), cname, CurrencyIcons.urlFor(c.currencyId()),
-                        currencyWiki(c.currencyId(), cname), c.needed(), null, null));
-            }
-            // Both fixed projects and promotion batches use the actual consumed path. Expected proceeds stay estimates;
-            // owned materials and valued wallet Notes enter the deduction exactly once under the selected settings.
-            Long net = e.expectedNetProceedsCopper();
-            boolean known = net != null && complete && p.unpricedItemIds().isEmpty() && !categoryGap(p);
-            Long cash, margin;
-            try {
-                cash = known ? ForgeProjectPlanner.sub(net, p.knownCopper()) : null;
-                // Owner-approved: the displayed margin of every root (fixed or expected yield) uses the selected consumed path.
-                margin = known && deduction != null ? ForgeProjectPlanner.sub(net, deduction) : null;
-            } catch (ArithmeticException overflow) { cash = null; margin = null; }
-            boolean conditionalEcon = fullPathConditional(p, ownValue) || !complete;
-            econ = new EconomicsDto(e.outputUnitSellCopper(), e.expectedGrossProceedsCopper(), e.feeCopper(),
-                    e.expectedNetProceedsCopper(), e.knownShoppingCopper(),
-                    deduction != null ? deduction : p.knownCopper(), inputs, unpricedInputs,
-                    cash, margin, conditionalEcon, e.fixedOutput());
-        }
+        Economics ec = economics(d, ownValue, info);
+        Long deduction = ec.deduction();
+        ComparisonDto cmp = ec.cmp();
+        boolean cmpOverflow = ec.cmpOverflow();
+        boolean complete = ec.complete();
+        String reason = ec.reason();
+        EconomicsDto econ = ec.econ();
         NotesDto notes = null;
         if (p.notes() != null && !d.referenceOnly()) {
             var n = p.notes();
