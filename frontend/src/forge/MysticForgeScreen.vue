@@ -204,7 +204,7 @@ async function back(): Promise<void> {
         <a v-if="row.wikiUrl" :href="row.wikiUrl" target="_blank" rel="noopener noreferrer">Wiki</a>
       </header>
       <ForgeItemSummary v-if="projectLayout && row && !isCompactDetail(row)" ref="summaries" :key="row.outputItemId" :row="row" :name="tileName(row)" :output-acquisition="project?.outputAcquisition" :favorite="f.isFavorite(row)" @toggle-favorite="f.toggleFavorite(row)" @status="summaryStatus = $event" />
-      <ForgeRecipePaths v-if="!projectLayout && row && f.selectedPaths.value.length > 1" :paths="f.selectedPaths.value" :selected="row.recipeId" @select="f.selectPath($event)" />
+      <ForgeRecipePaths v-if="!projectLayout && row && f.selectedPaths.value.length > 1" :paths="f.selectedPaths.value" :selected="row.recipeId" :margins="f.pathMargins.value" @select="f.selectPath($event)" />
       <label v-if="!projectLayout" class="forge-target">
         {{ batchTarget ? 'Batches to run (output varies)' : 'Desired total output' }}
         <input type="text" inputmode="numeric" :value="f.targetText.value" data-test="forge-target"
@@ -222,7 +222,7 @@ async function back(): Promise<void> {
           <ForgeItemSummary v-if="isCompactDetail(row)" ref="summaries" :key="row.outputItemId" :row="row" :name="tileName(row)" :output-acquisition="project?.outputAcquisition" compact :favorite="f.isFavorite(row)" @toggle-favorite="f.toggleFavorite(row)" @status="summaryStatus = $event" />
         </template>
         <template #recipe-path>
-          <ForgeRecipePaths v-if="f.selectedPaths.value.length > 1" :paths="f.selectedPaths.value" :selected="row.recipeId" @select="f.selectPath($event)" />
+          <ForgeRecipePaths v-if="f.selectedPaths.value.length > 1" :paths="f.selectedPaths.value" :selected="row.recipeId" :margins="f.pathMargins.value" @select="f.selectPath($event)" />
         </template>
         <template #amount>
           <label class="forge-target forge-target--equipment">{{ amountLabel }}

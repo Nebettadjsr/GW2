@@ -359,6 +359,40 @@ export function useMysticForge(api: MysticForgeApi, sleep: (ms: number) => Promi
   /** The effective settings the newest project request was made for; a later change while it is in flight replans once. */
   let requestedSettingsKey = ''
 
+  // Path margins colour the recipe-path dropdown; they are keyed by tile, target and the three settings the backend uses.
+  const margins = shallowRef<{ key: string; map: Map<number, boolean | null> | null } | null>(null)
+  let marginsToken = 0
+  let requestedMarginsKey = ''
+  const marginsKey = (group: string, target: number): string => {
+    const { priceMode, daily, promotions } = effectiveSettings.value
+    return JSON.stringify({ group, target, priceMode, daily, promotions })
+  }
+  /** The map only while it belongs to the current tile, target and settings; null while loading, failed or single-path. */
+  const pathMargins = computed(() => {
+    const row = selectedRow.value
+    const target = parseTarget(targetText.value)
+    if (margins.value === null || row === null || target === null || selectedPaths.value.length < 2) return null
+    return margins.value.key === marginsKey(itemGroup(row), target) ? margins.value.map : null
+  })
+  async function loadPathMargins(recipeId: number, target: number): Promise<void> {
+    const row = selectedRow.value
+    if (api.loadPathMargins === undefined || row === null || selectedPaths.value.length < 2) return
+    const key = marginsKey(itemGroup(row), target)
+    if (key === requestedMarginsKey) return
+    requestedMarginsKey = key
+    const mine = ++marginsToken
+    const generation = connection.generation
+    const { priceMode, daily, promotions } = effectiveSettings.value
+    try {
+      const answer = await api.loadPathMargins(recipeId, target, { priceMode, daily, promotions })
+      if (mine !== marginsToken || !active || generation !== connection.generation) return
+      margins.value = { key, map: new Map(answer.paths.map(path => [path.recipeId, path.profitable ?? null])) }
+    } catch {
+      if (mine !== marginsToken || !active || generation !== connection.generation) return
+      margins.value = { key, map: null }
+    }
+  }
+
   async function loadProject(isReread = false, forceSourceRefresh = false): Promise<void> {
     const recipeId = selectedRecipeId.value
     const target = parseTarget(targetText.value)
@@ -368,6 +402,7 @@ export function useMysticForge(api: MysticForgeApi, sleep: (ms: number) => Promi
     requestedSettingsKey = JSON.stringify(effectiveSettings.value)
     if (!isReread) { rereads = 0; sourceRecoveries = 0; projectLoading.value = true; stalled.value = false; sourceError.value = null }
     projectError.value = null
+    if (!isReread) void loadPathMargins(recipeId, target)
     try {
       const loaded = await api.loadProject(recipeId, target, { ...effectiveSettings.value })
       if (mine !== token || !active || generation !== connection.generation) return
@@ -547,6 +582,8 @@ export function useMysticForge(api: MysticForgeApi, sleep: (ms: number) => Promi
   function deactivate(): void {
     active = false
     clearTimers()
+    ++marginsToken
+    requestedMarginsKey = ''
     ++token
     ++catalogueToken
     projectLoading.value = false
@@ -612,6 +649,9 @@ export function useMysticForge(api: MysticForgeApi, sleep: (ms: number) => Promi
     clearTimers()
     ++token
     ++catalogueToken
+    ++marginsToken
+    margins.value = null
+    requestedMarginsKey = ''
     catalogue.value = null
     project.value = null
     catalogueLoading.value = false
@@ -635,7 +675,7 @@ export function useMysticForge(api: MysticForgeApi, sleep: (ms: number) => Promi
 
   return {
     catalogue, catalogueLoading, catalogueError, catalogueStalled, retryCatalogue, tab, subtype, subtypeOptions, rarity, rarityOptions, query, visibleLimit, filtered, hiddenByFilters, showHiddenByFilters, resetToDefaults, visible, selectedRecipeId,
-    selectedRow, selectedPaths, tilePaths, suffixes, selectPath, targetText, settings: effectiveSettings, setSettings, preferencesUnavailable, favoriteCount, isFavorite, toggleFavorite, project, currentProject, projectLoading, projectError, pending, sourceRefreshing, sourceError, stalled, retry, loadCatalogue, open, back, setTarget,
+    selectedRow, selectedPaths, tilePaths, suffixes, selectPath, targetText, settings: effectiveSettings, setSettings, preferencesUnavailable, favoriteCount, isFavorite, toggleFavorite, project, currentProject, pathMargins, projectLoading, projectError, pending, sourceRefreshing, sourceError, stalled, retry, loadCatalogue, open, back, setTarget,
     activate, deactivate, setTab, setSubtype, setRarity, setQuery, showMore
   }
 }
