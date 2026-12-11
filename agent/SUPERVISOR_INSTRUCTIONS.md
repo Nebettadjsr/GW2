@@ -99,6 +99,17 @@ will look at gets a sketch: a text layout in the chat, or for larger changes a l
 and supervisor finish together. Write the story only after the owner says it is complete, and put exactly
 that result into it. A draft discussed while the owner is still talking is not dispatched.
 
+**Forge UI hold (owner, 2026-12-09).** A frontend story that changes a Mystic Forge page is merged only after
+the supervisor has checked the result in a browser on the local stack (`docker compose` on port 8088, built
+from master plus the PR). The story lists this as a local-only check; the supervisor records the check in a
+PR comment before merging.
+
+**Wiki data comes from the supervisor (evidence: #764, #805, #844).** CI runners get intermittent HTTP 403
+answers from the GW2 wiki. A story never requires the coder to fetch the wiki. The supervisor captures the
+needed wiki data locally (POST `api.php`, at most one request per second in total, User-Agent
+`gw2-catalogue-check`, no personal data) and puts it into the issue or pushes it to the PR branch; a story
+that still needs a capture lists it under local-only checks for the supervisor.
+
 **Builder check before dispatch (2026-12-03).** Before dispatching a story, let a fresh agent with no
 other context read only the issue body and answer: "You must implement this and cannot ask anyone. List
 only the questions where you would have to guess and a wrong guess would matter, ranked." Put each
