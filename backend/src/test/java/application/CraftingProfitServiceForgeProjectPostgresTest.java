@@ -260,6 +260,35 @@ class CraftingProfitServiceForgeProjectPostgresTest {
         assertEquals("Eldritch Scroll", project.items().get(20852).name, "catalogue entries still win");
     }
 
+    /**
+     * STORY-CRAFT-458: the batched plan of the Amalgamated Gemstone tile (every recipe with output 68063) gives, for each
+     * path, the same project numbers as the single-project plan with use own = No; it also reports its cold and warm time.
+     */
+    @Test
+    void theBatchedTilePlanMatchesTheSingleProjectPlansAndReportsItsTiming() throws Exception {
+        List<Integer> tile = parser.MysticForgeCatalogLoader.bundled().recipes().stream()
+                .filter(r -> r.outputItemId == 68063).map(r -> r.recipeId).toList();
+        assertTrue(tile.size() >= 2, "the Gemstone tile has several paths");
+        var settings = craft.ForgeSettings.DEFAULT;
+        var service = service(con, AccountScope.of(UUID.fromString(ACC_C)));
+
+        long cold = System.nanoTime();
+        var batched = service.planForgeProjects(tile, 1, settings);
+        long coldMs = (System.nanoTime() - cold) / 1_000_000;
+        long warm = System.nanoTime();
+        service.planForgeProjects(tile, 1, settings);
+        long warmMs = (System.nanoTime() - warm) / 1_000_000;
+        System.out.println("PATH-MARGINS-TIMING paths=" + tile.size() + " coldMs=" + coldMs + " warmMs=" + warmMs);
+
+        assertEquals(new java.util.HashSet<>(tile), batched.keySet());
+        for (int id : tile) {
+            var single = service.planForgeProject(id, 1, settings);
+            assertEquals(single.project().knownCopper(), batched.get(id).project().knownCopper(), "path " + id);
+            assertEquals(single.project().complete(), batched.get(id).project().complete(), "path " + id);
+            assertEquals(single.project().unpricedItemIds(), batched.get(id).project().unpricedItemIds(), "path " + id);
+        }
+    }
+
     private static CraftingProfitService service(Connection con, AccountScope scope) {
         return service(con, scope, new CraftingGraph(List.of()));
     }

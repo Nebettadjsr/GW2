@@ -27,6 +27,7 @@ import repo.tp.TpPriceRepository;
 import java.sql.Connection;
 import java.sql.SQLException;
 import java.util.ArrayList;
+import java.util.Collection;
 import java.util.Collections;
 import java.util.HashMap;
 import java.util.HashSet;
@@ -594,6 +595,21 @@ public class CraftingProfitService {
         return all;
     }
 
+    /**
+     * The union of the quote ids of several projects' public paths, from one planner. Own-stock valuation is not
+     * supported here (the tile sign never values own stock), so the settings must have {@code valueOwn} off.
+     */
+    public Set<Integer> forgeProjectPriceIds(Collection<Integer> recipeIds, craft.ForgeSettings settings) throws SQLException {
+        if (settings.valueOwn()) throw new IllegalArgumentException("own-stock valuation is not supported for several projects");
+        craft.ForgeProjectPlanner planner = forgePlanner(forgeProducers());
+        Set<Integer> all = new java.util.TreeSet<>();
+        for (int id : recipeIds) {
+            Recipe root = forgeRoot(id);
+            if (root != null) all.addAll(planner.pathItemIds(root));
+        }
+        return all;
+    }
+
     private List<Recipe> forgeProducers() throws SQLException {
         List<Recipe> producers = new ArrayList<>();
         try {
@@ -629,36 +645,88 @@ public class CraftingProfitService {
     }
 
     public ForgeProjectData planForgeProject(int recipeId, long target, craft.ForgeSettings settings) throws SQLException {
-        craft.ForgeReferenceRecipes.Reference ref = craft.ForgeReferenceRecipes.byId(recipeId);
-        Recipe root = ref != null ? ref.asPlanningTarget()
-                : MysticForgeCatalogLoader.bundled().recipes().stream().filter(r -> r.recipeId == recipeId).findFirst().orElse(null);
+        Recipe root = forgeRoot(recipeId);
         if (root == null) return null;
-        Connection con = session.connection();
+        ForgeShared shared = forgeShared(session.connection(), !root.categories.isEmpty());
+        // Quotes for exactly this project's public path (the same ids its source identity/admission cover).
+        Map<Integer, PriceQuote> tp = tpRepo.loadCurrentTradeableQuotes(shared.con(), shared.planner().pathItemIds(root));
+        return planForgeRoot(shared, root, recipeId, target, settings, tp, true);
+    }
+
+    /**
+     * The projects of several roots (the paths of one tile) planned in turn over one load of the producers, planner,
+     * quotes, inventory and wallet. Each result carries the plan only (no item rows, locations or material tree), enough
+     * for the economics. An id that is not a known Forge recipe is absent from the result.
+     */
+    public Map<Integer, ForgeProjectData> planForgeProjects(Collection<Integer> recipeIds, long target,
+                                                            craft.ForgeSettings settings) throws SQLException {
+        Map<Integer, Recipe> roots = new java.util.LinkedHashMap<>();
+        for (int id : recipeIds) {
+            Recipe root = forgeRoot(id);
+            if (root != null) roots.put(id, root);
+        }
+        Map<Integer, ForgeProjectData> result = new java.util.LinkedHashMap<>();
+        if (roots.isEmpty()) return result;
+        ForgeShared shared = forgeShared(session.connection(), roots.values().stream().anyMatch(r -> !r.categories.isEmpty()));
+        Set<Integer> union = new HashSet<>();
+        roots.values().forEach(root -> union.addAll(shared.planner().pathItemIds(root)));
+        Map<Integer, PriceQuote> tp = tpRepo.loadCurrentTradeableQuotes(shared.con(), union);
+        for (var root : roots.entrySet()) {
+            result.put(root.getKey(), planForgeRoot(shared, root.getValue(), root.getKey(), target, settings, tp, false));
+        }
+        return result;
+    }
+
+    private static Recipe forgeRoot(int recipeId) {
+        craft.ForgeReferenceRecipes.Reference ref = craft.ForgeReferenceRecipes.byId(recipeId);
+        return ref != null ? ref.asPlanningTarget()
+                : MysticForgeCatalogLoader.bundled().recipes().stream().filter(r -> r.recipeId == recipeId).findFirst().orElse(null);
+    }
+
+    /** What every project of one session shares: producers, planner, stock, known recipes and wallet. */
+    private record ForgeShared(Connection con, List<Recipe> producers, craft.ForgeProjectPlanner planner,
+                               InventoryRepository.CoordinatedInventory inv, craft.ForgeProjectPlanner.Inventory inventory,
+                               List<CharacterCraftingProfile> roster, Set<Integer> knownRecipeIds, Set<Integer> autoLearned,
+                               Set<Integer> learnedFromItem, Map<Integer, Long> wallet,
+                               Map<Integer, craft.CategoryRules.ItemFacts> ownedFacts) { }
+
+    /** {@code needFacts}: some root has category ingredients, so the owned items' metadata is read once. */
+    private ForgeShared forgeShared(Connection con, boolean needFacts) throws SQLException {
         List<Recipe> producers = forgeProducers();
         // Clover references are never producers: they are deliberately not in this list.
         craft.ForgeProjectPlanner planner = forgePlanner(producers);
-        // Quotes for exactly this project's public path (the same ids its source identity/admission cover).
-        Set<Integer> pathIds = planner.pathItemIds(root);
-        Map<Integer, PriceQuote> tp = tpRepo.loadCurrentTradeableQuotes(con, pathIds);
-
         // Binding pools stay separate (sellable / account-bound / per-owner carried and Bank namespaces): the planner
         // applies the shared PlanState rules, so a Forge step may use any owner's Bank stock and an ordinary step only
         // its assigned eligible character's own stock. Nothing is collapsed into one shared map here.
         InventoryRepository.CoordinatedInventory inv = invRepo.loadOwnedInventoryForCharacters(con, session.scope(), Set.of(), true);
         craft.ForgeProjectPlanner.Inventory inventory = new craft.ForgeProjectPlanner.Inventory(
                 inv.sellable(), inv.accountBound(), inv.characterBound());
-        craft.OwnedValuer valuer = null;
-        if (settings.valueOwn()) valuer = forgeOwnedValuer(con, producers, withCategoryMatches(root, con, pathIds, inv), inv);
-        craft.ForgeProjectPlanner.Context context = new craft.ForgeProjectPlanner.Context(
-                buildCoordinatedRoster(null), recipeRepo.loadKnownRecipeIds(con, session.scope()), valuer,
-                root.categories.isEmpty() ? Map.of() : ownedItemFacts(con, inv),
-                recipeRepo.loadRecipeIdsWithFlag(con, "AutoLearned"), recipeRepo.loadRecipeIdsWithFlag(con, "LearnedFromItem"));
-
         Map<Integer, Long> wallet = null;
         if (session.walletAuthorized()) {
             Map<Integer, Integer> w = walletRepo.load(con, session.scope(), session.walletEvaluatedAt(), session.walletMaxAge()).orElse(null);
             if (w != null) { wallet = new HashMap<>(); for (var e : w.entrySet()) wallet.put(e.getKey(), (long) e.getValue()); }
         }
+        return new ForgeShared(con, producers, planner, inv, inventory, buildCoordinatedRoster(null),
+                recipeRepo.loadKnownRecipeIds(con, session.scope()), recipeRepo.loadRecipeIdsWithFlag(con, "AutoLearned"),
+                recipeRepo.loadRecipeIdsWithFlag(con, "LearnedFromItem"), wallet, needFacts ? ownedItemFacts(con, inv) : Map.of());
+    }
+
+    /** {@code full} adds the material tree, item rows and stock locations the project page shows. */
+    private ForgeProjectData planForgeRoot(ForgeShared shared, Recipe root, int recipeId, long target,
+                                           craft.ForgeSettings settings, Map<Integer, PriceQuote> tp, boolean full) throws SQLException {
+        craft.ForgeReferenceRecipes.Reference ref = craft.ForgeReferenceRecipes.byId(recipeId);
+        Connection con = shared.con();
+        craft.ForgeProjectPlanner planner = shared.planner();
+        InventoryRepository.CoordinatedInventory inv = shared.inv();
+        craft.ForgeProjectPlanner.Inventory inventory = shared.inventory();
+        Set<Integer> pathIds = planner.pathItemIds(root);
+        craft.OwnedValuer valuer = null;
+        if (settings.valueOwn()) valuer = forgeOwnedValuer(con, shared.producers(), withCategoryMatches(root, con, pathIds, inv), inv);
+        craft.ForgeProjectPlanner.Context context = new craft.ForgeProjectPlanner.Context(
+                shared.roster(), shared.knownRecipeIds(), valuer,
+                root.categories.isEmpty() ? Map.of() : shared.ownedFacts(),
+                shared.autoLearned(), shared.learnedFromItem());
+        Map<Integer, Long> wallet = shared.wallet();
 
         boolean unknownQuantity = root.unknownQuantity;
         boolean randomItem = root.isRandomItem();
@@ -666,6 +734,11 @@ public class CraftingProfitService {
         long planQuantity = ref != null ? ref.estimatedBatchesForOutput(target)
                 : root.hasExpectedYield() ? root.expectedYield.estimatedBatchesForOutput(target, root.selfSeedUnits()) : target;
         craft.ForgeProjectPlanner.Project project = planner.plan(root, planQuantity, batchTarget, inventory, context, wallet, tp, settings);
+        String meanSource = root.hasExpectedYield() ? root.expectedYield.meanSource().name() : null;
+        if (!full) {
+            return new ForgeProjectData(project, ref != null || unknownQuantity || randomItem, batchTarget, target, Map.of(), tp,
+                    wallet != null, Map.of(), null, null, root.ingredients, unknownQuantity, meanSource, null, root.possibleOutputs);
+        }
         // Every project carries a material list; a batch target's is sized to its planned batch count.
         craft.ForgeProjectPlanner.RecipePart recipeTree = batchTarget
                 ? planner.batchRecipeTree(root, planQuantity, project.tree().needed(), inventory, context, wallet, settings.useOwn(), settings.daily())
@@ -694,7 +767,6 @@ public class CraftingProfitService {
         craft.MysticForgeCatalog.Provenance provenance = MysticForgeCatalogLoader.bundled().provenance(recipeId);
         String wikiUrl = ref != null ? ref.wikiUrl() : provenance == null ? null
                 : provenance.wikiUrl();
-        String meanSource = root.hasExpectedYield() ? root.expectedYield.meanSource().name() : null;
         return new ForgeProjectData(project, ref != null || unknownQuantity || randomItem, batchTarget, target, items, tp,
                 wallet != null, locations, recipeTree, materialProgress, root.ingredients, unknownQuantity, meanSource,
                 wikiUrl, root.possibleOutputs);

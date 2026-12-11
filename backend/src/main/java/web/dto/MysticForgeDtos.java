@@ -45,6 +45,15 @@ public final class MysticForgeDtos {
     }
 
     /** The effective settings the backend actually planned with. */
+    /** Settings of the path-margins read; use own, value own and reduction are fixed server side. */
+    public record PathMarginsRequest(Integer recipeId, Long target, String priceMode, String daily, Boolean promotions) { }
+
+    /** The profit sign of one recipe path: true profit (margin 0 or more), false loss, null unknown. */
+    public record PathMargin(int recipeId, Boolean profitable) { }
+
+    /** The signs of every path of one tile; the freshness is null for a tile that needed no calculation. */
+    public record PathMargins(List<PathMargin> paths, CalculationFreshnessDto freshness) { }
+
     public record SettingsDto(String priceMode, boolean useOwn, boolean valueOwn, String daily, boolean promotions,
                               String reduce) { }
 
