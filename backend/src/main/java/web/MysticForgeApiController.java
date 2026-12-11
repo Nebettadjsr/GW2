@@ -157,6 +157,7 @@ public class MysticForgeApiController {
         });
         Map<Integer, PriceQuote> quotes = tp.loadCurrentTradeableQuotes(ids);
         Map<Integer, String> layouts = detailLayouts(c);
+        Map<Integer, Integer> largestNeeds = largestForgeNeeds(c);
         List<RecipeRow> rows = new ArrayList<>();
         for (Recipe r : c.recipes()) {
             ExpectedYield y = r.expectedYield;
@@ -170,7 +171,7 @@ public class MysticForgeApiController {
                     searchableIngredientIds(listItems, r.recipeId), y == null ? null : y.meanSource().name(),
                     r.possibleOutputs.stream().map(id -> item(id, info)).toList(),
                     r.categories.stream().map(craft.CategoryRequirement::name).toList(),
-                    layouts.get(r.recipeId), expectedAmounts(y)));
+                    layouts.get(r.recipeId), expectedAmounts(y), largestNeeds.get(r.outputItemId)));
         }
         for (var ref : ForgeReferenceRecipes.all()) {
             rows.add(row(ref.recipeId(), ref.outputItemId(), "REFERENCE_RANDOM", 0, null, null, ref.ingredients().size(),
@@ -178,7 +179,7 @@ public class MysticForgeApiController {
                     ref.possibleOutputs() == 1 ? "Single-Clover recipe" : "Ten-Clover recipe",
                     ingredientNames(directIngredientIds(ref.ingredients()), Set.of(), info),
                     List.copyOf(directIngredientIds(ref.ingredients())), null, List.of(), List.of(),
-                    ForgeDetailLayout.COMPACT.name(), null));
+                    ForgeDetailLayout.COMPACT.name(), null, largestNeeds.get(ref.outputItemId())));
         }
         // Prices stay live: stale or missing tradeable quotes are demanded on the shared run (best effort; the rows are
         // served from the cache either way) and the response is "completing" so the client rereads the refreshed quotes.
@@ -213,6 +214,20 @@ public class MysticForgeApiController {
                 .forEach((recipeId, layout) -> layouts.put(recipeId, layout.name()));
         layoutMemo = new LayoutMemo(c.fingerprint(), graph, Map.copyOf(layouts));
         return layouts;
+    }
+
+    /** Memo of the largest ingredient count per item: valid for the same catalogue fingerprint. */
+    private record NeedMemo(String fingerprint, Map<Integer, Integer> needs) { }
+    private volatile NeedMemo needMemo;
+
+    /** Item id to the largest count any catalogue recipe needs of it; computed once per catalogue. */
+    private Map<Integer, Integer> largestForgeNeeds(MysticForgeCatalog c) {
+        NeedMemo memo = needMemo;
+        if (memo != null && memo.fingerprint().equals(c.fingerprint())) return memo.needs();
+        Map<Integer, Integer> needs = new java.util.HashMap<>();
+        for (Recipe r : c.recipes()) r.ingredients.forEach(i -> needs.merge(i.itemId, i.count, Math::max));
+        needMemo = new NeedMemo(c.fingerprint(), Map.copyOf(needs));
+        return needs;
     }
 
     /** Memo of the last item-id sets: valid while the catalogue fingerprint and the (rebuilt-on-invalidate) recipe list are the same. */
@@ -276,7 +291,7 @@ public class MysticForgeApiController {
                                  Map<Integer, PriceQuote> quotes, String pathLabel, List<String> ingredientNames,
                                  List<Integer> ingredientIds, String meanSource,
                                  List<Item> possibleOutputs, List<String> categoryIngredients, String detailLayout,
-                                 List<ExpectedAmountDto> expectedAmounts) {
+                                 List<ExpectedAmountDto> expectedAmounts, Integer largestForgeNeed) {
         ItemRepository.ItemInfo it = info.get(out);
         // An unknown quantity or random item has no price: no value is implied.
         PriceQuote q = "UNKNOWN_QUANTITY".equals(outcome) || "RANDOM_ITEM".equals(outcome) ? null : quotes.get(out);
@@ -289,7 +304,7 @@ public class MysticForgeApiController {
                 page, revision, wikiUrl == null ? wiki(it == null ? null : it.name) : wikiUrl, kinds,
                 it == null ? null : it.rarity, it == null ? null : it.weightClass, pathLabel,
                 "MATERIALS".equals(category) ? craft.MaterialTier.of(out) : null, ingredientNames, ingredientIds, meanSource,
-                possibleOutputs, categoryIngredients, detailLayout, expectedAmounts);
+                possibleOutputs, categoryIngredients, detailLayout, expectedAmounts, largestForgeNeed);
     }
 
     /** The browse category of a row; shared with the path labels, which group recipes the way the frontend tiles do. */

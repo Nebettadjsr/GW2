@@ -12,6 +12,7 @@ public final class MysticForgeDtos {
      * no mean/max/price is claimed), RANDOM_ITEM (one of several items: possibleOutputs lists them, no price or
      * value is claimed), REFERENCE_RANDOM (no yield claimed). meanSource is null unless EXPECTED; DISCRETE/TYPICAL
      * also fill expectedAmounts (null otherwise).
+     * largestForgeNeed: the largest ingredient count of the output item in any catalogue recipe (null when none uses it).
      * detailLayout: COMPACT | COMPACT_WITH_STEP | FULL, from the depth of the recipe (see DOMAIN_SPEC, Mystic Forge).
      */
     public record RecipeRow(int recipeId, int outputItemId, String name, String iconUrl, String itemType,
@@ -21,7 +22,7 @@ public final class MysticForgeDtos {
                             String rarity, String weightClass, String pathLabel, Integer materialTier,
                             List<String> ingredientNames, List<Integer> ingredientIds, String meanSource,
                             List<Item> possibleOutputs, List<String> categoryIngredients,
-                            String detailLayout, List<ExpectedAmountDto> expectedAmounts) { }
+                            String detailLayout, List<ExpectedAmountDto> expectedAmounts, Integer largestForgeNeed) { }
 
     /** One discrete amount of a DISCRETE/TYPICAL yield ("10 or 25 (rare)", "about 45"); chance is null when the wiki gives none. */
     public record ExpectedAmountDto(int count, String chance, boolean rare, boolean approximate) { }
