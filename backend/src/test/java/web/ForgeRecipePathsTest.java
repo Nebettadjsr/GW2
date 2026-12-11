@@ -171,10 +171,13 @@ class ForgeRecipePathsTest {
 
     @Test
     void varyingCountsThatDifferAreKept() {
-        var out = labels(List.of(counted(-1, new int[][] {{19721, 5}, {20, 75}}), counted(-2, new int[][] {{19721, 5}, {21, 60}})),
-                gemstoneItems());
+        // Ecto ingredient counts differ (75 vs 50) so they stay; the dust group's 9 is constant so it goes.
+        var out = labels(List.of(counted(-1, new int[][] {{19721, 5}, {20, 75}}), counted(-2, new int[][] {{19721, 5}, {21, 50}}),
+                counted(-3, new int[][] {{24277, 1}, {20, 9}}), counted(-4, new int[][] {{24277, 1}, {21, 9}})), gemstoneItems());
         assertEquals("5 Ectos + 75 × Crest of the Assassin", out.get(-1));
-        assertEquals("5 Ectos + 60 × Agate Orb", out.get(-2));
+        assertEquals("5 Ectos + 50 × Agate Orb", out.get(-2));
+        assertEquals("Crystalline Dust + Crest of the Assassin", out.get(-3));
+        assertEquals("Crystalline Dust + Agate Orb", out.get(-4));
     }
 
     @Test
