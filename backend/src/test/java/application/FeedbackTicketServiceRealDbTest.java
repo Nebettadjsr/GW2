@@ -150,10 +150,12 @@ class FeedbackTicketServiceRealDbTest {
     void accountTombstoneAndConcurrentOperatorReplyAreSerialized() throws Exception {
         UUID id = create(A, "Bug", "Text").ticket().id();
         var repository = new repo.FeedbackTicketRepository();
-        var reply = java.util.concurrent.CompletableFuture.supplyAsync(() -> codeOf(() -> service.operatorReply(id, "Late")));
+        java.util.concurrent.CompletableFuture<Code> reply;
         try (var con = repo.Db.open()) {
             con.setAutoCommit(false);
             repository.tombstoneAccount(con, A, clock.instant());
+            // The lock is held before the reply starts, so the reply cannot win the race.
+            reply = java.util.concurrent.CompletableFuture.supplyAsync(() -> codeOf(() -> service.operatorReply(id, "Late")));
             Thread.sleep(300);
             assertFalse(reply.isDone() && db.count("SELECT count(*) FROM feedback_message") > 0);
             con.commit();
@@ -284,6 +286,17 @@ class FeedbackTicketServiceRealDbTest {
         service.create(A, null, Kind.BUG, "x".repeat(80), "y".repeat(4000), false, true, "c".repeat(900));
         assertEquals(1, db.count("SELECT count(*) FROM feedback_ticket"), "only the valid request was stored");
         assertEquals(300, db.count("SELECT char_length(client_info) FROM feedback_ticket"));
+    }
+
+    @Test
+    void counterPurgeKeepsTheCooldownAcrossUtcMidnight() throws Exception {
+        now.set(Instant.parse("2026-12-12T23:59:55Z"));
+        create(A, "First", "Text");
+        now.set(Instant.parse("2026-12-13T00:00:05Z"));
+        service.purgeExpired();
+        now.set(Instant.parse("2026-12-13T00:00:06Z"));
+        var failure = assertThrows(Failure.class, () -> create(A, "Second", "Text"));
+        assertEquals(Code.RATE_LIMITED, failure.code());
     }
 
     @Test

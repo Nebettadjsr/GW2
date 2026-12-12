@@ -245,9 +245,12 @@ public final class FeedbackTicketRepository {
         }
     }
 
-    public int purgeCountersBefore(Connection con, LocalDate day) throws SQLException {
-        try (PreparedStatement ps = con.prepareStatement("DELETE FROM feedback_post_counter WHERE utc_day < ?")) {
+    /** Keeps rows whose last post is still inside the cooldown, so the interval holds across midnight. */
+    public int purgeCountersBefore(Connection con, LocalDate day, Instant cooldownStart) throws SQLException {
+        try (PreparedStatement ps = con.prepareStatement("DELETE FROM feedback_post_counter WHERE utc_day < ?"
+                + " AND (last_post_at IS NULL OR last_post_at < ?)")) {
             ps.setObject(1, day);
+            ps.setObject(2, java.sql.Timestamp.from(cooldownStart));
             return ps.executeUpdate();
         }
     }

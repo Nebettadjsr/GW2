@@ -205,7 +205,7 @@ public final class FeedbackTicketService {
         Instant now = clock.instant();
         int[] removed = inTransaction(con -> new int[] {
                 repository.purgeOlderThan(con, now.minus(RETENTION)),
-                repository.purgeCountersBefore(con, today(now))});
+                repository.purgeCountersBefore(con, today(now), now.minus(POST_INTERVAL))});
         LOG.info(() -> "feedback retention removedTickets=" + removed[0] + " removedCounterRows=" + removed[1]);
     }
 
