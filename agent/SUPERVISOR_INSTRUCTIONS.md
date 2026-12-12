@@ -119,11 +119,13 @@ is cut smaller. Skip the check only for one-line fixes. A story that the builder
 before dispatch, not after a run hit the turn limit (two splits on 2026-12-07: generator vs runtime, capture
 code vs captured data).
 
-**Harness edits a story needs (2026-12-12).** When a story needs a change in a harness or gate file
-(`.github/`, `ArchitectureTest` allowlists, other gate tests), the supervisor makes it as an own commit in the
-story PR. Never tell the coder in the story or a builder answer that such an edit is "allowed": the harness
-discards it and the story turns red (evidence: #885, #889, #890 for #874/#875). The builder check flags such
-needs; the story then says "the supervisor adds X in this PR".
+**Harness edits a story needs (2026-12-12).** Never tell the coder, in a story or a builder answer, that
+editing a harness or gate file is "allowed": the harness discards it and the story turns red (evidence: #885,
+#889, #890 for #874/#875). The supervisor makes such a change, as the Harness stewardship section says: in its
+own pull request before release when master stays green with it (for example an allowlist entry for a class
+that does not exist yet). Only when the gate change and the story's code must land together, because either
+one alone turns master red (for example a gate test that asserts the old behaviour), the supervisor adds it as
+an own, clearly labelled commit in the story PR.
 
 **Ending a review loop (2026-12-07).** When review keeps finding one more uncovered case in the same state
 logic (three rounds on the Forge header status), the next direction asks for the whole map at once: list
