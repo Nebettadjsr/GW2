@@ -9,6 +9,7 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
+import java.util.regex.Pattern;
 import java.util.stream.Collectors;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
@@ -45,8 +46,31 @@ class ForgeRecipeLabelsCatalogueTest {
         Map<Integer, List<RecipeRow>> byOutput = rows.stream().collect(Collectors.groupingBy(RecipeRow::outputItemId));
         long bad = byOutput.values().stream().filter(tile -> tile.size() >= 2).filter(tile -> tile.stream().anyMatch(r -> r.pathLabel() == null)
                 || tile.stream().map(RecipeRow::pathLabel).distinct().count() < tile.size()).count();
-        assertTrue(bad <= 2, "today 2 (before this story: 2)");
+        assertTrue(bad <= 2, "bad=" + bad);
         assertFalse(rows.isEmpty());
+    }
+
+    @Test
+    void noLabelHasAnIdIsLongerThan40CharactersOrLacksItsFullTitle() throws Exception {
+        var rows = rows().stream().filter(r -> r.pathLabel() != null).toList();
+        assertFalse(rows.isEmpty());
+        assertTrue(rows.stream().noneMatch(r -> Pattern.compile("Item \\d").matcher(r.pathLabel()).find()), "label with an id");
+        var tooLong = rows.stream().filter(r -> r.pathLabel().length() > 40).toList();
+        System.out.println("Labels over 40 characters (tiles whose cut would collide): " + tooLong.stream().map(RecipeRow::outputItemId).distinct().toList());
+        assertTrue(tooLong.stream().map(RecipeRow::outputItemId).distinct().count() <= 3, "tiles over 40 characters: " + tooLong.size());
+        assertTrue(rows.stream().allMatch(r -> r.pathTitle() != null && r.pathTitle().length() >= r.pathLabel().length()), "title shorter than label");
+        assertTrue(rows().stream().allMatch(r -> (r.pathLabel() == null) == (r.pathTitle() == null)), "title null exactly when label is null");
+        assertEquals(8, rows.stream().filter(r -> r.pathLabel().startsWith("Variant ")).count(), "Variant fallbacks");
+    }
+
+    @Test
+    void noTileHasFewerDistinctLabelsThanItsFullTitlesAllowForAfterCutOrShortening() throws Exception {
+        var rows = rows().stream().filter(r -> r.pathLabel() != null).toList();
+        Map<Integer, List<RecipeRow>> byOutput = rows.stream().collect(Collectors.groupingBy(RecipeRow::outputItemId));
+        var lowered = byOutput.values().stream()
+                .filter(tile -> tile.stream().map(RecipeRow::pathLabel).distinct().count() < tile.stream().map(RecipeRow::pathTitle).distinct().count())
+                .map(tile -> tile.getFirst().outputItemId()).toList();
+        assertTrue(lowered.isEmpty(), "tiles whose cut or shortening lowered the distinct labels: " + lowered);
     }
 
     @Test

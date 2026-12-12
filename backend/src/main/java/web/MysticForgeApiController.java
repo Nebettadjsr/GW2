@@ -151,7 +151,7 @@ public class MysticForgeApiController {
         listItems.values().forEach(metadataIds::addAll);
         metadataIds.addAll(referenceIngredientIds);
         Map<Integer, ItemRepository.ItemInfo> info = application.ForgeCatalogItems.infos(c, metadataIds, storedItems);
-        Map<Integer, String> labels = ForgeRecipePaths.labels(tiles, paths, info, r -> {
+        Map<Integer, ForgeRecipePaths.PathLabel> labels = ForgeRecipePaths.labels(tiles, paths, info, r -> {
             String page = pageOf(c, r);
             return page == null ? null : page.split("#")[0];
         });
@@ -176,7 +176,7 @@ public class MysticForgeApiController {
         for (var ref : ForgeReferenceRecipes.all()) {
             rows.add(row(ref.recipeId(), ref.outputItemId(), "REFERENCE_RANDOM", 0, null, null, ref.ingredients().size(),
                     ForgeReferenceRecipes.SOURCE_PAGE, ref.revision(), null, info, quotes,
-                    ref.possibleOutputs() == 1 ? "Single-Clover recipe" : "Ten-Clover recipe",
+                    referencePath(ref.possibleOutputs() == 1 ? "Single-Clover recipe" : "Ten-Clover recipe"),
                     ingredientNames(directIngredientIds(ref.ingredients()), Set.of(), info),
                     List.copyOf(directIngredientIds(ref.ingredients())), null, List.of(), List.of(),
                     ForgeDetailLayout.COMPACT.name(), null, largestNeeds.get(ref.outputItemId())));
@@ -286,9 +286,13 @@ public class MysticForgeApiController {
         return new MenuItemSets(List.copyOf(forge), List.copyOf(crafting));
     }
 
+    private static ForgeRecipePaths.PathLabel referencePath(String text) {
+        return new ForgeRecipePaths.PathLabel(text, text);
+    }
+
     private static RecipeRow row(int recipeId, int out, String outcome, int count, String mean, Integer max, int kinds,
                                  String page, Long revision, String wikiUrl, Map<Integer, ItemRepository.ItemInfo> info,
-                                 Map<Integer, PriceQuote> quotes, String pathLabel, List<String> ingredientNames,
+                                 Map<Integer, PriceQuote> quotes, ForgeRecipePaths.PathLabel path, List<String> ingredientNames,
                                  List<Integer> ingredientIds, String meanSource,
                                  List<Item> possibleOutputs, List<String> categoryIngredients, String detailLayout,
                                  List<ExpectedAmountDto> expectedAmounts, Integer largestForgeNeed) {
@@ -302,7 +306,8 @@ public class MysticForgeApiController {
                 q == null || q.buyUnit == null || q.buyUnit <= 0 ? null : q.buyUnit,
                 q == null || q.sellUnit == null || q.sellUnit <= 0 ? null : q.sellUnit,
                 page, revision, wikiUrl == null ? wiki(it == null ? null : it.name) : wikiUrl, kinds,
-                it == null ? null : it.rarity, it == null ? null : it.weightClass, pathLabel,
+                it == null ? null : it.rarity, it == null ? null : it.weightClass,
+                path == null ? null : path.label(), path == null ? null : path.title(),
                 "MATERIALS".equals(category) ? craft.MaterialTier.of(out) : null, ingredientNames, ingredientIds, meanSource,
                 possibleOutputs, categoryIngredients, detailLayout, expectedAmounts, largestForgeNeed);
     }
