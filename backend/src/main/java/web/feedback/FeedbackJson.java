@@ -1,6 +1,7 @@
 package web.feedback;
 
 import application.FeedbackTicketService;
+import repo.FeedbackTicketRepository.Image;
 import repo.FeedbackTicketRepository.Message;
 import repo.FeedbackTicketRepository.Ticket;
 
@@ -31,7 +32,7 @@ final class FeedbackJson {
         Map<String, Object> out = summary(d.ticket());
         if (!isTombstone(d.ticket())) {
             out.put("createdAt", d.ticket().createdAt());
-            out.put("messages", messages(d.messages()));
+            out.put("messages", messages(d));
         }
         return out;
     }
@@ -47,17 +48,22 @@ final class FeedbackJson {
         return out;
     }
 
-    static List<Map<String, Object>> messages(List<Message> messages) {
-        return messages.stream().map(FeedbackJson::message).toList();
+    static List<Map<String, Object>> messages(FeedbackTicketService.Detail d) {
+        return d.messages().stream()
+                .map(m -> message(m, d.images().getOrDefault(m.id(), List.of()))).toList();
     }
 
-    static Map<String, Object> message(Message m) {
+    /** A message just posted has no images yet. */
+    static Map<String, Object> message(Message m) { return message(m, List.of()); }
+
+    private static Map<String, Object> message(Message m, List<Image> images) {
         Map<String, Object> out = new LinkedHashMap<>();
         out.put("id", m.id());
         out.put("author", m.author());
         out.put("text", m.text());
         out.put("systemEvent", m.systemEvent());
         out.put("createdAt", m.createdAt());
+        out.put("images", images.stream().map(i -> Map.of("id", i.id(), "width", i.width(), "height", i.height())).toList());
         return out;
     }
 

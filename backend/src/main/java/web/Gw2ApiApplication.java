@@ -89,14 +89,23 @@ public class Gw2ApiApplication {
     @Bean
     public application.AccountDataDeletionService accountDataDeletionService(
             AccountAccessService access, ScopedAccountRefreshCoordinator coordinator,
-            CachedCraftingProfitService profitService) {
+            CachedCraftingProfitService profitService, application.FeedbackTicketService feedback) {
         return new application.AccountDataDeletionService(access, coordinator)
+                .withImageCleanup(feedback::removeFiles)
                 .withAfterDelete(profitService::forgetAccount);
     }
 
     @Bean
-    public application.FeedbackTicketService feedbackTicketService() {
-        return new application.FeedbackTicketService(Clock.systemUTC());
+    public application.FeedbackTicketService feedbackTicketService(
+            infra.feedback.FilesystemScreenshotStore screenshots,
+            @Value("${gw2.feedback.image-storage-cap-bytes}") long storageCapBytes) {
+        return new application.FeedbackTicketService(Clock.systemUTC(), screenshots, storageCapBytes);
+    }
+
+    /** The feedback screenshot volume; touches no disk until the first upload. */
+    @Bean
+    public infra.feedback.FilesystemScreenshotStore screenshotStore(@Value("${gw2.feedback.image-dir}") String dir) {
+        return new infra.feedback.FilesystemScreenshotStore(Path.of(dir));
     }
 
     /** Production reader behind the System Status own-account projection; connects only when called. */

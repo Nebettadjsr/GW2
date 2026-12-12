@@ -420,6 +420,8 @@ claim standalone production portability. CURRENT_STATE_SPEC owns host paths and 
 Wallet currency display metadata (`wallet_currencies`, public `/v2/currencies?ids=all`, refreshed with global data; failure never blocks the recipe refresh) feeds the same-origin currency icon route `/api/resources/currencies/{id}/icon/...` through the existing resource icon cache; the browser never calls ArenaNet.
 
 Database, downloaded icons and operational history use separate named cache volumes. The
+feedback screenshots use a fourth named volume, `gw2-feedback` (`/app/data/feedback`): it is **user content,
+not a cache**, and `down --volumes` deletes it. The
 derived graph file is in the backend writable data directory and can rebuild after recreation.
 Build/runtime secrets are excluded from Git and frontend build inputs. `VITE_OPERATOR_*` and
 related information-page values are deliberately public build-time facts, not secrets.
