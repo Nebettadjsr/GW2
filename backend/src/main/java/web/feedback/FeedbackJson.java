@@ -19,7 +19,10 @@ final class FeedbackJson {
 
     static Map<String, Object> summary(Ticket t) {
         Map<String, Object> out = tombstoneFields(t);
-        if (isTombstone(t)) return out;
+        if (isTombstone(t)) {
+            out.put("unread", t.unread());
+            return out;
+        }
         out.put("kind", t.kind());
         out.put("title", t.title());
         out.put("replyInGame", t.replyInGame());

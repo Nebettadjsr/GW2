@@ -222,6 +222,34 @@ class FeedbackApiRealDbTest {
     }
 
     @Test
+    void tombstoneSummariesCarryOnlyTheUnreadMarkerAndOperatorOpeningClearsIt() throws Exception {
+        String byPlayer = createTicket(asPlayer(post("/api/account/feedback/tickets")), ticketJson("P", "X", false, true));
+        String byOperator = createTicket(asPlayer(post("/api/account/feedback/tickets")), ticketJson("O", "X", false, true));
+        send(asOwner(get("/api/system/feedback/tickets/" + byPlayer)));
+        send(asOwner(get("/api/system/feedback/tickets/" + byOperator)));
+        mvc.perform(asPlayer(delete("/api/account/feedback/tickets/" + byPlayer).header("Origin", ORIGIN)))
+                .andExpect(status().isNoContent());
+        mvc.perform(asOwner(delete("/api/system/feedback/tickets/" + byOperator).header("Origin", ORIGIN)))
+                .andExpect(status().isNoContent());
+
+        mvc.perform(asOwner(get("/api/system/feedback/unread"))).andExpect(jsonPath("$.count").value(1));
+        mvc.perform(asOwner(get("/api/system/feedback/tickets?status=deleted")))
+                .andExpect(jsonPath("$[?(@.id=='" + byPlayer + "')].unread").value(true))
+                .andExpect(jsonPath("$[?(@.id=='" + byOperator + "')].unread").value(false));
+        send(asOwner(get("/api/system/feedback/tickets/" + byPlayer)));
+        mvc.perform(asOwner(get("/api/system/feedback/unread"))).andExpect(jsonPath("$.count").value(0));
+        mvc.perform(asOwner(get("/api/system/feedback/tickets?status=deleted")))
+                .andExpect(jsonPath("$[?(@.id=='" + byPlayer + "')].unread").value(false));
+
+        mvc.perform(asPlayer(get("/api/account/feedback/tickets")))
+                .andExpect(jsonPath("$.length()").value(2))
+                .andExpect(jsonPath("$[0].unread").value(false)).andExpect(jsonPath("$[1].unread").value(false))
+                .andExpect(jsonPath("$[0].kind").doesNotExist()).andExpect(jsonPath("$[0].title").doesNotExist())
+                .andExpect(jsonPath("$[0].replyInGame").doesNotExist()).andExpect(jsonPath("$[0].messages").doesNotExist())
+                .andExpect(jsonPath("$[0].accountName").doesNotExist());
+    }
+
+    @Test
     void operatorSeesAccountNameOnlyWithReplyInGameAndNeverTheGuid() throws Exception {
         String withName = createTicket(asPlayer(post("/api/account/feedback/tickets")), ticketJson("With", "X", true, true));
         String without = createTicket(asPlayer(post("/api/account/feedback/tickets")), ticketJson("Without", "X", false, true));

@@ -2383,7 +2383,9 @@ ticket, answer 409 `TICKET_CLOSED`) and `DELETED`. Deleting, by the player or th
 messages and images and leaves a **tombstone**: number, status, `deletedBy` (`USER`,
 `OPERATOR`, or `ACCOUNT_DATA` when the player deleted their cached data), and the time. A tombstone
 carries no title, text, client info or account name and cannot be answered. The operator counts a
-tombstone as unseen until they have opened it. Deleting a tombstone again changes nothing.
+tombstone as unseen until they have opened it. A tombstone summary carries `unread` (true for the
+operator until opened, always false for the player and for an operator's own deletion) and no other
+ticket field. Deleting a tombstone again changes nothing.
 
 **Unread.** The player has an unread ticket when an operator or system message is newer than their last
 read of it; the operator when a player message is newer than theirs, or a tombstone has not been opened.
