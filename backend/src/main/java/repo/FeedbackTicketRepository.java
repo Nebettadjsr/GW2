@@ -144,10 +144,10 @@ public final class FeedbackTicketRepository {
         }
     }
 
-    /** Sets the read marker to {@code readUpTo}: the newest message the reader was shown, never the clock. */
+    /** Raises the read marker to {@code readUpTo}, the newest message the reader was shown; it never moves back. */
     public void markRead(Connection con, UUID ticketId, boolean operatorSide, Instant readUpTo) throws SQLException {
         String column = operatorSide ? "operator_read_at" : "user_read_at";
-        try (PreparedStatement ps = con.prepareStatement("UPDATE feedback_ticket SET " + column + " = ? WHERE id = ?")) {
+        try (PreparedStatement ps = con.prepareStatement("UPDATE feedback_ticket SET " + column + " = GREATEST(coalesce(" + column + ", '-infinity'), ?) WHERE id = ?")) {
             ps.setTimestamp(1, Timestamp.from(readUpTo));
             ps.setObject(2, ticketId);
             ps.executeUpdate();

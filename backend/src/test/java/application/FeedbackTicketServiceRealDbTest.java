@@ -147,6 +147,23 @@ class FeedbackTicketServiceRealDbTest {
     }
 
     @Test
+    void anOlderOverlappingReadNeverMovesTheReadMarkerBack() throws Exception {
+        UUID id = create(A, "Idea", "Please add X").ticket().id();
+        var repository = new repo.FeedbackTicketRepository();
+        Instant older = START.plus(Duration.ofMinutes(1));
+        Instant newer = START.plus(Duration.ofMinutes(2));
+        try (var con = repo.Db.open()) {
+            for (boolean operatorSide : new boolean[] {false, true}) {
+                repository.markRead(con, id, operatorSide, newer);
+                repository.markRead(con, id, operatorSide, older);
+            }
+        }
+        String expected = java.sql.Timestamp.from(newer).toString();
+        assertEquals(1, db.count("SELECT count(*) FROM feedback_ticket WHERE user_read_at = '" + expected
+                + "' AND operator_read_at = '" + expected + "'"));
+    }
+
+    @Test
     void accountTombstoneAndConcurrentOperatorReplyAreSerialized() throws Exception {
         UUID id = create(A, "Bug", "Text").ticket().id();
         var repository = new repo.FeedbackTicketRepository();
