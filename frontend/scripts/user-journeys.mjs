@@ -543,7 +543,8 @@ async function titleRow1024Journey({ page, origin, step }) {
   const idle = await headerState()
   await page.evaluate(() => {
     const line = document.querySelector('.stale-status__line')
-    line.innerHTML = '<p class="stale-status__chip" role="status"><span>↻ Stale data – refreshing…</span></p>'
+    // Only the label changes: the fixed ⓘ box (stale-status__details) stays, as in the app.
+    line.querySelector('.stale-status__details').insertAdjacentHTML('beforebegin', '<p class="stale-status__chip" role="status"><span>↻ Stale data – refreshing…</span></p>')
   })
   const refreshing = await headerState()
   assert.deepEqual(refreshing, idle, `refreshing label shifted the header at 1024px ${JSON.stringify({ idle, refreshing })}`)

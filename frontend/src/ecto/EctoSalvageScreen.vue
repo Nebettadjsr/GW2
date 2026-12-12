@@ -644,17 +644,17 @@ onBeforeUnmount(() => {
   <div class="screen" data-test="ecto-screen">
     <PageHeader heading="Ecto Salvage">
       <template #buttons>
-        <StaleDataStatus :state="tpRefreshing ? 'refreshing' : 'idle'" :has-data="true" @refresh="refreshTradingPostPrices" />
+        <StaleDataStatus :state="tpRefreshing ? 'refreshing' : tpRefreshError ? 'failed' : 'idle'" :has-data="true" @refresh="refreshTradingPostPrices">
+          <template v-if="tpRefreshError" #details>
+            <p data-test="ecto-tp-refresh-error">{{ tpRefreshError }}</p>
+          </template>
+        </StaleDataStatus>
       </template>
       <template #info>
         <AboutTradingPostPrices example="ecto" :notes="depthNotes" />
         <DetailsForNerds page="ecto" />
       </template>
     </PageHeader>
-
-    <p v-if="tpRefreshError" class="notice notice--warning" role="alert">
-      {{ tpRefreshError }}
-    </p>
 
     <div v-if="loadError" class="notice notice--warning" role="alert">
       {{ loadError }}

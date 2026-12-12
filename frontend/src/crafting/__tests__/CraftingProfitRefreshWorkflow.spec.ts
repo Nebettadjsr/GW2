@@ -328,6 +328,9 @@ describe('Crafting Profit provisional refresh workflow', () => {
 
       expect(exists(wrapper, 'stale-data-indicator')).toBe(true)
       expect(text(wrapper, 'stale-data-chip')).toContain('Stale data – refreshing…')
+      // Recovery on a provisional result adds no child to the page flow and no ⓘ details.
+      expect(wrapper.find('.screen > :not(.page-head, section, div[class])').exists()).toBe(false)
+      expect(exists(wrapper, 'stale-details-trigger')).toBe(false)
       expectQuietActiveRefresh(wrapper)
       expect(exists(wrapper, 'refresh-failed')).toBe(false)
       // The page polled what the backend advertised and started nothing of its own.
@@ -693,6 +696,12 @@ describe('Crafting Profit provisional refresh workflow', () => {
       expect(new Set(sync.statusReads).size).toBeGreaterThan(1)
       expect(exists(wrapper, 'stale-data-indicator')).toBe(false)
       expect(text(wrapper, 'refresh-failed')).toContain('did not finish')
+      // The failure is the header status with the retry; its details are in the ⓘ dialog, not in the page flow.
+      expect(exists(wrapper, 'stale-status-failed')).toBe(true)
+      expect(exists(wrapper, 'stale-details-trigger')).toBe(true)
+      expect(exists(wrapper, 'stale-refresh')).toBe(true)
+      expect(wrapper.find('[data-test="stale-details-dialog"] [data-test="refresh-failed"]').exists()).toBe(true)
+      expect(wrapper.find('.screen > [data-test="refresh-failed"], .screen > div:not([class])').exists()).toBe(false)
       // Raw backend wording is not shown to players (UI review D1).
       expect(text(wrapper, 'refresh-failed')).not.toContain('Backend answer')
       expect(text(wrapper, 'refresh-failed-account')).toContain('up to date')

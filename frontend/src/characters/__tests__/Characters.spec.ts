@@ -779,6 +779,20 @@ describe('Character inventory section', () => {
     expect(api.calls.filter((x) => x === 'equip:Ana B')).toHaveLength(2)
   })
 
+  it('shows the older-equipment notice as the header status with ⓘ details, not in the page flow', async () => {
+    const api = fakeApi({
+      loadEquipmentTabs: async (n) => { api.calls.push(`equip:${n}`); return { ...tabsResponse, parent: { generation: 1 } } },
+      loadInventory: async (n) => { api.calls.push(`inv:${n}`); return { ...inventoryResponse, generation: 2 } }
+    })
+    const w = await open(api)
+    await w.find('[data-test="section-inventory"]').trigger('click'); await flushPromises()
+    await w.find('[data-test="section-equipment"]').trigger('click'); await flushPromises()
+    expect(w.find('[data-test="stale-status-failed"]').exists()).toBe(true)
+    expect(w.find('[data-test="stale-details-trigger"]').exists()).toBe(true)
+    expect(w.get('[data-test="stale-details-dialog"] [data-test="equipment-older"]').text()).toContain('older saved character list')
+    expect(w.find('#section-panel [data-test="equipment-older"]').exists()).toBe(false)
+  })
+
   it('rereads a loaded older inventory once after equipment establishes a newer parent', async () => {
     let eqGen = 1
     const api = fakeApi({

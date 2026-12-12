@@ -53,12 +53,25 @@ describe('StaleDataStatus', () => {
   })
   it('keeps the label place and the button position in every state, green label, gold button, reduced motion', () => {
     expect(source).toMatch(/\.stale-status__line \{[^}]*min-height: 2\.25rem/)
-    expect(source).toMatch(/min-width: 700px\)[\s\S]*\.stale-status__line \{ width: 17rem/)
+    expect(source).toMatch(/min-width: 700px\)[\s\S]*\.stale-status__line \{ width: 19rem/)
     expect(source).not.toMatch(/#[0-9a-fA-F]{3,6}\b|rgb\(/)
     expect(source).toMatch(/\.stale-status__chip \{[^}]*color: var\(--color-success\)/)
     expect(source).toContain('class="button--refresh"')
     expect(source).toMatch(/prefers-reduced-motion: reduce\) \{ \.stale-status__chip, \.stale-status__loading \{ animation: none/)
     expect(source).toMatch(/\.stale-status__loading \{[^}]*color: var\(--color-stale\)/)
+  })
+  it('always renders the fixed ⓘ box; the ⓘ trigger and the details dialog appear only with the details slot', () => {
+    const none = make({ state: 'idle' })
+    expect(none.find('.stale-status__line .stale-status__details').exists()).toBe(true)
+    expect(none.find('[data-test="stale-details-trigger"]').exists()).toBe(false)
+    const withDetails = mount(StaleDataStatus, {
+      props: { hasData: true, state: 'failed' } as never,
+      slots: { details: '<p data-test="body">More</p>' }
+    })
+    expect(withDetails.find('.stale-status__line .stale-status__details').exists()).toBe(true)
+    expect(withDetails.get('[data-test="stale-details-trigger"]').classes()).toContain('button--info-lone')
+    expect(withDetails.get('[data-test="stale-details-dialog"] [data-test="body"]').text()).toBe('More')
+    expect(source).toMatch(/\.stale-status__details \{[^}]*width: 1\.75rem/)
   })
   it('loading label has the same 2px rim, padding, radius and pulse as the refreshing label', () => {
     const rule = (name: string) => source.match(new RegExp(`\\.stale-status__${name} \\{([^}]*)\\}`))![1]!

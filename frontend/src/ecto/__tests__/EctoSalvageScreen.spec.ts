@@ -205,6 +205,18 @@ describe('EctoSalvageScreen', () => {
     expect(open.find('[data-test="tp-about-dialog"]').text()).not.toContain('CHECK IN-GAME PRICE')
   })
 
+  it('shows a failed Trading Post refresh in the header status with the details in the ⓘ dialog, not in the page', async () => {
+    const open = await openScreen()
+    expect(open.find('[data-test="stale-details-trigger"]').exists()).toBe(false)
+    priceFailure = true
+    await open.get('[data-test="stale-refresh"]').trigger('click')
+    await flushPromises()
+    expect(open.find('[data-test="stale-status-failed"]').exists()).toBe(true)
+    expect(open.find('[data-test="stale-details-trigger"]').exists()).toBe(true)
+    expect(open.get('[data-test="stale-details-dialog"] [data-test="ecto-tp-refresh-error"]').text()).toContain('could not be refreshed')
+    expect(open.find('[data-test="ecto-screen"] > [role="alert"]').exists()).toBe(false)
+  })
+
   it('shows Details for nerds right of the About TP prices button with the Ecto Salvage keywords in order', async () => {
     const open = await openScreen()
     const info = open.get('[data-test="page-info"]')

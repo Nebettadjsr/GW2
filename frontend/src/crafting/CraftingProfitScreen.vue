@@ -328,6 +328,10 @@ const staleState = computed<'idle' | 'refreshing' | 'loading' | 'failed'>(() =>
     : profit.isRecovering.value ? 'refreshing'
       : profit.isLoading.value ? 'loading' : 'idle')
 
+/** The backend's freshness detail lines: only while a refresh runs on a pending result or after it failed. */
+const showStatusDetails = computed(() =>
+  profit.recoveryFailure.value !== null || (profit.isPending.value && profit.isRecovering.value))
+
 function onMaximumDisplayedChange(event: Event): void {
   const target = event.target
   if (!(target instanceof HTMLInputElement)) return
@@ -341,22 +345,23 @@ function onMaximumDisplayedChange(event: Event): void {
       <!-- The shared stale-data convention; its one button is this page's refresh (the calculation is
            asked for again and the backend admits the refresh its inputs still need). -->
       <template #buttons>
-        <StaleDataStatus :state="staleState" :has-data="profit.hasResult.value" @refresh="onRefresh" />
+        <StaleDataStatus :state="staleState" :has-data="profit.hasResult.value" @refresh="onRefresh">
+          <template v-if="showStatusDetails" #details>
+            <ProfitRefreshStatus
+              :is-recovering="profit.isRecovering.value"
+              :is-provisional="profit.isProvisional.value"
+              :is-pending="profit.isPending.value"
+              :failure="profit.recoveryFailure.value"
+              :freshness="profit.freshness.value"
+            />
+          </template>
+        </StaleDataStatus>
       </template>
       <template #info>
         <AboutTradingPostPrices v-if="profit.hasResult.value" />
         <DetailsForNerds page="profit" />
       </template>
     </PageHeader>
-
-    <!-- The backend's freshness detail lines appear only while this page has some. -->
-    <ProfitRefreshStatus
-      :is-recovering="profit.isRecovering.value"
-      :is-provisional="profit.isProvisional.value"
-      :is-pending="profit.isPending.value"
-      :failure="profit.recoveryFailure.value"
-      :freshness="profit.freshness.value"
-    />
 
     <section class="controls-panel" aria-label="Crafting profit controls">
       <div class="controls-grid">
