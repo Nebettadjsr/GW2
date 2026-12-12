@@ -348,7 +348,8 @@ Discovery also shows a market-based comparison: the output's value minus the mar
 ingredients (**Materials**) in one price mode, the **Prices** setting ("Worst case – instant" or
 "Best case – listing"). It does not depend on your inventory, so it has no "use own materials" or
 "allow buying" setting. An ingredient that cannot be traded counts at its crafting cost; an output
-that cannot be sold shows "—". **ROI** is profit divided by Materials in whole percent. The
+with no Trading Post price shows "—"; an output that cannot be listed (account-bound or soulbound)
+shows "?" (unknown value, not a loss). **ROI** is profit divided by Materials in whole percent. The
 **Only with owned materials** checkbox only hides recipes you could not discover from owned
 materials without buying; the selected result's detail keeps the personal view (owned, missing, to
 buy). But a negative discovery profit does **not** make a discovery a bad idea — discovering a recipe has
@@ -450,7 +451,7 @@ Two kinds of "how fresh is this" matter, and both are worth remembering when rea
   price — actual prices can move between analysis and any real purchase/sale.
 
 A result is never withheld while those inputs are being brought up to date. When either kind has
-expired, the Crafting Profit page shows the ordinary result calculated from whatever synchronized
+expired, the Crafting Profit page (and Discovery) shows the ordinary result calculated from whatever synchronized
 last — the mathematics in this guide, applied to older inputs — and marks it **"Stale data –
 refreshing…"** while the refresh runs. The two kinds stay reported separately, because they are
 refreshed by two different mechanisms. The results are replaced automatically once the refresh has

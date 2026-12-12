@@ -39,7 +39,7 @@ Local development uses Vite's same-origin proxy or the three-container Compose s
 | Source area | Responsibility |
 | --- | --- |
 | `frontend/src/` | Screens, HTTP clients, interaction state, presentation and the Ecto exception below. |
-| `web/`, `web/access/`, `web/task/` | Spring entry point, thin controllers, DTOs, authorization mapping and task transport. |
+| `web/` and its subpackages (`access`, `dto`, `feedback`, `task`) | Spring entry point, thin controllers, DTOs, authorization mapping and task transport. |
 | `application/` | Use-case orchestration, scoped input capture, refresh coordination, access and operational aggregates. |
 | `craft/`, `domain/`, `model/`, `tradingpost/`, `luck/` | The pure core: crafting/economy rules, inventory resolution, bounded character attribute projections, shared value types, Trading Post fee and sale calculation and Luck progression. |
 | `repo/` | PostgreSQL queries, publication, scoped reads and infrastructure-to-domain mapping. |

@@ -231,7 +231,7 @@ through concise labels and grouping: remove permanent row-selection/keyboard
 instructions, the paragraph explaining display filters, and the dynamic paragraph
 explaining the display limit. A compact displayed/matching count may remain.
 Column headings must communicate per-craft versus total values. The selected result's
-Calculation box names the price basis in its first row (Crafting Profit: "Average instant sell"; Discovery: "Price 1 item (Instant sell)") instead of
+Calculation box names the price basis in its first row, following the price mode (Crafting Profit: "Average instant sell" or "Average listing sell"; Discovery: "Price 1 item (Instant sell)" or "(Listing sell)") instead of
 generic unit-price explanatory prose, with no separate Trading Post price section;
 keep output quantity with recipe/crafting information. Preserve keyboard selection,
 accessibility semantics, errors and necessary recipe-specific domain information.
@@ -2280,8 +2280,8 @@ owner-only `GET /api/system/status/details` as `accounts.activeNow`) and the
 last-60-minute count, kept distinct from the stored-account count. Startup, interrupted
 observation, unavailable tracking and truncated data stay explicit states
 (`COMPLETE`, `PARTIAL_STARTUP`, `TRUNCATED`, `UNAVAILABLE`); they are never shown as zero
-or as a capacity estimate. The page loads when opened or explicitly refreshed, not through
-a background polling timer.
+or as a capacity estimate. While the page is open it rereads the generic status and the
+owner details every 5 s; there is no separate activity polling.
 
 Observe actual application requests without introducing visitor heartbeats. Session,
 system/owner, health, asset requests and task-status polling do not create application
@@ -2290,8 +2290,9 @@ idle periods create no empty history records. Stored aggregates do not contain a
 IDs, character names, IP addresses or API keys. In-memory identities used to count
 distinct foreground accounts are not exported.
 
-The history (request counts, failures, latency, VM health, database size) is read from the
-server's activity files by the operator's own tooling, not through the application. The
+The request history (counts, failures, latency) is read from the server's activity files by
+the operator's own tooling, not through the application. VM health and database size come
+from the operator's host dashboard. The
 file contract and storage limits are in [Architecture](ARCHITECTURE.md); current host
 logging settings are in [Current state](CURRENT_STATE_SPEC.md).
 
