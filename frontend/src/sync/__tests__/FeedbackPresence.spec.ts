@@ -4,7 +4,8 @@ import { defineComponent, h } from 'vue'
 import { connection } from '@/api/accountSession'
 import { ApiRequestError } from '@/api/http'
 import { systemApi, type OwnerSystemDetails } from '@/api/systemApi'
-import { feedbackApi } from '@/feedback/feedbackApi'
+import { feedbackApi, ownerFeedbackApi } from '@/feedback/feedbackApi'
+import { feedbackUnread, ownerFeedback } from '@/feedback/feedbackUnread'
 import { provideSyncOperations } from '../provideSyncOperations'
 import SyncScreen from '../SyncScreen.vue'
 import { FakeSyncApi } from './syncFixtures'
@@ -64,6 +65,23 @@ describe('Feedback box on Account & settings', () => {
     vi.spyOn(systemApi, 'readOwnerDetails').mockResolvedValue(OWNER_WITH_ACCOUNTS)
     const w = await mountPage()
     expect(box(w).exists()).toBe(false)
+  })
+
+  it('shows the operator box, not the player box, in the owner layout and counts the operator unread', async () => {
+    vi.spyOn(systemApi, 'readOwnerDetails').mockResolvedValue(OWNER_WITH_ACCOUNTS)
+    vi.spyOn(ownerFeedbackApi, 'list').mockResolvedValue([])
+    vi.spyOn(ownerFeedbackApi, 'unread').mockResolvedValue({ count: 2 })
+    const w = await mountPage()
+    expect(w.find('[data-test="owner-feedback-box"]').exists()).toBe(true)
+    expect(w.find('[data-test="owner-feedback-title"]').text()).toBe('Feedback · 2 new')
+    expect(ownerFeedback.value).toBe(true)
+    expect(feedbackUnread.value).toBe(2)
+  })
+
+  it('has no operator box for a player and clears the owner flag', async () => {
+    const w = await mountPage()
+    expect(w.find('[data-test="owner-feedback-box"]').exists()).toBe(false)
+    expect(ownerFeedback.value).toBe(false)
   })
 
   it('is absent while owner discovery is still checking', async () => {

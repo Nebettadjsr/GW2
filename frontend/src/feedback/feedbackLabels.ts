@@ -16,6 +16,17 @@ export const DELETED_BY_LABELS: Record<FeedbackDeletedBy, string> = {
   ACCOUNT_DELETED: 'Deleted (account data removed)'
 }
 
+/** The operator's wording of who deleted a ticket. */
+export const OPERATOR_DELETED_BY_LABELS: Record<FeedbackDeletedBy, string> = {
+  USER: 'Deleted by user',
+  OPERATOR: 'Deleted by you',
+  ACCOUNT_DELETED: 'Deleted (account data removed)'
+}
+
+export function operatorDeletedByLabel(deletedBy: string | null): string {
+  return OPERATOR_DELETED_BY_LABELS[deletedBy as FeedbackDeletedBy] ?? 'Deleted'
+}
+
 export function kindLabel(kind: string): string {
   return KIND_LABELS[kind as FeedbackKind] ?? kind
 }

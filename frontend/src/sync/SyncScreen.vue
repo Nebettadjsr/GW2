@@ -5,7 +5,8 @@ import { connection } from '@/api/accountSession'
 import { ACCOUNT_CHANGED_CODE, ApiRequestError } from '@/api/http'
 import ConnectionPanel from '@/account/ConnectionPanel.vue'
 import FeedbackBox from '@/feedback/FeedbackBox.vue'
-import { refreshUnread } from '@/feedback/feedbackUnread'
+import OwnerFeedbackBox from '@/feedback/OwnerFeedbackBox.vue'
+import { ownerFeedback, refreshUnread } from '@/feedback/feedbackUnread'
 import PageHeader from '@/shell/PageHeader.vue'
 import ProfitColourSwitch from './ProfitColourSwitch.vue'
 import OwnerCatalogControl from './OwnerCatalogControl.vue'
@@ -95,6 +96,8 @@ async function loadOwnerDetails(): Promise<void> {
     if (isUnmounted || epoch !== ownerEpoch || !isCurrent(generation)) return
     ownerDetails.value = details
     ownerState.value = 'owner'
+    ownerFeedback.value = true
+    void refreshUnread()
   } catch (cause) {
     if (isUnmounted || epoch !== ownerEpoch || !isCurrent(generation) || isAccountChange(cause)) return
     // Only a confirmed denial forgets tracked tasks; an outage hides owner presentation but leaves
@@ -119,6 +122,10 @@ function withdrawOwner(next: OwnerState, resetTasks: boolean): void {
   ownerEpoch += 1
   ownerState.value = next
   ownerDetails.value = null
+  if (ownerFeedback.value) {
+    ownerFeedback.value = false
+    if (next !== 'checking') void refreshUnread()
+  }
   if (resetTasks) sync.resetOwnerOperations()
 }
 
@@ -397,6 +404,7 @@ function operation(key: SyncOperationKey): SyncOperationView {
         </details>
       </article>
     </section>
+    <OwnerFeedbackBox v-if="ownerLayout" @denied="withdrawOwner('not-owner', true)" />
     </template>
   </div>
 </template>

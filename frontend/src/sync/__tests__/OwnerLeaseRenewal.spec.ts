@@ -5,7 +5,7 @@ import { connectKey, connection, installAccountSession, resetAccountSession } fr
 import { ApiRequestError, getJson, installAccountTransport } from '@/api/http'
 import { systemApi, type OwnerSystemDetails } from '@/api/systemApi'
 import { provideSyncOperations } from '../provideSyncOperations'
-import { feedbackApi } from '@/feedback/feedbackApi'
+import { feedbackApi, ownerFeedbackApi } from '@/feedback/feedbackApi'
 import SyncScreen from '../SyncScreen.vue'
 import { FakeSyncApi, deferred } from './syncFixtures'
 
@@ -49,6 +49,8 @@ beforeEach(async () => {
   // The Feedback box and the unread count are not under test here; keep them off the transport.
   vi.spyOn(feedbackApi, 'list').mockResolvedValue([])
   vi.spyOn(feedbackApi, 'unread').mockResolvedValue({ count: 0 })
+  vi.spyOn(ownerFeedbackApi, 'list').mockResolvedValue([])
+  vi.spyOn(ownerFeedbackApi, 'unread').mockResolvedValue({ count: 0 })
   vi.spyOn(systemApi, 'readStatus').mockResolvedValue({ globalHealth: 'OK', priceHealth: 'OK' })
   vi.spyOn(systemApi, 'readApiCompatibility').mockRejectedValue(new Error('not under test'))
   await connectKey('KEY-A')
