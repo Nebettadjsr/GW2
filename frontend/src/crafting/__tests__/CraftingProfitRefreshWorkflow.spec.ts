@@ -1163,7 +1163,7 @@ describe('Crafting Profit provisional refresh workflow', () => {
       await flushPromises()
 
       expect(sync.writes).toEqual([])
-      expect(wrapper.text()).not.toContain('System Status')
+      expect(wrapper.text()).not.toContain('Account & settings')
       expect(exists(wrapper, 'stale-data-indicator')).toBe(false)
       expect(tableProfits(wrapper)).toEqual([REFRESHED_PROFIT])
     })

@@ -80,7 +80,7 @@ try {
   const input = page.locator('[data-test="api-key-input"]')
   const connect = page.locator('[data-test="connect"]')
   if (await panel.count() !== 1 || await input.count() !== 1 || await connect.count() !== 1) {
-    throw new Error('System Status must offer exactly one key entry and Connect action')
+    throw new Error('Account & settings must offer exactly one key entry and Connect action')
   }
   if (!(await input.isVisible()) || !(await input.isEnabled())) throw new Error('key entry is not ready')
   if (await input.inputValue() !== '') throw new Error('key entry is not empty in a fresh browser session')

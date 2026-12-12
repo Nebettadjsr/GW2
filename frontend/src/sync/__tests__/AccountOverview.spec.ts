@@ -70,16 +70,24 @@ describe('ordinary account overview', () => {
     w.unmount()
   })
 
-  it('usesOneCompactServiceLineInsteadOfTwoSharedCardsAndSingleColumn', async () => {
+  it('showsNoSharedServiceLineAndSplitsTheTopRowForAnOrdinaryPlayer', async () => {
     const w = await mountWith({ globalHealth: 'RUNNING', priceHealth: 'PROBLEM' })
-    const line = w.find('[data-test="shared-service-line"]')
-    expect(line.exists()).toBe(true)
-    expect(line.attributes('role')).toBe('status')
-    expect(text(w, 'global-health')).toBe('Running')
-    expect(text(w, 'price-cache-health')).toBe('Problem')
-    expect(w.find('article[data-test="global-refresh-status"]').exists()).toBe(false)
-    expect(w.find('article[data-test="price-cache-status"]').exists()).toBe(false)
-    expect(w.find('.health-grid').classes()).toContain('health-grid--single')
+    expect(w.find('[data-test="shared-service-line"]').exists()).toBe(false)
+    expect(w.find('[data-test="status-data-explainer"]').exists()).toBe(false)
+    expect(w.find('.system-status-page').classes()).toContain('page--split')
+    expect(w.find('.system-status-page').classes()).not.toContain('page--owner-row')
+    w.unmount()
+  })
+
+  it('showsTheRefreshScopeWithASpaceAfterEachComma', async () => {
+    const w = await mountWith({ globalHealth: 'OK', priceHealth: 'OK', accountRefreshScope: 'ACCOUNT_RECIPES,BANK, CHARACTERS,MATERIALS' })
+    expect(w.text()).toContain('ACCOUNT_RECIPES, BANK, CHARACTERS, MATERIALS')
+    w.unmount()
+  })
+
+  it('carriesTheProfitColourSwitchInThePageTitleRow', async () => {
+    const w = await mountWith({ globalHealth: 'OK', priceHealth: 'OK' })
+    expect(w.find('[data-test="page-info"] [role="radiogroup"]').exists()).toBe(true)
     w.unmount()
   })
 

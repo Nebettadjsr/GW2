@@ -30,7 +30,7 @@ preserves browser Host. `GW2_FRONTEND_PORT`/`GW2_BACKEND_ORIGIN` allow alternate
 The local three-container stack starts with `docker compose up --build --wait` from `docker/`
 at `http://127.0.0.1:8088`; see [Docker setup](../docker/README.md).
 
-Enter the key on System Status. `sessionStorage` retains it across navigation/reload; restoration
+Enter the key on Account & settings. `sessionStorage` retains it across navigation/reload; restoration
 proves it before account reads. Disconnect/invalid-key rejection removes it. Browser workflows
 need no server `GW2_API_KEY`; scoped routes never use it as fallback. Reservation preferences
 are secret-free, per-verified-GUID `localStorage` (`gw2.materialProtection.v1.<GUID>`); the six Mystic Forge
@@ -131,14 +131,14 @@ availability, exhaustive multi-account validation or production capacity.
 | Ectoplasm Salvage | Browser expected-yield/Luck calculation from backend quotes and account facts. |
 | Bank / Materials | Whole-tile toggle, autosave, finite reservations, right-click actions and cached item names; character stacks are reserved the same way from Characters. |
 | Characters | Lazy selected-character reads, roster sorts, bag layouts with per-character stack reservations, equipment and read-only saved Builds tabs. |
-| System Status | Connection, own-account sources/full refresh and generic health; owner catalogs/activity/downloads and a compact automatic GW2 API status card (Good/Needs update/Last checked; backend checks after startup and every six hours, cached latest result only, fixed public sample; account endpoints not live-verified). |
+| Account & settings | Connection, own-account sources/full refresh and generic health; owner catalogs/activity/downloads and a compact automatic GW2 API status card (Good/Needs update/Last checked; backend checks after startup and every six hours, cached latest result only, fixed public sample; account endpoints not live-verified). |
 
 Bank, Materials and character-inventory preferences are separate. Bank stack selection is independent; numeric targets
 distribute in ascending slot order and preserve the saved item amount after rearrangement.
 Finite targets have solid yellow borders and readable notes beside their tab/category grid,
 below on narrow layouts. Backend protection applies before aggregation; character inventory stacks are a third
 reservable store with the Bank stack rules, per character. There is no Save/Discard/pending-change workflow. Exact rules are in DOMAIN_SPEC section
-9.1 and UI_SPEC section 1. Crafting Profit is ordinary crafting only: Mystic Forge recipes are not part of it, and the service ignores a stale Forge opt-in. The bundled verified catalog is read at runtime without any Wiki requests and is used by the dedicated Mystic Forge destination (`#/mystic-forge`), where `craft.ForgeProjectPlanner` expands one selected exact target and is exposed over HTTP through `/api/mystic-forge/recipes` and `/api/mystic-forge/project`. Forge planning counts owned materials only with Use own = Yes (then including quantities reserved for ordinary Profit), returns server-aggregated crafting instructions, material readiness (Use own = Yes only), the one-batch base recipe and estimated batches, accepts the six account-scoped calculation settings, and plans Research Note shortfalls through Peer Reviewed Research inside the selected project (known wallet only; wallet-used Notes carry the approved estimate). Offline regeneration and the coverage resource are described in DOMAIN_SPEC "Mystic Forge recipes".
+9.1 and UI_SPEC section 1. Crafting Profit is ordinary crafting only: Mystic Forge recipes are not part of it, and the service ignores a stale Forge opt-in. The bundled verified catalog is read at runtime without any Wiki requests and is used by the dedicated Mystic Forge destination (`#/mystic-forge`), where `craft.ForgeProjectPlanner` expands one selected exact target and is exposed over HTTP through `/api/mystic-forge/recipes`, `/api/mystic-forge/menu-items`, `/api/mystic-forge/project` and `/api/mystic-forge/path-margins`. Forge planning counts owned materials only with Use own = Yes (then including quantities reserved for ordinary Profit), returns server-aggregated crafting instructions, material readiness (Use own = Yes only), the one-batch base recipe and estimated batches, accepts the six account-scoped calculation settings, and plans Research Note shortfalls through Peer Reviewed Research inside the selected project (known wallet only; wallet-used Notes carry the approved estimate). Offline regeneration and the coverage resource are described in DOMAIN_SPEC "Mystic Forge recipes".
 
 Bank/Materials/Characters retain last-good content while their own sources refresh.
 Automatic refresh follows backend age guidance, pauses hidden/inactive views and backs off
