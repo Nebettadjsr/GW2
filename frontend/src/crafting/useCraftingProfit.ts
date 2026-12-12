@@ -33,9 +33,6 @@ import { buildScopeOptions, defaultScopeOptionId, type ScopeOption } from './sco
 /** One overall budget for the whole automatic recovery cycle (UD-015 item 6, AC4). */
 export const RECOVERY_BUDGET_MS = 5 * 60_000
 
-/** Pause after the last settings change before one calculation is sent (typing, several toggles). */
-export const SETTINGS_DEBOUNCE_MS = 400
-
 /** How long to wait between two reads of an advertised task's status resource. */
 export const RECOVERY_POLL_INTERVAL_MS = 1_000
 
@@ -115,7 +112,12 @@ export interface ProfitRefreshPorts {
 export interface CraftingProfitState {
   scopeOptions: ComputedRef<ScopeOption[]>
   selectedScopeId: Ref<string | null>
+  /** The form as shown: pending edits that no request has used yet. */
   settings: Ref<EffectiveSettings | null>
+  /** The settings the displayed result was calculated with, as the backend echoed them. */
+  appliedSettings: Ref<EffectiveSettings | null>
+  /** The form differs from the last requested calculation, so Calculate has something to do. */
+  hasPendingChanges: ComputedRef<boolean>
   rows: Ref<readonly CraftingRow[]>
   effectiveScope: Ref<EffectiveScope | null>
   isLoading: Ref<boolean>
@@ -136,8 +138,12 @@ export interface CraftingProfitState {
 
   open(): Promise<void>
   reload(): Promise<void>
-  selectScope(scopeOptionId: string): Promise<void>
-  applySettings(settings: EffectiveSettings): Promise<void>
+  /** Only changes the form; a calculation starts with `calculate()`. */
+  selectScope(scopeOptionId: string): void
+  /** Only changes the form; a calculation starts with `calculate()`. */
+  applySettings(settings: EffectiveSettings): void
+  /** The explicit Calculate: one request with the form as shown, only while the form has pending changes. */
+  calculate(): Promise<void>
   /**
    * The right-click entry: scope and calculation settings return to the backend's defaults with one
    * request (none when the page has not opened yet — its opening request already uses them).
@@ -170,6 +176,9 @@ export function useCraftingProfit(
   const scopeOptions = shallowRef<ScopeOption[]>([])
   const selectedScopeId = ref<string | null>(null)
   const settings = ref<EffectiveSettings | null>(null)
+  const appliedSettings = ref<EffectiveSettings | null>(null)
+  /** The request key of the last requested calculation; the form is pending while its own key differs. */
+  const calculatedKey = ref<string | null>(null)
   const rows = shallowRef<readonly CraftingRow[]>([])
   const effectiveScope = ref<EffectiveScope | null>(null)
   const isLoading = ref(false)
@@ -195,21 +204,10 @@ export function useCraftingProfit(
   let newestRequestId = 0
   /** The request on the wire, aborted as soon as anything supersedes it. */
   let inflight: AbortController | null = null
-  /** The waiting debounce timer of a settings change, if any. */
-  let settingsTimer: number | null = null
 
-  function cancelSettingsTimer(): void {
-    if (settingsTimer === null) return
-    window.clearTimeout(settingsTimer)
-    settingsTimer = null
-    // The waiting change owned the foreground loading state; whatever replaces it sets its own.
-    isLoading.value = false
-  }
-
-  /** Invalidates every earlier request: pending debounce dropped, the wire request aborted, answers discarded. */
+  /** Invalidates every earlier request: the wire request is aborted and its answer discarded. */
   function supersedeRequests(): void {
     newestRequestId += 1
-    cancelSettingsTimer()
     inflight?.abort()
     inflight = null
   }
@@ -278,7 +276,7 @@ export function useCraftingProfit(
    */
   watch(
     effectiveKey,
-    (key) => {
+    (key, previousKey) => {
       if (!opened || disposed) return
       if (key === 'none') {
         // Identity is not (yet) validated: drop old in-flight work, but never submit a request built
@@ -306,6 +304,9 @@ export function useCraftingProfit(
         isLoading.value = false
         return
       }
+      // An edit of the set-aside items is a pending change like any other: it waits for Calculate.
+      // Only the step from an unknown identity to a known one calculates by itself.
+      if (previousKey !== 'none') return
       void requestProfit(currentRequest())
     },
     { flush: 'sync' }
@@ -313,6 +314,18 @@ export function useCraftingProfit(
 
   const selectedScope = computed<ScopeOption | null>(
     () => scopeOptions.value.find((option) => option.id === selectedScopeId.value) ?? null
+  )
+
+  /** Everything one request is built from: scope, calculation settings (effective Expert mode) and set-aside context. */
+  function requestKey(): string {
+    const form = settings.value
+    const effective = form === null ? null
+      : { ...form, expertMode: form.expertMode === true && form.useOwnMats && form.allowBuying }
+    return JSON.stringify([selectedScopeId.value, calculationPart(effective), effectiveKey()])
+  }
+
+  const hasPendingChanges = computed(
+    () => opened && settings.value !== null && requestKey() !== calculatedKey.value
   )
 
   const isProvisional = computed(
@@ -328,7 +341,10 @@ export function useCraftingProfit(
       scopeOptions.value = options
       // A selection the backend no longer offers falls back to its documented default entry.
       if (!options.some((option) => option.id === selectedScopeId.value)) {
+        // Falling back to the default entry is not an edit: it must not light the button.
+        const wasCurrent = requestKey() === calculatedKey.value
         selectedScopeId.value = defaultScopeOptionId(loaded, options)
+        if (wasCurrent) calculatedKey.value = requestKey()
       }
       defaultScopeId = defaultScopeOptionId(loaded, options)
     } catch (cause) {
@@ -400,12 +416,13 @@ export function useCraftingProfit(
     cycle?: number
   ): Promise<RequestOutcome> {
     if (disposed) return { kind: 'superseded' }
-    cancelSettingsTimer()
     inflight?.abort()
     const controller = new AbortController()
     inflight = controller
     const requestId = ++newestRequestId
     const dispatchedContext = effectiveKey()
+    const sentKey = requestKey()
+    calculatedKey.value = sentKey
     const token = protection.beginRequest()
     if (foreground) isLoading.value = true
 
@@ -419,7 +436,7 @@ export function useCraftingProfit(
         return { kind: 'failed', message: PROTECTION_UNCONFIRMED }
       }
       protection.reconcile(token, response.settings)
-      apply(response)
+      apply(response, sentKey)
       return { kind: 'applied', response }
     } catch (cause) {
       // An aborted request is superseded work, never an error; its protection token simply never reconciles.
@@ -456,13 +473,21 @@ export function useCraftingProfit(
     startRecoveryIfNeeded(outcome.response)
   }
 
-  function apply(response: CraftingProfitResponse): void {
+  function apply(response: CraftingProfitResponse, sentKey: string): void {
     freshness.value = response.freshness ?? null
     effectiveScope.value = response.scope
     // A disabled Expert mode is not sent, so the backend echoes it off: keep the stored choice.
     const keepExpert = settings.value?.expertMode === true && response.settings.expertMode !== true
       && !(response.settings.useOwnMats && response.settings.allowBuying)
-    settings.value = keepExpert ? { ...response.settings, expertMode: true } : response.settings
+    const echoed = keepExpert ? { ...response.settings, expertMode: true } : response.settings
+    appliedSettings.value = echoed
+    // The echo fills the form only while the form still is what was sent (or empty, on the first
+    // answer): edits made while the request ran stay pending instead of being overwritten.
+    if (settings.value === null || requestKey() === sentKey) {
+      settings.value = echoed
+      // The backend's normalisation of the echo is not a user edit.
+      calculatedKey.value = requestKey()
+    }
     lastAppliedSettings = response.settings
     if (captureDefaults) {
       defaultCalculation = calculationPart(response.settings)
@@ -738,6 +763,8 @@ export function useCraftingProfit(
     scopeOptions: computed(() => scopeOptions.value),
     selectedScopeId,
     settings,
+    appliedSettings,
+    hasPendingChanges,
     rows,
     effectiveScope,
     isLoading,
@@ -769,8 +796,13 @@ export function useCraftingProfit(
       await requestProfit(currentRequest())
     },
 
-    async selectScope(scopeOptionId: string): Promise<void> {
+    selectScope(scopeOptionId: string): void {
       selectedScopeId.value = scopeOptionId
+    },
+
+    async calculate(): Promise<void> {
+      // Same rule as the button: nothing to calculate, or a calculation is already running.
+      if (!hasPendingChanges.value || isLoading.value) return
       await requestProfit(currentRequest())
     },
 
@@ -793,6 +825,7 @@ export function useCraftingProfit(
       if (alreadyDefault) {
         // The shown result already is the default calculation: reuse it, only the search changes.
         settings.value = lastAppliedSettings
+        calculatedKey.value = requestKey()
         return
       }
       if (!active) {
@@ -804,22 +837,8 @@ export function useCraftingProfit(
       await requestProfit(currentRequest())
     },
 
-    async applySettings(next: EffectiveSettings): Promise<void> {
+    applySettings(next: EffectiveSettings): void {
       settings.value = next
-      if (!opened || disposed) return
-      if (!active) {
-        dirtyWhileInactive = true
-        return
-      }
-      // Wait for the user to pause: the page shows the loading state meanwhile, never the old result as current.
-      supersedeRequests()
-      abandonRecovery()
-      recoveryFailure.value = null
-      isLoading.value = true
-      settingsTimer = window.setTimeout(() => {
-        settingsTimer = null
-        void requestProfit(currentRequest())
-      }, SETTINGS_DEBOUNCE_MS)
     },
 
     /**
@@ -832,7 +851,6 @@ export function useCraftingProfit(
      * assumes nothing about whether earlier work was cancelled.
      */
     async retryRefresh(): Promise<void> {
-      cancelSettingsTimer()
       abandonRecovery()
       await runRecovery(true)
     }

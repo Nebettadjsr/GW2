@@ -158,7 +158,8 @@ describe('a refresh that needs the key', () => {
     await state.open()
     await flushPromises()
     api.profitHandler = () => Promise.resolve(final())
-    await state.selectScope('ALL')
+    state.applySettings({ ...state.settings.value!, allowBuying: true })
+    await state.calculate() // reason: STORY-WEB-482 a new selection is only requested by Calculate
     answer.reject(new Error('late'))
     await flushPromises()
     expect(state.recoveryFailure.value).toBeNull()

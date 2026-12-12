@@ -323,6 +323,8 @@ async function run() {
     await page.click(
       '[data-test="scope-selector-list"] [role="option"]:nth-child(2)',
     );
+    // The scope only changes the form; the calculation starts with Calculate.
+    await page.click('[data-test="profit-calculate"]');
     await page.waitForFunction(
       (before) =>
         !document.querySelector('[data-test="loading"]') &&

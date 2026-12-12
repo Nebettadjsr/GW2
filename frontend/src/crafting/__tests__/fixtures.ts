@@ -1,5 +1,4 @@
-import { flushPromises } from '@vue/test-utils'
-import { SETTINGS_DEBOUNCE_MS } from '../useCraftingProfit'
+import { flushPromises, type VueWrapper } from '@vue/test-utils'
 import type { CraftingApi } from '@/api/craftingApi'
 import type {
   CalculationFreshness,
@@ -872,8 +871,9 @@ export class FakeCraftingApi implements CraftingApi {
   }
 }
 
-/** Lets the Crafting Profit settings debounce elapse (real timers), then the answer settle. */
-export async function afterSettingsDebounce(): Promise<void> {
-  await new Promise<void>((resolve) => setTimeout(resolve, SETTINGS_DEBOUNCE_MS + 30))
+/** Clicks the Crafting Profit Calculate button (the only thing that requests after a form change), then lets the answer settle. */
+export async function clickCalculate(wrapper: VueWrapper): Promise<void> {
+  await flushPromises() // let the form change reach the button's disabled state
+  await wrapper.find('[data-test="profit-calculate"]').trigger('click')
   await flushPromises()
 }

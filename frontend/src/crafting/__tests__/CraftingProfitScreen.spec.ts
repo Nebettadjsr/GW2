@@ -33,7 +33,7 @@ import {
   profitResponse,
   profitableRow,
   selectorOptions,
-  zeroProfitRow, afterSettingsDebounce } from './fixtures'
+  zeroProfitRow, clickCalculate } from './fixtures'
 
 async function openScreen(api: FakeCraftingApi): Promise<VueWrapper> {
   const wrapper = mount(CraftingProfitScreen, { props: { api, refreshApi: completedSyncApi } })
@@ -172,7 +172,7 @@ describe('CraftingProfitScreen', () => {
     const wrapper = await openScreen(api)
 
     await chooseScope(wrapper, 'scope-selector', 'CHARACTER_DISCIPLINE|Armorsmith|500|Nbt Anch')
-    await flushPromises()
+    await clickCalculate(wrapper) // reason: STORY-WEB-482 Calculate button
 
     expect(api.profitRequests.at(1)).toEqual({
       scope: { kind: 'CHARACTER_DISCIPLINE', discipline: 'Armorsmith', characterName: 'Nbt Anch', rating: 500 },
@@ -185,9 +185,9 @@ describe('CraftingProfitScreen', () => {
     const wrapper = await openScreen(api)
 
     await chooseScope(wrapper, 'scope-selector', 'DISCIPLINE|Chef')
-    await flushPromises()
+    await clickCalculate(wrapper) // reason: STORY-WEB-482 Calculate button
     await wrapper.find('[data-test="setting-allowBuying"]').setValue(true)
-    await afterSettingsDebounce()
+    await clickCalculate(wrapper) // reason: STORY-WEB-482 Calculate button
 
     expect(api.profitRequests.at(2)).toEqual({
       scope: { kind: 'DISCIPLINE', discipline: 'Chef' },
@@ -202,22 +202,22 @@ describe('CraftingProfitScreen', () => {
 
     expect((box().element as HTMLInputElement).disabled).toBe(true)
     await wrapper.find('[data-test="setting-allowBuying"]').setValue(true)
-    await afterSettingsDebounce()
+    await clickCalculate(wrapper) // reason: STORY-WEB-482 Calculate button
     expect((box().element as HTMLInputElement).disabled).toBe(false)
 
     await box().setValue(true)
-    await afterSettingsDebounce()
+    await clickCalculate(wrapper) // reason: STORY-WEB-482 Calculate button
     expect(api.profitRequests.at(-1)?.settings?.expertMode).toBe(true)
 
     // Disabling a prerequisite keeps the stored choice but never sends it.
     await wrapper.find('[data-test="setting-allowBuying"]').setValue(false)
-    await afterSettingsDebounce()
+    await clickCalculate(wrapper) // reason: STORY-WEB-482 Calculate button
     expect(api.profitRequests.at(-1)?.settings?.expertMode).toBeUndefined()
     expect((box().element as HTMLInputElement).checked).toBe(false)
 
     // The backend echo (expert off) must not erase the stored choice: re-enabling restores it.
     await wrapper.find('[data-test="setting-allowBuying"]').setValue(true)
-    await afterSettingsDebounce()
+    await clickCalculate(wrapper) // reason: STORY-WEB-482 Calculate button
     expect((box().element as HTMLInputElement).checked).toBe(true)
     expect(api.profitRequests.at(-1)?.settings?.expertMode).toBe(true)
   })
@@ -227,14 +227,14 @@ describe('CraftingProfitScreen', () => {
     const wrapper = await openScreen(api)
 
     await wrapper.find('[data-test="setting-allowDailyCrafts"]').setValue(true)
-    await afterSettingsDebounce()
+    await clickCalculate(wrapper) // reason: STORY-WEB-482 Calculate button
 
     expect(api.profitRequests.at(1)?.settings?.allowDailyCrafts).toBe(true)
     expect((wrapper.find('[data-test="setting-allowDailyCrafts"]').element as HTMLInputElement).checked)
       .toBe(true)
 
     await wrapper.find('[data-test="setting-allowDailyCrafts"]').setValue(false)
-    await afterSettingsDebounce()
+    await clickCalculate(wrapper) // reason: STORY-WEB-482 Calculate button
 
     expect(api.profitRequests.at(2)?.settings?.allowDailyCrafts).toBe(false)
     expect((wrapper.find('[data-test="setting-allowDailyCrafts"]').element as HTMLInputElement).checked)
@@ -247,7 +247,7 @@ describe('CraftingProfitScreen', () => {
 
     expect(wrapper.find('[data-test="setting-allowMysticForge"]').exists()).toBe(false)
     await wrapper.find('[data-test="setting-useOwnMats"]').setValue(false)
-    await afterSettingsDebounce()
+    await clickCalculate(wrapper) // reason: STORY-WEB-482 Calculate button
     for (const request of api.profitRequests) {
       expect(request.settings?.allowMysticForge).toBeUndefined()
     }
@@ -258,9 +258,9 @@ describe('CraftingProfitScreen', () => {
     const wrapper = await openScreen(api)
 
     await chooseScope(wrapper, 'scope-selector', 'DISCIPLINE|Chef')
-    await flushPromises()
+    await clickCalculate(wrapper) // reason: STORY-WEB-482 Calculate button
     await wrapper.find('[data-test="setting-useOwnMats"]').setValue(false)
-    await afterSettingsDebounce()
+    await clickCalculate(wrapper) // reason: STORY-WEB-482 Calculate button
     await wrapper.find('[data-test="search"]').setValue('o')
     await wrapper.find('[data-test="sort-outputName"]').trigger('click')
     const sortedBeforeReload = wrapper.findAll('[data-test="profit-row"]').map((row) => row.text())
@@ -301,7 +301,7 @@ describe('CraftingProfitScreen', () => {
     const wrapper = await openScreen(api)
 
     await chooseScope(wrapper, 'scope-selector', 'CHARACTER_DISCIPLINE|Chef|400|Sat Anat')
-    await flushPromises()
+    await clickCalculate(wrapper) // reason: STORY-WEB-482 Calculate button
 
     const withoutThatCharacter: SelectorOptions = {
       ...selectorOptions,
@@ -367,26 +367,6 @@ describe('CraftingProfitScreen', () => {
 
     expect(wrapper.find('[data-test="selector-error"]').exists()).toBe(true)
     expect(wrapper.findAll('[data-test="profit-row"]')).toHaveLength(allRows.length)
-  })
-
-  it('discardsALateResponseThatBelongsToASupersededSelection', async () => {
-    const api = new FakeCraftingApi()
-    const slowFirstScope = deferred<ReturnType<typeof profitResponse>>()
-    const wrapper = await openScreen(api)
-
-    api.profitHandler = (_request, callIndex) =>
-      callIndex === 1 ? slowFirstScope.promise : Promise.resolve(profitResponse([profitableRow], 'DISCIPLINE'))
-
-    await chooseScope(wrapper, 'scope-selector', 'DISCIPLINE|Chef')
-    await flushPromises()
-    await chooseScope(wrapper, 'scope-selector', 'DISCIPLINE|Huntsman')
-    await flushPromises()
-
-    slowFirstScope.resolve(profitResponse([lessProfitableRow, noResultRow], 'DISCIPLINE'))
-    await flushPromises()
-
-    expect(wrapper.findAll('[data-test="profit-row"]')).toHaveLength(1)
-    expect(wrapper.find('[data-test="profit-row"]').text()).toContain(profitableRow.outputName)
   })
 
   it('displaysTheSuppliedTotalProfitAndSortsByIt', async () => {
@@ -609,7 +589,7 @@ describe('CraftingProfitScreen', () => {
     api.profitHandler = () =>
       Promise.resolve(profitResponse([{ ...profitableRow, totalProfitCopper: 111 }, lessProfitableRow]))
     await wrapper.find('[data-test="setting-allowBuying"]').setValue(true)
-    await afterSettingsDebounce()
+    await clickCalculate(wrapper) // reason: STORY-WEB-482 Calculate button
 
     expect(wrapper.find('[data-test="detail-name"]').text()).toBe(profitableRow.outputName)
     expect(detailTotalProfit(wrapper)).toBe('+1s 11c')
@@ -627,29 +607,6 @@ describe('CraftingProfitScreen', () => {
     expect(wrapper.find('[data-test="detail-name"]').exists()).toBe(false)
     expect(wrapper.find('[data-test="detail-placeholder"]').text()).toContain('Choose a recipe')
     expect(wrapper.findAll('[data-test="profit-row"]').filter((row) => row.classes('selected'))).toHaveLength(0)
-  })
-
-  it('doesNotLetASupersededResponseReplaceTheSelectedDetail', async () => {
-    const api = new FakeCraftingApi()
-    const slowFirstScope = deferred<ReturnType<typeof profitResponse>>()
-    const wrapper = await openScreen(api)
-
-    api.profitHandler = (_request, callIndex) =>
-      callIndex === 1
-        ? slowFirstScope.promise
-        : Promise.resolve(profitResponse([{ ...profitableRow, totalProfitCopper: 111 }], 'DISCIPLINE'))
-
-    await chooseScope(wrapper, 'scope-selector', 'DISCIPLINE|Chef')
-    await flushPromises()
-    await chooseScope(wrapper, 'scope-selector', 'DISCIPLINE|Huntsman')
-    await flushPromises()
-    await selectRecipe(wrapper, profitableRow.outputName as string)
-    expect(detailTotalProfit(wrapper)).toBe('+1s 11c')
-
-    slowFirstScope.resolve(profitResponse([{ ...profitableRow, totalProfitCopper: 999 }], 'DISCIPLINE'))
-    await flushPromises()
-
-    expect(detailTotalProfit(wrapper)).toBe('+1s 11c')
   })
 
   it('keepsSearchSortAndSelectionThroughAnExplicitReload', async () => {

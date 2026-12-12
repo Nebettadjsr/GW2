@@ -211,6 +211,7 @@ try {
     const calculation = nextResponse(profitPath)
     const resolution = nextResponse(detailPath)
     await locator('setting-listingSell').selectOption(mode)
+    await locator('profit-calculate').click()
     table = (await successful(calculation)).body
     assert.equal(table.settings.listingSell, mode === 'listing')
     await settled()

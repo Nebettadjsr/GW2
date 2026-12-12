@@ -24,7 +24,7 @@ import {
   provisionalFreshness,
   resolutionResponse,
   tradingPostWork,
-  uncoveredPrices, afterSettingsDebounce } from './fixtures'
+  uncoveredPrices, clickCalculate } from './fixtures'
 import { chooseScope } from './chooseScope'
 
 /**
@@ -520,7 +520,7 @@ describe('Crafting Profit provisional refresh workflow', () => {
       await wrapper.find('[data-test="sort-outputName"]').trigger('click')
       await selectRecipe(wrapper, 'Bowl of Soup')
       await wrapper.find('[data-test="setting-allowBuying"]').setValue(true)
-      await afterSettingsDebounce()
+      await clickCalculate(wrapper) // reason: STORY-WEB-482 Calculate button
 
       // A foreground request takes over: the user's own settings are what the page asked with.
       expect(api.profitRequests.at(-1)?.settings?.allowBuying).toBe(true)
@@ -588,7 +588,7 @@ describe('Crafting Profit provisional refresh workflow', () => {
       const { wrapper } = await openScreen(api, sync)
 
       await chooseScope(wrapper, 'scope-selector', 'DISCIPLINE|Chef')
-      await flushPromises()
+      await clickCalculate(wrapper) // reason: STORY-WEB-482 Calculate button
       expect(rowNames(wrapper)).toEqual(['Bowl of Soup'])
 
       // The abandoned cycle's answer arrives now, naming the old scope and a provisional envelope.

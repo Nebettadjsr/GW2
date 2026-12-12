@@ -74,7 +74,7 @@ onMounted(() => {
 const calculationInputs = computed<CalculationInputs | null>(() => {
   if (profit.isLoading.value || !profit.hasResult.value) return null
   const scope = profit.effectiveScope.value
-  const settings = profit.settings.value
+  const settings = profit.appliedSettings.value
   if (scope === null || settings === null) return null
   return { scope, settings, calculationId: profit.freshness.value?.calculationId ?? null }
 })
@@ -290,6 +290,10 @@ function onSettingsApplied(settings: EffectiveSettings): void {
   void profit.applySettings(settings)
 }
 
+function onCalculate(): void {
+  void profit.calculate()
+}
+
 function onSort(key: SortKey): void {
   table.toggleSort(key)
 }
@@ -375,6 +379,7 @@ function onMaximumDisplayedChange(event: Event): void {
                 :settings="profit.settings.value"
                 layout-part="values"
                 @apply="onSettingsApplied"
+                @calculate="onCalculate"
               />
             </div>
 
@@ -390,6 +395,18 @@ function onMaximumDisplayedChange(event: Event): void {
               </ProfitSettingsForm>
             </div>
           </div>
+
+          <button
+            v-if="profit.settings.value !== null"
+            type="button"
+            class="button--primary calculate-button"
+            data-test="profit-calculate"
+            :disabled="!profit.hasPendingChanges.value || profit.isLoading.value"
+            :aria-busy="profit.isLoading.value"
+            @click="onCalculate"
+          >
+            Calculate
+          </button>
         </section>
 
         <section class="control-column control-column--display">
@@ -535,7 +552,7 @@ function onMaximumDisplayedChange(event: Event): void {
         tabindex="0"
         :row="detailRow"
         :hidden-reason="table.selectionHiddenReason.value"
-        :settings="profit.settings.value"
+        :settings="profit.appliedSettings.value"
         :placeholder="detailPlaceholder"
         :resolution-phase="resolution.phase.value"
         :resolution-detail="resolution.detail.value"
@@ -587,6 +604,13 @@ function onMaximumDisplayedChange(event: Event): void {
   gap: var(--space-3);
 }
 
+.calculate-button {
+  grid-column: 1 / -1;
+  grid-row: 3;
+  justify-self: end;
+  margin-top: var(--space-3);
+}
+
 @media (max-width: 1100px) {
   .control-column--calculation {
     grid-template-columns: 1fr;
@@ -594,6 +618,9 @@ function onMaximumDisplayedChange(event: Event): void {
   .calculation-layout__checks,
   .calculation-layout__main {
     grid-column: 1;
+    grid-row: auto;
+  }
+  .calculate-button {
     grid-row: auto;
   }
 }
