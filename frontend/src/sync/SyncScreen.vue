@@ -1,10 +1,11 @@
 <script setup lang="ts">
 import { computed, onUnmounted, ref, watch } from 'vue'
-import { systemApi, type SavedSourceOverview, type GlobalSystemStatus, type OwnerSystemDetails, type SharedHealth } from '@/api/systemApi'
+import { systemApi, type SavedSourceOverview, type GlobalSystemStatus, type OwnerSystemDetails } from '@/api/systemApi'
 import { connection } from '@/api/accountSession'
 import { ACCOUNT_CHANGED_CODE, ApiRequestError } from '@/api/http'
 import ConnectionPanel from '@/account/ConnectionPanel.vue'
 import PageHeader from '@/shell/PageHeader.vue'
+import ProfitColourSwitch from './ProfitColourSwitch.vue'
 import OwnerCatalogControl from './OwnerCatalogControl.vue'
 import OwnerActivity from './OwnerActivity.vue'
 import OwnerApiCompatibility from './OwnerApiCompatibility.vue'
@@ -182,17 +183,6 @@ function accountStatus(): Label {
   return { text: 'Not run yet', tone: 'idle' }
 }
 
-/** Generic shared health is exactly one of four labels and nothing more. */
-function sharedLabel(health: SharedHealth | undefined): Label {
-  if (systemStatusError.value !== null) return { text: 'Problem', tone: 'failure' }
-  switch (health) {
-    case 'OK': return { text: 'OK', tone: 'success' }
-    case 'RUNNING': return { text: 'Running', tone: 'busy' }
-    case 'PROBLEM': return { text: 'Problem', tone: 'failure' }
-    default: return { text: 'Not run yet', tone: 'idle' }
-  }
-}
-
 interface SavedRow { key: string; label: string; value: string; note: string }
 
 /** A count is shown only for a published source; every other state says why, never "0". */
@@ -228,33 +218,30 @@ const savedRows = computed<SavedRow[]>(() => {
 
 const ownerLayout = computed(() => ownerState.value === 'owner' && !!ownerDetails.value?.accounts)
 const account = computed(accountStatus)
-const global = computed(() => sharedLabel(systemStatus.value?.globalHealth))
-const prices = computed(() => sharedLabel(systemStatus.value?.priceHealth))
+
+/** The scope reads "A, B, C" whatever spacing the backend used between the entries. */
+const refreshScope = computed(() => (systemStatus.value?.accountRefreshScope ?? '').split(',').map((entry) => entry.trim()).join(', '))
 
 function operation(key: SyncOperationKey): SyncOperationView {
   const found = sync.operations.find((candidate) => candidate.key === key)
-  if (found === undefined) throw new Error(`Missing System Status operation: ${key}`)
+  if (found === undefined) throw new Error(`Missing Account & settings operation: ${key}`)
   return found
 }
 </script>
 
 <template>
-  <div class="screen system-status-page">
-    <PageHeader heading="System Status" />
+  <div
+    :class="{ 'page--split': isConnected && !ownerLayout, 'page--owner-row': isConnected && ownerLayout }"
+    class="screen system-status-page"
+  >
+    <PageHeader heading="Account & settings">
+      <template #info><ProfitColourSwitch /></template>
+    </PageHeader>
 
+    <div class="top-boxes">
     <ConnectionPanel />
 
-    <template v-if="isConnected">
-    <p v-if="!systemStatusLoaded" class="meta" role="status">Loading status…</p>
-    <p v-else-if="systemStatusError" class="notice notice--error" role="alert">
-      Status unavailable: {{ systemStatusError }}
-    </p>
-
-    <p class="meta" data-test="status-data-explainer">
-      Items, recipes and Trading Post prices are shared by all accounts.
-    </p>
-
-    <section class="status-grid health-grid" :class="{ 'health-grid--single': !ownerLayout }" aria-label="System health">
+    <section v-if="isConnected" class="status-grid health-grid" aria-label="System health">
       <article class="panel status-card" data-test="account-status">
         <div class="status-card__heading">
           <h2 class="box-title">Account data</h2>
@@ -265,7 +252,7 @@ function operation(key: SyncOperationKey): SyncOperationView {
           <dd>{{ formatDate(systemStatus?.accountLastRefreshedAt ?? null) }}</dd>
           <template v-if="systemStatus?.accountRefreshScope">
             <dt>Data refreshed</dt>
-            <dd>{{ systemStatus.accountRefreshScope }}</dd>
+            <dd>{{ refreshScope }}</dd>
           </template>
         </dl>
         <dl v-if="savedRows.length" class="account-overview" aria-label="Saved account overview">
@@ -340,13 +327,12 @@ function operation(key: SyncOperationKey): SyncOperationView {
       </article>
       </div>
     </section>
+    </div>
 
-    <p v-if="!ownerLayout" class="service-line" role="status" data-test="shared-service-line">
-      <span class="service-line__label">Shared game data:</span>
-      <span class="service-line__item" data-test="global-refresh-status">Items and recipes
-        <span class="status" :class="`status--${global.tone}`" data-test="global-health">{{ global.text }}</span></span>
-      <span class="service-line__item" data-test="price-cache-status">Trading Post prices
-        <span class="status" :class="`status--${prices.tone}`" data-test="price-cache-health">{{ prices.text }}</span></span>
+    <template v-if="isConnected">
+    <p v-if="!systemStatusLoaded" class="meta" role="status">Loading status…</p>
+    <p v-else-if="systemStatusError" class="notice notice--error" role="alert">
+      Status unavailable: {{ systemStatusError }}
     </p>
 
     <p v-if="ownerState === 'unavailable'" class="notice notice--warning" role="status" data-test="owner-status-unavailable">
@@ -403,15 +389,21 @@ function operation(key: SyncOperationKey): SyncOperationView {
   gap: var(--space-4);
 }
 
-.health-grid {
-  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
-  align-items: start;
-}
+.top-boxes { display: grid; gap: var(--space-4); }
+/* The health boxes join the row of the key box: their children become the row's items. */
+.health-grid { display: contents; }
+.shared-health { display: grid; min-width: 0; }
 
-.health-grid--single { grid-template-columns: minmax(0, 1fr); }
-.service-line { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-4); margin: 0; font-size: 0.9rem; }
-.service-line__label { color: var(--color-text-muted, inherit); }
-.shared-health { display: grid; gap: var(--space-4); min-width: 0; }
+.page--split .top-boxes { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.page--owner-row .top-boxes { grid-template-columns: repeat(2, minmax(0, 1fr)) max-content; }
+
+/* Equal heights come from the row; the key box keeps its order and pushes its buttons to the bottom. */
+.page--split .top-boxes :deep(.connection-panel),
+.page--owner-row .top-boxes :deep(.connection-panel) { display: flex; flex-direction: column; margin-bottom: 0; }
+.page--split .top-boxes :deep(.connection-panel__form),
+.page--owner-row .top-boxes :deep(.connection-panel__form) { flex: 1 1 auto; grid-template-rows: auto auto 1fr; }
+.page--split .top-boxes :deep(.connection-panel__actions),
+.page--owner-row .top-boxes :deep(.connection-panel__actions) { align-self: end; }
 
 .status-card { min-width: 0; }
 
@@ -483,7 +475,11 @@ function operation(key: SyncOperationKey): SyncOperationView {
   .owner-admin .status-facts { grid-template-columns: max-content minmax(0, 1fr); }
 }
 
-@media (max-width: 48rem) {
-  .health-grid { grid-template-columns: minmax(0, 1fr); }
+@media (max-width: 900px) {
+  .page--split .top-boxes { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (max-width: 1100px) {
+  .page--owner-row .top-boxes { grid-template-columns: minmax(0, 1fr); }
 }
 </style>

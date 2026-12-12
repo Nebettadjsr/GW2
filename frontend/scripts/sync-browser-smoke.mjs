@@ -1,5 +1,5 @@
 /**
- * Real-browser check for System Status synchronization (task tracking and owner-only catalog refreshes).
+ * Real-browser check for Account & settings synchronization (task tracking and owner-only catalog refreshes).
  *
  * Runs the built frontend against a *controlled* API boundary: `scripts/stubOrigin.mjs` serves `dist/`
  * and this script answers the trigger, status and task routes itself, with scripted task lifecycles.
@@ -204,10 +204,10 @@ async function run() {
       'Loading the page issued a synchronization request.'
     )
     check(
-      (await page.title()) === 'System Status · GW2 Crafting Tool · Unofficial fan project',
+      (await page.title()) === 'Account & settings · GW2 Crafting Tool · Unofficial fan project',
       `The document title did not name the open area: ${await page.title()}`
     )
-    record('System Status opened for an owner with the account card and the three catalog controls, nothing submitted')
+    record('Account & settings opened for an owner with the account card and the three catalog controls, nothing submitted')
 
     for (const operation of ['ACCOUNT_SYNC', 'FULL_RECIPE_CATALOG']) {
       await page.click(`[data-test="sync-trigger-${operation}"]`)
@@ -224,7 +224,7 @@ async function run() {
     await page.waitForSelector('[data-test="profit-table"], [data-test="empty"]', { timeout: TIMEOUT_MS })
     check(
       (await page.$('[data-test="account-status"]')) === null,
-      'The System Status cards are still on the Crafting Profit page.'
+      'The Account & settings cards are still on the Crafting Profit page.'
     )
     const triggersBeforeReturn = apiRequestsTo('/api/sync/account').length
     const activity = await textOf(page, '[data-test="nav-sync-activity"]')
@@ -276,15 +276,14 @@ async function run() {
     const postsBeforeReload = syncPosts()
     await page.reload({ waitUntil: 'networkidle', timeout: TIMEOUT_MS })
     await page.waitForSelector('[data-test="account-status"]', { timeout: TIMEOUT_MS })
-    await page.waitForSelector('[data-test="shared-service-line"]', { timeout: TIMEOUT_MS })
-    check((await page.$('[data-test="owner-admin"]')) === null, 'A non-owner account was shown owner administration.')
+        check((await page.$('[data-test="owner-admin"]')) === null, 'A non-owner account was shown owner administration.')
     check((await page.$('[data-test="sync-trigger-FULL_RECIPE_CATALOG"]')) === null, 'A non-owner account was offered a catalog refresh.')
     check((await page.$('[data-test="sync-trigger-ACCOUNT_SYNC"]')) !== null, 'The ordinary account refresh disappeared for a non-owner.')
     check(
       syncPosts() === postsBeforeReload,
       'Opening the page as a non-owner submitted a synchronization request.'
     )
-    record('non-owner reload shows the account refresh and shared status line, with no owner control')
+    record('non-owner reload shows the account refresh, with no owner control')
 
     check(pageErrors.length === 0, `Uncaught page errors: ${pageErrors.join(' | ')}`)
     record('synthetic account proofs, strict routes and methods, no off-origin request', session.verify())

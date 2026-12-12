@@ -71,7 +71,7 @@ describe('application with a public information page', () => {
     const text = wrapper.text()
     for (const key of [
       'gw2.apiKey', 'gw2.accountName', 'gw2.materialProtection.v1', 'gw2.mysticForge.settings.v1',
-      'gw2.mysticForge.favorites.v1', 'gw2.accountDataDeleted.signal'
+      'gw2.mysticForge.favorites.v1', 'gw2.profitColours.v1', 'gw2.accountDataDeleted.signal'
     ]) expect(text).toContain(key)
     expect(text).toContain(
       "Delete cached data clears this account's saved selections, Mystic Forge settings and favourites in this browser."

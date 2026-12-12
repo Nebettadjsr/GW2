@@ -51,7 +51,7 @@ function open(event: MouseEvent, id: DestinationId): void {
         and what to read in the result.</p>
       <p class="howto__side-note"><strong>Before the first visit:</strong> the tools read your account
         through a read-only GW2 API key. Connect it once in
-        <a :href="hrefOf('synchronization')" @click="open($event, 'synchronization')">System Status</a>.</p>
+        <a :href="hrefOf('synchronization')" @click="open($event, 'synchronization')">Account &amp; settings</a>.</p>
     </header>
 
     <nav class="howto__chapters" aria-label="How-to chapters">

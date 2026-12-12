@@ -56,13 +56,13 @@ async function click(w: VueWrapper, id: string): Promise<void> {
   await settle()
 }
 
-describe('System Status owner projection', () => {
+describe('Account & settings owner projection', () => {
   it('showsOnlyGenericLabelsAndNoOwnerControlsWhenTheBackendDeniesOwnerDetails', async () => {
     vi.spyOn(systemApi, 'readOwnerDetails').mockRejectedValue(FORBIDDEN)
     const wrapper = await mountPage()
 
-    expect(wrapper.find('[data-test="global-health"]').text()).toBe('OK')
-    expect(wrapper.find('[data-test="price-cache-health"]').text()).toBe('Running')
+    expect(has(wrapper, 'global-health')).toBe(false)
+    expect(has(wrapper, 'price-cache-health')).toBe(false)
     expect(has(wrapper, 'sync-trigger-ACCOUNT_SYNC')).toBe(true)
     expect(has(wrapper, 'owner-admin')).toBe(false)
     expect(has(wrapper, 'api-compat')).toBe(false)
@@ -490,17 +490,19 @@ describe('System Status owner projection', () => {
       expect(wrapper.find('[data-test="owner-accounts-active"]').text()).toBe('2')
       expect(has(wrapper, 'global-health')).toBe(false)
       expect(has(wrapper, 'price-cache-health')).toBe(false)
-      expect(has(wrapper, 'status-data-explainer')).toBe(true)
+      expect(has(wrapper, 'status-data-explainer')).toBe(false)
+      expect(wrapper.find('.system-status-page').classes()).toContain('page--owner-row')
+      expect(wrapper.find('.system-status-page').classes()).not.toContain('page--split')
       await click(wrapper, 'sync-trigger-FULL_ITEM_CATALOG')
       expect(api.submissions).toEqual(['FULL_ITEM_CATALOG'])
       wrapper.unmount()
     })
 
-    it('ordinaryUsersKeepConciseSharedHealthAndTheExplanationButNoOwnerCounts', async () => {
+    it('ordinaryUsersSeeNeitherSharedHealthNorTheExplanationNorOwnerCounts', async () => {
       vi.spyOn(systemApi, 'readOwnerDetails').mockRejectedValue(FORBIDDEN)
       const wrapper = await mountPage()
-      expect(has(wrapper, 'status-data-explainer')).toBe(true)
-      expect(has(wrapper, 'global-health')).toBe(true)
+      expect(has(wrapper, 'status-data-explainer')).toBe(false)
+      expect(has(wrapper, 'global-health')).toBe(false)
       expect(has(wrapper, 'owner-accounts')).toBe(false)
       expect(wrapper.find('[data-test="dataset-FULL_ITEM_CATALOG"]').exists()).toBe(false)
       wrapper.unmount()
