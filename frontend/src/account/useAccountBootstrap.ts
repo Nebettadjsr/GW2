@@ -45,7 +45,12 @@ export function useAccountBootstrap(sleep: (ms: number) => Promise<void> = defau
     try {
       // A task the session start already follows publishes the data: wait for it, then read, then decide.
       const followed = sync?.operations.find((operation) => operation.key === 'ACCOUNT_SYNC')
-      if (followed) await waitUntilIdle(followed)
+      if (followed?.isBusy) {
+        // Show the loading notice, not a blank page, while joining the session task.
+        phase.value = 'syncing'
+        await waitUntilIdle(followed)
+        phase.value = 'checking'
+      }
       requireCurrent(generation)
       const options = await craftingApi.loadSelectorOptions()
       requireCurrent(generation)

@@ -177,6 +177,32 @@ describe('welcome for a new player', () => {
     expect(document.activeElement?.hasAttribute('data-page-heading')).toBe(true)
   })
 
+  it('closes on an outside click, but not while the key is checked', async () => {
+    const app = await open()
+    await connect(app)
+    const dialog = document.querySelector<HTMLDialogElement>('[data-test="welcome-dialog"]')!
+    dialog.getBoundingClientRect = () => ({ left: 100, right: 300, top: 100, bottom: 300 }) as DOMRect
+    dialog.dispatchEvent(new MouseEvent('click', { bubbles: true, clientX: 150, clientY: 150 }))
+    await flushPromises()
+    expect(document.querySelector('[data-test="welcome-dialog"]')).not.toBeNull()
+    dialog.dispatchEvent(new MouseEvent('click', { bubbles: true, clientX: 5, clientY: 5 }))
+    await flushPromises()
+    expect(document.querySelector('[data-test="welcome-dialog"]')).toBeNull()
+  })
+
+  it('ignores an outside click while checking', async () => {
+    session = () => new Promise<Response>(() => {})
+    const app = await open()
+    await app.get('[data-test="api-key-input"]').setValue('KEY')
+    await app.get('form.connection-panel__form').trigger('submit')
+    await flushPromises()
+    const dialog = document.querySelector<HTMLDialogElement>('[data-test="connect-dialog"]')!
+    dialog.getBoundingClientRect = () => ({ left: 100, right: 300, top: 100, bottom: 300 }) as DOMRect
+    dialog.dispatchEvent(new MouseEvent('click', { bubbles: true, clientX: 5, clientY: 5 }))
+    await flushPromises()
+    expect(document.querySelector('[data-test="connect-dialog"]')).not.toBeNull()
+  })
+
   it('closes on Escape, and without a refresh task says the data loads when a page opens', async () => {
     session = () => proof({ visitor: 'NEW', refreshTaskId: null })
     const app = await open()
@@ -203,6 +229,9 @@ describe('shared refresh task', () => {
     expect(taskReads()).toBe(1)
     expect(requests.filter((request) => request.method === 'POST' && request.path.startsWith('/api/sync/'))).toEqual([])
     expect(requests.some((request) => request.path === '/api/crafting/selector-options')).toBe(false)
+    // Not a blank page: the heading and the loading notice show while the task is joined.
+    expect(app.find('[data-page-heading]').exists()).toBe(true)
+    expect(app.find('[data-test="bootstrap-syncing"]').exists()).toBe(true)
   })
 })
 

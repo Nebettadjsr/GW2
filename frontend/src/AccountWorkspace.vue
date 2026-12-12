@@ -148,9 +148,10 @@ watch(
     </section>
 
     <template v-if="isConnected">
-    <p v-if="onCraftingPage && bootstrap.phase.value === 'syncing'" class="account-bootstrap" role="status" data-test="bootstrap-syncing">
-      Loading crafting data…
-    </p>
+    <template v-if="onCraftingPage && bootstrap.phase.value === 'syncing'">
+      <PageHeader :heading="route.current.value.label" />
+      <p class="account-bootstrap" role="status" data-test="bootstrap-syncing">Loading crafting data…</p>
+    </template>
     <p v-else-if="onCraftingPage && bootstrap.phase.value === 'failed'" class="account-bootstrap account-bootstrap--failed" role="alert" data-test="bootstrap-failed">
       {{ bootstrap.error.value }}
       <button type="button" @click="bootstrap.run()">Try again</button>

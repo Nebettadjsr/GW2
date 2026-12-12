@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed, nextTick, ref, watch } from 'vue'
 import { closeDialog, connectFlow, dismissToast, maxAgeMinutes } from './connectFlow'
+import { isBackdropClick } from '@/shell/useDismissOnOutside'
 
 /**
  * The modal shown after an explicit Connect press and the welcome-back toast (`connectFlow.ts`).
@@ -42,6 +43,23 @@ watch(
   { flush: 'post' }
 )
 
+/** A click outside the dialog's rectangle closes the welcome; the checking stage stays put. */
+function onBackdrop(event: MouseEvent): void {
+  if (!checking.value && isBackdropClick(event, dialog.value)) closeDialog()
+}
+
+/** The toast sits just below the site header, wherever the page is scrolled to. */
+const toastTop = ref('0px')
+watch(
+  () => connectFlow.toast,
+  (toast) => {
+    if (!toast) return
+    const header = document.querySelector('.site-header')
+    toastTop.value = `${Math.max(header?.getBoundingClientRect().bottom ?? 0, 0) + 8}px`
+  },
+  { flush: 'sync' }
+)
+
 /** Escape is the native `cancel` event: ignored while the key is checked, closes the welcome. */
 function onCancel(event: Event): void {
   event.preventDefault()
@@ -58,6 +76,7 @@ function onCancel(event: Event): void {
     :aria-label="checking ? 'Checking your key' : undefined"
     :data-test="checking ? 'connect-dialog' : 'welcome-dialog'"
     @cancel="onCancel"
+    @click="onBackdrop"
   >
     <p v-if="checking" class="connect-flow__checking" role="status">
       <span class="connect-flow__spinner" aria-hidden="true"></span>
@@ -88,8 +107,9 @@ function onCancel(event: Event): void {
     </div>
   </dialog>
 
-  <!-- Fixed (inline, so it can never take layout space) and above the sticky site header. -->
-  <div v-if="connectFlow.toast" class="welcome-toast" style="position: fixed; z-index: 1000" role="status" data-test="welcome-toast">
+  <!-- Fixed (inline, so it can never take layout space) and placed just below the site header. -->
+  <div v-if="connectFlow.toast" class="welcome-toast" 
+    :style="{ position: 'fixed', zIndex: 1000, top: toastTop }" role="status" data-test="welcome-toast">
     <span>{{ connectFlow.toast }}</span>
     <button type="button" aria-label="Dismiss" data-test="welcome-toast-dismiss" @click="dismissToast">✕</button>
   </div>
@@ -112,7 +132,7 @@ function onCancel(event: Event): void {
 }
 .connect-flow__icon { text-align: center; }
 .welcome-toast {
-  top: var(--space-3); left: 50%; transform: translateX(-50%);
+  left: 50%; transform: translateX(-50%);
   display: flex; align-items: center; gap: var(--space-2);
   padding: var(--space-2) var(--space-3); border-radius: 0.5rem;
   border: 1px solid var(--color-border, #3a4855); background: var(--color-surface-raised, #26323d);
