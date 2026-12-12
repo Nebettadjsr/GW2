@@ -94,6 +94,11 @@ public class Gw2ApiApplication {
                 .withAfterDelete(profitService::forgetAccount);
     }
 
+    @Bean
+    public application.FeedbackTicketService feedbackTicketService() {
+        return new application.FeedbackTicketService(Clock.systemUTC());
+    }
+
     /** Production reader behind the System Status own-account projection; connects only when called. */
     @Bean
     public SystemStatusApiController.AccountStateReader accountStateReader() {
