@@ -56,7 +56,7 @@ const session = createControlledAccountSession({
   searchQueries: [],
   accountReadRoutes: [
     '/api/system/status', '/api/system/status/details',
-    '/api/system/operations/summary', '/api/system/operations/periods', ...TASK_PATHS
+    ...TASK_PATHS
   ]
 })
 
@@ -105,15 +105,8 @@ const OWNER_DETAILS = {
   running: false, lastCheckedAt: null, lastChangedAt: null, lastRecipeSyncAt: null, lastGraphRebuildAt: null,
   lastFailure: null, cachedPriceItems: 0, stalePriceItems: 0, newestPriceFetchedAt: null, priceCacheError: null,
   items: null, recipes: null, tradingPostPrices: null,
-  accounts: { state: 'AVAILABLE', totalAccounts: 3, activeLast60Minutes: 1 }
-}
-
-const OWNER_ACTIVITY = {
-  generatedAt: '2026-09-25T10:00:00Z',
-  foregroundAccounts: { state: 'UNAVAILABLE', exactCount: null, lowerBound: null },
-  databaseSize: { state: 'UNAVAILABLE', bytes: null, measuredAt: null },
-  historyAvailable: false, retentionTruncated: false, minutes: [], latestMinute: null,
-  oracleConsole: { configured: false, url: null }
+  accounts: { state: 'AVAILABLE', totalAccounts: 3, activeLast60Minutes: 1,
+    activeNow: { state: 'COMPLETE', exactCount: 1, lowerBound: null } }
 }
 
 function answerApi(context) {
@@ -128,8 +121,6 @@ function answerApi(context) {
       ? sendJson(200, OWNER_DETAILS)
       : sendJson(403, { error: 'FORBIDDEN', message: 'Not an owner account.' })
   }
-  if (url.pathname === '/api/system/operations/summary') return sendJson(200, OWNER_ACTIVITY)
-  if (url.pathname === '/api/system/operations/periods') return sendJson(200, { available: false, periods: [] })
   if (url.pathname.startsWith('/api/sync/tasks/')) return answerStatus(sendJson, url.pathname.slice('/api/sync/tasks/'.length))
 
   // Crafting Profit is the area navigated to and back from below; it is answered so the check runs

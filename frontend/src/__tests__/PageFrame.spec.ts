@@ -47,7 +47,7 @@ describe('type scale', () => {
       '../account/*Screen.vue',
       '../characters/CharactersScreen.vue',
       '../characters/BuildsPanel.vue',
-      '../sync/{SyncScreen,OwnerActivity,OwnerApiCompatibility,OwnerCatalogControl}.vue',
+      '../sync/{SyncScreen,OwnerApiCompatibility,OwnerCatalogControl}.vue',
       '../crafting/{CraftingProfitScreen,CraftingDiscoveryScreen,SelectedDiscoveryDetail,ResultDisplayControls}.vue',
       '../forge/{MysticForgeScreen,ForgeEquipmentDetail,ForgeItemSummary}.vue',
       '../ecto/EctoSalvageScreen.vue',
