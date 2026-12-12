@@ -8,6 +8,11 @@ map $request_uri $gw2_log_path {
 }
 log_format gw2_minimal '$request_method $gw2_log_path $status $body_bytes_sent ${request_time}s';
 
+map "$remote_addr $uri" $gw2_log_request {
+    default 1;
+    "127.0.0.1 /api/system/status" 0;
+}
+
 # Only a successfully served public Home document may be indexed. Errors keep noindex.
 map $status $gw2_welcome_robots {
     default "noindex, nofollow";
@@ -18,7 +23,8 @@ map $status $gw2_welcome_robots {
 
 server {
     listen 8080;
-    access_log /dev/stdout gw2_minimal;
+    # The container health check (loopback, /api/system/status, every 5 s) is not logged.
+    access_log /dev/stdout gw2_minimal if=$gw2_log_request;
     # Nginx appends request/query/referrer context even to emerg allocation errors. Discard this
     # server's raw error stream at every level; keep the global startup/process log and the
     # query-free access status/size/time diagnostics above.
@@ -29,26 +35,45 @@ server {
 
     server_tokens off;
 
+    # Request size: 1 MB everywhere except the screenshot upload paths below.
+    client_max_body_size 1m;
+
     # Default non-indexable boundary. `add_header` in a location replaces every inherited one, so the
     # header is repeated in each location below; `always` covers error statuses too. The owner's
     # site-wide robots.txt crawl block is separate from noindex; blocked crawlers cannot read it.
     add_header X-Robots-Tag "noindex, nofollow" always;
+    add_header Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: https://wiki.guildwars2.com; connect-src 'self'; font-src 'self'; object-src 'none'; base-uri 'self'; frame-ancestors 'none'; form-action 'self'" always;
+    add_header X-Content-Type-Options "nosniff" always;
+    add_header Referrer-Policy "strict-origin-when-cross-origin" always;
+    add_header X-Frame-Options "DENY" always;
 
     location = /home {
         try_files /welcome.html =404;
         add_header Cache-Control "no-cache";
         add_header X-Robots-Tag $gw2_welcome_robots always;
+        add_header Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: https://wiki.guildwars2.com; connect-src 'self'; font-src 'self'; object-src 'none'; base-uri 'self'; frame-ancestors 'none'; form-action 'self'" always;
+        add_header X-Content-Type-Options "nosniff" always;
+        add_header Referrer-Policy "strict-origin-when-cross-origin" always;
+        add_header X-Frame-Options "DENY" always;
     }
 
     location = /welcome {
         absolute_redirect off;
         add_header X-Robots-Tag "noindex, nofollow" always;
+        add_header Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: https://wiki.guildwars2.com; connect-src 'self'; font-src 'self'; object-src 'none'; base-uri 'self'; frame-ancestors 'none'; form-action 'self'" always;
+        add_header X-Content-Type-Options "nosniff" always;
+        add_header Referrer-Policy "strict-origin-when-cross-origin" always;
+        add_header X-Frame-Options "DENY" always;
         return 308 /home;
     }
 
     location = /welcome.html {
         absolute_redirect off;
         add_header X-Robots-Tag "noindex, nofollow" always;
+        add_header Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: https://wiki.guildwars2.com; connect-src 'self'; font-src 'self'; object-src 'none'; base-uri 'self'; frame-ancestors 'none'; form-action 'self'" always;
+        add_header X-Content-Type-Options "nosniff" always;
+        add_header Referrer-Policy "strict-origin-when-cross-origin" always;
+        add_header X-Frame-Options "DENY" always;
         return 308 /home;
     }
 
@@ -66,7 +91,21 @@ server {
         # Origin, Cookie, X-GW2-API-Key, X-Account-Context and the body pass unchanged by default;
         # Set-Cookie returns unchanged. No X-Forwarded-* (the backend does not trust them), no CORS.
         proxy_http_version 1.1;
+        # The backend sends nosniff on icons; the add_header below sends it once for every response.
+        proxy_hide_header X-Content-Type-Options;
+
+        # Screenshot uploads (#876). Nested, so it inherits the proxy settings and headers of this
+        # block; `set` is a per-location rewrite directive and must be repeated.
+        location ~ ^/api/(account|system)/feedback/ {
+            client_max_body_size 6m;
+            set $gw2_backend ${GW2_BACKEND_ORIGIN};
+            proxy_pass $gw2_backend;
+        }
         add_header X-Robots-Tag "noindex, nofollow" always;
+        add_header Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: https://wiki.guildwars2.com; connect-src 'self'; font-src 'self'; object-src 'none'; base-uri 'self'; frame-ancestors 'none'; form-action 'self'" always;
+        add_header X-Content-Type-Options "nosniff" always;
+        add_header Referrer-Policy "strict-origin-when-cross-origin" always;
+        add_header X-Frame-Options "DENY" always;
     }
 
     # A missing hashed asset is a 404, never the HTML shell.
@@ -74,6 +113,10 @@ server {
         try_files $uri =404;
         add_header Cache-Control "public, max-age=31536000, immutable";
         add_header X-Robots-Tag "noindex, nofollow" always;
+        add_header Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: https://wiki.guildwars2.com; connect-src 'self'; font-src 'self'; object-src 'none'; base-uri 'self'; frame-ancestors 'none'; form-action 'self'" always;
+        add_header X-Content-Type-Options "nosniff" always;
+        add_header Referrer-Policy "strict-origin-when-cross-origin" always;
+        add_header X-Frame-Options "DENY" always;
     }
 
     # Serve the actual text file; never fall back to the SPA shell when it is missing.
@@ -81,23 +124,39 @@ server {
         default_type text/plain;
         add_header Cache-Control "no-cache";
         add_header X-Robots-Tag "noindex, nofollow" always;
+        add_header Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: https://wiki.guildwars2.com; connect-src 'self'; font-src 'self'; object-src 'none'; base-uri 'self'; frame-ancestors 'none'; form-action 'self'" always;
+        add_header X-Content-Type-Options "nosniff" always;
+        add_header Referrer-Policy "strict-origin-when-cross-origin" always;
+        add_header X-Frame-Options "DENY" always;
         try_files $uri =404;
     }
 
     # No sitemap is published while the whole site is excluded from crawling.
     location ~ ^/sitemap.*\.xml$ {
         add_header X-Robots-Tag "noindex, nofollow" always;
+        add_header Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: https://wiki.guildwars2.com; connect-src 'self'; font-src 'self'; object-src 'none'; base-uri 'self'; frame-ancestors 'none'; form-action 'self'" always;
+        add_header X-Content-Type-Options "nosniff" always;
+        add_header Referrer-Policy "strict-origin-when-cross-origin" always;
+        add_header X-Frame-Options "DENY" always;
         return 404;
     }
 
     location = /index.html {
         add_header Cache-Control "no-cache";
         add_header X-Robots-Tag "noindex, nofollow" always;
+        add_header Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: https://wiki.guildwars2.com; connect-src 'self'; font-src 'self'; object-src 'none'; base-uri 'self'; frame-ancestors 'none'; form-action 'self'" always;
+        add_header X-Content-Type-Options "nosniff" always;
+        add_header Referrer-Policy "strict-origin-when-cross-origin" always;
+        add_header X-Frame-Options "DENY" always;
     }
 
     location / {
         try_files $uri /index.html;
         add_header Cache-Control "no-cache";
         add_header X-Robots-Tag "noindex, nofollow" always;
+        add_header Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: https://wiki.guildwars2.com; connect-src 'self'; font-src 'self'; object-src 'none'; base-uri 'self'; frame-ancestors 'none'; form-action 'self'" always;
+        add_header X-Content-Type-Options "nosniff" always;
+        add_header Referrer-Policy "strict-origin-when-cross-origin" always;
+        add_header X-Frame-Options "DENY" always;
     }
 }
