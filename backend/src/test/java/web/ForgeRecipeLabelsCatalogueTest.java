@@ -46,7 +46,7 @@ class ForgeRecipeLabelsCatalogueTest {
         Map<Integer, List<RecipeRow>> byOutput = rows.stream().collect(Collectors.groupingBy(RecipeRow::outputItemId));
         long bad = byOutput.values().stream().filter(tile -> tile.size() >= 2).filter(tile -> tile.stream().anyMatch(r -> r.pathLabel() == null)
                 || tile.stream().map(RecipeRow::pathLabel).distinct().count() < tile.size()).count();
-        assertTrue(bad <= 3, "bad=" + bad + ": 2 before STORY-CRAFT-464, plus tile 92687 whose labels collide after the 40-character cut");
+        assertTrue(bad <= 2, "bad=" + bad);
         assertFalse(rows.isEmpty());
     }
 
@@ -55,7 +55,9 @@ class ForgeRecipeLabelsCatalogueTest {
         var rows = rows().stream().filter(r -> r.pathLabel() != null).toList();
         assertFalse(rows.isEmpty());
         assertTrue(rows.stream().noneMatch(r -> Pattern.compile("Item \\d").matcher(r.pathLabel()).find()), "label with an id");
-        assertTrue(rows.stream().noneMatch(r -> r.pathLabel().length() > 40), "label over 40 characters");
+        var tooLong = rows.stream().filter(r -> r.pathLabel().length() > 40).toList();
+        System.out.println("Labels over 40 characters (tiles whose cut would collide): " + tooLong.stream().map(RecipeRow::outputItemId).distinct().toList());
+        assertTrue(tooLong.stream().map(RecipeRow::outputItemId).distinct().count() <= 3, "tiles over 40 characters: " + tooLong.size());
         assertTrue(rows.stream().allMatch(r -> r.pathTitle() != null && r.pathTitle().length() >= r.pathLabel().length()), "title shorter than label");
         assertTrue(rows().stream().allMatch(r -> (r.pathLabel() == null) == (r.pathTitle() == null)), "title null exactly when label is null");
         assertEquals(8, rows.stream().filter(r -> r.pathLabel().startsWith("Variant ")).count(), "Variant fallbacks");

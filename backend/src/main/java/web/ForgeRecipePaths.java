@@ -70,6 +70,7 @@ final class ForgeRecipePaths {
      * by output item id; then " · ", the differing ingredients (the two with the largest counts and "+n more" when that keeps
      * the labels apart), and "from name" for a same-name ingredient (a stat change). The label is cut to 40 characters; the
      * title is the same text with all differing ingredients and no cut.
+     * A tile whose labels would become equal by the cut is not cut (distinct beats short).
      */
     static Map<Integer, PathLabel> labels(List<List<Recipe>> tiles, Map<Integer, List<Ingredient>> differences,
                                           Map<Integer, ItemRepository.ItemInfo> items, Function<Recipe, String> pageTitle) {
@@ -93,13 +94,26 @@ final class ForgeRecipePaths {
                 prefixes = apart ? noPrefixes(tile) : titleSuffixes(tile, items, pageTitle);
                 if (prefixes == null) prefixes = variants(tile);
             }
+            Map<Integer, PathLabel> tileLabels = new LinkedHashMap<>();
+            Map<Integer, String> uncut = new LinkedHashMap<>();
             for (var recipe : tile) {
                 String prefix = prefixes.get(recipe.outputItemId);
                 String title = join(prefix, full.get(recipe.recipeId));
-                result.put(recipe.recipeId, new PathLabel(title == null ? null : cut(join(prefix, shortened.get(recipe.recipeId))), title));
+                String shownLabel = title == null ? null : join(prefix, shortened.get(recipe.recipeId));
+                uncut.put(recipe.recipeId, shownLabel);
+                tileLabels.put(recipe.recipeId, new PathLabel(cut(shownLabel), title));
             }
+            if (cutMakesLabelsEqual(uncut)) uncut.forEach((id, text) -> tileLabels.put(id, new PathLabel(text, tileLabels.get(id).title())));
+            result.putAll(tileLabels);
         }
         return result;
+    }
+
+    /** True when the labels are distinct as written but two become equal after the 40-character cut (distinct beats short). */
+    private static boolean cutMakesLabelsEqual(Map<Integer, String> uncut) {
+        List<String> texts = uncut.values().stream().filter(java.util.Objects::nonNull).toList();
+        return new HashSet<>(texts).size() == texts.size()
+                && new HashSet<>(texts.stream().map(ForgeRecipePaths::cut).toList()).size() < texts.size();
     }
 
     private static String join(String prefix, String ingredients) {

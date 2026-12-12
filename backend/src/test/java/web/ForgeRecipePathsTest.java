@@ -269,4 +269,14 @@ class ForgeRecipePathsTest {
         assertEquals("Extraordinarily Long Ingredient Name…", cut.get(-1).label());
         assertEquals("Extraordinarily Long Ingredient Name Indeed", cut.get(-1).title());
     }
+
+    @Test
+    void aTileWhoseLabelsAreOnlyDistinctPastCharacter40KeepsItsUncutLabels() {
+        var items = items(item(10, "Gemstone", "Gizmo", null, null, null, null),
+                item(20, "Extraordinarily Long Ingredient Name Alpha", "CraftingMaterial", null, null, null, null),
+                item(21, "Extraordinarily Long Ingredient Name Beta", "CraftingMaterial", null, null, null, null));
+        var out = pathLabels(List.of(recipe(-1, 10, 20), recipe(-2, 10, 21)), items, r -> null);
+        assertEquals("Extraordinarily Long Ingredient Name Alpha", out.get(-1).label());
+        assertEquals("Extraordinarily Long Ingredient Name Beta", out.get(-2).label());
+    }
 }
