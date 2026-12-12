@@ -196,7 +196,7 @@ class ArchitectureTest {
    */
   private static final String SNAPSHOT_AND_TRANSACTION_CLASSES =
       "application\\.(AccountDataDeletionService|AccountOverviewService|CalculationInputVersions"
-          + "|CharacterRosterService|CraftingDiscoveryService|CraftingProfitService"
+          + "|CharacterRosterService|CraftingDiscoveryService|CraftingProfitService|FeedbackTicketService"
           + "|OwnerCatalogSummaryService|ProfitInputSession|ScopedAccountRefreshCoordinator"
           + "|ScopedSourceGate)(\\$.*)?";
 
