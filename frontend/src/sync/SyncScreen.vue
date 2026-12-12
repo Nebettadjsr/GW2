@@ -9,7 +9,6 @@ import { refreshUnread } from '@/feedback/feedbackUnread'
 import PageHeader from '@/shell/PageHeader.vue'
 import ProfitColourSwitch from './ProfitColourSwitch.vue'
 import OwnerCatalogControl from './OwnerCatalogControl.vue'
-import OwnerActivity from './OwnerActivity.vue'
 import OwnerApiCompatibility from './OwnerApiCompatibility.vue'
 import type { OwnerOperationKey, SyncOperationKey } from './operations'
 import { useSharedSyncOperations } from './provideSyncOperations'
@@ -232,6 +231,13 @@ watch([ownerState, ownerLayout], ([state, layout]) => {
 const showFeedback = computed(() =>
   isConnected.value && (ownerState.value === 'checking' ? feedbackSettled.value : !ownerLayout.value))
 const account = computed(accountStatus)
+/** Live five-minute count: the number when complete, "≥ n" for a lower bound, "—" when unknown. */
+const activeNowText = computed(() => {
+  const now = ownerDetails.value?.accounts?.activeNow
+  if (now?.state === 'COMPLETE' && now.exactCount !== null) return now.exactCount.toLocaleString()
+  if ((now?.state === 'PARTIAL_STARTUP' || now?.state === 'TRUNCATED') && now.lowerBound !== null) return `≥ ${now.lowerBound.toLocaleString()}`
+  return '—'
+})
 
 /** The scope reads "A, B, C" whatever spacing the backend used between the entries. */
 const refreshScope = computed(() => (systemStatus.value?.accountRefreshScope ?? '').split(',').map((entry) => entry.trim()).join(', '))
@@ -334,9 +340,14 @@ function operation(key: SyncOperationKey): SyncOperationView {
         <p v-if="ownerDetails.accounts.state !== 'AVAILABLE' || ownerDetails.accounts.totalAccounts === null" class="meta" data-test="owner-accounts-unavailable">
           Account counts are temporarily unavailable.
         </p>
-        <dl v-else class="status-facts">
-          <dt>Stored accounts</dt><dd data-test="owner-accounts-total">{{ ownerDetails.accounts.totalAccounts.toLocaleString() }}</dd>
-          <dt>Active in last 60 min</dt><dd data-test="owner-accounts-active">{{ ownerDetails.accounts.activeLast60Minutes?.toLocaleString() ?? '—' }}</dd>
+        <dl class="status-facts">
+          <template v-if="ownerDetails.accounts.state === 'AVAILABLE' && ownerDetails.accounts.totalAccounts !== null">
+            <dt>Stored accounts</dt><dd data-test="owner-accounts-total">{{ ownerDetails.accounts.totalAccounts.toLocaleString() }}</dd>
+          </template>
+          <dt>Active now (5 min)</dt><dd data-test="owner-accounts-now">{{ activeNowText }}</dd>
+          <template v-if="ownerDetails.accounts.state === 'AVAILABLE' && ownerDetails.accounts.totalAccounts !== null">
+            <dt>Active in last 60 min</dt><dd data-test="owner-accounts-active">{{ ownerDetails.accounts.activeLast60Minutes?.toLocaleString() ?? '—' }}</dd>
+          </template>
         </dl>
       </article>
       </div>
@@ -386,7 +397,6 @@ function operation(key: SyncOperationKey): SyncOperationView {
         </details>
       </article>
     </section>
-    <OwnerActivity v-if="ownerState === 'owner' && ownerDetails" :active-last60-minutes="ownerDetails.accounts?.activeLast60Minutes ?? null" @denied="withdrawOwner('not-owner', true)" />
     </template>
   </div>
 </template>

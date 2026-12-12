@@ -50,10 +50,6 @@ beforeEach(async () => {
   vi.spyOn(feedbackApi, 'list').mockResolvedValue([])
   vi.spyOn(feedbackApi, 'unread').mockResolvedValue({ count: 0 })
   vi.spyOn(systemApi, 'readStatus').mockResolvedValue({ globalHealth: 'OK', priceHealth: 'OK' })
-  // The owner activity section makes its own request; keep it off the real transport so the lapsed lease
-  // is renewed by the request this spec controls.
-  vi.spyOn(systemApi, 'readOperationsSummary').mockRejectedValue(new Error('not under test'))
-  vi.spyOn(systemApi, 'readOperationsPeriods').mockRejectedValue(new Error('not under test'))
   vi.spyOn(systemApi, 'readApiCompatibility').mockRejectedValue(new Error('not under test'))
   await connectKey('KEY-A')
   nextExpiry = '2099-01-01T00:00:00Z'
