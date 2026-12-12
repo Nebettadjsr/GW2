@@ -202,6 +202,16 @@ class SessionStartRefreshPostgresTest {
     }
 
     @Test
+    void aNarrowKeyDoesNotGetATaskIdItCannotObserve() {
+        assertNotNull(start.start(session(ALL), "key").refreshTaskId());
+
+        var narrow = start.start(session(Set.of(AccountGrant.ACCOUNT, AccountGrant.UNLOCKS)), "key");
+
+        assertEquals(Visitor.NEW, narrow.visitor());
+        assertNull(narrow.refreshTaskId());
+    }
+
+    @Test
     void aFreshStartIsRecordedSoALaterStaleStartIsThrottled() throws Exception {
         saved(Duration.ofMinutes(1), SOURCES.toArray(String[]::new));
         assertEquals(Visitor.RETURNING_FRESH, start.start(session(ALL), "key").visitor());

@@ -100,9 +100,15 @@ public class SessionStartRefresh {
         if (visitor == Visitor.RETURNING_FRESH || permitted.isEmpty()) return new Start(visitor, null);
         if (!due) {
             // Throttled: start nothing, but let this session follow a refresh that is already running.
-            return new Start(visitor, coordinator.activeTaskId(AccountScope.of(account)).orElse(null));
+            return new Start(visitor, observable(context,
+                    coordinator.activeTaskId(AccountScope.of(account)).orElse(null)));
         }
-        return new Start(visitor, submit(issued, apiKey, permitted));
+        return new Start(visitor, observable(context, submit(issued, apiKey, permitted)));
+    }
+
+    /** The task id only when this session may follow it (as the status route checks); otherwise null. */
+    private String observable(AccountContext context, String taskId) {
+        return taskId != null && coordinator.observe(context, taskId).isPresent() ? taskId : null;
     }
 
     private Visitor visitor(Map<String, SourceState> saved, Set<String> permitted) {
