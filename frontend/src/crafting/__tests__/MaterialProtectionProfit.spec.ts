@@ -12,7 +12,7 @@ import {
 import { calculationKey } from '../useProfitResolution'
 import CraftingProfitScreen from '../CraftingProfitScreen.vue'
 import { choose } from '@/materials/__tests__/selectionFixture'
-import { DEFAULT_SETTINGS, FakeCraftingApi, deferred, echoedProfitResponse, profitableRow, resolutionResponse } from './fixtures'
+import { DEFAULT_SETTINGS, FakeCraftingApi, clickCalculate, deferred, echoedProfitResponse, profitableRow, resolutionResponse } from './fixtures'
 
 const A = 'aaaaaaaa-0000-0000-0000-000000000001'
 const B = 'bbbbbbbb-0000-0000-0000-000000000002'
@@ -73,10 +73,10 @@ describe('Crafting Profit material protection', () => {
       protectedItemIds: [], protectedBankItemIds: [19718], protectedMaterialItemIds: [] })
     const before = fake.profitRequests.length
     protection.togglePending(19718, 'materials')
-    await flushPromises()
+    await clickCalculate(w) // reason: STORY-WEB-482 Calculate button
     expect(fake.profitRequests).toHaveLength(before + 1)
     protection.togglePending(19718, 'bank')
-    await flushPromises()
+    await clickCalculate(w) // reason: STORY-WEB-482 Calculate button
     expect(fake.profitRequests).toHaveLength(before + 2)
     expect(fake.profitRequests.at(-1)!.settings).toMatchObject({ materialProtectionEnabled: true,
       protectedItemIds: [], protectedBankItemIds: [], protectedMaterialItemIds: [19718] })
@@ -107,14 +107,14 @@ describe('Crafting Profit material protection', () => {
     expect(w.find('[data-test="protection-bank-link"]').attributes('href')).toBe('#/bank')
     expect(w.find('[data-test="protection-materials-link"]').attributes('href')).toBe('#/materials')
     await toggle(w).setValue(true)
-    await flushPromises()
+    await clickCalculate(w) // reason: STORY-WEB-482 Calculate button
     const last = fake.profitRequests.at(-1)!
     expect(last.settings?.materialProtectionEnabled).toBe(true)
     expect(last.settings).toMatchObject(scopedSelection([3, 9]))
     expect(last.settings?.allowBuying).toBe(DEFAULT_SETTINGS.allowBuying)
     expect(JSON.parse(localStorage.getItem(PREFIX(A))!).enabled).toBe(true)
     await toggle(w).setValue(false)
-    await flushPromises()
+    await clickCalculate(w) // reason: STORY-WEB-482 Calculate button
     expect(fake.profitRequests.at(-1)!.settings).toMatchObject({ ...scopedSelection([3, 9]), materialProtectionEnabled: false })
   })
 
@@ -136,7 +136,7 @@ describe('Crafting Profit material protection', () => {
     expect(fake.resolutionRequests.at(-1)!.calculation.settings).toMatchObject(scopedSelection([3]))
 
     useMaterialProtection().togglePendingGroup([3, 4, 5], 'bank')
-    await flushPromises()
+    await clickCalculate(w) // reason: STORY-WEB-482 Calculate button
     expect(fake.profitRequests).toHaveLength(count + 1)
     expect(fake.profitRequests.at(-1)!.settings).toMatchObject({ ...scopedSelection([3]), protectedBankItemIds: [3, 4, 5] })
     expect((w.find('[data-test="max-displayed"]').element as HTMLInputElement).value).toBe('7')
@@ -153,11 +153,13 @@ describe('Crafting Profit material protection', () => {
     const original = fake.profitHandler
     fake.profitHandler = (request, index) => (index === fake.profitRequests.length - 1 && request.settings?.materialProtectionEnabled === true ? slow.promise : original(request, index))
     await toggle(w).setValue(true)
+    await clickCalculate(w) // reason: STORY-WEB-482 Calculate button
     fake.profitHandler = original
     await toggle(w).setValue(false)
-    await flushPromises()
     slow.resolve(echo({ settings: { ...DEFAULT_SETTINGS, materialProtectionEnabled: true, protectedItemIds: [3] } }))
     await flushPromises()
+    // reason: STORY-WEB-482 the discarded old answer leaves the form pending; Calculate then asks for the new context
+    await clickCalculate(w)
     expect(useMaterialProtection().state.effective?.enabled).toBe(false)
     expect(fake.profitRequests.at(-1)!.settings?.materialProtectionEnabled).toBe(false)
   })
@@ -389,7 +391,7 @@ describe('delayed detail responses', () => {
     const list = deferred<CraftingProfitResponse>()
     fake.profitHandler = () => list.promise
     commit([3, 4])
-    await flushPromises()
+    await clickCalculate(w) // reason: STORY-WEB-482 Calculate button
     slow.resolve(resolutionResponse(first))
     await flushPromises()
     expect(w.find('[data-test="resolution-tree"]').exists()).toBe(false)
@@ -414,7 +416,7 @@ describe('delayed detail responses', () => {
     await flushPromises()
     const first = fake.resolutionRequests[0]!
     await toggle(w).setValue(false)
-    await flushPromises()
+    await clickCalculate(w) // reason: STORY-WEB-482 Calculate button
     slow.resolve(resolutionResponse(first))
     await flushPromises()
     expect(w.find('[data-test="resolution-tree"]').exists()).toBe(false)

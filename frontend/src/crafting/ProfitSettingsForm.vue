@@ -14,7 +14,7 @@ const props = withDefaults(
   }
 )
 
-const emit = defineEmits<{ apply: [settings: EffectiveSettings] }>()
+const emit = defineEmits<{ apply: [settings: EffectiveSettings]; calculate: [] }>()
 
 const showValues = computed(
   () => props.layoutPart === 'values' || props.layoutPart === 'all'
@@ -157,6 +157,22 @@ function onMaxBuyCopperChange(event: Event): void {
     value
   )
 }
+
+/** Enter takes over the typed value first (it is not committed by `change` yet), then asks to calculate. */
+function onMaxBuyGoldEnter(event: Event): void {
+  onMaxBuyGoldChange(event)
+  emit('calculate')
+}
+
+function onMaxBuySilverEnter(event: Event): void {
+  onMaxBuySilverChange(event)
+  emit('calculate')
+}
+
+function onMaxBuyCopperEnter(event: Event): void {
+  onMaxBuyCopperChange(event)
+  emit('calculate')
+}
 </script>
 
 <template>
@@ -179,6 +195,7 @@ function onMaxBuyCopperChange(event: Event): void {
             :value="maxBuyGold"
             aria-label="Maximum buy price in gold"
             @change="onMaxBuyGoldChange"
+            @keydown.enter="onMaxBuyGoldEnter"
           />
           <span>g</span>
         </label>
@@ -193,6 +210,7 @@ function onMaxBuyCopperChange(event: Event): void {
             :value="maxBuySilver"
             aria-label="Maximum buy price in silver"
             @change="onMaxBuySilverChange"
+            @keydown.enter="onMaxBuySilverEnter"
           />
           <span>s</span>
         </label>
@@ -207,6 +225,7 @@ function onMaxBuyCopperChange(event: Event): void {
             :value="maxBuyCopperPart"
             aria-label="Maximum buy price in copper"
             @change="onMaxBuyCopperChange"
+            @keydown.enter="onMaxBuyCopperEnter"
           />
           <span>c</span>
         </label>

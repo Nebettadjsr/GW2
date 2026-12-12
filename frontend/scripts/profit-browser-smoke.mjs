@@ -1987,6 +1987,7 @@ async function run() {
     await page.click(
       '[data-test="scope-selector-list"] [data-scope-option-id="DISCIPLINE|Chef"]',
     );
+    await page.click('[data-test="profit-calculate"]');
     await page.waitForSelector('[data-test="detail-placeholder"]', {
       timeout: TIMEOUT_MS,
     });

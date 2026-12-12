@@ -17,7 +17,7 @@ import {
   otherRecipeTree,
   profitResponse,
   profitableRow,
-  resolutionResponse, afterSettingsDebounce } from './fixtures'
+  resolutionResponse, clickCalculate } from './fixtures'
 import { chooseScope } from './chooseScope'
 
 const completedSyncApi: SyncApi = {
@@ -133,7 +133,7 @@ describe('Crafting Profit resolution detail association', () => {
       // The default handler echoes the request the way the contract does, so the detail request
       // carries what the *table response* reported rather than what the selector was set to.
       await chooseScope(wrapper, 'scope-selector', 'DISCIPLINE|Chef')
-      await flushPromises()
+      await clickCalculate(wrapper) // reason: STORY-WEB-482 Calculate button
 
       expect(api.resolutionRequests[1]?.calculation.scope).toEqual({
         kind: 'DISCIPLINE',
@@ -142,7 +142,7 @@ describe('Crafting Profit resolution detail association', () => {
       })
 
       await wrapper.find('[data-test="setting-allowBuying"]').setValue(true)
-      await afterSettingsDebounce()
+      await clickCalculate(wrapper) // reason: STORY-WEB-482 Calculate button
 
       expect(api.resolutionRequests.at(-1)?.calculation.settings).toEqual({
         ...DEFAULT_SETTINGS,
