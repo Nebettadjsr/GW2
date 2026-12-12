@@ -165,6 +165,24 @@ describe('thread rendering', () => {
     expect(revoked).toContain('blob:test-0')
   })
 
+  it('locks ticket switching and the reply field while a reply is pending', async () => {
+    vi.mocked(feedbackApi.list).mockResolvedValue([summary(), summary({ id: 't2', number: 8 })])
+    vi.spyOn(feedbackApi, 'read').mockResolvedValue(detail())
+    let finish: (value: FeedbackMessage) => void = () => undefined
+    vi.spyOn(feedbackApi, 'reply').mockReturnValue(new Promise((resolve) => { finish = resolve }))
+    const w = await box()
+    await find(w, 'feedback-ticket-7').trigger('click')
+    await flushPromises()
+    await find(w, 'feedback-reply-text').setValue('Answer')
+    await find(w, 'feedback-reply-form').trigger('submit')
+    expect(find(w, 'feedback-ticket-8').attributes('disabled')).toBeDefined()
+    expect(find(w, 'feedback-reply-text').attributes('disabled')).toBeDefined()
+    expect(find(w, 'feedback-new').attributes('disabled')).toBeDefined()
+    finish(message({ id: 'm2' }))
+    await flushPromises()
+    expect(find(w, 'feedback-ticket-8').attributes('disabled')).toBeUndefined()
+  })
+
   it('shows no reply field on a closed ticket and deletes after confirmation', async () => {
     vi.mocked(feedbackApi.list).mockResolvedValue([summary({ status: 'CLOSED' })])
     vi.spyOn(feedbackApi, 'read').mockResolvedValue(detail({ status: 'CLOSED' }))

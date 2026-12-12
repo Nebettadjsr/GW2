@@ -75,13 +75,14 @@ onBeforeUnmount(() => {
 })
 
 function startNew(): void {
+  if (sending.value) return
   selection += 1
   selected.value = null
   notice.value = null
 }
 
 async function open(ticket: FeedbackSummary): Promise<void> {
-  if (ticket.status === 'DELETED') return
+  if (ticket.status === 'DELETED' || sending.value) return
   const mine = ++selection
   notice.value = null
   replyText.value = ''
@@ -282,19 +283,21 @@ const facts = computed(() => selected.value === null ? '' :
             :ticket-number="selected.number" />
           <form v-if="isOpen" class="feedback__form" data-test="feedback-reply-form" @submit.prevent="sendReply">
             <label>Reply
-              <textarea v-model="replyText" rows="4" maxlength="4000" data-test="feedback-reply-text" />
+              <textarea v-model="replyText" rows="4" maxlength="4000" :disabled="sending" data-test="feedback-reply-text" />
             </label>
             <FeedbackAttachments ref="replyAttachments" v-model="replyFiles" :disabled="sending">
               <button type="submit" class="button--primary" :disabled="!canSendReply" data-test="feedback-send">{{ sendLabel }}</button>
             </FeedbackAttachments>
           </form>
           <p v-else class="meta" data-test="feedback-closed">This ticket is closed.</p>
-          <button type="button" class="button--secondary" data-test="feedback-delete" @click="askDelete">Delete ticket</button>
+          <div class="feedback__actions">
+            <button type="button" class="button--secondary" data-test="feedback-delete" @click="askDelete">Delete ticket</button>
+          </div>
         </div>
       </div>
 
       <aside class="feedback__side" aria-label="Your messages">
-        <button type="button" class="button--secondary" data-test="feedback-new" @click="startNew">New message</button>
+        <button type="button" class="button--secondary" data-test="feedback-new" :disabled="sending" @click="startNew">New message</button>
         <p v-if="loaded && tickets.length === 0" class="meta" data-test="feedback-empty">No messages yet.</p>
         <ul v-else class="feedback__list">
           <li v-for="ticket in tickets" :key="ticket.id">
@@ -302,7 +305,7 @@ const facts = computed(() => selected.value === null ? '' :
               #{{ ticket.number }} · {{ deletedByLabel(ticket.deletedBy) }}
             </p>
             <button v-else type="button" class="feedback__entry" :data-test="`feedback-ticket-${ticket.number}`"
-              :aria-current="selected?.id === ticket.id ? 'true' : undefined" @click="open(ticket)">
+              :disabled="sending" :aria-current="selected?.id === ticket.id ? 'true' : undefined" @click="open(ticket)">
               <span class="feedback__entry-title">
                 <span v-if="ticket.unread" class="feedback__dot" role="img" aria-label="New reply" data-test="feedback-unread-dot" />
                 <strong>{{ ticket.title }}</strong>
@@ -339,12 +342,14 @@ const facts = computed(() => selected.value === null ? '' :
 .feedback__check, .feedback__consent { display: flex !important; align-items: flex-start; gap: var(--space-2); }
 .feedback__consent { max-width: 48rem; }
 .feedback__consent small { color: var(--color-muted); }
-.feedback__side { display: grid; gap: var(--space-2); justify-items: start; text-align: left; }
+.feedback__side { min-width: 0; box-sizing: border-box; display: grid; gap: var(--space-2); justify-items: start; text-align: left; }
 .feedback__list { display: grid; gap: var(--space-2); width: 100%; margin: 0; padding: 0; list-style: none; }
-.feedback__entry { display: grid; width: 100%; gap: 0; text-align: left; justify-items: start; }
-.feedback__entry-title { display: flex; align-items: center; gap: var(--space-1); max-width: 100%; }
-.feedback__entry-title strong { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.feedback__entry { display: grid; box-sizing: border-box; min-width: 0; max-width: 100%; width: 100%; gap: 0; text-align: left; justify-items: start; }
+.feedback__entry-title { display: flex; min-width: 0; align-items: center; gap: var(--space-1); max-width: 100%; }
+.feedback__entry .meta { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.feedback__entry-title strong { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .feedback__dot { flex: none; width: 0.6rem; height: 0.6rem; border-radius: 50%; background: var(--color-highlight); }
+.feedback__actions { display: flex; justify-content: flex-end; }
 .feedback__tombstone { margin: 0; color: var(--color-muted); }
 .feedback__ticket-title { margin: 0; font-size: var(--text-lg, 1.25rem); font-weight: 700; overflow-wrap: anywhere; }
 .feedback__ingame { padding-left: var(--space-3); border-left: 3px solid var(--color-highlight); }

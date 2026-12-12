@@ -78,4 +78,13 @@ describe('Feedback box on Account & settings', () => {
     await flushPromises()
     expect(box(w).exists()).toBe(false)
   })
+
+  it('keeps the box and its draft when the lease of the same account is renewed', async () => {
+    const w = await mountPage()
+    await w.find('[data-test="feedback-title"]').setValue('My draft')
+    connection.leaseVersion += 1
+    await flushPromises()
+    expect(box(w).exists()).toBe(true)
+    expect((w.find('[data-test="feedback-title"]').element as HTMLInputElement).value).toBe('My draft')
+  })
 })

@@ -23,7 +23,7 @@ describe('feedback requests', () => {
     vi.stubGlobal('fetch', vi.fn(async (path: string, init: RequestInit) => {
       calls.push({ path, init })
       if (init.method === 'DELETE') return new Response(null, { status: 204 })
-      if (path.includes('/images/')) return new Response(new Blob(['x'], { type: 'image/png' }))
+      if (path.includes('/images/')) return new Response(new Uint8Array([1]), { headers: { 'Content-Type': 'image/png' } })
       return new Response('{"count":0,"id":"i"}', { headers: { 'Content-Type': 'application/json' } })
     }))
 
