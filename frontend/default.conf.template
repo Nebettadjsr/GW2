@@ -94,9 +94,10 @@ server {
         # The backend sends nosniff on icons; the add_header below sends it once for every response.
         proxy_hide_header X-Content-Type-Options;
 
-        # Screenshot uploads (#876). Nested, so it inherits the proxy settings and headers of this
-        # block; `set` is a per-location rewrite directive and must be repeated.
-        location ~ ^/api/(account|system)/feedback/ {
+        # Screenshot uploads (#876) only; every other feedback path keeps the 1 MB default. Nested, so
+        # it inherits the proxy settings and headers of this block; `set` is a per-location rewrite
+        # directive and must be repeated.
+        location ~ ^/api/(account|system)/feedback/tickets/[^/]+/messages/[^/]+/images$ {
             client_max_body_size 6m;
             set $gw2_backend ${GW2_BACKEND_ORIGIN};
             proxy_pass $gw2_backend;

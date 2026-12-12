@@ -123,11 +123,12 @@ check_web_server() {
   head -c 2097152 /dev/zero > "$WORK/body2m"
   head -c 5242880 /dev/zero > "$WORK/body5m"
   expect "2 MB body to /api/ is refused" "$(command curl --max-time 20 -s -o /dev/null -w '%{http_code}' -X POST --data-binary @"$WORK/body2m" "$BASE/api/system/status")" 413
-  for path in /api/account/feedback/screenshot /api/system/feedback/screenshot; do
+  for path in /api/account/feedback/tickets/1/messages/2/images /api/system/feedback/tickets/1/messages/2/images; do
     code=$(command curl --max-time 20 -s -o /dev/null -w '%{http_code}' -X POST --data-binary @"$WORK/body5m" "$BASE$path")
     echo "5 MB body to $path -> $code"
     [ "$code" != 413 ] || fail "$path refused a 5 MB body at the proxy"
   done
+  expect "2 MB body to the feedback text endpoint is refused" "$(command curl --max-time 20 -s -o /dev/null -w '%{http_code}' -X POST --data-binary @"$WORK/body2m" "$BASE/api/account/feedback/tickets")" 413
   # Health check: loopback /api/system/status is not logged; the same path from the host gateway is.
   docker exec "$(dc ps -q frontend)" wget -q -O /dev/null http://127.0.0.1:8080/api/system/status
   curl -s -o /dev/null "$BASE/api/system/status?from=host"
