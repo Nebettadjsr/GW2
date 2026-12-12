@@ -19,6 +19,7 @@ import PageHeader from './shell/PageHeader.vue'
 import { useHashRoute } from './shell/useHashRoute'
 import DesktopWidthNotice from './shell/DesktopWidthNotice.vue'
 import { useNarrowViewport } from './shell/useNarrowViewport'
+import { feedbackUnread, refreshUnread } from './feedback/feedbackUnread'
 import { provideSyncOperations } from './sync/provideSyncOperations'
 import SyncScreen from './sync/SyncScreen.vue'
 
@@ -64,6 +65,12 @@ watch(
 )
 
 const isConnected = computed(() => connection.phase === 'connected')
+
+// The unread count is read when a session connects (and again on the account page and after reading a ticket).
+watch(() => [isConnected.value, connection.generation] as const, ([connected]) => {
+  if (connected) void refreshUnread()
+  else feedbackUnread.value = 0
+}, { immediate: true })
 const isConnecting = computed(() => connection.phase === 'restoring' || connection.phase === 'connecting')
 const onInfoPage = computed(() => isInfoDestination(route.current.value))
 const onHome = computed(() => route.current.value.id === 'home')
@@ -119,6 +126,7 @@ watch(
     :sync-activity="syncActivity"
     :account-status="account.status.value"
     :account-name="account.name.value"
+    :feedback-unread="feedbackUnread"
     @navigate="onNavigate"
   />
 

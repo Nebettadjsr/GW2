@@ -1,14 +1,35 @@
 import { mount } from '@vue/test-utils'
-import { describe, expect, it } from 'vitest'
+import { describe, expect, it, vi } from 'vitest'
 import { DESTINATIONS } from './destinations'
 import SiteHeader from './SiteHeader.vue'
 import type { AccountStatus } from './accountStatus'
 
-function header(accountStatus: AccountStatus, accountName: string | null = 'Alice.1234', currentId = 'crafting', syncActivity: string | null = null) {
+function header(accountStatus: AccountStatus, accountName: string | null = 'Alice.1234', currentId = 'crafting', syncActivity: string | null = null, feedbackUnread = 0) {
   return mount(SiteHeader, {
-    props: { destinations: DESTINATIONS, currentId: currentId as never, syncActivity, accountStatus, accountName }
+    props: { destinations: DESTINATIONS, currentId: currentId as never, syncActivity, accountStatus, accountName, feedbackUnread }
   })
 }
+
+describe('SiteHeader mail overlay', () => {
+  it('showsTheEnvelopeAndNamesItForCountAboveZeroOnly', () => {
+    const shown = header('current', 'Alice.1234', 'crafting', null, 2).find('[data-test="nav-synchronization"]')
+    expect(shown.find('[data-test="account-mail-overlay"]').exists()).toBe(true)
+    expect(shown.attributes('aria-label')).toBe('Account: Alice.1234 · New reply')
+    expect(shown.find('[data-test="account-status-dot"]').exists()).toBe(true)
+    const hidden = header('current', 'Alice.1234', 'crafting', null, 0).find('[data-test="nav-synchronization"]')
+    expect(hidden.find('[data-test="account-mail-overlay"]').exists()).toBe(false)
+    expect(hidden.attributes('aria-label')).toBe('Account: Alice.1234')
+  })
+
+  it('createsNoTimer', () => {
+    const interval = vi.spyOn(window, 'setInterval')
+    const timeout = vi.spyOn(window, 'setTimeout')
+    header('current', 'Alice.1234', 'crafting', null, 3)
+    expect(interval).not.toHaveBeenCalled()
+    expect(timeout).not.toHaveBeenCalled()
+    vi.restoreAllMocks()
+  })
+})
 
 describe('SiteHeader account icon', () => {
   it('hasNoSystemStatusTabAndOffersTheAccountIconAsTheLastLink', () => {

@@ -5,6 +5,7 @@ import { connection } from '@/api/accountSession'
 import { ACCOUNT_CHANGED_CODE, ApiRequestError } from '@/api/http'
 import { systemApi, type DatasetSummary, type OwnerSystemDetails } from '@/api/systemApi'
 import { provideSyncOperations } from '../provideSyncOperations'
+import { feedbackApi } from '@/feedback/feedbackApi'
 import SyncScreen from '../SyncScreen.vue'
 import { STATUS_POLL_INTERVAL_MS } from '../useSyncOperations'
 import { FakeSyncApi, acceptance, deferred, statusOf } from './syncFixtures'
@@ -29,6 +30,9 @@ beforeEach(() => {
   vi.useFakeTimers()
   connection.phase = 'connected'
   connection.generation = 1
+  // The Feedback box and the unread count are not under test here; keep them off the transport.
+  vi.spyOn(feedbackApi, 'list').mockResolvedValue([])
+  vi.spyOn(feedbackApi, 'unread').mockResolvedValue({ count: 0 })
   vi.spyOn(systemApi, 'readStatus').mockResolvedValue({ globalHealth: 'OK', priceHealth: 'RUNNING' })
   vi.spyOn(systemApi, 'readApiCompatibility').mockResolvedValue({
     stale: false,

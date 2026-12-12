@@ -55,7 +55,7 @@ const session = createControlledAccountSession({
   keyedRoutes: ['/api/sync/account'],
   searchQueries: [],
   accountReadRoutes: [
-    '/api/system/status', '/api/system/status/details',
+    '/api/account/feedback/tickets', '/api/system/status', '/api/system/status/details',
     '/api/system/operations/summary', '/api/system/operations/periods', ...TASK_PATHS
   ]
 })
@@ -119,6 +119,7 @@ const OWNER_ACTIVITY = {
 function answerApi(context) {
   if (session.answer(context)) return
   const { request, response, url, sendJson } = context
+  if (url.pathname === '/api/account/feedback/tickets') return sendJson(200, [])
   if (request.method === 'POST' && url.pathname in TRIGGERS) return acceptTask(sendJson, response, TRIGGERS[url.pathname])
   if (url.pathname === '/api/system/status') {
     return sendJson(200, { globalHealth: 'OK', priceHealth: 'NOT_RUN', accountLastRefreshedAt: null, accountRefreshScope: null })

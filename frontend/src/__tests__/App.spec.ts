@@ -58,6 +58,7 @@ async function answer(path: string, init?: RequestInit): Promise<Response> {
   }
   if (path.startsWith('/api/items/metadata?')) return jsonResponse(itemMetadata)
   if (path.startsWith('/api/items/prices?')) return jsonResponse(itemPrices)
+  if (path === '/api/account/feedback/unread') return jsonResponse({ count: 0 })
   if (path === '/api/account/luck') return jsonResponse(accountLuck)
   if (path === '/api/account/bank') return jsonResponse(await bankAnswer)
   if (path === '/api/account/materials') return jsonResponse(materialStorage)
@@ -112,8 +113,11 @@ async function navigateTo(open: VueWrapper, destination: string): Promise<void> 
   await flushPromises()
 }
 
+/** The shell reads the feedback unread count whenever a session connects (STORY-WEB-476); that is no screen's own read. */
+const UNREAD_PATH = '/api/account/feedback/unread'
+
 function pathsOf(prefix: string): string[] {
-  return requested.filter((request) => request.path.startsWith(prefix)).map(({ path }) => path)
+  return requested.filter((request) => request.path.startsWith(prefix) && request.path !== UNREAD_PATH).map(({ path }) => path)
 }
 
 function currentDestination(open: VueWrapper): string | undefined {
@@ -332,7 +336,7 @@ describe('App shell', () => {
     // The address bar is corrected rather than left claiming a destination that does not exist.
     expect(window.location.pathname).toBe('/home')
     expect(window.location.hash).toBe('')
-    expect(requested).toEqual([])
+    expect(requested.filter((request) => request.path !== UNREAD_PATH)).toEqual([])
   })
 
   it('followsTheBrowsersOwnHashNavigationSoBackAndForwardWork', async () => {

@@ -4,6 +4,8 @@ import { systemApi, type SavedSourceOverview, type GlobalSystemStatus, type Owne
 import { connection } from '@/api/accountSession'
 import { ACCOUNT_CHANGED_CODE, ApiRequestError } from '@/api/http'
 import ConnectionPanel from '@/account/ConnectionPanel.vue'
+import FeedbackBox from '@/feedback/FeedbackBox.vue'
+import { refreshUnread } from '@/feedback/feedbackUnread'
 import PageHeader from '@/shell/PageHeader.vue'
 import ProfitColourSwitch from './ProfitColourSwitch.vue'
 import OwnerCatalogControl from './OwnerCatalogControl.vue'
@@ -137,6 +139,7 @@ watch(
     }
     withdrawOwner('checking', false)
     if (connected) {
+      void refreshUnread()
       void loadSystemStatus()
       void loadOwnerDetails()
     }
@@ -330,6 +333,7 @@ function operation(key: SyncOperationKey): SyncOperationView {
     </div>
 
     <template v-if="isConnected">
+    <FeedbackBox v-if="ownerState !== 'checking' && !ownerLayout" />
     <p v-if="!systemStatusLoaded" class="meta" role="status">Loading status…</p>
     <p v-else-if="systemStatusError" class="notice notice--error" role="alert">
       Status unavailable: {{ systemStatusError }}

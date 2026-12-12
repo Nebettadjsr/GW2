@@ -5,6 +5,7 @@ import { connectKey, connection, installAccountSession, resetAccountSession } fr
 import { ApiRequestError, getJson, installAccountTransport } from '@/api/http'
 import { systemApi, type OwnerSystemDetails } from '@/api/systemApi'
 import { provideSyncOperations } from '../provideSyncOperations'
+import { feedbackApi } from '@/feedback/feedbackApi'
 import SyncScreen from '../SyncScreen.vue'
 import { FakeSyncApi, deferred } from './syncFixtures'
 
@@ -45,6 +46,9 @@ beforeEach(async () => {
     if (String(input).endsWith('/session')) return proofResponse(nextExpiry)
     return new Response('{}', { status: 200, headers: { 'Content-Type': 'application/json' } })
   }))
+  // The Feedback box and the unread count are not under test here; keep them off the transport.
+  vi.spyOn(feedbackApi, 'list').mockResolvedValue([])
+  vi.spyOn(feedbackApi, 'unread').mockResolvedValue({ count: 0 })
   vi.spyOn(systemApi, 'readStatus').mockResolvedValue({ globalHealth: 'OK', priceHealth: 'OK' })
   // The owner activity section makes its own request; keep it off the real transport so the lapsed lease
   // is renewed by the request this spec controls.

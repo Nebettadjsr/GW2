@@ -329,6 +329,8 @@ export function createJourneyBackend() {
       })
       if (path === '/api/crafting/selector-options') return sendJson(200, {
         defaultScopeKind: 'ALL', disciplines: ['Armorsmith'], characterOptionCount: 0, characterOptions: [] })
+      if (path === '/api/account/feedback/unread') return sendJson(200, { count: 0 })
+      if (path === '/api/account/feedback/tickets') return sendJson(200, [])
       if (path === '/api/system/status') return sendJson(200, { globalHealth: 'OK', priceHealth: 'OK',
         accountLastRefreshedAt: '2099-01-01T00:00:00Z' })
       if (path === '/api/system/status/details') return sendJson(403, { error: 'FORBIDDEN', message: 'Not an owner account.' })

@@ -63,6 +63,21 @@ describe('application with a public information page', () => {
     wrapper.unmount()
   })
 
+  it('names feedback storage, the 90 days and the in-game name consent on the privacy page', async () => {
+    window.location.hash = '#/privacy'
+    const App = (await import('../App.vue')).default
+    const wrapper = mount(App, { attachTo: document.body })
+    await flushPromises()
+    const text = wrapper.text()
+    expect(text).toContain('If you send feedback:')
+    expect(text).toContain('stored with your account ID for 90 days')
+    expect(text).toContain('only the operator reads them')
+    expect(text).toContain('account name is shown to the operator only when you ask for a reply in game')
+    expect(text).toContain('browser and system name')
+    expect(text).toContain('Delete cached data removes them at once')
+    wrapper.unmount()
+  })
+
   it('names every storage key the site writes on the storage page', async () => {
     window.location.hash = '#/storage'
     const App = (await import('../App.vue')).default

@@ -42,3 +42,6 @@ export function readOperatorFacts(env: Record<string, unknown> = import.meta.env
 export function missingOperatorFacts(facts: OperatorFacts): string[] {
   return OPERATOR_FIELDS.filter(({ key }) => facts[key] === null).map(({ label }) => label)
 }
+
+/** The operator's in-game name, shown under the Feedback box. */
+export const OPERATOR_GAME_NAME = 'Nebettadjsr.6708'

@@ -752,6 +752,7 @@ export interface ApiErrorBody {
   message: string
   taskStatusUrl?: string | null
   staleSources?: string[] | null
+  retryAfterSeconds?: number | null
 }
 
 /**
