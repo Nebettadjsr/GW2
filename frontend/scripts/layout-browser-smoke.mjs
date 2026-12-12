@@ -74,13 +74,13 @@ const AREAS = [
     ready: '[data-test="ecto-result"]:has([data-test="ecto-account-luck"])'
   },
   // `SyncScreen.vue` shows the account card before the status answer arrives. The readiness selector
-  // therefore names the shared price-health badge in the state the supplied status produces, so a
+  // therefore names the account-health badge in the state the supplied status produces, so a
   // page still showing "Loading status…" or "Status unavailable" fails the wait instead of being
   // measured as ready.
   {
     id: 'synchronization',
-    heading: 'System Status',
-    ready: '[data-test="price-cache-health"].status--success'
+    heading: 'Account & settings',
+    ready: '[data-test="account-health"].status--success'
   },
   { id: 'bank', heading: 'Bank', ready: '[data-test="bank-slots"]' },
   { id: 'materials', heading: 'Materials', ready: '[data-test="material-category"]' },
@@ -428,7 +428,7 @@ function accountLuck() {
 
 /**
  * A settled system status: nothing running, every timestamp and count supplied, no failure. The
- * System Status area is read-only here — this answer is what lets it render its facts instead of its
+ * Account & settings area is read-only here — this answer is what lets it render its facts instead of its
  * "Status unavailable" notice, and nothing in this check submits a synchronization (step 11).
  */
 function systemStatus() {

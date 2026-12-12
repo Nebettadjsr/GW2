@@ -111,7 +111,7 @@ describe('account connection flow', () => {
     const app = await open()
 
     expect(app.find('[data-test="api-key-input"]').attributes('type')).toBe('password')
-    expect(app.find('[data-test="page-heading"]').text()).toBe('System Status')
+    expect(app.find('[data-test="page-heading"]').text()).toBe('Account & settings')
     expect(app.find('[data-test="bank-loading"]').exists()).toBe(false)
     expect(seen).toHaveLength(0)
   })

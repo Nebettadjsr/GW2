@@ -127,7 +127,7 @@ The screenshots do not authorize public sharing, exports, a 3D character rendere
 
 Builds sizing refinement (2026-11-08): use the Equipment composition's content width for the centered Skills/Traits block, scaling the trait artwork, emblems, tiles and spacing proportionally. Skills retain their tile size, with slightly enlarged, cropped pictures and a narrow inner black edge inside the light border.
 
-## 3. System Status: account controls and owner administration
+## 3. Account & settings: account controls and owner administration
 
 Present the saved own-account counts as a compact summary grid inside the Account data card,
 with clear labels and prominent numbers. Reflow to fewer columns when needed within supported
@@ -135,7 +135,9 @@ tool widths; keep refresh date/source metadata separate from the count summary. 
 Owner accepted the owner-only Accounts/catalog/actions layout on 2026-11-11 and the revised
 regular-user layout on 2026-11-12. Preserve both accepted layouts during maintenance.
 
-Ordinary layout (accepted 2026-11-12): the Account data card uses the full content width and shows four own-account counts (Characters, Unlocked recipes, Material types, Total materials stored). Shared service health is one compact, `role="status"` line (items and recipes, Trading Post prices; OK/Running/Problem/Not run yet) instead of two large cards. A count is never shown as 0 unless that source was published empty; "Not loaded yet", "Unknown" and "may be out of date" are distinct, and sources the key does not permit are omitted. The owner-only accounts/catalog/actions composition accepted on 2026-11-11 is preserved, with the common account-count summary added. Visual approval is complete; a future deliberate redesign requires its own Product Owner review.
+Ordinary layout (STORY-WEB-474, owner decision 2026-12-11): the page is called "Account & settings" for everyone. For a connected ordinary player the key box and the Account data card stand side by side (`.page--split`), each half the width and the same height; the key box keeps its inner order and its buttons sit at the bottom of the box. Below 900 px the two boxes stack. No sentence about shared items, recipes and prices and no shared service line stand below the boxes. "Data refreshed" lists the refresh scope with a space after each comma. A count is never shown as 0 unless that source was published empty; "Not loaded yet", "Unknown" and "may be out of date" are distinct, and sources the key does not permit are omitted. Owner layout (2026-12-12, `.page--owner-row`): the key box, Account data and Accounts stand in one row; the first two share the free width, Accounts is as wide as its content, all three are equally high, and below 1100 px they stack. The other owner boxes are unchanged.
+
+Profit colours: the title row's info place carries a radiogroup "Profit colors" with two radio buttons, "Red | Green" and "Red | Blue", each word in its own fixed colour (`#ff9990` / `#88d4a1` / `#5fb0ff`). "Red | Blue" sets `--color-success` to `#5fb0ff` through `:root[data-profit-colours="red-blue"]`; `--color-danger` stays. The choice is stored in `localStorage` under `gw2.profitColours.v1` (`red-green` default, `red-blue`), is not per account, is applied in `main.ts` before the app mounts, and tolerates unusable storage. The switch shows no other text. Visual approval is complete; a future deliberate redesign requires its own Product Owner review.
 
 Ordinary users see their key/connection controls, their account-data age and manual account refresh. Shared-system health uses concise generic labels. Owner-only controls provide detailed diagnostics and global item, recipe and full-TP refresh actions, clearly distinguished from refreshing one account. Do not render privileged details for ordinary users and do not rely on hidden controls for authorization. Admin identity is resolved by the backend as described in `ARCHITECTURE.md`.
 
@@ -157,11 +159,11 @@ Withdrawal of owner capability clears privileged presentation and aborts pending
 
 ## 4. Feature pages: automatic stale-data refresh
 
-Bank, Materials and Characters have no manual refresh or saved-reload buttons and no routine last-synchronized/may-be-out-of-date paragraphs. Show saved data immediately and automatically refresh stale relevant sources through the shared task mechanism; retain equipment, the inspected template and inventory throughout. All data pages (Bank, Materials, Characters, Crafting Profit, Crafting Discovery, Ecto Salvage) use the shared `shell/StaleDataStatus.vue` in the page header's actions, top right in the heading row: a green pulsing "Stale data – refreshing…" label (or, while the page loads, a gold `--color-stale` pulsing "Loading…") in a reserved place, and one button reading exactly "Refresh" in the active-tab look (`.button--refresh`), disabled while it runs; it starts the page's existing page-scoped refresh. Mystic Forge uses it too (section 8.1, header status): Refresh reloads the catalogue in the list and re-synchronizes and replans the open recipe. The "no manual refresh buttons" sentence above is superseded by it. On Crafting Discovery the Refresh button always runs the page-scoped account refresh (when a key is retained) and then asks for the calculation again, shown as the refreshing label, while "Loading…" is only for opening the page and changing scope or settings; the Loading label carries the same 2px rim as the refreshing label in its own gold colour. On completion replace the view without resetting the selection or saved protection choices. On failure keep the saved view, mark the failure and link to System Status. A failed cached read must preserve the last successful view.
+Bank, Materials and Characters have no manual refresh or saved-reload buttons and no routine last-synchronized/may-be-out-of-date paragraphs. Show saved data immediately and automatically refresh stale relevant sources through the shared task mechanism; retain equipment, the inspected template and inventory throughout. All data pages (Bank, Materials, Characters, Crafting Profit, Crafting Discovery, Ecto Salvage) use the shared `shell/StaleDataStatus.vue` in the page header's actions, top right in the heading row: a green pulsing "Stale data – refreshing…" label (or, while the page loads, a gold `--color-stale` pulsing "Loading…") in a reserved place, and one button reading exactly "Refresh" in the active-tab look (`.button--refresh`), disabled while it runs; it starts the page's existing page-scoped refresh. Mystic Forge uses it too (section 8.1, header status): Refresh reloads the catalogue in the list and re-synchronizes and replans the open recipe. The "no manual refresh buttons" sentence above is superseded by it. On Crafting Discovery the Refresh button always runs the page-scoped account refresh (when a key is retained) and then asks for the calculation again, shown as the refreshing label, while "Loading…" is only for opening the page and changing scope or settings; the Loading label carries the same 2px rim as the refreshing label in its own gold colour. On completion replace the view without resetting the selection or saved protection choices. On failure keep the saved view, mark the failure and link to Account & settings. A failed cached read must preserve the last successful view.
 
 **Newer detail, older list (owner decision, 2026-12-01).** When a selected Crafting Profit result comes back recalculated because its inputs changed since the list was calculated, the page refreshes the whole list automatically, shown with the usual pulsing "Stale data – refreshing…" label; selection, search, filters and sort stay, and the selected row may move in the sort order. The detail shows no explanatory text for this (the old "The data behind the results changed…" paragraph is removed). One such refresh per list generation; it does not repeat while one runs.
 
-Refresh only sources needed by the page: Bank only Bank, Materials only material storage, Characters only character data and required optional detail sources, Crafting only its required calculation sources, Ecto only its required source. Opening Characters must not refresh recipes or materials. Sorting the roster must not fetch details. System Status remains the place for manual full-account refresh. Navigation must not duplicate ongoing refreshes or start global catalog work. Product behavior is owned by `DOMAIN_SPEC.md` section 57.
+Refresh only sources needed by the page: Bank only Bank, Materials only material storage, Characters only character data and required optional detail sources, Crafting only its required calculation sources, Ecto only its required source. Opening Characters must not refresh recipes or materials. Sorting the roster must not fetch details. Account & settings remains the place for manual full-account refresh. Navigation must not duplicate ongoing refreshes or start global catalog work. Product behavior is owned by `DOMAIN_SPEC.md` section 57.
 
 ## 5. Public Home and beginner guide
 
@@ -172,7 +174,7 @@ using a readable, locally hosted Handlee face and a personal signature. Use the 
 charcoal surfaces, a thin frame and gold accents; keep the letter narrower than the tab
 region and avoid bright parchment or ornamental inset borders. It replaces the
 former promotional welcome cards and prominent connect button. There is no separate
-Getting started page; System Status remains the destination for connecting a GW2 API key.
+Getting started page; Account & settings remains the destination for connecting a GW2 API key.
 Keep the introductory story easy to scan.
 **How to use this app** answers one player problem per chapter, in the problem order of
 `PLAYER_AND_PAGE_PURPOSE.md` (gold now, full storage, first legendary, keeping saved items, Luck
@@ -232,7 +234,7 @@ operator/contact/hosting facts; only incomplete local builds show "To be complet
 explicit preview notice. Legal notice identifies the independent fan project, ArenaNet/NCSOFT
 rights and absence of endorsement, the public GitHub repository, MIT code licence and
 contribution/contact links. Privacy and storage copy follow DOMAIN_SPEC §§58–59 and actual
-retention/monitoring behavior (the storage page names the Material Protection, Mystic Forge settings and Mystic Forge favourites keys and says Delete cached data clears all three), including the difference between account-linked data and
+retention/monitoring behavior (the storage page names the Material Protection, Mystic Forge settings and Mystic Forge favourites keys and says Delete cached data clears all three; it also names `gw2.profitColours.v1`, the browser-wide profit colour choice, which Delete cached data does not clear), including the difference between account-linked data and
 anonymity. Do not put private keys in contribution examples. Visiting public pages must not
 unmount kept-alive account screens. Home alone is indexable; tool and footer pages retain
 noindex metadata. Crawler directives are not access control.
@@ -346,7 +348,7 @@ Owner decision, 2026-12-01. Every result list with display filters (Crafting Pro
 
 ## 11. Page frame, header buttons and popups (owner decisions, 2026-12-02)
 
-- **Page width.** Every page (tools, Bank, Materials, Characters, System Status) uses one shared
+- **Page width.** Every page (tools, Bank, Materials, Characters, Account & settings) uses one shared
   maximum content width of 1440px (owner decision 2026-12-03; 1600px was too wide) with the same left edge, so the page title never jumps
   between pages. Bank and Materials: the title row takes that width; the item grids stay centred at
   their natural width, never pulled left (section 1).
@@ -379,8 +381,8 @@ Owner decision, 2026-12-01. Every result list with display filters (Crafting Pro
  Every dialog, (i) hover/focus panel and info panel closes on Escape and on a click
   outside it (on the page or on the dimmed backdrop); focus returns to its trigger. A click inside
   never closes it. Dialogs that confirm a destructive action keep their own rules (section 6).
-- **Account icon.** System Status leaves the tab row. At the right end of the top navigation, a person
-  icon (own simple SVG, no third-party artwork) links to the same System Status page. No account name
+- **Account icon.** Account & settings leaves the tab row. At the right end of the top navigation, a person
+  icon (own simple SVG, no third-party artwork) links to the same Account & settings page. No account name
   beside it (owner decision, 2026-12-03: too wide); the icon is a little larger instead, and the account
   name is its tooltip and accessible name. A small status dot on the icon: green = account data current, gold pulsing =
   refresh running, red = problem (for example an invalid key or a failed refresh). Without a key the

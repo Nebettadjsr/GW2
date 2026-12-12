@@ -34,7 +34,7 @@ defineEmits<{ refresh: [] }>()
       <p v-else-if="state === 'failed'" class="stale-status__failed" role="status" data-test="stale-status-failed">
         <template v-if="hasData">Update failed<span class="stale-status__long"> — showing saved data.</span></template>
         <template v-else>Could not load data.</template>
-        <a href="#/synchronization">System Status</a>
+        <a href="#/synchronization">Account &amp; settings</a>
       </p>
     </div>
     <slot />
