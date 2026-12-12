@@ -109,10 +109,11 @@ class ProductionComposeTest(unittest.TestCase):
         services = cfg["services"]
         targets = lambda name: {v["target"] for v in services[name]["volumes"]}
         self.assertEqual({"/var/lib/postgresql/data", "/docker-entrypoint-initdb.d/01-app-role.sh"}, targets("postgres"))
-        self.assertEqual({"/app/data/icons", "/app/data/ops"}, targets("backend"))
+        self.assertEqual({"/app/data/icons", "/app/data/ops", "/app/data/feedback"}, targets("backend"))
         env = services["backend"]["environment"]
         self.assertEqual("/app/data/icons", env["ICON_CACHE_DIR"])
         self.assertEqual("/app/data/ops", env["OPS_HISTORY_DIR"])
+        self.assertEqual("/app/data/feedback", env["FEEDBACK_IMAGE_DIR"])  # STORY-CRAFT-460: user content volume
         for svc in services.values():
             self.assertEqual("unless-stopped", svc["restart"])
             self.assertIn("test", svc["healthcheck"])
