@@ -135,9 +135,10 @@ public class Gw2ApiApplication {
 
     /** Owner-only aggregates; connects only when the authorized details route calls it. */
     @Bean
-    public application.OwnerCatalogSummaryService ownerCatalogSummaryService() {
+    public application.OwnerCatalogSummaryService ownerCatalogSummaryService(
+            application.ops.OperationalHistoryService history) {
         return new application.OwnerCatalogSummaryService(repo.Db::open, new repo.SharedDataSummaryRepository(),
-                java.time.Clock.systemUTC());
+                java.time.Clock.systemUTC(), history::currentActivity);
     }
 
     /** Shared Trading Post demand coordination, deliberately separate from the account one. */
@@ -398,19 +399,7 @@ public class Gw2ApiApplication {
         Clock clock = Clock.systemUTC();
         var store = new infra.ops.SparseActivityStore(Path.of(directory), clock);
         return new application.ops.OperationalHistoryService(clock,
-                new application.ops.ForegroundActivityTracker(clock), store, store);
-    }
-
-    @Bean
-    public application.ops.DatabaseSizeService databaseSizeService() {
-        return new application.ops.DatabaseSizeService(new repo.DatabaseSizeRepository(repo.Db::open), Clock.systemUTC());
-    }
-
-    @Bean
-    public application.ops.OwnerOperationsService ownerOperationsService(
-            AccountAccessService access, application.access.OwnerPolicy policy,
-            application.ops.OperationalHistoryService history, application.ops.DatabaseSizeService databaseSize) {
-        return new application.ops.OwnerOperationsService(access, policy, history, databaseSize, Clock.systemUTC());
+                new application.ops.ForegroundActivityTracker(clock), store);
     }
 
     @Bean
