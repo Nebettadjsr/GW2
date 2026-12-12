@@ -194,6 +194,10 @@ The session response (`POST /api/session`, `/renew`) may carry one optional `acc
 `name` of that same `/v2/account` answer, for the proving browser's account icon; it is never stored,
 with one exception: `feedback_ticket.account_name` holds it, taken from the verified session at ticket
 creation, only when the player ticked `replyInGame` (their consent), and is cleared when the ticket is deleted.
+`POST /api/session` also carries `visitor` (`NEW`, `RETURNING_FRESH`, `RETURNING_STALE`) and
+`refreshTaskId`, the account refresh started or joined at session start (`SessionStartRefresh`);
+both are null on `/renew` and whenever the saved state cannot be read. Session responses also
+advertise `X-Account-Max-Age-Ms`, like the account reads.
 
 The backend issues an opaque 256-bit session identifier and retains only its verifier and
 immutable principal in bounded process memory. A session is not an upstream credential.

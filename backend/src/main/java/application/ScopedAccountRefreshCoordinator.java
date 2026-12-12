@@ -564,6 +564,12 @@ public class ScopedAccountRefreshCoordinator implements CharacterRosterService.R
         return unrepaired.size();
     }
 
+    /** The task id of the account's unfinished run, if any; starts nothing. */
+    public synchronized Optional<String> activeTaskId(AccountScope scope) {
+        Run run = active.get(scope.accountId());
+        return run == null ? Optional.empty() : Optional.ofNullable(run.taskId);
+    }
+
     /** True while the account has an unfinished run this coordinator admitted. */
     public synchronized boolean isActive(AccountScope scope) {
         return active.containsKey(scope.accountId());

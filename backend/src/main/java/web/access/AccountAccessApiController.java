@@ -3,6 +3,7 @@ package web.access;
 import application.access.AccountAccessService;
 import application.access.AccountContext;
 import application.access.AccountLifecycleGate;
+import application.SessionStartRefresh;
 import application.access.AccountSessions;
 import domain.access.InvalidCredentialException;
 import domain.access.MalformedProofException;
@@ -36,10 +37,13 @@ public class AccountAccessApiController {
 
     private final AccountAccessService access;
     private final AccountAccessHttp http;
+    private final SessionStartRefresh sessionStart;
 
-    public AccountAccessApiController(AccountAccessService access, AccountAccessHttp http) {
+    public AccountAccessApiController(AccountAccessService access, AccountAccessHttp http,
+                                      SessionStartRefresh sessionStart) {
         this.access = access;
         this.http = http;
+        this.sessionStart = sessionStart;
     }
 
     /** Establishes access from a transient key: two upstream validations, then a fresh session. */
@@ -49,7 +53,11 @@ public class AccountAccessApiController {
         String apiKey = AccountAccessHttp.presentedApiKey(request);
         if (apiKey == null) return credentialRequired();
         try {
-            return issued(request, access.establish(apiKey), HttpStatus.OK);
+            AccountSessions.Issued session = access.establish(apiKey);
+            // After the session exists and outside the lifecycle gate; it never fails the session.
+            SessionStartRefresh.Start start = sessionStart == null ? SessionStartRefresh.Start.NONE
+                    : sessionStart.start(session, apiKey);
+            return issued(request, session, HttpStatus.OK, start);
         } catch (InvalidCredentialException | MalformedProofException e) {
             return credentialRejected();
         } catch (ProofUnavailableException e) {
@@ -84,7 +92,8 @@ public class AccountAccessApiController {
         }
         try {
             return issued(request, access.renew(presented.get(),
-                    AccountAccessHttp.assertedAccessContext(request), apiKey), HttpStatus.OK);
+                    AccountAccessHttp.assertedAccessContext(request), apiKey), HttpStatus.OK,
+                    SessionStartRefresh.Start.NONE);
         } catch (InvalidCredentialException | MalformedProofException e) {
             return credentialRejected();
         } catch (ProofUnavailableException e) {
@@ -130,12 +139,13 @@ public class AccountAccessApiController {
     }
 
     private ResponseEntity<?> issued(HttpServletRequest request, AccountSessions.Issued session,
-                                     HttpStatus status) {
+                                     HttpStatus status, SessionStartRefresh.Start start) {
         AccountContext context = session.context();
         return noStore(status)
                 .header(HttpHeaders.SET_COOKIE, http.sessionCookie(request, session.sessionId()))
                 .header(AccountAccessHttp.ACCESS_CONTEXT_HEADER, context.accessContext())
-                .body(SessionAccessResponse.of(context));
+                .body(SessionAccessResponse.of(context,
+                        start.visitor() == null ? null : start.visitor().name(), start.refreshTaskId()));
     }
 
     /** Every session response, successful or not, is uncacheable: the contract requires {@code no-store}. */

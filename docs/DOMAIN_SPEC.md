@@ -2249,7 +2249,7 @@ pre-release capacity-measurement programme is not a character-feature acceptance
 
 # 57. Account & settings Roles and Automatic Inventory Freshness
 
-**Own-account saved-data overview (2026-11-11).** The generic status response may carry `accountOverview` for the verified session's own account only: `characters` (published character rows), `recipes` (distinct IDs in the account-wide unlock table, never global, automatic, discovered or character-only knowledge) and `materials` (`count` = distinct item IDs with positive quantity, `total` = 64-bit sum of positive quantities). Each source is included only if the live proof's grants **and** URL restrictions permit its operation, and is evaluated independently from its `account_source_state` marker and rows in one read-only REPEATABLE READ transaction: no marker = `NOT_LOADED` (stray rows ignored); marker with no rows = known zero; `CURRENT`/`STALE` uses the configured `gw2.account-data.max-age-ms` and preserves the completion time; a query failure is `UNAVAILABLE`, never zero. No Bank/inventory rows, upstream calls, writes or owner/cross-account aggregates are involved, and opening Status triggers no synchronization.
+**Own-account saved-data overview (2026-11-11).** The generic status response may carry `accountOverview` for the verified session's own account only: `characters` (published character rows), `recipes` (distinct IDs in the account-wide unlock table, never global, automatic, discovered or character-only knowledge) and `materials` (`count` = distinct item IDs with positive quantity, `total` = 64-bit sum of positive quantities). Each source is included only if the live proof's grants **and** URL restrictions permit its operation, and is evaluated independently from its `account_source_state` marker and rows in one read-only REPEATABLE READ transaction: no marker = `NOT_LOADED` (stray rows ignored); marker with no rows = known zero; `CURRENT`/`STALE` uses the configured `gw2.account-data.max-age-ms` and preserves the completion time; a query failure is `UNAVAILABLE`, never zero. No Bank/inventory rows, upstream calls, writes or owner/cross-account aggregates are involved, and opening Status triggers no synchronization (connecting a key may start one refresh; see section 58).
 
 Account & settings has an ordinary account view and an owner/admin view. Ordinary users can manage their own API-key connection, see the age/state of their account data and explicitly refresh their account sources. They may see generic shared-system health labels (for example healthy, updating or having issues), not privileged diagnostic payloads or global administration controls.
 
@@ -2318,6 +2318,21 @@ than an upstream credential expiry). A retained valid key can renew it on demand
 revocation at ArenaNet prevents a new proof, but an existing app session can remain valid
 until its lease expires. Replacement, disconnect and account change discard old visible
 account state and reject late responses associated with it.
+
+**New or returning, and the refresh at Connect.** `POST /api/session` answers `visitor`:
+`NEW` (the account has no saved source state in any source, including after Delete cached
+data), `RETURNING_FRESH` (every source the key permits is saved and younger than
+`gw2.account-data.max-age-ms`) or `RETURNING_STALE` (a permitted source is missing or older).
+A renewal answers `visitor: null`, because it is not a visit. Connecting starts one account
+refresh (the same `ACCOUNT_SYNC` as "Refresh account data", limited to the permitted Bank,
+Materials, Recipes, Luck, Characters and Wallet sources) for `NEW`, and for `RETURNING_STALE`
+when the account had no session start within the last max-age (an in-memory, bounded record;
+a backend restart may start one more). The response carries its task as `refreshTaskId`; a
+refresh already running for the account is joined, never duplicated. `RETURNING_FRESH`, an
+empty permitted set, an unreadable saved state or a failed submission start nothing and never
+fail the session (`refreshTaskId: null`, logged without the key). Consequences: deleting data
+right after Connect is refused until that refresh ends (the rule below), and a later explicit
+connection can still fetch the account again.
 
 **Disconnect** forgets this tab's key and account state and requests the end of its server
 session. It does not delete cached database data or browser material preferences. If
