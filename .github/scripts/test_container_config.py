@@ -219,7 +219,8 @@ http {{
         self.assertEqual(500, failed)
         time.sleep(0.3)
         access = (tmp / "access.log").read_text()
-        self.assertIn("/api/system/status 200", access)
+        # STORY-WEB-475: the loopback health check is not logged; every other request still is.
+        self.assertNotIn("/api/system/status", access)
         self.assertIn("/api/x 502", access)
         everything = "".join(p.read_text() for p in tmp.glob("*.log"))
         for secret in self.SECRETS:
