@@ -314,3 +314,50 @@ describe('limits', () => {
     expect(sendDisabled(w)).toBe(true)
   })
 })
+
+describe('pending send', () => {
+  function deferred<T>() {
+    let resolve!: (value: T) => void
+    const promise = new Promise<T>((done) => { resolve = done })
+    return { promise, resolve }
+  }
+  const disabled = (w: VueWrapper, id: string) => (find(w, id).element as HTMLButtonElement).disabled
+
+  it('locks the new-message form while the ticket is created', async () => {
+    const pending = deferred<FeedbackDetail>()
+    vi.spyOn(feedbackApi, 'create').mockReturnValue(pending.promise)
+    vi.spyOn(feedbackApi, 'read').mockResolvedValue(detail())
+    const w = await box()
+    await fill(w)
+    await find(w, 'feedback-consent').setValue(true)
+    await w.find('form').trigger('submit')
+    for (const id of ['feedback-kind', 'feedback-title', 'feedback-text', 'feedback-reply-in-game',
+      'feedback-consent', 'feedback-attach', 'feedback-send', 'feedback-new']) {
+      expect(disabled(w, id), id).toBe(true)
+    }
+    pending.resolve(detail())
+    await flushPromises()
+    expect(find(w, 'feedback-ticket').exists()).toBe(true)
+  })
+
+  it('locks the reply form and ticket switching while a reply is sent, then clears the draft', async () => {
+    const pending = deferred<FeedbackMessage>()
+    vi.spyOn(feedbackApi, 'list').mockResolvedValue([summary(), summary({ id: 't2', number: 8, title: 'Other' })])
+    vi.spyOn(feedbackApi, 'read').mockResolvedValue(detail())
+    vi.spyOn(feedbackApi, 'reply').mockReturnValue(pending.promise)
+    const w = await box()
+    await find(w, 'feedback-ticket-7').trigger('click')
+    await flushPromises()
+    await find(w, 'feedback-reply-text').setValue('More')
+    await w.find('[data-test="feedback-reply-form"]').trigger('submit')
+    expect(disabled(w, 'feedback-reply-text')).toBe(true)
+    expect(disabled(w, 'feedback-attach')).toBe(true)
+    expect(disabled(w, 'feedback-send')).toBe(true)
+    expect(disabled(w, 'feedback-ticket-8')).toBe(true)
+    expect(disabled(w, 'feedback-new')).toBe(true)
+    pending.resolve(message({ id: 'm2' }))
+    await flushPromises()
+    expect((find(w, 'feedback-reply-text').element as HTMLTextAreaElement).value).toBe('')
+    expect(disabled(w, 'feedback-ticket-8')).toBe(false)
+  })
+})

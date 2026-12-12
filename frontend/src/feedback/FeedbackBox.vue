@@ -234,6 +234,7 @@ async function confirmDelete(): Promise<void> {
 }
 
 function onPaste(event: ClipboardEvent): void {
+  if (sending.value) return
   (isOpen.value ? replyAttachments.value : attachments.value)?.onPaste(event)
 }
 
@@ -250,25 +251,25 @@ const facts = computed(() => selected.value === null ? '' :
 
         <form v-if="selected === null" class="feedback__form" data-test="feedback-form" @submit.prevent="sendNew">
           <label>Type
-            <select v-model="kind" data-test="feedback-kind">
+            <select v-model="kind" :disabled="sending" data-test="feedback-kind">
               <option v-for="option in KINDS" :key="option" :value="option">{{ KIND_LABELS[option] }}</option>
             </select>
           </label>
           <label>Title
-            <input v-model="title" type="text" maxlength="80" data-test="feedback-title" />
+            <input v-model="title" type="text" maxlength="80" :disabled="sending" data-test="feedback-title" />
           </label>
           <label>Message
-            <textarea v-model="text" rows="10" maxlength="4000" data-test="feedback-text"
+            <textarea v-model="text" rows="10" maxlength="4000" :disabled="sending" data-test="feedback-text"
               placeholder="What did you do, what did you expect, what happened? Paste screenshots here." />
           </label>
           <label class="feedback__check">
-            <input v-model="replyInGame" type="checkbox" data-test="feedback-reply-in-game" />
+            <input v-model="replyInGame" type="checkbox" :disabled="sending" data-test="feedback-reply-in-game" />
             I'd like a reply in game
           </label>
           <FeedbackAttachments ref="attachments" v-model="files" :disabled="sending">
             <template #before>
               <label class="feedback__consent">
-                <input v-model="consent" type="checkbox" data-test="feedback-consent" />
+                <input v-model="consent" type="checkbox" :disabled="sending" data-test="feedback-consent" />
                 <small data-test="feedback-consent-text">{{ CONSENT_TEXT }}</small>
               </label>
             </template>
