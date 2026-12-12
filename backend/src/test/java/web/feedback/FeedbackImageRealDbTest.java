@@ -283,6 +283,30 @@ class FeedbackImageRealDbTest {
     }
 
     @Test
+    void retentionKeepsFilesOfATicketThatGotAReplyWhileItWasBeingPurged() throws Exception {
+        String[] t = ticket();
+        playerUpload(t, FeedbackImages.PNG);
+        now.set(now.get().plus(Duration.ofDays(91)));
+        try (var con = repo.Db.open()) {
+            con.setAutoCommit(false);
+            // a reply in flight: it holds the ticket row and refreshes its last activity
+            try (var ps = con.prepareStatement("UPDATE feedback_ticket SET last_message_at = ? WHERE id = ?")) {
+                ps.setTimestamp(1, java.sql.Timestamp.from(now.get()));
+                ps.setObject(2, UUID.fromString(t[0]));
+                ps.executeUpdate();
+            }
+            var purge = java.util.concurrent.CompletableFuture.runAsync(service::purgeExpired);
+            Thread.sleep(500);
+            assertFalse(purge.isDone(), "the purge waits for the ticket lock");
+            con.commit();
+            purge.get(10, java.util.concurrent.TimeUnit.SECONDS);
+        }
+        assertEquals(1, files());
+        assertEquals(1, db.count("SELECT count(*) FROM feedback_image"));
+        assertEquals(1, db.count("SELECT count(*) FROM feedback_ticket"));
+    }
+
+    @Test
     void deletingTicketsRetentionAndCachedDataRemoveTheFiles() throws Exception {
         String[] byPlayer = ticket();
         playerUpload(byPlayer, FeedbackImages.PNG);

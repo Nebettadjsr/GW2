@@ -37,7 +37,7 @@ public record ImageHeader(String mediaType, int width, int height) {
     }
 
     private static ImageHeader png(byte[] b) {
-        if (b.length < 24 || !startsWith(b, 12, 'I', 'H', 'D', 'R')) return null;
+        if (b.length < 33 || !startsWith(b, 12, 'I', 'H', 'D', 'R')) return null;
         return new ImageHeader("image/png", clamp(u32be(b, 16)), clamp(u32be(b, 20)));
     }
 
@@ -52,7 +52,7 @@ public record ImageHeader(String mediaType, int width, int height) {
             if (marker == 0xD9 || marker == 0xDA) return null;
             boolean frame = marker >= 0xC0 && marker <= 0xCF && marker != 0xC4 && marker != 0xC8 && marker != 0xCC;
             if (frame) {
-                if (i + 9 > b.length) return null;
+                if (i + 2 + u16be(b, i + 2) > b.length || u16be(b, i + 2) < 8) return null;
                 return new ImageHeader("image/jpeg", u16be(b, i + 7), u16be(b, i + 5));
             }
             i += 2 + u16be(b, i + 2);

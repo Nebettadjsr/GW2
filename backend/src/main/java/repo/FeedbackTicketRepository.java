@@ -138,7 +138,7 @@ public final class FeedbackTicketRepository {
 
     public List<Message> messages(Connection con, UUID ticketId) throws SQLException {
         try (PreparedStatement ps = con.prepareStatement("SELECT id, author, text, system_event, created_at"
-                + " FROM feedback_message WHERE ticket_id = ? ORDER BY created_at, id")) {
+                + " FROM feedback_message WHERE ticket_id = ? ORDER BY created_at, seq")) {
             ps.setObject(1, ticketId);
             List<Message> out = new ArrayList<>();
             try (ResultSet rs = ps.executeQuery()) {
@@ -251,8 +251,17 @@ public final class FeedbackTicketRepository {
         return images;
     }
 
-    /** The images of tickets whose last activity is before {@code cutoff}: read before {@link #purgeOlderThan}. */
+    /**
+     * The images of tickets whose last activity is before {@code cutoff}: read before {@link #purgeOlderThan}.
+     * The candidate tickets are locked first, so a reply that arrives meanwhile waits and then keeps its
+     * ticket (and files) out of the purge, which uses the same condition.
+     */
     public List<Image> imagesOlderThan(Connection con, Instant cutoff) throws SQLException {
+        try (PreparedStatement ps = con.prepareStatement(
+                "SELECT id FROM feedback_ticket WHERE last_message_at < ? ORDER BY id FOR UPDATE")) {
+            ps.setTimestamp(1, Timestamp.from(cutoff));
+            ps.executeQuery().close();
+        }
         try (PreparedStatement ps = con.prepareStatement("SELECT " + IMAGE_COLUMNS + " FROM feedback_image i"
                 + " JOIN feedback_message m ON m.id = i.message_id JOIN feedback_ticket t ON t.id = m.ticket_id"
                 + " WHERE t.last_message_at < ?")) {

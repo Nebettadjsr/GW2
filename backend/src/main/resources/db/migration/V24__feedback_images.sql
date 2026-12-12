@@ -14,3 +14,6 @@ CREATE INDEX feedback_image_message_idx ON feedback_image (message_id);
 
 -- Images uploaded per account and UTC day (the account row only). Deleting images never lowers it.
 ALTER TABLE feedback_post_counter ADD COLUMN images integer NOT NULL DEFAULT 0;
+
+-- A monotonic order for messages that share a created_at.
+ALTER TABLE feedback_message ADD COLUMN seq bigserial;

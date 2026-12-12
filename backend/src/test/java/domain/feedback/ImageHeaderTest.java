@@ -41,9 +41,9 @@ class ImageHeaderTest {
 
     @Test
     void walksJpegSegmentsToTheFirstFrameMarker() {
-        // SOI, APP0 (length 4), SOF2 (progressive) 640 x 480
+        // SOI, APP0 (length 4), SOF2 (progressive) 640 x 480, one component (complete segment)
         byte[] jpeg = {(byte) 0xFF, (byte) 0xD8, (byte) 0xFF, (byte) 0xE0, 0, 4, 0, 0,
-                (byte) 0xFF, (byte) 0xC2, 0, 11, 8, 0x01, (byte) 0xE0, 0x02, (byte) 0x80, 3, 0, 0};
+                (byte) 0xFF, (byte) 0xC2, 0, 11, 8, 0x01, (byte) 0xE0, 0x02, (byte) 0x80, 1, 1, 0x11, 0};
         assertEquals(new ImageHeader("image/jpeg", 640, 480), ImageHeader.parse(jpeg).orElseThrow());
     }
 
@@ -55,6 +55,14 @@ class ImageHeaderTest {
         assertTrue(ImageHeader.parse(new byte[0]).isEmpty());
         assertTrue(ImageHeader.parse(java.util.Arrays.copyOf(FeedbackImages.PNG, 20)).isEmpty());
         assertTrue(ImageHeader.parse(new byte[] {(byte) 0xFF, (byte) 0xD8, (byte) 0xFF, (byte) 0xE0, 0, 4}).isEmpty());
+        // recognised but incomplete: dimensions are present, the rest of the header is not
+        assertTrue(ImageHeader.parse(java.util.Arrays.copyOf(FeedbackImages.PNG, 24)).isEmpty());
+        assertTrue(ImageHeader.parse(java.util.Arrays.copyOf(FeedbackImages.PNG, 32)).isEmpty());
+        assertTrue(ImageHeader.parse(java.util.Arrays.copyOf(FeedbackImages.PNG, 33)).isPresent());
+        for (int cut = 2; cut < FeedbackImages.JPEG.length; cut++) {
+            byte[] truncated = java.util.Arrays.copyOf(FeedbackImages.JPEG, cut);
+            ImageHeader.parse(truncated).ifPresent(h -> assertEquals(1, h.width()));
+        }
         assertTrue(ImageHeader.parse(webp("VP8Z")).isEmpty());
         assertTrue(ImageHeader.parse(null).isEmpty());
     }
