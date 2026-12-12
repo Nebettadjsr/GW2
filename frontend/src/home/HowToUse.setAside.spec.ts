@@ -6,7 +6,8 @@ describe('How-to Set aside chapter', () => {
   it('speaks only of setting aside with the owner wording of 2026-12-06', () => {
     const w = mount(HowToUse)
     const text = w.get('#howto-protect').text()
-    expect(w.get('#howto-protect-title').text()).toBe('Set aside what I’m saving')
+    // Owner wording 2026-12-12: the chapter is about excluding, done with "Set aside".
+    expect(w.get('#howto-protect-title').text()).toBe('Exclude items I’m saving with “Set aside”')
     expect(text).toContain('Right-click → “Set aside…”')
     expect(text).toContain('tick “Exclude set-aside items”')
     // Owner wording 2026-12-06: full and partial set-asides are told apart.

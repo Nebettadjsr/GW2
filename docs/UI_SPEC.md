@@ -180,15 +180,23 @@ region and avoid bright parchment or ornamental inset borders. It replaces the
 former promotional welcome cards and prominent connect button. There is no separate
 Getting started page; Account & settings remains the destination for connecting a GW2 API key.
 Keep the introductory story easy to scan.
-**How to use this app** answers one player problem per chapter, in the problem order of
-`PLAYER_AND_PAGE_PURPOSE.md` (gold now, full storage, first legendary, keeping saved items, Luck
-from Ectos, new recipes). It uses the beginner guide's chapter pattern: numbered chapter buttons,
-three bold steps with the gold bar, short notes, one "Open <page> →" link and a Next button; one
-shared "Before the first visit" side note stands in the intro. Each chapter shows app screenshots (compressed WebP, reserved width and height so nothing
-moves); a missing picture shows a labelled frame of its final size. Step texts name the controls
-exactly as the app labels them and change together with those labels. The saving chapter is titled
-"Set aside what I'm saving" and uses the section 1 wording. A click on a screenshot opens it enlarged
-in an in-page dialog over the dimmed backdrop (section 11 popup rules), never in a new tab.
+**How to use this app** explains only what is not obvious in the app (owner rework 2026-12-12): three
+chapters, under the heading "Pick your problem" with no intro text: **I need gold now**, **My storage is
+full** and **Exclude what I'm saving**. The Forge, Ecto and Discovery pages need no chapter. It uses the
+chapter pattern of numbered chapter buttons, one "Open <page> →" link and a Next button.
+Chapter 01, "Buy, craft, sell: how to read Crafting Profit", has no steps: an example Calculation box
+screenshot (tag "Example in the app", 60 % of the width, soft highlight ring) with three yellow
+outlines (sell value, materials, profit), and beside it at the height of each outline one note:
+**What you get**, **What you put in**, **What you gain**, separated by fading hairlines. Below it the
+Crafting Profit list screenshot ("Example in the app · sorted by Profit") with only the Profit column
+outlined, and beside it "Sort by what matters to you" with Sell value, Profit and ROI. On narrow
+screens the notes stack under the picture. Chapters 02 and 03 keep three bold steps with the gold bar
+and short notes, because they explain the right-click menu; chapter 03 is titled "Exclude items I'm
+saving with “Set aside”" and uses the section 1 wording. Screenshots are compressed WebP with reserved
+width and height so nothing moves; a missing picture shows a labelled frame of its final size. Outline
+positions live in CSS classes (CSP). Step texts name the controls exactly as the app labels them and
+change together with those labels. A click on a screenshot opens it enlarged in an in-page dialog over
+the dimmed backdrop (section 11 popup rules), never in a new tab.
 Above all three tabs, a page-width gold-crafting artwork header carries **Nebet’s GW2
 Crafting Tool** in a locally hosted Cinzel display face. Crop the decorative artwork to
 a shallow banner and darken it behind the readable title and introduction; keep the
