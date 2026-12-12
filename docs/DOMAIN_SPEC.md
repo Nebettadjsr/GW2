@@ -2339,12 +2339,59 @@ confirmation. Do not infer the server's final state from an unknown network outc
 cancelled dialog. Account caches
 have no automatic inactivity expiry and remain until explicitly deleted or the disposable
 cache is cleared. No backup, archive or preservation process is required for these caches.
+The account's feedback tickets are the one exception: deletion leaves them as tombstones without
+title, text or account link (section 60).
 
 Saved game data includes the verified account ID, Bank and Materials items, unlocked
 recipes, character names/profiles/disciplines, inventory/equipment/builds, account Luck
 and source/activity timestamps. Account IDs and character names are account-linked data,
 not a guarantee of anonymity. Do not claim the site processes no personal data merely
 because it does not ask for real names or email addresses.
+
+---
+
+# 60. Feedback tickets
+
+Players with a valid key can report a bug or wrong item data, or send an idea or wish, from the
+"Account & settings" page. The owner (operator) answers in the app and, only if the player asks, in
+the game. There is no e-mail and no third-party service. Players write the content and the owner opens
+it as admin, so it is plain text only, strictly access-checked and limited on the server.
+
+**Data.** A ticket has a random UUID (the only id in the API), a running number shown as "#7", a
+kind (`BUG`, `WRONG_ITEM_DATA`, `IDEA`, `OTHER`), a title (1-80), a `replyInGame` flag, the browser /
+OS / window size text the page sends (`clientInfo`, at most 300), a status and its read markers. A
+message has an author (`USER`, `OPERATOR` or `SYSTEM`; always chosen by the server from the endpoint,
+never from a request field), a text (1-4000) and an optional system event.
+
+**States.** `OPEN` and `CLOSED` (the operator closes and reopens; a player cannot post to a closed
+ticket, answer 409 `TICKET_CLOSED`) and `DELETED`. Deleting, by the player or the operator, removes all
+messages (and later images) and leaves a **tombstone**: number, status, `deletedBy` (`USER`,
+`OPERATOR`, or `ACCOUNT_DATA` when the player deleted their cached data), and the time. A tombstone
+carries no title, text, client info or account name and cannot be answered. The operator counts a
+tombstone as unseen until they have opened it. Deleting a tombstone again changes nothing.
+
+**Unread.** The player has an unread ticket when an operator or system message is newer than their last
+read of it; the operator when a player message is newer than theirs, or a tombstone has not been opened.
+
+**Text only.** Control characters (except a line feed in message text), bidi overrides and isolates,
+and zero-width characters are removed; the text is trimmed and its length counted afterwards. It is
+stored and returned as plain text, never interpreted: `<script>` stays the literal characters.
+
+**Limits (players, server-side).** 30 seconds between two posts of an account (a new ticket or a
+message), 10 posts per account per UTC day, 200 posts per UTC day for all players together (429
+`FEEDBACK_RATE_LIMITED` with `retryAfterSeconds` and a `Retry-After` header; the daily limits retry at
+the next UTC midnight) and at most 5 `OPEN` tickets per account (409 `TOO_MANY_OPEN_TICKETS`).
+Deleting a ticket never lowers the counters. The operator's routes are never limited. A ticket of
+another account, and a malformed id, answer 404.
+
+**Retention.** A daily job removes every ticket whose last message or deletion is older than 90 days,
+tombstones included, with its messages and images. "Delete cached data" turns the account's tickets
+into `ACCOUNT_DATA` tombstones without the account link and removes the account's counters.
+
+**Privacy.** The app stores no account name elsewhere. The name from the verified session is stored
+with a ticket only when the player chose "reply in game" (their consent in the form), and the operator
+sees it only then. The account GUID is never returned. Logs hold ticket numbers, sizes and outcomes,
+never titles, texts or client info.
 
 ---
 

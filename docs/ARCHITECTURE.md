@@ -127,6 +127,12 @@ aggregates, source-state reads and nested character lookup. Account-owned tables
 GUIDs, account-leading uniqueness and foreign keys. Character children use a composite account
 and character relationship; character names and item binding names are not identity proof.
 Shared recipes, item names, TP quotes and crafting graph structure are not copied per account.
+
+Feedback tickets (`feedback_ticket`, `feedback_message`, `feedback_post_counter`, V23) are user
+content, not disposable GW2 cache. Their `account_id` is the one exception to "non-null GUIDs": it has
+no foreign key to `account_registry` and is null once the account's data is deleted, which leaves
+tombstones instead of cascading. They are removed after 90 days of inactivity by
+`web.FeedbackRetentionScheduler`, or explicitly (see DOMAIN_SPEC "Feedback tickets").
 PostgreSQL row-level security is not required behind this single backend boundary.
 
 Fetch and validate a source outside its publication transaction. Publish its rows, stale-row
@@ -185,7 +191,9 @@ HTTP outcomes. Proof validates the same transient key through `/v2/account` and 
 Only the account response GUID establishes identity. Effective permissions, URL restrictions
 and expiry come from that key's proof, not another session's previously cached data.
 The session response (`POST /api/session`, `/renew`) may carry one optional `accountName`, the
-`name` of that same `/v2/account` answer, for the proving browser's account icon; it is never stored.
+`name` of that same `/v2/account` answer, for the proving browser's account icon; it is never stored,
+with one exception: `feedback_ticket.account_name` holds it, taken from the verified session at ticket
+creation, only when the player ticked `replyInGame` (their consent), and is cleared when the ticket is deleted.
 
 The backend issues an opaque 256-bit session identifier and retains only its verifier and
 immutable principal in bounded process memory. A session is not an upstream credential.
@@ -223,6 +231,12 @@ and projects protected quantities before aggregation; browser hints never author
 or own the calculation rules. DOMAIN_SPEC section 9.1 owns exact reservation behavior.
 
 ### Owner access and deletion
+
+`/api/account/feedback/**` is guarded by the access interceptor regardless of `gw2.account-access.enforce`
+and declares no `AccountOperation`. Its POST/DELETE routes and the owner routes under `/api/system/feedback`
+check the same origin first (403 `ORIGIN_REJECTED`); the owner routes then call `OwnerAccess`.
+`application.FeedbackTicketService` owns the transactions (listed with the other snapshot/transaction
+classes in the architecture test); `repo.FeedbackTicketRepository` uses prepared statements only.
 
 `GW2_OWNER_ACCOUNT_GUID`/`gw2.owner.account-guid` identifies the owner through the same proved
 GUID. Blank grants nobody; malformed values fail startup. Detailed system/catalog diagnostics,

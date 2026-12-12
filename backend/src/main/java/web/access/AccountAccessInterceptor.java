@@ -78,7 +78,7 @@ public final class AccountAccessInterceptor implements HandlerInterceptor {
         String path = authorizationPath(request);
         boolean deletionRoute = isDeletionRoute(path);
         boolean craftingRoute = isScopedCraftingRoute(path) || isScopedAccountRead(path)
-                || isScopedAccountSync(path) || deletionRoute;
+                || isScopedAccountSync(path) || deletionRoute || isScopedFeedbackRoute(path);
         if (!path.startsWith(ACCOUNT_PATH_PREFIX) && !craftingRoute) return true;
         response.setHeader(HttpHeaders.CACHE_CONTROL, "no-store");
         // Scoped routes have no unscoped implementation left to fall back to (the versioned
@@ -123,7 +123,7 @@ public final class AccountAccessInterceptor implements HandlerInterceptor {
 
             RequestAccountContext.publish(request, context);
             response.setHeader(AccountAccessHttp.ACCESS_CONTEXT_HEADER, context.accessContext());
-            if (answerAuthorizedRequestsFromFixtures && !deletionRoute) {
+            if (answerAuthorizedRequestsFromFixtures && !deletionRoute && !isScopedFeedbackRoute(path)) {
                 release(request);
                 writeAuthorizedFixtureAnswer(response, context);
                 return false;
@@ -178,6 +178,11 @@ public final class AccountAccessInterceptor implements HandlerInterceptor {
 
     static boolean isDeletionRoute(String path) {
         return path.equals("/api/account/data");
+    }
+
+    /** Feedback tickets are account-scoped content with no unscoped implementation: always guarded. */
+    static boolean isScopedFeedbackRoute(String path) {
+        return path.startsWith("/api/account/feedback/");
     }
 
     static boolean isDiscoveryRoute(String path) {

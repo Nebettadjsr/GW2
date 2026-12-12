@@ -5,17 +5,21 @@ import application.access.AccountLifecycleGate;
 import model.AccountScope;
 import repo.AccountRegistryRepository;
 import repo.Db;
+import repo.FeedbackTicketRepository;
 
 import java.sql.Connection;
 import java.sql.SQLException;
+import java.time.Instant;
 
 /**
  * Deletes one verified account's cached data (STORY-DELETE-001, UD-016: the database is a disposable
- * cache, so there is no backup, archive, export or tombstone).
+ * cache, so there is no backup, archive or export). The one exception is the account's feedback tickets:
+ * they are user content, so they become tombstones without title, text or account link (ACCOUNT_DATA).
  *
  * <p>Order, all inside the account's exclusive lifecycle gate: refuse when refresh work is unfinished;
  * wait for already-admitted account operations to leave; one transaction takes the per-account writer
- * lock and deletes the registry root (everything account-owned cascades); only after commit are the
+ * lock, tombstones the account's feedback tickets and deletes the registry root (everything
+ * account-owned cascades); only after commit are the
  * coordinator's state cleared and every session of the GUID deletion-invalidated. On any failure the
  * gate reopens and neither sessions nor coordinator state are touched.
  */
@@ -104,6 +108,7 @@ public final class AccountDataDeletionService {
         try (Connection con = Db.open()) {
             con.setAutoCommit(false);
             try {
+                new FeedbackTicketRepository().tombstoneAccount(con, scope.accountId(), Instant.now());
                 new AccountRegistryRepository().deleteAccount(con, scope);
                 con.commit();
             } catch (SQLException | RuntimeException failure) {
