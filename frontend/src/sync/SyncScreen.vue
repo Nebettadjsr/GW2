@@ -96,8 +96,10 @@ async function loadOwnerDetails(): Promise<void> {
     if (isUnmounted || epoch !== ownerEpoch || !isCurrent(generation)) return
     ownerDetails.value = details
     ownerState.value = 'owner'
+    // The status timer re-runs this; the unread count is read only on entering the owner layout.
+    const enteringOwnerLayout = !ownerFeedback.value
     ownerFeedback.value = true
-    void refreshUnread()
+    if (enteringOwnerLayout) void refreshUnread()
   } catch (cause) {
     if (isUnmounted || epoch !== ownerEpoch || !isCurrent(generation) || isAccountChange(cause)) return
     // Only a confirmed denial forgets tracked tasks; an outage hides owner presentation but leaves

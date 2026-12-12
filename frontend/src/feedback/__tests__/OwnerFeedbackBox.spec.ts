@@ -58,7 +58,7 @@ describe('list and filters', () => {
     summary({ id: 'b', number: 2, title: 'Closed one', status: 'CLOSED' }),
     summary({ id: 'c', number: 3, status: 'DELETED', deletedBy: 'USER', kind: undefined, title: undefined }),
     summary({ id: 'd', number: 4, status: 'DELETED', deletedBy: 'OPERATOR', kind: undefined, title: undefined }),
-    summary({ id: 'e', number: 5, status: 'DELETED', deletedBy: 'ACCOUNT_DELETED', kind: undefined, title: undefined })
+    summary({ id: 'e', number: 5, status: 'DELETED', deletedBy: 'ACCOUNT_DATA', kind: undefined, title: undefined })
   ]
   const entries = (w: VueWrapper) => w.findAll('[data-test^="owner-feedback-entry-"]').map((e) => e.attributes('data-test'))
 

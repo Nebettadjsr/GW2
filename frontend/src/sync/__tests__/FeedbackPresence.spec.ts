@@ -7,6 +7,7 @@ import { systemApi, type OwnerSystemDetails } from '@/api/systemApi'
 import { feedbackApi, ownerFeedbackApi } from '@/feedback/feedbackApi'
 import { feedbackUnread, ownerFeedback } from '@/feedback/feedbackUnread'
 import { provideSyncOperations } from '../provideSyncOperations'
+import { STATUS_POLL_INTERVAL_MS } from '../useSyncOperations'
 import SyncScreen from '../SyncScreen.vue'
 import { FakeSyncApi } from './syncFixtures'
 
@@ -76,6 +77,21 @@ describe('Feedback box on Account & settings', () => {
     expect(w.find('[data-test="owner-feedback-title"]').text()).toBe('Feedback · 2 new')
     expect(ownerFeedback.value).toBe(true)
     expect(feedbackUnread.value).toBe(2)
+  })
+
+  it('reads the operator unread count once on entering the owner layout, not on every status refresh', async () => {
+    vi.useFakeTimers()
+    try {
+      const details = vi.spyOn(systemApi, 'readOwnerDetails').mockResolvedValue(OWNER_WITH_ACCOUNTS)
+      vi.spyOn(ownerFeedbackApi, 'list').mockResolvedValue([])
+      const unread = vi.spyOn(ownerFeedbackApi, 'unread').mockResolvedValue({ count: 0 })
+      await mountPage()
+      await vi.advanceTimersByTimeAsync(STATUS_POLL_INTERVAL_MS * 2 + 100)
+      expect(details.mock.calls.length).toBeGreaterThanOrEqual(2)
+      expect(unread).toHaveBeenCalledTimes(1)
+    } finally {
+      vi.useRealTimers()
+    }
   })
 
   it('has no operator box for a player and clears the owner flag', async () => {
