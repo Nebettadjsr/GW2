@@ -67,7 +67,7 @@ describe('list', () => {
       summary({ number: 7, unread: true, title: 'Broken' }),
       { id: 't2', number: 8, status: 'DELETED', deletedBy: 'USER', lastMessageAt: 'x' },
       { id: 't3', number: 9, status: 'DELETED', deletedBy: 'OPERATOR', lastMessageAt: 'x' },
-      { id: 't4', number: 10, status: 'DELETED', deletedBy: 'ACCOUNT_DELETED', lastMessageAt: 'x' }
+      { id: 't4', number: 10, status: 'DELETED', deletedBy: 'ACCOUNT_DATA', lastMessageAt: 'x' }
     ])
     const w = await box()
     expect(find(w, 'feedback-ticket-7').text()).toContain('Broken')
