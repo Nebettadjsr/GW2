@@ -49,7 +49,20 @@ const route = useHashRoute()
 const narrow = useNarrowViewport()
 const sync = provideSyncOperations()
 const account = useAccountStatus(sync)
-const bootstrap = useAccountBootstrap()
+const bootstrap = useAccountBootstrap(undefined, sync)
+
+/**
+ * A refresh the session start began is followed like a pressed "Refresh account data": once per task
+ * id, also when the id arrives later (a renewed lease) without the workspace being re-created.
+ */
+watch(
+  () => connection.refreshTask,
+  (task) => {
+    if (task !== null && task.generation === connection.generation) sync.follow('ACCOUNT_SYNC', task.id)
+  },
+  { immediate: true }
+)
+
 const isConnected = computed(() => connection.phase === 'connected')
 const isConnecting = computed(() => connection.phase === 'restoring' || connection.phase === 'connecting')
 const onInfoPage = computed(() => isInfoDestination(route.current.value))
@@ -135,9 +148,10 @@ watch(
     </section>
 
     <template v-if="isConnected">
-    <p v-if="onCraftingPage && bootstrap.phase.value === 'syncing'" class="account-bootstrap" role="status" data-test="bootstrap-syncing">
-      Loading crafting data…
-    </p>
+    <template v-if="onCraftingPage && bootstrap.phase.value === 'syncing'">
+      <PageHeader :heading="route.current.value.label" />
+      <p class="account-bootstrap" role="status" data-test="bootstrap-syncing">Loading crafting data…</p>
+    </template>
     <p v-else-if="onCraftingPage && bootstrap.phase.value === 'failed'" class="account-bootstrap account-bootstrap--failed" role="alert" data-test="bootstrap-failed">
       {{ bootstrap.error.value }}
       <button type="button" @click="bootstrap.run()">Try again</button>

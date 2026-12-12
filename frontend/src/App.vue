@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { watch } from 'vue'
+import ConnectFlow from './account/ConnectFlow.vue'
 import AccountWorkspace from './AccountWorkspace.vue'
 import { connection, restoreConnection } from './api/accountSession'
 import { isPublicDestination } from './shell/destinations'
@@ -28,4 +29,5 @@ watch(
 
 <template>
   <AccountWorkspace :key="connection.generation" />
+  <ConnectFlow />
 </template>

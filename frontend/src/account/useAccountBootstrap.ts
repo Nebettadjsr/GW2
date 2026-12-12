@@ -5,6 +5,8 @@ import { ApiRequestError } from '@/api/http'
 import { craftingApi } from '@/api/craftingApi'
 import { syncApi } from '@/api/syncApi'
 import type { SyncTaskAccepted } from '@/api/types'
+import type { SharedSyncOperations } from '@/sync/provideSyncOperations'
+import { waitUntilIdle } from '@/sync/waitUntilIdle'
 
 /**
  * First-use input synchronization for the crafting screens only.
@@ -13,7 +15,7 @@ import type { SyncTaskAccepted } from '@/api/types'
  * published. When they were not, the account's data is missing rather than empty, so one keyed
  * Crafting Profit data refresh is run and awaited; the phase then becomes `ready`. This does not read
  * the options again: the caller (`AccountWorkspace`) renders the crafting screens only once ready, and
- * those screens load their own data. Everything is bounded: a fixed number of task lookups and of "narrower task was running" retries, and one pass
+ * those screens load their own data. While the shared account task is running the first read waits for it, so no second refresh is posted. Everything is bounded: a fixed number of task lookups and of "narrower task was running" retries, and one pass
  * per mount — a failure is reported with a retry button, never retried in a loop.
  */
 export const BOOTSTRAP_POLL_MS = 2_000
@@ -22,7 +24,7 @@ export const BOOTSTRAP_MAX_COVER_RETRIES = 3
 
 export type BootstrapPhase = 'checking' | 'syncing' | 'ready' | 'failed'
 
-export function useAccountBootstrap(sleep: (ms: number) => Promise<void> = defaultSleep) {
+export function useAccountBootstrap(sleep: (ms: number) => Promise<void> = defaultSleep, sync?: SharedSyncOperations) {
   const phase = ref<BootstrapPhase>('checking')
   const error = ref<string | null>(null)
   const reportSucceeded = useRefreshActivity(computed(() => phase.value === 'syncing'), computed(() => phase.value === 'failed'))
@@ -41,6 +43,15 @@ export function useAccountBootstrap(sleep: (ms: number) => Promise<void> = defau
     phase.value = 'checking'
     error.value = null
     try {
+      // A task the session start already follows publishes the data: wait for it, then read, then decide.
+      const followed = sync?.operations.find((operation) => operation.key === 'ACCOUNT_SYNC')
+      if (followed?.isBusy) {
+        // Show the loading notice, not a blank page, while joining the session task.
+        phase.value = 'syncing'
+        await waitUntilIdle(followed)
+        phase.value = 'checking'
+      }
+      requireCurrent(generation)
       const options = await craftingApi.loadSelectorOptions()
       requireCurrent(generation)
       if (options.pending) {
