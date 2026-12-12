@@ -94,6 +94,27 @@ describe('Calculate in the composable', () => {
     expect(api.profitRequests).toHaveLength(2)
   })
 
+  it('keepsAScopeChosenWhileTheInitialCalculationRuns', async () => {
+    const slow = deferred<CraftingProfitResponse>()
+    api.profitHandler = () => slow.promise
+    const state = scope.run(() => useCraftingProfit(api, ports))!
+    const opening = state.open()
+    await flushPromises()
+    state.selectScope(state.scopeOptions.value[1]!.id)
+    api.profitHandler = () => Promise.resolve(final())
+    slow.resolve(final())
+    await opening
+    await flushPromises()
+    expect(state.hasPendingChanges.value).toBe(true)
+    expect(api.profitRequests).toHaveLength(1)
+
+    await state.calculate()
+    expect(api.profitRequests).toHaveLength(2)
+    expect(api.profitRequests[1]!.scope).toEqual(expect.objectContaining({ kind: expect.any(String) }))
+    expect(api.profitRequests[1]!.scope).not.toEqual(api.profitRequests[0]!.scope)
+    expect(state.hasPendingChanges.value).toBe(false)
+  })
+
   it('keepsAPendingEditWhenTheEchoOfAnEarlierRequestArrives', async () => {
     const state = await opened()
     const slow = deferred<CraftingProfitResponse>()

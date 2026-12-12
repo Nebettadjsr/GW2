@@ -485,8 +485,10 @@ export function useCraftingProfit(
     // answer): edits made while the request ran stay pending instead of being overwritten.
     if (settings.value === null || requestKey() === sentKey) {
       settings.value = echoed
-      // The backend's normalisation of the echo is not a user edit.
-      calculatedKey.value = requestKey()
+      // The backend's normalisation of the echo is not a user edit, but a scope picked while the
+      // first request ran was not calculated: keep the scope that was sent.
+      const sentScope: unknown = JSON.parse(calculatedKey.value ?? sentKey)[0]
+      calculatedKey.value = JSON.stringify([sentScope, ...JSON.parse(requestKey()).slice(1)])
     }
     lastAppliedSettings = response.settings
     if (captureDefaults) {
