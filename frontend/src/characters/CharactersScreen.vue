@@ -93,6 +93,26 @@ async function back(): Promise<void> {
   window.scrollTo(0, from.scrollY) // the browser clamps this when the roster is shorter
 }
 
+/** The "older saved character list" notice of the visible section; it goes into the header status details. */
+const olderNotice = computed(() => {
+  if (automatic.updating.value) return null
+  const equipment = c.section.value === 'equipment' && c.equipmentOlderThanInventory.value
+  const inventory = c.section.value === 'inventory' && c.inventoryOlderThanEquipment.value
+  if (!equipment && !inventory) return null
+  const [name, other, phase] = equipment ? ['equipment', 'inventory', c.equipmentPhase.value] : ['inventory', 'equipment', c.inventoryPhase.value]
+  const base = `The ${name} shown may describe an older saved character list than the ${other}`
+  return {
+    testId: `${name}-older`,
+    loading: phase === 'loading',
+    text: phase === 'loading' ? `${base}. Reading it again…` : `${base}, and it could not be brought up to date yet.`
+  }
+})
+const headerState = computed(() => {
+  const state = automaticRefreshState(automatic.updating.value, automatic.failed.value)
+  if (state !== 'idle' || olderNotice.value === null) return state
+  return olderNotice.value.loading ? 'loading' : 'failed'
+})
+
 type SectionId = 'equipment' | 'inventory' | 'builds'
 const SECTIONS: { id: SectionId; label: string }[] = [{ id: 'equipment', label: 'Equipment' }, { id: 'inventory', label: 'Inventory' }, { id: 'builds', label: 'Builds' }]
 const tabRefs = new Map<SectionId, HTMLElement>()
@@ -191,7 +211,10 @@ const inventoryProblem = computed(() => {
         </label>
       </template>
       <template #buttons>
-        <StaleDataStatus :state="automaticRefreshState(automatic.updating.value, automatic.failed.value)" :has-data="!!c.roster.value" @refresh="automatic.run(true)">
+        <StaleDataStatus :state="headerState" :has-data="!!c.roster.value" @refresh="automatic.run(true)">
+          <template v-if="olderNotice !== null" #details>
+            <p :data-test="olderNotice.testId">{{ olderNotice.text }}</p>
+          </template>
           <button v-if="c.selectedName.value !== null" type="button" class="button--refresh" data-test="character-back" @click="back()">← All characters</button>
         </StaleDataStatus>
       </template>
@@ -262,11 +285,6 @@ const inventoryProblem = computed(() => {
       </div>
       <div id="section-panel" role="tabpanel" :aria-labelledby="`section-tab-${c.section.value}`">
       <template v-if="c.section.value === 'equipment'">
-      <p v-if="c.equipmentOlderThanInventory.value && !automatic.updating.value" class="notice" role="status" data-test="equipment-older">
-        {{ c.equipmentPhase.value === 'loading'
-          ? 'The equipment shown may describe an older saved character list than the inventory. Reading it again…'
-          : 'The equipment shown may describe an older saved character list than the inventory, and it could not be brought up to date yet.' }}
-      </p>
       <p v-if="c.equipmentPhase.value === 'loading' && !c.equipmentSource.value" class="meta" role="status" data-test="equipment-loading">
         {{ c.equipmentSource.value ? 'Updating equipment. Showing the previous saved data below.' : 'Loading equipment…' }}
       </p>
@@ -292,11 +310,6 @@ const inventoryProblem = computed(() => {
       <EquipmentPanel v-if="c.equipmentTabs.value" :tabs="c.equipmentTabs.value" :shown="c.shownTab.value" :profession="c.shownDetail.value?.profession" :shared-equipment="c.equipmentSource.value?.sharedEquipment" />
       </template>
       <template v-else-if="c.section.value === 'inventory'">
-        <p v-if="c.inventoryOlderThanEquipment.value && !automatic.updating.value" class="notice" role="status" data-test="inventory-older">
-          {{ c.inventoryPhase.value === 'loading'
-            ? 'The inventory shown may describe an older saved character list than the equipment. Reading it again…'
-            : 'The inventory shown may describe an older saved character list than the equipment, and it could not be brought up to date yet.' }}
-        </p>
         <p v-if="c.inventoryPhase.value === 'loading' && !c.inventorySource.value" class="meta" role="status" data-test="inventory-loading">
           {{ c.inventorySource.value ? 'Updating inventory. Showing the previous saved data below.' : 'Loading inventory…' }}
         </p>
@@ -372,7 +385,7 @@ const inventoryProblem = computed(() => {
 <style scoped>
 .screen { --character-panel-width: calc(980 * 60px / 76); }
 .roster-sort { display: flex; align-items: center; gap: var(--space-2); }
-.roster-sort select { min-width: 11rem; }
+.roster-sort select { min-width: 9rem; }
 .roster-scroll { max-width: 100%; overflow-x: auto; }
 .roster { list-style: none; margin: 0; padding: 0; min-width: 1050px; }
 .roster__row { position: relative; display: grid; grid-template-columns: minmax(200px, 1.2fr) minmax(0, 5fr); gap: 24px; align-items: start; padding: 20px 8px; border-bottom: 1px solid var(--color-border); }

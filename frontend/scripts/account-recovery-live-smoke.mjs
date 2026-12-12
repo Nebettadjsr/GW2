@@ -101,7 +101,9 @@ try {
     const visibleRows = await page.locator('[data-test="total-profit"]').allTextContents()
     assert.ok(visibleRows.length > 0, 'cached rows render before held refresh admission answers')
     releaseAdmission()
-    await page.locator('[data-test="refresh-failed"]').waitFor()
+    await page.locator('[data-test="stale-status-failed"]').waitFor()
+    // The failure details sit in the closed ⓘ dialog next to the status: attached, not visible.
+    await page.locator('[data-test="refresh-failed"]').waitFor({ state: 'attached' })
     assert.deepEqual(await page.locator('[data-test="total-profit"]').allTextContents(), visibleRows)
     assert.equal(await page.evaluate(() => sessionStorage.getItem('gw2.apiKey')), key)
     assert.equal(calls.filter((call) => call.path === '/api/session').length, proofCount,

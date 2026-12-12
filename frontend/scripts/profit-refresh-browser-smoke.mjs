@@ -723,7 +723,10 @@ async function run() {
     //    ends, the last usable rows stay, the plain sentence is shown without raw diagnostics and a retry is offered.
     phase = 'failing'
     await page.click('[data-test="stale-refresh"]')
-    await page.waitForSelector('[data-test="refresh-failed"]', { timeout: TIMEOUT_MS })
+    await page.waitForSelector('[data-test="stale-status-failed"]', { timeout: TIMEOUT_MS })
+    // The details are in the closed ⓘ dialog of the header status: attached, not visible.
+    await page.waitForSelector('[data-test="refresh-failed"]', { state: 'attached', timeout: TIMEOUT_MS })
+    check(await present(page, 'stale-details-trigger'), 'The failure offers no ⓘ details next to the header status.')
     check(
       !(await present(page, 'stale-data-indicator')),
       'The refreshing animation is still shown after recovery stopped.'

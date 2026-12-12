@@ -203,7 +203,11 @@ const refreshState = computed<'idle' | 'refreshing' | 'loading' | 'failed'>(() =
   <div class="screen">
     <PageHeader heading="Crafting Discovery">
       <template #buttons>
-        <StaleDataStatus :state="refreshState" :has-data="discovery.hasResult.value" @refresh="onRefresh" />
+        <StaleDataStatus :state="refreshState" :has-data="discovery.hasResult.value" @refresh="onRefresh">
+          <template v-if="discovery.refreshNotice.value !== null" #details>
+            <p data-test="discovery-refresh-notice">{{ discovery.refreshNotice.value }}</p>
+          </template>
+        </StaleDataStatus>
       </template>
       <template #info>
         <TradingPostPriceDisclaimer v-if="discovery.hasResult.value" />
@@ -290,15 +294,6 @@ const refreshState = computed<'idle' | 'refreshing' | 'loading' | 'failed'>(() =
         aria-label="Discoverable recipes"
         data-test="discovery-results-region"
       >
-        <p
-          v-if="discovery.refreshNotice.value !== null"
-          class="notice notice--warning"
-          role="status"
-          data-test="discovery-refresh-notice"
-        >
-          {{ discovery.refreshNotice.value }}
-        </p>
-
         <!--
           Loading comes first on purpose: the selector read is part of it, and until that has answered
           the page does not yet know whether there is a character discipline to offer. Claiming there

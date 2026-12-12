@@ -183,6 +183,11 @@ describe('Discovery: keyless read, then a keyed refresh behind the cached result
 
     expect(wrapper.findAll('[data-test="discovery-row"]')).toHaveLength(1)
     expect(wrapper.find('[data-test="discovery-refresh-notice"]').text()).toContain('your key are kept')
+    // The notice sits in the header status details, never in the results region or the page flow.
+    expect(wrapper.find('[data-test="stale-details-dialog"] [data-test="discovery-refresh-notice"]').exists()).toBe(true)
+    expect(wrapper.find('[data-test="discovery-results-region"] [data-test="discovery-refresh-notice"]').exists()).toBe(false)
+    expect(wrapper.find('[data-test="stale-status-failed"]').exists()).toBe(true)
+    expect(wrapper.find('[data-test="stale-details-trigger"]').exists()).toBe(true)
     expect(window.sessionStorage.getItem(STORAGE_KEY)).toBe('KEY-A')
   })
 

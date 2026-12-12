@@ -34,6 +34,7 @@ const props = defineProps<{
   freshness: CalculationFreshness | null
 }>()
 
+/** Rendered only inside the status details (ⓘ) of the page header, never in the page flow. */
 const isVisible = computed(
   () => props.failure !== null || ((props.isProvisional || props.isPending) && props.isRecovering)
 )
@@ -117,9 +118,8 @@ function names(sources: { source: string }[]): string {
       </span>
     </p>
 
-    <p v-else class="notice notice--warning" role="alert" data-test="refresh-failed">
+    <p v-else class="refresh-status__line" data-test="refresh-failed">
       The automatic refresh did not finish. {{ failureExplanation }}
-
 
       <span class="meta detail-line" data-test="refresh-failed-account">{{ accountSummary }}</span>
       <span class="meta detail-line" data-test="refresh-failed-trading-post">
