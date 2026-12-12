@@ -385,7 +385,7 @@ const inventoryProblem = computed(() => {
 <style scoped>
 .screen { --character-panel-width: calc(980 * 60px / 76); }
 .roster-sort { display: flex; align-items: center; gap: var(--space-2); }
-.roster-sort select { min-width: 11rem; }
+.roster-sort select { min-width: 9rem; }
 .roster-scroll { max-width: 100%; overflow-x: auto; }
 .roster { list-style: none; margin: 0; padding: 0; min-width: 1050px; }
 .roster__row { position: relative; display: grid; grid-template-columns: minmax(200px, 1.2fr) minmax(0, 5fr); gap: 24px; align-items: start; padding: 20px 8px; border-bottom: 1px solid var(--color-border); }
