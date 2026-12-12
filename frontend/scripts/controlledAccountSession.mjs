@@ -13,6 +13,7 @@ export function createControlledAccountSession({ calculationRoutes, searchQuerie
     ['/api/session', 'POST'],
     ['/api/crafting/selector-options', 'GET'],
     ['/api/account/feedback/unread', 'GET'],
+    ['/api/system/feedback/unread', 'GET'],
     ['/api/crafting/ingredient-search', 'GET'],
     ...accountReadRoutes.map(path => [path, 'GET']),
     ...publicReadRoutes.map(path => [path, 'GET']),
@@ -108,7 +109,7 @@ export function createControlledAccountSession({ calculationRoutes, searchQuerie
         return reject(401, `Missing or stale account context: ${url.pathname}`)
       }
       // The shell reads the unread feedback count whenever a session connects.
-      if (url.pathname === '/api/account/feedback/unread') {
+      if (url.pathname === '/api/account/feedback/unread' || url.pathname === '/api/system/feedback/unread') {
         sendJson(200, { count: 0 })
         return true
       }

@@ -1,5 +1,5 @@
 export type FeedbackKind = 'BUG' | 'WRONG_ITEM_DATA' | 'IDEA' | 'OTHER'
-export type FeedbackDeletedBy = 'USER' | 'OPERATOR' | 'ACCOUNT_DELETED'
+export type FeedbackDeletedBy = 'USER' | 'OPERATOR' | 'ACCOUNT_DATA'
 
 export const KIND_LABELS: Record<FeedbackKind, string> = {
   BUG: 'Bug',
@@ -13,7 +13,18 @@ export const KINDS = Object.keys(KIND_LABELS) as FeedbackKind[]
 export const DELETED_BY_LABELS: Record<FeedbackDeletedBy, string> = {
   USER: 'Deleted by you',
   OPERATOR: 'Deleted by the operator',
-  ACCOUNT_DELETED: 'Deleted (account data removed)'
+  ACCOUNT_DATA: 'Deleted (account data removed)'
+}
+
+/** The operator's wording of who deleted a ticket. */
+export const OPERATOR_DELETED_BY_LABELS: Record<FeedbackDeletedBy, string> = {
+  USER: 'Deleted by user',
+  OPERATOR: 'Deleted by you',
+  ACCOUNT_DATA: 'Deleted (account data removed)'
+}
+
+export function operatorDeletedByLabel(deletedBy: string | null): string {
+  return OPERATOR_DELETED_BY_LABELS[deletedBy as FeedbackDeletedBy] ?? 'Deleted'
 }
 
 export function kindLabel(kind: string): string {
