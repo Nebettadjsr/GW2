@@ -11,6 +11,15 @@
 import { existsSync, readFileSync } from 'node:fs'
 import { createServer } from 'node:http'
 
+/**
+ * The Content-Security-Policy of the production proxy, read from its one source, the Nginx template,
+ * so the browser journeys run under the same policy and a violation fails them as a console error.
+ */
+const CONTENT_SECURITY_POLICY = /add_header Content-Security-Policy "([^"]+)"/.exec(
+  readFileSync(new URL('../default.conf.template', import.meta.url), 'utf8')
+)?.[1]
+if (!CONTENT_SECURITY_POLICY) throw new Error('default.conf.template has no Content-Security-Policy header')
+
 const MIME_TYPES = {
   '.html': 'text/html; charset=utf-8',
   '.js': 'text/javascript; charset=utf-8',
@@ -53,6 +62,7 @@ export async function startStubOrigin({ port, distDir, answerApi }) {
     const extension = relative.slice(relative.lastIndexOf('.'))
     response.writeHead(200, {
       'Content-Type': MIME_TYPES[extension] ?? 'application/octet-stream',
+      'Content-Security-Policy': CONTENT_SECURITY_POLICY,
       'X-Robots-Tag': pathname === '/home' ? 'index, follow' : 'noindex, nofollow'
     })
     response.end(readFileSync(file))

@@ -104,9 +104,52 @@ check_stack() {
   expect "icon volume writable" "$(dc exec -T backend sh -c 'touch /app/data/icons/.w && rm /app/data/icons/.w && echo ok')" ok
 }
 
+# Web-server hardening (STORY-WEB-475): security headers on every location, request size limits, and
+# a quiet access log for the container health check.
+check_web_server() {
+  local path headers
+  # One path per location block of default.conf.template (the /api/ nested feedback block inherits it).
+  for path in /home /welcome /welcome.html /api/system/status /assets/missing.js /robots.txt /sitemap.xml /index.html /crafting; do
+    headers=$(curl -s -D - -o /dev/null "$BASE$path" | tr -d '\r')
+    for header in 'Content-Security-Policy: default-src' 'X-Content-Type-Options: nosniff' \
+        'Referrer-Policy: strict-origin-when-cross-origin' 'X-Frame-Options: DENY' 'X-Robots-Tag:'; do
+      grep -qi -- "^$header" <<<"$headers" || fail "$path lacks header $header"
+    done
+    [ "$(grep -ci '^X-Content-Type-Options:' <<<"$headers")" = 1 ] || fail "$path sends nosniff more than once"
+  done
+  for path in /index.html /crafting /robots.txt /home; do
+    curl -s -D - -o /dev/null "$BASE$path" | grep -qi '^Cache-Control: no-cache' || fail "$path lost Cache-Control"
+  done
+  head -c 2097152 /dev/zero > "$WORK/body2m"
+  head -c 5242880 /dev/zero > "$WORK/body5m"
+  expect "2 MB body to /api/ is refused" "$(command curl --max-time 20 -s -o /dev/null -w '%{http_code}' -X POST --data-binary @"$WORK/body2m" "$BASE/api/system/status")" 413
+  for path in /api/account/feedback/tickets/1/messages/2/images /api/system/feedback/tickets/1/messages/2/images; do
+    code=$(command curl --max-time 20 -s -o /dev/null -w '%{http_code}' -X POST --data-binary @"$WORK/body5m" "$BASE$path")
+    echo "5 MB body to $path -> $code"
+    [ "$code" != 413 ] || fail "$path refused a 5 MB body at the proxy"
+  done
+  expect "2 MB body to the feedback text endpoint is refused" "$(command curl --max-time 20 -s -o /dev/null -w '%{http_code}' -X POST --data-binary @"$WORK/body2m" "$BASE/api/account/feedback/tickets")" 413
+  # Health check: loopback /api/system/status is not logged; the same path from the host gateway is.
+  docker exec "$(dc ps -q frontend)" wget -q -O /dev/null http://127.0.0.1:8080/api/system/status
+  curl -s -o /dev/null "$BASE/api/system/status?from=host"
+  curl -s -o /dev/null "$BASE/crafting"
+  sleep 1
+  local log; log=$(dc logs --no-log-prefix frontend 2>&1)
+  # Loopback health checks log "GET /api/system/status 200 <bytes>", as do host requests; compare counts
+  # against the host requests made by this script.
+  docker exec "$(dc ps -q frontend)" wget -q -O /dev/null http://127.0.0.1:8080/api/system/status
+  sleep 1
+  local after; after=$(dc logs --no-log-prefix frontend 2>&1)
+  [ "$(grep -c '/api/system/status' <<<"$after")" = "$(grep -c '/api/system/status' <<<"$log")" ] \
+    || fail "a loopback /api/system/status request was logged"
+  grep -q 'GET /api/system/status 200' <<<"$log" || fail "the same path from another address was not logged"
+  grep -q 'GET /crafting 200' <<<"$log" || fail "a request from another address was not logged"
+}
+
 echo "== first startup ($PROJECT)"
 start_stack
 check_stack
+check_web_server
 dc logs backend 2>&1 | grep '\[schema\]' || true
 logs_have 'versioned chain applied (found EMPTY)' dc logs backend || fail "first start did not initialize an empty schema"
 for s in postgres backend frontend; do
