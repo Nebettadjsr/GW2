@@ -230,6 +230,9 @@ export function useCraftingProfit(
   let defaultCalculation: string | null = null
   let captureDefaults = false
   let lastAppliedSettings: EffectiveSettings | null = null
+  /** Scope and set-aside context the shown result was requested with (the key of its request). */
+  let lastAppliedScopeId: unknown = null
+  let lastAppliedContext: unknown = null
   let defaultScopeId: string | null = null
   let resetGeneration = 0
   function calculationPart(value: EffectiveSettings | null): string | null {
@@ -491,6 +494,9 @@ export function useCraftingProfit(
       calculatedKey.value = JSON.stringify([sentScope, ...JSON.parse(requestKey()).slice(1)])
     }
     lastAppliedSettings = response.settings
+    const [appliedScope, , appliedContext]: unknown[] = JSON.parse(sentKey)
+    lastAppliedScopeId = appliedScope
+    lastAppliedContext = appliedContext
     if (captureDefaults) {
       defaultCalculation = calculationPart(response.settings)
       captureDefaults = false
@@ -810,10 +816,10 @@ export function useCraftingProfit(
 
     async resetToDefaults(): Promise<void> {
       const alreadyDefault = opened && hasResult.value && defaultCalculation !== null
-        && calculationPart(settings.value) === defaultCalculation
         && calculationPart(lastAppliedSettings) === defaultCalculation
         && !isLoading.value && !interruptedWhileInactive && !dirtyWhileInactive
-        && selectedScopeId.value === defaultScopeId
+        && (lastAppliedScopeId === null || lastAppliedScopeId === defaultScopeId)
+        && lastAppliedContext === effectiveKey()
       settings.value = null
       selectedScopeId.value = null
       // The arrival's single default calculation replaces any pending reactivation recalculation.

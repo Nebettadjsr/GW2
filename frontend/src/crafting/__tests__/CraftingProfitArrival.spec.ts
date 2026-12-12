@@ -4,6 +4,7 @@ import { afterEach, beforeEach, describe, expect, it } from 'vitest'
 import type { SyncApi } from '@/api/syncApi'
 import { requestProfitSearch, pendingProfitSearch } from '@/materials/profitSearchIntent'
 import { resetMaterialProtection, useMaterialProtection } from '@/materials/materialProtectionState'
+import { chooseScope } from './chooseScope'
 import CraftingProfitScreen from '../CraftingProfitScreen.vue'
 import { FakeCraftingApi, deferred, selectorOptions, allRows, notAllowedRow, priceUnavailableRow, profitResponse, profitableRow, clickCalculate } from './fixtures'
 
@@ -52,6 +53,23 @@ describe('Crafting Profit arriving from a right-click', () => {
     expect((w.find('[data-test="search"]').element as HTMLInputElement).value).toBe('Iron Ore')
     expect(checked(w, 'setting-allowBuying')).toBe(false)
     expect(pendingProfitSearch.value).toBeNull()
+  })
+
+  it('requestsTheDefaultCalculationWhenOnlyTheFormIsBackAtTheDefaultScope', async () => {
+    const api = new FakeCraftingApi()
+    const w = await openScreen(api)
+    await chooseScope(w, 'scope-selector', 'DISCIPLINE|Chef')
+    await clickCalculate(w)
+    const afterChef = api.profitRequests.length
+    expect(api.profitRequests.at(-1)?.scope).toEqual({ kind: 'DISCIPLINE', discipline: 'Chef' })
+    await chooseScope(w, 'scope-selector', 'ALL') // back to All without Calculate
+
+    requestProfitSearch(ACCOUNT, 'Iron Ore')
+    await flushPromises()
+
+    expect(api.profitRequests).toHaveLength(afterChef + 1)
+    expect(api.profitRequests.at(-1)?.scope).toEqual({ kind: 'ALL' })
+    expect((w.find('[data-test="profit-calculate"]').element as HTMLButtonElement).disabled).toBe(true)
   })
 
   it('leavesKeptItemsUntouched', async () => {
