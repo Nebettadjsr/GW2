@@ -33,6 +33,18 @@ class AccountAccessRecoveryHttpTest {
     @BeforeEach void open() { f = new AccountAccessHttpFixture(); }
     @AfterEach void close() { f.close(); }
 
+    @Test
+    void sessionAndRenewAnswersAdvertiseTheAccountMaxAge() throws Exception {
+        // The fixture is a full-context MockMvc (webAppContextSetup), so the real interceptor config applies.
+        var issued = f.http.perform(post("/api/session").header("Origin", "http://localhost")
+                        .header("X-GW2-API-Key", KEY))
+                .andExpect(status().isOk()).andExpect(header().string("X-Account-Max-Age-Ms", "900000"))
+                .andReturn().getResponse();
+        f.http.perform(authorized(post("/api/session/renew"), proof(issued)).header("Origin", "http://localhost")
+                        .header("X-GW2-API-Key", KEY))
+                .andExpect(status().isOk()).andExpect(header().string("X-Account-Max-Age-Ms", "900000"));
+    }
+
     @ParameterizedTest
     @NullAndEmptySource
     @ValueSource(strings = {" ", "https://foreign.example"})

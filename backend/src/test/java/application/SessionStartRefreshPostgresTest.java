@@ -197,6 +197,19 @@ class SessionStartRefreshPostgresTest {
 
         assertNotNull(first.refreshTaskId());
         assertEquals(Visitor.RETURNING_STALE, second.visitor());
+        // Throttled: no second task is submitted, the running one is joined.
+        assertEquals(first.refreshTaskId(), second.refreshTaskId());
+    }
+
+    @Test
+    void aFreshStartIsRecordedSoALaterStaleStartIsThrottled() throws Exception {
+        saved(Duration.ofMinutes(1), SOURCES.toArray(String[]::new));
+        assertEquals(Visitor.RETURNING_FRESH, start.start(session(ALL), "key").visitor());
+        mark(AccountSyncStateRepository.BANK, NOW.minus(MAX_AGE).minusSeconds(1));
+
+        var second = start.start(session(ALL), "key");
+
+        assertEquals(Visitor.RETURNING_STALE, second.visitor());
         assertNull(second.refreshTaskId());
     }
 

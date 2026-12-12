@@ -125,7 +125,7 @@ final class AccountAccessHttpFixture implements AutoCloseable {
 
     @TestConfiguration(proxyBeanMethods = false)
     @EnableWebMvc
-    @Import(AccountAccessWebConfig.class)
+    @Import({AccountAccessWebConfig.class, web.AccountRefreshPolicyWebConfig.class})
     static class Config {
         @Bean State testState() { return new State(); }
         @Bean AccountAccessService access(State state) { return state.access; }

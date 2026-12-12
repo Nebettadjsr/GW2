@@ -96,8 +96,11 @@ public class SessionStartRefresh {
             LOG.warn("Session start: saved account state unavailable ({})", e.getClass().getSimpleName());
             return Start.NONE;
         }
-        if (visitor == Visitor.RETURNING_FRESH || !shouldRefresh(account, visitor) || permitted.isEmpty()) {
-            return new Start(visitor, null);
+        boolean due = recordStart(account, visitor);
+        if (visitor == Visitor.RETURNING_FRESH || permitted.isEmpty()) return new Start(visitor, null);
+        if (!due) {
+            // Throttled: start nothing, but let this session follow a refresh that is already running.
+            return new Start(visitor, coordinator.activeTaskId(AccountScope.of(account)).orElse(null));
         }
         return new Start(visitor, submit(issued, apiKey, permitted));
     }
@@ -115,8 +118,8 @@ public class SessionStartRefresh {
         return Visitor.RETURNING_FRESH;
     }
 
-    /** A new player always loads; a stale one only when no session started for the account within max-age. */
-    private synchronized boolean shouldRefresh(UUID account, Visitor visitor) {
+    /** Records this session start; true when a refresh is due: a new player always, a stale one only when no session started for the account within max-age. */
+    private synchronized boolean recordStart(UUID account, Visitor visitor) {
         Instant now = clock.instant();
         Instant previous = lastStart.put(account, now);
         return visitor == Visitor.NEW || previous == null || Duration.between(previous, now).compareTo(maxAge) > 0;
