@@ -108,7 +108,7 @@ names and activity are account-linked, not anonymous; network delivery also proc
 Copy approval is not a claim of legal certification or completed provider agreements.
 
 Sparse owner activity CSVs retain at most 30 **nonempty** UTC days, 2 MiB/day and 32 MiB total.
-Idle time writes no empty history; day/week selection/download is owner-authorized. Host CPU/RAM
+Idle time writes no empty history; the files are written but not served or downloadable. Host CPU/RAM
 stays in Oracle Monitoring. Docker logs default to three 10 MB files/container. Query-free edge
 logs contain timestamp/method/path/status/size/time without keys or client IPs; request-bound raw
 error logs are suppressed. Edge logrotate keeps three rotations, checked daily at a 10 MB

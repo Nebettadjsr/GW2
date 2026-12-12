@@ -67,9 +67,9 @@ The application synchronizes account data from the official Guild Wars 2 API, in
 - Open a material's context menu to find crafting recipes that use it.
 - Inspect characters' bags, equipment, saved build tabs and supported attribute projections.
 
-### System Status
+### Account & settings
 
-A dedicated System Status page provides account connection, saved-data/source status, full account refresh and a generic shared-health summary. The configured owner additionally receives detailed catalog diagnostics, global refresh controls and sparse activity history with day/week CSV downloads.
+The Account & settings page provides account connection, saved-data/source status, full account refresh and a generic shared-health summary. The configured owner additionally receives detailed catalog diagnostics and global refresh controls.
 
 Crafting Profit's **Refresh** button (the shared stale-data refresh in the page header) asks the backend to calculate from cached inputs and admit any needed account/Trading Post refresh. Stale usable results stay visible while refresh runs; the browser recalculates afterwards. Global game data is also checked automatically in the background.
 
@@ -90,7 +90,7 @@ For more detail, see the [Crafting Guide](docs/crafting/README.md), [Crafting Gl
 
 ## Project status
 
-The application is publicly available at **[gw2-crafting.de](https://gw2-crafting.de/home)**. The browser is its only interface. Crafting Profit, Crafting Discovery, Ectoplasm Salvage, Bank, Materials, Characters, beginner guides and System Status are implemented. The Java backend isolates cached game data by each verified GW2 account GUID.
+The application is publicly available at **[gw2-crafting.de](https://gw2-crafting.de/home)**. The browser is its only interface. Crafting Profit, Crafting Discovery, Ectoplasm Salvage, Bank, Materials, Characters, beginner guides and Account & settings are implemented. The Java backend isolates cached game data by each verified GW2 account GUID.
 
 Frontend, backend and PostgreSQL run as separate containers on the Oracle host behind HTTPS. Development continues on meaningful test coverage, concrete defects and performance improvements. No supported-user capacity is claimed; the current backend runs as one process. See [Current State](docs/CURRENT_STATE_SPEC.md) for the deployed revision and verified limits.
 
@@ -147,7 +147,7 @@ npm run dev
 
 Open **http://localhost:5173**. During development, Vite forwards `/api` requests to the backend.
 
-**3. Connect your account:** open **System Status** and enter your read-only GW2 API key in the **GW2 API key** panel. The app validates it and synchronizes missing account data. It keeps the key through navigation and reload in browser session storage; **Disconnect** clears it. No server-side GW2 key is required for browser use.
+**3. Connect your account:** open **Account & settings** and enter your read-only GW2 API key in the **GW2 API key** panel. The app validates it and synchronizes missing account data. It keeps the key through navigation and reload in browser session storage; **Disconnect** clears it. No server-side GW2 key is required for browser use.
 
 ## Testing
 
