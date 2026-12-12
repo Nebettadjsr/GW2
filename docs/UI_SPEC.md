@@ -143,19 +143,13 @@ Ordinary users see their key/connection controls, their account-data age and man
 
 For owners, keep each shared dataset's stored count, oldest/newest per-record refresh times
 and full-refresh action in the same card. Show synced item counts separately when stored
-items include placeholders. Place stored-account and last-60-minute activity counts beside
-the account-data card. Price freshness belongs in the Trading Post card; keep process-lifetime
+items include placeholders. The owner "Accounts" box stands beside the account-data card and shows three rows:
+"Stored accounts", "Active now (5 min)" and "Active in last 60 min". "Active now" shows the number when
+the estimate is complete, "≥ n" when it is a partial or truncated lower bound, and "—" when unavailable
+or missing; it stays visible when the stored counts are unavailable. There is no "Application activity" box.
+Price freshness belongs in the Trading Post card; keep process-lifetime
 reference-check diagnostics secondary and expandable. Do not show an idle full-refresh action
 as though the stored dataset itself has never been refreshed. These layouts are approved.
-
-**Application activity** is owner-only and loads when opened or explicitly refreshed; do not
-add a polling timer. Show its five-minute foreground-account estimate separately from the
-60-minute stored-account figure, and keep partial/startup/unavailable states explicit. History
-is collapsed initially and paginated. Offer a readable file dropdown grouped by Day and Week,
-newest first, with the newest available day selected by default; show the server-supplied
-range, open/closed state and coverage state. Download one chosen CSV rather than asking for raw
-timestamps. A removed file prompts a manifest refresh instead of choosing a different period.
-Withdrawal of owner capability clears privileged presentation and aborts pending downloads.
 
 ## 4. Feature pages: automatic stale-data refresh
 

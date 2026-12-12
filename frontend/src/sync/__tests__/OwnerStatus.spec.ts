@@ -482,12 +482,15 @@ describe('Account & settings owner projection', () => {
 
     it('showsOwnerAccountCountsInPlaceOfTheGenericHealthBoxesAndKeepsActionsWorking', async () => {
       vi.spyOn(systemApi, 'readOwnerDetails').mockResolvedValue({
-        ...DETAILS, accounts: { state: 'AVAILABLE', totalAccounts: 7, activeLast60Minutes: 2 }
+        ...DETAILS, accounts: { state: 'AVAILABLE', totalAccounts: 7, activeLast60Minutes: 2, activeNow: { state: 'COMPLETE', exactCount: 1, lowerBound: null } }
       })
       const api = new FakeSyncApi()
       const wrapper = await mountPage(api)
       expect(wrapper.find('[data-test="owner-accounts-total"]').text()).toBe('7')
       expect(wrapper.find('[data-test="owner-accounts-active"]').text()).toBe('2')
+      expect(wrapper.find('[data-test="owner-accounts-now"]').text()).toBe('1')
+      expect(wrapper.find('[data-test="owner-accounts"]').findAll('dt').map((t) => t.text()))
+        .toEqual(['Stored accounts', 'Active now (5 min)', 'Active in last 60 min'])
       expect(has(wrapper, 'global-health')).toBe(false)
       expect(has(wrapper, 'price-cache-health')).toBe(false)
       expect(has(wrapper, 'status-data-explainer')).toBe(false)
@@ -495,6 +498,43 @@ describe('Account & settings owner projection', () => {
       expect(wrapper.find('.system-status-page').classes()).not.toContain('page--split')
       await click(wrapper, 'sync-trigger-FULL_ITEM_CATALOG')
       expect(api.submissions).toEqual(['FULL_ITEM_CATALOG'])
+      wrapper.unmount()
+    })
+
+    it.each([
+      ['partial', { state: 'PARTIAL_STARTUP', exactCount: null, lowerBound: 3 }, '≥ 3'],
+      ['truncated', { state: 'TRUNCATED', exactCount: null, lowerBound: 40 }, '≥ 40'],
+      ['partial without a bound', { state: 'PARTIAL_STARTUP', exactCount: null, lowerBound: null }, '—'],
+      ['unavailable', { state: 'UNAVAILABLE', exactCount: null, lowerBound: null }, '—'],
+      ['missing', undefined, '—']
+    ])('showsTheActiveNowRowForA%sEstimate', async (_name, activeNow, text) => {
+      vi.spyOn(systemApi, 'readOwnerDetails').mockResolvedValue({
+        ...DETAILS, accounts: { state: 'AVAILABLE', totalAccounts: 7, activeLast60Minutes: 2, activeNow } as never
+      })
+      const wrapper = await mountPage()
+      expect(wrapper.find('[data-test="owner-accounts-now"]').text()).toBe(text)
+      wrapper.unmount()
+    })
+
+    it('keepsTheActiveNowRowWhenTheAccountCountsAreUnavailable', async () => {
+      vi.spyOn(systemApi, 'readOwnerDetails').mockResolvedValue({
+        ...DETAILS, accounts: { state: 'UNAVAILABLE', totalAccounts: null, activeLast60Minutes: null,
+          activeNow: { state: 'COMPLETE', exactCount: 4, lowerBound: null } }
+      })
+      const wrapper = await mountPage()
+      expect(has(wrapper, 'owner-accounts-unavailable')).toBe(true)
+      expect(has(wrapper, 'owner-accounts-total')).toBe(false)
+      expect(wrapper.find('[data-test="owner-accounts-now"]').text()).toBe('4')
+      wrapper.unmount()
+    })
+
+    it('rendersNoApplicationActivityBoxAndNeverRequestsSystemOperations', async () => {
+      vi.spyOn(systemApi, 'readOwnerDetails').mockResolvedValue({ ...DETAILS, accounts: { state: 'AVAILABLE', totalAccounts: 7, activeLast60Minutes: 2 } })
+      const fetchSpy = vi.fn<(url: string) => Promise<Response>>(async () => new Response('{}', { status: 200 }))
+      vi.stubGlobal('fetch', fetchSpy)
+      const wrapper = await mountPage()
+      expect(wrapper.text()).not.toContain('Application activity')
+      expect(fetchSpy.mock.calls.map((c) => String(c[0])).filter((u) => u.includes('/system/operations'))).toEqual([])
       wrapper.unmount()
     })
 

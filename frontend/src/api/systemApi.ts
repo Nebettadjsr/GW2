@@ -1,4 +1,4 @@
-import { getAttachment, getJson } from './http'
+import { getJson } from './http'
 
 /** Stored shared rows; figures are null (never zero) when state is UNAVAILABLE. */
 export interface DatasetSummary {
@@ -15,6 +15,7 @@ export interface AccountUsageSummary {
   state: 'AVAILABLE' | 'UNAVAILABLE'
   totalAccounts: number | null
   activeLast60Minutes: number | null
+  activeNow?: ForegroundActivity | null
 }
 
 /** One saved own-account source; counts are null (never zero) unless state is CURRENT or STALE. */
@@ -69,40 +70,10 @@ export type OwnerSystemDetails = Required<Omit<GlobalSystemStatus,
   'globalHealth' | 'priceHealth' | 'accountLastRefreshedAt' | 'accountRefreshScope' | 'accountOverview' | OwnerSummaryKey>>
   & Pick<GlobalSystemStatus, OwnerSummaryKey>
 
-export interface OperationsPercentile { upperBoundMs: number; overflow: boolean; display: string }
-export interface OperationsRoute {
-  group: string; requests: number; http2xx3xx: number; http4xx: number; http5xx: number
-  failedIncomplete: number; meanMs: number; maxMs: number
-  p50: OperationsPercentile | null; p95: OperationsPercentile | null
-}
 export interface ForegroundActivity {
   state: 'COMPLETE' | 'PARTIAL_STARTUP' | 'TRUNCATED' | 'UNAVAILABLE'
   exactCount: number | null; lowerBound: number | null
 }
-export interface OperationsBucket {
-  startUtc: string; observedSeconds: number; completeness: 'COMPLETE' | 'PARTIAL'
-  foregroundAccounts: ForegroundActivity | null
-  /** All route groups merged from raw counts; null when the bucket recorded no groups. */
-  overall: OperationsRoute | null
-  routeGroups: OperationsRoute[]
-}
-export interface OperationsSummary {
-  generatedAt: string
-  foregroundAccounts: ForegroundActivity
-  databaseSize: { state: 'AVAILABLE' | 'STALE' | 'UNAVAILABLE'; bytes: number | null; measuredAt: string | null }
-  historyAvailable: boolean; retentionTruncated: boolean
-  minutes: OperationsBucket[]
-  latestMinute: OperationsBucket | null
-  oracleConsole: { configured: boolean; url: string | null }
-}
-/** Server description of one downloadable UTC day or week; the id is opaque and only echoed back. */
-export interface OperationsPeriod {
-  selectionId: string; kind: 'DAY' | 'WEEK'; fromUtc: string; toUtc: string
-  state: 'OPEN' | 'CLOSED'; coverage: 'FULL' | 'PARTIAL'; truncated: boolean; pruned: boolean
-  retainedBytes: number; filename: string
-}
-export interface OperationsPeriods { available: boolean; periods: OperationsPeriod[] }
-
 export type CompatStatus = 'OK' | 'ATTENTION' | 'UNAVAILABLE' | 'MISMATCH'
 export interface CompatProbe {
   id: string; label: string; endpoint: string; profile: string; status: CompatStatus; code: string; detail: string
@@ -127,17 +98,6 @@ export const systemApi = {
   /** Owner-only cached result; never causes an ArenaNet request. */
   readApiCompatibility(): Promise<ApiCompatibilityView> {
     return getJson<ApiCompatibilityView>('/system/api-compatibility')
-  },
-  /** Owner-only summary; read on explicit request, never polled. */
-  readOperationsSummary(): Promise<OperationsSummary> {
-    return getJson<OperationsSummary>('/system/operations/summary')
-  },
-  readOperationsPeriods(): Promise<OperationsPeriods> {
-    return getJson<OperationsPeriods>('/system/operations/periods')
-  },
-  /** Sends only the opaque selection id; the file name comes from the server's attachment header. */
-  downloadOperationsPeriod(selectionId: string, signal?: AbortSignal): Promise<{ text: string; filename: string | null }> {
-    return getAttachment(`/system/operations/download?${new URLSearchParams({ selection: selectionId })}`, 'text/csv', signal)
   },
   readStatus(): Promise<GlobalSystemStatus> {
     return getJson<GlobalSystemStatus>('/system/status')
