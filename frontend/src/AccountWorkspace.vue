@@ -49,7 +49,20 @@ const route = useHashRoute()
 const narrow = useNarrowViewport()
 const sync = provideSyncOperations()
 const account = useAccountStatus(sync)
-const bootstrap = useAccountBootstrap()
+const bootstrap = useAccountBootstrap(undefined, sync)
+
+/**
+ * A refresh the session start began is followed like a pressed "Refresh account data": once per task
+ * id, also when the id arrives later (a renewed lease) without the workspace being re-created.
+ */
+watch(
+  () => connection.refreshTask,
+  (task) => {
+    if (task !== null && task.generation === connection.generation) sync.follow('ACCOUNT_SYNC', task.id)
+  },
+  { immediate: true }
+)
+
 const isConnected = computed(() => connection.phase === 'connected')
 const isConnecting = computed(() => connection.phase === 'restoring' || connection.phase === 'connecting')
 const onInfoPage = computed(() => isInfoDestination(route.current.value))

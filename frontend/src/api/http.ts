@@ -12,6 +12,12 @@ let accountMaxAgeMs: number | null = null
 /** Cache policy advertised by our backend; never a frontend guess about freshness. */
 export function getAccountMaxAgeMs(): number | null { return accountMaxAgeMs }
 
+/** Remembers the cache policy header of a backend answer, when it carries a usable one. */
+export function readAccountMaxAge(response: Response): void {
+  const maxAge = Number(response.headers.get('X-Account-Max-Age-Ms'))
+  if (Number.isFinite(maxAge) && maxAge > 0) accountMaxAgeMs = maxAge
+}
+
 /** A mapped backend failure, carrying the backend's own error code where it supplied one. */
 export class ApiRequestError extends Error {
   readonly code: string
@@ -187,10 +193,7 @@ async function sendJsonAttempt<T>(
     throw accountChanged('request was in flight')
   }
 
-  if (path.startsWith('/account/')) {
-    const maxAge = Number(response.headers.get('X-Account-Max-Age-Ms'))
-    if (Number.isFinite(maxAge) && maxAge > 0) accountMaxAgeMs = maxAge
-  }
+  if (path.startsWith('/account/')) readAccountMaxAge(response)
   if (!response.ok && acceptStateBody) {
     const stateBody = await readStateBody<T>(response.clone())
     if (stateBody !== null) {
