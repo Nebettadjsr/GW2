@@ -32,6 +32,22 @@ const ownerDetails = ref<OwnerSystemDetails | null>(null)
 
 const isConnected = computed(() => connection.phase === 'connected')
 
+/**
+ * Layout hint only (never owner content): the last settled check of this browser found an owner. It lets the
+ * page take its final layout while the key is still connecting, so nothing moves when the check answers.
+ */
+const OWNER_LAYOUT_HINT_KEY = 'gw2.ownerLayout'
+function readOwnerLayoutHint(): boolean {
+  try { return localStorage.getItem(OWNER_LAYOUT_HINT_KEY) === 'true' } catch { return false }
+}
+function writeOwnerLayoutHint(owner: boolean): void {
+  try {
+    if (owner) localStorage.setItem(OWNER_LAYOUT_HINT_KEY, 'true')
+    else localStorage.removeItem(OWNER_LAYOUT_HINT_KEY)
+  } catch { /* storage unavailable: the page then simply waits for the check */ }
+}
+const ownerLayoutHint = ref(readOwnerLayoutHint())
+
 type DatasetField = 'items' | 'recipes' | 'tradingPostPrices'
 const OWNER_CONTROLS: readonly {
   key: OwnerOperationKey; title: string; description: string
@@ -123,6 +139,10 @@ function isAccountChange(cause: unknown): boolean {
 function withdrawOwner(next: OwnerState, resetTasks: boolean): void {
   ownerEpoch += 1
   ownerState.value = next
+  if (next === 'not-owner') {
+    ownerLayoutHint.value = false
+    writeOwnerLayoutHint(false)
+  }
   ownerDetails.value = null
   if (ownerFeedback.value) {
     ownerFeedback.value = false
@@ -231,6 +251,19 @@ const savedRows = computed<SavedRow[]>(() => {
 })
 
 const ownerLayout = computed(() => ownerState.value === 'owner' && !!ownerDetails.value?.accounts)
+watch(ownerLayout, (owner) => {
+  if (!owner) return
+  ownerLayoutHint.value = true
+  writeOwnerLayoutHint(true)
+}, { immediate: true })
+
+/** A stored key is connecting/restoring, or connected and the owner check has not answered yet. */
+const layoutPending = computed(() =>
+  connection.phase === 'connecting' || connection.phase === 'restoring' || (isConnected.value && ownerState.value === 'checking'))
+const ownerRowLayout = computed(() => (layoutPending.value ? ownerLayoutHint.value : isConnected.value && ownerLayout.value))
+const splitLayout = computed(() => (layoutPending.value ? !ownerLayoutHint.value : isConnected.value && !ownerLayout.value))
+/** With the hint the content below the header stays invisible (but keeps its place) until the check settles. */
+const waitingForOwnerCheck = computed(() => layoutPending.value && ownerLayoutHint.value)
 
 // The Feedback box follows the settled owner check of this account, so a lease renewal (which briefly
 // shows 'checking') keeps the box and its draft; a new account generation starts unsettled.
@@ -260,7 +293,7 @@ function operation(key: SyncOperationKey): SyncOperationView {
 
 <template>
   <div
-    :class="{ 'page--split': isConnected && !ownerLayout, 'page--owner-row': isConnected && ownerLayout }"
+    :class="{ 'page--split': splitLayout, 'page--owner-row': ownerRowLayout, 'system-status-page--waiting': waitingForOwnerCheck }"
     class="screen system-status-page"
   >
     <PageHeader heading="Account & settings">
@@ -412,6 +445,7 @@ function operation(key: SyncOperationKey): SyncOperationView {
 </template>
 
 <style scoped>
+.system-status-page--waiting > :not(.page-head) { visibility: hidden; }
 .system-status-page {
   display: flex;
   flex-direction: column;

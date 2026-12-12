@@ -232,6 +232,10 @@ describe('shared refresh task', () => {
     // Not a blank page: the heading and the loading notice show while the task is joined.
     expect(app.find('[data-page-heading]').exists()).toBe(true)
     expect(app.find('[data-test="bootstrap-syncing"]').exists()).toBe(true)
+    // Same header structure as a tool page, so the real header replaces it without a height change.
+    expect(app.find('[data-test="page-buttons"]').exists()).toBe(true)
+    expect(app.find('[data-test="page-buttons"] [data-test="stale-status"]').exists()).toBe(true)
+    expect(app.find('[data-test="page-info"]').exists()).toBe(true)
   })
 })
 
