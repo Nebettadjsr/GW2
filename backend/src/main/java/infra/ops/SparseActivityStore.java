@@ -5,8 +5,6 @@ import domain.ops.HistoryStore;
 import domain.ops.HourBucket;
 import domain.ops.LatencyHistogram;
 import domain.ops.MinuteBucket;
-import domain.ops.OperationalPeriodStore;
-import domain.ops.PeriodDescriptor;
 import domain.ops.RouteGroup;
 import domain.ops.RouteGroupAggregate;
 
@@ -45,10 +43,10 @@ import java.util.regex.Pattern;
  * included request, one row per active minute and route group, created lazily and never rewritten. At most
  * {@link #MAX_DAYS} nonempty days of at most {@link #MAX_DAY_BYTES}, and all owned bytes (day files, index and
  * its replacement scratch) within {@link #TOTAL_CEILING_BYTES}; whole oldest days are evicted, never the head
- * of a day. Idle calendar time never deletes, rewrites or creates anything. Weeks are streamed from day files.
+ * of a day. Idle calendar time never deletes, rewrites or creates anything.
  * One application writer; all access is serialized.
  */
-public final class SparseActivityStore implements HistoryStore, OperationalPeriodStore {
+public final class SparseActivityStore implements HistoryStore {
     public static final int MAX_DAYS = 30;
     public static final long MAX_DAY_BYTES = 2L * 1024 * 1024;
     public static final long TOTAL_CEILING_BYTES = 32L * 1024 * 1024;
@@ -541,164 +539,11 @@ public final class SparseActivityStore implements HistoryStore, OperationalPerio
         return new Snapshot(!readFailed && !writeFailed, limited, List.copyOf(out), List.<HourBucket>of());
     }
 
-    // ---- OperationalPeriodStore ------------------------------------------------------------------------------
-
     private static LocalDate weekStart(LocalDate d) {
         return d.with(TemporalAdjusters.previousOrSame(DayOfWeek.MONDAY));
     }
 
     private Path dayFile(LocalDate d) { return dir.resolve("activity-" + d + ".csv"); }
-
-    private static Instant at(LocalDate d) { return d.atStartOfDay().toInstant(ZoneOffset.UTC); }
-
-    private static String id(char kind, LocalDate d) {
-        return Base64.getUrlEncoder().withoutPadding()
-                .encodeToString((kind + ":" + d).getBytes(StandardCharsets.US_ASCII));
-    }
-
-    @Override
-    public synchronized Periods periods() {
-        if (readFailed || blocked || writeFailed && days.isEmpty()) return Periods.unavailable();
-        return new Periods(true, listPeriods());
-    }
-
-    @Override
-    public synchronized List<PeriodDescriptor> listPeriods() {
-        if (readFailed) return List.of();
-        Instant now = clock.instant();
-        List<PeriodDescriptor> out = new ArrayList<>();
-        TreeSet<LocalDate> weeks = new TreeSet<>();
-        for (LocalDate d : days.keySet()) weeks.add(weekStart(d));
-        for (LocalDate w : weeks.descendingSet()) {
-            out.add(week(w, now));
-            for (LocalDate d : days.descendingKeySet()) if (weekStart(d).equals(w)) out.add(day(d, now));
-        }
-        return List.copyOf(out);
-    }
-
-    private PeriodDescriptor day(LocalDate d, Instant now) {
-        boolean closed = !now.isBefore(at(d.plusDays(1)));
-        boolean truncated = truncatedDays.contains(d);
-        boolean full = closed && !truncated && !lossDays.contains(d);
-        return new PeriodDescriptor(id('d', d), PeriodDescriptor.Kind.DAY, at(d), at(d.plusDays(1)),
-                closed ? PeriodDescriptor.State.CLOSED : PeriodDescriptor.State.OPEN,
-                full ? PeriodDescriptor.Coverage.FULL : PeriodDescriptor.Coverage.PARTIAL, truncated, false,
-                days.get(d).bytes, "gw2-activity-" + d + ".csv");
-    }
-
-    private PeriodDescriptor week(LocalDate w, Instant now) {
-        boolean closed = !now.isBefore(at(w.plusDays(7)));
-        boolean truncated = false;
-        boolean loss = lossWeeks.contains(w) || !lossDays.subSet(w, true, w.plusDays(7), false).isEmpty();
-        long bytes = 0;
-        int count = 0;
-        for (var e : days.subMap(w, true, w.plusDays(6), true).entrySet()) {
-            truncated |= truncatedDays.contains(e.getKey());
-            loss |= lossDays.contains(e.getKey());
-            bytes += e.getValue().bytes;
-            count++;
-        }
-        bytes -= (long) Math.max(0, count - 1) * HEADER_LINE.length;
-        boolean pruned = prunedWeeks.contains(w);
-        boolean full = closed && !truncated && !loss && !pruned;
-        String name = String.format("gw2-activity-week-%d-W%02d.csv", w.get(IsoFields.WEEK_BASED_YEAR),
-                w.get(IsoFields.WEEK_OF_WEEK_BASED_YEAR));
-        return new PeriodDescriptor(id('w', w), PeriodDescriptor.Kind.WEEK, at(w), at(w.plusDays(7)),
-                closed ? PeriodDescriptor.State.CLOSED : PeriodDescriptor.State.OPEN,
-                full ? PeriodDescriptor.Coverage.FULL : PeriodDescriptor.Coverage.PARTIAL, truncated, pruned,
-                bytes, name);
-    }
-
-    @Override
-    public synchronized Download openDownload(String selectionId) {
-        if (readFailed) return Download.unavailable();
-        PeriodDescriptor wanted = null;
-        if (selectionId != null) {
-            for (PeriodDescriptor p : listPeriods()) if (p.selectionId().equals(selectionId)) wanted = p;
-        }
-        if (wanted == null) return Download.notFound();
-        List<RowReader> sources = new ArrayList<>();
-        try {
-            LocalDate from = wanted.fromUtc().atZone(ZoneOffset.UTC).toLocalDate();
-            LocalDate last = wanted.toUtc().atZone(ZoneOffset.UTC).toLocalDate().minusDays(1);
-            // Every file is opened (and its length fixed) now, so a later append or eviction cannot change it.
-            for (var e : days.subMap(from, true, last, true).entrySet()) {
-                sources.add(new RowReader(Files.newInputStream(dayFile(e.getKey())), e.getValue().bytes));
-            }
-        } catch (IOException | RuntimeException e) {
-            for (RowReader s : sources) closeQuietly(s);
-            return Download.unavailable();
-        }
-        return new Download(Status.OK, wanted, new PeriodStream(sources, wanted.fromUtc(), wanted.toUtc()));
-    }
-
-    private static void closeQuietly(RowReader r) {
-        try { r.close(); } catch (IOException ignored) { /* nothing to do */ }
-    }
-
-    /** Streams one header and the in-bounds rows of the selected days chronologically through a fixed buffer. */
-    private static final class PeriodStream extends InputStream {
-        private final List<RowReader> sources;
-        private final Instant from, to;
-        private final byte[] out = new byte[STREAM_BUFFER_BYTES];
-        private int pos, len, current;
-        private boolean headerSent, currentHeaderSkipped, done;
-
-        PeriodStream(List<RowReader> sources, Instant from, Instant to) {
-            this.sources = sources;
-            this.from = from;
-            this.to = to;
-        }
-
-        private boolean fill() throws IOException {
-            pos = 0;
-            len = 0;
-            if (done) return false;
-            if (!headerSent) {
-                System.arraycopy(HEADER_LINE, 0, out, 0, HEADER_LINE.length);
-                len = HEADER_LINE.length;
-                headerSent = true;
-            }
-            while (len + MAX_ROW_BYTES + 1 <= out.length && current < sources.size()) {
-                String line = sources.get(current).nextLine();
-                if (line == null) {
-                    closeQuietly(sources.get(current));
-                    current++;
-                    currentHeaderSkipped = false;
-                    continue;
-                }
-                if (!currentHeaderSkipped) { currentHeaderSkipped = true; continue; }
-                MinuteBucket parsed = parse(line);
-                if (parsed == null || parsed.startUtc().isBefore(from) || !parsed.startUtc().isBefore(to)) continue;
-                byte[] b = line.getBytes(StandardCharsets.US_ASCII);
-                System.arraycopy(b, 0, out, len, b.length);
-                len += b.length;
-                out[len++] = '\n';
-            }
-            if (current >= sources.size()) done = true;
-            return len > 0;
-        }
-
-        @Override public int read() throws IOException {
-            if (pos >= len && !fill()) return -1;
-            return out[pos++] & 0xff;
-        }
-
-        @Override public int read(byte[] b, int off, int n) throws IOException {
-            if (n == 0) return 0;
-            if (pos >= len && !fill()) return -1;
-            int c = Math.min(n, len - pos);
-            System.arraycopy(out, pos, b, off, c);
-            pos += c;
-            return c;
-        }
-
-        @Override public void close() {
-            done = true;
-            len = pos = 0;
-            for (RowReader s : sources) closeQuietly(s);
-        }
-    }
 
     // ---- helpers ---------------------------------------------------------------------------------------------
 

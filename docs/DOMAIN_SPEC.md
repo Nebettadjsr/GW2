@@ -2270,14 +2270,18 @@ the backend; opening a page never grants administrative authority.
 
 Use the same freshness/admission principles as Crafting Profit. Coalesce same-account refresh work across views, respect grants and source coverage, and avoid retry loops or per-view background jobs. Exact freshness/retry policy follows the existing contracts and must be explicit in the implementation issue. Account changes must clear old account data and prevent stale responses from being displayed under the new account.
 
-## 57.1 Owner application activity and log downloads
+## 57.1 Owner application activity
 
-Application activity is a separate owner-only view, not a public diagnostic endpoint or a
-load-generation tool. It reports observed request counts, failures, latency summaries,
-database size and distinct verified accounts with eligible foreground activity in the
-trailing five minutes. Keep that five-minute estimate distinct from the stored-account
-and last-60-minute account counts. Startup, interrupted observation, unavailable history
-and truncated data must remain explicit; they are not known zero or capacity estimates.
+Application activity is collected for the operator, not shown as a separate application
+view and not exposed through a public diagnostic endpoint. The owner's Accounts box on the
+status page shows the live account numbers only: accounts active now (distinct verified
+accounts with eligible foreground activity in the trailing five minutes, served by the
+owner-only `GET /api/system/status/details` as `accounts.activeNow`) and the
+last-60-minute count, kept distinct from the stored-account count. Startup, interrupted
+observation, unavailable tracking and truncated data stay explicit states
+(`COMPLETE`, `PARTIAL_STARTUP`, `TRUNCATED`, `UNAVAILABLE`); they are never shown as zero
+or as a capacity estimate. The page loads when opened or explicitly refreshed, not through
+a background polling timer.
 
 Observe actual application requests without introducing visitor heartbeats. Session,
 system/owner, health, asset requests and task-status polling do not create application
@@ -2286,14 +2290,10 @@ idle periods create no empty history records. Stored aggregates do not contain a
 IDs, character names, IP addresses or API keys. In-memory identities used to count
 distinct foreground accounts are not exported.
 
-The owner chooses one retained UTC day or week from a readable dropdown, newest first
-within each group, with the newest available day selected initially. The server supplies
-each file's interval, filename, size and partial/open/closed/pruned/truncated state.
-Download exactly that server-described CSV; do not ask the owner to enter raw timestamps
-or silently substitute another interval if the chosen file has expired. The normal view
-loads when opened or explicitly refreshed, not through a background polling timer.
-Storage limits are described in [Architecture](ARCHITECTURE.md); current host logging
-settings are in [Current state](CURRENT_STATE_SPEC.md).
+The history (request counts, failures, latency, VM health, database size) is read from the
+server's activity files by the operator's own tooling, not through the application. The
+file contract and storage limits are in [Architecture](ARCHITECTURE.md); current host
+logging settings are in [Current state](CURRENT_STATE_SPEC.md).
 
 ---
 

@@ -45,7 +45,6 @@ services:
       ICON_CACHE_DIR: /app/data/icons
       OPS_HISTORY_DIR: /app/data/ops
       # Optional non-secret HTTPS Oracle Console link shown to the owner; empty means "not configured".
-      GW2_OPS_ORACLE_CONSOLE_URL: ${GW2_OPS_ORACLE_CONSOLE_URL:-}
       # Optional owner account GUID; blank/unset grants nobody owner access, malformed fails startup.
       GW2_OWNER_ACCOUNT_GUID: ${GW2_OWNER_ACCOUNT_GUID:-}
     volumes:
