@@ -125,7 +125,7 @@ final class AccountAccessHttpFixture implements AutoCloseable {
 
     @TestConfiguration(proxyBeanMethods = false)
     @EnableWebMvc
-    @Import(AccountAccessWebConfig.class)
+    @Import({AccountAccessWebConfig.class, web.AccountRefreshPolicyWebConfig.class})
     static class Config {
         @Bean State testState() { return new State(); }
         @Bean AccountAccessService access(State state) { return state.access; }
@@ -134,7 +134,7 @@ final class AccountAccessHttpFixture implements AutoCloseable {
             return new AccountAccessHttp(env.getProperty("gw2.account-access.allowed-origins", ""));
         }
         @Bean AccountAccessApiController sessions(AccountAccessService access, AccountAccessHttp http) {
-            return new AccountAccessApiController(access, http);
+            return new AccountAccessApiController(access, http, null);
         }
         @Bean ScopeProbe scopeProbe(State state) { return new ScopeProbe(state); }
     }

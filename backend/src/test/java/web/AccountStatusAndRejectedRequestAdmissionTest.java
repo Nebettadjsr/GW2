@@ -93,6 +93,9 @@ class AccountStatusAndRejectedRequestAdmissionTest {
         var response = http.perform(post("/api/session").header("Origin", ORIGIN).header("X-GW2-API-Key", key))
                 .andReturn().getResponse();
         assertEquals(200, response.getStatus());
+        // Session start now reads the saved state once (visitor decision); these tests assert only
+        // what the later status and deletion requests touch.
+        EVENTS.clear();
         String setCookie = response.getHeader("Set-Cookie");
         return new Proof(new Cookie("GW2_SESSION", setCookie.substring(setCookie.indexOf('=') + 1, setCookie.indexOf(';'))),
                 com.jayway.jsonpath.JsonPath.read(response.getContentAsString(), "$.accessContext"));

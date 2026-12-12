@@ -20,6 +20,6 @@ public class AccountRefreshPolicyWebConfig implements WebMvcConfigurer {
                 response.setHeader("X-Account-Max-Age-Ms", Long.toString(maxAgeMs));
                 return true;
             }
-        }).addPathPatterns("/api/account/**");
+        }).addPathPatterns("/api/account/**", "/api/session", "/api/session/renew");
     }
 }
