@@ -255,6 +255,7 @@ const heading = computed(() => ({
           <li><strong>What:</strong> <code>gw2.mysticForge.settings.v1.&lt;account ID&gt;</code> stores the six Mystic Forge calculation choices (material price, use own, value own, daily cooldowns, promotions, reduce amount), separately for each account.</li>
           <li><strong>What:</strong> <code>gw2.mysticForge.favorites.v1.&lt;account ID&gt;</code> stores the Mystic Forge recipes you starred, separately for each account.</li>
           <li><strong>What:</strong> <code>gw2.profitColours.v1</code> stores your profit colour choice for this browser, for all accounts; Delete cached data keeps it.</li>
+          <li><strong>What:</strong> <code>gw2.ownerLayout</code> remembers only that this browser last showed the owner layout of Account &amp; settings, so the page does not rearrange itself while it loads. It holds no owner content; it is removed when the server denies owner access.</li>
           <li><strong>Why:</strong> to remember the selections and settings you save in this browser.</li>
           <li><strong>How long:</strong> until changed or cleared; there is no automatic expiry. Disconnect keeps them. Delete cached data clears this account's saved selections, Mystic Forge settings and favourites in this browser. Other browsers and devices keep their own copies.</li>
         </ul>

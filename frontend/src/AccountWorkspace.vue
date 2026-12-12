@@ -16,6 +16,7 @@ import SiteFooter from './shell/SiteFooter.vue'
 import { useAccountStatus } from './shell/accountStatus'
 import SiteHeader from './shell/SiteHeader.vue'
 import PageHeader from './shell/PageHeader.vue'
+import StaleDataStatus from './shell/StaleDataStatus.vue'
 import { useHashRoute } from './shell/useHashRoute'
 import DesktopWidthNotice from './shell/DesktopWidthNotice.vue'
 import { useNarrowViewport } from './shell/useNarrowViewport'
@@ -145,7 +146,9 @@ watch(
     <InfoPage v-if="onInfoPage" :page="route.current.value.id" />
 
     <section v-if="isTool && !onSystemStatus && !isConnected" class="account-needed">
-    <PageHeader :heading="route.current.value.label" />
+    <PageHeader :heading="route.current.value.label">
+      <template v-if="isConnecting" #buttons><StaleDataStatus state="idle" :has-data="false" :disabled="true" /></template>
+    </PageHeader>
     <p role="status" data-test="connection-needed">
       <template v-if="isConnecting">Checking your GW2 API key…</template>
       <template v-else>
@@ -157,7 +160,9 @@ watch(
 
     <template v-if="isConnected">
     <template v-if="onCraftingPage && bootstrap.phase.value === 'syncing'">
-      <PageHeader :heading="route.current.value.label" />
+<PageHeader :heading="route.current.value.label">
+        <template #buttons><StaleDataStatus state="idle" :has-data="false" :disabled="true" /></template>
+      </PageHeader>
       <p class="account-bootstrap" role="status" data-test="bootstrap-syncing">Loading crafting data…</p>
     </template>
     <p v-else-if="onCraftingPage && bootstrap.phase.value === 'failed'" class="account-bootstrap account-bootstrap--failed" role="alert" data-test="bootstrap-failed">

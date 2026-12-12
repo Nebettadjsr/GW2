@@ -63,7 +63,7 @@ defineExpose({ focusHeading: (options?: FocusOptions) => headingEl.value?.focus(
 .page-head__info :deep(.button--info) { white-space: nowrap; }
 /* Below 700px (the tool canvas then scrolls sideways): two labelled buttons stack, so Refresh stays near the right edge. */
 @media (max-width: 699.98px) {
-  .page-head__info { flex-direction: column; align-items: flex-end; }
+  .page-head__info { flex-direction: column; align-items: flex-end; width: 11rem; }
 }
 /* 700px and up: a fixed place; two labelled buttons stack inside it, labels never wrap. */
 @media (min-width: 700px) {
