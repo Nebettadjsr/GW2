@@ -98,6 +98,13 @@ fills in is marked as a proposal with its reason; end with "what is wrong or mis
 will look at gets a sketch: a text layout in the chat, or for larger changes a local visual copy the owner
 and supervisor finish together. Write the story only after the owner says it is complete, and put exactly
 that result into it. A draft discussed while the owner is still talking is not dispatched.
+In the story, name who approved each decision and where ("owner in chat, 2026-12-12"). Never write that
+the owner agreed to something the supervisor changed or added afterwards; mark it as a supervisor decision.
+A finished part ("chapter 01 is done") is not "complete" for the whole topic, and a story is not a dispatch
+release. Before dispatching, read every comment on the issue: the owner may object there instead of in the
+chat (supervisor comments show under the same account, so judge by content). When a live local draft is
+already near-final code, the supervisor finishes it as a supervisor pull request after the owner's OK
+instead of writing a story that only describes it (owner, 2026-12-12; harness feedback #907).
 
 **Forge UI hold (owner, 2026-12-09).** A frontend story that changes a Mystic Forge page is merged only after
 the supervisor has checked the result in a browser on the local stack (`docker compose` on port 8088, built
