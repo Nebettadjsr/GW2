@@ -219,8 +219,9 @@ public class RecipeRepository {
      * <p>Missing DISCOVERABLE recipes for one account's character + discipline:
      * <ul>
      *   <li>discoverable = flags is NULL or an empty array;</li>
-     *   <li>missing = not known account-wide, per {@link RecipeKnowledgePolicy#isKnownAccountWide}
-     *       (known via ANY of the account's characters is not a Discovery candidate);</li>
+     *   <li>missing = not known to the selected character: neither the account's unlock record nor
+     *       that character's own unlocks (AutoLearned is excluded via the discoverable flags); a
+     *       recipe known only by another character stays a candidate (DOMAIN_SPEC.md sections 29, 34);</li>
      *   <li>discipline filter: "All" (or null) means none, else it must be in recipes.disciplines.</li>
      * </ul>
      */
