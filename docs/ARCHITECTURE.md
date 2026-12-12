@@ -435,16 +435,35 @@ verified accounts without writing account identities to exported history.
 
 The minute scheduler drains only nonempty request buckets. `SparseActivityStore` lazily writes
 UTC daily CSV files: at most 30 nonempty days, 2 MiB/day and 32 MiB total including its bounded
-index. Idle time writes no empty row/file and performs no retention rewrite. ISO-week downloads
-stream existing daily rows; no second weekly copy is stored. Coverage/loss/truncation/pruning
-markers distinguish retained activity from a claim of uptime.
+index. Idle time writes no empty row/file and performs no retention rewrite. Whole oldest
+days are evicted; the application has no endpoint that reads or downloads these files.
+Backend p50/p95 are aggregate latency bins, not browser response or supported-user
+capacity measurements. The operator's server-side collector reads the files directly (file
+contract below); VM health, database size and the request history are viewed in the operator's
+local health dashboard, not in the application. The owner status shows only the live
+five-minute active-account estimate (`accounts.activeNow` on `GET /api/system/status/details`)
+beside the last-60-minute count. Container/edge logging is bounded and excludes keys, query
+strings, headers and request bodies. Current host inputs and logging settings are in
+[Current state](CURRENT_STATE_SPEC.md).
 
-Owner-authorized summary/period/download routes use `no-store`. The UI reads on entry/explicit
-Refresh, not polling. DB size uses a five-minute cached query with available/stale/unavailable
-states. Backend p50/p95 are aggregate latency bins, not browser response or supported-user
-capacity measurements. Host CPU/RAM remains in Oracle Monitoring. Container/edge logging is
-bounded and excludes keys, query strings, headers and request bodies. Current host inputs
-and logging settings are in [Current state](CURRENT_STATE_SPEC.md).
+### Activity file contract
+
+- Directory: `OPS_HISTORY_DIR` (default `~/.nebet-gw2-tool/ops`; `/app/data/ops` in the
+  container, the `gw2-ops` named volume). On the production host the collector reads
+  `/var/lib/docker/volumes/gw2-production_gw2-ops/_data` as root. Files are `0600` in a `0700`
+  directory; permissions are not loosened.
+- `activity-YYYY-MM-DD.csv`: one file per UTC day with at least one active minute. Other owned
+  files: `activity-index` and `activity-index.tmp` (internal bookkeeping, may be ignored).
+  Readers ignore every other file name.
+- Row layout (ASCII, `,`-separated, `\n`-terminated), first line is this 23-column header:
+  `schema_version,minute_start_utc,minute_coverage,active_accounts_estimate,active_accounts_state,route_group,requests,success,client_errors,server_errors,failed,backend_elapsed_micros_sum,backend_elapsed_micros_max,bin_le_25ms,bin_le_50ms,bin_le_100ms,bin_le_250ms,bin_le_500ms,bin_le_1000ms,bin_le_2000ms,bin_le_5000ms,bin_gt_5000ms,observed_seconds`.
+  `schema_version` is `1`; a reader should skip a row with another version. One row per active
+  minute and route group; a minute without request activity has no row.
+- A day file is created with `CREATE_NEW` and only appended to, one row per active minute and
+  group. A reader therefore ignores a trailing partial line (no final `\n`) and treats today's
+  (UTC) file as still open.
+- Retention: at most 30 nonempty days, 2 MiB per day file and 32 MiB in total; whole oldest days
+  are deleted. No account identity, path, query or address is ever written.
 
 ## 10. Deferred choices and concrete limits
 

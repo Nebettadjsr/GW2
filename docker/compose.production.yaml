@@ -58,7 +58,6 @@ services:
       ICON_CACHE_DIR: /app/data/icons
       OPS_HISTORY_DIR: /app/data/ops
       FEEDBACK_IMAGE_DIR: /app/data/feedback
-      GW2_OPS_ORACLE_CONSOLE_URL: ${GW2_OPS_ORACLE_CONSOLE_URL:-}
       # Blank/unset: nobody is owner. Malformed nonblank: backend startup fails. No owner key needed.
       GW2_OWNER_ACCOUNT_GUID: ${GW2_OWNER_ACCOUNT_GUID:-}
       JAVA_TOOL_OPTIONS: "-XX:MaxRAMPercentage=60"

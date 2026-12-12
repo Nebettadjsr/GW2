@@ -3,12 +3,9 @@ package application.ops;
 import domain.ops.ForegroundAccounts;
 import domain.ops.HistoryStore;
 import domain.ops.MinuteBucket;
-import domain.ops.OperationalPeriodStore;
-import domain.ops.PeriodDescriptor;
 import domain.ops.RouteGroup;
 import java.time.Clock;
 import java.time.Instant;
-import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
 
@@ -20,18 +17,11 @@ public final class OperationalHistoryService {
     private final ForegroundActivityTracker activity;
     private final RequestAggregator aggregator;
     private final HistoryStore store;
-    private final OperationalPeriodStore periods;
 
     public OperationalHistoryService(Clock clock, ForegroundActivityTracker activity, HistoryStore store) {
-        this(clock, activity, store, OperationalPeriodStore.EMPTY);
-    }
-
-    public OperationalHistoryService(Clock clock, ForegroundActivityTracker activity, HistoryStore store,
-                                     OperationalPeriodStore periods) {
         this.activity = activity;
         this.aggregator = new RequestAggregator(clock, activity::snapshotAt);
         this.store = store;
-        this.periods = periods;
     }
 
     /** In-memory only: bumps fixed counters and, for an eligible verified account, its activity timestamp. */
@@ -65,25 +55,4 @@ public final class OperationalHistoryService {
     }
 
     public HistoryStore.Snapshot history() { return store.snapshot(); }
-
-    /** Closes elapsed minutes first so a day or week advances at its UTC boundary without further traffic. */
-    public OperationalPeriodStore.Periods periods() {
-        flush();
-        try {
-            return periods.periods();
-        } catch (RuntimeException failure) {
-            return OperationalPeriodStore.Periods.unavailable();
-        }
-    }
-
-    public List<PeriodDescriptor> listPeriods() { return periods().items(); }
-
-    public OperationalPeriodStore.Download openDownload(String selectionId) {
-        flush();
-        try {
-            return periods.openDownload(selectionId);
-        } catch (RuntimeException failure) {
-            return OperationalPeriodStore.Download.unavailable();
-        }
-    }
 }

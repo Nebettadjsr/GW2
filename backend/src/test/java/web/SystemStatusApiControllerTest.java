@@ -170,4 +170,113 @@ class SystemStatusApiControllerTest {
             }
         }
     }
+
+    private static final String OWNER = "aaaaaaaa-1111-2222-3333-444444444444";
+
+    private static MockMvc ownerMvc(domain.ops.ForegroundAccounts activeNow, boolean databaseDown,
+                                    application.access.AccountSessions sessions) {
+        var access = new application.access.AccountAccessService(
+                key -> { throw new domain.access.InvalidCredentialException("no"); }, sessions);
+        var repository = new repo.SharedDataSummaryRepository() {
+            @Override public Coverage items(java.sql.Connection c) { return new Coverage(0, 0, 0, null, null); }
+            @Override public Coverage recipes(java.sql.Connection c) { return items(c); }
+            @Override public Coverage tradingPostPrices(java.sql.Connection c) { return items(c); }
+            @Override public AccountUsage accounts(java.sql.Connection c, java.time.Instant at) throws java.sql.SQLException {
+                if (databaseDown) throw new java.sql.SQLException("down");
+                return new AccountUsage(7, 2);
+            }
+        };
+        var summary = new application.OwnerCatalogSummaryService(() -> null, repository,
+                java.time.Clock.systemUTC(), () -> activeNow);
+        return standaloneSetup(new SystemStatusApiController(new GlobalDataRefreshService(),
+                new application.TradingPostPriceCacheStatusService(new repo.tp.TpPriceRepository() {
+                    @Override public CacheStatus cacheStatus() { return new CacheStatus(0, 0, null); }
+                }), access, (scope, sources) -> java.util.Map.of(), null,
+                new web.access.OwnerAccess(access, new application.access.OwnerPolicy(OWNER)), summary)).build();
+    }
+
+    private static jakarta.servlet.http.Cookie cookie(application.access.AccountSessions sessions, String guid,
+                                                      String[] context) {
+        var issued = sessions.establish(new domain.access.AccountProof(guid,
+                java.util.Set.of(domain.access.AccountGrant.ACCOUNT), java.util.Set.of(), null));
+        context[0] = issued.context().accessContext();
+        return new jakarta.servlet.http.Cookie(web.access.AccountAccessHttp.SESSION_COOKIE, issued.sessionId());
+    }
+
+    @Test
+    void ownerDetailsCarryActiveNowForEveryTrackerStateEvenWhenTheDatabaseFails() throws Exception {
+        var sessions = new application.access.AccountSessions(java.time.Clock.systemUTC(), 4);
+        var context = new String[1];
+        var cookie = cookie(sessions, OWNER, context);
+        for (boolean databaseDown : new boolean[] {false, true}) {
+            record Case(domain.ops.ForegroundAccounts value, String state, Integer exact, Integer lower) {}
+            var cases = java.util.List.of(
+                    new Case(new domain.ops.ForegroundAccounts(domain.ops.ForegroundAccounts.State.COMPLETE, 3, null),
+                            "COMPLETE", 3, null),
+                    new Case(new domain.ops.ForegroundAccounts(domain.ops.ForegroundAccounts.State.PARTIAL_STARTUP, null, 2),
+                            "PARTIAL_STARTUP", null, 2),
+                    new Case(new domain.ops.ForegroundAccounts(domain.ops.ForegroundAccounts.State.TRUNCATED, null, 5),
+                            "TRUNCATED", null, 5),
+                    new Case(domain.ops.ForegroundAccounts.unavailable(), "UNAVAILABLE", null, null));
+            for (Case c : cases) {
+                var result = ownerMvc(c.value(), databaseDown, sessions).perform(get("/api/system/status/details")
+                                .cookie(cookie).header(web.access.AccountAccessHttp.ACCESS_CONTEXT_HEADER, context[0]))
+                        .andExpect(status().isOk())
+                        .andExpect(jsonPath("$.accounts.state").value(databaseDown ? "UNAVAILABLE" : "AVAILABLE"))
+                        .andExpect(jsonPath("$.accounts.activeNow.state").value(c.state()))
+                        .andExpect(jsonPath("$.accounts.activeNow.exactCount").value(c.exact()))
+                        .andExpect(jsonPath("$.accounts.activeNow.lowerBound").value(c.lower()));
+                result.andReturn();
+            }
+        }
+    }
+
+    @Test
+    void withoutATrackerActiveNowIsUnavailableNotZero() throws Exception {
+        var sessions = new application.access.AccountSessions(java.time.Clock.systemUTC(), 4);
+        var context = new String[1];
+        var cookie = cookie(sessions, OWNER, context);
+        var access = new application.access.AccountAccessService(
+                key -> { throw new domain.access.InvalidCredentialException("no"); }, sessions);
+        var summary = new application.OwnerCatalogSummaryService(() -> null, new repo.SharedDataSummaryRepository(),
+                java.time.Clock.systemUTC());
+        MockMvc mvc = standaloneSetup(new SystemStatusApiController(new GlobalDataRefreshService(),
+                new application.TradingPostPriceCacheStatusService(new repo.tp.TpPriceRepository() {
+                    @Override public CacheStatus cacheStatus() { return new CacheStatus(0, 0, null); }
+                }), access, (scope, sources) -> java.util.Map.of(), null,
+                new web.access.OwnerAccess(access, new application.access.OwnerPolicy(OWNER)), summary)).build();
+        mvc.perform(get("/api/system/status/details").cookie(cookie)
+                        .header(web.access.AccountAccessHttp.ACCESS_CONTEXT_HEADER, context[0]))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.accounts.activeNow.state").value("UNAVAILABLE"))
+                .andExpect(jsonPath("$.accounts.activeNow.exactCount").value(org.hamcrest.Matchers.nullValue()));
+    }
+
+    @Test
+    void nonOwnerIsForbiddenOnDetailsAndGenericStatusHasNoAccounts() throws Exception {
+        var sessions = new application.access.AccountSessions(java.time.Clock.systemUTC(), 4);
+        var context = new String[1];
+        var cookie = cookie(sessions, "bbbbbbbb-1111-2222-3333-444444444444", context);
+        var mvc = ownerMvc(new domain.ops.ForegroundAccounts(domain.ops.ForegroundAccounts.State.COMPLETE, 1, null),
+                false, sessions);
+        mvc.perform(get("/api/system/status/details").cookie(cookie)
+                        .header(web.access.AccountAccessHttp.ACCESS_CONTEXT_HEADER, context[0]))
+                .andExpect(status().isForbidden())
+                .andExpect(jsonPath("$.accounts").doesNotExist());
+        mvc.perform(get("/api/system/status").cookie(cookie)
+                        .header(web.access.AccountAccessHttp.ACCESS_CONTEXT_HEADER, context[0]))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.accounts").doesNotExist());
+    }
+
+    @Test
+    void removedOperationsRoutesAnswerNotFound() throws Exception {
+        MockMvc mvc = standaloneSetup(new SystemStatusApiController(new GlobalDataRefreshService(),
+                new application.TradingPostPriceCacheStatusService(new repo.tp.TpPriceRepository() {
+                    @Override public CacheStatus cacheStatus() { return new CacheStatus(0, 0, null); }
+                }))).build();
+        for (String route : new String[] {"summary", "periods", "download"}) {
+            mvc.perform(get("/api/system/operations/" + route)).andExpect(status().isNotFound());
+        }
+    }
 }

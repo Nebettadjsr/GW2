@@ -49,96 +49,12 @@ class SparseActivityStoreTest {
             }
             var recovered = assertTimeoutPreemptively(java.time.Duration.ofSeconds(2),
                     () -> new SparseActivityStore(dir, clock, 1, 1 << 20, 32L << 20, 1024));
-            assertFalse(recovered.periods().available(), "failed eviction is unavailable, not an endless startup");
+            assertFalse(recovered.snapshot().available(), "failed eviction is unavailable, not an endless startup");
             assertTrue(Files.exists(oldest), "failed unlink remains accounted for");
         } finally {
             if (posix) Files.setPosixFilePermissions(dir, permissions);
             else Files.setAttribute(oldest, "dos:readonly", false);
         }
-    }
-
-    @Test
-    void pendingFailuresCannotEvictLossFlagsFromRetainedPartialDays() throws Exception {
-        var s = store();
-        var full = minute("2026-11-10T10:00:00Z", RouteGroup.CRAFTING);
-        s.appendMinute(new MinuteBucket(full.startUtc(), 37, MinuteBucket.Completeness.PARTIAL,
-                full.foregroundAccounts(), full.routeGroups()));
-        for (int i = 1; i <= SparseActivityStore.MAX_LOSS_DAYS + 2; i++) {
-            var date = java.time.LocalDate.parse("2026-11-10").plusDays(i);
-            Path obstructed = dir.resolve("activity-" + date + ".csv");
-            Files.createDirectory(obstructed);
-            Files.writeString(obstructed.resolve("blocker"), "controlled first-append failure");
-            now = date.plusDays(1).atStartOfDay().toInstant(ZoneOffset.UTC);
-            s.appendMinute(minute(date + "T10:00:00Z", RouteGroup.CRAFTING));
-        }
-        var retained = find(s, PeriodDescriptor.Kind.DAY, "2026-11-10T00:00:00Z");
-        assertEquals(PeriodDescriptor.Coverage.PARTIAL, retained.coverage());
-    }
-
-    @Test
-    void weekIncludesKnownLossFromDayWhoseFileWasNeverCreated() throws Exception {
-        Path obstructed = dir.resolve("activity-2026-11-10.csv");
-        Files.createDirectory(obstructed);
-        Files.writeString(obstructed.resolve("blocker"), "controlled first-append failure");
-        var s = store();
-        s.appendMinute(minute("2026-11-10T10:00:00Z", RouteGroup.CRAFTING));
-        s.appendMinute(minute("2026-11-11T10:00:00Z", RouteGroup.CRAFTING));
-        now = Instant.parse("2026-11-20T00:00:00Z");
-        assertEquals(PeriodDescriptor.Coverage.PARTIAL,
-                find(s, PeriodDescriptor.Kind.WEEK, "2026-11-09T00:00:00Z").coverage());
-        assertEquals(PeriodDescriptor.Coverage.PARTIAL,
-                find(store(), PeriodDescriptor.Kind.WEEK, "2026-11-09T00:00:00Z").coverage());
-    }
-
-    @Test
-    void trimmingFilelessLossDatesPreservesTheRetainedWeeksLoss() throws Exception {
-        var s = store();
-        s.appendMinute(minute("2026-11-09T10:00:00Z", RouteGroup.CRAFTING));
-        for (int i = 1; i <= SparseActivityStore.MAX_LOSS_DAYS + 8; i++) {
-            var date = java.time.LocalDate.parse("2026-11-09").plusDays(i);
-            Path obstructed = dir.resolve("activity-" + date + ".csv");
-            Files.createDirectory(obstructed);
-            Files.writeString(obstructed.resolve("blocker"), "controlled first-append failure");
-            now = date.plusDays(1).atStartOfDay().toInstant(ZoneOffset.UTC);
-            s.appendMinute(minute(date + "T10:00:00Z", RouteGroup.CRAFTING));
-        }
-        assertEquals(PeriodDescriptor.Coverage.PARTIAL,
-                find(s, PeriodDescriptor.Kind.WEEK, "2026-11-09T00:00:00Z").coverage());
-        assertEquals(PeriodDescriptor.Coverage.PARTIAL,
-                find(store(), PeriodDescriptor.Kind.WEEK, "2026-11-09T00:00:00Z").coverage());
-    }
-
-    @Test
-    void recoveryMarksOversizedSkippedRowsAsLoss() throws Exception {
-        var s = store();
-        s.appendMinute(minute("2026-11-10T10:00:00Z", RouteGroup.CRAFTING));
-        Path file = dir.resolve("activity-2026-11-10.csv");
-        String validRow = Files.readAllLines(file).get(1);
-        Files.writeString(file, SparseActivityStore.HEADER + "\n" + "x".repeat(1100) + "\n" + validRow + "\n");
-        now = Instant.parse("2026-11-20T00:00:00Z");
-        var restarted = store();
-        assertEquals(PeriodDescriptor.Coverage.PARTIAL,
-                find(restarted, PeriodDescriptor.Kind.DAY, "2026-11-10T00:00:00Z").coverage());
-        assertEquals(PeriodDescriptor.Coverage.PARTIAL,
-                find(restarted, PeriodDescriptor.Kind.WEEK, "2026-11-09T00:00:00Z").coverage());
-        assertEquals(2, read(restarted.openDownload(find(restarted, PeriodDescriptor.Kind.DAY,
-                "2026-11-10T00:00:00Z").selectionId())).split("\n").length);
-    }
-
-    @Test
-    void headerOnlyCrashFileIsNotAnEmptyDownloadAndItsWeekKeepsTheLoss() throws Exception {
-        var s = store();
-        s.appendMinute(minute("2026-11-10T10:00:00Z", RouteGroup.CRAFTING));
-        s.appendMinute(minute("2026-11-11T10:00:00Z", RouteGroup.CRAFTING));
-        Files.writeString(dir.resolve("activity-2026-11-10.csv"), SparseActivityStore.HEADER + "\n");
-        now = Instant.parse("2026-11-20T00:00:00Z");
-        var restarted = store();
-        assertFalse(restarted.listPeriods().stream().anyMatch(p -> p.kind() == PeriodDescriptor.Kind.DAY
-                && p.fromUtc().equals(Instant.parse("2026-11-10T00:00:00Z"))));
-        assertEquals(PeriodDescriptor.Coverage.PARTIAL,
-                find(restarted, PeriodDescriptor.Kind.WEEK, "2026-11-09T00:00:00Z").coverage());
-        assertEquals(PeriodDescriptor.Coverage.PARTIAL,
-                find(store(), PeriodDescriptor.Kind.WEEK, "2026-11-09T00:00:00Z").coverage());
     }
 
     private static MinuteBucket minute(String utc, RouteGroup... groups) { return minute(utc, 1, groups); }
@@ -155,17 +71,8 @@ class SparseActivityStoreTest {
                 new ForegroundAccounts(ForegroundAccounts.State.COMPLETE, 3, null), aggs);
     }
 
-    private static String read(OperationalPeriodStore.Download d) throws IOException {
-        try (var in = d.stream()) { return new String(in.readAllBytes(), StandardCharsets.UTF_8); }
-    }
-
     private long ownedBytes() throws IOException {
         try (Stream<Path> s = Files.list(dir)) { return s.mapToLong(p -> p.toFile().length()).sum(); }
-    }
-
-    private PeriodDescriptor find(SparseActivityStore s, PeriodDescriptor.Kind kind, String fromUtc) {
-        return s.listPeriods().stream().filter(p -> p.kind() == kind && p.fromUtc().equals(Instant.parse(fromUtc)))
-                .findFirst().orElseThrow();
     }
 
     @Test
@@ -173,7 +80,7 @@ class SparseActivityStoreTest {
         var s = store();
         for (String t : new String[] {"2026-11-14T12:01:00Z", "2026-11-15T00:00:00Z", "2026-11-16T00:00:00Z"}) {
             now = Instant.parse(t);
-            assertTrue(s.listPeriods().isEmpty());
+            assertTrue(s.snapshot().minutes().isEmpty());
             assertTrue(s.snapshot().available());
         }
         s.appendMinute(minute("2026-11-14T12:00:00Z")); // no route group: not an active minute
@@ -184,87 +91,56 @@ class SparseActivityStoreTest {
     void sparseRowsKeepCorrelatedFieldsAndNoIdentity() throws Exception {
         var s = store();
         s.appendMinute(minute("2026-11-14T10:05:00Z", RouteGroup.ACCOUNT_DATA, RouteGroup.CRAFTING));
-        now = Instant.parse("2026-11-14T12:00:00Z");
-        var day = find(s, PeriodDescriptor.Kind.DAY, "2026-11-14T00:00:00Z");
-        assertEquals(PeriodDescriptor.State.OPEN, day.state());
-        assertEquals(PeriodDescriptor.Coverage.PARTIAL, day.coverage());
-        assertEquals("gw2-activity-2026-11-14.csv", day.filename());
-        String csv = read(s.openDownload(day.selectionId()));
+        String csv = Files.readString(dir.resolve("activity-2026-11-14.csv"));
         String[] lines = csv.split("\n");
         assertEquals(SparseActivityStore.HEADER, lines[0]);
         assertEquals(3, lines.length);
         assertTrue(lines[1].startsWith("1,2026-11-14T10:05:00Z,COMPLETE,3,COMPLETE,ACCOUNT_DATA,100,"));
         assertEquals(23, lines[1].split(",").length);
-        assertEquals(day.retainedBytes(), csv.length());
-        String all = csv + day + s.listPeriods();
         for (String forbidden : new String[] {"/api", "guid", "token", "cookie", "Bearer", "127.0.0.1", "?"}) {
-            assertFalse(all.contains(forbidden), forbidden);
+            assertFalse(csv.contains(forbidden), forbidden);
         }
         assertTrue(Files.readAllLines(dir.resolve("activity-2026-11-14.csv")).stream().skip(1)
                 .allMatch(l -> l.matches("[0-9TZ:,_A-Z-]+")));
     }
 
     @Test
-    void closureAdvancesWithClockAndIdleMonthKeepsOldDayWithoutRewrite() throws Exception {
+    void idleMonthKeepsOldDayWithoutRewrite() throws Exception {
         var s = store();
         s.appendMinute(minute("2026-11-14T23:59:00Z", RouteGroup.CRAFTING));
         var file = dir.resolve("activity-2026-11-14.csv");
         long mtime = Files.getLastModifiedTime(file).toMillis();
-        assertEquals(PeriodDescriptor.State.OPEN, find(s, PeriodDescriptor.Kind.DAY, "2026-11-14T00:00:00Z").state());
-        now = Instant.parse("2026-11-15T00:00:00Z"); // boundary only, no later request
-        var closed = find(s, PeriodDescriptor.Kind.DAY, "2026-11-14T00:00:00Z");
-        assertEquals(PeriodDescriptor.State.CLOSED, closed.state());
-        assertEquals(PeriodDescriptor.Coverage.FULL, closed.coverage());
-        assertEquals(PeriodDescriptor.State.OPEN, find(s, PeriodDescriptor.Kind.WEEK, "2026-11-09T00:00:00Z").state());
         now = Instant.parse("2026-12-20T00:00:00Z"); // an idle month later
-        assertEquals(PeriodDescriptor.State.CLOSED, find(s, PeriodDescriptor.Kind.WEEK, "2026-11-09T00:00:00Z").state());
-        assertEquals(2, s.listPeriods().size());
+        assertTrue(s.snapshot().available());
         assertEquals(mtime, Files.getLastModifiedTime(file).toMillis());
         assertEquals(2, Files.list(dir).count(), "one day file plus its index; idle time creates nothing");
     }
 
     @Test
-    void exactUtcDayAndIsoWeekBoundariesAndSingleHeaderWeekStream() throws Exception {
+    void exactUtcDayBoundariesSelectOneFilePerDayEachWithOneHeader() throws Exception {
         var s = store();
-        // Sunday 2026-11-15 23:59 is in ISO week starting 2026-11-09; Monday 2026-11-16 00:00 starts the next.
         s.appendMinute(minute("2026-11-08T23:59:00Z", RouteGroup.CRAFTING));
         s.appendMinute(minute("2026-11-09T00:00:00Z", RouteGroup.CRAFTING));
-        s.appendMinute(minute("2026-11-15T23:59:00Z", RouteGroup.CRAFTING));
-        s.appendMinute(minute("2026-11-16T00:00:00Z", RouteGroup.CRAFTING));
-        now = Instant.parse("2026-11-20T00:00:00Z");
-        var w = find(s, PeriodDescriptor.Kind.WEEK, "2026-11-09T00:00:00Z");
-        assertEquals(Instant.parse("2026-11-16T00:00:00Z"), w.toUtc());
-        assertEquals("gw2-activity-week-2026-W46.csv", w.filename());
-        String csv = read(s.openDownload(w.selectionId()));
-        String[] lines = csv.split("\n");
-        assertEquals(3, lines.length, "one header plus exactly the two in-week rows");
-        assertTrue(lines[1].contains("2026-11-09T00:00:00Z"));
-        assertTrue(lines[2].contains("2026-11-15T23:59:00Z"));
-        assertEquals(w.retainedBytes(), csv.length());
+        var before = Files.readString(dir.resolve("activity-2026-11-08.csv")).split("\n");
+        var after = Files.readString(dir.resolve("activity-2026-11-09.csv")).split("\n");
+        assertEquals(2, before.length, "one header plus the 23:59 row");
+        assertTrue(before[1].contains("2026-11-08T23:59:00Z"));
+        assertEquals(2, after.length);
+        assertTrue(after[1].contains("2026-11-09T00:00:00Z"));
         assertEquals(0, Files.list(dir).filter(p -> p.getFileName().toString().contains("week")).count());
-        var d = find(s, PeriodDescriptor.Kind.DAY, "2026-11-08T00:00:00Z");
-        assertEquals(2, read(s.openDownload(d.selectionId())).split("\n").length);
-        assertEquals(PeriodDescriptor.Coverage.FULL, w.coverage());
     }
 
     @Test
-    void rowsAreNeverSplitAndCapMarksDayAndWeekTruncated() throws Exception {
+    void rowsAreNeverSplitAndCapMarksTheStoreTruncated() throws Exception {
         var s = new SparseActivityStore(dir, clock, 30, 2_000, 32L << 20, 1024);
         for (int i = 0; i < 20; i++) s.appendMinute(minute("2026-11-10T10:%02d:00Z".formatted(i), 2, RouteGroup.CRAFTING));
-        now = Instant.parse("2026-11-20T00:00:00Z");
-        var day = find(s, PeriodDescriptor.Kind.DAY, "2026-11-10T00:00:00Z");
-        assertTrue(day.truncated());
-        assertEquals(PeriodDescriptor.Coverage.PARTIAL, day.coverage());
+        assertTrue(s.snapshot().retentionTruncated());
         assertTrue(Files.size(dir.resolve("activity-2026-11-10.csv")) <= 2_000);
-        var week = find(s, PeriodDescriptor.Kind.WEEK, "2026-11-09T00:00:00Z");
-        assertTrue(week.truncated());
-        assertEquals(PeriodDescriptor.Coverage.PARTIAL, week.coverage());
-        String csv = read(s.openDownload(day.selectionId()));
+        String csv = Files.readString(dir.resolve("activity-2026-11-10.csv"));
         assertTrue(csv.endsWith("\n"));
         for (String l : csv.split("\n")) assertEquals(23, l.split(",").length);
-        assertTrue(csv.split("\n").length > 1, "durable whole rows stay downloadable");
-        var again = new SparseActivityStore(dir, clock, 30, 2_000, 32L << 20, 1024);
-        assertTrue(find(again, PeriodDescriptor.Kind.DAY, "2026-11-10T00:00:00Z").truncated());
+        assertTrue(csv.split("\n").length > 1, "durable whole rows stay in the file");
+        assertTrue(new SparseActivityStore(dir, clock, 30, 2_000, 32L << 20, 1024).snapshot().retentionTruncated());
     }
 
     @Test
@@ -279,21 +155,17 @@ class SparseActivityStoreTest {
     }
 
     @Test
-    void thirtyDayLimitEvictsWholeOldestDayAndMarksWeekPruned() throws Exception {
+    void thirtyDayLimitEvictsWholeOldestDay() throws Exception {
         var s = new SparseActivityStore(dir, clock, 3, 1 << 20, 32L << 20, 1024);
         for (String d : new String[] {"2026-11-09", "2026-11-10", "2026-11-11", "2026-11-12"}) {
             s.appendMinute(minute(d + "T10:00:00Z", RouteGroup.CRAFTING));
         }
-        now = Instant.parse("2026-11-20T00:00:00Z");
         assertFalse(Files.exists(dir.resolve("activity-2026-11-09.csv")));
-        assertEquals(3, s.listPeriods().stream().filter(p -> p.kind() == PeriodDescriptor.Kind.DAY).count());
-        var week = find(s, PeriodDescriptor.Kind.WEEK, "2026-11-09T00:00:00Z");
-        assertTrue(week.pruned());
-        assertEquals(PeriodDescriptor.Coverage.PARTIAL, week.coverage());
-        assertEquals(4, read(s.openDownload(week.selectionId())).split("\n").length, "retained rows stay downloadable");
+        try (Stream<Path> st = Files.list(dir)) {
+            assertEquals(3, st.filter(p -> p.toString().endsWith(".csv")).count());
+        }
         assertTrue(s.snapshot().retentionTruncated());
-        assertTrue(find(new SparseActivityStore(dir, clock, 3, 1 << 20, 32L << 20, 1024),
-                PeriodDescriptor.Kind.WEEK, "2026-11-09T00:00:00Z").pruned());
+        assertTrue(new SparseActivityStore(dir, clock, 3, 1 << 20, 32L << 20, 1024).snapshot().retentionTruncated());
     }
 
     @Test
@@ -330,9 +202,6 @@ class SparseActivityStoreTest {
         again.appendMinute(minute("2026-11-14T10:00:00Z", RouteGroup.CRAFTING)); // backdated
         again.appendMinute(minute("2026-11-14T10:02:00Z", RouteGroup.CRAFTING));
         assertEquals(4, Files.readAllLines(file).size());
-        now = Instant.parse("2026-11-16T00:00:00Z");
-        var d = find(again, PeriodDescriptor.Kind.DAY, "2026-11-14T00:00:00Z");
-        assertEquals(PeriodDescriptor.Coverage.PARTIAL, d.coverage(), "torn row is a known persistence loss");
         assertTrue(Files.readString(dir.resolve("activity-index")).contains("L,2026-11-14"));
         assertEquals(1, Files.list(dir).filter(p -> p.toString().endsWith(".csv")).count());
     }
@@ -348,24 +217,17 @@ class SparseActivityStoreTest {
             assertEquals(List.of("minute-history.jsonl.bak", "notes.txt"),
                     st.map(p -> p.getFileName().toString()).sorted().toList());
         }
-        assertTrue(s.listPeriods().isEmpty());
         assertTrue(s.snapshot().minutes().isEmpty());
     }
 
     @Test
-    void unavailableStorageAndUnknownSelectionsAreSafe() throws Exception {
+    void unavailableStorageNeverThrows() throws Exception {
         Path blocker = Files.writeString(dir.resolve("file"), "x");
         var broken = new SparseActivityStore(blocker, clock);
         assertFalse(broken.snapshot().available());
-        assertEquals(OperationalPeriodStore.Status.UNAVAILABLE, broken.openDownload("x").status());
         assertDoesNotThrow(() -> broken.appendMinute(minute("2026-11-14T10:00:00Z", RouteGroup.CRAFTING)));
         var s = store();
         s.appendMinute(minute("2026-11-14T10:00:00Z", RouteGroup.CRAFTING));
-        for (String id : new String[] {null, "", "../../etc/passwd", "ZDoyMDI2LTExLTAx", "w:2026-11-09"}) {
-            assertEquals(OperationalPeriodStore.Status.NOT_FOUND, s.openDownload(id).status(), String.valueOf(id));
-        }
-        String id = s.listPeriods().get(1).selectionId();
-        assertFalse(id.contains("/") || id.contains("."));
     }
 
     @Test
@@ -385,11 +247,6 @@ class SparseActivityStoreTest {
                 b.routeGroups());
     }
 
-    private PeriodDescriptor closedDay(SparseActivityStore s) {
-        now = Instant.parse("2026-11-20T00:00:00Z");
-        return find(s, PeriodDescriptor.Kind.DAY, "2026-11-14T00:00:00Z");
-    }
-
     @Test
     void observedSecondsSurviveCsvRoundTripAndShortIntervalDiffersFromNone() throws Exception {
         var s = store();
@@ -400,45 +257,6 @@ class SparseActivityStoreTest {
         assertEquals(37, mins.get(0).observedSeconds());
         assertEquals(0, mins.get(1).observedSeconds());
         assertTrue(Files.readString(dir.resolve("activity-2026-11-14.csv")).contains(",37\n"));
-        assertEquals(PeriodDescriptor.Coverage.PARTIAL, closedDay(again).coverage());
-    }
-
-    @Test
-    void partialRowsStayPartialAfterIndexLossAndLostIndexNeverUpgradesToFull() throws Exception {
-        var s = store();
-        s.appendMinute(partial("2026-11-14T10:00:00Z", 37));
-        assertEquals(PeriodDescriptor.Coverage.PARTIAL, closedDay(s).coverage());
-        Files.delete(dir.resolve("activity-index"));
-        assertEquals(PeriodDescriptor.Coverage.PARTIAL, closedDay(store()).coverage());
-        // a healthy complete day also becomes conservative once its index is gone
-        var clean = new SparseActivityStore(dir.resolve("c"), clock);
-        clean.appendMinute(minute("2026-11-14T10:00:00Z", RouteGroup.CRAFTING));
-        assertEquals(PeriodDescriptor.Coverage.FULL, closedDay(clean).coverage());
-        assertEquals(PeriodDescriptor.Coverage.FULL, closedDay(new SparseActivityStore(dir.resolve("c"), clock)).coverage());
-        Files.delete(dir.resolve("c").resolve("activity-index"));
-        assertEquals(PeriodDescriptor.Coverage.PARTIAL, closedDay(new SparseActivityStore(dir.resolve("c"), clock)).coverage());
-        Files.writeString(dir.resolve("c").resolve("activity-index"), "garbage\n");
-        assertEquals(PeriodDescriptor.Coverage.PARTIAL, closedDay(new SparseActivityStore(dir.resolve("c"), clock)).coverage());
-    }
-
-    @Test
-    void malformedRowIsKnownLossAfterRestart() throws Exception {
-        var s = store();
-        s.appendMinute(minute("2026-11-14T10:00:00Z", RouteGroup.CRAFTING));
-        Files.writeString(dir.resolve("activity-2026-11-14.csv"), "bad,row\n", StandardOpenOption.APPEND);
-        assertEquals(PeriodDescriptor.Coverage.PARTIAL, closedDay(store()).coverage());
-    }
-
-    @Test
-    void failedFirstAppendLossSurvivesLaterSuccess() throws Exception {
-        Path root = Files.createDirectory(dir.resolve("r"));
-        var s = new SparseActivityStore(root.resolve("sub"), clock);
-        Files.writeString(root.resolve("sub"), "blocker"); // the directory cannot be created: first append fails
-        s.appendMinute(minute("2026-11-14T10:00:00Z", RouteGroup.CRAFTING));
-        Files.delete(root.resolve("sub"));
-        s.appendMinute(minute("2026-11-14T10:05:00Z", RouteGroup.CRAFTING));
-        assertEquals(PeriodDescriptor.Coverage.PARTIAL, closedDay(s).coverage());
-        assertEquals(PeriodDescriptor.Coverage.PARTIAL, closedDay(new SparseActivityStore(root.resolve("sub"), clock)).coverage());
     }
 
     @Test
@@ -453,7 +271,6 @@ class SparseActivityStoreTest {
         Files.writeString(oldest.resolve("x"), "x");
         s.appendMinute(minute("2026-11-12T10:00:00Z", RouteGroup.CRAFTING));
         assertFalse(Files.exists(dir.resolve("activity-2026-11-12.csv")), "no admission while the old day cannot go");
-        assertFalse(s.periods().available());
         assertFalse(s.snapshot().available());
         assertTrue(Files.exists(dir.resolve("activity-2026-11-11.csv")));
     }
@@ -478,9 +295,7 @@ class SparseActivityStoreTest {
         long size = Files.size(dir.resolve("activity-2026-11-14.csv"));
         assertTrue(size <= full / 2);
         assertTrue(Files.readString(dir.resolve("activity-2026-11-14.csv")).endsWith("\n"));
-        var d = closedDay(capped);
-        assertTrue(d.truncated());
-        assertEquals(PeriodDescriptor.Coverage.PARTIAL, d.coverage());
+        assertTrue(capped.snapshot().retentionTruncated());
     }
 
     @Test
@@ -495,7 +310,7 @@ class SparseActivityStoreTest {
     @Test
     void unreadableStoreIsUnavailableNotEmpty() throws Exception {
         Path blocker = Files.writeString(dir.resolve("file"), "x");
-        assertFalse(new SparseActivityStore(blocker, clock).periods().available());
-        assertTrue(store().periods().available());
+        assertFalse(new SparseActivityStore(blocker, clock).snapshot().available());
+        assertTrue(store().snapshot().available());
     }
 }

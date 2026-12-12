@@ -1,11 +1,13 @@
 package application;
 
+import domain.ops.ForegroundAccounts;
 import repo.SharedDataSummaryRepository;
 
 import java.sql.Connection;
 import java.sql.SQLException;
 import java.time.Clock;
 import java.time.Instant;
+import java.util.function.Supplier;
 
 /**
  * Owner-only shared-data and account-usage aggregates. Each dataset is read independently; a failed
@@ -27,7 +29,9 @@ public class OwnerCatalogSummaryService {
         static Dataset unavailable() { return new Dataset("UNAVAILABLE", null, null, null, null, null); }
     }
 
-    public record Accounts(String state, Long totalAccounts, Long activeLast60Minutes) {}
+    /** {@code activeNow} is the in-memory five-minute estimate; it never depends on the database state. */
+    public record Accounts(String state, Long totalAccounts, Long activeLast60Minutes,
+                           ForegroundAccounts activeNow) {}
 
     public record Summary(Dataset items, Dataset recipes, Dataset tradingPostPrices, Accounts accounts) {}
 
@@ -36,11 +40,19 @@ public class OwnerCatalogSummaryService {
     private final ConnectionSource source;
     private final SharedDataSummaryRepository repository;
     private final Clock clock;
+    private final Supplier<ForegroundAccounts> activeNow;
 
+    /** Without an activity tracker the five-minute estimate is UNAVAILABLE, never zero. */
     public OwnerCatalogSummaryService(ConnectionSource source, SharedDataSummaryRepository repository, Clock clock) {
+        this(source, repository, clock, ForegroundAccounts::unavailable);
+    }
+
+    public OwnerCatalogSummaryService(ConnectionSource source, SharedDataSummaryRepository repository, Clock clock,
+                                      Supplier<ForegroundAccounts> activeNow) {
         this.source = source;
         this.repository = repository;
         this.clock = clock;
+        this.activeNow = activeNow;
     }
 
     public Summary read() {
@@ -61,11 +73,20 @@ public class OwnerCatalogSummaryService {
     }
 
     private Accounts accounts(Instant evaluatedAt) {
+        ForegroundAccounts now = currentActivity();
         try (Connection con = source.open()) {
             var usage = repository.accounts(con, evaluatedAt);
-            return new Accounts("AVAILABLE", usage.totalAccounts(), usage.activeLast60Minutes());
+            return new Accounts("AVAILABLE", usage.totalAccounts(), usage.activeLast60Minutes(), now);
         } catch (SQLException | RuntimeException e) {
-            return new Accounts("UNAVAILABLE", null, null);
+            return new Accounts("UNAVAILABLE", null, null, now);
+        }
+    }
+
+    private ForegroundAccounts currentActivity() {
+        try {
+            return activeNow.get();
+        } catch (RuntimeException e) {
+            return ForegroundAccounts.unavailable();
         }
     }
 }
