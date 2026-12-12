@@ -93,7 +93,7 @@ describe('SyncScreen', () => {
     const wrapper = mountControls(new FakeSyncApi())
     await settle()
 
-    expect(wrapper.find('[data-test="page-heading"]').text()).toBe('System Status')
+    expect(wrapper.find('[data-test="page-heading"]').text()).toBe('Account & settings')
     expect(wrapper.find('[data-test="api-key-input"]').exists()).toBe(true)
     expect(wrapper.find('[data-test="connect"]').exists()).toBe(true)
     expect(wrapper.find('[data-test="connection-error"]').exists()).toBe(false)
@@ -109,8 +109,8 @@ describe('SyncScreen', () => {
     const wrapper = mountControls(new FakeSyncApi())
     await settle()
 
-    expect(textOf(wrapper, 'global-health')).toBe('Problem')
-    expect(textOf(wrapper, 'price-cache-health')).toBe('OK')
+    expect(exists(wrapper, 'global-health')).toBe(false)
+    expect(exists(wrapper, 'price-cache-health')).toBe(false)
     expect(isDisabled(wrapper, 'sync-trigger-FULL_ITEM_CATALOG')).toBe(false)
     expect(exists(wrapper, 'sync-trigger-ACCOUNT_SYNC')).toBe(true)
     wrapper.unmount()
@@ -120,8 +120,6 @@ describe('SyncScreen', () => {
     const read = vi.spyOn(systemApi, 'readStatus').mockResolvedValue({ globalHealth: 'RUNNING', priceHealth: 'NOT_RUN' })
     const wrapper = mountControls(new FakeSyncApi())
     await settle()
-    expect(textOf(wrapper, 'global-health')).toBe('Running')
-    expect(textOf(wrapper, 'price-cache-health')).toBe('Not run yet')
     // Generic shared "running" is a label only; it does not block an owner's own operation.
     expect(isDisabled(wrapper, 'sync-trigger-FULL_ITEM_CATALOG')).toBe(false)
     read.mockRestore()
@@ -150,10 +148,6 @@ describe('SyncScreen', () => {
 
     expect(textOf(wrapper, 'account-health')).toBe('Not run yet')
     expect(wrapper.find('[data-test="account-health"]').classes()).toContain('status--idle')
-    expect(textOf(wrapper, 'global-health')).toBe('Problem')
-    expect(wrapper.find('[data-test="global-health"]').classes()).toContain('status--failure')
-    expect(textOf(wrapper, 'price-cache-health')).toBe('OK')
-    expect(wrapper.find('[data-test="price-cache-health"]').classes()).toContain('status--success')
   })
 
   it('namesEachOperationForTheUserAndKeepsTheBackendKeysOutOfTheControls', async () => {
@@ -169,7 +163,7 @@ describe('SyncScreen', () => {
     ])
     expect(exists(wrapper, 'sync-trigger-PRICE_REFRESH_PROFIT')).toBe(false)
     expect(exists(wrapper, 'sync-trigger-PRICE_REFRESH_DISCOVERY')).toBe(false)
-    expect(exists(wrapper, 'price-cache-status')).toBe(true)
+    expect(exists(wrapper, 'price-cache-status')).toBe(false)
     // No task exists yet, so there is no identifier or timestamp to disclose.
     expect(exists(wrapper, 'sync-diagnostics-ACCOUNT_SYNC')).toBe(false)
   })
@@ -289,7 +283,7 @@ describe('SyncScreen', () => {
     const wrapper = mountControls(new FakeSyncApi())
     await settle()
 
-    expect(exists(wrapper, 'price-cache-status')).toBe(true)
+    expect(exists(wrapper, 'price-cache-status')).toBe(false)
     expect(exists(wrapper, 'sync-trigger-PRICE_REFRESH_PROFIT')).toBe(false)
     expect(exists(wrapper, 'sync-trigger-PRICE_REFRESH_DISCOVERY')).toBe(false)
     expect(wrapper.findAll('[data-test^="sync-trigger-"]')).toHaveLength(4)

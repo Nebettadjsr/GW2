@@ -30,7 +30,7 @@ preserves browser Host. `GW2_FRONTEND_PORT`/`GW2_BACKEND_ORIGIN` allow alternate
 The local three-container stack starts with `docker compose up --build --wait` from `docker/`
 at `http://127.0.0.1:8088`; see [Docker setup](../docker/README.md).
 
-Enter the key on System Status. `sessionStorage` retains it across navigation/reload; restoration
+Enter the key on Account & settings. `sessionStorage` retains it across navigation/reload; restoration
 proves it before account reads. Disconnect/invalid-key rejection removes it. Browser workflows
 need no server `GW2_API_KEY`; scoped routes never use it as fallback. Reservation preferences
 are secret-free, per-verified-GUID `localStorage` (`gw2.materialProtection.v1.<GUID>`); the six Mystic Forge
@@ -131,7 +131,7 @@ availability, exhaustive multi-account validation or production capacity.
 | Ectoplasm Salvage | Browser expected-yield/Luck calculation from backend quotes and account facts. |
 | Bank / Materials | Whole-tile toggle, autosave, finite reservations, right-click actions and cached item names; character stacks are reserved the same way from Characters. |
 | Characters | Lazy selected-character reads, roster sorts, bag layouts with per-character stack reservations, equipment and read-only saved Builds tabs. |
-| System Status | Connection, own-account sources/full refresh and generic health; owner catalogs/activity/downloads and a compact automatic GW2 API status card (Good/Needs update/Last checked; backend checks after startup and every six hours, cached latest result only, fixed public sample; account endpoints not live-verified). |
+| Account & settings | Connection, own-account sources/full refresh and generic health; owner catalogs/activity/downloads and a compact automatic GW2 API status card (Good/Needs update/Last checked; backend checks after startup and every six hours, cached latest result only, fixed public sample; account endpoints not live-verified). |
 
 Bank, Materials and character-inventory preferences are separate. Bank stack selection is independent; numeric targets
 distribute in ascending slot order and preserve the saved item amount after rearrangement.

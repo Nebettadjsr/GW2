@@ -34,7 +34,7 @@ export const DESTINATIONS: readonly Destination[] = [
   { id: 'discovery', path: '#/discovery', label: 'Crafting Discovery' },
   { id: 'forge', path: '#/mystic-forge', label: 'Mystic Forge' },
   { id: 'ecto', path: '#/ecto', label: 'Ecto Salvage' },
-  { id: 'synchronization', path: '#/synchronization', label: 'System Status' },
+  { id: 'synchronization', path: '#/synchronization', label: 'Account & settings' },
   { id: 'bank', path: '#/bank', label: 'Bank' },
   { id: 'materials', path: '#/materials', label: 'Materials' },
   { id: 'characters', path: '#/characters', label: 'Characters' }
