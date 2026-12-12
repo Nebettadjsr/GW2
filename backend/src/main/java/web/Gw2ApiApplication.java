@@ -105,6 +105,21 @@ public class Gw2ApiApplication {
         };
     }
 
+    /** New-or-returning decision and the automatic first refresh at session start. */
+    @Bean
+    public application.SessionStartRefresh sessionStartRefresh(
+            ScopedAccountRefreshCoordinator coordinator, SystemStatusApiController.AccountStateReader reader,
+            @Value("${gw2.account-data.max-age-ms:900000}") long accountMaxAgeMs) {
+        return new application.SessionStartRefresh(coordinator, (scope, sources) -> {
+            try {
+                return reader.read(scope, sources);
+            } catch (java.sql.SQLException e) {
+                throw new application.DataStoreException("saved account state unavailable", e);
+            }
+        },
+                java.time.Duration.ofMillis(accountMaxAgeMs), java.time.Clock.systemUTC());
+    }
+
     /** Own-account saved-data counts; reuses the configured account freshness limit. */
     @Bean
     public application.AccountOverviewService accountOverviewService(
