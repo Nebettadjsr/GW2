@@ -14,7 +14,7 @@
  */
 import { onScopeDispose, reactive, watch } from 'vue'
 import { connection } from '@/api/accountSession'
-import { ApiRequestError, UNREACHABLE_CODE } from '@/api/http'
+import { API_BASE_PATH, ApiRequestError, UNREACHABLE_CODE } from '@/api/http'
 import { syncApi, type SyncApi } from '@/api/syncApi'
 import type { SyncTaskAccepted, SyncTaskStatus } from '@/api/types'
 import { SYNC_OPERATIONS, type SyncOperation, type SyncOperationKey } from './operations'
@@ -70,6 +70,12 @@ export interface SyncOperationsState {
   operations: readonly SyncOperationView[]
   trigger(key: SyncOperationKey): Promise<void>
   retryStatus(key: SyncOperationKey): Promise<void>
+  /**
+   * Adopts a task the backend already started (for example at session start) as if this operation had
+   * been triggered here: no POST, only the status lookups. A busy operation, or one that already
+   * tracked this task, is left alone.
+   */
+  follow(key: SyncOperationKey, taskId: string): void
   /** Forgets every owner-only task: stops lookups and discards late answers. */
   resetOwnerOperations(): void
 }
@@ -128,6 +134,20 @@ export function useSyncOperations(api: SyncApi = syncApi): SyncOperationsState {
     } finally {
       if (token === runtime.token) runtime.view.isSubmitting = false
     }
+  }
+
+  function follow(key: SyncOperationKey, taskId: string): void {
+    const runtime = runtimeOf(key)
+    if (runtime.view.isBusy || runtime.view.taskId === taskId) return
+    stopPolling(runtime)
+    const token = ++runtime.token
+    clearOutcome(runtime)
+    runtime.coverRetriesLeft = MAX_COVER_RETRIES
+    track(runtime, {
+      taskId,
+      operation: key,
+      statusUrl: `${API_BASE_PATH}/sync/tasks/${encodeURIComponent(taskId)}`
+    }, token)
   }
 
   /** Looks the tracked task up again. The trigger is never repeated — the task already exists. */
@@ -281,6 +301,7 @@ export function useSyncOperations(api: SyncApi = syncApi): SyncOperationsState {
     operations: runtimes.map((runtime) => runtime.view),
     trigger,
     retryStatus,
+    follow,
     resetOwnerOperations
   }
 }

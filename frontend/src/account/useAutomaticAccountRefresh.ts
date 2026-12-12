@@ -4,6 +4,7 @@ import { getAccountMaxAgeMs } from '@/api/http'
 import { useSharedSyncOperations, type SharedSyncOperations } from '@/sync/provideSyncOperations'
 import type { AccountViewOperation } from '@/sync/operations'
 import { registerRefreshActivity } from '@/shell/accountStatus'
+import { waitUntilIdle } from '@/sync/waitUntilIdle'
 
 interface RefreshOptions {
   operation: AccountViewOperation
@@ -32,6 +33,14 @@ export function useAutomaticAccountRefresh(options: RefreshOptions, shared?: Sha
 
   async function refreshSource(): Promise<void> {
     if (!current()) return
+    // A running account task refreshes this source too: wait for it, read again, and trigger only if still needed.
+    const accountTask = sync.operations.find(operation => operation.key === 'ACCOUNT_SYNC')
+    if (accountTask?.isBusy) {
+      await waitUntilIdle(accountTask)
+      if (!current()) return
+      await options.load()
+      if (!current() || !options.stale()) return
+    }
     // The shell joins an existing account task instead of starting another polling loop.
     await sync.trigger(options.operation)
     if (!current()) return

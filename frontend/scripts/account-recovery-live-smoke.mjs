@@ -36,8 +36,10 @@ try {
   const proved = page.waitForResponse((response) => new URL(response.url()).pathname === '/api/session')
   await page.locator('[data-test="connect"]').click()
   assert.equal((await proved).status(), 200, 'live account proof must succeed')
-  await page.waitForFunction(() => document.querySelector('[data-test="connection-status"]')?.textContent
-    ?.includes('Connected to your Guild Wars 2 account.'))
+  await page.waitForSelector('[data-test="disconnect"]')
+  // A new account opens the welcome dialog; close it before navigating.
+  const welcome = page.locator('[data-test="welcome-close"]')
+  if (await welcome.count() > 0) await welcome.click()
   await page.locator('a[href="#/crafting"]').click()
   await page.waitForFunction(() => !!document.querySelector('[data-test="stale-refresh"], [data-test="bootstrap-failed"]'))
   assert.equal(await page.locator('[data-test="bootstrap-failed"]').count(), 0, 'initial scoped sync must succeed')
@@ -116,8 +118,7 @@ try {
   stage = 'reload retains the key and reconnects'
   await page.reload()
   await page.locator('a[href="#/synchronization"]').click()
-  await page.waitForFunction(() => document.querySelector('[data-test="connection-status"]')?.textContent
-    ?.includes('Connected to your Guild Wars 2 account.'))
+  await page.waitForSelector('[data-test="disconnect"]')
   assert.equal(await page.evaluate(() => sessionStorage.getItem('gw2.apiKey')), key)
   stage = 'Bank and Materials read scoped data'
   for (const [hash, path] of [['bank', '/api/account/bank'], ['materials', '/api/account/materials']]) {

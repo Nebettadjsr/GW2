@@ -136,6 +136,20 @@ onBeforeUnmount(() => {
   if (!isAttempting()) clearDraft()
 })
 
+/** The permissions the app uses, in display order, and what stays empty without each (not shown: tradingpost, guilds, pvp). */
+const PERMISSIONS: ReadonlyArray<{ name: string; without: string | null }> = [
+  { name: 'account', without: null },
+  { name: 'inventories', without: 'Without inventories: no bank, materials, characters or Crafting Profit.' },
+  { name: 'characters', without: 'Without characters: no characters or Crafting Profit.' },
+  { name: 'unlocks', without: 'Without unlocks: no known recipes, luck or Crafting Profit.' },
+  { name: 'progression', without: 'Without progression: no luck.' },
+  { name: 'wallet', without: 'Without wallet: your currency balances stay unknown.' },
+  { name: 'builds', without: 'Without builds: no saved equipment or build templates.' }
+]
+const permissions = computed(() =>
+  PERMISSIONS.map((permission) => ({ ...permission, granted: connection.grants.includes(permission.name) }))
+)
+
 const isConnected = computed(() => connection.phase === 'connected')
 const isWorking = computed(() => busy.value || connection.phase === 'restoring' || connection.phase === 'connecting')
 
@@ -145,7 +159,7 @@ const statusText = computed(() => {
     case 'restoring':
       return 'Reconnecting with the key kept in this browser session…'
     case 'connecting':
-      return 'Checking the key…'
+      return 'Checking your key…'
     case 'unavailable':
       return 'The saved key could not be checked right now.'
     default:
@@ -226,6 +240,20 @@ async function onDisconnect(): Promise<void> {
           </svg>
         </button>
       </span>
+      <div v-if="isConnected" class="connection-panel__permissions" data-test="permissions-row">
+        <ul class="connection-panel__permission-list">
+          <li v-for="permission in permissions" :key="permission.name" :data-test="`permission-${permission.name}`">
+            <span aria-hidden="true">{{ permission.granted ? '✓' : '✗' }}</span>
+            {{ permission.name }}
+            <span class="visually-hidden">{{ permission.granted ? 'granted' : 'missing' }}</span>
+          </li>
+        </ul>
+        <template v-for="permission in permissions" :key="permission.name">
+          <p v-if="!permission.granted && permission.without" :data-test="`permission-missing-${permission.name}`">
+            {{ permission.without }}
+          </p>
+        </template>
+      </div>
       <span class="connection-panel__actions" data-test="key-actions">
         <button type="submit" :disabled="isWorking" data-test="connect">
           {{ isConnected ? 'Replace key' : 'Connect' }}

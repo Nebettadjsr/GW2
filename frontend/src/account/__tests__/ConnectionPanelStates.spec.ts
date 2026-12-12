@@ -38,7 +38,7 @@ const status = (w: ReturnType<typeof mount>) => w.find('[data-test="connection-s
 // Routine connected/disconnected states are not narrated; working and outage states are.
 it.each([
   ['restoring', 'Reconnecting with the key kept in this browser session…'],
-  ['connecting', 'Checking the key…'],
+  ['connecting', 'Checking your key…'],
   ['unavailable', 'The saved key could not be checked right now.'],
   ['connected', ''],
   ['disconnected', '']

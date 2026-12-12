@@ -757,6 +757,12 @@ html {
   padding-right: 2.5rem;
 }
 
+.connection-panel__permissions p { margin: var(--space-1) 0 0; }
+.connection-panel__permission-list {
+  display: flex; flex-wrap: wrap; gap: var(--space-1) var(--space-3);
+  margin: 0; padding: 0; list-style: none;
+}
+
 .connection-panel__actions {
   display: flex;
   flex-wrap: wrap;

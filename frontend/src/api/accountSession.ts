@@ -4,6 +4,7 @@ import {
   API_BASE_PATH,
   ApiRequestError,
   installAccountTransport,
+  readAccountMaxAge,
   toRequestError,
   UNREACHABLE_CODE,
   type AccountRequestTicket,
@@ -56,6 +57,13 @@ export interface ConnectionState {
   accountId: string | null
   /** The account's display name when the backend supplies one with the proof; otherwise null. */
   accountName: string | null
+  /**
+   * The account refresh the backend started or joined with the latest proof, with the generation it
+   * belongs to. The workspace of that generation hands it to the shared sync operations.
+   */
+  refreshTask: { id: string; generation: number } | null
+  /** `NEW`, `RETURNING_FRESH` or `RETURNING_STALE` of the last explicit connect; null otherwise. */
+  visitor: string | null
 }
 
 export const connection: ConnectionState = reactive({
@@ -68,7 +76,9 @@ export const connection: ConnectionState = reactive({
   leaseVersion: 0,
   grants: [],
   accountId: null,
-  accountName: null
+  accountName: null,
+  refreshTask: null,
+  visitor: null
 })
 
 export const KEY_REQUIRED_CODE = 'KEY_REQUIRED'
@@ -145,6 +155,8 @@ interface Proven {
   accessContext: string
   expiresAt: string
   grants: string[]
+  visitor: string | null
+  refreshTaskId: string | null
 }
 
 async function proveKey(key: string): Promise<Proven> {
@@ -158,13 +170,19 @@ async function proveKey(key: string): Promise<Proven> {
     throw new ApiRequestError('The backend could not be reached.', UNREACHABLE_CODE, null)
   }
   if (!response.ok) throw await toRequestError(response)
+  readAccountMaxAge(response)
   const body = (await response.json()) as Partial<Proven>
   if (typeof body.accessContext !== 'string' || typeof body.expiresAt !== 'string') {
     throw new ApiRequestError('The backend answered the key check unexpectedly.', 'UNEXPECTED_STATUS', response.status)
   }
   const accountId = typeof body.accountId === 'string' && body.accountId.trim() !== '' ? body.accountId : null
   const accountName = typeof body.accountName === 'string' && body.accountName.trim() !== '' ? body.accountName.trim() : null
-  return { accountId, accountName, accessContext: body.accessContext, expiresAt: body.expiresAt, grants: body.grants ?? [] }
+  const visitor = typeof body.visitor === 'string' ? body.visitor : null
+  const refreshTaskId = typeof body.refreshTaskId === 'string' && body.refreshTaskId !== '' ? body.refreshTaskId : null
+  return {
+    accountId, accountName, accessContext: body.accessContext, expiresAt: body.expiresAt,
+    grants: body.grants ?? [], visitor, refreshTaskId
+  }
 }
 
 function isDefinitiveRejection(error: unknown): boolean {
@@ -199,6 +217,11 @@ function adopt(proven: Proven): void {
   writeName(proven.accountName)
 }
 
+/** Records the refresh the proof started or joined, for the workspace of the current generation. */
+function noteRefreshTask(proven: Proven): void {
+  connection.refreshTask = proven.refreshTaskId === null ? null : { id: proven.refreshTaskId, generation: connection.generation }
+}
+
 /** The key was refused for good: forget it and ask for a new one. */
 function reject(error: unknown): void {
   accountEpoch += 1
@@ -211,6 +234,7 @@ function reject(error: unknown): void {
   connection.grants = []
   connection.accountId = null
   connection.accountName = null
+  connection.refreshTask = null
 }
 
 /**
@@ -230,6 +254,7 @@ function establish(restoring: boolean): Promise<void> {
       if (generation !== connection.generation || readKey() !== key) return
       adopt(proven)
       if (!hadLease) connection.generation += 1
+      noteRefreshTask(proven)
       connection.phase = 'connected'
       connection.error = null
       connection.errorIsDefinitive = false
@@ -310,6 +335,8 @@ export async function connectKey(rawKey: string): Promise<boolean> {
   connection.grants = []
   connection.accountId = null
   connection.accountName = null
+  connection.refreshTask = null
+  connection.visitor = null
   writeName(null)
   writeKey(key)
   connection.phase = 'connecting'
@@ -321,6 +348,8 @@ export async function connectKey(rawKey: string): Promise<boolean> {
     if (generation !== connection.generation) return false
     adopt(proven)
     connection.generation += 1
+    noteRefreshTask(proven)
+    connection.visitor = proven.visitor
     connection.phase = 'connected'
     connection.errorIsDefinitive = false
     return true
@@ -351,6 +380,7 @@ export async function disconnect(): Promise<void> {
   connection.grants = []
   connection.accountId = null
   connection.accountName = null
+  connection.refreshTask = null
   connection.logoutNotice = null
   if (context === null) return
   try {
@@ -397,6 +427,7 @@ function localDeletionReset(notice: string): void {
   connection.grants = []
   connection.accountId = null
   connection.accountName = null
+  connection.refreshTask = null
   connection.deletionNotice = notice
 }
 
@@ -533,4 +564,6 @@ export function resetAccountSession(): void {
   connection.grants = []
   connection.accountId = null
   connection.accountName = null
+  connection.refreshTask = null
+  connection.visitor = null
 }

@@ -1,5 +1,6 @@
 import { ref, watch } from 'vue'
 import { connectKey, connection } from '@/api/accountSession'
+import { beginChecking, finishChecking } from './connectFlow'
 
 /**
  * The typed (never stored) API-key draft and whether it is shown as text. This presentation state
@@ -35,6 +36,7 @@ watch(
 
 export async function submitDraft(): Promise<void> {
   attempting = true
+  beginChecking()
   starting = true
   let pending: Promise<boolean>
   try {
@@ -50,5 +52,6 @@ export async function submitDraft(): Promise<void> {
   } finally {
     attempting = false
   }
+  finishChecking(accepted)
   if (accepted || connection.generation !== own) clearDraft()
 }
