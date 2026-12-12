@@ -44,6 +44,7 @@ services:
       DATABASE_POOL_TIMEOUT_MS: ${GW2_STACK_DB_POOL_TIMEOUT_MS:-15000}
       ICON_CACHE_DIR: /app/data/icons
       OPS_HISTORY_DIR: /app/data/ops
+      FEEDBACK_IMAGE_DIR: /app/data/feedback
       # Optional non-secret HTTPS Oracle Console link shown to the owner; empty means "not configured".
       # Optional owner account GUID; blank/unset grants nobody owner access, malformed fails startup.
       GW2_OWNER_ACCOUNT_GUID: ${GW2_OWNER_ACCOUNT_GUID:-}
@@ -51,6 +52,7 @@ services:
       # Empty named volumes copy the image's gw2-owned directory, so the non-root user can write.
       - gw2-icons:/app/data/icons
       - gw2-ops:/app/data/ops
+      - gw2-feedback:/app/data/feedback
     healthcheck:
       # The real API readiness endpoint, probed without curl (not in the JRE image).
       test: ["CMD", "bash", "-c", "exec 3<>/dev/tcp/127.0.0.1/8080 && printf 'GET /api/system/status HTTP/1.0\\r\\n\\r\\n' >&3 && head -1 <&3 | grep -q ' 200'"]
@@ -105,3 +107,4 @@ volumes:
   gw2-postgres:
   gw2-icons:
   gw2-ops:
+  gw2-feedback:

@@ -1,11 +1,15 @@
 package application;
 
+import domain.feedback.ImageHeader;
+import infra.feedback.FilesystemScreenshotStore;
 import repo.Db;
 import repo.FeedbackTicketRepository;
 import repo.FeedbackTicketRepository.Counter;
+import repo.FeedbackTicketRepository.Image;
 import repo.FeedbackTicketRepository.Message;
 import repo.FeedbackTicketRepository.Ticket;
 
+import java.io.IOException;
 import java.sql.Connection;
 import java.sql.SQLException;
 import java.time.Clock;
@@ -13,8 +17,11 @@ import java.time.Duration;
 import java.time.Instant;
 import java.time.LocalDate;
 import java.time.ZoneOffset;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.Locale;
+import java.util.Set;
 import java.util.UUID;
 import java.util.logging.Level;
 import java.util.logging.Logger;
@@ -29,7 +36,9 @@ public final class FeedbackTicketService {
 
     public enum Kind { BUG, WRONG_ITEM_DATA, IDEA, OTHER }
 
-    public enum Code { NOT_FOUND, INVALID_REQUEST, TICKET_CLOSED, TOO_MANY_OPEN_TICKETS, RATE_LIMITED, UNAVAILABLE }
+    public enum Code { NOT_FOUND, INVALID_REQUEST, TICKET_CLOSED, TOO_MANY_OPEN_TICKETS, RATE_LIMITED, UNAVAILABLE,
+        IMAGE_TYPE_REJECTED, IMAGE_DIMENSIONS_REJECTED, IMAGE_TOO_LARGE, TOO_MANY_IMAGES, IMAGE_WINDOW_CLOSED,
+        NOT_MESSAGE_AUTHOR, IMAGE_NOT_FOUND, STORAGE_FULL }
 
     /** A refused request; {@code retryAfterSeconds} is set only for {@link Code#RATE_LIMITED}. */
     public static final class Failure extends RuntimeException {
@@ -48,7 +57,13 @@ public final class FeedbackTicketService {
         public long retryAfterSeconds() { return retryAfterSeconds; }
     }
 
-    public record Detail(Ticket ticket, List<Message> messages) {}
+    /** The ticket's messages and, per message id, its images. */
+    public record Detail(Ticket ticket, List<Message> messages, Map<UUID, List<Image>> images) {
+        public Detail(Ticket ticket, List<Message> messages) { this(ticket, messages, Map.of()); }
+    }
+
+    /** A screenshot to send: the server's own media type and the stored bytes. */
+    public record Screenshot(String mediaType, String extension, byte[] bytes) {}
 
     static final int TITLE_MAX = 80;
     static final int TEXT_MAX = 4000;
@@ -60,6 +75,12 @@ public final class FeedbackTicketService {
     static final int POSTS_PER_DAY_IN_TOTAL = 200;
     static final int OPEN_TICKETS_PER_ACCOUNT = 5;
     static final Duration RETENTION = Duration.ofDays(90);
+    public static final int MAX_IMAGE_BYTES = 5 * 1024 * 1024;
+    static final int IMAGES_PER_MESSAGE = 3;
+    static final int IMAGES_PER_ACCOUNT_PER_DAY = 30;
+    static final Duration IMAGE_WINDOW = Duration.ofMinutes(10);
+    static final Duration ORPHAN_MIN_AGE = Duration.ofHours(1);
+    private static final String IMAGES_REMOVED = "IMAGES_REMOVED";
     private static final String GLOBAL = "GLOBAL";
 
     @FunctionalInterface
@@ -68,9 +89,15 @@ public final class FeedbackTicketService {
     }
 
     private final Clock clock;
+    private final FilesystemScreenshotStore store;
+    private final long storageCapBytes;
     private final FeedbackTicketRepository repository = new FeedbackTicketRepository();
 
-    public FeedbackTicketService(Clock clock) { this.clock = clock; }
+    public FeedbackTicketService(Clock clock, FilesystemScreenshotStore store, long storageCapBytes) {
+        this.clock = clock;
+        this.store = store;
+        this.storageCapBytes = storageCapBytes;
+    }
 
     // ---- player side ----
 
@@ -84,7 +111,7 @@ public final class FeedbackTicketService {
             if ("DELETED".equals(ticket.status())) return new Detail(ticket, List.of());
             List<Message> messages = repository.messages(con, id);
             markRead(con, id, false, messages);
-            return new Detail(ticket, messages);
+            return new Detail(ticket, messages, imagesByMessage(con, id));
         });
     }
 
@@ -135,11 +162,10 @@ public final class FeedbackTicketService {
 
     /** Idempotent: a ticket that is already a tombstone stays unchanged. */
     public void delete(UUID accountId, UUID id) {
-        inTransaction(con -> {
+        removeFiles(inTransaction(con -> {
             lockTicket(con, id, accountId);
-            repository.tombstone(con, id, "USER", clock.instant(), false);
-            return null;
-        });
+            return repository.tombstone(con, id, "USER", clock.instant(), false);
+        }));
         LOG.info("feedback ticket deleted by=USER");
     }
 
@@ -166,7 +192,7 @@ public final class FeedbackTicketService {
             }
             List<Message> messages = repository.messages(con, id);
             markRead(con, id, true, messages);
-            return new Detail(ticket, messages);
+            return new Detail(ticket, messages, imagesByMessage(con, id));
         });
     }
 
@@ -190,11 +216,10 @@ public final class FeedbackTicketService {
     public void reopen(UUID id) { changeStatus(id, "OPEN"); }
 
     public void operatorDelete(UUID id) {
-        inTransaction(con -> {
+        removeFiles(inTransaction(con -> {
             lockTicket(con, id, null);
-            repository.tombstone(con, id, "OPERATOR", clock.instant(), true);
-            return null;
-        });
+            return repository.tombstone(con, id, "OPERATOR", clock.instant(), true);
+        }));
         LOG.info("feedback ticket deleted by=OPERATOR");
     }
 
@@ -203,10 +228,170 @@ public final class FeedbackTicketService {
     /** Removes tickets idle for 90 days (tombstones included) and counter rows from before today. */
     public void purgeExpired() {
         Instant now = clock.instant();
-        int[] removed = inTransaction(con -> new int[] {
-                repository.purgeOlderThan(con, now.minus(RETENTION)),
-                repository.purgeCountersBefore(con, today(now), now.minus(POST_INTERVAL))});
+        List<Image> images = new java.util.ArrayList<>();
+        int[] removed = inTransaction(con -> {
+            images.addAll(repository.imagesOlderThan(con, now.minus(RETENTION)));
+            return new int[] {
+                    repository.purgeOlderThan(con, now.minus(RETENTION)),
+                    repository.purgeCountersBefore(con, today(now), now.minus(POST_INTERVAL))};
+        });
+        removeFiles(images);
         LOG.info(() -> "feedback retention removedTickets=" + removed[0] + " removedCounterRows=" + removed[1]);
+    }
+
+    // ---- screenshots ----
+
+    /**
+     * Attaches a screenshot to a message of a ticket. {@code accountId} is the player's account, or null
+     * for the operator, who may only attach to an operator message and is not limited per day. The type
+     * and size come from the bytes; the file is written, then the row, and a failed row removes the file.
+     */
+    public UUID attachImage(UUID accountId, UUID ticketId, UUID messageId, byte[] bytes) {
+        if (bytes == null || bytes.length == 0) throw invalid("An image file is required");
+        if (bytes.length > MAX_IMAGE_BYTES) throw new Failure(Code.IMAGE_TOO_LARGE, "The image is larger than 5 MB");
+        ImageHeader header = ImageHeader.parse(bytes)
+                .orElseThrow(() -> new Failure(Code.IMAGE_TYPE_REJECTED, "Only PNG, JPEG and WebP images are accepted"));
+        if (!header.dimensionsAllowed()) {
+            throw new Failure(Code.IMAGE_DIMENSIONS_REJECTED, "The image is larger than 5120 px or 16 megapixels");
+        }
+        UUID imageId = UUID.randomUUID();
+        boolean[] written = {false};
+        try {
+            inTransaction(con -> {
+                Instant now = clock.instant();
+                Counter mine = accountId == null ? null : repository.lockCounter(con, accountId.toString(), today(now));
+                Ticket ticket = lockTicket(con, ticketId, accountId);
+                requireOpen(ticket);
+                Message message = repository.findMessage(con, ticketId, messageId).orElseThrow(FeedbackTicketService::notFound);
+                if (!(accountId == null ? "OPERATOR" : "USER").equals(message.author())) {
+                    throw new Failure(Code.NOT_MESSAGE_AUTHOR, "Only the author of a message can attach images to it");
+                }
+                if (now.isAfter(message.createdAt().plus(IMAGE_WINDOW))) {
+                    throw new Failure(Code.IMAGE_WINDOW_CLOSED, "Images can only be added within 10 minutes of the message");
+                }
+                if (repository.countImages(con, messageId) >= IMAGES_PER_MESSAGE) {
+                    throw new Failure(Code.TOO_MANY_IMAGES, "A message can have at most 3 images");
+                }
+                if (repository.totalImageBytes(con) + bytes.length > storageCapBytes) {
+                    throw new Failure(Code.STORAGE_FULL, "The screenshot storage is full");
+                }
+                if (mine != null) {
+                    if (mine.images() >= IMAGES_PER_ACCOUNT_PER_DAY) throw limited(untilNextDay(now));
+                    repository.recordImage(con, accountId.toString(), today(now));
+                }
+                written[0] = true;
+                try {
+                    store.write(imageId, header.extension(), bytes);
+                } catch (IOException unwritable) {
+                    LOG.warning("feedback image not written id=" + imageId);
+                    throw new Failure(Code.UNAVAILABLE, "Feedback is not available right now");
+                }
+                repository.insertImage(con, new Image(imageId, messageId, header.mediaType(), bytes.length,
+                        header.width(), header.height()), now);
+                return null;
+            });
+        } catch (RuntimeException failure) {
+            if (written[0]) removeFiles(List.of(new Image(imageId, messageId, header.mediaType(), 0, 0, 0)));
+            LOG.info(() -> "feedback image refused id=" + imageId + " size=" + bytes.length + " outcome="
+                    + (failure instanceof Failure f ? f.code() : "ERROR"));
+            throw failure;
+        }
+        LOG.info(() -> "feedback image stored id=" + imageId + " size=" + bytes.length + " outcome=STORED");
+        return imageId;
+    }
+
+    /** The image for its owner ({@code accountId}) or, with null, for the operator. */
+    public Screenshot image(UUID accountId, UUID imageId) {
+        Image image = inTransaction(con -> accountId == null ? repository.findImage(con, imageId)
+                : repository.findImage(con, imageId, accountId)).orElseThrow(FeedbackTicketService::imageNotFound);
+        String extension = extensionOf(image);
+        byte[] bytes;
+        try {
+            bytes = store.read(image.id(), extension);
+        } catch (IOException unreadable) {
+            LOG.warning("feedback image unreadable id=" + image.id());
+            throw new Failure(Code.UNAVAILABLE, "Feedback is not available right now");
+        }
+        if (bytes == null) throw imageNotFound();
+        return new Screenshot(image.mediaType(), extension, bytes);
+    }
+
+    /** Removes one image and tells the player in the ticket. */
+    public void removeImage(UUID imageId) {
+        UUID ticketId = inTransaction(con -> repository.ticketOfImage(con, imageId)).orElseThrow(FeedbackTicketService::imageNotFound);
+        removeImages(ticketId, imageId);
+    }
+
+    /** Removes every image of a ticket and tells the player in the ticket (nothing to remove: nothing added). */
+    public void removeAllImages(UUID ticketId) { removeImages(ticketId, null); }
+
+    private void removeImages(UUID ticketId, UUID onlyImage) {
+        List<Image> removed = new java.util.ArrayList<>();
+        inTransaction(con -> {
+            lockTicket(con, ticketId, null);
+            for (Image image : repository.imagesOfTicket(con, ticketId)) {
+                if (onlyImage == null || onlyImage.equals(image.id())) removed.add(image);
+            }
+            if (removed.isEmpty()) return null;
+            for (Image image : removed) repository.deleteImage(con, image.id());
+            repository.insertMessage(con, ticketId, "SYSTEM", Integer.toString(removed.size()), IMAGES_REMOVED,
+                    clock.instant());
+            return null;
+        });
+        if (onlyImage != null && removed.isEmpty()) throw imageNotFound();
+        removeFiles(removed);
+        LOG.info(() -> "feedback images removed by=OPERATOR count=" + removed.size());
+    }
+
+    /** Deletes the files of rows that are already gone; a failure is logged and left to the orphan check. */
+    public void removeFiles(List<Image> images) {
+        for (Image image : images) {
+            try {
+                store.delete(image.id(), extensionOf(image));
+            } catch (IOException | RuntimeException failure) {
+                LOG.warning("feedback image file not removed id=" + image.id());
+            }
+        }
+    }
+
+    /** Removes files without a row (after a crash) and stray temporary files, once they are an hour old. */
+    public void removeOrphanFiles() {
+        Set<UUID> known = inTransaction(repository::allImageIds);
+        Instant cutoff = clock.instant().minus(ORPHAN_MIN_AGE);
+        int removed = 0;
+        try {
+            for (FilesystemScreenshotStore.Entry entry : store.list()) {
+                if (entry.modified().isAfter(cutoff) || known.contains(idOf(entry.name()))) continue;
+                store.deleteByName(entry.name());
+                removed++;
+            }
+        } catch (IOException failure) {
+            LOG.warning("feedback orphan check failed");
+        }
+        int count = removed;
+        LOG.info(() -> "feedback orphan check removedFiles=" + count);
+    }
+
+    /** The UUID a file name starts with; a stray temporary file or foreign name has none (null). */
+    private static UUID idOf(String name) {
+        if (name.endsWith(".tmp")) return null;
+        try {
+            return UUID.fromString(name.substring(0, name.indexOf('.')));
+        } catch (RuntimeException notOurs) {
+            return null;
+        }
+    }
+
+    private static String extensionOf(Image image) {
+        return ImageHeader.extensionOf(image.mediaType());
+    }
+
+    private Map<UUID, List<Image>> imagesByMessage(Connection con, UUID ticketId) throws SQLException {
+        Map<UUID, List<Image>> byMessage = new HashMap<>();
+        for (Image image : repository.imagesOfTicket(con, ticketId)) {
+            byMessage.computeIfAbsent(image.messageId(), k -> new java.util.ArrayList<>()).add(image);
+        }
+        return byMessage;
     }
 
     // ---- internals ----
@@ -248,10 +433,16 @@ public final class FeedbackTicketService {
             throw limited(Duration.between(p.now(), last.plus(POST_INTERVAL)));
         }
         boolean full = p.mine().posts() >= POSTS_PER_ACCOUNT_PER_DAY || p.global().posts() >= POSTS_PER_DAY_IN_TOTAL;
-        if (full) throw limited(Duration.between(p.now(), p.day().plusDays(1).atStartOfDay(ZoneOffset.UTC).toInstant()));
+        if (full) throw limited(untilNextDay(p.now()));
         repository.recordPost(con, key, p.day(), p.now());
         repository.recordPost(con, GLOBAL, p.day(), p.now());
     }
+
+    private static Duration untilNextDay(Instant now) {
+        return Duration.between(now, today(now).plusDays(1).atStartOfDay(ZoneOffset.UTC).toInstant());
+    }
+
+    private static Failure imageNotFound() { return new Failure(Code.IMAGE_NOT_FOUND, "No such image"); }
 
     private static Failure limited(Duration wait) {
         long seconds = Math.max(1, (wait.toMillis() + 999) / 1000);

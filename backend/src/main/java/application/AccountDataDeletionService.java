@@ -37,9 +37,12 @@ public final class AccountDataDeletionService {
     private final ScopedAccountRefreshCoordinator coordinator;
     private final Deleter deleter;
     private java.util.function.Consumer<AccountScope> afterDelete = scope -> { };
+    private java.util.function.Consumer<java.util.List<FeedbackTicketRepository.Image>> imageCleanup = images -> { };
 
     public AccountDataDeletionService(AccountAccessService access, ScopedAccountRefreshCoordinator coordinator) {
-        this(access, coordinator, AccountDataDeletionService::deleteInTransaction);
+        this.access = access;
+        this.coordinator = coordinator;
+        this.deleter = this::deleteInTransaction;
     }
 
     public AccountDataDeletionService(AccountAccessService access, ScopedAccountRefreshCoordinator coordinator,
@@ -52,6 +55,13 @@ public final class AccountDataDeletionService {
     /** Cleanup run after a committed deletion (for example dropping cached calculation results). */
     public AccountDataDeletionService withAfterDelete(java.util.function.Consumer<AccountScope> cleanup) {
         this.afterDelete = cleanup;
+        return this;
+    }
+
+    /** Removes the feedback screenshot files of the deleted account's tickets once the deletion committed. */
+    public AccountDataDeletionService withImageCleanup(
+            java.util.function.Consumer<java.util.List<FeedbackTicketRepository.Image>> cleanup) {
+        this.imageCleanup = cleanup;
         return this;
     }
 
@@ -104,11 +114,12 @@ public final class AccountDataDeletionService {
         }
     }
 
-    private static void deleteInTransaction(AccountScope scope) throws SQLException {
+    private void deleteInTransaction(AccountScope scope) throws SQLException {
+        java.util.List<FeedbackTicketRepository.Image> images;
         try (Connection con = Db.open()) {
             con.setAutoCommit(false);
             try {
-                new FeedbackTicketRepository().tombstoneAccount(con, scope.accountId(), Instant.now());
+                images = new FeedbackTicketRepository().tombstoneAccount(con, scope.accountId(), Instant.now());
                 new AccountRegistryRepository().deleteAccount(con, scope);
                 con.commit();
             } catch (SQLException | RuntimeException failure) {
@@ -116,5 +127,6 @@ public final class AccountDataDeletionService {
                 throw failure;
             }
         }
+        imageCleanup.accept(images);
     }
 }

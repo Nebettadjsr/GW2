@@ -2,6 +2,7 @@ package web.feedback;
 
 import application.FeedbackTicketService;
 import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.DeleteMapping;
@@ -12,12 +13,16 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.multipart.MultipartFile;
 import web.access.AccountAccessHttp;
 import web.access.OwnerAccess;
 
 import java.util.Map;
 import java.util.function.Supplier;
 
+import static web.feedback.FeedbackApiController.bytesOf;
+import static web.feedback.FeedbackApiController.imageId;
+import static web.feedback.FeedbackApiController.imageResponse;
 import static web.feedback.FeedbackApiController.noStore;
 import static web.feedback.FeedbackApiController.originRejected;
 import static web.feedback.FeedbackApiController.ticketId;
@@ -80,6 +85,36 @@ public class OwnerFeedbackApiController {
     public ResponseEntity<?> delete(HttpServletRequest request, @PathVariable("id") String id) {
         return guarded(request, true, () -> {
             service.operatorDelete(ticketId(id));
+            return noStore(HttpStatus.NO_CONTENT, null);
+        });
+    }
+
+    @PostMapping("/tickets/{id}/messages/{messageId}/images")
+    public ResponseEntity<?> attach(HttpServletRequest request, @PathVariable("id") String id,
+                                    @PathVariable("messageId") String messageId,
+                                    @RequestParam(name = "image", required = false) MultipartFile image) {
+        return guarded(request, true, () -> noStore(HttpStatus.CREATED, FeedbackJson.id(
+                service.attachImage(null, ticketId(id), ticketId(messageId), bytesOf(image)))));
+    }
+
+    @GetMapping("/images/{id}")
+    public ResponseEntity<?> image(HttpServletRequest request, HttpServletResponse response,
+                                   @PathVariable("id") String id) {
+        return guarded(request, false, () -> imageResponse(response, service.image(null, imageId(id))));
+    }
+
+    @DeleteMapping("/images/{id}")
+    public ResponseEntity<?> removeImage(HttpServletRequest request, @PathVariable("id") String id) {
+        return guarded(request, true, () -> {
+            service.removeImage(imageId(id));
+            return noStore(HttpStatus.NO_CONTENT, null);
+        });
+    }
+
+    @DeleteMapping("/tickets/{id}/images")
+    public ResponseEntity<?> removeAllImages(HttpServletRequest request, @PathVariable("id") String id) {
+        return guarded(request, true, () -> {
+            service.removeAllImages(ticketId(id));
             return noStore(HttpStatus.NO_CONTENT, null);
         });
     }

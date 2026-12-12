@@ -71,14 +71,14 @@ docker compose down
 
 `down` stops the entire stack and keeps its cache volumes. Start again with the startup command above. If you use `compose.env`, include `--env-file compose.env` in these commands too.
 
-To discard this local stack's database, icon and operational-history caches:
+To discard this local stack's database, icon and operational-history caches and **also the feedback screenshots**:
 
 ```sh
 docker compose down --volumes
 docker compose up --build --wait
 ```
 
-The `gw2-postgres` volume holds PostgreSQL data, `gw2-icons` downloaded icons and `gw2-ops` sparse activity CSV/index files. They are disposable caches; deleting `gw2-ops` discards its historical observations. These commands target the local `gw2` Compose project; if you set another project name with `-p`, use that name consistently.
+The `gw2-postgres` volume holds PostgreSQL data, `gw2-icons` downloaded icons and `gw2-ops` sparse activity CSV/index files. `gw2-feedback` holds the screenshots players and the operator attach to feedback tickets (`/app/data/feedback`, one file per image named by a random UUID). It is **user content, not a cache**: `docker compose down --volumes` deletes it, so back it up first if the screenshots matter. The others are disposable caches; deleting `gw2-ops` discards its historical observations. These commands target the local `gw2` Compose project; if you set another project name with `-p`, use that name consistently.
 
 These startup/reset commands describe the local HTTP stack. See [Architecture](../docs/ARCHITECTURE.md) and [Current State](../docs/CURRENT_STATE_SPEC.md#public-oracle-deployment) for the public host, and [compose smoke](../scripts/compose-smoke.sh) for automated stack verification.
 

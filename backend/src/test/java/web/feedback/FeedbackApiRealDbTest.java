@@ -67,7 +67,7 @@ class FeedbackApiRealDbTest {
         sessions = new AccountSessions(Clock.systemUTC(), 8);
         var access = new AccountAccessService(key -> { throw new InvalidCredentialException("no"); }, sessions);
         var http = new AccountAccessHttp("");
-        var service = new FeedbackTicketService(clock);
+        var service = new FeedbackTicketService(clock, new infra.feedback.FilesystemScreenshotStore(java.nio.file.Path.of(System.getProperty("java.io.tmpdir"), "fb-" + UUID.randomUUID())), 1L << 30);
         mvc = MockMvcBuilders.standaloneSetup(new FeedbackApiController(service, http),
                         new OwnerFeedbackApiController(service, new OwnerAccess(access, new OwnerPolicy(OWNER)), http))
                 .setControllerAdvice(new FeedbackApiExceptionHandler()).build();
