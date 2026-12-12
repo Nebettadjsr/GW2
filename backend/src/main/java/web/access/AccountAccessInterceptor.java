@@ -261,7 +261,7 @@ public final class AccountAccessInterceptor implements HandlerInterceptor {
      * put it on the account reads this guards, and falls back to the request's parsed parameters for
      * a caller that supplied it some other way.
      *
-     * <p>The fallback is skipped for a form-encoded request: {@code getParameter} would consume the
+     * <p>The fallback is skipped for a form-encoded or multipart request: {@code getParameter} would consume the
      * body the controller still has to read. Asserting nothing is the safe outcome, since a
      * caller-supplied account identifier can only ever agree with the resolved scope, never select
      * one.
@@ -287,8 +287,9 @@ public final class AccountAccessInterceptor implements HandlerInterceptor {
 
     private static boolean isFormEncoded(HttpServletRequest request) {
         String contentType = request.getContentType();
-        return contentType != null && contentType.toLowerCase(Locale.ROOT)
-                .startsWith(MediaType.APPLICATION_FORM_URLENCODED_VALUE);
+        if (contentType == null) return false;
+        String type = contentType.toLowerCase(Locale.ROOT);
+        return type.startsWith(MediaType.APPLICATION_FORM_URLENCODED_VALUE) || type.startsWith("multipart/");
     }
 
     /** A blank assertion asserts nothing, exactly like an absent one. */

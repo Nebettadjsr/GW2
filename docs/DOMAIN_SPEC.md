@@ -2380,7 +2380,7 @@ never from a request field), a text (1-4000) and an optional system event.
 
 **States.** `OPEN` and `CLOSED` (the operator closes and reopens; a player cannot post to a closed
 ticket, answer 409 `TICKET_CLOSED`) and `DELETED`. Deleting, by the player or the operator, removes all
-messages (and later images) and leaves a **tombstone**: number, status, `deletedBy` (`USER`,
+messages and images and leaves a **tombstone**: number, status, `deletedBy` (`USER`,
 `OPERATOR`, or `ACCOUNT_DATA` when the player deleted their cached data), and the time. A tombstone
 carries no title, text, client info or account name and cannot be answered. The operator counts a
 tombstone as unseen until they have opened it. Deleting a tombstone again changes nothing.
@@ -2407,6 +2407,43 @@ into `ACCOUNT_DATA` tombstones without the account link and removes the account'
 with a ticket only when the player chose "reply in game" (their consent in the form), and the operator
 sees it only then. The account GUID is never returned. Logs hold ticket numbers, sizes and outcomes,
 never titles, texts or client info.
+
+**Screenshots.** A message can carry up to 3 images (PNG, JPEG or WebP), added by its author only (a
+player to their own `USER` message, the operator to their `OPERATOR` message; a `SYSTEM` message or
+someone else's message answers 403 `NOT_MESSAGE_AUTHOR`) within 10 minutes of the message
+(409 `IMAGE_WINDOW_CLOSED`), never to a closed or deleted ticket (409 `TICKET_CLOSED`).
+`POST .../tickets/{id}/messages/{messageId}/images` (player under `/api/account/feedback`, operator under
+`/api/system/feedback`) takes a multipart part `image` and answers 201 `{id}`. The server decides on the
+file's first bytes: the type (anything but PNG, JPEG, WebP, or truncated data: 400 `IMAGE_TYPE_REJECTED`)
+and from the header alone, without decoding, the size (longest side at most 5120 px and at most
+16,000,000 px: 400 `IMAGE_DIMENSIONS_REJECTED`). A file is at most 5 MB (413 `IMAGE_TOO_LARGE`); a
+missing part is 400 `INVALID_REQUEST`. Images are stored exactly as sent: not re-encoded and with their
+metadata, because it helps find bugs (the consent text tells the player). All images together are capped
+at 1 GB (`gw2.feedback.image-storage-cap-bytes`); above it uploads answer 507 `FEEDBACK_STORAGE_FULL`
+and the operator can still delete. A player may upload 30 images per UTC day (429
+`FEEDBACK_RATE_LIMITED`, until the next midnight); an upload is part of its message, so it adds no post
+and has no 30-second cooldown. The operator has no daily limit, but counts toward the cap.
+
+**Storage.** Each file lives on the `gw2-feedback` volume (`/app/data/feedback`) as `<random UUID>.<ext>`;
+the player's file name is never kept. The table `feedback_image` (`id`, `message_id`, `media_type`,
+`bytes`, `width`, `height`, `created_at`) indexes them, and every ticket read lists a message's images as
+`[{id, width, height}]`. The file is written first and then the row (a failed row removes the file).
+Deleting happens in the transaction for rows and after the commit for files; a file that could not be
+removed is left to the daily orphan check, which deletes files without a row older than 1 hour and stray
+temporary files.
+
+**Download.** `GET /api/account/feedback/images/{id}` (only the owner's account) and
+`GET /api/system/feedback/images/{id}` answer with the server's media type and `X-Content-Type-Options:
+nosniff`, `Content-Security-Policy: sandbox; default-src 'none'`, `Content-Disposition: inline;
+filename="screenshot.<ext>"` and exactly one `Cache-Control: private, max-age=3600`. An unknown id or
+another account's image answers 404. The routes need the access headers, so the browser loads an image
+with `fetch` and shows a `blob:` URL.
+
+**Operator deletes images.** `DELETE /api/system/feedback/images/{id}` removes one image and
+`DELETE /api/system/feedback/tickets/{id}/images` all images of a ticket. Each call that removes
+something adds one `SYSTEM` message with `system_event = IMAGES_REMOVED` whose text is the number of
+removed images, so the player sees it. Deleting a ticket (player or operator), the 90-day job and
+"Delete cached data" remove the files too. Logs record only image id, size and outcome.
 
 ---
 

@@ -52,7 +52,7 @@ class FeedbackTicketServiceRealDbTest {
     @BeforeEach
     void setUp() throws Exception {
         db = new FeedbackTestSchema();
-        service = new FeedbackTicketService(clock);
+        service = new FeedbackTicketService(clock, new infra.feedback.FilesystemScreenshotStore(java.nio.file.Path.of(System.getProperty("java.io.tmpdir"), "fb-" + UUID.randomUUID())), 1L << 30);
     }
 
     @AfterEach
