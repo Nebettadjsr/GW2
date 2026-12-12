@@ -70,7 +70,7 @@ final class ForgeRecipePaths {
      * by output item id; then " · ", the differing ingredients (the two with the largest counts and "+n more" when that keeps
      * the labels apart), and "from name" for a same-name ingredient (a stat change). The label is cut to 40 characters; the
      * title is the same text with all differing ingredients and no cut.
-     * A tile whose labels would become equal by the cut is not cut (distinct beats short).
+     * A tile is not cut or shortened when that lowers its number of distinct labels (distinct beats short).
      */
     static Map<Integer, PathLabel> labels(List<List<Recipe>> tiles, Map<Integer, List<Ingredient>> differences,
                                           Map<Integer, ItemRepository.ItemInfo> items, Function<Recipe, String> pageTitle) {
@@ -109,11 +109,10 @@ final class ForgeRecipePaths {
         return result;
     }
 
-    /** True when the labels are distinct as written but two become equal after the 40-character cut (distinct beats short). */
+    /** True when the cut lowers the number of distinct labels, that is, creates a new equal pair (distinct beats short). */
     private static boolean cutMakesLabelsEqual(Map<Integer, String> uncut) {
         List<String> texts = uncut.values().stream().filter(java.util.Objects::nonNull).toList();
-        return new HashSet<>(texts).size() == texts.size()
-                && new HashSet<>(texts.stream().map(ForgeRecipePaths::cut).toList()).size() < texts.size();
+        return new HashSet<>(texts.stream().map(ForgeRecipePaths::cut).toList()).size() < new HashSet<>(texts).size();
     }
 
     private static String join(String prefix, String ingredients) {
@@ -187,10 +186,13 @@ final class ForgeRecipePaths {
         return result;
     }
 
-    /** True when {@code labels} has no null and no duplicate that {@code reference} does not have too. */
+    /** True when {@code labels} has no new null and no new equal pair: as many distinct labels as {@code reference}. */
     private static boolean isAsGoodAs(Map<Integer, String> labels, Map<Integer, String> reference) {
-        return (reference.containsValue(null) || !labels.containsValue(null))
-                && (new HashSet<>(reference.values()).size() < reference.size() || new HashSet<>(labels.values()).size() == labels.size());
+        return (reference.containsValue(null) || !labels.containsValue(null)) && distinct(labels) >= distinct(reference);
+    }
+
+    private static long distinct(Map<Integer, String> labels) {
+        return labels.values().stream().filter(java.util.Objects::nonNull).distinct().count();
     }
 
     /**

@@ -64,6 +64,16 @@ class ForgeRecipeLabelsCatalogueTest {
     }
 
     @Test
+    void noTileHasFewerDistinctLabelsThanItsFullTitlesAllowForAfterCutOrShortening() throws Exception {
+        var rows = rows().stream().filter(r -> r.pathLabel() != null).toList();
+        Map<Integer, List<RecipeRow>> byOutput = rows.stream().collect(Collectors.groupingBy(RecipeRow::outputItemId));
+        var lowered = byOutput.values().stream()
+                .filter(tile -> tile.stream().map(RecipeRow::pathLabel).distinct().count() < tile.stream().map(RecipeRow::pathTitle).distinct().count())
+                .map(tile -> tile.getFirst().outputItemId()).toList();
+        assertTrue(lowered.isEmpty(), "tiles whose cut or shortening lowered the distinct labels: " + lowered);
+    }
+
+    @Test
     void largestForgeNeedIsTheBiggestCountOfTheOutputItemInAnyRecipe() throws Exception {
         var rows = rows();
         assertEquals(20, need(rows, AMALGAMATED_GEMSTONE));

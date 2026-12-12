@@ -279,4 +279,16 @@ class ForgeRecipePathsTest {
         assertEquals("Extraordinarily Long Ingredient Name Alpha", out.get(-1).label());
         assertEquals("Extraordinarily Long Ingredient Name Beta", out.get(-2).label());
     }
+
+    @Test
+    void aTileWithAnExistingEqualPairStillKeepsPathsDistinctThatOnlyDifferPastCharacter40() {
+        var items = items(item(10, "Gemstone", "Gizmo", null, null, null, null),
+                item(20, "Extraordinarily Long Ingredient Name Alpha", "CraftingMaterial", null, null, null, null),
+                item(21, "Extraordinarily Long Ingredient Name Beta", "CraftingMaterial", null, null, null, null),
+                item(22, "Same", "CraftingMaterial", null, null, null, null));
+        var out = pathLabels(List.of(recipe(-1, 10, 20), recipe(-2, 10, 21), recipe(-3, 10, 22), recipe(-4, 10, 22)), items, r -> null);
+        assertEquals("Extraordinarily Long Ingredient Name Alpha", out.get(-1).label());
+        assertEquals("Extraordinarily Long Ingredient Name Beta", out.get(-2).label());
+        assertEquals(out.get(-3).label(), out.get(-4).label(), "the pre-existing pair stays");
+    }
 }
