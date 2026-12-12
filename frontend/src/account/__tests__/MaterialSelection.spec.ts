@@ -251,9 +251,11 @@ describe('Bank and Materials selection', () => {
     await flushPromises()
     const state = useMaterialProtection().state
     expect(state.committed).toEqual([])
-    expect(w.find('[data-test="selection-bar"]').exists()).toBe(true)
+    // The bar renders only with the page's data, so it appears in the same render as the grid (no layout shift).
+    expect(w.find('[data-test="selection-bar"]').exists()).toBe(false)
     late.resolve(materialStorage)
     await flushPromises()
+    expect(w.find('[data-test="selection-bar"]').exists()).toBe(true)
     expect(state.committed).toEqual([])
     expect(boxes(w).every((c) => !(c.element as HTMLInputElement).checked)).toBe(true)
     connection.accountId = null

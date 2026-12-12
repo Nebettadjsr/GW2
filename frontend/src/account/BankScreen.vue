@@ -117,7 +117,7 @@ const tabs = computed(() => {
     <!-- The grids stay centred at natural width; the selection bar stands left of the first grid and the
          set-aside list right of each grid (UI_SPEC section 1). -->
     <div class="aside-layout" data-test="bank-layout">
-      <MaterialSelectionBar class="aside-layout__bar" view="bank" :item-ids="pageItemIds" />
+      <MaterialSelectionBar v-if="bank.data.value !== null" class="aside-layout__bar" view="bank" :item-ids="pageItemIds" />
       <p v-if="bank.phase.value === 'loading' && !bank.data.value" class="notice notice--info aside-layout__main" role="status" data-test="bank-loading">
         Loading the bank…
       </p>

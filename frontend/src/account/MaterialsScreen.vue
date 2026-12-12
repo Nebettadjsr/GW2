@@ -71,7 +71,7 @@ function presetSelected(preset: MaterialPreset): boolean {
     <!-- The grids stay centred at natural width; the selection bar stands left of the first grid and the
          set-aside list right of each grid (UI_SPEC section 1). -->
     <div class="aside-layout" data-test="materials-layout">
-      <MaterialSelectionBar class="aside-layout__bar" view="materials" :item-ids="pageItemIds" />
+      <MaterialSelectionBar v-if="materials.data.value !== null" class="aside-layout__bar" view="materials" :item-ids="pageItemIds" />
       <p v-if="materials.phase.value === 'loading' && !materials.data.value" class="notice notice--info aside-layout__main" role="status" data-test="materials-loading">Loading material storage…</p>
       <div v-else-if="materials.failure.value !== null && !automatic.failed.value && !automatic.updating.value" class="notice notice--error aside-layout__main" role="alert" data-test="materials-error">
         {{ materials.data.value ? 'Could not update material storage. Showing the previous saved snapshot below; it may be out of date.' : 'Could not load material storage. This does not mean your material storage is empty.' }}
