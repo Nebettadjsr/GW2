@@ -132,6 +132,37 @@ class FeedbackTicketServiceRealDbTest {
     }
 
     @Test
+    void readMarkerCoversOnlyTheMessagesReturnedNotTheClock() throws Exception {
+        UUID id = create(A, "Idea", "Please add X").ticket().id();
+        later(Duration.ofMinutes(1));
+        service.operatorReply(id, "Thanks");
+        later(Duration.ofMinutes(5));
+        service.read(A, id);
+        // A reply stamped before the read's clock but committed after it was never shown.
+        try (var con = repo.Db.open()) {
+            new repo.FeedbackTicketRepository().insertMessage(con, id, "OPERATOR", "Late", null,
+                    clock.instant().minus(Duration.ofMinutes(2)));
+        }
+        assertEquals(1, service.unread(A));
+    }
+
+    @Test
+    void accountTombstoneAndConcurrentOperatorReplyAreSerialized() throws Exception {
+        UUID id = create(A, "Bug", "Text").ticket().id();
+        var repository = new repo.FeedbackTicketRepository();
+        var reply = java.util.concurrent.CompletableFuture.supplyAsync(() -> codeOf(() -> service.operatorReply(id, "Late")));
+        try (var con = repo.Db.open()) {
+            con.setAutoCommit(false);
+            repository.tombstoneAccount(con, A, clock.instant());
+            Thread.sleep(300);
+            assertFalse(reply.isDone() && db.count("SELECT count(*) FROM feedback_message") > 0);
+            con.commit();
+        }
+        assertEquals(0, db.count("SELECT count(*) FROM feedback_message"));
+        assertEquals(Code.TICKET_CLOSED, reply.get(10, java.util.concurrent.TimeUnit.SECONDS));
+    }
+
+    @Test
     void tombstonesAreUnseenUntilTheOperatorReadsThem() throws Exception {
         UUID id = create(A, "Secret title", "Secret text").ticket().id();
         service.operatorRead(id);

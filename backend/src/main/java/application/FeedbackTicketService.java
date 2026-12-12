@@ -83,7 +83,7 @@ public final class FeedbackTicketService {
             Ticket ticket = repository.findOwned(con, id, accountId).orElseThrow(FeedbackTicketService::notFound);
             if ("DELETED".equals(ticket.status())) return new Detail(ticket, List.of());
             List<Message> messages = repository.messages(con, id);
-            repository.markRead(con, id, false, clock.instant());
+            markRead(con, id, false, messages);
             return new Detail(ticket, messages);
         });
     }
@@ -160,8 +160,12 @@ public final class FeedbackTicketService {
     public Detail operatorRead(UUID id) {
         return inTransaction(con -> {
             Ticket ticket = repository.findForOperator(con, id).orElseThrow(FeedbackTicketService::notFound);
+            if ("DELETED".equals(ticket.status())) {
+                repository.markRead(con, id, true, ticket.lastMessageAt());
+                return new Detail(ticket, List.of());
+            }
             List<Message> messages = repository.messages(con, id);
-            repository.markRead(con, id, true, clock.instant());
+            markRead(con, id, true, messages);
             return new Detail(ticket, messages);
         });
     }
@@ -206,6 +210,12 @@ public final class FeedbackTicketService {
     }
 
     // ---- internals ----
+
+    /** Marks read only up to the newest message in the response; a later reply stays unread. */
+    private void markRead(Connection con, UUID id, boolean operatorSide, List<Message> shown) throws SQLException {
+        if (shown.isEmpty()) return;
+        repository.markRead(con, id, operatorSide, shown.get(shown.size() - 1).createdAt());
+    }
 
     private Ticket lockTicket(Connection con, UUID id, UUID accountId) throws SQLException {
         return repository.lockTicket(con, id, accountId).orElseThrow(FeedbackTicketService::notFound);

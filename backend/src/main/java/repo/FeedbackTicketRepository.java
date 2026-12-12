@@ -144,10 +144,11 @@ public final class FeedbackTicketRepository {
         }
     }
 
-    public void markRead(Connection con, UUID ticketId, boolean operatorSide, Instant now) throws SQLException {
+    /** Sets the read marker to {@code readUpTo}: the newest message the reader was shown, never the clock. */
+    public void markRead(Connection con, UUID ticketId, boolean operatorSide, Instant readUpTo) throws SQLException {
         String column = operatorSide ? "operator_read_at" : "user_read_at";
         try (PreparedStatement ps = con.prepareStatement("UPDATE feedback_ticket SET " + column + " = ? WHERE id = ?")) {
-            ps.setTimestamp(1, Timestamp.from(now));
+            ps.setTimestamp(1, Timestamp.from(readUpTo));
             ps.setObject(2, ticketId);
             ps.executeUpdate();
         }
@@ -210,6 +211,12 @@ public final class FeedbackTicketRepository {
      * already deleted keeps its original deleter) and loses the account link; its counters are removed.
      */
     public void tombstoneAccount(Connection con, UUID accountId, Instant now) throws SQLException {
+        // Lock in id order first, so a concurrent operator reply (which locks its ticket) cannot slip in.
+        try (PreparedStatement ps = con.prepareStatement(
+                "SELECT id FROM feedback_ticket WHERE account_id = ? ORDER BY id FOR UPDATE")) {
+            ps.setObject(1, accountId);
+            ps.executeQuery().close();
+        }
         deleteMessages(con, "ticket_id IN (SELECT id FROM feedback_ticket WHERE account_id = ? AND status <> 'DELETED')",
                 accountId);
         try (PreparedStatement ps = con.prepareStatement("UPDATE feedback_ticket SET " + TOMBSTONE_SET
