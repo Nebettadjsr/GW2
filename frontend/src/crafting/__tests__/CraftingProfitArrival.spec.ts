@@ -4,8 +4,9 @@ import { afterEach, beforeEach, describe, expect, it } from 'vitest'
 import type { SyncApi } from '@/api/syncApi'
 import { requestProfitSearch, pendingProfitSearch } from '@/materials/profitSearchIntent'
 import { resetMaterialProtection, useMaterialProtection } from '@/materials/materialProtectionState'
+import { chooseScope } from './chooseScope'
 import CraftingProfitScreen from '../CraftingProfitScreen.vue'
-import { FakeCraftingApi, deferred, selectorOptions, allRows, notAllowedRow, priceUnavailableRow, profitResponse, profitableRow, afterSettingsDebounce } from './fixtures'
+import { FakeCraftingApi, deferred, selectorOptions, allRows, notAllowedRow, priceUnavailableRow, profitResponse, profitableRow, clickCalculate } from './fixtures'
 
 const syncApi = {} as SyncApi
 const ACCOUNT = 'acc-1'
@@ -34,7 +35,7 @@ describe('Crafting Profit arriving from a right-click', () => {
     const api = new FakeCraftingApi()
     const w = await openScreen(api)
     await w.find('[data-test="setting-allowBuying"]').setValue(true)
-    await afterSettingsDebounce()
+    await clickCalculate(w)
     await w.find('[data-test="filter-zero-craftable"]').setValue(false)
     await w.find('[data-test="filter-non-positive-profit"]').setValue(false)
     const before = api.profitRequests.length
@@ -52,6 +53,23 @@ describe('Crafting Profit arriving from a right-click', () => {
     expect((w.find('[data-test="search"]').element as HTMLInputElement).value).toBe('Iron Ore')
     expect(checked(w, 'setting-allowBuying')).toBe(false)
     expect(pendingProfitSearch.value).toBeNull()
+  })
+
+  it('requestsTheDefaultCalculationWhenOnlyTheFormIsBackAtTheDefaultScope', async () => {
+    const api = new FakeCraftingApi()
+    const w = await openScreen(api)
+    await chooseScope(w, 'scope-selector', 'DISCIPLINE|Chef')
+    await clickCalculate(w)
+    const afterChef = api.profitRequests.length
+    expect(api.profitRequests.at(-1)?.scope).toEqual({ kind: 'DISCIPLINE', discipline: 'Chef' })
+    await chooseScope(w, 'scope-selector', 'ALL') // back to All without Calculate
+
+    requestProfitSearch(ACCOUNT, 'Iron Ore')
+    await flushPromises()
+
+    expect(api.profitRequests).toHaveLength(afterChef + 1)
+    expect(api.profitRequests.at(-1)?.scope).toEqual({ kind: 'ALL' })
+    expect((w.find('[data-test="profit-calculate"]').element as HTMLButtonElement).disabled).toBe(true)
   })
 
   it('leavesKeptItemsUntouched', async () => {
@@ -107,7 +125,7 @@ describe('Crafting Profit right-click arrival after leaving the page', () => {
     const api = new FakeCraftingApi()
     const w = await mountShell(api)
     await w.find('[data-test="setting-allowBuying"]').setValue(true)
-    await afterSettingsDebounce()
+    await clickCalculate(w)
     await w.find('[data-test="toggle"]').trigger('click')
     await flushPromises()
     useMaterialProtection().togglePending(19721, 'bank') // kept-item change while the page is inactive
@@ -127,11 +145,10 @@ describe('Crafting Profit right-click arrival after leaving the page', () => {
   it('runsOneDefaultCalculationWhenACalculationWasInterruptedWhileAway', async () => {
     const api = new FakeCraftingApi()
     const w = await mountShell(api)
-    await w.find('[data-test="setting-allowBuying"]').setValue(true)
     const pending = deferred<ReturnType<typeof profitResponse>>()
     api.profitHandler = () => pending.promise
-    await w.find('[data-test="setting-allowBuying"]').setValue(false)
-    await afterSettingsDebounce()
+    await w.find('[data-test="setting-allowBuying"]').setValue(true)
+    await clickCalculate(w) // reason: STORY-WEB-482 Calculate button starts the calculation that leaving interrupts
     await w.find('[data-test="toggle"]').trigger('click')
     await flushPromises()
     api.profitHandler = () => Promise.resolve(profitResponse([profitableRow]))
@@ -161,7 +178,7 @@ describe('Crafting Profit right-click arrival after leaving the page', () => {
     const api = new FakeCraftingApi()
     const w = await mountShell(api)
     await w.find('[data-test="setting-allowBuying"]').setValue(true)
-    await afterSettingsDebounce()
+    await clickCalculate(w)
     const before = api.profitRequests.length
     const selector = deferred<typeof selectorOptions>()
     api.selectorHandler = () => selector.promise

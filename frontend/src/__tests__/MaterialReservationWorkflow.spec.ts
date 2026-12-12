@@ -318,6 +318,8 @@ describe('reservation edits through the real kept-alive workspace', () => {
   it('prefills cached ingredient search with one default calculation and keeps the display limit and browser history', async () => {
     const app = await open()
     await chooseScope(app, 'scope-selector', 'DISCIPLINE|Chef')
+    // reason: STORY-WEB-482 Calculate button; the arrival reuses the shown result only when it is the default, so Chef must be calculated.
+    await app.get('[data-test="profit-calculate"]').trigger('click')
     await flushPromises()
     await app.get('[data-test="max-displayed"]').setValue('7')
     await app.get('[data-test="max-displayed"]').trigger('change')

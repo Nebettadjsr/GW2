@@ -447,6 +447,7 @@ describe('App shell', () => {
       ;(maximum.element as HTMLInputElement).value = '25'
       await maximum.trigger('change')
       await open.find('[data-test="protection-toggle"]').setValue(true)
+      await open.find('[data-test="profit-calculate"]').trigger('click') // reason: STORY-WEB-482 Calculate button
       await flushPromises()
       const calculationsBefore = pathsOf('/api/crafting/profit').length
       const lastBody = () => JSON.parse(String((vi.mocked(fetch).mock.calls.filter((c) => c[0] === '/api/crafting/profit').at(-1)![1] as RequestInit).body))
