@@ -22,6 +22,8 @@ const props = defineProps<{
   syncActivity: string | null
   accountStatus: AccountStatus
   accountName: string | null
+  /** Number of tickets with a new operator answer; the envelope shows above 0. */
+  feedbackUnread: number
 }>()
 
 const emit = defineEmits<{ navigate: [id: DestinationId] }>()
@@ -39,7 +41,8 @@ const account = destinationOf('synchronization')
 const accountLabel = computed(() => {
   if (props.accountStatus === 'none') return 'Connect'
   const base = props.accountName === null ? 'Account' : `Account: ${props.accountName}`
-  return props.syncActivity === null ? base : `${base} (${props.syncActivity})`
+  const label = props.syncActivity === null ? base : `${base} (${props.syncActivity})`
+  return props.feedbackUnread > 0 ? `${label} · New reply` : label
 })
 
 function hrefOf(destination: Destination): string {
@@ -92,6 +95,12 @@ function hrefOf(destination: Destination): string {
               :class="`account-dot--${accountStatus}`"
               data-test="account-status-dot"
             />
+            <svg v-if="feedbackUnread > 0" class="account-mail" viewBox="0 0 24 24" width="14" height="14" fill="none"
+              stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" data-test="account-mail-overlay">
+              <title>New reply</title>
+              <rect x="3" y="5" width="18" height="14" rx="2" />
+              <path d="m3 7 9 6 9-6" />
+            </svg>
           </span>
           <span v-if="accountStatus === 'none'" data-test="account-connect-label">Connect</span>
           <span v-if="accountStatus !== 'none'" id="account-status-text" class="sr-only" data-test="account-status-text">Status: {{ ACCOUNT_STATUS_TEXT[accountStatus] }}</span>
@@ -113,6 +122,7 @@ function hrefOf(destination: Destination): string {
   position: absolute; top: -2px; right: -3px; width: 0.6rem; height: 0.6rem;
   border-radius: 50%; border: 1px solid var(--color-bg, #000);
 }
+.account-mail { position: absolute; bottom: -2px; left: -3px; color: var(--color-highlight); background: var(--color-bg, #000); border-radius: 2px; }
 .account-dot--current { background: var(--color-success); }
 .account-dot--running { background: var(--color-warning); animation: account-pulse 1.5s ease-in-out infinite; }
 .account-dot--problem { background: var(--color-danger); }

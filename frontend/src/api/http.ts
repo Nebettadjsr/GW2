@@ -23,9 +23,15 @@ export class ApiRequestError extends Error {
   readonly code: string
   readonly status: number | null
   readonly taskStatusUrl: string | null
+  /** Seconds the backend asks the client to wait (feedback 429), otherwise null. */
+  readonly retryAfterSeconds: number | null
 
-  constructor(message: string, code: string, status: number | null, taskStatusUrl: string | null = null) {
+  constructor(
+    message: string, code: string, status: number | null, taskStatusUrl: string | null = null,
+    retryAfterSeconds: number | null = null
+  ) {
     super(message)
+    this.retryAfterSeconds = retryAfterSeconds
     this.name = 'ApiRequestError'
     this.code = code
     this.status = status
@@ -58,6 +64,63 @@ export async function postJson<T>(path: string, body: unknown, signal?: AbortSig
     body: JSON.stringify(body),
     ...(signal === undefined ? {} : { signal })
   })
+}
+
+/** A POST whose success answer (204) has no body. */
+export async function postNoContent(path: string): Promise<void> {
+  await sendRaw(path, { method: 'POST', headers: { Accept: 'application/json' } }, () => undefined)
+}
+
+/** A DELETE whose success answer (204) has no body. */
+export async function deleteNoContent(path: string): Promise<void> {
+  await sendRaw(path, { method: 'DELETE', headers: { Accept: 'application/json' } }, () => undefined)
+}
+
+/** A multipart POST; the browser sets the Content-Type with its boundary, so none is given here. */
+export async function postForm<T>(path: string, form: FormData): Promise<T> {
+  return sendRaw(path, { method: 'POST', headers: { Accept: 'application/json' }, body: form },
+    (response) => response.json() as Promise<T>)
+}
+
+/** An authorized binary read (feedback screenshots); the caller owns the abort. */
+export async function getBlob(path: string, signal?: AbortSignal): Promise<Blob> {
+  return sendRaw(path, { method: 'GET', headers: { Accept: 'image/*' }, ...(signal === undefined ? {} : { signal }) },
+    (response) => response.blob())
+}
+
+/**
+ * One account-transport request with a custom success body: it carries the account headers, discards an
+ * answer for a replaced account and retries once after a recovered refusal, like the JSON helpers.
+ */
+async function sendRaw<T>(
+  path: string, init: RequestInit, read: (response: Response) => T | Promise<T>, mayRecover = true
+): Promise<T> {
+  const transport = accountTransport !== null && isAccountPath(path) ? accountTransport : null
+  const ticket = transport === null ? null : await transport.begin(false)
+  const attempt = ticket === null ? init
+    : { ...init, headers: { ...(init.headers as Record<string, string>), ...ticket.headers } }
+  let response: Response
+  try {
+    response = await fetch(`${API_BASE_PATH}${path}`, attempt)
+  } catch (cause) {
+    throw new ApiRequestError(`The backend could not be reached (${describeCause(cause)}).`, UNREACHABLE_CODE, null)
+  }
+  if (transport !== null && ticket !== null && !transport.isCurrent(ticket)) {
+    throw accountChanged('request was in flight')
+  }
+  if (!response.ok) {
+    const error = await toRequestError(response)
+    if (transport !== null && ticket !== null && mayRecover && !init.signal?.aborted &&
+        (await transport.recover(ticket, error)) && !init.signal?.aborted) {
+      return sendRaw(path, init, read, false)
+    }
+    throw error
+  }
+  const body = await read(response)
+  if (transport !== null && ticket !== null && !transport.isCurrent(ticket)) {
+    throw accountChanged('response was downloading')
+  }
+  return body
 }
 
 async function sendJson<T>(path: string, init: RequestInit): Promise<T> {
@@ -177,7 +240,8 @@ export async function toRequestError(response: Response): Promise<ApiRequestErro
       response.status
     )
   }
-  return new ApiRequestError(body.message, body.error, response.status, body.taskStatusUrl ?? null)
+  return new ApiRequestError(body.message, body.error, response.status, body.taskStatusUrl ?? null,
+    typeof body.retryAfterSeconds === 'number' ? body.retryAfterSeconds : null)
 }
 
 async function readStateBody<T>(response: Response): Promise<T | null> {

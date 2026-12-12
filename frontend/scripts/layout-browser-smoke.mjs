@@ -457,7 +457,7 @@ const session = createControlledAccountSession({
   calculationRoutes: ['/api/crafting/profit', '/api/crafting/discovery'],
   searchQueries: [],
   accountReadRoutes: [
-    '/api/system/status', '/api/system/status/details', '/api/account/luck',
+    '/api/account/feedback/tickets', '/api/system/status', '/api/system/status/details', '/api/account/luck',
     '/api/account/bank', '/api/account/materials', '/api/account/characters'
   ],
   publicReadRoutes: [
@@ -470,6 +470,7 @@ const session = createControlledAccountSession({
 function answerApi(context) {
   if (session.answer(context)) return
   const { url, sendJson } = context
+  if (url.pathname === '/api/account/feedback/tickets') return sendJson(200, [])
   if (url.pathname === '/api/system/status/details') {
     return sendJson(403, { error: 'FORBIDDEN', message: 'Not an owner account.' })
   }

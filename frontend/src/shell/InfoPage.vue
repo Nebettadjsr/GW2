@@ -82,7 +82,7 @@ const heading = computed(() => ({
     </template>
 
     <template v-else-if="page === 'privacy'">
-      <p class="info-page__updated">Last updated: 15 November 2026</p>
+      <p class="info-page__updated">Last updated: 12 December 2026</p>
       <section class="info-page__section" aria-labelledby="privacy-summary">
         <h2 id="privacy-summary">The short version</h2>
         <ul>
@@ -109,6 +109,7 @@ const heading = computed(() => ({
           <li><strong>When you connect:</strong> our backend sends your read-only key to ArenaNet to verify the account and fetch the game data its permissions allow. ArenaNet does not provide your email, password or payment details through this key.</li>
           <li><strong>In our database:</strong> your verified account ID; bank and material items; unlocked recipes; character names, profiles and crafting disciplines; inventory, equipment and builds; account luck; and sync/activity timestamps.</li>
           <li><strong>In your browser:</strong> the key, a session cookie, and account-specific set-aside items. The <a href="#/storage">browser storage page</a> explains each one.</li>
+          <li><strong>If you send feedback:</strong> your messages and screenshots are stored with your account ID for 90 days, and only the operator reads them. Your account name is shown to the operator only when you ask for a reply in game. Your browser and system name are saved with the message.</li>
           <li><strong>If you email us:</strong> your address, message and any details you choose to include are processed to answer your request.</li>
         </ul>
         <p>
@@ -175,6 +176,7 @@ const heading = computed(() => ({
           <li><strong>Delete cached data</strong>, in <a href="#/synchronization">Account &amp; settings</a>, deletes this account's saved database data, ends access through the app's sessions and clears its saved preferences in this browser.</li>
           <li><strong>Account caches have no automatic inactivity expiry.</strong> They remain until you delete them or the disposable cache is cleared. A refresh timestamp is not a deletion deadline. Using the app again can fetch the data again.</li>
           <li><strong>Server access expires after 15 minutes</strong> from the key check. A retained valid key can reconnect. Revoking a key at ArenaNet prevents reconnection; an already authorised session may remain valid until it expires.</li>
+          <li><strong>Feedback messages and screenshots</strong> are deleted after 90 days. Delete cached data removes them at once.</li>
           <li><strong>Contact messages</strong> are kept while needed to handle the enquiry and necessary follow-up, or for any applicable legal retention obligation.</li>
         </ul>
         <p>

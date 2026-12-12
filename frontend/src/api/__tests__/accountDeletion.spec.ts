@@ -8,6 +8,7 @@ import {
   resetAccountSession
 } from '../accountSession'
 import { getJson, installAccountTransport } from '../http'
+import { feedbackUnread } from '@/feedback/feedbackUnread'
 import { DELETION_CHANNEL } from '../accountDeletionSignal'
 import { choose } from '@/materials/__tests__/selectionFixture'
 import { useMaterialProtection, resetMaterialProtection, PREFERENCE_KEY_PREFIX } from '@/materials/materialProtectionState'
@@ -47,6 +48,13 @@ afterEach(() => {
 })
 
 describe('deleteAccountData', () => {
+  it('empties the feedback unread count (the mail overlay) after Delete cached data', async () => {
+    await connectKey('KEY')
+    feedbackUnread.value = 3
+    expect(await deleteAccountData()).toBe('deleted')
+    expect(feedbackUnread.value).toBe(0)
+  })
+
   it('on 204 removes only this GUID preference, resets locally and makes no logout request', async () => {
     window.localStorage.setItem(PREFERENCE_KEY_PREFIX + B, '{"version":1,"protectedItemIds":[2],"enabled":true}')
     await connectKey('KEY')

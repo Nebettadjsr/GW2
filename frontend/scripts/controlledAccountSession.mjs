@@ -12,6 +12,7 @@ export function createControlledAccountSession({ calculationRoutes, searchQuerie
   const methods = new Map([
     ['/api/session', 'POST'],
     ['/api/crafting/selector-options', 'GET'],
+    ['/api/account/feedback/unread', 'GET'],
     ['/api/crafting/ingredient-search', 'GET'],
     ...accountReadRoutes.map(path => [path, 'GET']),
     ...publicReadRoutes.map(path => [path, 'GET']),
@@ -105,6 +106,11 @@ export function createControlledAccountSession({ calculationRoutes, searchQuerie
       }
       if (request.headers['x-account-context'] !== accessContext) {
         return reject(401, `Missing or stale account context: ${url.pathname}`)
+      }
+      // The shell reads the unread feedback count whenever a session connects.
+      if (url.pathname === '/api/account/feedback/unread') {
+        sendJson(200, { count: 0 })
+        return true
       }
       return false
     },

@@ -4,6 +4,8 @@ import { systemApi, type SavedSourceOverview, type GlobalSystemStatus, type Owne
 import { connection } from '@/api/accountSession'
 import { ACCOUNT_CHANGED_CODE, ApiRequestError } from '@/api/http'
 import ConnectionPanel from '@/account/ConnectionPanel.vue'
+import FeedbackBox from '@/feedback/FeedbackBox.vue'
+import { refreshUnread } from '@/feedback/feedbackUnread'
 import PageHeader from '@/shell/PageHeader.vue'
 import ProfitColourSwitch from './ProfitColourSwitch.vue'
 import OwnerCatalogControl from './OwnerCatalogControl.vue'
@@ -120,6 +122,8 @@ function withdrawOwner(next: OwnerState, resetTasks: boolean): void {
   if (resetTasks) sync.resetOwnerOperations()
 }
 
+const feedbackSettled = ref(false)
+
 // A new account generation (or no connection) forgets everything of the former account immediately.
 watch(
   () => [isConnected.value, connection.generation, connection.leaseVersion] as [boolean, number, number],
@@ -130,12 +134,14 @@ watch(
     if (systemStatus.value) systemStatus.value = { ...systemStatus.value, accountOverview: undefined }
     // A renewed lease for the same account only re-discovers owner capability; ordinary data stays.
     if (generation !== previousGeneration || !connected) {
+      feedbackSettled.value = false
       systemStatus.value = null
       systemStatusError.value = null
       systemStatusLoaded.value = false
     }
     withdrawOwner('checking', false)
     if (connected) {
+      void refreshUnread()
       void loadSystemStatus()
       void loadOwnerDetails()
     }
@@ -216,6 +222,14 @@ const savedRows = computed<SavedRow[]>(() => {
 })
 
 const ownerLayout = computed(() => ownerState.value === 'owner' && !!ownerDetails.value?.accounts)
+
+// The Feedback box follows the settled owner check of this account, so a lease renewal (which briefly
+// shows 'checking') keeps the box and its draft; a new account generation starts unsettled.
+watch([ownerState, ownerLayout], ([state, layout]) => {
+  if (state !== 'checking') feedbackSettled.value = !layout
+}, { immediate: true })
+const showFeedback = computed(() =>
+  isConnected.value && (ownerState.value === 'checking' ? feedbackSettled.value : !ownerLayout.value))
 const account = computed(accountStatus)
 /** Live five-minute count: the number when complete, "≥ n" for a lower bound, "—" when unknown. */
 const activeNowText = computed(() => {
@@ -341,6 +355,7 @@ function operation(key: SyncOperationKey): SyncOperationView {
     </div>
 
     <template v-if="isConnected">
+    <FeedbackBox v-if="showFeedback" />
     <p v-if="!systemStatusLoaded" class="meta" role="status">Loading status…</p>
     <p v-else-if="systemStatusError" class="notice notice--error" role="alert">
       Status unavailable: {{ systemStatusError }}

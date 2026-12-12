@@ -23,6 +23,16 @@ describe('controlled account boundary', () => {
     expect(request('/api/crafting/ingredient-search?query=Item%20%2319698', 'GET').reply.status).toBe(400)
   })
 
+  it('answers the unread feedback count with zero, after proof and with the current context only', () => {
+    const { request } = fixture()
+    expect(request('/api/account/feedback/unread', 'GET').reply.status).toBe(401)
+    request('/api/session', 'POST', { 'x-gw2-api-key': 'synthetic-read-only-smoke-key' })
+    expect(request('/api/account/feedback/unread', 'GET', { 'x-account-context': 'stale' }).reply.status).toBe(401)
+    const answered = request('/api/account/feedback/unread', 'GET', { 'x-account-context': 'smoke-context-1' })
+    expect(answered.handled).toBe(true)
+    expect(answered.reply).toEqual({ status: 200, body: { count: 0 } })
+  })
+
   it('admits only explicitly listed account reads after proof with the current context', () => {
     const { request } = fixture({ accountReadRoutes: ['/api/account/bank', '/api/account/materials'] })
     expect(request('/api/account/bank', 'GET').reply.status).toBe(401)
