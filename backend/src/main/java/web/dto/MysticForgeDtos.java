@@ -19,7 +19,7 @@ public final class MysticForgeDtos {
                             String itemSubtype, String category, String outcome, int outputCount,
                             String expectedMean, Integer expectedMax, Integer buyUnitCopper, Integer sellUnitCopper,
                             String sourcePage, Long sourceRevision, String wikiUrl, int ingredientKinds,
-                            String rarity, String weightClass, String pathLabel, Integer materialTier,
+                            String rarity, String weightClass, String pathLabel, String pathTitle, Integer materialTier,
                             List<String> ingredientNames, List<Integer> ingredientIds, String meanSource,
                             List<Item> possibleOutputs, List<String> categoryIngredients,
                             String detailLayout, List<ExpectedAmountDto> expectedAmounts, Integer largestForgeNeed) { }
