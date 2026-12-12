@@ -134,7 +134,7 @@ final class AccountAccessHttpFixture implements AutoCloseable {
             return new AccountAccessHttp(env.getProperty("gw2.account-access.allowed-origins", ""));
         }
         @Bean AccountAccessApiController sessions(AccountAccessService access, AccountAccessHttp http) {
-            return new AccountAccessApiController(access, http);
+            return new AccountAccessApiController(access, http, null);
         }
         @Bean ScopeProbe scopeProbe(State state) { return new ScopeProbe(state); }
     }

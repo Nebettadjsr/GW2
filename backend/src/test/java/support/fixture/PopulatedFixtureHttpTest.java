@@ -149,6 +149,18 @@ class PopulatedFixtureHttpTest {
             });
         }
 
+        /**
+         * These suites assert that reads reach no external edge. Connecting a key now starts an
+         * account refresh (STORY-CRAFT-461, tested in SessionStartRefreshPostgresTest); an unreadable
+         * saved state is the production way for session start to start nothing.
+         */
+        @Bean @Primary
+        application.SessionStartRefresh noSessionStartRefresh(ScopedAccountRefreshCoordinator coordinator) {
+            return new application.SessionStartRefresh(coordinator, (scope, sources) -> {
+                throw new application.DataStoreException("session start refresh is off in this suite", null);
+            }, java.time.Duration.ofMinutes(15), java.time.Clock.systemUTC());
+        }
+
         @Bean @Primary
         GlobalDataRefreshService offlineGlobalRefresh(CraftingGraphCache cache) {
             return new GlobalDataRefreshService(new GlobalDataRefreshGateway() {

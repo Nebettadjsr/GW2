@@ -117,6 +117,15 @@ class AccountAccessRecoveryHttpTest {
     }
 
     @Test
+    void aRenewalIsNotAVisitSoItCarriesNoVisitorAndNoRefreshTask() throws Exception {
+        Proof live = f.prove();
+        f.http.perform(authorized(post("/api/session/renew"), live).header("Origin", "http://localhost")
+                        .header("X-GW2-API-Key", KEY))
+                .andExpect(status().isOk()).andExpect(jsonPath("$.visitor").value((Object) null))
+                .andExpect(jsonPath("$.refreshTaskId").value((Object) null));
+    }
+
+    @Test
     void aDifferentAccountsValidKeyCannotRenewOrRevokeTheCurrentAccount() throws Exception {
         Proof live = f.prove();
         refused(f.http.perform(authorized(post("/api/session/renew"), live).header("Origin", "http://localhost")
