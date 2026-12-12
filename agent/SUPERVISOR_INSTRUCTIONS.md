@@ -119,6 +119,12 @@ is cut smaller. Skip the check only for one-line fixes. A story that the builder
 before dispatch, not after a run hit the turn limit (two splits on 2026-12-07: generator vs runtime, capture
 code vs captured data).
 
+**Harness edits a story needs (2026-12-12).** When a story needs a change in a harness or gate file
+(`.github/`, `ArchitectureTest` allowlists, other gate tests), the supervisor makes it as an own commit in the
+story PR. Never tell the coder in the story or a builder answer that such an edit is "allowed": the harness
+discards it and the story turns red (evidence: #885, #889, #890 for #874/#875). The builder check flags such
+needs; the story then says "the supervisor adds X in this PR".
+
 **Ending a review loop (2026-12-07).** When review keeps finding one more uncovered case in the same state
 logic (three rounds on the Forge header status), the next direction asks for the whole map at once: list
 every flag, its target state and what Refresh restarts, with one table-driven test covering every row.
