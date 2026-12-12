@@ -286,7 +286,7 @@ const inventoryProblem = computed(() => {
       <p v-else-if="c.equipmentIsRetained.value && !automatic.updating.value" class="notice" data-test="equipment-retained">Showing previously saved equipment.</p>
       <p class="meta" v-if="c.refreshMessage.value" role="alert" data-test="equipment-refresh-error">{{ c.refreshMessage.value }}</p>
       <p v-if="c.refreshMessage.value || c.equipmentFailure.value || equipmentState?.state === 'UNAVAILABLE'" class="meta">
-        <a href="#/synchronization">Manage account refresh in System Status</a>
+        <a href="#/synchronization">Manage account refresh in Account &amp; settings</a>
       </p>
 
       <EquipmentPanel v-if="c.equipmentTabs.value" :tabs="c.equipmentTabs.value" :shown="c.shownTab.value" :profession="c.shownDetail.value?.profession" :shared-equipment="c.equipmentSource.value?.sharedEquipment" />
@@ -314,11 +314,11 @@ const inventoryProblem = computed(() => {
           </template>
           <template v-else-if="inventoryState?.state === 'UNAVAILABLE' && inventoryState.reason === 'LAYOUT_REFRESH_REQUIRED'">
             The saved character data needs an account refresh before inventory can be shown. Start one from
-            <a href="#/synchronization" data-test="inventory-system-status">System Status</a>, then check again.
+            <a href="#/synchronization" data-test="inventory-system-status">Account &amp; settings</a>, then check again.
           </template>
           <template v-else-if="inventoryState?.state === 'UNAVAILABLE' && inventoryState.reason === 'REFRESH_FAILED'">
             The first inventory refresh failed. Try an account refresh from
-            <a href="#/synchronization" data-test="inventory-system-status">System Status</a>, then check again.
+            <a href="#/synchronization" data-test="inventory-system-status">Account &amp; settings</a>, then check again.
           </template>
           <template v-else-if="inventoryState?.state === 'NOT_FOUND'">This character was not found. </template>
           {{ inventoryState?.message }}
@@ -330,7 +330,7 @@ const inventoryProblem = computed(() => {
         <p v-else-if="c.inventoryIsRetained.value && !automatic.updating.value" class="notice" data-test="inventory-retained">Showing previously saved inventory.</p>
         <p v-if="inventoryState?.state === 'STALE' && inventoryState.reason === 'REFRESH_FAILED'" class="notice" role="status" data-test="inventory-stale-refresh-failed">
           The latest account refresh failed{{ inventoryState.message ? ': ' + inventoryState.message : '.' }}
-          Try an account refresh from <a href="#/synchronization" data-test="inventory-system-status">System Status</a>, then
+          Try an account refresh from <a href="#/synchronization" data-test="inventory-system-status">Account &amp; settings</a>, then
           <button type="button" data-test="inventory-recheck" :disabled="c.inventoryPhase.value === 'loading'" @click="c.loadInventory(c.selectedName.value!)">check again</button>.
         </p>
         <p v-if="c.inventorySource.value?.contents === 'ALL_SLOTS_EMPTY'" class="meta" data-test="inventory-all-empty">All listed bag slots are empty.</p>

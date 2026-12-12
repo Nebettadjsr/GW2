@@ -178,7 +178,7 @@ describe('App shell', () => {
       // System Status is the account page, reached through the account icon at the end (STORY-WEB-413).
       '#/synchronization'
     ])
-    expect(open.find('.site-nav__list').text()).not.toContain('System Status')
+    expect(open.find('.site-nav__list').text()).not.toContain('Account & settings')
     // Real links, so they are reachable and operable by keyboard without any handler of ours.
     expect(links.every((link) => link.element.tagName === 'A')).toBe(true)
     expect(open.find('.skip-link').attributes('href')).toBe('#main-content')
@@ -190,10 +190,10 @@ describe('App shell', () => {
     await navigateTo(open, 'synchronization')
 
     expect(window.location.hash).toBe('#/synchronization')
-    expect(document.title).toBe('System Status · GW2 Crafting Tool · Unofficial fan project')
+    expect(document.title).toBe('Account & settings · GW2 Crafting Tool · Unofficial fan project')
     expect(currentDestination(open)).toBe('nav-synchronization')
     const heading = open.find('[data-test="page-heading"]')
-    expect(heading.text()).toBe('System Status')
+    expect(heading.text()).toBe('Account & settings')
     expect(document.activeElement).toBe(heading.element)
   })
 

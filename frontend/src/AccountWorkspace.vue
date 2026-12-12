@@ -129,7 +129,7 @@ watch(
       <template v-if="isConnecting">Checking your GW2 API key…</template>
       <template v-else>
         This page needs your Guild Wars 2 account.
-        <a href="#/synchronization" data-test="connection-needed-link">Connect an API key in System Status</a>.
+        <a href="#/synchronization" data-test="connection-needed-link">Connect an API key in Account &amp; settings</a>.
       </template>
     </p>
     </section>

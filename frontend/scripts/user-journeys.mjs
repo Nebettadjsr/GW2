@@ -207,7 +207,7 @@ async function recoveryJourney({ page, api, origin, step }) {
   assert.equal(await get(page, 'bank-slot').first().getByTestId('item-count').innerText(), '77')
   assert.equal(count(api, '/api/sync/account'), 1)
   assert.equal(await page.locator('[data-test="stale-status-failed"]').count(), 0)
-  step('real System Status recovery action and return to Bank install supplied fresh 77 without removed manual controls')
+  step('real Account & settings recovery action and return to Bank install supplied fresh 77 without removed manual controls')
 }
 
 async function isolationJourney({ page, api, origin, step }) {
@@ -422,7 +422,7 @@ async function modalResize({ page, api, origin, step }, kind) {
   assert.equal(await page.locator('dialog:modal').count(), 0)
   assert.equal(await get(page, 'api-key-input').inputValue(), 'synthetic-unsent-modal-draft')
   assert.equal(await get(page, 'disconnect').isVisible(), true)
-  assert.equal(api.calls.length, beforeResize, 'Popup resize reset/reproved/refetched the System Status screen')
+  assert.equal(api.calls.length, beforeResize, 'Popup resize reset/reproved/refetched the Account & settings screen')
   assert.equal(await page.evaluate(() => sessionStorage.getItem('gw2.apiKey')), KEY_A)
   assert.equal(api.calls.some(call => call.method === 'DELETE' || /delete/i.test(call.path)), false)
   await go(page, 'home')

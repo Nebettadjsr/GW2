@@ -172,7 +172,7 @@ const heading = computed(() => ({
         <h2 id="privacy-deletion">Storage, Disconnect &amp; deletion</h2>
         <ul>
           <li><strong>Disconnect</strong> removes the API key from the current browser tab and ends its server session. It does not erase the database cache.</li>
-          <li><strong>Delete cached data</strong>, in <a href="#/synchronization">System Status</a>, deletes this account's saved database data, ends access through the app's sessions and clears its saved preferences in this browser.</li>
+          <li><strong>Delete cached data</strong>, in <a href="#/synchronization">Account &amp; settings</a>, deletes this account's saved database data, ends access through the app's sessions and clears its saved preferences in this browser.</li>
           <li><strong>Account caches have no automatic inactivity expiry.</strong> They remain until you delete them or the disposable cache is cleared. A refresh timestamp is not a deletion deadline. Using the app again can fetch the data again.</li>
           <li><strong>Server access expires after 15 minutes</strong> from the key check. A retained valid key can reconnect. Revoking a key at ArenaNet prevents reconnection; an already authorised session may remain valid until it expires.</li>
           <li><strong>Contact messages</strong> are kept while needed to handle the enquiry and necessary follow-up, or for any applicable legal retention obligation.</li>
@@ -252,6 +252,7 @@ const heading = computed(() => ({
           <li><strong>What:</strong> <code>gw2.materialProtection.v1.&lt;account ID&gt;</code> stores set-aside Bank/Materials items and their Crafting Profit setting, separately for each account.</li>
           <li><strong>What:</strong> <code>gw2.mysticForge.settings.v1.&lt;account ID&gt;</code> stores the six Mystic Forge calculation choices (material price, use own, value own, daily cooldowns, promotions, reduce amount), separately for each account.</li>
           <li><strong>What:</strong> <code>gw2.mysticForge.favorites.v1.&lt;account ID&gt;</code> stores the Mystic Forge recipes you starred, separately for each account.</li>
+          <li><strong>What:</strong> <code>gw2.profitColours.v1</code> stores your profit colour choice for this browser, for all accounts; Delete cached data keeps it.</li>
           <li><strong>Why:</strong> to remember the selections and settings you save in this browser.</li>
           <li><strong>How long:</strong> until changed or cleared; there is no automatic expiry. Disconnect keeps them. Delete cached data clears this account's saved selections, Mystic Forge settings and favourites in this browser. Other browsers and devices keep their own copies.</li>
         </ul>

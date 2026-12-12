@@ -59,6 +59,11 @@
   --transition-fast: 140ms ease;
 }
 
+/* Profit colours choice (profitColours.ts): blue replaces green wherever the success colour is used. */
+:root[data-profit-colours="red-blue"] {
+  --color-success: #5fb0ff;
+}
+
 *,
 *::before,
 *::after {

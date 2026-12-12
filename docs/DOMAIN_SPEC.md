@@ -26,7 +26,7 @@ Implementation details such as JavaFX, PostgreSQL, Java classes, REST APIs, cont
 ### Supported browser viewport
 
 **Product Owner revision, 18 November 2026; STORY-COV-006 (#243).** This replaces the
-17 November blocking proposal. Crafting Profit, Discovery, Ecto Salvage, System Status,
+17 November blocking proposal. Crafting Profit, Discovery, Ecto Salvage, Account & settings,
 Bank, Materials and Characters use a desktop layout with a **1024 CSS pixel** baseline.
 Below that viewport width, show this informational notice above the actual tool content:
 **"This page is not optimized for mobile use. You can scroll horizontally to use the whole page."**
@@ -2247,11 +2247,11 @@ pre-release capacity-measurement programme is not a character-feature acceptance
 
 ---
 
-# 57. System Status Roles and Automatic Inventory Freshness
+# 57. Account & settings Roles and Automatic Inventory Freshness
 
 **Own-account saved-data overview (2026-11-11).** The generic status response may carry `accountOverview` for the verified session's own account only: `characters` (published character rows), `recipes` (distinct IDs in the account-wide unlock table, never global, automatic, discovered or character-only knowledge) and `materials` (`count` = distinct item IDs with positive quantity, `total` = 64-bit sum of positive quantities). Each source is included only if the live proof's grants **and** URL restrictions permit its operation, and is evaluated independently from its `account_source_state` marker and rows in one read-only REPEATABLE READ transaction: no marker = `NOT_LOADED` (stray rows ignored); marker with no rows = known zero; `CURRENT`/`STALE` uses the configured `gw2.account-data.max-age-ms` and preserves the completion time; a query failure is `UNAVAILABLE`, never zero. No Bank/inventory rows, upstream calls, writes or owner/cross-account aggregates are involved, and opening Status triggers no synchronization.
 
-System Status has an ordinary account view and an owner/admin view. Ordinary users can manage their own API-key connection, see the age/state of their account data and explicitly refresh their account sources. They may see generic shared-system health labels (for example healthy, updating or having issues), not privileged diagnostic payloads or global administration controls.
+Account & settings has an ordinary account view and an owner/admin view. Ordinary users can manage their own API-key connection, see the age/state of their account data and explicitly refresh their account sources. They may see generic shared-system health labels (for example healthy, updating or having issues), not privileged diagnostic payloads or global administration controls.
 
 Only the Product Owner's verified GW2 account may use owner administration: detailed shared-system diagnostics and explicit global refresh controls for the full GW2 item catalog, full recipe catalog and all Trading Post prices. Full TP refresh means the applicable tradable catalog, not only a requesting user's currently demanded items. Define further admin actions explicitly when requested; this does not authorize account impersonation or disclosure of other users' keys. Owner permissions apply at the backend, including direct endpoint/task/diagnostic access, not just button visibility.
 
@@ -2259,7 +2259,7 @@ Owner shared-data coverage (revised 2026-11-10): beside each full-catalog action
 
 Full-catalog semantics (Product Owner decision, 2026-11-08, STORY-STATUS-004): the owner's full item and full recipe refresh re-download the detail of **every** ID in one captured authoritative ID snapshot (`/v2/items`, `/v2/recipes`), including unchanged IDs, so in-place edits are picked up; coverage-only reconciliation is not the behavior. Items absent from the snapshot are removed after all batches validated, except those a `recipe_ingredients` row still references (kept as disposable referential metadata until a later run). Full Trading Post refresh snapshots every ID in `tp_tradeable_items` regardless of cached price age. The ordinary scheduler's cheap unchanged-ID skip and Profit/Discovery's source-scoped, ten-minute demand are unchanged.
 
-Bank, Materials and Characters must not expose manual refresh or saved-reload buttons. Show the saved account-scoped view immediately when available; retain its source timestamps internally without routine freshness paragraphs. Automatically request permitted stale sources while retaining the old view and showing a compact updating hint. Keep equipment and the inspected saved template visible throughout refresh. Replace data after successful publication; unknown task outcome is not success. On failure retain the prior view with stale/error information and direct users to System Status. Missing data triggers the initial-load path rather than a misleading empty inventory.
+Bank, Materials and Characters must not expose manual refresh or saved-reload buttons. Show the saved account-scoped view immediately when available; retain its source timestamps internally without routine freshness paragraphs. Automatically request permitted stale sources while retaining the old view and showing a compact updating hint. Keep equipment and the inspected saved template visible throughout refresh. Replace data after successful publication; unknown task outcome is not success. On failure retain the prior view with stale/error information and direct users to Account & settings. Missing data triggers the initial-load path rather than a misleading empty inventory.
 
 Navigation refreshes only page-relevant sources: Bank uses BANK; Materials uses MATERIALS;
 Characters uses CHARACTERS and required optional character details; Crafting Profit uses its
