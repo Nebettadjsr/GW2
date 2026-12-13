@@ -177,7 +177,10 @@ wall-clock time, tokens, API-equivalent cost) rendered by `summarize_claude_run.
 its base. When every changed file is Markdown outside `.github/` or lies under `docs/`, the backend,
 frontend, container smoke and coverage jobs are skipped; they cannot test a documentation change. Workflow
 checks still run, including the link check. GitHub and the merge gate count a skipped required check as
-passed. Any other file, an unknown base or a manual dispatch runs everything.
+passed. **Frontend-only or backend-only changes** (owner 2026-12-13): when every non-documentation file is
+under `frontend/`, the Maven suite is skipped; when every one is under `backend/`, Vitest is skipped; the
+container smoke runs for both, and the coverage KPI only when both suites ran. Any other file (both sides,
+workflows, Docker, scripts), an unknown base or a manual dispatch runs everything.
 
 Commands, layers and limits are in [Test strategy](../docs/TEST_STRATEGY.md); run counts stay in CI.
 Every PR also receives the native Codex review.
