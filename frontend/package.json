@@ -6,7 +6,7 @@
   "description": "Browser client for the GW2 tool backend HTTP API (see docs/ARCHITECTURE.md).",
   "scripts": {
     "dev": "vite",
-    "build": "npm run type-check && vite build",
+    "build": "npm run type-check && vite build && node scripts/prerender-home.mjs",
     "preview": "vite preview",
     "type-check": "vue-tsc --noEmit",
     "lint": "eslint . --max-warnings=0",

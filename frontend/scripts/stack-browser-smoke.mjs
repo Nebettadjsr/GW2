@@ -53,6 +53,35 @@ try {
     assert.equal(redirect.headers()['x-robots-tag'], 'noindex, nofollow')
   }
   console.log('  ok   Home is indexable at /home; both legacy URLs redirect to relative /home with noindex')
+  // STORY-WEB-489: the document itself carries the Home text, and mounting moves nothing.
+  const noScript = await browser.newContext({ javaScriptEnabled: false })
+  const plain = await noScript.newPage()
+  await plain.goto(`${origin}/home`)
+  const plainText = await plain.locator('#app').textContent({ timeout: TIMEOUT_MS }) ?? ''
+  for (const text of ['Nebet’s GW2 Crafting Tool', 'About this tool', 'How to use this app', 'GW2 beginner tips',
+    'How it all started', 'Pick your problem', 'Have fun. That is the best money tip I have.']) {
+    assert.ok(plainText.includes(text), `/home without JavaScript lacks "${text}"`)
+  }
+  assert.equal(await plain.locator('#app [style]').count(), 0, 'prerendered /home markup carries style attributes')
+  await noScript.close()
+  for (const [width, height] of [[1600, 1000], [390, 844]]) {
+    const shifts = await browser.newContext({ viewport: { width, height } })
+    const probe = await shifts.newPage()
+    await probe.addInitScript(() => {
+      window.__shift = 0
+      new PerformanceObserver((list) => {
+        for (const entry of list.getEntries()) if (!entry.hadRecentInput) window.__shift += entry.value
+      }).observe({ type: 'layout-shift', buffered: true })
+    })
+    const probeApi = []
+    probe.on('request', (request) => { if (new URL(request.url()).pathname.startsWith('/api/account/')) probeApi.push(request.url()) })
+    await probe.goto(`${origin}/home`, { waitUntil: 'networkidle' })
+    await probe.waitForTimeout(1000)
+    assert.equal(await probe.evaluate(() => window.__shift), 0, `/home shifted at ${width}x${height}`)
+    assert.deepEqual(probeApi, [], `/home requested account data at ${width}x${height}`)
+    await shifts.close()
+  }
+  console.log('  ok   /home text is in the document without JavaScript; CLS is 0 at 1600x1000 and 390x844')
   const bare = await page.request.get(`${origin}/`, { maxRedirects: 0 })
   assert.equal(bare.status(), 308, 'the bare path did not redirect permanently')
   assert.equal(bare.headers().location, '/home', 'the bare path redirected somewhere other than /home')
