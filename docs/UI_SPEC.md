@@ -209,15 +209,23 @@ Tab navigation supports Arrow keys, Home/End and visible focus, with
 proper tab/panel associations. Home and the footer information pages never require or
 restore an account connection merely to read them.
 
-The beginner guide is titled **Things I wish I knew sooner**. Explain from a player's
-questions about starting GW2, making gold and using loot; keep a personal voice, clear
-priorities and secondary caveats in side notes. Do not turn it into an exhaustive checklist,
-patronizing instructions or a guaranteed farming-profit guide. Preserve direct Product
-Owner text edits when maintaining spelling, spacing and layout. The guide has four chapters: Unidentified
-gear & salvaging, Volatile Magic & Crafting Materials, Wizard’s Vault, and Mounts, fights & fun
-(the thread: habits that stop you throwing gold away, and that it has to be fun). Each follows the
-chapter pattern of the first two: benefit heading, three bold steps with the gold bar, one real
-example, short notes, one side note and wiki links at the bottom.
+The beginner guide is titled **Gold tips for Guild Wars 2** and has no intro text below the heading
+(owner, 2026-12-13). Explain from a player's questions about starting GW2, making gold and using loot;
+keep a personal voice and follow the "No over-explaining" rule of the UX guidelines. Do not turn it into
+an exhaustive checklist, patronizing instructions or a guaranteed farming-profit guide. Preserve direct
+Product Owner text edits when maintaining spelling, spacing and layout. The guide has three chapters:
+Unidentified gear & salvaging, Volatile Magic & Crafting Materials, and Wizard’s Vault (Mounts, fights &
+fun was removed on 2026-12-13). Chapters 1 and 2 each carry one YouTube link by Guild MM (salvage kits;
+Volatile Magic to gold) as a plain outbound link with the YouTube play icon, above "Pro tip" and above
+"How I like to gather Volatile Magic"; nothing is embedded or loaded from YouTube.
+
+The Wizard’s Vault chapter: the Vault rewards screenshot at full width, then two boxes side by side,
+"Sellable gold" and "Crafting value" (not sellable), each with its gold sum, a full-width box with the
+bold season total, and a full-width box "Acclaim left over? These two never run out" (Wizard’s Box of
+Crafting Materials, Legendary Essence of Luck). Values are shown in gold, not in Acclaim, with the price
+date. Below: rows in the How to use K01 style (picture left at about 60 %, short notes right) for the
+objective-mode setting and the Laurel Merchant with a small bag-value calculation and a link to the wiki's
+Crafting Bag comparison.
 
 In Gear & salvaging, explanatory text sits left and the relevant screenshots form a smaller
 right-hand column at desktop widths; stack them on narrow screens. Gear's two screenshots

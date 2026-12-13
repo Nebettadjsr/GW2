@@ -9,8 +9,7 @@ import silverFedIcon from './images/silver-fed.webp?no-inline'
 const HABITS = [
   { id: 'loot', label: 'Unidentified gear & salvaging' },
   { id: 'gathering', label: 'Volatile Magic & Crafting Materials' },
-  { id: 'vault', label: 'Wizard’s Vault' },
-  { id: 'fun', label: 'Mounts, fights & fun' }
+  { id: 'vault', label: 'Wizard’s Vault' }
 ] as const
 type HabitId = typeof HABITS[number]['id']
 const selected = ref<HabitId>('loot')
@@ -43,12 +42,7 @@ async function advanceHabit(): Promise<void> {
 <template>
   <section class="beginner" aria-labelledby="beginner-heading">
     <header class="beginner__intro">
-      <p class="beginner__eyebrow">Guild Wars 2 beginner tips · Gold & account progress</p>
-      <h2 id="beginner-heading">Things I wish I knew sooner</h2>
-      <p>Looking for ways to <strong>make more gold in Guild Wars 2</strong>?
-      <br>Long time i felt poor in GW2. Saving for Ascended Gear took forever and affording Legendarys was unthinkable. Here is a few habits that started making a difference.
-      <br>Not Farming, No grinding the same Map/ Event over and over. Just everyday i was flushing good gold down the drain without knowing.
-      </p>
+      <h2 id="beginner-heading">Gold tips for Guild Wars 2</h2>
     </header>
 
     <nav class="beginner__chapters" aria-label="Beginner guide chapters">
@@ -93,6 +87,7 @@ async function advanceHabit(): Promise<void> {
             <GuideScreenshot name="salvage-gear" hide-caption />
           </div>
         </div>
+        <p class="beginner__video"><a href="https://www.youtube.com/watch?v=A0afyNFGPY8" target="_blank" rel="noopener noreferrer"><svg class="beginner__video-icon" viewBox="0 0 28 20" width="28" height="20" aria-hidden="true" focusable="false"><rect width="28" height="20" rx="5" fill="#FF0000"/><path d="M11 5.5v9l8-4.5z" fill="#FFFFFF"/></svg> Easier to see in game: Guild MM shows how the salvage kits work <span class="beginner__video-site">YouTube ↗</span></a></p>
         <section class="beginner__section">
           <h4>Pro tip: Right-click for bulk actions</h4>
           <div class="beginner__side-note">
@@ -152,6 +147,7 @@ async function advanceHabit(): Promise<void> {
           <a href="https://wiki.guildwars2.com/wiki/Salvage_kit" target="_blank" rel="noopener noreferrer">Salvage kits ↗</a>
           <a href="https://wiki.guildwars2.com/wiki/Glob_of_Ectoplasm" target="_blank" rel="noopener noreferrer">Ectoplasm ↗</a>
           <a href="https://wiki.guildwars2.com/wiki/Magic_Find" target="_blank" rel="noopener noreferrer">Magic Find ↗</a>
+          <a href="https://www.youtube.com/watch?v=A0afyNFGPY8" target="_blank" rel="noopener noreferrer">Video: salvage kits (Guild MM, YouTube) ↗</a>
         </footer>
       </article>
       <article v-show="selected === 'gathering'" id="beginner-gathering" class="beginner__article" aria-labelledby="beginner-gathering-title">
@@ -185,6 +181,7 @@ async function advanceHabit(): Promise<void> {
 
           <GuideScreenshot name="trophy-materials" hide-caption />
         </div>
+        <p class="beginner__video"><a href="https://www.youtube.com/watch?v=nT3L1V-IY5A" target="_blank" rel="noopener noreferrer"><svg class="beginner__video-icon" viewBox="0 0 28 20" width="28" height="20" aria-hidden="true" focusable="false"><rect width="28" height="20" rx="5" fill="#FF0000"/><path d="M11 5.5v9l8-4.5z" fill="#FFFFFF"/></svg> Easier to see in game: Guild MM shows how to turn Volatile Magic into gold <span class="beginner__video-site">YouTube ↗</span></a></p>
 
         <section class="beginner__magic-overview" aria-labelledby="beginner-magic-title">
           <div>
@@ -209,77 +206,66 @@ async function advanceHabit(): Promise<void> {
         <header class="beginner__article-heading">
           <h3 id="beginner-vault-title">Wizard’s Vault: Astral Acclaim is almost gold</h3>
         </header>
-        <p>You collect Astral Acclaim anyway, just by playing. I let it pile up for a long time. Now I spend it every season.</p>
-        <ol class="beginner__gear-steps">
-          <li><strong>Pick your game modes.</strong></li>
-          <li><strong>Do the weeklies.</strong></li>
-          <li><strong>Spend the Acclaim before the season ends.</strong></li>
-        </ol>
-        <GuideScreenshot name="vault-objectives" hide-caption />
-        <ul class="beginner__gear-notes">
-          <li>The cog in Daily and Weekly lets you choose PvE, PvP or WvW. Pick what you play anyway, and the objectives finish themselves.</li>
-          <li>About 1,300 Acclaim a week from dailies and weeklies.</li>
-          <li>At 1,300 Acclaim you stop earning. Spend before you reach it.</li>
-        </ul>
-
-        <section class="beginner__section">
-          <h4>What a season is worth in gold</h4>
-          <table class="beginner__table">
-            <thead><tr><th scope="col">Reward</th><th scope="col">Acclaim each</th><th scope="col">Limit</th><th scope="col">About</th></tr></thead>
-            <tbody>
-              <tr><th scope="row">Mystic Coin</th><td>9</td><td>60</td><td>107 gold (sell) or Forge</td></tr>
-              <tr><th scope="row">Bag of Coins (1 gold)</th><td>8</td><td>100</td><td>100 gold</td></tr>
-              <tr><th scope="row">Bag of Laurels (1 Laurel)</th><td>10</td><td>150</td><td>150 Heavy Crafting Bags ≈ 60 gold</td></tr>
-              <tr><th scope="row">Mystic Clover</th><td>60</td><td>20</td><td>for legendaries</td></tr>
-              <tr><th scope="row">Wizard’s Ascended Weapon / Armor Chest</th><td>600 / 400</td><td>1 / 3</td><td>saves crafting them</td></tr>
-            </tbody>
-          </table>
-          <p><strong>About 270 gold for under 3,000 Acclaim. That is two to three weeks of objectives.</strong></p>
-          <p class="beginner__side-note">Prices from the Trading Post, December 2026. They change.</p>
-          <GuideScreenshot name="vault-rewards" hide-caption />
-        </section>
-
-        <section class="beginner__section">
-          <h4>Laurels: the same trick as Volatile Magic</h4>
-          <p>A Laurel Merchant sells a Heavy Crafting Bag for 1 Laurel. It holds three top-tier materials. Open, sell, done. Same idea as the Trophy Shipments in chapter 2.</p>
-          <GuideScreenshot name="laurel-merchant" hide-caption />
-        </section>
-        <p class="beginner__side-note">Skins, emotes and chairs come last. They are nice, but they don’t pay for your next upgrade.</p>
+        <p>Acclaim comes in just by playing.</p>
+        <div class="beginner__vault-hero"><GuideScreenshot name="vault-rewards" hide-caption /></div>
+        <div class="beginner__value-grid">
+          <section class="beginner__value-box" aria-labelledby="vault-sellable">
+            <h4 id="vault-sellable">Sellable gold</h4>
+            <dl class="beginner__gold-list">
+              <dt>60 Mystic Coins</dt><dd>≈ 100 gold</dd>
+              <dt>100 Bags of Coins</dt><dd>100 gold</dd>
+              <dt>150 Laurels → crafting materials</dt><dd>≈ 115 gold</dd>
+              <dt class="beginner__gold-sum">Sellable</dt><dd class="beginner__gold-sum">≈ 315 gold</dd>
+            </dl>
+          </section>
+          <section class="beginner__value-box" aria-labelledby="vault-crafting">
+            <h4 id="vault-crafting">Crafting value <span>not sellable</span></h4>
+            <dl class="beginner__gold-list">
+              <dt>20 Mystic Clovers</dt><dd>≈ 150 gold</dd>
+              <dt>4 Vision Crystals</dt><dd>≈ 60 gold</dd>
+              <dt>20 Obsidian Shards</dt><dd>≈ 35 gold</dd>
+              <dt class="beginner__gold-sum">Crafting value</dt><dd class="beginner__gold-sum">≈ 245 gold</dd>
+            </dl>
+          </section>
+          <p class="beginner__value-box beginner__value-total"><span>Value gained per season</span> <strong>≈ 560 gold</strong></p>
+          <section class="beginner__value-box beginner__value-wide" aria-labelledby="vault-leftover">
+            <h4 id="vault-leftover">Acclaim left over? These two never run out</h4>
+            <dl class="beginner__gold-list">
+              <dt>Wizard’s Box of Crafting Materials <span class="beginner__gold-muted">≈ 75 silver each</span></dt><dd class="beginner__gold-muted">50 Acclaim</dd>
+              <dt>Legendary Essence of Luck <span class="beginner__gold-muted">more Magic Find, good for beginners</span></dt><dd class="beginner__gold-muted">20 Acclaim</dd>
+            </dl>
+          </section>
+        </div>
+        <p class="beginner__shot-small">Trading Post and crafting prices, December 2026. They change.</p>
+        <div class="beginner__shot-row">
+          <GuideScreenshot name="vault-objectives" hide-caption sizes="(max-width: 60rem) 100vw, 55vw" />
+          <div class="beginner__shot-notes">
+            <h4>Pick your modes</h4>
+            <p>Daily and Weekly: what you play anyway.</p>
+          </div>
+        </div>
+        <div class="beginner__shot-row">
+          <GuideScreenshot name="laurel-merchant" hide-caption sizes="(max-width: 60rem) 100vw, 55vw" />
+          <div class="beginner__shot-notes">
+            <h4>Laurels can become crafting materials</h4>
+            <p><a href="https://wiki.guildwars2.com/wiki/Crafting_Bag" target="_blank" rel="noopener noreferrer">Compare all six Crafting Bags on the wiki ↗</a></p>
+            <dl class="beginner__gold-list beginner__bag-calc">
+              <dt>T3 bag</dt><dd>≈ 79s</dd>
+              <dt>T4 bag</dt><dd>≈ 77s</dd>
+              <dt>T6 bag</dt><dd>≈ 71s</dd>
+              <dt class="beginner__gold-sum">100 Laurels → 100 bags</dt><dd class="beginner__gold-sum">≈ 77 gold</dd>
+            </dl>
+            <p class="beginner__shot-small">TP sell, 13 Dec 2026. Just from Laurels.</p>
+          </div>
+        </div>
         <footer class="beginner__sources">
           <span>For the details on the GW2 Wiki</span>
           <a href="https://wiki.guildwars2.com/wiki/Wizard%27s_Vault" target="_blank" rel="noopener noreferrer">Wizard’s Vault ↗</a>
           <a href="https://wiki.guildwars2.com/wiki/Laurel_Merchant" target="_blank" rel="noopener noreferrer">Laurel Merchant ↗</a>
-          <a href="https://wiki.guildwars2.com/wiki/Heavy_Crafting_Bag" target="_blank" rel="noopener noreferrer">Heavy Crafting Bag ↗</a>
+          <a href="https://wiki.guildwars2.com/wiki/Crafting_Bag" target="_blank" rel="noopener noreferrer">Crafting Bags ↗</a>
         </footer>
       </article>
 
-      <article v-show="selected === 'fun'" id="beginner-fun" class="beginner__article" aria-labelledby="beginner-fun-title">
-        <header class="beginner__article-heading">
-          <h3 id="beginner-fun-title">Have fun. That is the best money tip I have.</h3>
-        </header>
-        <p>If farming feels like work, you stop, and then nothing pays. In GW2 almost everyone at an event gets the reward, even if you arrive late or spend half of it on the floor. So relax and join in.</p>
-        <ol class="beginner__gear-steps">
-          <li><strong>Give every mount its own key.</strong></li>
-          <li><strong>Join the meta events.</strong></li>
-          <li><strong>Stay alive first, damage later.</strong></li>
-        </ol>
-        <GuideScreenshot name="mount-keybinds" hide-caption />
-        <ul class="beginner__gear-notes">
-          <li>Swapping to the right mount for a slope, water or a ledge, without the menu, makes getting around a game of its own.</li>
-          <li>Being there counts. A late arrival still gets the chest.</li>
-          <li>Before reviving someone, look at what downed them.</li>
-          <li>Look up a build for your class. In game, <code>/wiki</code> plus a name opens the wiki.</li>
-          <li>WvW: stay on the commander’s tag.</li>
-        </ul>
-        <GuideScreenshot name="meta-reward" hide-caption />
-        <p class="beginner__side-note">I still find the rush tiring sometimes. Treating movement as a sport made it fun.</p>
-        <footer class="beginner__sources">
-          <span>For the details on the GW2 Wiki</span>
-          <a href="https://wiki.guildwars2.com/wiki/Mount" target="_blank" rel="noopener noreferrer">Mount ↗</a>
-          <a href="https://wiki.guildwars2.com/wiki/Meta_event" target="_blank" rel="noopener noreferrer">Meta event ↗</a>
-          <a href="https://wiki.guildwars2.com/wiki/Chat_command" target="_blank" rel="noopener noreferrer">Chat command ↗</a>
-        </footer>
-      </article>
     </div>
 
     <footer class="beginner__next"><span>{{ currentIndex + 1 }} of {{ HABITS.length }}</span><button type="button" @click="advanceHabit"><template v-if="currentIndex < HABITS.length - 1">Next: {{ HABITS[currentIndex + 1]!.label }} <span aria-hidden="true">→</span></template><template v-else>Back to gold from loot <span aria-hidden="true">↑</span></template></button></footer>
@@ -314,6 +300,34 @@ async function advanceHabit(): Promise<void> {
 .beginner__kit-list > div { border-top: 1px solid var(--color-border); padding-top: var(--space-3); }
 .beginner__kit-list span { display: block; margin-bottom: var(--space-2); color: var(--color-muted); font-size: var(--text-sm); }
 .beginner__kit-list strong { font-size: var(--text-lg); }
+.beginner__vault-hero { margin-top: var(--space-5); }
+.beginner__vault-hero :deep(.guide-screenshot) { margin: 0; max-width: none !important; }
+.beginner__value-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--space-4); margin-top: var(--space-5); }
+.beginner__value-box { margin: 0; padding: var(--space-4) var(--space-5); border: 1px solid var(--color-border); border-radius: var(--radius-panel); background: var(--color-surface); }
+.beginner__value-box h4 { margin: 0 0 var(--space-3); }
+.beginner__value-box h4 span { color: var(--color-muted); font-size: var(--text-sm); font-weight: 400; }
+.beginner__value-total, .beginner__value-wide { grid-column: 1 / -1; }
+.beginner__value-total { display: flex; justify-content: space-between; align-items: baseline; font-size: var(--text-lg); font-weight: 700; }
+.beginner__value-total strong { color: var(--color-success); font-size: 1.6rem; }
+.beginner__bag-calc { margin-top: var(--space-3); }
+.beginner__shot-row { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: var(--space-6); align-items: center; margin-top: var(--space-6); }
+.beginner__shot-row :deep(.guide-screenshot) { margin: 0 0 0 12px; max-width: none !important; border-radius: var(--radius-control);
+  box-shadow: 0 0 0 12px color-mix(in srgb, var(--color-highlight) 10%, transparent), 0 10px 30px rgb(0 0 0 / 45%); }
+.beginner__shot-notes { max-width: 22rem; }
+.beginner__shot-notes p { margin: 0; }
+.beginner__shot-small { margin-top: var(--space-2) !important; color: var(--color-muted); font-size: var(--text-sm); }
+.beginner__gold-list { display: grid; grid-template-columns: 1fr auto; gap: var(--space-2) var(--space-4); margin: 0; }
+.beginner__gold-list dd { margin: 0; text-align: right; font-weight: 600; color: var(--color-success); font-variant-numeric: tabular-nums; }
+.beginner__gold-list .beginner__gold-sum { padding-top: var(--space-2); border-top: 1px solid var(--color-border); }
+.beginner__gold-list .beginner__gold-total { padding-top: var(--space-2); border-top: 2px solid var(--color-border); font-weight: 700; }
+.beginner__gold-list .beginner__gold-muted { color: var(--color-muted); font-weight: 400; }
+.beginner__gold-group { margin: var(--space-4) 0 var(--space-2); color: var(--color-muted); font-size: var(--text-sm); font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; }
+.beginner__gold-group span { text-transform: none; letter-spacing: 0; font-weight: 400; }
+.beginner__video { margin-block: var(--space-4); }
+.beginner__video a { display: inline-flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-3); padding: var(--space-2) var(--space-4); border: 1px solid var(--color-border); border-radius: var(--radius-control); color: var(--color-text); text-decoration: none; }
+.beginner__video a:hover, .beginner__video a:focus-visible { border-color: var(--color-highlight); background: var(--color-raised); }
+.beginner__video-icon { flex-shrink: 0; }
+.beginner__video-site { color: var(--color-muted); font-size: var(--text-sm); }
 .beginner__kit-name { display: flex; align-items: center; gap: var(--space-3); }
 .beginner__kit-name img { width: 36px; height: 36px; flex-shrink: 0; }
 .beginner__kit-list p { color: var(--color-muted); font-size: var(--text-sm); }
@@ -333,5 +347,6 @@ async function advanceHabit(): Promise<void> {
   .beginner__dragonfall-image { width: min(100%, 22rem); justify-self: center; }
   .beginner__image-pair, .beginner__illustrated { grid-template-columns: minmax(0, 1fr); }
   .beginner__kit-list { grid-template-columns: minmax(0, 1fr); }
+  .beginner__shot-row, .beginner__value-grid { grid-template-columns: minmax(0, 1fr); }
 }
 </style>

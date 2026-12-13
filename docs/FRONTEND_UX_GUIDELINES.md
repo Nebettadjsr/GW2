@@ -222,6 +222,8 @@ Do not add artificial delays to show an animation. Skeletons must resemble the e
 
 Normal pages should communicate what the user can do and what happened, without requiring knowledge of the backend. Keep request IDs, endpoint paths, HTTP jargon, raw state enums, debug counters and repetitive polling messages out of the normal workflow. For example, prefer “Could not load prices. Try again.” over a raw endpoint/error dump. Relevant failures and uncertain outcomes must still be visible; simplifying wording must not turn them into success. Secondary diagnostic disclosure is for genuinely useful troubleshooting, not a default panel on every page.
 
+**No over-explaining (owner, 2026-12-13).** Visible text, help and guide copy add only what the reader cannot already see. Before keeping a sentence, check it against the heading, picture, table, number or control next to it: a sentence that restates any of them is removed, and so is a step list that only renames what the page shows (the Wizard’s Vault chapter lost its three “to-dos” for this reason). Prefer one short sentence over two; a page made of a heading and one obvious sentence is not a page. Language models drift toward length (training rewards longer answers), so drafts by agents are cut with this check before review.
+
 Visual acceptance under section 8 includes loading, empty, failure and image-fallback states,
 populated desktop pages, the support notice and public-page reflow. Check consistent
 palette/type/spacing, keyboard/focus, contrast, reduced motion and layout stability. Capture
