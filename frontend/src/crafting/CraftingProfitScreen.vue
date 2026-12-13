@@ -41,8 +41,9 @@ export interface RefreshClock {
 }
 
 const props = withDefaults(
-  defineProps<{ api?: CraftingApi; refreshApi?: SyncApi; refreshClock?: RefreshClock | null }>(),
+  defineProps<{ api?: CraftingApi; refreshApi?: SyncApi; refreshClock?: RefreshClock | null; waiting?: boolean }>(),
   {
+    waiting: false,
     api: () => craftingApi,
     refreshApi: () => syncApi,
     refreshClock: null
@@ -67,9 +68,15 @@ const table = useProfitTableView(profit.rows, ingredientRecipeIds)
 useIngredientSearch(props.api, table.searchText, ingredientRecipeIds)
 const resolution = useProfitResolution(props.api)
 
-onMounted(() => {
+// While the account bootstrap runs the screen stands in its final frame, inert, and asks for nothing.
+let openRequested = false
+function openOnce(): void {
+  if (openRequested || props.waiting) return
+  openRequested = true
   void profit.open()
-})
+}
+onMounted(openOnce)
+watch(() => props.waiting, openOnce)
 
 const calculationInputs = computed<CalculationInputs | null>(() => {
   if (profit.isLoading.value || !profit.hasResult.value) return null
@@ -326,7 +333,7 @@ function onRefresh(): void {
 const staleState = computed<'idle' | 'refreshing' | 'loading' | 'failed'>(() =>
   profit.recoveryFailure.value !== null ? 'failed'
     : profit.isRecovering.value ? 'refreshing'
-      : profit.isLoading.value ? 'loading' : 'idle')
+      : profit.isLoading.value || props.waiting ? 'loading' : 'idle')
 
 /** The backend's freshness detail lines: only while a refresh runs on a pending result or after it failed. */
 const showStatusDetails = computed(() =>
@@ -345,7 +352,7 @@ function onMaximumDisplayedChange(event: Event): void {
       <!-- The shared stale-data convention; its one button is this page's refresh (the calculation is
            asked for again and the backend admits the refresh its inputs still need). -->
       <template #buttons>
-        <StaleDataStatus :state="staleState" :has-data="profit.hasResult.value" @refresh="onRefresh">
+        <StaleDataStatus :state="staleState" :has-data="profit.hasResult.value" :disabled="waiting" @refresh="onRefresh">
           <template v-if="showStatusDetails" #details>
             <ProfitRefreshStatus
               :is-recovering="profit.isRecovering.value"
@@ -363,7 +370,7 @@ function onMaximumDisplayedChange(event: Event): void {
       </template>
     </PageHeader>
 
-    <section class="controls-panel" aria-label="Crafting profit controls">
+    <section class="controls-panel" aria-label="Crafting profit controls" :inert="waiting">
       <div class="controls-grid">
         <section
           class="control-column control-column--calculation"
@@ -470,7 +477,7 @@ function onMaximumDisplayedChange(event: Event): void {
         data-test="results-region"
       >
         <p
-          v-if="profit.isLoading.value"
+          v-if="profit.isLoading.value || waiting"
           class="notice notice--info"
           role="status"
           data-test="loading"
