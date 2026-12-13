@@ -303,7 +303,8 @@ const placeholderSettings: EffectiveSettings = {
   allowDailyCrafts: false
 }
 const formSettings = computed(() => profit.settings.value ?? placeholderSettings)
-const controlsInert = computed(() => props.waiting || profit.settings.value === null)
+/** The placeholder values are not editable until the backend has answered once. */
+const settingsInert = computed(() => profit.settings.value === null || undefined)
 
 function onSettingsApplied(settings: EffectiveSettings): void {
   if (profit.settings.value === null) return
@@ -383,7 +384,7 @@ function onMaximumDisplayedChange(event: Event): void {
       </template>
     </PageHeader>
 
-    <section class="controls-panel" aria-label="Crafting profit controls" :inert="controlsInert || undefined">
+    <section class="controls-panel" aria-label="Crafting profit controls" :inert="waiting || undefined">
       <div class="controls-grid">
         <section
           class="control-column control-column--calculation"
@@ -402,6 +403,7 @@ function onMaximumDisplayedChange(event: Event): void {
 
               <ProfitSettingsForm
                 :settings="formSettings"
+                :inert="settingsInert"
                 layout-part="values"
                 @apply="onSettingsApplied"
                 @calculate="onCalculate"
@@ -411,6 +413,7 @@ function onMaximumDisplayedChange(event: Event): void {
             <div class="calculation-layout__checks">
               <ProfitSettingsForm
                 :settings="formSettings"
+                :inert="settingsInert"
                 layout-part="checks"
                 @apply="onSettingsApplied"
               >
