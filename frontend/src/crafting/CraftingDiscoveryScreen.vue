@@ -25,8 +25,7 @@ import { useIngredientSearch } from './useIngredientSearch'
 import { ref } from 'vue'
 
 /** Crafting Discovery evaluates one attempt per missing recipe for the selected character. Eligibility and all calculation inputs remain backend-owned; search and sort are view state. */
-const props = withDefaults(defineProps<{ api?: CraftingApi; refreshApi?: SyncApi; waiting?: boolean }>(), {
-  waiting: false,
+const props = withDefaults(defineProps<{ api?: CraftingApi; refreshApi?: SyncApi }>(), {
   api: () => craftingApi,
   refreshApi: () => syncApi
 })
@@ -41,15 +40,9 @@ const table = useDiscoveryTableView(discovery.rows, ingredientRecipeIds, discove
 useIngredientSearch(props.api, table.searchText, ingredientRecipeIds)
 const resolution = useDiscoveryResolution(props.api)
 
-// While the account bootstrap runs the screen stands in its final frame, inert, and asks for nothing.
-let openRequested = false
-function openOnce(): void {
-  if (openRequested || props.waiting) return
-  openRequested = true
+onMounted(() => {
   void discovery.open()
-}
-onMounted(openOnce)
-watch(() => props.waiting, openOnce)
+})
 
 /** Effective inputs echoed by the backend; detail is never calculated from browser defaults or row values. */
 const calculationInputs = computed<DiscoveryCalculationInputs | null>(() => {
@@ -167,14 +160,7 @@ function onScopeSelected(scopeOptionId: string): void {
   void discovery.selectScope(scopeOptionId)
 }
 
-/** Stands in for the settings until the first answer so the controls panel has its final size. */
-const placeholderSettings: EffectiveDiscoverySettings = { priceMode: 'INSTANT', allowDailyCrafts: false }
-const formSettings = computed(() => discovery.settings.value ?? placeholderSettings)
-/** The placeholder values are not editable until the backend has answered once. */
-const settingsInert = computed(() => discovery.settings.value === null || undefined)
-
 function onSettingsApplied(settings: EffectiveDiscoverySettings): void {
-  if (discovery.settings.value === null) return
   void discovery.applySettings(settings)
 }
 
@@ -207,7 +193,7 @@ function onRefresh(): void {
 
 /** Loading only for opening/scope/settings; the Refresh button shows the refreshing state. */
 const refreshState = computed<'idle' | 'refreshing' | 'loading' | 'failed'>(() => {
-  if (discovery.isLoading.value || props.waiting) return 'loading'
+  if (discovery.isLoading.value) return 'loading'
   if (discovery.isRefreshing.value) return 'refreshing'
   return discovery.refreshFailed.value ? 'failed' : 'idle'
 })
@@ -217,7 +203,7 @@ const refreshState = computed<'idle' | 'refreshing' | 'loading' | 'failed'>(() =
   <div class="screen">
     <PageHeader heading="Crafting Discovery">
       <template #buttons>
-        <StaleDataStatus :state="refreshState" :has-data="discovery.hasResult.value" :disabled="waiting" @refresh="onRefresh">
+        <StaleDataStatus :state="refreshState" :has-data="discovery.hasResult.value" @refresh="onRefresh">
           <template v-if="discovery.refreshNotice.value !== null" #details>
             <p data-test="discovery-refresh-notice">{{ discovery.refreshNotice.value }}</p>
           </template>
@@ -229,7 +215,7 @@ const refreshState = computed<'idle' | 'refreshing' | 'loading' | 'failed'>(() =
       </template>
     </PageHeader>
 
-    <section class="controls-panel" aria-label="Discovery controls" :inert="waiting || undefined">
+    <section class="controls-panel" aria-label="Discovery controls">
       <div class="controls-grid">
         <!-- Discovery always evaluates one craft per recipe. These are the only calculation
              controls; search affects the displayed rows, not the backend calculation. -->
@@ -245,7 +231,7 @@ const refreshState = computed<'idle' | 'refreshing' | 'loading' | 'failed'>(() =
               :selected-id="discovery.selectedScopeId.value"
               @select="onScopeSelected"
             />
-            <DiscoverySettingsForm :settings="formSettings" :inert="settingsInert" @apply="onSettingsApplied" />
+            <DiscoverySettingsForm :settings="discovery.settings.value" @apply="onSettingsApplied" />
           </div>
         </section>
 
@@ -314,7 +300,7 @@ const refreshState = computed<'idle' | 'refreshing' | 'loading' | 'failed'>(() =
           is none while still looking would state something nothing has established.
         -->
         <p
-          v-if="discovery.isLoading.value || waiting"
+          v-if="discovery.isLoading.value"
           class="notice notice--info"
           role="status"
           data-test="discovery-loading"

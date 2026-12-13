@@ -159,7 +159,13 @@ watch(
     </section>
 
     <template v-if="isConnected">
-    <p v-if="onCraftingPage && bootstrap.phase.value === 'failed'" class="account-bootstrap account-bootstrap--failed" role="alert" data-test="bootstrap-failed">
+    <template v-if="onCraftingPage && bootstrap.phase.value === 'syncing'">
+<PageHeader :heading="route.current.value.label">
+        <template #buttons><StaleDataStatus state="idle" :has-data="false" :disabled="true" /></template>
+      </PageHeader>
+      <p class="account-bootstrap" role="status" data-test="bootstrap-syncing">Loading crafting data…</p>
+    </template>
+    <p v-else-if="onCraftingPage && bootstrap.phase.value === 'failed'" class="account-bootstrap account-bootstrap--failed" role="alert" data-test="bootstrap-failed">
       {{ bootstrap.error.value }}
       <button type="button" @click="bootstrap.run()">Try again</button>
     </p>
@@ -175,11 +181,11 @@ watch(
       (STORY-WEB-003).
     -->
     <KeepAlive>
-      <CraftingProfitScreen v-if="route.current.value.id === 'crafting'" :waiting="!craftingReady" />
+      <CraftingProfitScreen v-if="route.current.value.id === 'crafting' && craftingReady" />
     </KeepAlive>
 
     <KeepAlive>
-      <CraftingDiscoveryScreen v-if="route.current.value.id === 'discovery'" :waiting="!craftingReady" />
+      <CraftingDiscoveryScreen v-if="route.current.value.id === 'discovery' && craftingReady" />
     </KeepAlive>
 
     <!-- Mystic Forge keeps its list state, scroll and open project while the user visits another page. -->

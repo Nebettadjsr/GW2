@@ -340,10 +340,6 @@ h1,
   display: grid;
   gap: var(--space-5);
   align-items: start;
-  /* Reserve one viewport (STORY-WEB-490): the footer stays below the fold while results load, so it
-     does not jump when they arrive. A minimum only, so long results are never clipped. */
-  min-height: 100vh;
-  align-content: start;
 }
 
 @media (min-width: 64rem) {

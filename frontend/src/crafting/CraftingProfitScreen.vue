@@ -41,9 +41,8 @@ export interface RefreshClock {
 }
 
 const props = withDefaults(
-  defineProps<{ api?: CraftingApi; refreshApi?: SyncApi; refreshClock?: RefreshClock | null; waiting?: boolean }>(),
+  defineProps<{ api?: CraftingApi; refreshApi?: SyncApi; refreshClock?: RefreshClock | null }>(),
   {
-    waiting: false,
     api: () => craftingApi,
     refreshApi: () => syncApi,
     refreshClock: null
@@ -68,15 +67,9 @@ const table = useProfitTableView(profit.rows, ingredientRecipeIds)
 useIngredientSearch(props.api, table.searchText, ingredientRecipeIds)
 const resolution = useProfitResolution(props.api)
 
-// While the account bootstrap runs the screen stands in its final frame, inert, and asks for nothing.
-let openRequested = false
-function openOnce(): void {
-  if (openRequested || props.waiting) return
-  openRequested = true
+onMounted(() => {
   void profit.open()
-}
-onMounted(openOnce)
-watch(() => props.waiting, openOnce)
+})
 
 const calculationInputs = computed<CalculationInputs | null>(() => {
   if (profit.isLoading.value || !profit.hasResult.value) return null
@@ -293,21 +286,7 @@ function onScopeSelected(scopeOptionId: string): void {
   void profit.selectScope(scopeOptionId)
 }
 
-/** Stands in for the settings until the first answer so the controls panel has its final size. */
-const placeholderSettings: EffectiveSettings = {
-  useOwnMats: true,
-  allowBuying: true,
-  maxBuyCopper: 0,
-  listingSell: false,
-  listingBuy: false,
-  allowDailyCrafts: false
-}
-const formSettings = computed(() => profit.settings.value ?? placeholderSettings)
-/** The placeholder values are not editable until the backend has answered once. */
-const settingsInert = computed(() => profit.settings.value === null || undefined)
-
 function onSettingsApplied(settings: EffectiveSettings): void {
-  if (profit.settings.value === null) return
   void profit.applySettings(settings)
 }
 
@@ -347,7 +326,7 @@ function onRefresh(): void {
 const staleState = computed<'idle' | 'refreshing' | 'loading' | 'failed'>(() =>
   profit.recoveryFailure.value !== null ? 'failed'
     : profit.isRecovering.value ? 'refreshing'
-      : profit.isLoading.value || props.waiting ? 'loading' : 'idle')
+      : profit.isLoading.value ? 'loading' : 'idle')
 
 /** The backend's freshness detail lines: only while a refresh runs on a pending result or after it failed. */
 const showStatusDetails = computed(() =>
@@ -366,7 +345,7 @@ function onMaximumDisplayedChange(event: Event): void {
       <!-- The shared stale-data convention; its one button is this page's refresh (the calculation is
            asked for again and the backend admits the refresh its inputs still need). -->
       <template #buttons>
-        <StaleDataStatus :state="staleState" :has-data="profit.hasResult.value" :disabled="waiting" @refresh="onRefresh">
+        <StaleDataStatus :state="staleState" :has-data="profit.hasResult.value" @refresh="onRefresh">
           <template v-if="showStatusDetails" #details>
             <ProfitRefreshStatus
               :is-recovering="profit.isRecovering.value"
@@ -384,7 +363,7 @@ function onMaximumDisplayedChange(event: Event): void {
       </template>
     </PageHeader>
 
-    <section class="controls-panel" aria-label="Crafting profit controls" :inert="waiting || undefined">
+    <section class="controls-panel" aria-label="Crafting profit controls">
       <div class="controls-grid">
         <section
           class="control-column control-column--calculation"
@@ -402,8 +381,7 @@ function onMaximumDisplayedChange(event: Event): void {
               />
 
               <ProfitSettingsForm
-                :settings="formSettings"
-                :inert="settingsInert"
+                :settings="profit.settings.value"
                 layout-part="values"
                 @apply="onSettingsApplied"
                 @calculate="onCalculate"
@@ -412,8 +390,7 @@ function onMaximumDisplayedChange(event: Event): void {
 
             <div class="calculation-layout__checks">
               <ProfitSettingsForm
-                :settings="formSettings"
-                :inert="settingsInert"
+                :settings="profit.settings.value"
                 layout-part="checks"
                 @apply="onSettingsApplied"
               >
@@ -425,10 +402,11 @@ function onMaximumDisplayedChange(event: Event): void {
           </div>
 
           <button
+            v-if="profit.settings.value !== null"
             type="button"
             class="button--primary calculate-button"
             data-test="profit-calculate"
-            :disabled="profit.settings.value === null || !profit.hasPendingChanges.value || profit.isLoading.value"
+            :disabled="!profit.hasPendingChanges.value || profit.isLoading.value"
             :aria-busy="profit.isLoading.value"
             @click="onCalculate"
           >
@@ -492,7 +470,7 @@ function onMaximumDisplayedChange(event: Event): void {
         data-test="results-region"
       >
         <p
-          v-if="profit.isLoading.value || waiting"
+          v-if="profit.isLoading.value"
           class="notice notice--info"
           role="status"
           data-test="loading"
