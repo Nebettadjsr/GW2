@@ -45,7 +45,7 @@ describe('beginner tips chapters', () => {
     // Owner 2026-12-13: the rewards show the gold they bring (sellable and crafting value), not the Acclaim they cost.
     expect(vault.findAll('.beginner__value-box h4').map(h => h.text())).toEqual(
       ['Sellable gold', 'Crafting value not sellable', 'Acclaim left over? These two never run out'])
-    expect(vault.get('.beginner__value-total').text()).toBe('Value gained per season ≈ 550 gold')
+    expect(vault.get('.beginner__value-total').text()).toBe('Value gained per season ≈ 560 gold')
     expect(vault.findAll('.beginner__sources a').map(a => a.text())).toEqual(['Wizard’s Vault ↗', 'Laurel Merchant ↗', 'Crafting Bags ↗'])
   })
 
