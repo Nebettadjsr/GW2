@@ -28,6 +28,11 @@ import teachMeSmallThumbnail from './images/teach-me-small-320.webp?no-inline'
 import teachMeBig from './images/teach-me-big.webp?no-inline'
 import teachMeBigSmall from './images/teach-me-big-640.webp?no-inline'
 import teachMeBigMedium from './images/teach-me-big-1280.webp?no-inline'
+import vaultObjectives from './images/vault-objectives.webp?no-inline'
+import vaultRewards from './images/vault-rewards.webp?no-inline'
+import vaultRewardsMedium from './images/vault-rewards-960.webp?no-inline'
+import laurelMerchant from './images/laurel-merchant.webp?no-inline'
+import laurelMerchantSmall from './images/laurel-merchant-480.webp?no-inline'
 
 export type GuideScreenshotId =
   | 'identify-gear' | 'loot-prices' | 'salvage-gear' | 'consume-luck'
@@ -37,15 +42,10 @@ export type GuideScreenshotId =
   | 'gathering-magic' | 'dragonfall-map'
   | 'gold-crafting' | 'rune-list' | 'necro-rune-craft' | 'necro-rune-sell'
   | 'teach-me-small' | 'teach-me-big'
-  | 'mount-keybinds' | 'meta-reward' | 'laurel-merchant'
+  | 'laurel-merchant'
 
 /** What each not-yet-supplied picture shows and its size; used for the reserved frame while it is missing. */
 export const guideShotPlans: Partial<Record<GuideScreenshotId, { what: string; width: number; height: number }>> = {
-  'vault-objectives': { what: 'Wizard’s Vault → Weekly, cog menu open with PvE / PvP / WvW', width: 960, height: 540 },
-  'vault-rewards': { what: 'Wizard’s Vault → Rewards, Mystic Coin, Bag of Coins and Bag of Laurels with their limits', width: 960, height: 540 },
-  'laurel-merchant': { what: 'Laurel Merchant window with the Heavy Crafting Bag', width: 960, height: 540 },
-  'mount-keybinds': { what: 'Options → Control Options → Mounts with own keys per mount', width: 960, height: 540 },
-  'meta-reward': { what: 'Reward chest or loot window after a meta event (e.g. Dragonfall)', width: 960, height: 540 }
 }
 
 interface GuideScreenshot {
@@ -67,6 +67,23 @@ const necroRuneScreenshot: GuideScreenshot = {
 // Owner-supplied landing-page images; game attribution is in the site footer.
 // Unfilled positions with a plan render a labelled frame (guideShotPlans) until the image is supplied.
 export const guideScreenshots: Partial<Record<GuideScreenshotId, GuideScreenshot>> = {
+  'vault-objectives': {
+    src: vaultObjectives, width: 897, height: 639,
+    alt: 'Wizard’s Vault objective settings: Daily and Weekly with PvE and WvW ticked, PvP unticked.',
+    caption: 'Choosing the game modes for daily and weekly objectives.'
+  },
+  'vault-rewards': {
+    src: vaultRewards, srcset: `${vaultRewardsMedium} 960w, ${vaultRewards} 1733w`,
+    width: 1733, height: 1286,
+    alt: 'Wizard’s Vault rewards: Mystic Coin 9, Bag of Coins 8, Bag of Laurels 10, Mystic Clover 60 Astral Acclaim, each with its limit.',
+    caption: 'Wizard’s Vault rewards with their Acclaim prices and limits.'
+  },
+  'laurel-merchant': {
+    src: laurelMerchant, srcset: `${laurelMerchantSmall} 480w, ${laurelMerchant} 1056w`,
+    width: 1056, height: 1257,
+    alt: 'Laurel Merchant list with the Tiny to Heavy Crafting Bags for 1 Laurel each.',
+    caption: 'Crafting Bags at the Laurel Merchant.'
+  },
   'gold-crafting': {
     src: goldCrafting, srcset: `${goldCraftingSmall} 640w, ${goldCraftingMedium} 960w, ${goldCrafting} 1774w`,
     width: 1774, height: 887,
