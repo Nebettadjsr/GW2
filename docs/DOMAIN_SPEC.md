@@ -2296,7 +2296,9 @@ Visitor counts (owner decision, 2026-12-13): the edge passes each request's addr
 over a local socket to a counter that keeps only an HMAC of the address (IPv6 by its /64) with a random
 salt held in memory and replaced at 00:00 UTC, plus the country from a local DB-IP Lite database. Once a
 minute it saves distinct people (a browser-like name that loaded the app script) and bots for that minute and since midnight, and the
-countries since midnight; no address, hash or salt is written. The privacy page states this.
+countries since midnight; no address, hash or salt is written. The privacy page states this. The counter is an operator
+host service at the edge (like the VM health collector), not part of this repository; the repository only carries the
+privacy text.
 
 The request history (counts, failures, latency) is read from the server's activity files by
 the operator's own tooling, not through the application. VM health and database size come
@@ -2463,9 +2465,8 @@ removed images, so the player sees it. Deleting a ticket (player or operator), t
 Home is the default landing page at `/home`; legacy `/welcome` links redirect there. It welcomes players, explains who the
 tools are for, outlines the available features and account-to-crafting workflow, and
 offers personal GW2 beginner tips. The guide is an approachable account of useful
-experiences, not an exhaustive game manual or a promised gold-per-hour farming route. It has four
-chapters (loot, Volatile Magic, Wizard’s Vault, and mounts/fights/fun); pictures not yet supplied show
-labelled placeholder frames.
+experiences, not an exhaustive game manual or a promised gold-per-hour farming route. It has three
+chapters (loot, Volatile Magic, Wizard’s Vault; owner decision 2026-12-13).
 Its reading tabs and screenshot layout follow `UI_SPEC.md` section 5.
 
 Home and the footer's Legal notice, Privacy and Cookies & browser storage pages are

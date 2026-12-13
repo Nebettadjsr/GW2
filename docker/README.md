@@ -88,8 +88,9 @@ The frontend defaults to `X-Robots-Tag: noindex, nofollow` (including errors and
 `index.html` carries the matching meta tag. Home has one separate public HTML
 entry, `welcome.html`, served at `/home`. Its successful/cached responses and HTML metadata allow
 indexing; errors remain noindex. Legacy `/welcome` and `/welcome.html` requests redirect to `/home`.
-`robots.txt` denies all paths except `/home` and `/assets/`, the resources needed to render it.
-Assets themselves retain their noindex response header. No sitemap is published. Tool/hash pages
+The bare path `/` redirects (308) to `/home`. `robots.txt` allows `/$`, `/home$`, `/assets/`,
+`/og-home.png$` and `/sitemap.xml$` and denies everything else; it names the sitemap. `/sitemap.xml`
+lists only `/home`; other `/sitemap*.xml` paths are 404. Assets keep their noindex response header. Tool/hash pages
 and the legal/privacy/storage pages remain excluded.
 
 The public Oracle deployment applies the same successful-Welcome-only exception at its HTTPS edge;
