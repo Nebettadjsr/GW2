@@ -128,6 +128,8 @@ same number of stories before it:
 | 2026-12-04 | Leaving a page while work runs (KeepAlive deactivation, abandoned recovery, cached reuse) | #580, #582, #606, #615, #616: about 10 findings | Step 1 (rework directions) | Skill candidate: a section in `boundary-review` rather than a new skill; RED with #582 and #606 first |
 | 2026-12-04 | Criterion says "every"/"all" but only some places done | #578, #600, #603, #604 | Step 2 (rule in `CLAUDE.md`, 2026-12-04) | Watch |
 | 2026-12-04 | Turn limit reached | #555, #584, #646 (3 of 99 runs) | Step 1 (narrowed directions, recovery) | Watch; supervisor splits stories that touch many pages |
+| 2026-12-13 | Late answer or pending action applied to the wrong selection/draft (async state not scoped to what it was started for) | Frontend: #896 (4 findings), #897 (2), #910 (2), #892, #807 (4); backend locking: #888 (6), #893 (2), #887 (3): 8 PRs, 8 stories in 7 days | Step 1 (rework directions; several edge races rejected with a reason under the review-loop rule) | Watch: extends the 2026-12-04 "leaving a page while work runs" row; if it repeats next week, add a "request identity" step to `boundary-review` (RED/GREEN per section 5), not a new skill |
+| 2026-12-13 | Frontend consumes a field the backend does not supply yet (P1 "supply X through the backend first") | #781, #856, #872: 3 PRs, 3 stories | Step 1 (story cut: backend story first, frontend after) | Watch; supervisor builder check names the backend field and its DTO before a frontend story is released |
 
 ## 8. Weekly review
 
