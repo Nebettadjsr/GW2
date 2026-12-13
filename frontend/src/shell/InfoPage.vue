@@ -198,7 +198,7 @@ const heading = computed(() => ({
           To count visitors, the server turns each IP address at once into a one-way code, using a random
           key that exists only in memory and is replaced every day at midnight (UTC), and looks up only the
           country in a local database. Saved are the number of distinct codes per minute and per day, split
-          into people and bots by the browser name, and the number of visitors per country. The IP address
+          into people and bots by the browser name and whether the page’s scripts were loaded, and the number of visitors per country. The IP address
           itself is never stored.
         </p>
         <details>
