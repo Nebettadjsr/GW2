@@ -2295,7 +2295,7 @@ distinct foreground accounts are not exported.
 Visitor counts (owner decision, 2026-12-13): the edge passes each request's address and browser name
 over a local socket to a counter that keeps only an HMAC of the address (IPv6 by its /64) with a random
 salt held in memory and replaced at 00:00 UTC, plus the country from a local DB-IP Lite database. Once a
-minute it saves distinct people and bots (by browser name) for that minute and since midnight, and the
+minute it saves distinct people (a browser-like name that loaded the app script) and bots for that minute and since midnight, and the
 countries since midnight; no address, hash or salt is written. The privacy page states this.
 
 The request history (counts, failures, latency) is read from the server's activity files by
