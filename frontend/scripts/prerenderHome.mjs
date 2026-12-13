@@ -32,12 +32,22 @@ export function externalizeInlineStyles(html) {
   return { markup, css: [...rules.values()].join('\n') + '\n' }
 }
 
-/** Puts the rendered markup into the empty `#app` and links the generated stylesheet. */
-export function injectPrerender(welcomeHtml, markup, stylesheetHref) {
+/**
+ * Render-blocking guard (a same-origin file, because the CSP forbids inline scripts). Tool bookmarks
+ * such as `/#/crafting` are served this document, so a `#/...` hash marks `<html>`; the stylesheet then
+ * keeps the prerendered Home hidden until the app mounts and replaces it. Home itself has no such hash.
+ */
+export const GUARD_SCRIPT = "if (location.hash.indexOf('#/') === 0) document.documentElement.className += ' tool-route';\n"
+
+/** The rule that hides the prerendered Home for a tool bookmark; `display: contents` keeps the wrapper out of layout. */
+export const GUARD_CSS = '.prerendered-home{display:contents}\nhtml.tool-route .prerendered-home{display:none}\n'
+
+/** Puts the rendered markup into the empty `#app` and links the generated stylesheet and guard. */
+export function injectPrerender(welcomeHtml, markup, stylesheetHref, guardHref) {
   const empty = '<div id="app"></div>'
   if (!welcomeHtml.includes(empty)) throw new Error('welcome.html has no empty #app to prerender into')
   const link = `<link rel="stylesheet" crossorigin href="${stylesheetHref}">`
   return welcomeHtml
-    .replace(empty, `<div id="app">${markup}</div>`)
-    .replace('</head>', `    ${link}\n  </head>`)
+    .replace(empty, `<div id="app"><div class="prerendered-home">${markup}</div></div>`)
+    .replace('</head>', `    ${link}\n    <script src="${guardHref}"></script>\n  </head>`)
 }

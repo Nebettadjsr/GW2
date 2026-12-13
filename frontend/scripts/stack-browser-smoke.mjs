@@ -82,6 +82,34 @@ try {
     await shifts.close()
   }
   console.log('  ok   /home text is in the document without JavaScript; CLS is 0 at 1600x1000 and 390x844')
+  // Tool bookmarks are served the same document: Home must never be visible before the tool opens.
+  for (const [width, height] of [[1600, 1000], [390, 844]]) {
+    for (const [hash, heading] of [['crafting', 'Crafting Profit'], ['bank', 'Bank'], ['legal', 'Legal notice']]) {
+      const context = await browser.newContext({ viewport: { width, height } })
+      const probe = await context.newPage()
+      await probe.addInitScript(() => {
+        window.__shift = 0
+        window.__homeSeen = false
+        new PerformanceObserver((list) => {
+          for (const entry of list.getEntries()) if (!entry.hadRecentInput) window.__shift += entry.value
+        }).observe({ type: 'layout-shift', buffered: true })
+        const check = () => {
+          const home = document.querySelector('.prerendered-home h1, #app [data-test="home-screen"]')
+          if (home !== null && home.getClientRects().length > 0) window.__homeSeen = true
+        }
+        new MutationObserver(check).observe(document, { childList: true, subtree: true })
+        document.addEventListener('DOMContentLoaded', check)
+        requestAnimationFrame(function frame() { check(); requestAnimationFrame(frame) })
+      })
+      await probe.goto(`${origin}/#/${hash}`, { waitUntil: 'networkidle' })
+      await probe.getByRole('heading', { level: 1, name: heading }).waitFor({ timeout: TIMEOUT_MS })
+      await probe.waitForTimeout(500)
+      assert.equal(await probe.evaluate(() => window.__homeSeen), false, `/#/${hash} showed Home at ${width}x${height}`)
+      assert.ok(await probe.evaluate(() => window.__shift) <= 0.01, `/#/${hash} shifted at ${width}x${height}`)
+      await context.close()
+    }
+  }
+  console.log('  ok   tool bookmarks (/#/crafting, /#/bank, /#/legal) never show Home and shift at most 0.01')
   const bare = await page.request.get(`${origin}/`, { maxRedirects: 0 })
   assert.equal(bare.status(), 308, 'the bare path did not redirect permanently')
   assert.equal(bare.headers().location, '/home', 'the bare path redirected somewhere other than /home')

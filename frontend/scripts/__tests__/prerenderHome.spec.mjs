@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { renderHome } from '../../src/prerender'
-import { externalizeInlineStyles, injectPrerender } from '../prerenderHome.mjs'
+import { externalizeInlineStyles, GUARD_CSS, GUARD_SCRIPT, injectPrerender } from '../prerenderHome.mjs'
 
 describe('externalizeInlineStyles', () => {
   it('turns a style attribute into a class with an !important rule', () => {
@@ -45,12 +45,30 @@ describe('injectPrerender', () => {
   const welcome = '<html><head></head><body><div id="app"></div></body></html>'
 
   it('fills #app and links the stylesheet', () => {
-    const html = injectPrerender(welcome, '<main>x</main>', '/assets/p.css')
-    expect(html).toContain('<div id="app"><main>x</main></div>')
+    const html = injectPrerender(welcome, '<main>x</main>', '/assets/p.css', '/assets/g.js')
+    expect(html).toContain('<div id="app"><div class="prerendered-home"><main>x</main></div></div>')
+    expect(html).toContain('<script src="/assets/g.js"></script>')
     expect(html).toContain('<link rel="stylesheet" crossorigin href="/assets/p.css">')
   })
 
   it('fails loudly when #app is not empty or missing', () => {
-    expect(() => injectPrerender('<div id="app">x</div>', '', '/a.css')).toThrow(/empty #app/)
+    expect(() => injectPrerender('<div id="app">x</div>', '', '/a.css', '/g.js')).toThrow(/empty #app/)
+  })
+})
+
+describe('the tool-bookmark guard', () => {
+  function tagged(hash) {
+    const doc = { documentElement: { className: '' } }
+    new Function('location', 'document', GUARD_SCRIPT)({ hash }, doc)
+    return doc.documentElement.className.includes('tool-route')
+  }
+
+  it('marks tool and info hashes but not Home', () => {
+    expect(['#/crafting', '#/bank', '#/legal'].every(tagged)).toBe(true)
+    expect(['', '#main-content'].some(tagged)).toBe(false)
+  })
+
+  it('hides only the prerendered wrapper under the marker', () => {
+    expect(GUARD_CSS).toContain('html.tool-route .prerendered-home{display:none}')
   })
 })

@@ -10,7 +10,7 @@ import { join, resolve } from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
 import vue from '@vitejs/plugin-vue'
 import { build } from 'vite'
-import { externalizeInlineStyles, injectPrerender } from './prerenderHome.mjs'
+import { externalizeInlineStyles, GUARD_CSS, GUARD_SCRIPT, injectPrerender } from './prerenderHome.mjs'
 
 const root = resolve(fileURLToPath(new URL('..', import.meta.url)))
 const dist = join(root, 'dist')
@@ -29,11 +29,14 @@ try {
   })
   const { renderHome } = await import(pathToFileURL(join(work, 'prerender.js')).href)
   const { markup, css } = externalizeInlineStyles(await renderHome())
-  const hash = createHash('sha256').update(css).digest('hex').slice(0, 8)
+  const stylesheetCss = css + GUARD_CSS
+  const hash = createHash('sha256').update(stylesheetCss + GUARD_SCRIPT).digest('hex').slice(0, 8)
   const stylesheet = `home-prerender-${hash}.css`
-  await writeFile(join(dist, 'assets', stylesheet), css)
+  await writeFile(join(dist, 'assets', stylesheet), stylesheetCss)
+  const guard = `home-guard-${hash}.js`
+  await writeFile(join(dist, 'assets', guard), GUARD_SCRIPT)
   const welcome = join(dist, 'welcome.html')
-  await writeFile(welcome, injectPrerender(await readFile(welcome, 'utf8'), markup, `/assets/${stylesheet}`))
+  await writeFile(welcome, injectPrerender(await readFile(welcome, 'utf8'), markup, `/assets/${stylesheet}`, `/assets/${guard}`))
 } finally {
   await rm(work, { recursive: true, force: true })
 }

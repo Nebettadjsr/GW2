@@ -99,7 +99,9 @@ renders the Home components (header, hero, tab bar, all three panels, footer) in
 `#app`, so the `/home` document contains the Home text without JavaScript; the page then mounts as
 before. Inline `style` attributes of that markup (hidden panels, screenshot widths) are replaced by
 classes in a generated `assets/home-prerender-*.css`, because the CSP blocks inline styles. `index.html`
-is unchanged. Only successful canonical `/home` responses
+is unchanged. Tool bookmarks (`/#/crafting`) are served the same document, so a render-blocking
+same-origin `assets/home-guard-*.js` marks `<html>` for a `#/...` hash and the generated stylesheet hides
+the prerendered Home (`.prerendered-home`, otherwise `display: contents`) until the app mounts. Only successful canonical `/home` responses
 (200/206/304) permit `index, follow`. Errors, redirects, tools, legal/privacy/storage, APIs and
 assets remain `noindex, nofollow`. Legacy `/welcome` and `/welcome.html` and the bare path `/` redirect (308) to `/home`; a tool
 bookmark such as `/#/crafting` keeps its fragment through the redirect and the tool shell restores
