@@ -81,6 +81,17 @@ const onSystemStatus = computed(() => route.current.value.id === 'synchronizatio
 const onCraftingPage = computed(() => ['crafting', 'discovery'].includes(route.current.value.id))
 const craftingReady = computed(() => !['checking', 'syncing'].includes(bootstrap.phase.value))
 
+// A successful "Try again" (failed -> checking -> ready) reloads the crafting screens once; navigation never does.
+const reloadKey = ref(0)
+let retriedAfterFailure = false
+watch(() => bootstrap.phase.value, (phase, previous) => {
+  if (previous === 'failed' && phase === 'checking') retriedAfterFailure = true
+  else if (phase === 'ready' && retriedAfterFailure) {
+    retriedAfterFailure = false
+    reloadKey.value += 1
+  }
+})
+
 // Only crafting needs these combined inputs on first use. Other pages recover their own sources.
 watch(() => isConnected.value && onCraftingPage.value, needed => {
   if (needed) void bootstrap.run()
@@ -175,11 +186,11 @@ watch(
       (STORY-WEB-003).
     -->
     <KeepAlive>
-      <CraftingProfitScreen v-if="route.current.value.id === 'crafting'" :waiting="!craftingReady" />
+      <CraftingProfitScreen v-if="route.current.value.id === 'crafting'" :waiting="!craftingReady" :reload-key="reloadKey" />
     </KeepAlive>
 
     <KeepAlive>
-      <CraftingDiscoveryScreen v-if="route.current.value.id === 'discovery'" :waiting="!craftingReady" />
+      <CraftingDiscoveryScreen v-if="route.current.value.id === 'discovery'" :waiting="!craftingReady" :reload-key="reloadKey" />
     </KeepAlive>
 
     <!-- Mystic Forge keeps its list state, scroll and open project while the user visits another page. -->

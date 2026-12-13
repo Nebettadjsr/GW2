@@ -25,8 +25,9 @@ import { useIngredientSearch } from './useIngredientSearch'
 import { ref } from 'vue'
 
 /** Crafting Discovery evaluates one attempt per missing recipe for the selected character. Eligibility and all calculation inputs remain backend-owned; search and sort are view state. */
-const props = withDefaults(defineProps<{ api?: CraftingApi; refreshApi?: SyncApi; waiting?: boolean }>(), {
+const props = withDefaults(defineProps<{ api?: CraftingApi; refreshApi?: SyncApi; waiting?: boolean; reloadKey?: number }>(), {
   waiting: false,
+  reloadKey: 0,
   api: () => craftingApi,
   refreshApi: () => syncApi
 })
@@ -49,11 +50,9 @@ function openOnce(): void {
   void discovery.open()
 }
 onMounted(openOnce)
-// A new bootstrap pass (for example "Try again" after a failure) re-arms the one load that follows it.
-watch(() => props.waiting, (waiting) => {
-  if (waiting) openRequested = false
-  else openOnce()
-})
+watch(() => props.waiting, openOnce)
+// "Try again" after a failed bootstrap: the one load that follows the successful retry.
+watch(() => props.reloadKey, () => { void discovery.open() })
 
 /** Effective inputs echoed by the backend; detail is never calculated from browser defaults or row values. */
 const calculationInputs = computed<DiscoveryCalculationInputs | null>(() => {

@@ -83,7 +83,10 @@ describe('crafting screens after a bootstrap retry', () => {
     await w.setProps({ waiting: true }) // Try again
     await flushPromises()
     expect(api.profitRequests).toHaveLength(1)
-    await w.setProps({ waiting: false }) // bootstrap succeeded
+    await w.setProps({ waiting: false }) // waiting alone (navigation, activation) never reloads
+    await flushPromises()
+    expect(api.profitRequests).toHaveLength(1)
+    await w.setProps({ reloadKey: 1 }) // the workspace signals the successful retry
     await flushPromises()
     expect(api.profitRequests).toHaveLength(2)
   })
@@ -97,6 +100,9 @@ describe('crafting screens after a bootstrap retry', () => {
     await w.setProps({ waiting: true })
     await flushPromises()
     await w.setProps({ waiting: false })
+    await flushPromises()
+    expect(api.discoveryRequests).toHaveLength(1)
+    await w.setProps({ reloadKey: 1 })
     await flushPromises()
     expect(api.discoveryRequests).toHaveLength(2)
   })

@@ -41,9 +41,10 @@ export interface RefreshClock {
 }
 
 const props = withDefaults(
-  defineProps<{ api?: CraftingApi; refreshApi?: SyncApi; refreshClock?: RefreshClock | null; waiting?: boolean }>(),
+  defineProps<{ api?: CraftingApi; refreshApi?: SyncApi; refreshClock?: RefreshClock | null; waiting?: boolean; reloadKey?: number }>(),
   {
     waiting: false,
+    reloadKey: 0,
     api: () => craftingApi,
     refreshApi: () => syncApi,
     refreshClock: null
@@ -76,11 +77,9 @@ function openOnce(): void {
   void profit.open()
 }
 onMounted(openOnce)
-// A new bootstrap pass (for example "Try again" after a failure) re-arms the one load that follows it.
-watch(() => props.waiting, (waiting) => {
-  if (waiting) openRequested = false
-  else openOnce()
-})
+watch(() => props.waiting, openOnce)
+// "Try again" after a failed bootstrap: the one load that follows the successful retry.
+watch(() => props.reloadKey, () => { void profit.open() })
 
 const calculationInputs = computed<CalculationInputs | null>(() => {
   if (profit.isLoading.value || !profit.hasResult.value) return null
