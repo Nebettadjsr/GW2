@@ -96,7 +96,9 @@ check_stack() {
   expect "GET /index.html" "$(curl -s -o "$WORK/index.html" -w '%{http_code}' "$BASE/index.html")" 200
   grep -q '<div id="app"' "$WORK/index.html" || fail "index.html is not the application shell"
   expect "GET /home" "$(curl -s -o /dev/null -w '%{http_code}' "$BASE/home")" 200
-  curl -s -D - -o /dev/null "$BASE/home" | tr -d '\r' | grep -qi '^X-Robots-Tag: index, follow' || fail "/home is not indexable"
+  # Capture first: `grep -q` stops reading early, which kills the writer with SIGPIPE under pipefail.
+  home_headers=$(curl -s -D - -o /dev/null "$BASE/home" | tr -d '\r')
+  grep -qi '^X-Robots-Tag: index, follow' <<<"$home_headers" || fail "/home is not indexable"
   for path in /welcome /welcome.html; do
     expect "$path redirects to /home" "$(curl -s -o /dev/null -w '%{http_code} %{redirect_url}' "$BASE$path" | sed "s|$BASE||")" "308 /home"
   done
@@ -136,7 +138,8 @@ check_web_server() {
     [ "$(grep -ci '^X-Content-Type-Options:' <<<"$headers")" = 1 ] || fail "$path sends nosniff more than once"
   done
   for path in /index.html /crafting /robots.txt /home; do
-    curl -s -D - -o /dev/null "$BASE$path" | grep -qi '^Cache-Control: no-cache' || fail "$path lost Cache-Control"
+    cache_headers=$(curl -s -D - -o /dev/null "$BASE$path")
+    grep -qi '^Cache-Control: no-cache' <<<"$cache_headers" || fail "$path lost Cache-Control"
   done
   head -c 2097152 /dev/zero > "$WORK/body2m"
   head -c 5242880 /dev/zero > "$WORK/body5m"
