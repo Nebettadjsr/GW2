@@ -98,7 +98,7 @@ Vite builds `index.html` and `welcome.html`. Only successful canonical `/home` r
 (200/206/304) permit `index, follow`. Errors, redirects, tools, legal/privacy/storage, APIs and
 assets remain `noindex, nofollow`. Legacy `/welcome` and `/welcome.html` and the bare path `/` redirect (308) to `/home`; a tool
 bookmark such as `/#/crafting` keeps its fragment through the redirect and the tool shell restores
-`/#/crafting` (noindex). `robots.txt` allows `/$`, `/home$`, `/assets/` and `/og-home.png$` (the link-preview image must be fetchable), denies other paths and
+`/#/crafting` (noindex). `robots.txt` allows `/$`, `/home$`, `/assets/`, `/og-home.png$` and `/sitemap.xml$` (crawlers must be able to fetch the link-preview image and the sitemap), denies other paths and
 names the sitemap. `/sitemap.xml` is a static file listing only `https://gw2-crafting.de/home`; other
 `/sitemap*.xml` paths stay blocked. `/home` alone carries a canonical tag, Open Graph tags and
 `twitter:card` (image `/og-home.png`, 1200x630); `index.html` carries none. Owner decision 2026-12-13

@@ -3,5 +3,6 @@ Allow: /$
 Allow: /home$
 Allow: /assets/
 Allow: /og-home.png$
+Allow: /sitemap.xml$
 Disallow: /
 Sitemap: https://gw2-crafting.de/sitemap.xml
