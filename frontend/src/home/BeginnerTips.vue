@@ -214,8 +214,8 @@ async function advanceHabit(): Promise<void> {
             <dl class="beginner__gold-list">
               <dt>60 Mystic Coins</dt><dd>≈ 100 gold</dd>
               <dt>100 Bags of Coins</dt><dd>100 gold</dd>
-              <dt>150 Laurels → crafting materials</dt><dd>≈ 100 gold</dd>
-              <dt class="beginner__gold-sum">Sellable</dt><dd class="beginner__gold-sum">≈ 300 gold</dd>
+              <dt>150 Laurels → crafting materials</dt><dd>≈ 115 gold</dd>
+              <dt class="beginner__gold-sum">Sellable</dt><dd class="beginner__gold-sum">≈ 315 gold</dd>
             </dl>
           </section>
           <section class="beginner__value-box" aria-labelledby="vault-crafting">
@@ -227,7 +227,7 @@ async function advanceHabit(): Promise<void> {
               <dt class="beginner__gold-sum">Crafting value</dt><dd class="beginner__gold-sum">≈ 245 gold</dd>
             </dl>
           </section>
-          <p class="beginner__value-box beginner__value-total"><span>Value gained per season</span> <strong>≈ 550 gold</strong></p>
+          <p class="beginner__value-box beginner__value-total"><span>Value gained per season</span> <strong>≈ 560 gold</strong></p>
           <section class="beginner__value-box beginner__value-wide" aria-labelledby="vault-leftover">
             <h4 id="vault-leftover">Acclaim left over? These two never run out</h4>
             <dl class="beginner__gold-list">
