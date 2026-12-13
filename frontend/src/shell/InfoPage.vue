@@ -194,10 +194,18 @@ const heading = computed(() => ({
           accounts. The saved minute summaries contain aggregate counts and timings, without account
           IDs, character names, IP addresses or API keys. No extra heartbeat requests are sent.
         </p>
+        <p data-test="privacy-visitor-counts">
+          To count visitors, the server turns each IP address at once into a one-way code, using a random
+          key that exists only in memory and is replaced every day at midnight (UTC), and looks up only the
+          country in a local database. Saved are the number of distinct codes per minute and per day, split
+          into people and bots by the browser name, and the number of visitors per country. The IP address
+          itself is never stored.
+        </p>
         <details>
           <summary>Log contents &amp; retention limits</summary>
           <ul>
             <li><strong>Activity history:</strong> at most 30 days that contain activity, with a 2 MiB limit per day and 32 MiB overall. Older day files are removed as limits are reached. Idle days create no records and do not expire existing files.</li>
+            <li><strong>Visitor counts:</strong> counts per minute, per day and per country, without IP addresses or codes; kept for 30 days. Country data: IP Geolocation by <a href="https://db-ip.com" target="_blank" rel="noopener noreferrer">DB-IP</a>.</li>
             <li><strong>Website access logs:</strong> time, method, path without query parameters, status, response size and duration. Our configured access log excludes IP addresses, keys, cookies, headers and request bodies.</li>
             <li><strong>Rotation:</strong> website access logs keep the current file and up to three rotated files, checked daily with a 10 MiB threshold. Each container keeps up to three log files of 10 MiB. These are rotation limits, not fixed deletion periods.</li>
             <li><strong>Host &amp; provider records:</strong> certificate maintenance, security and cloud-service operations can generate separate records under their own lifecycle. The website log settings do not control Oracle's records.</li>
