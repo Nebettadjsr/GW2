@@ -2,5 +2,6 @@ User-agent: *
 Allow: /$
 Allow: /home$
 Allow: /assets/
+Allow: /og-home.png$
 Disallow: /
 Sitemap: https://gw2-crafting.de/sitemap.xml

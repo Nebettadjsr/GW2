@@ -39,7 +39,7 @@ describe('nginx robots policy', () => {
   })
   it('allows crawlers only the redirect, the canonical Home URL and its assets, and names the sitemap', () => {
     expect(robots.trim().split(/\r?\n/)).toEqual([
-      'User-agent: *', 'Allow: /$', 'Allow: /home$', 'Allow: /assets/', 'Disallow: /',
+      'User-agent: *', 'Allow: /$', 'Allow: /home$', 'Allow: /assets/', 'Allow: /og-home.png$', 'Disallow: /',
       'Sitemap: https://gw2-crafting.de/sitemap.xml'
     ])
     expect(conf).toMatch(/Any other sitemap path[^\n]*\n[\s\S]*return 404/)

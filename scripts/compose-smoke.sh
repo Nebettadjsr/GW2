@@ -101,7 +101,7 @@ check_stack() {
     expect "$path redirects to /home" "$(curl -s -o /dev/null -w '%{http_code} %{redirect_url}' "$BASE$path" | sed "s|$BASE||")" "308 /home"
   done
   curl -s "$BASE/robots.txt" > "$WORK/robots.txt"
-  for line in 'Allow: /$' 'Allow: /home$' 'Allow: /assets/' 'Disallow: /' 'Sitemap: https://gw2-crafting.de/sitemap.xml'; do
+  for line in 'Allow: /$' 'Allow: /home$' 'Allow: /assets/' 'Allow: /og-home.png$' 'Disallow: /' 'Sitemap: https://gw2-crafting.de/sitemap.xml'; do
     grep -qxF -- "$line" "$WORK/robots.txt" || fail "robots.txt lacks $line"
   done
   curl -s -D "$WORK/sitemap.h" -o "$WORK/sitemap.xml" "$BASE/sitemap.xml"
