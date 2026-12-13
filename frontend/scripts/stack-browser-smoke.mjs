@@ -53,6 +53,18 @@ try {
     assert.equal(redirect.headers()['x-robots-tag'], 'noindex, nofollow')
   }
   console.log('  ok   Home is indexable at /home; both legacy URLs redirect to relative /home with noindex')
+  const bare = await page.request.get(`${origin}/`, { maxRedirects: 0 })
+  assert.equal(bare.status(), 308, 'the bare path did not redirect permanently')
+  assert.equal(bare.headers().location, '/home', 'the bare path redirected somewhere other than /home')
+  // Old tool bookmarks survive the redirect: the browser keeps the fragment and the app restores it.
+  for (const bookmark of ['crafting', 'bank', 'legal', 'mystic-forge']) {
+    await page.goto(`${origin}/#/${bookmark}`)
+    await page.waitForFunction((hash) => location.pathname === '/' && location.hash === `#/${hash}`, bookmark)
+    assert.equal(await page.locator('meta[name="robots"]').getAttribute('content'), 'noindex, nofollow',
+      `bookmark ${bookmark} lost noindex`)
+    assert.equal(await page.locator('[data-test="home-screen"]').count(), 0, `bookmark ${bookmark} opened Home`)
+  }
+  console.log('  ok   / redirects to /home; /#/crafting, /#/bank, /#/legal and /#/mystic-forge open their pages with noindex')
   await page.goto(FRONTEND_URL)
   await page.waitForSelector('[data-test="screen-nav"]')
   console.log('  ok   shell rendered with navigation')

@@ -2478,8 +2478,9 @@ not part of the current product; do not imply a consent banner is needed for tra
 the site does not use.
 
 Only Home is intended for search-engine indexing. Account/tool and legal/storage pages
-remain excluded. The crawler policy permits the exact `/home` document and required
-static assets while disallowing other paths, and the application sets the corresponding
+remain excluded. The bare path `/` redirects to `/home`; the sitemap lists only `/home`; the crawler policy
+permits `/$`, the exact `/home` document and required static assets while disallowing other paths
+(owner decision 2026-12-13); `/home` has canonical and link-preview tags; and the application sets the corresponding
 index/noindex page metadata. Crawler directives express indexing preferences; they do
 not make public legal pages private or replace account authorization.
 

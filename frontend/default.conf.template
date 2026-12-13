@@ -57,6 +57,17 @@ server {
         add_header X-Frame-Options "DENY" always;
     }
 
+    # The bare path is the public Home's old address; a fragment (/#/crafting) survives the redirect.
+    location = / {
+        absolute_redirect off;
+        add_header X-Robots-Tag "noindex, nofollow" always;
+        add_header Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob: https://wiki.guildwars2.com; connect-src 'self'; font-src 'self'; object-src 'none'; base-uri 'self'; frame-ancestors 'none'; form-action 'self'" always;
+        add_header X-Content-Type-Options "nosniff" always;
+        add_header Referrer-Policy "strict-origin-when-cross-origin" always;
+        add_header X-Frame-Options "DENY" always;
+        return 308 /home;
+    }
+
     location = /welcome {
         absolute_redirect off;
         add_header X-Robots-Tag "noindex, nofollow" always;
@@ -132,7 +143,32 @@ server {
         try_files $uri =404;
     }
 
-    # No sitemap is published while the whole site is excluded from crawling.
+    # The sitemap lists only the public Home; never fall back to the SPA shell.
+    location = /sitemap.xml {
+        # The stock mime table maps .xml to text/xml; crawlers expect application/xml.
+        types { }
+        default_type application/xml;
+        add_header Cache-Control "no-cache";
+        add_header X-Robots-Tag "noindex, nofollow" always;
+        add_header Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob: https://wiki.guildwars2.com; connect-src 'self'; font-src 'self'; object-src 'none'; base-uri 'self'; frame-ancestors 'none'; form-action 'self'" always;
+        add_header X-Content-Type-Options "nosniff" always;
+        add_header Referrer-Policy "strict-origin-when-cross-origin" always;
+        add_header X-Frame-Options "DENY" always;
+        try_files $uri =404;
+    }
+
+    location = /og-home.png {
+        default_type image/png;
+        add_header Cache-Control "public, max-age=86400";
+        add_header X-Robots-Tag "noindex, nofollow" always;
+        add_header Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob: https://wiki.guildwars2.com; connect-src 'self'; font-src 'self'; object-src 'none'; base-uri 'self'; frame-ancestors 'none'; form-action 'self'" always;
+        add_header X-Content-Type-Options "nosniff" always;
+        add_header Referrer-Policy "strict-origin-when-cross-origin" always;
+        add_header X-Frame-Options "DENY" always;
+        try_files $uri =404;
+    }
+
+    # Any other sitemap path stays blocked.
     location ~ ^/sitemap.*\.xml$ {
         add_header X-Robots-Tag "noindex, nofollow" always;
         add_header Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob: https://wiki.guildwars2.com; connect-src 'self'; font-src 'self'; object-src 'none'; base-uri 'self'; frame-ancestors 'none'; form-action 'self'" always;

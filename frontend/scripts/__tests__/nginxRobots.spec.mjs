@@ -37,11 +37,42 @@ describe('nginx robots policy', () => {
       if (body.includes('Cache-Control')) expect(body, name).toContain(expectedHeader(name))
     }
   })
-  it('allows crawlers only the canonical Home URL and its assets and emits no sitemap', () => {
+  it('allows crawlers only the redirect, the canonical Home URL and its assets, and names the sitemap', () => {
     expect(robots.trim().split(/\r?\n/)).toEqual([
-      'User-agent: *', 'Allow: /home$', 'Allow: /assets/', 'Disallow: /'
+      'User-agent: *', 'Allow: /$', 'Allow: /home$', 'Allow: /assets/', 'Disallow: /',
+      'Sitemap: https://gw2-crafting.de/sitemap.xml'
     ])
-    expect(conf).toMatch(/sitemap[^\n]*\n[\s\S]*return 404/)
+    expect(conf).toMatch(/Any other sitemap path[^\n]*\n[\s\S]*return 404/)
+  })
+  it('publishes a sitemap with exactly the Home URL from its own exact location', () => {
+    const sitemap = readFileSync('public/sitemap.xml', 'utf8')
+    expect([...sitemap.matchAll(/<loc>([^<]*)<\/loc>/g)].map(m => m[1])).toEqual(['https://gw2-crafting.de/home'])
+    const block = locations().find(location => location.name === '= /sitemap.xml')
+    expect(block?.body).toContain('default_type application/xml;')
+    expect(block?.body).toContain('try_files $uri =404;')
+    expect(locations().find(location => location.name === '= /og-home.png')?.body).toContain('default_type image/png;')
+  })
+  it('redirects the bare path permanently to Home', () => {
+    const root = locations().find(location => location.name === '= /')
+    expect(root?.body).toContain('absolute_redirect off;')
+    expect(root?.body).toContain('return 308 /home;')
+    expect(root?.body).toContain(HEADER)
+  })
+  it('puts canonical and link-preview tags on the Home document only', () => {
+    const wanted = [
+      '<link rel="canonical" href="https://gw2-crafting.de/home" />',
+      '<meta property="og:type" content="website" />',
+      '<meta property="og:site_name"', '<meta property="og:title"', '<meta property="og:description"',
+      '<meta property="og:url" content="https://gw2-crafting.de/home" />',
+      '<meta property="og:image" content="https://gw2-crafting.de/og-home.png" />',
+      '<meta property="og:image:width" content="1200" />', '<meta property="og:image:height" content="630" />',
+      '<meta property="og:image:alt"', '<meta name="twitter:card" content="summary_large_image" />'
+    ]
+    for (const tag of wanted) {
+      expect(welcomeHtml, tag).toContain(tag)
+      expect(html, tag).not.toContain(tag)
+    }
+    expect(html).not.toMatch(/rel="canonical"|og:|twitter:/)
   })
   it('gives the separate Home document its own indexing policy', () => {
     expect(html).toContain('<meta name="robots" content="noindex, nofollow" />')
