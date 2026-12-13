@@ -202,26 +202,24 @@ const inventoryProblem = computed(() => {
       <template v-if="c.selectedName.value !== null && c.shownDetail.value" #subtitle>
         <span :style="{ color: professionColors[c.shownDetail.value.profession] }" data-test="character-subtitle">Lvl {{ c.shownDetail.value.level ?? '?' }} {{ c.shownDetail.value.race }} {{ c.activeElite.value ?? c.shownDetail.value.profession }}</span>
       </template>
-      <template #actions>
-        <label v-if="c.selectedName.value === null && characters.length > 0" class="roster-sort">
-          <span>Sort by</span>
-          <select v-model="rosterSort" data-test="roster-sort">
-            <option v-for="sort in ROSTER_SORTS" :key="sort.value" :value="sort.value">{{ sort.label }}</option>
-          </select>
-        </label>
-      </template>
       <template #buttons>
         <StaleDataStatus :state="headerState" :has-data="!!c.roster.value" @refresh="automatic.run(true)">
           <template v-if="olderNotice !== null" #details>
             <p :data-test="olderNotice.testId">{{ olderNotice.text }}</p>
           </template>
-          <button v-if="c.selectedName.value !== null" type="button" class="button--refresh" data-test="character-back" @click="back()">← All characters</button>
         </StaleDataStatus>
       </template>
     </PageHeader>
 
     <ResultsTitleRow data-test="characters-title-row">
       <template #title><h2 class="box-title">{{ c.selectedName.value === null ? 'Roster' : 'Character' }}</h2></template>
+      <label v-if="c.selectedName.value === null && characters.length > 0" class="roster-sort">
+        <span>Sort by</span>
+        <select v-model="rosterSort" data-test="roster-sort">
+          <option v-for="sort in ROSTER_SORTS" :key="sort.value" :value="sort.value">{{ sort.label }}</option>
+        </select>
+      </label>
+      <button v-if="c.selectedName.value !== null" type="button" class="button--refresh characters-back" data-test="character-back" @click="back()">← All characters</button>
     </ResultsTitleRow>
 
     <!-- Roster -->
@@ -384,10 +382,11 @@ const inventoryProblem = computed(() => {
 
 <style scoped>
 .screen { --character-panel-width: calc(980 * 60px / 76); }
+.roster-sort, .characters-back { margin-left: auto; }
 .roster-sort { display: flex; align-items: center; gap: var(--space-2); }
 .roster-sort select { min-width: 9rem; }
 .roster-scroll { max-width: 100%; overflow-x: auto; }
-.roster { list-style: none; margin: 0; padding: 0; min-width: 1050px; }
+.roster { list-style: none; margin: 0; padding: 0; }
 .roster__row { position: relative; display: grid; grid-template-columns: minmax(200px, 1.2fr) minmax(0, 5fr); gap: 24px; align-items: start; padding: 20px 8px; border-bottom: 1px solid var(--color-border); }
 .roster__row:hover { background: var(--color-raised); }
 .roster__item { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; width: 100%; min-height: 0; text-align: left; padding: 0; border: 0; background: transparent; }
