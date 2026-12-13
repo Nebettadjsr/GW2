@@ -65,7 +65,7 @@ describe('bundle freshness guard', () => {
     expect(describeBundleFreshness({ frontendDir: root, inputs }).reason).toContain('welcome.html references assets/missing-home.js')
     writeAt(join(root, 'dist', 'welcome.html'), '<script src="/assets/index-abc123.js"></script>', OLDEST_INPUT)
     expect(describeBundleFreshness({ frontendDir: root, inputs }).reason).toContain('dist/welcome.html is stale')
-    writeAt(join(root, 'dist', 'welcome.html'), '<a href="/#/legal">Legal</a><script src="/assets/index-abc123.js"></script>', BUILT_AT)
+    writeAt(join(root, 'dist', 'welcome.html'), '<a href="/#/legal">Legal</a><a href="/home">Home</a><a href="/privacy#top">Privacy</a><script src="/assets/index-abc123.js"></script>', BUILT_AT)
     expect(describeBundleFreshness({ frontendDir: root, inputs }).fresh).toBe(true)
     writeAt(join(root, 'welcome.html'), '<div>updated Home</div>', AFTER_BUILD)
     expect(describeBundleFreshness({ frontendDir: root, inputs }).fresh).toBe(false)

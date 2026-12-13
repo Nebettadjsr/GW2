@@ -59,7 +59,7 @@ try {
   await plain.goto(`${origin}/home`)
   const plainText = await plain.locator('#app').textContent({ timeout: TIMEOUT_MS }) ?? ''
   for (const text of ['Nebet’s GW2 Crafting Tool', 'About this tool', 'How to use this app', 'GW2 beginner tips',
-    'How it all started', 'Pick your problem', 'Have fun. That is the best money tip I have.']) {
+    'How it all started', 'Pick your problem', 'TP sell, 13 Dec 2026. Just from Laurels.']) {
     assert.ok(plainText.includes(text), `/home without JavaScript lacks "${text}"`)
   }
   assert.equal(await plain.locator('#app [style]').count(), 0, 'prerendered /home markup carries style attributes')

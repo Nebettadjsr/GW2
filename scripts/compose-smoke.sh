@@ -98,7 +98,7 @@ check_stack() {
   expect "GET /home" "$(curl -s -o /dev/null -w '%{http_code}' "$BASE/home")" 200
   curl -s -D - -o /dev/null "$BASE/home" | tr -d '\r' | grep -qi '^X-Robots-Tag: index, follow' || fail "/home is not indexable"
   curl -s "$BASE/home" > "$WORK/home.html"
-  for text in "How it all started" "Pick your problem" "Have fun. That is the best money tip I have." "GW2 beginner tips"; do
+  for text in "How it all started" "Pick your problem" "TP sell, 13 Dec 2026. Just from Laurels." "GW2 beginner tips"; do
     grep -q "$text" "$WORK/home.html" || fail "/home document lacks prerendered text: $text"
   done
   ! grep -q 'style=' "$WORK/home.html" || fail "/home document carries a style attribute"
