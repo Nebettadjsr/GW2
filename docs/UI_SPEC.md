@@ -39,7 +39,7 @@ section 11, the dialog pattern of "About TP prices") opens this owner-approved t
 The old "Click an item to keep it for later…" sentence is removed. Activation remains a separate
 Crafting Profit choice.
 
-**Selection bar (STORY-WEB-484).** The bar is rendered only once the page's data is present (`bank.data` / `materials.data` not null), so it appears at its final place, directly left of the centred grid, in the same render as the grid and never slides. While loading there is no bar. The loading placeholder of every tool page ("Checking your GW2 API key…", "Loading crafting data…") carries the same header slots as the real header (a disabled idle Refresh status and the info place), so the real header replaces it at the same height.
+**Selection bar (STORY-WEB-484).** The bar is rendered only once the page's data is present (`bank.data` / `materials.data` not null), so it appears at its final place, directly left of the centred grid, in the same render as the grid and never slides. While loading there is no bar. The loading placeholder of the tool pages ("Checking your GW2 API key…") carries the same header slots as the real header (a disabled idle Refresh status and the info place), so the real header replaces it at the same height.
 
 **Set-aside list beside the grid (owner decision, 2026-12-03).** Right of the grid, per section (Bank
 tab, Materials category) that has set-aside items: one heading "<section name> · Set aside", then one
@@ -516,3 +516,5 @@ Owner decision, 2026-12-01. Every result list with display filters (Crafting Pro
 - **Character builds.** Opening a character's build shows the stored build at once, even when it is
   old, with the stale label; only a character without any stored build shows "Loading…". The refresh
   fetches the shown character first.
+
+**Crafting bootstrap (STORY-WEB-490).** While the crafting bootstrap runs, Crafting Profit and Crafting Discovery are mounted in their final frame: the controls panel is inert and already holds both settings areas and the Calculate button (placeholder values until the first answer, so it has its final height at every width), the results area shows its normal loading notice, the header status is `loading` ("Loading…") with Refresh disabled, and no calculation is requested. When the bootstrap ends the screen asks once, so nothing above or around the results moves. `.results-split` reserves a minimum height of one viewport (a minimum only, never clipping), so the footer stays below the fold while results load and does not jump when they arrive. There is no separate in-flow "Loading crafting data…" line; a bootstrap failure still shows the message with "Try again".
