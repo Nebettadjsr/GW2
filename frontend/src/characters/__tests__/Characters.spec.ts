@@ -121,6 +121,9 @@ describe('Characters screen', () => {
     await flushPromises()
     const names = () => w.findAll('[data-test="roster-item"]').map((r) => r.attributes('data-name'))
     const select = w.get('[data-test="roster-sort"]')
+    // Sort by stands in the Roster title row, not in the page header (owner decision 2026-12-13).
+    expect(w.find('[data-test="characters-title-row"] [data-test="roster-sort"]').exists()).toBe(true)
+    expect(w.find('[data-test="page-head"] [data-test="roster-sort"]').exists()).toBe(false)
     expect((select.element as HTMLSelectElement).value).toBe('playtime')
     expect(select.findAll('option').map((o) => o.text())).toEqual(['Playtime', 'Next birthday', 'Age', 'Deaths', 'Alphabetical', 'Profession'])
     // Longest playtime first, ties by name, unknown playtime last.
@@ -451,12 +454,12 @@ describe('remaining acceptance fixes', () => {
     await flushPromises()
     await w.findAll('[data-test="roster-item"]')[0]!.trigger('click'); await flushPromises()
     expect(document.activeElement).toBe(w.find('[data-test="page-heading"]').element)
-    // Back and Refresh stand in the page title row (UI_SPEC section 11): Back, then Refresh. Changed: they used to sit in a results row below the header.
-    const row = w.find('[data-test="page-buttons"]')
-    const order = [...row.element.querySelectorAll('[data-test="character-back"], [data-test="stale-refresh"]')].map((e) => e.getAttribute('data-test'))
-    expect(order).toEqual(['character-back', 'stale-refresh'])
-    expect(row.find('[data-test="character-back"]').classes()).toContain('button--refresh')
-    expect(w.find('[data-test="page-actions"] [data-test="character-back"]').exists()).toBe(false)
+    // Changed (owner decision 2026-12-13): Back is the right-aligned action of the Character title row, no longer in the header, so the heading fits at 1024 px.
+    const back = w.find('[data-test="characters-title-row"] [data-test="character-back"]')
+    expect(back.exists()).toBe(true)
+    expect(back.classes()).toContain('button--refresh')
+    expect(w.find('[data-test="page-buttons"] [data-test="character-back"]').exists()).toBe(false)
+    expect(w.find('[data-test="page-head"] [data-test="character-back"]').exists()).toBe(false)
     expect(w.find('[data-test="characters-title-row"] [data-test="stale-refresh"]').exists()).toBe(false)
     w.unmount()
   })

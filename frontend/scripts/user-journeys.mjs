@@ -520,12 +520,11 @@ async function titleRow1024Journey({ page, origin, step }) {
     const geometry = await page.evaluate(() => {
       const box = selector => document.querySelector(selector)?.getBoundingClientRect()
       const heading = box('[data-page-heading]'), refresh = box('[data-test="stale-refresh"]'), info = box('[data-test="page-info"]')
-      const sort = box('[data-test="roster-sort"]'), buttons = box('[data-test="page-buttons"]')
-      return { heading, refresh, info, sort, buttons, scroll: document.documentElement.scrollWidth, width: window.innerWidth }
+      const buttons = box('[data-test="page-buttons"]')
+      return { heading, refresh, info, buttons, scroll: document.documentElement.scrollWidth, width: window.innerWidth }
     })
     const overlapsRow = rect => rect.top < geometry.heading.bottom && rect.bottom > geometry.heading.top
     assert.ok(overlapsRow(geometry.refresh) && overlapsRow(geometry.info), `${label}: Refresh and the info place left the title row ${JSON.stringify(geometry)}`)
-    if (geometry.sort) assert.ok(overlapsRow(geometry.sort), `${label}: Sort by left the title row`)
     assert.ok(geometry.heading.right <= geometry.buttons.left + 1, `${label}: the title overlaps the buttons`)
     assert.ok(geometry.scroll <= geometry.width + 1, `${label}: the page overflows horizontally`)
   }
