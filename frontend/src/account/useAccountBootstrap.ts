@@ -43,20 +43,21 @@ export function useAccountBootstrap(sleep: (ms: number) => Promise<void> = defau
     phase.value = 'checking'
     error.value = null
     try {
-      // A task the session start already follows publishes the data: wait for it, then read, then decide.
-      const followed = sync?.operations.find((operation) => operation.key === 'ACCOUNT_SYNC')
-      if (followed?.isBusy) {
-        // Show the loading notice, not a blank page, while joining the session task.
-        phase.value = 'syncing'
-        await waitUntilIdle(followed)
-        phase.value = 'checking'
-      }
-      requireCurrent(generation)
-      const options = await craftingApi.loadSelectorOptions()
+      // Saved data is read first: when it exists the screen calculates from it at once and any refresh
+      // the session already runs continues in the background ("Stale data – refreshing…").
+      let options = await craftingApi.loadSelectorOptions()
       requireCurrent(generation)
       if (options.pending) {
         phase.value = 'syncing'
-        await refreshAccountData(generation)
+        // First-ever sync: a task the session start already follows publishes the data, so join it instead of posting a second one.
+        const followed = sync?.operations.find((operation) => operation.key === 'ACCOUNT_SYNC')
+        if (followed?.isBusy) {
+          await waitUntilIdle(followed)
+          requireCurrent(generation)
+          options = await craftingApi.loadSelectorOptions()
+          requireCurrent(generation)
+        }
+        if (options.pending) await refreshAccountData(generation)
         phase.value = 'ready'
         reportSucceeded()
       }
