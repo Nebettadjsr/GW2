@@ -228,14 +228,33 @@ describe('shared refresh task', () => {
 
     expect(taskReads()).toBe(1)
     expect(requests.filter((request) => request.method === 'POST' && request.path.startsWith('/api/sync/'))).toEqual([])
-    expect(requests.some((request) => request.path === '/api/crafting/selector-options')).toBe(false)
-    // Not a blank page: the heading and the loading notice show while the task is joined.
+    // Saved data is read first (only a first-ever sync, as here, then waits for the shared task).
+    expect(requests.filter((request) => request.path === '/api/crafting/selector-options').length).toBe(1)
+    // Not a blank page: the screen stands in its final frame, the header says Loading and nothing is asked.
     expect(app.find('[data-page-heading]').exists()).toBe(true)
-    expect(app.find('[data-test="bootstrap-syncing"]').exists()).toBe(true)
-    // Same header structure as a tool page, so the real header replaces it without a height change.
-    expect(app.find('[data-test="page-buttons"]').exists()).toBe(true)
+    expect(app.find('[data-test="bootstrap-syncing"]').exists()).toBe(false)
+    expect(app.find('[data-test="stale-loading"]').exists()).toBe(true)
+    expect(app.find('[data-test="stale-refresh"]').attributes('disabled')).toBeDefined()
+    expect(app.find('[data-test="calculation-controls"]').exists()).toBe(true)
+    expect(app.find('[data-test="loading"]').exists()).toBe(true)
+    expect(requests.filter((request) => request.path.startsWith('/api/crafting/profit')).length).toBe(0)
     expect(app.find('[data-test="page-buttons"] [data-test="stale-status"]').exists()).toBe(true)
     expect(app.find('[data-test="page-info"]').exists()).toBe(true)
+  })
+})
+
+describe('saved data older than the refresh limit', () => {
+  it('requests and renders the calculation although the session refresh never finishes', async () => {
+    const app = await open()
+    await connect(app)
+    window.location.hash = '#/crafting'
+    window.dispatchEvent(new HashChangeEvent('hashchange'))
+    await flushPromises()
+
+    // The task stays RUNNING for the whole test; the screen must not wait for it.
+    expect(requests.some((request) => request.path.startsWith('/api/crafting/profit'))).toBe(true)
+    expect(requests.filter((request) => request.method === 'POST' && request.path.startsWith('/api/sync/'))).toEqual([])
+    expect(app.find('[data-test="bootstrap-syncing"]').exists()).toBe(false)
   })
 })
 

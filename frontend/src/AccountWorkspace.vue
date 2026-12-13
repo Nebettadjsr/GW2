@@ -81,6 +81,17 @@ const onSystemStatus = computed(() => route.current.value.id === 'synchronizatio
 const onCraftingPage = computed(() => ['crafting', 'discovery'].includes(route.current.value.id))
 const craftingReady = computed(() => !['checking', 'syncing'].includes(bootstrap.phase.value))
 
+// A successful "Try again" (failed -> checking -> ready) reloads the crafting screens once; navigation never does.
+const reloadKey = ref(0)
+let retriedAfterFailure = false
+watch(() => bootstrap.phase.value, (phase, previous) => {
+  if (previous === 'failed' && phase === 'checking') retriedAfterFailure = true
+  else if (phase === 'ready' && retriedAfterFailure) {
+    retriedAfterFailure = false
+    reloadKey.value += 1
+  }
+})
+
 // Only crafting needs these combined inputs on first use. Other pages recover their own sources.
 watch(() => isConnected.value && onCraftingPage.value, needed => {
   if (needed) void bootstrap.run()
@@ -159,13 +170,7 @@ watch(
     </section>
 
     <template v-if="isConnected">
-    <template v-if="onCraftingPage && bootstrap.phase.value === 'syncing'">
-<PageHeader :heading="route.current.value.label">
-        <template #buttons><StaleDataStatus state="idle" :has-data="false" :disabled="true" /></template>
-      </PageHeader>
-      <p class="account-bootstrap" role="status" data-test="bootstrap-syncing">Loading crafting data…</p>
-    </template>
-    <p v-else-if="onCraftingPage && bootstrap.phase.value === 'failed'" class="account-bootstrap account-bootstrap--failed" role="alert" data-test="bootstrap-failed">
+    <p v-if="onCraftingPage && bootstrap.phase.value === 'failed'" class="account-bootstrap account-bootstrap--failed" role="alert" data-test="bootstrap-failed">
       {{ bootstrap.error.value }}
       <button type="button" @click="bootstrap.run()">Try again</button>
     </p>
@@ -181,11 +186,11 @@ watch(
       (STORY-WEB-003).
     -->
     <KeepAlive>
-      <CraftingProfitScreen v-if="route.current.value.id === 'crafting' && craftingReady" />
+      <CraftingProfitScreen v-if="route.current.value.id === 'crafting'" :waiting="!craftingReady" :reload-key="reloadKey" />
     </KeepAlive>
 
     <KeepAlive>
-      <CraftingDiscoveryScreen v-if="route.current.value.id === 'discovery' && craftingReady" />
+      <CraftingDiscoveryScreen v-if="route.current.value.id === 'discovery'" :waiting="!craftingReady" :reload-key="reloadKey" />
     </KeepAlive>
 
     <!-- Mystic Forge keeps its list state, scroll and open project while the user visits another page. -->
