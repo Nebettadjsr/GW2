@@ -76,7 +76,11 @@ function openOnce(): void {
   void profit.open()
 }
 onMounted(openOnce)
-watch(() => props.waiting, openOnce)
+// A new bootstrap pass (for example "Try again" after a failure) re-arms the one load that follows it.
+watch(() => props.waiting, (waiting) => {
+  if (waiting) openRequested = false
+  else openOnce()
+})
 
 const calculationInputs = computed<CalculationInputs | null>(() => {
   if (profit.isLoading.value || !profit.hasResult.value) return null

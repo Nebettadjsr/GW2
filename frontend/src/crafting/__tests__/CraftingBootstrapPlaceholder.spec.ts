@@ -71,3 +71,33 @@ describe('crafting bootstrap placeholder controls', () => {
     expect(api.discoveryRequests).toHaveLength(2)
   })
 })
+
+// Rework: a bootstrap that failed and is retried must load the screen again, once.
+describe('crafting screens after a bootstrap retry', () => {
+  it('profitReloadsOnceWhenRetryBootstrapSucceeds', async () => {
+    const api = new FakeCraftingApi()
+    const w = mount(CraftingProfitScreen, { props: { api, waiting: false } }) // failed bootstrap: screen is open
+    await flushPromises()
+    expect(api.profitRequests).toHaveLength(1)
+
+    await w.setProps({ waiting: true }) // Try again
+    await flushPromises()
+    expect(api.profitRequests).toHaveLength(1)
+    await w.setProps({ waiting: false }) // bootstrap succeeded
+    await flushPromises()
+    expect(api.profitRequests).toHaveLength(2)
+  })
+
+  it('discoveryReloadsOnceWhenRetryBootstrapSucceeds', async () => {
+    const api = new FakeCraftingApi()
+    const w = mount(CraftingDiscoveryScreen, { props: { api, waiting: false } })
+    await flushPromises()
+    expect(api.discoveryRequests).toHaveLength(1)
+
+    await w.setProps({ waiting: true })
+    await flushPromises()
+    await w.setProps({ waiting: false })
+    await flushPromises()
+    expect(api.discoveryRequests).toHaveLength(2)
+  })
+})

@@ -49,7 +49,11 @@ function openOnce(): void {
   void discovery.open()
 }
 onMounted(openOnce)
-watch(() => props.waiting, openOnce)
+// A new bootstrap pass (for example "Try again" after a failure) re-arms the one load that follows it.
+watch(() => props.waiting, (waiting) => {
+  if (waiting) openRequested = false
+  else openOnce()
+})
 
 /** Effective inputs echoed by the backend; detail is never calculated from browser defaults or row values. */
 const calculationInputs = computed<DiscoveryCalculationInputs | null>(() => {
