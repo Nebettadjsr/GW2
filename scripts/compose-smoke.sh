@@ -92,8 +92,26 @@ check_stack() {
     [ -z "$(docker port "$(dc ps -q "$s")")" ] || fail "$s must publish no host port"
   done
   expect "frontend published on loopback" "$(dc port frontend 8080 | sed 's/:[0-9]*$//')" 127.0.0.1
-  expect "GET /" "$(curl -s -o "$WORK/index.html" -w '%{http_code}' "$BASE/")" 200
+  expect "GET / redirects permanently" "$(curl -s -o /dev/null -w '%{http_code} %{redirect_url}' "$BASE/" | sed "s|$BASE||")" "308 /home"
+  expect "GET /index.html" "$(curl -s -o "$WORK/index.html" -w '%{http_code}' "$BASE/index.html")" 200
   grep -q '<div id="app"' "$WORK/index.html" || fail "index.html is not the application shell"
+  expect "GET /home" "$(curl -s -o /dev/null -w '%{http_code}' "$BASE/home")" 200
+  curl -s -D - -o /dev/null "$BASE/home" | tr -d '\r' | grep -qi '^X-Robots-Tag: index, follow' || fail "/home is not indexable"
+  for path in /welcome /welcome.html; do
+    expect "$path redirects to /home" "$(curl -s -o /dev/null -w '%{http_code} %{redirect_url}' "$BASE$path" | sed "s|$BASE||")" "308 /home"
+  done
+  curl -s "$BASE/robots.txt" > "$WORK/robots.txt"
+  for line in 'Allow: /$' 'Allow: /home$' 'Allow: /assets/' 'Allow: /og-home.png$' 'Disallow: /' 'Sitemap: https://gw2-crafting.de/sitemap.xml'; do
+    grep -qxF -- "$line" "$WORK/robots.txt" || fail "robots.txt lacks $line"
+  done
+  curl -s -D "$WORK/sitemap.h" -o "$WORK/sitemap.xml" "$BASE/sitemap.xml"
+  head -1 "$WORK/sitemap.h" | grep -q ' 200' || fail "/sitemap.xml is not served"
+  grep -qi '^Content-Type: application/xml' "$WORK/sitemap.h" || fail "/sitemap.xml is not application/xml"
+  [ "$(grep -o '<loc>[^<]*</loc>' "$WORK/sitemap.xml")" = '<loc>https://gw2-crafting.de/home</loc>' ] || fail "sitemap must list exactly /home"
+  expect "GET /sitemap-x.xml stays blocked" "$(curl -s -o /dev/null -w '%{http_code}' "$BASE/sitemap-x.xml")" 404
+  curl -s -D "$WORK/og.h" -o /dev/null "$BASE/og-home.png"
+  head -1 "$WORK/og.h" | grep -q ' 200' || fail "/og-home.png is not served"
+  grep -qi '^Content-Type: image/png' "$WORK/og.h" || fail "/og-home.png is not image/png"
   expect "GET /crafting direct URL" "$(curl -s -o /dev/null -w '%{http_code}' "$BASE/crafting")" 200
   expect "proxied global read /api/system/status" "$(curl -s -o /dev/null -w '%{http_code}' "$BASE/api/system/status")" 200
   expect "keyless account read /api/account/bank" "$(curl -s -o /dev/null -w '%{http_code}' "$BASE/api/account/bank")" 401
@@ -109,7 +127,7 @@ check_stack() {
 check_web_server() {
   local path headers
   # One path per location block of default.conf.template (the /api/ nested feedback block inherits it).
-  for path in /home /welcome /welcome.html /api/system/status /assets/missing.js /robots.txt /sitemap.xml /index.html /crafting; do
+  for path in / /home /welcome /welcome.html /api/system/status /assets/missing.js /robots.txt /sitemap.xml /og-home.png /index.html /crafting; do
     headers=$(curl -s -D - -o /dev/null "$BASE$path" | tr -d '\r')
     for header in 'Content-Security-Policy: default-src' 'X-Content-Type-Options: nosniff' \
         'Referrer-Policy: strict-origin-when-cross-origin' 'X-Frame-Options: DENY' 'X-Robots-Tag:'; do
