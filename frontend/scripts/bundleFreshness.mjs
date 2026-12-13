@@ -75,11 +75,16 @@ export function newestBuildInput(frontendDir, inputs = BUILD_INPUTS) {
   return newest
 }
 
-/** Every same-origin file the built document asks the stub origin for, relative to `dist/`. */
+/**
+ * Every same-origin build file the built document asks the stub origin for, relative to `dist/`.
+ * In-app navigation links (`/home`, `/#/crafting`) are not files: only a last path segment with an
+ * extension counts, so a prerendered Home document does not report its own links as missing assets.
+ */
 function referencedFiles(documentFile) {
   const html = readFileSync(documentFile, 'utf8')
   const matches = [...html.matchAll(/(?:src|href)="\/([^"/][^"]*)"/g)].map((match) => match[1])
-  return [...new Set(matches.filter(file => !file.startsWith('#')))]
+  const isFile = (path) => /\.[A-Za-z0-9]+$/.test(path.split(/[?#]/)[0] ?? '')
+  return [...new Set(matches.filter(file => !file.startsWith('#') && isFile(file)))]
 }
 
 /**

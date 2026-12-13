@@ -14,6 +14,7 @@ RUN npm ci
 COPY index.html welcome.html tsconfig.json vite.config.ts ./
 COPY public/ public/
 COPY src/ src/
+COPY scripts/prerender-home.mjs scripts/prerenderHome.mjs scripts/
 # Optional public operator facts (src/shell/operatorFacts.ts) baked into the static pages. Unset/empty
 # means "not configured". Only these public values are accepted; no .env file is copied (see
 # Dockerfile.dockerignore) and no legal text is invented here.
