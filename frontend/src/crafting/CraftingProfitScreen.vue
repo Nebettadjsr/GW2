@@ -293,7 +293,20 @@ function onScopeSelected(scopeOptionId: string): void {
   void profit.selectScope(scopeOptionId)
 }
 
+/** Stands in for the settings until the first answer so the controls panel has its final size. */
+const placeholderSettings: EffectiveSettings = {
+  useOwnMats: true,
+  allowBuying: true,
+  maxBuyCopper: 0,
+  listingSell: false,
+  listingBuy: false,
+  allowDailyCrafts: false
+}
+const formSettings = computed(() => profit.settings.value ?? placeholderSettings)
+const controlsInert = computed(() => props.waiting || profit.settings.value === null)
+
 function onSettingsApplied(settings: EffectiveSettings): void {
+  if (profit.settings.value === null) return
   void profit.applySettings(settings)
 }
 
@@ -370,7 +383,7 @@ function onMaximumDisplayedChange(event: Event): void {
       </template>
     </PageHeader>
 
-    <section class="controls-panel" aria-label="Crafting profit controls" :inert="waiting">
+    <section class="controls-panel" aria-label="Crafting profit controls" :inert="controlsInert || undefined">
       <div class="controls-grid">
         <section
           class="control-column control-column--calculation"
@@ -388,7 +401,7 @@ function onMaximumDisplayedChange(event: Event): void {
               />
 
               <ProfitSettingsForm
-                :settings="profit.settings.value"
+                :settings="formSettings"
                 layout-part="values"
                 @apply="onSettingsApplied"
                 @calculate="onCalculate"
@@ -397,7 +410,7 @@ function onMaximumDisplayedChange(event: Event): void {
 
             <div class="calculation-layout__checks">
               <ProfitSettingsForm
-                :settings="profit.settings.value"
+                :settings="formSettings"
                 layout-part="checks"
                 @apply="onSettingsApplied"
               >
@@ -409,11 +422,10 @@ function onMaximumDisplayedChange(event: Event): void {
           </div>
 
           <button
-            v-if="profit.settings.value !== null"
             type="button"
             class="button--primary calculate-button"
             data-test="profit-calculate"
-            :disabled="!profit.hasPendingChanges.value || profit.isLoading.value"
+            :disabled="profit.settings.value === null || !profit.hasPendingChanges.value || profit.isLoading.value"
             :aria-busy="profit.isLoading.value"
             @click="onCalculate"
           >

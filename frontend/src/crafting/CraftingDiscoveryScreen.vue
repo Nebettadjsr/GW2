@@ -167,7 +167,13 @@ function onScopeSelected(scopeOptionId: string): void {
   void discovery.selectScope(scopeOptionId)
 }
 
+/** Stands in for the settings until the first answer so the controls panel has its final size. */
+const placeholderSettings: EffectiveDiscoverySettings = { priceMode: 'INSTANT', allowDailyCrafts: false }
+const formSettings = computed(() => discovery.settings.value ?? placeholderSettings)
+const controlsInert = computed(() => props.waiting || discovery.settings.value === null)
+
 function onSettingsApplied(settings: EffectiveDiscoverySettings): void {
+  if (discovery.settings.value === null) return
   void discovery.applySettings(settings)
 }
 
@@ -222,7 +228,7 @@ const refreshState = computed<'idle' | 'refreshing' | 'loading' | 'failed'>(() =
       </template>
     </PageHeader>
 
-    <section class="controls-panel" aria-label="Discovery controls" :inert="waiting">
+    <section class="controls-panel" aria-label="Discovery controls" :inert="controlsInert || undefined">
       <div class="controls-grid">
         <!-- Discovery always evaluates one craft per recipe. These are the only calculation
              controls; search affects the displayed rows, not the backend calculation. -->
@@ -238,7 +244,7 @@ const refreshState = computed<'idle' | 'refreshing' | 'loading' | 'failed'>(() =
               :selected-id="discovery.selectedScopeId.value"
               @select="onScopeSelected"
             />
-            <DiscoverySettingsForm :settings="discovery.settings.value" @apply="onSettingsApplied" />
+            <DiscoverySettingsForm :settings="formSettings" @apply="onSettingsApplied" />
           </div>
         </section>
 
