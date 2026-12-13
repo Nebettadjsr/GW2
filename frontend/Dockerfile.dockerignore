@@ -8,6 +8,8 @@
 !tsconfig.json
 !vite.config.ts
 !public/**
+!scripts/prerender-home.mjs
+!scripts/prerenderHome.mjs
 !src/**
 !default.conf.template
 # Never copy local state, even under src
