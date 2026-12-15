@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed } from 'vue'
+import { computed, ref } from 'vue'
 import type { EffectiveSettings } from '@/api/types'
 import InfoHint from '@/shell/InfoHint.vue'
 import ExpertModeInfo from './ExpertModeInfo.vue'
@@ -38,6 +38,26 @@ const maxBuyCopperPart = computed(() => {
   if (props.settings === null) return 0
   return props.settings.maxBuyCopper % 100
 })
+
+/**
+ * Text typed into a coin input but not yet committed. Vue re-applies a bound `value` on every
+ * re-render (also when a backend echo replaces `settings`), so the input shows the draft while it exists.
+ * It ends on change, Enter and blur; the input then shows the (clamped) settings value again.
+ */
+const draft = ref<{ gold: string | null; silver: string | null; copper: string | null }>({
+  gold: null,
+  silver: null,
+  copper: null
+})
+type CoinPart = 'gold' | 'silver' | 'copper'
+
+function onDraftInput(part: CoinPart, event: Event): void {
+  if (event.target instanceof HTMLInputElement) draft.value[part] = event.target.value
+}
+
+function endDraft(part: CoinPart): void {
+  draft.value[part] = null
+}
 
 function emitWith(changed: Partial<EffectiveSettings>): void {
   if (props.settings === null) return
@@ -192,10 +212,12 @@ function onMaxBuyCopperEnter(event: Event): void {
             min="0"
             step="1"
             data-test="setting-maxBuyGold"
-            :value="maxBuyGold"
+            :value="draft.gold ?? maxBuyGold"
             aria-label="Maximum buy price in gold"
-            @change="onMaxBuyGoldChange"
-            @keydown.enter="onMaxBuyGoldEnter"
+            @input="onDraftInput('gold', $event)"
+            @change="onMaxBuyGoldChange($event); endDraft('gold')"
+            @blur="endDraft('gold')"
+            @keydown.enter="onMaxBuyGoldEnter($event); endDraft('gold')"
           />
           <span>g</span>
         </label>
@@ -207,10 +229,12 @@ function onMaxBuyCopperEnter(event: Event): void {
             max="99"
             step="1"
             data-test="setting-maxBuySilver"
-            :value="maxBuySilver"
+            :value="draft.silver ?? maxBuySilver"
             aria-label="Maximum buy price in silver"
-            @change="onMaxBuySilverChange"
-            @keydown.enter="onMaxBuySilverEnter"
+            @input="onDraftInput('silver', $event)"
+            @change="onMaxBuySilverChange($event); endDraft('silver')"
+            @blur="endDraft('silver')"
+            @keydown.enter="onMaxBuySilverEnter($event); endDraft('silver')"
           />
           <span>s</span>
         </label>
@@ -222,10 +246,12 @@ function onMaxBuyCopperEnter(event: Event): void {
             max="99"
             step="1"
             data-test="setting-maxBuyCopper"
-            :value="maxBuyCopperPart"
+            :value="draft.copper ?? maxBuyCopperPart"
             aria-label="Maximum buy price in copper"
-            @change="onMaxBuyCopperChange"
-            @keydown.enter="onMaxBuyCopperEnter"
+            @input="onDraftInput('copper', $event)"
+            @change="onMaxBuyCopperChange($event); endDraft('copper')"
+            @blur="endDraft('copper')"
+            @keydown.enter="onMaxBuyCopperEnter($event); endDraft('copper')"
           />
           <span>c</span>
         </label>

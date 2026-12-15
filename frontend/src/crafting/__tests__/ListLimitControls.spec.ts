@@ -48,4 +48,15 @@ describe('ListLimitControls', () => {
     expect(wrapper.get('label').text()).toBe('Show')
     expect((wrapper.get('[data-test="max"]').element as HTMLInputElement).disabled).toBe(true)
   })
+
+  it('keepsUncommittedTextInTheShowBoxWhenThePropsChange', async () => {
+    const wrapper = render()
+    const input = wrapper.get('[data-test="max"]')
+    ;(input.element as HTMLInputElement).value = '77'
+    await input.trigger('input')
+    await wrapper.setProps({ matchingCount: 400 })
+    expect((input.element as HTMLInputElement).value).toBe('77')
+    await input.trigger('blur')
+    expect((input.element as HTMLInputElement).value).toBe('250')
+  })
 })

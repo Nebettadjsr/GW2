@@ -177,3 +177,41 @@ describe('checkbox order', () => {
     ])
   })
 })
+
+describe('typed text survives a settings replacement', () => {
+  it.each([
+    ['setting-maxBuyGold', '1234', '12'],
+    ['setting-maxBuySilver', '7', '34'],
+    ['setting-maxBuyCopper', '8', '56']
+  ])('%s keeps uncommitted text when an equal settings object arrives', async (test, typed, stored) => {
+    const wrapper = form()
+    const input = wrapper.find(`[data-test="${test}"]`)
+    ;(input.element as HTMLInputElement).value = typed
+    await input.trigger('input')
+    await wrapper.setProps({ settings: { ...settings } })
+    expect((input.element as HTMLInputElement).value).toBe(typed)
+    await input.trigger('blur')
+    expect((input.element as HTMLInputElement).value).toBe(stored)
+  })
+
+  it('shows the clamped value again after a committed entry', async () => {
+    const wrapper = form()
+    const input = wrapper.find('[data-test="setting-maxBuySilver"]')
+    ;(input.element as HTMLInputElement).value = '250'
+    await input.trigger('input')
+    await input.trigger('change')
+    expect((input.element as HTMLInputElement).value).toBe('34')
+    await wrapper.setProps({ settings: { ...settings, maxBuyCopper: 12 * 10000 + 99 * 100 + 56 } })
+    expect((input.element as HTMLInputElement).value).toBe('99')
+  })
+
+  it('Enter commits the typed text and asks to calculate', async () => {
+    const wrapper = form()
+    const input = wrapper.find('[data-test="setting-maxBuyGold"]')
+    ;(input.element as HTMLInputElement).value = '5'
+    await input.trigger('input')
+    await input.trigger('keydown.enter')
+    expect(applied(wrapper).at(-1)?.maxBuyCopper).toBe(5 * 10000 + 34 * 100 + 56)
+    expect(wrapper.emitted('calculate')).toHaveLength(1)
+  })
+})
