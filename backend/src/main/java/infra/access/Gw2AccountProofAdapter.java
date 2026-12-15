@@ -1,5 +1,6 @@
 package infra.access;
 
+import api.Gw2ApiRequestRecorder;
 import domain.access.AccountProof;
 import domain.access.AccountProofPort;
 import domain.access.InvalidCredentialException;
@@ -74,7 +75,8 @@ public final class Gw2AccountProofAdapter implements AccountProofPort {
                 .build();
         HttpResponse<String> response;
         try {
-            response = client.send(request, HttpResponse.BodyHandlers.ofString());
+            response = Gw2ApiRequestRecorder.timed(Gw2ApiRequestRecorder.endpointOf(request.uri().toString()),
+                    () -> client.send(request, HttpResponse.BodyHandlers.ofString()), HttpResponse::statusCode);
         } catch (IOException e) {
             throw new ProofUnavailableException("GW2 validation could not be reached",
                     Duration.ofSeconds(15), e);

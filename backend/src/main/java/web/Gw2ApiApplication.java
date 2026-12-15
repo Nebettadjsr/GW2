@@ -408,7 +408,8 @@ public class Gw2ApiApplication {
         Clock clock = Clock.systemUTC();
         var store = new infra.ops.SparseActivityStore(Path.of(directory), clock);
         return new application.ops.OperationalHistoryService(clock,
-                new application.ops.ForegroundActivityTracker(clock), store);
+                new application.ops.ForegroundActivityTracker(clock), store,
+                new infra.ops.Gw2ApiHistoryFiles(Path.of(directory)));
     }
 
     @Bean

@@ -78,27 +78,8 @@ public final class Gw2ApiClient {
                 .build();
         // The timeout is bounded over the whole response (headers and body), not only until headers
         // arrive: HttpRequest.timeout() does not cover a body that stalls after its first bytes.
-        java.util.concurrent.CompletableFuture<HttpResponse<String>> future =
-                CLIENT.sendAsync(req, HttpResponse.BodyHandlers.ofString());
-        HttpResponse<String> res;
-        try {
-            res = future.get(timeout.toMillis(), java.util.concurrent.TimeUnit.MILLISECONDS);
-        } catch (java.util.concurrent.TimeoutException e) {
-            future.cancel(true);
-            // Same failure kind as a timed-out public request; names only the target, no cause.
-            throw new HttpTimeoutException("GET " + url + " timed out");
-        } catch (InterruptedException e) {
-            future.cancel(true);
-            throw e;
-        } catch (java.util.concurrent.ExecutionException e) {
-            future.cancel(true);
-            if (e.getCause() instanceof HttpTimeoutException) {
-                throw new HttpTimeoutException("GET " + url + " timed out");
-            }
-            if (e.getCause() instanceof RuntimeException re) throw re;
-            if (e.getCause() instanceof IOException io) throw io;
-            throw new IOException("GET " + url + " failed");
-        }
+        HttpResponse<String> res = Gw2ApiRequestRecorder.timed(Gw2ApiRequestRecorder.endpointOf(url),
+                () -> sendBounded(req, url, timeout), HttpResponse::statusCode);
         // Unlike sendJsonStrict, nothing of the response body is printed or carried into an
         // exception: only the request target and the status code, which classify the failure safely.
         if (!HttpStatus.isOkOrPartial(res.statusCode())) {
@@ -115,6 +96,30 @@ public final class Gw2ApiClient {
         }
     }
 
+    private static HttpResponse<String> sendBounded(HttpRequest req, String url, Duration timeout)
+            throws IOException, InterruptedException {
+        java.util.concurrent.CompletableFuture<HttpResponse<String>> future =
+                CLIENT.sendAsync(req, HttpResponse.BodyHandlers.ofString());
+        try {
+            return future.get(timeout.toMillis(), java.util.concurrent.TimeUnit.MILLISECONDS);
+        } catch (java.util.concurrent.TimeoutException e) {
+            future.cancel(true);
+            // Same failure kind as a timed-out public request; names only the target, no cause.
+            throw new HttpTimeoutException("GET " + url + " timed out");
+        } catch (InterruptedException e) {
+            future.cancel(true);
+            throw e;
+        } catch (java.util.concurrent.ExecutionException e) {
+            future.cancel(true);
+            if (e.getCause() instanceof HttpTimeoutException) {
+                throw new HttpTimeoutException("GET " + url + " timed out");
+            }
+            if (e.getCause() instanceof RuntimeException re) throw re;
+            if (e.getCause() instanceof IOException io) throw io;
+            throw new IOException("GET " + url + " failed");
+        }
+    }
+
     // -----------------------
     // "Raw response" helpers (caller decides policy)
     // -----------------------
@@ -122,7 +127,8 @@ public final class Gw2ApiClient {
     /** Public GET returning the raw String response (NO status enforcement here). */
     public static HttpResponse<String> getPublicResponse(String url) throws IOException, InterruptedException {
         HttpRequest req = jsonGetRequest(url);
-        return CLIENT.send(req, HttpResponse.BodyHandlers.ofString());
+        return Gw2ApiRequestRecorder.timed(Gw2ApiRequestRecorder.endpointOf(url),
+                () -> CLIENT.send(req, HttpResponse.BodyHandlers.ofString()), HttpResponse::statusCode);
     }
 
     // -----------------------
@@ -162,7 +168,8 @@ public final class Gw2ApiClient {
     private static JsonNode sendJsonStrict(HttpRequest req, String url)
             throws IOException, InterruptedException {
 
-        HttpResponse<String> res = CLIENT.send(req, HttpResponse.BodyHandlers.ofString());
+        HttpResponse<String> res = Gw2ApiRequestRecorder.timed(Gw2ApiRequestRecorder.endpointOf(url),
+                () -> CLIENT.send(req, HttpResponse.BodyHandlers.ofString()), HttpResponse::statusCode);
 
         // Central rule for our "JSON convenience" methods:
         // If you call getPublic()/getAuth(), you only accept 200 or 206.
