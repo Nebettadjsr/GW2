@@ -320,10 +320,11 @@ export function useCraftingProfit(
   )
 
   /** Everything one request is built from: scope, calculation settings (effective Expert mode) and set-aside context. */
-  function requestKey(scopeId: unknown = selectedScopeId.value, form: EffectiveSettings | null = settings.value): string {
+  function requestKey(): string {
+    const form = settings.value
     const effective = form === null ? null
       : { ...form, expertMode: form.expertMode === true && form.useOwnMats && form.allowBuying }
-    return JSON.stringify([scopeId, calculationPart(effective), effectiveKey()])
+    return JSON.stringify([selectedScopeId.value, calculationPart(effective), effectiveKey()])
   }
 
   const hasPendingChanges = computed(
@@ -423,9 +424,8 @@ export function useCraftingProfit(
     inflight = controller
     const requestId = ++newestRequestId
     const dispatchedContext = effectiveKey()
-    // A recovery round recalculates what is on screen; edits stay pending until the player asks.
-    const sentKey = foreground || !hasApplied() ? requestKey() : requestKey(shownScopeId(), appliedSettings.value)
-    if (foreground) calculatedKey.value = sentKey
+    const sentKey = requestKey()
+    calculatedKey.value = sentKey
     const token = protection.beginRequest()
     if (foreground) isLoading.value = true
 
@@ -587,7 +587,7 @@ export function useCraftingProfit(
     let keyedAdmitted = false
 
     if (resubmitFirst) {
-      const asked = await sendProfit(shownRequest(), false, cycle)
+      const asked = await sendProfit(currentRequest(), false, cycle)
       if (asked.kind === 'superseded') return
       if (asked.kind === 'failed') return stop(cycle, asked.message)
     }
@@ -658,7 +658,7 @@ export function useCraftingProfit(
 
       // Task success is not evidence that the required sources are fresh: ask again with the
       // settings currently in effect and let the backend's own checks decide.
-      const resubmitted = await sendProfit(shownRequest(), false, cycle)
+      const resubmitted = await sendProfit(currentRequest(), false, cycle)
       if (resubmitted.kind === 'superseded') return
       if (resubmitted.kind === 'failed') return stop(cycle, resubmitted.message)
     }
@@ -717,37 +717,19 @@ export function useCraftingProfit(
     recoveryFailure.value = message
   }
 
-  /** A scope-less first request asked for the backend default: that is the default entry. */
-  function shownScopeId(): unknown {
-    return lastAppliedScopeId ?? defaultScopeId
-  }
-
-  function hasApplied(): boolean {
-    return appliedSettings.value !== null
-  }
-
-  /** The request a recovery round sends: the last applied scope and settings, not the pending edits. */
-  function shownRequest(): CraftingProfitRequest {
-    if (!hasApplied()) return currentRequest()
-    const scope = scopeOptions.value.find((option) => option.id === shownScopeId()) ?? null
-    return currentRequest(scope, appliedSettings.value)
-  }
-
   /** The current selection as a request body; omitted parts ask the backend for its own defaults. */
-  function currentRequest(
-    scope: ScopeOption | null = selectedScope.value,
-    form: EffectiveSettings | null = settings.value
-  ): CraftingProfitRequest {
+  function currentRequest(): CraftingProfitRequest {
     const request: CraftingProfitRequest = {}
+    const scope = selectedScope.value
     if (scope !== null) request.scope = scope.request
     const context = protectionContext()
-    if (form !== null) {
-      request.settings = { ...form }
+    if (settings.value !== null) {
+      request.settings = { ...settings.value }
       // Profit is ordinary crafting only: never send the retired Forge flag, even from stale echoes.
       delete request.settings.allowMysticForge
       // A disabled Expert mode keeps its stored choice but is never sent, so it costs no cache miss.
       // Off is the backend default, so only an effective Expert mode is sent.
-      if (form.expertMode && form.useOwnMats && form.allowBuying) {
+      if (settings.value.expertMode && settings.value.useOwnMats && settings.value.allowBuying) {
         request.settings.expertMode = true
       } else {
         delete request.settings.expertMode
