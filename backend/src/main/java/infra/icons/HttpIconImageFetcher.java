@@ -1,5 +1,6 @@
 package infra.icons;
 
+import api.Gw2ApiRequestRecorder;
 import domain.icons.IconSource;
 import java.io.IOException;
 import java.io.InputStream;
@@ -61,7 +62,9 @@ public final class HttpIconImageFetcher implements IconImageFetcher {
                 .build();
 
         try {
-            HttpResponse<InputStream> response = client.send(request, HttpResponse.BodyHandlers.ofInputStream());
+            HttpResponse<InputStream> response = Gw2ApiRequestRecorder.timed(Gw2ApiRequestRecorder.ICONS,
+                    () -> client.send(request, HttpResponse.BodyHandlers.ofInputStream()),
+                    HttpResponse::statusCode);
             return readValidated(response, source.extension());
         } catch (IOException transportFailure) {
             return new IconFetchResult.TemporaryFailure(

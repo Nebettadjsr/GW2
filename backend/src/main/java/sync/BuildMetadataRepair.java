@@ -1,5 +1,6 @@
 package sync;
 
+import api.Gw2ApiRequestRecorder;
 import api.BatchUtils;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -45,7 +46,8 @@ public final class BuildMetadataRepair {
         String url = "https://api.guildwars2.com/v2/" + endpoint + "?ids=" + String.join(",", ids);
         HttpRequest req = HttpRequest.newBuilder().uri(URI.create(url)).timeout(REQUEST_TIMEOUT)
                 .header("Accept", "application/json").GET().build();
-        HttpResponse<String> res = CLIENT.send(req, HttpResponse.BodyHandlers.ofString());
+        HttpResponse<String> res = Gw2ApiRequestRecorder.timed(Gw2ApiRequestRecorder.endpointOf(url),
+                () -> CLIENT.send(req, HttpResponse.BodyHandlers.ofString()), HttpResponse::statusCode);
         int status = res.statusCode();
         if (status == 404) return MAPPER.createArrayNode();
         if (status != 200 && status != 206) throw new IOException("GET " + endpoint + " failed: HTTP " + status);

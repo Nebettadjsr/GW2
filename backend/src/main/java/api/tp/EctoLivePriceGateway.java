@@ -52,7 +52,8 @@ public class EctoLivePriceGateway {
                 .GET()
                 .build();
 
-        HttpResponse<String> res = client.send(req, HttpResponse.BodyHandlers.ofString());
+        HttpResponse<String> res = api.Gw2ApiRequestRecorder.timed(api.Gw2ApiRequestRecorder.endpointOf(url),
+                () -> client.send(req, HttpResponse.BodyHandlers.ofString()), HttpResponse::statusCode);
         if (res.statusCode() != 200 && res.statusCode() != 206) {
             throw new RuntimeException("TP price fetch failed: HTTP " + res.statusCode());
         }

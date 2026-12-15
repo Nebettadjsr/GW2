@@ -1,6 +1,8 @@
 package application.ops;
 
+import api.Gw2ApiRequestRecorder;
 import domain.ops.ForegroundAccounts;
+import domain.ops.Gw2ApiHistoryStore;
 import domain.ops.HistoryStore;
 import domain.ops.MinuteBucket;
 import domain.ops.RouteGroup;
@@ -17,11 +19,19 @@ public final class OperationalHistoryService {
     private final ForegroundActivityTracker activity;
     private final RequestAggregator aggregator;
     private final HistoryStore store;
+    private final Gw2ApiHistoryStore gw2ApiStore;
 
     public OperationalHistoryService(Clock clock, ForegroundActivityTracker activity, HistoryStore store) {
+        this(clock, activity, store, null);
+    }
+
+    /** With a non-null {@code gw2ApiStore}, each flush also drains the closed outbound GW2 API minutes into it. */
+    public OperationalHistoryService(Clock clock, ForegroundActivityTracker activity, HistoryStore store,
+                                     Gw2ApiHistoryStore gw2ApiStore) {
         this.activity = activity;
         this.aggregator = new RequestAggregator(clock, activity::snapshotAt);
         this.store = store;
+        this.gw2ApiStore = gw2ApiStore;
     }
 
     /** In-memory only: bumps fixed counters and, for an eligible verified account, its activity timestamp. */
@@ -51,6 +61,12 @@ public final class OperationalHistoryService {
             for (MinuteBucket bucket : aggregator.drainClosed()) store.appendMinute(bucket);
         } catch (RuntimeException telemetryFailure) {
             // Persistence problems surface as an unavailable history state, never as a failed request.
+        }
+        if (gw2ApiStore == null) return;
+        try {
+            gw2ApiStore.append(Gw2ApiRequestRecorder.drainClosed());
+        } catch (RuntimeException telemetryFailure) {
+            // Telemetry must never fail the flush.
         }
     }
 

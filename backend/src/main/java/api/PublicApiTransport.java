@@ -45,27 +45,31 @@ public interface PublicApiTransport {
      * request when {@code bound} elapses, even if the server stalls after sending headers.
      */
     static PublicApiTransport bounded(HttpClient client, int maxBytes, Duration bound) {
-        return url -> {
-            HttpRequest req = HttpRequest.newBuilder().uri(URI.create(url))
-                    .header("Accept", "application/json").timeout(bound).GET().build();
-            CompletableFuture<HttpResponse<byte[]>> future =
-                    client.sendAsync(req, info -> new LimitedBody(maxBytes));
-            try {
-                HttpResponse<byte[]> res = future.get(bound.toMillis(), TimeUnit.MILLISECONDS);
-                byte[] body = res.body();
-                return new Response(res.statusCode(), body == null ? null : new String(body, StandardCharsets.UTF_8));
-            } catch (TimeoutException e) {
-                future.cancel(true);
-                throw new HttpTimeoutException("response was not complete within the bound");
-            } catch (InterruptedException e) {
-                future.cancel(true);
-                throw e;
-            } catch (ExecutionException e) {
-                future.cancel(true);
-                if (e.getCause() instanceof IOException io) throw io;
-                throw new IOException("request failed");
-            }
-        };
+        return url -> Gw2ApiRequestRecorder.timed(Gw2ApiRequestRecorder.endpointOf(url),
+                () -> fetchBounded(client, maxBytes, bound, url), Response::status);
+    }
+
+    private static Response fetchBounded(HttpClient client, int maxBytes, Duration bound, String url)
+            throws IOException, InterruptedException {
+        HttpRequest req = HttpRequest.newBuilder().uri(URI.create(url))
+                .header("Accept", "application/json").timeout(bound).GET().build();
+        CompletableFuture<HttpResponse<byte[]>> future =
+                client.sendAsync(req, info -> new LimitedBody(maxBytes));
+        try {
+            HttpResponse<byte[]> res = future.get(bound.toMillis(), TimeUnit.MILLISECONDS);
+            byte[] body = res.body();
+            return new Response(res.statusCode(), body == null ? null : new String(body, StandardCharsets.UTF_8));
+        } catch (TimeoutException e) {
+            future.cancel(true);
+            throw new HttpTimeoutException("response was not complete within the bound");
+        } catch (InterruptedException e) {
+            future.cancel(true);
+            throw e;
+        } catch (ExecutionException e) {
+            future.cancel(true);
+            if (e.getCause() instanceof IOException io) throw io;
+            throw new IOException("request failed");
+        }
     }
 
     /** Accumulates at most {@code max} bytes; on excess cancels the upstream and completes with null. */
