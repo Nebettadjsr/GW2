@@ -466,10 +466,12 @@ combine, not an actual measured application result.
 
 ## Current limitations and follow-up
 
-The calculator uses synchronized snapshots, not live guaranteed transactions. Unit TP quotes
-do not establish that the whole requested quantity can trade at that price; actual market depth
-can change the outcome (§20). Daily cooldown usage is not observed, and both simulation bounds
-above are intentional project limits.
+The calculator uses synchronized snapshots, not live guaranteed transactions. Crafting Profit
+prices instant buy and instant sell at order-book depth for rows that show a profit
+([§20.1](../DOMAIN_SPEC.md#201-order-book-depth-crafting-profit)). Discovery, the listing modes and
+rows without a profit use the unit TP quote, which does not establish that the whole requested
+quantity can trade at that price (§20). Daily cooldown usage is not observed, and both simulation
+bounds above are intentional project limits.
 
 Turning off both owned materials and buying does not bypass recursive crafting. The former
 direct-ingredient worthiness shortcut has been removed; the normal recursive simulation decides
