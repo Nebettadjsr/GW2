@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { ref } from 'vue'
 /**
  * The list controls of a "Displayed results" box (UI_SPEC section 11): line 1 `Show [n] ☐ Show all`,
  * line 2 "N of M recipes match the filters". Line 2 keeps its height whether or not it has text, so
@@ -22,6 +23,19 @@ const emit = defineEmits<{
   'update:showAll': [value: boolean]
 }>()
 
+/** Typed text of the "Show" box before it is committed: a re-render with new props must not overwrite it. */
+const draft = ref<string | null>(null)
+
+/** Ending the draft re-renders the box with the prop value (a clamped or rejected entry is replaced). */
+function endDraft(): void {
+  draft.value = null
+}
+
+function onChange(event: Event): void {
+  emit('max-change', event)
+  endDraft()
+}
+
 const count = (value: number): string => value.toLocaleString('en-US')
 
 function onShowAll(event: Event): void {
@@ -39,9 +53,11 @@ function onShowAll(event: Event): void {
           min="1"
           step="1"
           :data-test="props.testIds.max"
-          :value="props.maxDisplayed"
+          :value="draft ?? props.maxDisplayed"
           :disabled="props.showAll"
-          @change="emit('max-change', $event)"
+          @input="draft = ($event.target as HTMLInputElement).value"
+          @change="onChange"
+          @blur="endDraft"
         />
       </label>
       <label class="list-limit__all">
