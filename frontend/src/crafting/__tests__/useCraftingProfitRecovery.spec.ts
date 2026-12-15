@@ -413,6 +413,40 @@ describe('alarm, retry and stale answers', () => {
   })
 })
 
+describe('edits while a recovery runs', () => {
+  const held = () => profitResponse([profitableRow], 'ALL', undefined,
+    provisionalFreshness({ outstandingWork: [accountWork('t', { taskState: 'NONE', taskStatusUrl: null })] }))
+
+  it('recalculates what is on screen: a committed edit stays pending and Calculate stays enabled', async () => {
+    api.profitHandler = () => Promise.resolve(held())
+    const state = open()
+    await state.open()
+    await flushPromises()
+    const shown = state.appliedSettings.value!
+    state.applySettings({ ...state.settings.value!, maxBuyCopper: shown.maxBuyCopper + 5000 })
+    expect(state.hasPendingChanges.value).toBe(true)
+    const before = api.profitRequests.length
+    await release()
+    expect(api.profitRequests.length).toBeGreaterThan(before)
+    expect(api.profitRequests.at(-1)?.settings?.maxBuyCopper).toBe(shown.maxBuyCopper)
+    expect(state.settings.value!.maxBuyCopper).toBe(shown.maxBuyCopper + 5000)
+    expect(state.hasPendingChanges.value).toBe(true)
+  })
+
+  it('Calculate during recovery sends the edited value and abandons recovery', async () => {
+    api.profitHandler = () => Promise.resolve(held())
+    const state = open()
+    await state.open()
+    await flushPromises()
+    expect(state.isRecovering.value).toBe(true)
+    state.applySettings({ ...state.settings.value!, maxBuyCopper: 987654 })
+    api.profitHandler = () => Promise.resolve(final())
+    await state.calculate()
+    expect(api.profitRequests.at(-1)?.settings?.maxBuyCopper).toBe(987654)
+    expect(state.isRecovering.value).toBe(false)
+  })
+})
+
 describe('the default clock, waits and alarm', () => {
   it('recovers on browser timers when no ports are injected', async () => {
     vi.useFakeTimers()
