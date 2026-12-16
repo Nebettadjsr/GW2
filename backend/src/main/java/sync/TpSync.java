@@ -92,7 +92,7 @@ public final class TpSync {
 
     private static void syncTpPrices(Set<Integer> itemIds, TaskDeadline deadline, boolean strict) throws Exception {
 
-        // Fetches exactly the IDs it is given, in ascending order, one committed batch at a time.
+        // Fetches exactly the IDs it is given in ascending batches (4 fetched concurrently), each committed on its own.
         // Relevance and the ten-minute freshness filter are applied by the callers' collectors
         // (TpPriceFreshnessSql.STALE_PREDICATE) before this point; only the full-catalog operation
         // bypasses them. Each batch is fetched and validated outside its transaction, so a later
@@ -104,41 +104,33 @@ public final class TpSync {
         System.out.println("TP price items to fetch: " + ids.size());
         if (ids.isEmpty()) return;
 
-        int done = 0;
-
         // One DB connection for the whole sync
         try (Connection con = Db.open()) {
 
             con.setAutoCommit(false);
 
-            for (List<Integer> batch : BatchUtils.chunk(ids, SyncConstants.HTTP_IDS_BATCH)) {
-
-                deadline.check();
-                // Observation time = just before this batch is fetched. Publication is monotonic per
-                // item (see upsertTpPrices), so a delayed older observation of an overlapping ID can
-                // never replace a newer quote or move fetched_at backwards, whichever run finishes last.
-                Timestamp runTs = new Timestamp(System.currentTimeMillis());
-                List<TpPrice> quotes = strict ? fetchTpBatchStrict(batch, deadline) : fetchTpBatchParsed(batch, deadline);
-
-                try {
-                    deadline.check();
-                    deadline.limitTransaction(con);
-                    upsertTpPrices(con, quotes, runTs);
-                    deadline.check();
-                    con.commit();
-                    deadline.check();
-
-                } catch (Exception ex) {
-                    con.rollback();
-                    throw ex;
-                }
-
-                done += batch.size();
-                System.out.println("Fetched TP progress: "
-                                           + Math.min(done, ids.size())
-                                           + " / "
-                                           + ids.size());
-            }
+            int[] done = {0};
+            // Workers fetch (observation time = just before that batch's fetch); this thread writes and commits
+            // each finished batch. Publication is monotonic per item (see upsertTpPrices), so a delayed older
+            // observation of an overlapping ID can never replace a newer quote or move fetched_at backwards,
+            // whichever batch is written last.
+            ConcurrentBatches.run(BatchUtils.chunk(ids, SyncConstants.HTTP_IDS_BATCH), deadline,
+                    (batch, observed) -> strict ? fetchTpBatchStrict(batch, deadline) : fetchTpBatchParsed(batch, deadline),
+                    (batch, quotes, runTs) -> {
+                        try {
+                            deadline.check();
+                            deadline.limitTransaction(con);
+                            upsertTpPrices(con, quotes, runTs);
+                            deadline.check();
+                            con.commit();
+                            deadline.check();
+                        } catch (Exception ex) {
+                            con.rollback();
+                            throw ex;
+                        }
+                        done[0] += batch.size();
+                        System.out.println("Fetched TP progress: " + Math.min(done[0], ids.size()) + " / " + ids.size());
+                    });
         }
 
         System.out.println("✅ TP prices synced.");

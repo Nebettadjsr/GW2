@@ -889,9 +889,15 @@ class SyncFetchPublicationTest {
     @Test
     void tpSync_existingRowIsUpdatedAndFailureOnLaterBatchKeepsEarlierBatch() throws Exception {
         exec("INSERT INTO tp_prices VALUES (1, 1, 1, 1, 1, now() - interval '1 hour')");
-        int[] call = {0};
         tp(b -> {
-            if (++call[0] == 2) throw new IOException("tp down");
+            if (b.contains(201)) {
+                // batches finish in any order: the second batch fails once the first one is committed
+                long until = System.currentTimeMillis() + 10_000;
+                while (System.currentTimeMillis() < until && !"22".equals(scalar("SELECT buy_unit_price FROM tp_prices WHERE item_id=1"))) {
+                    Thread.sleep(10);
+                }
+                throw new IOException("tp down");
+            }
             return ok(200, b.stream().map(i -> quote(i, 2, 22, 3, 33)).collect(Collectors.joining(",", "[", "]")));
         }, id -> { throw new AssertionError(); });
 
