@@ -345,12 +345,13 @@ class FullCatalogSyncTest {
         exec("INSERT INTO tp_tradeable_items (item_id) SELECT g FROM generate_series(1,450) g");
         exec("INSERT INTO tp_prices (item_id, buy_quantity, buy_unit_price, sell_quantity, sell_unit_price, fetched_at) "
                 + "SELECT g, 0, 1, 0, 1, now() FROM generate_series(1,450) g");
-        List<List<Integer>> batches = new ArrayList<>();
+        List<List<Integer>> batches = java.util.Collections.synchronizedList(new ArrayList<>());
         TpSync.upstream = tpUpstream(batches);
 
         TpSync.syncAllTradeablePrices(TaskDeadline.start());
 
-        assertEquals(List.of(200, 200, 50), batches.stream().map(List::size).toList());
+        // batches are fetched concurrently, so their order is no longer a contract
+        assertEquals(List.of(50, 200, 200), batches.stream().map(List::size).sorted().toList());
         assertEquals("450", scalar("SELECT count(*) FROM tp_prices WHERE buy_unit_price=5 AND sell_unit_price=9"));
     }
 

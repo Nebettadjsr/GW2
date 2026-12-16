@@ -239,10 +239,11 @@ class OrderBookSyncTest {
 
     @Test
     void fetchesInBatchesOfAtMostTwoHundred() throws Exception {
-        List<Integer> sizes = new ArrayList<>();
+        List<Integer> sizes = java.util.Collections.synchronizedList(new ArrayList<>());
         OrderBookSync.upstream = (batch, d) -> { sizes.add(batch.size()); return json("[]"); };
         OrderBookSync.syncOrderBooks(IntStream.rangeClosed(1, 450).boxed().toList());
-        assertEquals(List.of(200, 200, 50), sizes);
+        // batches are fetched concurrently, so their order is no longer a contract
+        assertEquals(List.of(50, 200, 200), sizes.stream().sorted().toList());
         assertEquals(450, OrderBookRepository.load(con, IntStream.rangeClosed(1, 450).boxed().collect(Collectors.toSet())).size());
     }
 
@@ -253,9 +254,15 @@ class OrderBookSyncTest {
         age(1, "30 minutes");
         Instant before = OrderBookRepository.load(con, Set.of(1)).get(1).fetchedAt();
 
-        int[] call = {0};
         OrderBookSync.upstream = (batch, d) -> {
-            if (++call[0] == 2) throw new java.io.IOException("HTTP 503");
+            if (batch.get(0) == 201) {
+                // the second batch fails only after the first one is committed (batches finish in any order)
+                long until = System.currentTimeMillis() + 10_000;
+                while (System.currentTimeMillis() < until && OrderBookRepository.load(con, Set.of(1)).get(1).book().buyPrices().get(0) != 99) {
+                    Thread.sleep(10);
+                }
+                throw new java.io.IOException("HTTP 503");
+            }
             return json("[" + batch.stream().map(i -> listing(i, 99)).collect(Collectors.joining(",")) + "]");
         };
         List<Integer> ids = IntStream.rangeClosed(1, 250).boxed().toList();
