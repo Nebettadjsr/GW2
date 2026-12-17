@@ -25,6 +25,7 @@ import java.util.Set;
 import java.util.TreeSet;
 import java.util.UUID;
 import java.util.concurrent.atomic.AtomicBoolean;
+import java.util.concurrent.atomic.AtomicInteger;
 import java.util.concurrent.atomic.AtomicLong;
 
 import static org.junit.jupiter.api.Assertions.*;
@@ -43,7 +44,7 @@ class TpSyncScopedAndDeadlineTest {
     private static final String ACCOUNT_B = "20000000-0000-0000-0000-00000000000b";
 
     private final String schema = "test_tp_scoped_" + UUID.randomUUID().toString().replace("-", "");
-    private final List<List<Integer>> fetchedBatches = new ArrayList<>();
+    private final List<List<Integer>> fetchedBatches = java.util.Collections.synchronizedList(new ArrayList<>());
     private final List<List<Integer>> metadataBatches = new ArrayList<>();
     private final PublicArrayFetcher originalItemFetcher = ItemSync.fetcher;
     private final IconSync.ItemMetadataSource originalSource = IconSync.liveSource;
@@ -229,10 +230,20 @@ class TpSyncScopedAndDeadlineTest {
     void deadlineExpiringWhileFetchingTheSecondBatchKeepsTheFirstBatchAndPublishesNothingElse() throws Exception {
         int batch = SyncConstants.HTTP_IDS_BATCH;
         AtomicBoolean expired = new AtomicBoolean();
-        TpSync.upstream = answering(() -> { if (fetchedBatches.size() == 1) expired.set(true); });
+        AtomicInteger fetches = new AtomicInteger();
+        // Both batches are fetched concurrently: the second fetch to start waits until the first batch is
+        // committed, then expires the deadline.
+        TpSync.upstream = answering(() -> {
+            if (fetches.incrementAndGet() != 2) return;
+            try {
+                long until = System.currentTimeMillis() + 10_000;
+                while (System.currentTimeMillis() < until && priced().isEmpty()) Thread.sleep(10);
+            } catch (Exception e) { throw new AssertionError(e); }
+            expired.set(true);
+        });
         assertThrows(TaskDeadline.ExceededException.class,
-                () -> TpSync.syncTpPrices(idRange(batch + 5), deadline(expired, Long.MAX_VALUE)));
-        assertEquals(idRange(batch), priced(), "first batch committed whole; the expired second batch wrote no row");
+                () -> TpSync.syncTpPrices(idRange(2 * batch), deadline(expired, Long.MAX_VALUE)));
+        assertEquals(batch, priced().size(), "first batch committed whole; the expired second batch wrote no row");
         assertEquals(2, fetchedBatches.size(), "the run stopped: no third fetch");
     }
 

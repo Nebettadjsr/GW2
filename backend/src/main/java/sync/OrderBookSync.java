@@ -10,7 +10,6 @@ import repo.Db;
 import repo.tp.OrderBookRepository;
 
 import java.sql.Connection;
-import java.sql.Timestamp;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.HashMap;
@@ -67,25 +66,31 @@ public final class OrderBookSync {
 
         try (Connection con = Db.open()) {
             con.setAutoCommit(false);
-            for (List<Integer> batch : BatchUtils.chunk(ids, TpListingsApi.MAX_IDS_PER_CALL)) {
-                deadline.check();
-                Timestamp observed = new Timestamp(System.currentTimeMillis());
-                TpListingsApi.Answer answer = upstream.fetchAnswer(batch, deadline);
-                Map<Integer, OrderBook> books = new HashMap<>(
-                        OrderBookParser.parseBatch(answer.array(), batch, answer.partial()));
-                List<Integer> gone = new ArrayList<>();
-                if (answer.partial()) resolveAbsent(batch, books, gone, deadline);
-                try {
-                    OrderBookRepository.upsert(con, books.values(), observed);
-                    OrderBookRepository.delete(con, gone);
-                    con.commit();
-                } catch (Exception ex) {
-                    con.rollback();
-                    throw ex;
-                }
-            }
+            ConcurrentBatches.run(BatchUtils.chunk(ids, TpListingsApi.MAX_IDS_PER_CALL), deadline,
+                    (batch, observed) -> fetchBatch(batch, deadline),
+                    (batch, fetched, observed) -> {
+                        try {
+                            OrderBookRepository.upsert(con, fetched.books().values(), observed);
+                            OrderBookRepository.delete(con, fetched.gone());
+                            con.commit();
+                        } catch (Exception ex) {
+                            con.rollback();
+                            throw ex;
+                        }
+                    });
         }
         return ids.size();
+    }
+
+    private record Fetched(Map<Integer, OrderBook> books, List<Integer> gone) {}
+
+    private static Fetched fetchBatch(List<Integer> batch, TaskDeadline deadline) throws Exception {
+        TpListingsApi.Answer answer = upstream.fetchAnswer(batch, deadline);
+        Map<Integer, OrderBook> books = new HashMap<>(
+                OrderBookParser.parseBatch(answer.array(), batch, answer.partial()));
+        List<Integer> gone = new ArrayList<>();
+        if (answer.partial()) resolveAbsent(batch, books, gone, deadline);
+        return new Fetched(books, gone);
     }
 
     /**

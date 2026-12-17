@@ -75,11 +75,15 @@ class TpSyncFailureAndCatalogTest {
         return "{\"id\":" + id + ",\"buys\":{\"quantity\":1,\"unit_price\":5},\"sells\":{\"quantity\":2,\"unit_price\":9}}";
     }
 
-    /** Upstream answering 200 with a quote per requested id, except that batch number {@code failOn} throws. */
-    private static TpSync.TpUpstream answering(int failOn, AtomicInteger calls, Set<Integer> tradeable) {
+    /** Upstream answering 200 with a quote per requested id, except that the batch with ascending number {@code failOn} (2 or more) throws once an earlier batch is committed. */
+    private TpSync.TpUpstream answering(int failOn, AtomicInteger calls, Set<Integer> tradeable) {
         return new TpSync.TpUpstream() {
             public TpPriceApi.BatchResult fetchBatch(List<Integer> b) throws Exception {
-                if (calls.incrementAndGet() == failOn) throw new java.io.IOException("HTTP 503");
+                calls.incrementAndGet();
+                if (failOn > 1 && b.get(0) == (failOn - 1) * SyncConstants.HTTP_IDS_BATCH + 1) {
+                    awaitCommittedRows();
+                    throw new java.io.IOException("HTTP 503");
+                }
                 StringBuilder arr = new StringBuilder("[");
                 Set<Integer> ret = new HashSet<>();
                 for (int id : b) { if (!ret.isEmpty()) arr.append(','); arr.append(quote(id)); ret.add(id); }
@@ -91,6 +95,12 @@ class TpSyncFailureAndCatalogTest {
                 return tradeable;
             }
         };
+    }
+
+    /** Batches finish in any order: the failing later batch waits until an earlier one is committed. */
+    private void awaitCommittedRows() throws Exception {
+        long until = System.currentTimeMillis() + 10_000;
+        while (System.currentTimeMillis() < until && "0".equals(scalar("SELECT count(*) FROM tp_prices"))) Thread.sleep(10);
     }
 
     @Test
