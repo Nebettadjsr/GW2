@@ -466,6 +466,22 @@ strings, headers and request bodies. Current host inputs and logging settings ar
 - Retention: at most 30 nonempty days, 2 MiB per day file and 32 MiB in total; whole oldest days
   are deleted. No account identity, path, query or address is ever written.
 
+### GW2 API request file contract
+
+`api.Gw2ApiRequestRecorder` counts every outgoing ArenaNet request, each retry included, from
+the send points (`Gw2ApiClient`, `PublicApiTransport`, `EctoLivePriceGateway`,
+`Gw2AccountProofAdapter`, `BuildMetadataRepair`, `HttpIconImageFetcher`). The minute flush of
+`OperationalHistoryService` drains it into `infra.ops.Gw2ApiHistoryFiles`:
+
+- `gw2api-YYYY-MM-DD.csv` in the same directory, same permissions, a second file family next to
+  the activity files. The activity readers and their 32 MiB total ignore it.
+- Header: `schema_version,minute_start_utc,endpoint,requests,ok,rate_limited,errors,elapsed_ms_max`.
+  `endpoint` is the first path segment after `/v2/`, `icons` for render icon fetches, otherwise
+  `other`. `rate_limited` counts 429 answers, `errors` every other status, timeout or I/O failure.
+  One row per minute and endpoint with at least one request. No key, query, id or account.
+- Retention: the newest 30 day files and 8 MiB in total, oldest day deleted first. The real
+  `gw2-ops` bound is therefore 32 MiB + 8 MiB.
+
 ## 10. Deferred choices and concrete limits
 
 - **Automatic inactive-account cleanup:** no threshold or scheduled deletion is selected.

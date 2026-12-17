@@ -1835,6 +1835,11 @@ cost. For a selected batch, it is consumed Ecto value plus tool coin cost minus 
 Dust proceeds after fees. Any Gem usage is an additional separately displayed cost,
 not converted into coin or silently treated as included in that coin result.
 
+Instant Buy of Ecto and Instant Sell of Dust are priced along the order book for the
+entered quantity (§2.3, §20.1); Buy Order and Listing use the unit quote. With depth
+pricing the batch cost is not linear in the quantity, so batch values come from the
+priced quantity, not from a per-Ecto cost times the quantity.
+
 Section 47 retains its existing fee-inclusive economic net-cost basis for Luck.
 These economic costs are distinct from displayed market prices: Dust quotes
 and gross recovered sale values remain gross. Apply no selling fee to acquisition
@@ -1863,6 +1868,10 @@ cost_per_1000_luck
     ×
 ectos_required
 ```
+
+This per-Ecto form holds for unit quotes. The displayed cost per 1000 Luck is the
+effective cost of the entered Ecto quantity (section 46, order-book priced where the mode
+is instant) divided by its expected Luck, times 1000; for unit quotes both forms agree.
 
 Expected drop-rate parameters must be treated as configurable/empirical assumptions rather than absolute game guarantees.
 
