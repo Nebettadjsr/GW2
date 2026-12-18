@@ -220,7 +220,8 @@ describe('grouped recipe paths and filters', () => {
     const w = await mountWith(paths)
     await tile(w, 'Fang').trigger('click'); await flushPromises()
     expect(w.find('[data-test="forge-recipe-path"]').exists()).toBe(false)
-    expect(pathsOf(w)).toEqual(['Crude Kit → 2 each', `${long} → ? (random)`, 'Recipe 3 → ≈86.34 each', 'Recipe 4 → random item'])
+    // The mean follows the reader's locale (forgeAmount.ts), so a German machine shows 86,34.
+    expect(pathsOf(w)).toEqual(['Crude Kit → 2 each', `${long} → ? (random)`, `Recipe 3 → ≈${(86.34).toLocaleString(undefined, { maximumFractionDigits: 2 })} each`, 'Recipe 4 → random item'])
     const select = w.get('[data-test="forge-recipe-path-select"]')
     expect(select.attributes('title')).toBe(pathsOf(w)[0])
     await select.setValue('-2')
