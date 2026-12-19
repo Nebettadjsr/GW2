@@ -53,6 +53,7 @@ class Gw2ApiRequestRecorderTest {
     void mixOfResultsAcrossTwoGroupsAndTwoMinutesYieldsExactlyTheExpectedRows() {
         Gw2ApiRequestRecorder.record("commerce", 200, 5_000_000);
         Gw2ApiRequestRecorder.record("commerce", 206, 9_000_000);
+        Gw2ApiRequestRecorder.record("commerce", 404, 2_000_000);
         Gw2ApiRequestRecorder.record("commerce", 429, 1_000_000);
         Gw2ApiRequestRecorder.record("account", 500, 7_000_000);
         Gw2ApiRequestRecorder.record("account", 0, 12_000_000); // I/O failure or timeout
@@ -61,9 +62,9 @@ class Gw2ApiRequestRecorderTest {
         Instant m1 = Instant.parse("2026-12-15T10:00:00Z");
         Instant m2 = Instant.parse("2026-12-15T10:01:00Z");
         assertEquals(List.of(
-                new Gw2ApiMinute(m1, "account", 2, 0, 0, 2, 12),
-                new Gw2ApiMinute(m1, "commerce", 3, 2, 1, 0, 9),
-                new Gw2ApiMinute(m2, "commerce", 1, 1, 0, 0, 3)), closed());
+                new Gw2ApiMinute(m1, "account", 2, 0, 0, 2, 12, 0),
+                new Gw2ApiMinute(m1, "commerce", 4, 2, 1, 0, 9, 1),
+                new Gw2ApiMinute(m2, "commerce", 1, 1, 0, 0, 3, 0)), closed());
         assertEquals(List.of(), Gw2ApiRequestRecorder.drainClosed(), "drained minutes are gone");
     }
 

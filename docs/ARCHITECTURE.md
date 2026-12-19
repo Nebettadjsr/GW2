@@ -475,9 +475,15 @@ the send points (`Gw2ApiClient`, `PublicApiTransport`, `EctoLivePriceGateway`,
 
 - `gw2api-YYYY-MM-DD.csv` in the same directory, same permissions, a second file family next to
   the activity files. The activity readers and their 32 MiB total ignore it.
-- Header: `schema_version,minute_start_utc,endpoint,requests,ok,rate_limited,errors,elapsed_ms_max`.
+- Header: `schema_version,minute_start_utc,endpoint,requests,ok,rate_limited,errors,elapsed_ms_max,not_found`.
+  Rows are written with `schema_version` `2` (9 fields); `not_found` is the last column. Schema 1
+  rows (8 fields, no `not_found`) stay in day files that began before the change: an existing day
+  file keeps its first header line and is never rewritten, so one file can hold both versions.
+  Readers go by each row's `schema_version` and skip a version they do not know.
   `endpoint` is the first path segment after `/v2/`, `icons` for render icon fetches, otherwise
-  `other`. `rate_limited` counts 429 answers, `errors` every other status, timeout or I/O failure.
+  `other`. `rate_limited` counts 429 answers, `not_found` 404 answers (expected, e.g. the
+  compatibility check's omitted Jade recipe or an item a new build removed), `errors` every other
+  status, timeout or I/O failure. In schema 1 rows `errors` also included 404.
   One row per minute and endpoint with at least one request. No key, query, id or account.
 - Retention: the newest 30 day files and 8 MiB in total, oldest day deleted first. The real
   `gw2-ops` bound is therefore 32 MiB + 8 MiB.
