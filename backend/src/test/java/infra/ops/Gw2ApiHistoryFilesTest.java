@@ -27,7 +27,7 @@ class Gw2ApiHistoryFilesTest {
     void restoreClock() { Gw2ApiRequestRecorder.resetForTest(Clock.systemUTC()); }
 
     private static Gw2ApiMinute minute(String start, String endpoint) {
-        return new Gw2ApiMinute(Instant.parse(start), endpoint, 3, 2, 1, 0, 42);
+        return new Gw2ApiMinute(Instant.parse(start), endpoint, 3, 2, 1, 0, 42, 5);
     }
 
     private List<String> names() throws Exception {
@@ -40,9 +40,9 @@ class Gw2ApiHistoryFilesTest {
                 minute("2026-12-15T10:05:00Z", "items")));
         assertEquals(List.of("gw2api-2026-12-15.csv"), names());
         assertEquals(List.of(
-                "schema_version,minute_start_utc,endpoint,requests,ok,rate_limited,errors,elapsed_ms_max",
-                "1,2026-12-15T10:05:00Z,commerce,3,2,1,0,42",
-                "1,2026-12-15T10:05:00Z,items,3,2,1,0,42"),
+                "schema_version,minute_start_utc,endpoint,requests,ok,rate_limited,errors,elapsed_ms_max,not_found",
+                "2,2026-12-15T10:05:00Z,commerce,3,2,1,0,42,5",
+                "2,2026-12-15T10:05:00Z,items,3,2,1,0,42,5"),
                 Files.readAllLines(dir.resolve("gw2api-2026-12-15.csv")));
     }
 
@@ -55,11 +55,24 @@ class Gw2ApiHistoryFilesTest {
     }
 
     @Test
+    void appendingToAFileWithTheOldHeaderAddsNoSecondHeaderAndWritesNineFieldRows() throws Exception {
+        Path file = dir.resolve("gw2api-2026-12-15.csv");
+        String oldHeader = "schema_version,minute_start_utc,endpoint,requests,ok,rate_limited,errors,elapsed_ms_max";
+        Files.writeString(file, oldHeader + "\n1,2026-12-15T09:00:00Z,items,3,2,1,0,42\n");
+        new Gw2ApiHistoryFiles(dir).append(List.of(minute("2026-12-15T10:05:00Z", "items")));
+        List<String> lines = Files.readAllLines(file);
+        assertEquals(3, lines.size());
+        assertEquals(1, lines.stream().filter(l -> l.startsWith("schema_version,")).count());
+        assertTrue(lines.get(2).startsWith("2,"));
+        assertEquals(9, lines.get(2).split(",").length);
+    }
+
+    @Test
     void keepsOnlyTheNewest30DayFiles() throws Exception {
         var files = new Gw2ApiHistoryFiles(dir);
         for (int d = 0; d < 32; d++) {
             files.append(List.of(new Gw2ApiMinute(Instant.parse("2026-11-01T10:00:00Z").plus(Duration.ofDays(d)),
-                    "items", 1, 1, 0, 0, 1)));
+                    "items", 1, 1, 0, 0, 1, 0)));
         }
         List<String> names = names();
         assertEquals(30, names.size());
@@ -72,7 +85,7 @@ class Gw2ApiHistoryFilesTest {
         var files = new Gw2ApiHistoryFiles(dir, 30, 600);
         for (int d = 0; d < 10; d++) {
             files.append(List.of(new Gw2ApiMinute(Instant.parse("2026-12-01T10:00:00Z").plus(Duration.ofDays(d)),
-                    "items", 1, 1, 0, 0, 1)));
+                    "items", 1, 1, 0, 0, 1, 0)));
         }
         long total = 0;
         for (String n : names()) total += Files.size(dir.resolve(n));
@@ -104,6 +117,6 @@ class Gw2ApiHistoryFilesTest {
         service.flush();
         assertEquals(List.of("gw2api-2026-12-15.csv"), names());
         assertTrue(Files.readAllLines(dir.resolve("gw2api-2026-12-15.csv")).get(1)
-                .matches("1,2026-12-15T10:00:00Z,items,1,1,0,0,\\d+"));
+                .matches("2,2026-12-15T10:00:00Z,items,1,1,0,0,\\d+,0"));
     }
 }

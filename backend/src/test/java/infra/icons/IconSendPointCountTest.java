@@ -33,6 +33,7 @@ class IconSendPointCountTest {
         Gw2ApiRequestRecorder.resetForTest(Clock.systemUTC());
         assertEquals(1, rows.size());
         assertEquals("icons", rows.get(0).endpoint());
-        assertEquals(1, rows.get(0).errors());
+        assertEquals(1, rows.get(0).notFound());
+        assertEquals(0, rows.get(0).errors());
     }
 }

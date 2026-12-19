@@ -41,6 +41,7 @@ public final class Gw2ApiRequestRecorder {
         long ok;
         long rateLimited;
         long errors;
+        long notFound;
         long elapsedMsMax;
     }
 
@@ -96,6 +97,7 @@ public final class Gw2ApiRequestRecorder {
                 c.requests++;
                 if (status >= 200 && status < 300) c.ok++;
                 else if (status == 429) c.rateLimited++;
+                else if (status == 404) c.notFound++;
                 else c.errors++;
                 c.elapsedMsMax = Math.max(c.elapsedMsMax, elapsedNanos / 1_000_000);
             }
@@ -115,7 +117,7 @@ public final class Gw2ApiRequestRecorder {
                 if (!e.getKey().minute().isBefore(current)) break;
                 Counts c = e.getValue();
                 out.add(new Gw2ApiMinute(e.getKey().minute(), e.getKey().endpoint(), c.requests, c.ok,
-                        c.rateLimited, c.errors, c.elapsedMsMax));
+                        c.rateLimited, c.errors, c.elapsedMsMax, c.notFound));
                 it.remove();
             }
         }

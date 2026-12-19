@@ -24,7 +24,7 @@ public final class Gw2ApiHistoryFiles implements Gw2ApiHistoryStore {
     public static final int MAX_DAYS = 30;
     public static final long CEILING_BYTES = 8L * 1024 * 1024;
     public static final String HEADER =
-            "schema_version,minute_start_utc,endpoint,requests,ok,rate_limited,errors,elapsed_ms_max";
+            "schema_version,minute_start_utc,endpoint,requests,ok,rate_limited,errors,elapsed_ms_max,not_found";
     private static final Pattern DAY_FILE = Pattern.compile("gw2api-(\\d{4}-\\d{2}-\\d{2})\\.csv");
 
     private final Path dir;
@@ -47,9 +47,10 @@ public final class Gw2ApiHistoryFiles implements Gw2ApiHistoryStore {
         for (Gw2ApiMinute m : minutes) {
             if (m.requests() <= 0) continue;
             byDay.computeIfAbsent(m.minuteStartUtc().atZone(ZoneOffset.UTC).toLocalDate(), d -> new StringBuilder())
-                    .append("1,").append(m.minuteStartUtc()).append(',').append(m.endpoint()).append(',')
+                    .append("2,").append(m.minuteStartUtc()).append(',').append(m.endpoint()).append(',')
                     .append(m.requests()).append(',').append(m.ok()).append(',').append(m.rateLimited()).append(',')
-                    .append(m.errors()).append(',').append(m.elapsedMsMax()).append('\n');
+                    .append(m.errors()).append(',').append(m.elapsedMsMax()).append(',').append(m.notFound())
+                    .append('\n');
         }
         for (var e : byDay.entrySet()) {
             try {
