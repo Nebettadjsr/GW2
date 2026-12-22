@@ -116,7 +116,7 @@ same number of stories before it:
 
 | Skill | Trigger | Baseline evidence | Target metric | Introduced | Review due |
 |---|---|---|---|---|---|
-| `boundary-review` | coder, after implementation and tests pass, before the report | Codex findings on #456, #458, #465 (boundary and failure modes) | boundary-category findings per PR | 2026-11-29 | retest with this method by 2026-12-20 |
+| `boundary-review` | coder, after implementation and tests pass, before the report | Codex findings on #456, #458, #465 (boundary and failure modes) | boundary-category findings per PR | 2026-11-29 | retest with this method by 2027-01-03 (moved from 2026-12-20 by the owner: quiet weeks, no pressure) |
 
 ## 7. Candidate log
 
