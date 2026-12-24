@@ -241,9 +241,10 @@ the same hover/focus treatment as Mystic Forge.
 
 Screenshots use compressed local
 WebP assets, useful alternative text, intrinsic dimensions, lazy loading and responsive
-sources where available. In the beginner guide an unfilled
-screenshot position renders a labelled frame (dashed border, "Screenshot" and what it shows) of its
-planned size (default 960×540), like the How to use pictures, so nothing moves when the image arrives.
+sources where available. In the beginner guide a screenshot position without an image
+renders a labelled frame (dashed border, "Screenshot" and what it shows) only when `guideShotPlans` has a
+plan for it, with the plan's width and height (no default size), so nothing moves when the image arrives;
+without a plan it renders nothing. No guide plans are open at present.
 Essential instructions remain readable without images.
 
 ## 5a. Connect: dialog, welcome, welcome-back toast and permissions (STORY-WEB-478)
