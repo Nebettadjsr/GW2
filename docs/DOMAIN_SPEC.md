@@ -216,7 +216,7 @@ section. Provide these filters:
 
 - Hide items with craftable count 0 (label "Hide craftable count 0"), enabled by default.
 - Hide recipes not allowed, enabled by default.
-- Hide recipes whose profit per craft or total profit for the counted crafts is <= 0 (label "Hide profit ≤ 0"), enabled by default.
+- Hide recipes whose profit per craft or total profit for the counted crafts is <= 0 (label "Hide profit ≤ 0"), enabled by default. Rows whose output is not tradeable (unknown sell value, not a loss) are never hidden by this filter.
 
 The changeable maximum displayed recipe count is initially 250; Show all removes
 the display limit for the full matching set. UI_SPEC section 11 owns where these
