@@ -265,7 +265,9 @@ sentence of prose, and rules that stopped earning their place are removed.
 [`docs-drift.yml`](../.github/workflows/docs-drift.yml) compares the documents that describe the
 application with the code. It commits nothing and starts no story. It runs nightly (02:00 UTC, in practice
 a few hours later) but works only when `master` has commits since the last successful check, so a quiet
-day costs one cheap job; the first run is a baseline check. `Run workflow` offers `force` and `test_run`
+day costs one cheap job. Commits that are only the supervisor's drift fixes (subject starting with
+`Docs drift `, so name every drift-fix PR that way) do not count: fixing a report does not start the next
+check (owner 2026-12-25). The first run is a baseline check. `Run workflow` offers `force` and `test_run`
 (not counted, no issue). A forced check without new commits runs in baseline mode.
 
 Every counted run checks all of these, one parallel job per group (twelve, at most four at a time), so coverage
