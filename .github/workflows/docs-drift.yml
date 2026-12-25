@@ -1,7 +1,8 @@
 # Documentation drift check (read-only for the repository).
 #
 # Runs nightly but only does work when master changed since the last successful check, so a quiet
-# day costs one cheap job and no model usage. The first run (no earlier success) is a baseline check.
+# day costs one cheap job and no model usage. Commits that are only the supervisor's own drift fixes
+# (subject starting with "Docs drift ") do not count as a change (owner 2026-12-25). The first run (no earlier success) is a baseline check.
 # Every counted run compares ALL documents that describe the application (domain, UI, architecture,
 # current state, known problems) with the code, one parallel job per document group (the groups are
 # listed in .github/drift-groups.json), so the coverage does not depend on how often work happens.
@@ -114,7 +115,15 @@ jobs:
               } > "$changes"
             fi
           fi
-          if [[ "$baseline" == 'true' || "$commits" != '0' || "$FORCE" == 'true' ]]; then run=true; else run=false; fi
+          # The supervisor's own drift fixes (subject "Docs drift ...") alone do not trigger a check
+          # (owner 2026-12-25): they only correct what the last report found.
+          only_fixes=false
+          if [[ "$baseline" == 'false' && "$commits" != '0' && "$FORCE" != 'true' ]]; then
+            others=$(git log --format=%s "${last_sha}..HEAD" | grep -cv '^Docs drift ' || true)
+            if [[ "$others" == '0' ]]; then only_fixes=true; fi
+          fi
+          if [[ "$only_fixes" == 'true' ]]; then run=false
+          elif [[ "$baseline" == 'true' || "$commits" != '0' || "$FORCE" == 'true' ]]; then run=true; else run=false; fi
           {
             echo "run=$run"
             echo "baseline=$baseline"
@@ -126,6 +135,8 @@ jobs:
             echo '## Documentation drift check'
             if [[ "$run" == 'true' ]]; then
               echo "Checking ${head_sha:0:7} (baseline: $baseline, commits since last check: $commits)."
+            elif [[ "$only_fixes" == 'true' ]]; then
+              echo "Only drift fixes (Docs drift ...) since the last check (${last_sha:0:7}); skipped."
             else
               echo "No commits on master since the last check (${last_sha:0:7}); skipped."
             fi
