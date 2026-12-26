@@ -1051,9 +1051,9 @@ Theme [Order Book](archive/ideas/ORDER_BOOK.md), REQ-OB-1 to REQ-OB-9. The order
 - **AC-OB-3 Quantities per craft count.** For every k from 1 to the craftable count n (section 28), the
   instant-bought units are the cumulative purchases of the first k accepted crafts of the ordinary
   simulation, item by item, so owned materials are used first exactly as the plan uses them. The sold
-  units are k times the output quantity (for an expected yield, the expected units of section 16
-  rounded down to whole units), minus the self-seed units reused between crafts (section 16), which
-  are not sold. Buy-versus-craft choices stay those of the unit-quote plan (no mixed
+  units are k times the output quantity (for an expected yield, the expected units of "Expected yields"
+  under Mystic Forge recipes, rounded down to whole units), minus the self-seed units reused between
+  crafts (same paragraph and the Forge project's self-seed rule), which are not sold. Buy-versus-craft choices stay those of the unit-quote plan (no mixed
   optimization at depth).
 - **AC-OB-4 Real total.** The real total profit for k crafts is the sale proceeds (at depth for instant
   sell, at the unit quote for listing sell) less the 15% fee, less every purchase of the first k
