@@ -43,8 +43,9 @@ Companion to [README.md](README.md), which explains the full calculation flow. S
   determined by a full recursive simulation, not just direct ingredients (§28).
 - **Currency cost / conditional margin** — a recipe can spend wallet currencies such as Research Notes
   (for example 30 per Piece of Dragon Jade). Currencies are listed separately and, except for the approved Research Note estimate, not priced in gold, so an unpriced currency makes the
-  gold margin shown *conditional* (the total profit carries a small `*`; the detail says "Excluding costs for other currencies"), not a guaranteed profit. An unavailable wallet means the
-  craftable count is unknown; an empty published wallet means none can be afforded.
+  gold margin shown *conditional* (the total profit carries a small `*`; the detail says "Excluding costs for other currencies"), not a guaranteed profit. An unavailable wallet blocks the
+  craft (`WALLET_UNAVAILABLE`) unless Peer Reviewed Research production covers the Notes; the balance stays
+  unknown, not zero. An empty published wallet is a known zero (`INSUFFICIENT_CURRENCY`).
   Missing Research Notes are crafted automatically as **Peer Reviewed Research** (each credits exactly 150 Notes); the
   tree shows each currency with its icon, wiki link, "needed" count, "From wallet"/"From earlier batch"/"Crafted"/"Missing" quantities and the captured wallet balance. When every Note is crafted the margin is no longer starred.
   **Research Note estimate** — the approved exception: Notes paid from the existing wallet are valued at the cheaper fully priced Peer Reviewed Research recipe's per-Note replacement cost (captured quotes, selected buy-price mode, whole copper rounded up once over the aggregate); crafted Notes are never valued again. The table row carries a small "≈" marker, and the selected result's calculation detail has an "Estimated value" button that opens the two-recipe comparison; the margin is starred only while a currency stays unpriced (including Notes with no valid estimate).
