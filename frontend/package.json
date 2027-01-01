@@ -59,7 +59,7 @@
       "minimatch": "^11.0.5"
     },
     "js-beautify@2.0.3": {
-      "glob": "14.0.9"
+      "glob": "15.0.14"
     },
     "minimatch": "^11.0.31"
   }
