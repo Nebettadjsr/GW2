@@ -111,7 +111,7 @@ class CharactersApiTest {
                 throw new SQLException(e);
             }
             return counting(scoped(), rosterStatements);
-        });
+        }, clock);
         mvc = MockMvcBuilders.standaloneSetup(new CharactersApiController(service)).build();
     }
 
